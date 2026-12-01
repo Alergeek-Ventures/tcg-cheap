@@ -1758,3 +1758,31 @@ msgstr "willekeurige kaart uit Champion Road"
 #. contents item
 msgid "plansza do gry dla dwóch graczy"
 msgstr "speelbord voor twee spelers"
+
+#. contents item
+msgid "losowa karta z dodatku Fates Collide"
+msgstr "willekeurige kaart uit Fates Collide"
+
+#. contents item
+msgid "losowa karta z dodatku Primordial Arts - Overgrow (w tym 5 holo)"
+msgstr "willekeurige kaart uit Primordial Arts - Overgrow (waaronder 5 holo)"
+
+#. contents item
+msgid "losowa karta z dodatku Primordial Arts - Torrent (w tym 5 holo)"
+msgstr "willekeurige kaart uit Primordial Arts - Torrent (waaronder 5 holo)"
+
+#. contents item
+msgid "losowa karta z dodatku Final Flame Dance (w tym 2 holo)"
+msgstr "willekeurige kaart uit Final Flame Dance (waaronder 2 holo)"
+
+#. contents item
+msgid "losowa karta z dodatku Bonus Round (w tym 6 holo)"
+msgstr "willekeurige kaart uit Bonus Round (waaronder 6 holo)"
+
+#. contents item
+msgid "Booster Box z dodatku Twilight Masquerade"
+msgstr "Twilight Masquerade Booster Box"
+
+#. contents item
+msgid "Mini Tin z dodatku Crown Zenith"
+msgstr "Crown Zenith Mini Tin"

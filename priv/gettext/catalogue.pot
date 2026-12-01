@@ -1755,3 +1755,31 @@ msgstr ""
 #. contents item
 msgid "plansza do gry dla dwóch graczy"
 msgstr ""
+
+#. contents item
+msgid "losowa karta z dodatku Fates Collide"
+msgstr ""
+
+#. contents item
+msgid "losowa karta z dodatku Primordial Arts - Overgrow (w tym 5 holo)"
+msgstr ""
+
+#. contents item
+msgid "losowa karta z dodatku Primordial Arts - Torrent (w tym 5 holo)"
+msgstr ""
+
+#. contents item
+msgid "losowa karta z dodatku Final Flame Dance (w tym 2 holo)"
+msgstr ""
+
+#. contents item
+msgid "losowa karta z dodatku Bonus Round (w tym 6 holo)"
+msgstr ""
+
+#. contents item
+msgid "Booster Box z dodatku Twilight Masquerade"
+msgstr ""
+
+#. contents item
+msgid "Mini Tin z dodatku Crown Zenith"
+msgstr ""

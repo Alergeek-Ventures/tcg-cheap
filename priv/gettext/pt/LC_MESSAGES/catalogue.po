@@ -1758,3 +1758,31 @@ msgstr "carta aleatória da expansão Champion Road"
 #. contents item
 msgid "plansza do gry dla dwóch graczy"
 msgstr "tabuleiro de jogo para dois jogadores"
+
+#. contents item
+msgid "losowa karta z dodatku Fates Collide"
+msgstr "carta aleatória da expansão Fates Collide"
+
+#. contents item
+msgid "losowa karta z dodatku Primordial Arts - Overgrow (w tym 5 holo)"
+msgstr "carta aleatória da expansão Primordial Arts - Overgrow (incluindo 5 holo)"
+
+#. contents item
+msgid "losowa karta z dodatku Primordial Arts - Torrent (w tym 5 holo)"
+msgstr "carta aleatória da expansão Primordial Arts - Torrent (incluindo 5 holo)"
+
+#. contents item
+msgid "losowa karta z dodatku Final Flame Dance (w tym 2 holo)"
+msgstr "carta aleatória da expansão Final Flame Dance (incluindo 2 holo)"
+
+#. contents item
+msgid "losowa karta z dodatku Bonus Round (w tym 6 holo)"
+msgstr "carta aleatória da expansão Bonus Round (incluindo 6 holo)"
+
+#. contents item
+msgid "Booster Box z dodatku Twilight Masquerade"
+msgstr "Booster Box de Twilight Masquerade"
+
+#. contents item
+msgid "Mini Tin z dodatku Crown Zenith"
+msgstr "Mini Tin de Crown Zenith"
