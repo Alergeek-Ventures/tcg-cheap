@@ -88,7 +88,11 @@ defmodule TcgCheapWeb.SEO.Product do
   end
 
   # The set the region's sitemap lists (`Stock.in_stock_ids/2`), not the page's
-  # own offers: a page and its sitemap entry then never disagree.
+  # own offers, so that a page and its sitemap entry follow one source: the
+  # sitemap catches up with a changed set within a minute. That set is a shared
+  # read, as old as its cache entry, while the offers and the Product block
+  # below are read for this page: after stock changes, the robots meta can for
+  # that long say otherwise than the offers shown.
   defp indexed?(%Region{} = region, page) do
     Region.poland?(region) or
       MapSet.member?(Stock.in_stock_ids(region.market, DateTime.utc_now()), page.product.id)
