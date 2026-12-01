@@ -37,9 +37,11 @@ defmodule TcgCheap.Sealed.CacheWarmup do
                   )
 
   # A re-read holds its place this long after it ends, so that the jobs of a
-  # run that lasts hours cause one re-read a minute at most, not one after the
-  # other for as long as the run goes on.
-  @reread_gap_ms :timer.minutes(1)
+  # run that lasts hours cause one re-read in ten minutes at most, not one
+  # after the other for as long as the run goes on: each re-read is the
+  # database time of every entry and, for every entry stored, a scan of all
+  # processes. Ten minutes is how long a reader takes an entry as fresh anyway.
+  @reread_gap_ms :timer.minutes(10)
 
   @refreshes TcgCheap.Sealed.Cache.Refreshes
   @handler "tcg-cheap-cache-reread"

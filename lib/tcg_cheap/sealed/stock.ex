@@ -13,7 +13,7 @@ defmodule TcgCheap.Sealed.Stock do
   (one that counts in its verdicts), as the market's lists order them.
   """
   @spec in_stock_ids(Market.t(), DateTime.t()) :: MapSet.t(Ecto.UUID.t())
-  def in_stock_ids(%Market{} = market, %DateTime{} = now), do: market_stock(market, now).in_stock
+  def in_stock_ids(%Market{} = market, %DateTime{}), do: market_stock(market).in_stock
 
   @doc "Whether some shop of the market has the product in stock now at a compared price."
   @spec in_stock?(Ecto.UUID.t(), Market.t(), DateTime.t()) :: boolean()
@@ -32,10 +32,10 @@ defmodule TcgCheap.Sealed.Stock do
   for Poland, else the ids in stock now.
   """
   @spec in_stock_filter(Market.t(), DateTime.t()) :: keyword()
-  def in_stock_filter(market, now) do
+  def in_stock_filter(market, %DateTime{}) do
     if market == Market.poland(),
       do: [available: true],
-      else: [id: [in: MapSet.to_list(market_stock(market, now).in_stock)]]
+      else: [id: [in: MapSet.to_list(market_stock(market).in_stock)]]
   end
 
   @doc """
@@ -45,11 +45,11 @@ defmodule TcgCheap.Sealed.Stock do
   """
   @spec list_order(Market.t(), DateTime.t()) ::
           %{in_stock: [Ecto.UUID.t()], preorder: [Ecto.UUID.t()]} | nil
-  def list_order(market, now) do
+  def list_order(market, %DateTime{}) do
     if market == Market.poland() do
       nil
     else
-      stock = market_stock(market, now)
+      stock = market_stock(market)
       %{in_stock: MapSet.to_list(stock.in_stock), preorder: MapSet.to_list(stock.preorder)}
     end
   end
@@ -57,10 +57,14 @@ defmodule TcgCheap.Sealed.Stock do
   # The products a market's shops have in stock, and those they sell as a
   # pre-order, from their current offers at the market's compared prices: what
   # `available` and `lowest_preorder_price` store for Poland. Shared like the
-  # other whole-site reads: offers change with the shop fetches, so `now` only
-  # matters to the reader that computes it.
-  defp market_stock(market, now) do
+  # other whole-site reads: offers change with the shop fetches, not with the
+  # reader's time. The read takes the time itself: the cache runs it again
+  # later, with no reader, and a time kept from the first one would never move
+  # the cutoff of current offers.
+  defp market_stock(market) do
     Cache.fetch({:market_stock, market.code}, fn ->
+      now = DateTime.utc_now()
+
       offers =
         now
         |> Sealed.current_offers(:all,
