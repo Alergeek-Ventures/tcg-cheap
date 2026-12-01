@@ -157,11 +157,6 @@ msgstr "Cene brez dostave. Iz tujine: z dostavo na Madžarsko."
 msgid "Ceny kart Pokémon TCG na Węgrzech"
 msgstr "Cene kart Pokémon TCG na Madžarskem"
 
-#: lib/tcg_cheap/countries/hungary.ex:94
-#, elixir-autogen, elixir-format
-msgid "Najtańsze karty Pokémon TCG w sklepach wysyłających na Węgry."
-msgstr "Najcenejše karte Pokémon TCG v trgovinah z dostavo na Madžarsko."
-
 #: lib/tcg_cheap/countries/hungary.ex:153
 #, elixir-autogen, elixir-format
 msgid "z wysyłką na Węgry"

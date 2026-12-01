@@ -91,10 +91,6 @@ defmodule TcgCheap.Countries.Portugal do
       dgettext("portugal", "Najtańsze oferty Pokémon TCG w sklepach wysyłających do Portugalii.")
 
   @impl TcgCheapWeb.RegionText
-  def cards_promise,
-    do: dgettext("portugal", "Najtańsze karty Pokémon TCG w sklepach wysyłających do Portugalii.")
-
-  @impl TcgCheapWeb.RegionText
   def cards_answer,
     do:
       dgettext("portugal", "Angielskie karty Pokémon TCG w sklepach wysyłających do Portugalii.")

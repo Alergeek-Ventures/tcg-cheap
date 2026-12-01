@@ -146,11 +146,6 @@ msgstr "Saknas i nederländska butiker"
 msgid "Ceny kart Pokémon TCG w Holandii"
 msgstr "Priser på Pokémon TCG-kort i Nederländerna"
 
-#: lib/tcg_cheap/countries/netherlands.ex:94
-#, elixir-autogen, elixir-format
-msgid "Najtańsze karty Pokémon TCG w holenderskich sklepach i w sklepach wysyłających do Holandii."
-msgstr "De billigaste Pokémon TCG-korten i nederländska butiker och i butiker som skickar till Nederländerna."
-
 #: lib/tcg_cheap/countries/netherlands.ex:163
 #, elixir-autogen, elixir-format
 msgid "z wysyłką do Holandii"

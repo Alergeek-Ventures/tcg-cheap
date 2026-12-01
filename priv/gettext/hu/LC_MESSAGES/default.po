@@ -788,8 +788,8 @@ msgstr "Olcsóbb, mint az elmúlt %{days} napban"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:328
 #, elixir-autogen, elixir-format
-msgid "Tyle co w ostatnich %{days} dniach"
-msgstr "Ugyanannyi, mint az elmúlt %{days} napban"
+msgid "Podobnie jak w ostatnich %{days} dniach"
+msgstr "Hasonló, mint az elmúlt %{days} napban"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:420
 #, elixir-autogen, elixir-format
@@ -1111,8 +1111,8 @@ msgstr "Jó ár: %{price}-ig, mert a Cardmarketen szállítással kb. %{cardmark
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:376
 #, elixir-autogen, elixir-format
-msgid "Dobra cena: do %{price}, bo w ostatnich %{days} dniach bywało taniej."
-msgstr "Jó ár: %{price}-ig, mert az elmúlt %{days} napban volt olcsóbb is."
+msgid "Dobra cena: do %{price}, czyli wyraźnie poniżej zwykłej ceny z ostatnich %{days} dni."
+msgstr "Jó ár: %{price}-ig, vagyis érezhetően az elmúlt %{days} nap szokásos ára alatt."
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:245
 #, elixir-autogen, elixir-format

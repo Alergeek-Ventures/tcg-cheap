@@ -44,11 +44,6 @@ msgstr "Ceny karet Pokémon TCG v Polsku"
 msgid "Ceny polskich sklepów są bez wysyłki, a sklepów z zagranicy – z wysyłką do Polski. Do Cardmarket doliczamy %{shipping} za paczkę z Niemiec."
 msgstr "V polských obchodech jsou ceny bez dopravy, u zahraničních obchodů je v ceně doprava do Polska. K ceně Cardmarket připočítáváme %{shipping} za balík z Německa."
 
-#: lib/tcg_cheap/countries/poland.ex:100
-#, elixir-autogen, elixir-format
-msgid "Najtańsze karty Pokémon TCG w sklepach wysyłających do Polski."
-msgstr "Nejlevnější karty Pokémon TCG v obchodech s dopravou do Polska."
-
 #: lib/tcg_cheap/countries/poland.ex:96
 #, elixir-autogen, elixir-format
 msgid "Najtańsze oferty Pokémon TCG w sklepach wysyłających do Polski."

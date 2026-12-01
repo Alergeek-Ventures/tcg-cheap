@@ -796,8 +796,8 @@ msgstr "Goedkoper dan in de afgelopen %{days} dagen"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:328
 #, elixir-autogen, elixir-format
-msgid "Tyle co w ostatnich %{days} dniach"
-msgstr "Even duur als in de afgelopen %{days} dagen"
+msgid "Podobnie jak w ostatnich %{days} dniach"
+msgstr "Ongeveer even duur als in de afgelopen %{days} dagen"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:420
 #, elixir-autogen, elixir-format
@@ -1119,8 +1119,8 @@ msgstr "Goede prijs: tot %{price}, want op Cardmarket kom je met verzending uit 
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:376
 #, elixir-autogen, elixir-format
-msgid "Dobra cena: do %{price}, bo w ostatnich %{days} dniach bywało taniej."
-msgstr "Goede prijs: tot %{price}, want in de afgelopen %{days} dagen was het weleens goedkoper."
+msgid "Dobra cena: do %{price}, czyli wyraźnie poniżej zwykłej ceny z ostatnich %{days} dni."
+msgstr "Goede prijs: tot %{price}, dus duidelijk onder de gebruikelijke prijs van de afgelopen %{days} dagen."
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:245
 #, elixir-autogen, elixir-format

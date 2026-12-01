@@ -156,11 +156,6 @@ msgstr "Preços sem portes. Do estrangeiro: com envio para a Eslovénia."
 msgid "Ceny kart Pokémon TCG w Słowenii"
 msgstr "Preços das cartas Pokémon TCG na Eslovénia"
 
-#: lib/tcg_cheap/countries/slovenia.ex:96
-#, elixir-autogen, elixir-format
-msgid "Najtańsze karty Pokémon TCG w sklepach wysyłających do Słowenii."
-msgstr "As cartas Pokémon TCG mais baratas em lojas que enviam para a Eslovénia."
-
 #: lib/tcg_cheap/countries/slovenia.ex:155
 #, elixir-autogen, elixir-format
 msgid "z wysyłką do Słowenii"

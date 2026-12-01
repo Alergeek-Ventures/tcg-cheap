@@ -794,8 +794,8 @@ msgstr "Mais barato do que nos últimos %{days} dias"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:328
 #, elixir-autogen, elixir-format
-msgid "Tyle co w ostatnich %{days} dniach"
-msgstr "Ao mesmo nível dos últimos %{days} dias"
+msgid "Podobnie jak w ostatnich %{days} dniach"
+msgstr "Semelhante aos últimos %{days} dias"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:420
 #, elixir-autogen, elixir-format
@@ -1117,8 +1117,8 @@ msgstr "Bom preço: até %{price}, porque no Cardmarket, com portes, fica por ce
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:376
 #, elixir-autogen, elixir-format
-msgid "Dobra cena: do %{price}, bo w ostatnich %{days} dniach bywało taniej."
-msgstr "Bom preço: até %{price}, porque nos últimos %{days} dias houve preços mais baixos."
+msgid "Dobra cena: do %{price}, czyli wyraźnie poniżej zwykłej ceny z ostatnich %{days} dni."
+msgstr "Bom preço: até %{price}, ou seja, claramente abaixo do preço habitual dos últimos %{days} dias."
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:245
 #, elixir-autogen, elixir-format

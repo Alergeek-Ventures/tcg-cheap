@@ -155,11 +155,6 @@ msgstr "Preços sem portes. Do estrangeiro: com envio para Portugal."
 msgid "Ceny kart Pokémon TCG w Portugalii"
 msgstr "Preços das cartas Pokémon TCG em Portugal"
 
-#: lib/tcg_cheap/countries/portugal.ex:95
-#, elixir-autogen, elixir-format
-msgid "Najtańsze karty Pokémon TCG w sklepach wysyłających do Portugalii."
-msgstr "As cartas Pokémon TCG mais baratas em lojas que enviam para Portugal."
-
 #: lib/tcg_cheap/countries/portugal.ex:157
 #, elixir-autogen, elixir-format
 msgid "z wysyłką do Portugalii"
