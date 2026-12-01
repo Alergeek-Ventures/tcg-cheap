@@ -138,7 +138,7 @@ defmodule Mix.Tasks.Dev.Up do
   # then `mix phx.server` stops at the prompt to install Hex. A server started
   # here has this shell's environment and this worktree as its directory.
   defp start_tmux_server(project, env) do
-    System.cmd("tmux", ["-L", project, "kill-server"], stderr_to_stdout: true)
+    Shared.stop_tmux(project)
 
     tmux_env = Enum.flat_map(runtime_env(env), fn {key, value} -> ["-e", "#{key}=#{value}"] end)
 

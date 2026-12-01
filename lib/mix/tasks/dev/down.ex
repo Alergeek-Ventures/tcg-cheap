@@ -11,12 +11,7 @@ defmodule Mix.Tasks.Dev.Down do
     env = Shared.load_env()
     project = Shared.project(env["BRANCH"])
 
-    # Phoenix runs on a tmux server of its own, named after the project; a
-    # worktree started before that has a session on the default server.
-    if System.find_executable("tmux") do
-      System.cmd("tmux", ["-L", project, "kill-server"], stderr_to_stdout: true)
-      System.cmd("tmux", ["kill-session", "-t", project], stderr_to_stdout: true)
-    end
+    if System.find_executable("tmux"), do: Shared.stop_tmux(project)
 
     stop_fallback_server()
 
