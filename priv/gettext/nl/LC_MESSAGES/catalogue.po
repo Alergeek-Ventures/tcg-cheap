@@ -1765,19 +1765,19 @@ msgstr "willekeurige kaart uit Fates Collide"
 
 #. contents item
 msgid "losowa karta z dodatku Primordial Arts - Overgrow (w tym 5 holo)"
-msgstr "willekeurige kaart uit Primordial Arts - Overgrow (waaronder 5 holo)"
+msgstr "willekeurige kaart uit Primordial Arts - Overgrow (waaronder 5 holo's)"
 
 #. contents item
 msgid "losowa karta z dodatku Primordial Arts - Torrent (w tym 5 holo)"
-msgstr "willekeurige kaart uit Primordial Arts - Torrent (waaronder 5 holo)"
+msgstr "willekeurige kaart uit Primordial Arts - Torrent (waaronder 5 holo's)"
 
 #. contents item
 msgid "losowa karta z dodatku Final Flame Dance (w tym 2 holo)"
-msgstr "willekeurige kaart uit Final Flame Dance (waaronder 2 holo)"
+msgstr "willekeurige kaart uit Final Flame Dance (waaronder 2 holo's)"
 
 #. contents item
 msgid "losowa karta z dodatku Bonus Round (w tym 6 holo)"
-msgstr "willekeurige kaart uit Bonus Round (waaronder 6 holo)"
+msgstr "willekeurige kaart uit Bonus Round (waaronder 6 holo's)"
 
 #. contents item
 msgid "Booster Box z dodatku Twilight Masquerade"
