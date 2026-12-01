@@ -3,7 +3,7 @@ defmodule TcgCheap.Application do
 
   use Application
 
-  alias TcgCheap.Sealed.FetchWorker
+  alias TcgCheap.Sealed.{CacheWarmup, FetchWorker}
 
   @impl true
   def start(_type, _args) do
@@ -11,6 +11,7 @@ defmodule TcgCheap.Application do
     :ok = TcgCheapWeb.LocationLogFilter.install()
     FetchWorker.attach_failure_reports()
     :ok = TcgCheap.JobShutdown.attach()
+    :ok = CacheWarmup.attach()
 
     children = [
       TcgCheapWeb.Telemetry,
@@ -26,7 +27,7 @@ defmodule TcgCheap.Application do
       TcgCheap.Bot.Hosts,
       {Oban, Application.fetch_env!(:tcg_cheap, Oban)},
       {Task.Supervisor, name: TcgCheap.Sealed.Cache.Refreshes},
-      TcgCheap.Sealed.CacheWarmup,
+      CacheWarmup,
       # Start to serve requests, typically the last entry
       TcgCheapWeb.Endpoint
     ]
