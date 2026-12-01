@@ -179,6 +179,18 @@ defmodule Mix.Tasks.Dev.Shared do
     end
   end
 
+  @doc """
+  Stops the tmux server Phoenix runs on, named after the project, and the
+  session of that name (`=`: that exact name, not a prefix of another
+  worktree's) that a `dev.up` from before those servers left on the default
+  server.
+  """
+  def stop_tmux(project) do
+    System.cmd("tmux", ["-L", project, "kill-server"], stderr_to_stdout: true)
+    System.cmd("tmux", ["kill-session", "-t", "=" <> project], stderr_to_stdout: true)
+    :ok
+  end
+
   def ensure_req_started do
     case Application.ensure_all_started(:req) do
       {:ok, _apps} -> :ok
