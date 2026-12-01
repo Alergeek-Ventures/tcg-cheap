@@ -475,6 +475,8 @@ defmodule TcgCheapWeb.HomeLive do
           data-track-source={if(@retail, do: @retail.chain, else: "shop")}
         >{@deal.product.name}</.link>
       </h3>
+      <%!-- As in the lists: the kind, and the language edition unless English. --%>
+      <p class="home-deal-meta">{product_meta(@deal.product)}</p>
       <p class="home-deal-price">
         <strong>{Format.price(@deal.price)}</strong>
         <span :if={@deal.percent} class="home-deal-percent">{"−#{@deal.percent}%"}</span>

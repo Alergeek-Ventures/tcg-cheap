@@ -325,7 +325,7 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
 
     case status do
       :low -> gettext("Taniej niż w ostatnich %{days} dniach", days: days)
-      :usual -> gettext("Tyle co w ostatnich %{days} dniach", days: days)
+      :usual -> gettext("Podobnie jak w ostatnich %{days} dniach", days: days)
       :high -> gettext("Drożej niż w ostatnich %{days} dniach", days: days)
     end
   end
@@ -373,7 +373,8 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
     if Decimal.compare(good_max, shops) == :lt do
       case Enum.find([:past, :cardmarket], &same_limit?(limits[&1], good_max)) do
         :past ->
-          gettext("Dobra cena: do %{price}, bo w ostatnich %{days} dniach bywało taniej.",
+          gettext(
+            "Dobra cena: do %{price}, czyli wyraźnie poniżej zwykłej ceny z ostatnich %{days} dni.",
             price: Format.limit_price(good_max),
             days: PriceGuide.window_days()
           )

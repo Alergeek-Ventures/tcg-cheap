@@ -120,7 +120,7 @@ defmodule TcgCheapWeb.BrowseLive.Banners do
           </h1>
           <p id="guide-promise">
             {if(@filters.mode == :cards,
-              do: RegionText.cards_promise(),
+              do: RegionText.cards_answer(),
               else: RegionText.products_promise()
             )}
           </p>

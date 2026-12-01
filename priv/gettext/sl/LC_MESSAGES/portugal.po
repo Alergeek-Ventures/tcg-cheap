@@ -157,11 +157,6 @@ msgstr "Cene brez dostave. Iz tujine: z dostavo na Portugalsko."
 msgid "Ceny kart Pokémon TCG w Portugalii"
 msgstr "Cene kart Pokémon TCG na Portugalskem"
 
-#: lib/tcg_cheap/countries/portugal.ex:95
-#, elixir-autogen, elixir-format
-msgid "Najtańsze karty Pokémon TCG w sklepach wysyłających do Portugalii."
-msgstr "Najcenejše karte Pokémon TCG v trgovinah z dostavo na Portugalsko."
-
 #: lib/tcg_cheap/countries/portugal.ex:157
 #, elixir-autogen, elixir-format
 msgid "z wysyłką do Portugalii"

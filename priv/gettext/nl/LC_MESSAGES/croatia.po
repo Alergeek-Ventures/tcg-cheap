@@ -156,11 +156,6 @@ msgstr "Prijzen zonder verzending. Uit het buitenland: incl. verzending naar Kro
 msgid "Ceny kart Pokémon TCG w Chorwacji"
 msgstr "Prijzen van Pokémon TCG-kaarten in Kroatië"
 
-#: lib/tcg_cheap/countries/croatia.ex:97
-#, elixir-autogen, elixir-format
-msgid "Najtańsze karty Pokémon TCG w sklepach wysyłających do Chorwacji."
-msgstr "De goedkoopste Pokémon TCG-kaarten bij winkels die naar Kroatië verzenden."
-
 #: lib/tcg_cheap/countries/croatia.ex:156
 #, elixir-autogen, elixir-format
 msgid "z wysyłką do Chorwacji"

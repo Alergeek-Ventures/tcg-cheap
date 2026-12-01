@@ -43,10 +43,7 @@ defmodule TcgCheapWeb.RegionText do
   @doc "The promise under the products list's title."
   @callback products_promise() :: String.t()
 
-  @doc "The promise under the card list's title."
-  @callback cards_promise() :: String.t()
-
-  @doc "The card list's search answer when it has no figures of its own."
+  @doc "What the card list holds: under its title, and its search answer without figures."
   @callback cards_answer() :: String.t()
 
   @doc "The card list's title."
@@ -136,13 +133,6 @@ defmodule TcgCheapWeb.RegionText do
   def social_promise, do: country().social_promise()
   def products_promise, do: country().products_promise()
   # Without singles shops the card list has only Cardmarket's prices.
-  def cards_promise,
-    do:
-      if(singles?(),
-        do: country().cards_promise(),
-        else: gettext("Angielskie karty Pokémon TCG z ceną z Cardmarket.")
-      )
-
   def cards_answer,
     do:
       if(singles?(),

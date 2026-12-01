@@ -795,7 +795,7 @@ msgstr ""
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:328
 #, elixir-autogen, elixir-format
-msgid "Tyle co w ostatnich %{days} dniach"
+msgid "Podobnie jak w ostatnich %{days} dniach"
 msgstr ""
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:420
@@ -1118,7 +1118,7 @@ msgstr ""
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:376
 #, elixir-autogen, elixir-format
-msgid "Dobra cena: do %{price}, bo w ostatnich %{days} dniach bywało taniej."
+msgid "Dobra cena: do %{price}, czyli wyraźnie poniżej zwykłej ceny z ostatnich %{days} dni."
 msgstr ""
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:245

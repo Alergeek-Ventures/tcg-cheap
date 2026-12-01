@@ -155,11 +155,6 @@ msgstr "Preços sem portes. Do estrangeiro: com envio para a Hungria."
 msgid "Ceny kart Pokémon TCG na Węgrzech"
 msgstr "Preços das cartas Pokémon TCG na Hungria"
 
-#: lib/tcg_cheap/countries/hungary.ex:94
-#, elixir-autogen, elixir-format
-msgid "Najtańsze karty Pokémon TCG w sklepach wysyłających na Węgry."
-msgstr "As cartas Pokémon TCG mais baratas em lojas que enviam para a Hungria."
-
 #: lib/tcg_cheap/countries/hungary.ex:153
 #, elixir-autogen, elixir-format
 msgid "z wysyłką na Węgry"

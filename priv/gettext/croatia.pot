@@ -156,11 +156,6 @@ msgstr ""
 msgid "Ceny kart Pokémon TCG w Chorwacji"
 msgstr ""
 
-#: lib/tcg_cheap/countries/croatia.ex:97
-#, elixir-autogen, elixir-format
-msgid "Najtańsze karty Pokémon TCG w sklepach wysyłających do Chorwacji."
-msgstr ""
-
 #: lib/tcg_cheap/countries/croatia.ex:156
 #, elixir-autogen, elixir-format
 msgid "z wysyłką do Chorwacji"

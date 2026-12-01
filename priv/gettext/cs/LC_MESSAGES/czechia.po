@@ -139,11 +139,6 @@ msgstr "Není v českých obchodech"
 msgid "Ceny kart Pokémon TCG w Czechach"
 msgstr "Ceny karet Pokémon TCG v Česku"
 
-#: lib/tcg_cheap/countries/czechia.ex:93
-#, elixir-autogen, elixir-format
-msgid "Najtańsze karty Pokémon TCG w sklepach wysyłających do Czech."
-msgstr "Nejlevnější karty Pokémon TCG v obchodech s dopravou do Česka."
-
 #: lib/tcg_cheap/countries/czechia.ex:152
 #, elixir-autogen, elixir-format
 msgid "z wysyłką do Czech"

@@ -1564,6 +1564,7 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
 .guide-world .home-deal-name a::after { content: ""; inset: 0; position: absolute; }
 .guide-world .home-deal:has(.home-deal-name a:focus-visible) { outline: 3px solid var(--orange); outline-offset: 2px; }
 .guide-world .home-deal-name a:focus-visible { outline: none; }
+.guide-world .home-deal-meta { color: var(--muted); font-size: .8rem; line-height: 1.4; }
 .guide-world .home-deal-price { align-items: baseline; display: flex; flex-wrap: wrap; gap: .5rem; }
 .guide-world .home-deal-price strong { font: 700 1.7rem/1 "Barlow Condensed", sans-serif; }
 .guide-world .home-deal-percent { background: var(--rise); color: var(--paper); font: 700 .95rem/1 "Barlow Condensed", sans-serif; padding: .2rem .35rem; }

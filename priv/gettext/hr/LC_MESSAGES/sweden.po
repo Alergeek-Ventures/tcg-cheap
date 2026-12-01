@@ -146,11 +146,6 @@ msgstr "Nema u švedskim trgovinama"
 msgid "Ceny kart Pokémon TCG w Szwecji"
 msgstr "Cijene Pokémon TCG karata u Švedskoj"
 
-#: lib/tcg_cheap/countries/sweden.ex:103
-#, elixir-autogen, elixir-format
-msgid "Najtańsze karty Pokémon TCG w szwedzkich sklepach i w sklepach wysyłających do Szwecji."
-msgstr "Najjeftinije Pokémon TCG karte u švedskim trgovinama i u trgovinama koje dostavljaju u Švedsku."
-
 #: lib/tcg_cheap/countries/sweden.ex:167
 #, elixir-autogen, elixir-format
 msgid "z wysyłką do Szwecji"
