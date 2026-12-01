@@ -18,7 +18,7 @@ defmodule TcgCheap.Sealed.CacheWarmup do
   use Task, restart: :temporary
 
   alias TcgCheap.Cards
-  alias TcgCheap.Sealed.{BoosterGuide, Cache, Deals, Expansions, Market, Shops}
+  alias TcgCheap.Sealed.{BoosterGuide, Cache, Deals, Expansions, Market, Shops, Stock}
 
   require Logger
 
@@ -131,7 +131,13 @@ defmodule TcgCheap.Sealed.CacheWarmup do
           Shops.singles?(market),
           do: fn -> Cards.SinglesBanner.market(market) end
 
-    shared ++ banners
+    # Every product page reads each region's stock for its alternates.
+    stock =
+      for market <- Market.all(),
+          market != Market.poland(),
+          do: fn -> Stock.in_stock_ids(market, DateTime.utc_now()) end
+
+    shared ++ banners ++ stock
   end
 
   defp read(fun) do

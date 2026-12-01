@@ -10,22 +10,16 @@ defmodule TcgCheap.Sealed.Stock do
 
   @doc """
   The products some shop of the market has in stock now at a compared price
-  (one that counts in its verdicts), as the market's lists order them.
+  (one that counts in its verdicts), as the market's lists order them. A
+  pre-order is not in stock.
+
+  This is the one rule behind where a product is indexed outside Poland: its
+  page's robots meta and alternates (`TcgCheapWeb.SEO.Product`) and the
+  region's sitemap (`TcgCheapWeb.CrawlController`) both read this set, so
+  they name the same products.
   """
   @spec in_stock_ids(Market.t(), DateTime.t()) :: MapSet.t(Ecto.UUID.t())
   def in_stock_ids(%Market{} = market, %DateTime{}), do: market_stock(market).in_stock
-
-  @doc "Whether some shop of the market has the product in stock now at a compared price."
-  @spec in_stock?(Ecto.UUID.t(), Market.t(), DateTime.t()) :: boolean()
-  def in_stock?(product_id, %Market{} = market, %DateTime{} = now) do
-    now
-    |> Sealed.current_offers([product_id],
-      select: [:product_id, :price, :shop_price, :currency, :market_prices, :in_stock]
-    )
-    |> Enum.filter(& &1.in_stock)
-    |> Market.compared(market, DateTime.to_date(now))
-    |> Enum.any?()
-  end
 
   @doc """
   The filter for products in stock in the market: the stored availability
