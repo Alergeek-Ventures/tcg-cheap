@@ -87,12 +87,11 @@ defmodule TcgCheapWeb.SEO.Product do
         do: %{offer | price: price}
   end
 
+  # The set the region's sitemap lists (`Stock.in_stock_ids/2`), not the page's
+  # own offers: a page and its sitemap entry then never disagree.
   defp indexed?(%Region{} = region, page) do
-    cond do
-      Region.poland?(region) -> true
-      region.market == page.market -> in_stock_compared(page) != []
-      true -> Stock.in_stock?(page.product.id, region.market, DateTime.utc_now())
-    end
+    Region.poland?(region) or
+      MapSet.member?(Stock.in_stock_ids(region.market, DateTime.utc_now()), page.product.id)
   end
 
   # The expansion's list sits between all products and the product.

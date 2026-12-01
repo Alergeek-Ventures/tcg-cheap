@@ -32,10 +32,28 @@ defmodule TcgCheapWeb.CrawlController do
 
   # The bodies are a whole-site read that changes with the nightly fetches and
   # crawlers request them often, so they are shared like the other whole-site reads.
+  # A body lists the products its region has in stock (`Stock.in_stock_ids/2`),
+  # which the product pages read too: it is read again, at most once a minute,
+  # when that set has changed, instead of naming products their pages no longer index.
   def region_sitemap(%{assigns: %{sitemap_region: code}} = conn, _params) do
+    %{bodies: bodies} =
+      Cache.fetch_covering(
+        :sitemap_bodies,
+        &sitemap_bodies/0,
+        &(&1.stock == regional_stock(DateTime.utc_now())),
+        :timer.minutes(1)
+      )
+
     conn
     |> put_resp_content_type("application/xml")
-    |> send_resp(200, :sitemap_bodies |> Cache.fetch(&sitemap_bodies/0) |> Map.fetch!(code))
+    |> send_resp(200, Map.fetch!(bodies, code))
+  end
+
+  # The products each region outside Poland has in stock, by region code.
+  defp regional_stock(now) do
+    for region <- Region.all(), not Region.poland?(region), into: %{} do
+      {region.code, Stock.in_stock_ids(region.market, now)}
+    end
   end
 
   defp encode_sitemap(root, entries) do
@@ -46,10 +64,10 @@ defmodule TcgCheapWeb.CrawlController do
     )
   end
 
-  # Each region's sitemap body, by region code.
+  # Each region's sitemap body, by region code, with the regional stock they list.
   defp sitemap_bodies do
     %{expansions: expansions, products: products, cards: cards} = listed_pages()
-    now = DateTime.utc_now()
+    stock = regional_stock(DateTime.utc_now())
 
     # A product page changes when its lowest price does. Card pages get no
     # date: the only daily card price we keep, the Cardmarket trend, moves a
@@ -62,26 +80,30 @@ defmodule TcgCheapWeb.CrawlController do
     # tells search engines to look again.
     today = Date.utc_today()
 
-    Map.new(Region.all(), fn region ->
-      products =
-        if Region.poland?(region),
-          do: Enum.map(products, &{&1, product_dates[&1.id]}),
-          else: regional_products(region, now)
+    bodies =
+      Map.new(Region.all(), fn region ->
+        products =
+          if Region.poland?(region),
+            do: Enum.map(products, &{&1, product_dates[&1.id]}),
+            else: regional_products(stock[region.code])
 
-      # Another region's set pages still follow the cards its shops have.
-      {expansions, cards} =
-        if Region.poland?(region),
-          do: {regional_expansions(expansions, cards), cards},
-          else: {regional_expansions(expansions, regional_cards(region)), []}
+        # Another region's set pages still follow the cards its shops have.
+        {expansions, cards} =
+          if Region.poland?(region),
+            do: {regional_expansions(expansions, cards), cards},
+            else: {regional_expansions(expansions, regional_cards(region)), []}
 
-      entries =
-        for {location, lastmod} <- region_locations(region, expansions, products, cards, today) do
-          lastmod = lastmod && {"lastmod", [], [Date.to_iso8601(lastmod)]}
-          {"url", [], [{"loc", [], [location]} | List.wrap(lastmod)]}
-        end
+        entries =
+          for {location, lastmod} <-
+                region_locations(region, expansions, products, cards, today) do
+            lastmod = lastmod && {"lastmod", [], [Date.to_iso8601(lastmod)]}
+            {"url", [], [{"loc", [], [location]} | List.wrap(lastmod)]}
+          end
 
-      {region.code, encode_sitemap("urlset", entries)}
-    end)
+        {region.code, encode_sitemap("urlset", entries)}
+      end)
+
+    %{bodies: bodies, stock: stock}
   end
 
   defp region_locations(region, expansions, products, cards, today) do
@@ -117,10 +139,8 @@ defmodule TcgCheapWeb.CrawlController do
     |> Enum.sort()
   end
 
-  defp regional_products(region, now) do
-    ids = region.market |> Stock.in_stock_ids(now) |> MapSet.to_list()
-
-    [query: [filter: [id: [in: ids]], select: [:slug], sort: [:slug]]]
+  defp regional_products(in_stock) do
+    [query: [filter: [id: [in: MapSet.to_list(in_stock)]], select: [:slug], sort: [:slug]]]
     |> Sealed.list_products!()
     |> Enum.map(&{&1, nil})
   end
