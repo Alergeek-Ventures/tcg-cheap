@@ -104,9 +104,9 @@ defmodule Mix.Tasks.Dev.Up do
     if status != 0, do: Mix.raise("mix setup failed:\n#{output}")
   end
 
-  defp start_server(session, branch, env) do
+  defp start_server(project, branch, env) do
     if System.find_executable("tmux") do
-      start_tmux_server(session, env)
+      start_tmux_server(project, env)
     else
       {output, status} =
         System.cmd(
@@ -131,33 +131,28 @@ defmodule Mix.Tasks.Dev.Up do
     end
   end
 
-  defp start_tmux_server(session, env) do
-    {_output, status} = System.cmd("tmux", ["has-session", "-t", session], stderr_to_stdout: true)
+  # Phoenix runs on a tmux server of its own, on a socket named after the
+  # project. A session takes its server's environment and directory, and the
+  # default server belongs to whichever project started it first: its
+  # MIX_ARCHIVES can point into another project's worktree, since removed, and
+  # then `mix phx.server` stops at the prompt to install Hex. A server started
+  # here has this shell's environment and this worktree as its directory.
+  defp start_tmux_server(project, env) do
+    System.cmd("tmux", ["-L", project, "kill-server"], stderr_to_stdout: true)
 
-    if status == 0,
-      do: System.cmd("tmux", ["kill-session", "-t", session], stderr_to_stdout: true)
-
-    create_tmux_session(session, env)
-  end
-
-  defp create_tmux_session(session, env) do
     tmux_env = Enum.flat_map(runtime_env(env), fn {key, value} -> ["-e", "#{key}=#{value}"] end)
 
-    # The tmux server is shared by every worktree and keeps the directory it
-    # was started in. Once that worktree is removed, a new session starts in a
-    # directory that no longer exists, even with `-c` (tmux 3.8), so the
-    # command changes into this worktree itself.
     {_output, status} =
       System.cmd(
         "tmux",
-        ["new-session", "-d", "-s", session] ++
-          tmux_env ++
-          ["sh", "-c", ~S(cd "$1" && exec mix phx.server), "sh", File.cwd!()],
+        ["-L", project, "new-session", "-d", "-s", project] ++
+          tmux_env ++ ["mix", "phx.server"],
         stderr_to_stdout: true
       )
 
-    if status != 0, do: Mix.raise("unable to start tmux session #{session}")
-    Mix.shell().info("Started Phoenix tmux session #{session}")
+    if status != 0, do: Mix.raise("unable to start tmux session #{project}")
+
+    Mix.shell().info("Started Phoenix in tmux: tmux -L #{project} attach")
   end
 
   # A new worktree compiles everything before Phoenix answers, which on a
