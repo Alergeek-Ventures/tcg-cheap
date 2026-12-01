@@ -1758,3 +1758,31 @@ msgstr "nasumična karta iz seta Champion Road"
 #. contents item
 msgid "plansza do gry dla dwóch graczy"
 msgstr "ploča za igru za dva igrača"
+
+#. contents item
+msgid "losowa karta z dodatku Fates Collide"
+msgstr "nasumična karta iz seta Fates Collide"
+
+#. contents item
+msgid "losowa karta z dodatku Primordial Arts - Overgrow (w tym 5 holo)"
+msgstr "nasumična karta iz seta Primordial Arts - Overgrow (od toga 5 holo)"
+
+#. contents item
+msgid "losowa karta z dodatku Primordial Arts - Torrent (w tym 5 holo)"
+msgstr "nasumična karta iz seta Primordial Arts - Torrent (od toga 5 holo)"
+
+#. contents item
+msgid "losowa karta z dodatku Final Flame Dance (w tym 2 holo)"
+msgstr "nasumična karta iz seta Final Flame Dance (od toga 2 holo)"
+
+#. contents item
+msgid "losowa karta z dodatku Bonus Round (w tym 6 holo)"
+msgstr "nasumična karta iz seta Bonus Round (od toga 6 holo)"
+
+#. contents item
+msgid "Booster Box z dodatku Twilight Masquerade"
+msgstr "Twilight Masquerade Booster Box"
+
+#. contents item
+msgid "Mini Tin z dodatku Crown Zenith"
+msgstr "Crown Zenith Mini Tin"

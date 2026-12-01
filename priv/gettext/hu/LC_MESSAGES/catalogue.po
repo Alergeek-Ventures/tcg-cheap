@@ -1758,3 +1758,31 @@ msgstr "véletlenszerű kártya a Champion Road szettből"
 #. contents item
 msgid "plansza do gry dla dwóch graczy"
 msgstr "kétszemélyes játéktábla"
+
+#. contents item
+msgid "losowa karta z dodatku Fates Collide"
+msgstr "véletlenszerű kártya a Fates Collide szettből"
+
+#. contents item
+msgid "losowa karta z dodatku Primordial Arts - Overgrow (w tym 5 holo)"
+msgstr "véletlenszerű kártya a Primordial Arts - Overgrow szettből (köztük 5 holo)"
+
+#. contents item
+msgid "losowa karta z dodatku Primordial Arts - Torrent (w tym 5 holo)"
+msgstr "véletlenszerű kártya a Primordial Arts - Torrent szettből (köztük 5 holo)"
+
+#. contents item
+msgid "losowa karta z dodatku Final Flame Dance (w tym 2 holo)"
+msgstr "véletlenszerű kártya a Final Flame Dance szettből (köztük 2 holo)"
+
+#. contents item
+msgid "losowa karta z dodatku Bonus Round (w tym 6 holo)"
+msgstr "véletlenszerű kártya a Bonus Round szettből (köztük 6 holo)"
+
+#. contents item
+msgid "Booster Box z dodatku Twilight Masquerade"
+msgstr "Twilight Masquerade Booster Box"
+
+#. contents item
+msgid "Mini Tin z dodatku Crown Zenith"
+msgstr "Crown Zenith Mini Tin"
