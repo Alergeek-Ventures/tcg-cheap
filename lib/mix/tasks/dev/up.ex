@@ -142,17 +142,29 @@ defmodule Mix.Tasks.Dev.Up do
 
     tmux_env = Enum.flat_map(runtime_env(env), fn {key, value} -> ["-e", "#{key}=#{value}"] end)
 
-    {_output, status} =
-      System.cmd(
-        "tmux",
-        ["-L", project, "new-session", "-d", "-s", project] ++
-          tmux_env ++ ["mix", "phx.server"],
-        stderr_to_stdout: true
-      )
+    args =
+      ["-L", project, "new-session", "-d", "-s", project] ++ tmux_env ++ ["mix", "phx.server"]
 
-    if status != 0, do: Mix.raise("unable to start tmux session #{project}")
+    new_tmux_session(project, args, 50)
 
     Mix.shell().info("Started Phoenix in tmux: tmux -L #{project} attach")
+  end
+
+  # `kill-server` returns before the server it stops has exited: until then a
+  # new session is refused as a duplicate or dies with that server, so the
+  # session is asked for again, 100 ms apart.
+  defp new_tmux_session(project, args, attempts) do
+    case System.cmd("tmux", args, stderr_to_stdout: true) do
+      {_output, 0} ->
+        :ok
+
+      {_output, _status} when attempts > 1 ->
+        Process.sleep(100)
+        new_tmux_session(project, args, attempts - 1)
+
+      {output, _status} ->
+        Mix.raise("unable to start tmux session #{project}:\n#{output}")
+    end
   end
 
   # A new worktree compiles everything before Phoenix answers, which on a
