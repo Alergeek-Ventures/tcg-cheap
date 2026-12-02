@@ -23,8 +23,9 @@ defmodule TcgCheap.Sealed.ShopFeed.SkyShop do
   niedostępny" and "Oczekuje na dostawę" products are not. Links and images are made absolute on the shop's host;
   the tile's thumbnail (`<name>_[<id>]_320.jpg`) is swapped for the largest
   size Sky-Shop renders, `_1200` (the original when it is smaller).
-  While the shop shows its closed notice (`.skyshop-alert-shop-close`), no
-  product is in stock or a pre-order: its orders are not taken.
+  While the shop shows its closed notice (`.skyshop-alert-shop-close` that is
+  not an age declaration), no product is in stock or a pre-order: its orders
+  are not taken.
   Listings carry no EAN. See `TcgCheap.Sealed.ShopFeed` for the shared limits.
   """
 
@@ -36,8 +37,10 @@ defmodule TcgCheap.Sealed.ShopFeed.SkyShop do
 
   @tiles ".products_lists_pages_products_presentation figure.product-tile, " <>
            ".product-tiles-wrapper figure.product-tile"
-  # The notice a closed shop ("Sklep zamknięty") puts over every page.
-  @closed ".skyshop-alert-shop-close"
+  # The notice a closed shop ("Sklep zamknięty") puts over every page. An open
+  # shop's age declaration ("Warunkowy dostęp do sklepu") carries the same
+  # class beside its own.
+  @closed ".skyshop-alert-shop-close:not(.skyshop-alert-conditional-access)"
   @preorder ["Preorder", "Przedsprzedaż"]
   @unavailable ["Produkt niedostępny", "Oczekuje na dostawę"]
   @thumbnail ~r/(_%5B[0-9]+%5D)_[0-9]{2,4}(\.[a-z]+)\z/
