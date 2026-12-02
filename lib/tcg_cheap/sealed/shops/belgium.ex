@@ -41,6 +41,7 @@ defmodule TcgCheap.Sealed.Shops.Belgium do
       sealed_categories: ["strategie"],
       product_path: @product,
       excluded_title_phrases: [
+        "accessory pouch",
         "acrylic",
         "acryl",
         "gescheurde seal",

@@ -23,6 +23,8 @@ defmodule TcgCheap.Sealed.ShopFeed.SkyShop do
   niedostępny" and "Oczekuje na dostawę" products are not. Links and images are made absolute on the shop's host;
   the tile's thumbnail (`<name>_[<id>]_320.jpg`) is swapped for the largest
   size Sky-Shop renders, `_1200` (the original when it is smaller).
+  While the shop shows its closed notice (`.skyshop-alert-shop-close`), no
+  product is in stock or a pre-order: its orders are not taken.
   Listings carry no EAN. See `TcgCheap.Sealed.ShopFeed` for the shared limits.
   """
 
@@ -34,6 +36,8 @@ defmodule TcgCheap.Sealed.ShopFeed.SkyShop do
 
   @tiles ".products_lists_pages_products_presentation figure.product-tile, " <>
            ".product-tiles-wrapper figure.product-tile"
+  # The notice a closed shop ("Sklep zamknięty") puts over every page.
+  @closed ".skyshop-alert-shop-close"
   @preorder ["Preorder", "Przedsprzedaż"]
   @unavailable ["Produkt niedostępny", "Oczekuje na dostawę"]
   @thumbnail ~r/(_%5B[0-9]+%5D)_[0-9]{2,4}(\.[a-z]+)\z/
@@ -57,7 +61,10 @@ defmodule TcgCheap.Sealed.ShopFeed.SkyShop do
     with {:ok, number, last} <- pagination(document),
          {:ok, total} <- total(document),
          [_ | _] = tiles <- Floki.find(document, @tiles) do
-      {:ok, %{number: number, last: last, total: total, products: Enum.map(tiles, &tile/1)}}
+      closed? = Floki.find(document, @closed) != []
+
+      {:ok,
+       %{number: number, last: last, total: total, products: Enum.map(tiles, &tile(&1, closed?))}}
     else
       _ -> {:error, :unrecognised_listing}
     end
@@ -98,7 +105,7 @@ defmodule TcgCheap.Sealed.ShopFeed.SkyShop do
     end
   end
 
-  defp tile(tile) do
+  defp tile(tile, closed?) do
     link = tile |> Floki.find("a.product-name, .product-name a") |> List.first()
 
     %{
@@ -115,9 +122,9 @@ defmodule TcgCheap.Sealed.ShopFeed.SkyShop do
             "data-price"
           )
         ),
-      in_stock: in_stock(tile),
+      in_stock: not closed? and in_stock(tile),
       preorder:
-        not String.contains?(Floki.text(tile), @unavailable) and preorder?(tile) and
+        not closed? and not String.contains?(Floki.text(tile), @unavailable) and preorder?(tile) and
           Floki.find(tile, "[data-cy=addToCartButton]") != []
     }
   end
