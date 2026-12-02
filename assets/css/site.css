@@ -970,7 +970,7 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
 /* The bot page, for shop owners. One object with an ink shadow, the booster sheet beside the
    title; the numbers and the bot's identity are flat paper, the opt-out a dashed clip; orange
    only on what a shop owner clicks. */
-.guide-world .bot-page > :not(.guide-back) { max-inline-size: 46rem; }
+.guide-world .bot-page > :not(.guide-back, .site-search) { max-inline-size: 46rem; }
 .guide-world .bot-intro { align-items: center; display: grid; gap: 1.25rem 1.5rem; grid-template-areas: "art title" "lead lead" "numbers numbers"; grid-template-columns: min(30%, 7rem) minmax(0, 1fr); }
 .guide-world .bot-intro-art { aspect-ratio: 63 / 88; background: var(--paper); box-shadow: .35rem .35rem 0 var(--ink); display: grid; grid-area: art; padding: 8% 6%; rotate: -2deg; }
 .guide-world .bot-intro-art img { block-size: 100%; display: block; inline-size: 100%; min-block-size: 0; object-fit: contain; }
@@ -1080,7 +1080,6 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
 @media (hover: hover) and (pointer: fine) { .guide-world .expensive-article a:not([class]):hover { color: var(--orange); } }
 
 .guide-world .expensive-intro { display: grid; gap: .75rem; text-align: center; }
-.guide-world .expensive-intro .guide-back { justify-self: center; }
 .guide-world .expensive-kicker { color: var(--muted); font-size: .8125rem; margin: 0; }
 .guide-world .expensive-intro h1 { font-size: clamp(2.75rem, 7vw, 4.5rem); line-height: .92; }
 .guide-world .expensive-lead { font-size: clamp(1.0625rem, 2vw, 1.1875rem); line-height: 1.6; margin: .5rem 0 0; text-align: start; text-wrap: pretty; }
@@ -1506,25 +1505,28 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
 .guide-world .home-intro h1 { font-size: clamp(2.25rem, 1.6rem + 3vw, 3.5rem); line-height: 1; }
 .guide-world .home-intro #guide-promise { margin: 0; text-wrap: balance; }
 
-.guide-world .site-search { background: var(--bench-light); border: 1px solid var(--ink); box-shadow: .375rem .375rem 0 var(--ink); display: flex; flex-wrap: wrap; inline-size: min(100%, 44rem); }
+/* The page's full width on every page, and as tall as the lists' own search, with the query and the
+   tabs where the lists have theirs, so the bar does not move from page to page. */
+.guide-world .site-search { background: var(--bench-light); border: 1px solid var(--ink); box-shadow: .375rem .375rem 0 var(--ink); display: flex; flex-wrap: wrap; inline-size: 100%; }
 /* The search and its results follow the intro closely, though they are the page's own children. */
-.guide-world .home-main > .site-search { justify-self: center; margin-block-start: calc(1.5rem - var(--home-gap)); }
+.guide-world .home-main > .site-search { margin-block-start: calc(1.5rem - var(--home-gap)); }
 /* Above every other page's own content, where the home page has it under its title. */
 .guide-world .guide-main > .site-search { margin-block-end: 1.5rem; }
-/* The articles are centred, so the bar is too. */
-.guide-world .expensive-cards > .site-search { margin-inline: auto; }
+/* An article opens with its kicker, so it stands as far from the bar as its sections from each other. */
+.guide-world .expensive-cards > .site-search { margin-block-end: clamp(2rem, 1.5rem + 2vw, 3rem); }
 .guide-world .site-search:has(input[type="search"]:focus-visible) { outline: 3px solid var(--orange); outline-offset: -3px; }
-.guide-world .site-search-field { align-items: center; display: flex; flex: 1 1 16rem; gap: .5rem; min-block-size: 3.5rem; padding-inline: .75rem; }
+.guide-world .site-search-field { align-items: center; display: flex; flex: 1 1 16rem; gap: .75rem; min-block-size: calc(var(--guide-search-size) - 2px); padding-inline: 1.25rem .75rem; }
 .guide-world .site-search-icon { block-size: 1.5rem; color: var(--muted); flex: none; inline-size: 1.5rem; }
-.guide-world .site-search input[type="search"] { appearance: none; background: transparent; border: 0; color: var(--ink); flex: 1; font: 700 clamp(1.2rem, 1rem + 1vw, 1.5rem)/1.25 "Barlow Condensed", sans-serif; min-inline-size: 0; padding: 0; }
+.guide-world .site-search input[type="search"] { appearance: none; background: transparent; border: 0; color: var(--ink); flex: 1; font: 700 1.5rem/1.25 "Barlow Condensed", sans-serif; min-inline-size: 0; padding: 0; }
 .guide-world .site-search input[type="search"]::placeholder { color: var(--muted); opacity: 1; }
 .guide-world .site-search input[type="search"]:focus-visible { outline: none; }
 /* Everything is searched unless one kind is chosen: a segmented switch, the chosen one inked. */
-.guide-world .site-search-scope { border: 0; border-inline-start: 1px solid var(--rule); display: grid; flex: 1 0 auto; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; min-inline-size: min(100%, 18rem); padding: 0; }
+.guide-world .site-search-scope { border: 0; border-inline-start: 1px solid var(--rule); display: grid; flex: none; grid-template-columns: repeat(3, 7.5rem); margin: 0; min-inline-size: 0; padding: 0; }
 .guide-world .site-search-scope label { cursor: pointer; display: grid; position: relative; }
 .guide-world .site-search-scope label + label { border-inline-start: 1px solid var(--rule); }
 .guide-world .site-search-scope input { appearance: none; inset: 0; margin: 0; position: absolute; }
-.guide-world .site-search-scope span { align-items: center; display: flex; font: 700 clamp(1rem, .9rem + .4vw, 1.15rem)/1 "Barlow Condensed", sans-serif; justify-content: center; min-block-size: 3.5rem; padding-inline: .75rem; }
+.guide-world .site-search-scope span { align-items: center; display: flex; font: 700 clamp(1rem, .9rem + .5vw, 1.2rem)/1 "Barlow Condensed", sans-serif; justify-content: center; min-block-size: calc(var(--guide-search-size) - 2px); padding-inline: .75rem; }
+@media (max-width: 63.99rem) { .guide-world .site-search-scope { grid-template-columns: repeat(3, min(7rem, 24vw)); } .guide-world .site-search-scope span { padding-inline: .5rem; } }
 .guide-world .site-search-scope input:checked + span { background: var(--ink); color: var(--paper); }
 .guide-world .site-search-scope input:focus-visible + span { outline: 3px solid var(--orange); outline-offset: -3px; }
 .guide-world .site-search-scope label:active span { background: color-mix(in oklch, var(--ink) 12%, var(--bench-light)); }
@@ -1534,12 +1536,15 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
    the query stays; scrolling back up brings it back, and so does reaching a choice from the keyboard. */
 @media (max-width: 47.99rem) {
   .guide-world .site-search { border-inline: 0; box-shadow: 0 calc(-1 * var(--guide-search-gap)) 0 var(--bench), 0 var(--guide-search-gap) 0 var(--bench); inline-size: calc(100% + 2rem); inset-block-start: calc(var(--guide-header-size) + var(--guide-search-gap)); margin-inline: -1rem; position: sticky; z-index: 2; }
-  .guide-world .site-search-scope { border-block-start: 1px solid var(--rule); border-inline-start: 0; flex-basis: 100%; max-block-size: 3.5rem; overflow: clip; }
+  .guide-world .site-search-field { padding-inline: 1rem .5rem; }
+  .guide-world .site-search input[type="search"] { font-size: clamp(1.125rem, 5vw, 1.25rem); }
+  .guide-world .site-search-scope { border-block-start: 1px solid var(--rule); border-inline-start: 0; flex-basis: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); max-block-size: var(--guide-tabs-size); overflow: clip; }
+  .guide-world .site-search-scope span { min-block-size: calc(var(--guide-tabs-size) - 1px); }
   .guide-world .site-search[data-stuck]:not(:has(.site-search-scope :focus-visible)) .site-search-scope { border-block-start-color: transparent; max-block-size: 0; }
   @media (prefers-reduced-motion: no-preference) { .guide-world .site-search-scope { transition: max-block-size .2s ease-out, border-color .2s ease-out; } }
 }
 
-/* The results take the page's width, as the lists do: the search above stays narrow to read as one field. */
+/* The results take the page's width, as the lists and the search above do. */
 .guide-world .home-results { display: grid; gap: 1.5rem; margin-block-start: calc(2rem - var(--home-gap)); }
 .guide-world .home-results-head, .guide-world .home-section-head { align-items: baseline; border-block-end: 1px solid var(--rule); display: flex; flex-wrap: wrap; gap: .25rem 1rem; justify-content: space-between; margin-block-end: .5rem; padding-block-end: .5rem; }
 .guide-world .home-results-head h2 { font-size: 1.5rem; line-height: 1; }

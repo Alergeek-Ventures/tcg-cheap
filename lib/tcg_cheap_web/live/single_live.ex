@@ -21,7 +21,6 @@ defmodule TcgCheapWeb.SingleLive do
     Region,
     RegionText,
     SEO,
-    SiteSearch,
     VisitorLocation
   }
 
@@ -249,7 +248,6 @@ defmodule TcgCheapWeb.SingleLive do
           class="guide-main product-page single-page"
           data-guide-url={@current_path}
         >
-          <SiteSearch.search_bar form={@site_search} />
           <.link
             id="single-back"
             data-guide-back
