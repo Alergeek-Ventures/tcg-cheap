@@ -57,7 +57,8 @@ defmodule TcgCheap.Sealed.Matcher do
   pre-order matches like any other (`preorder_title?/1` marks the offer). Otherwise a known
   EAN (`TcgCheap.Sealed.known_eans/0`) wins over the title, unless the title matches another
   product and contradicts the EAN's one (`contradicts?/4`): shops sell single boosters under
-  their display's EAN and one Pokémon's tin under its sibling's.
+  their display's EAN (a title saying "Booster" does not name the box, case, display or bundle
+  of the EAN's product) and one Pokémon's tin under its sibling's.
   """
 
   alias TcgCheap.CompiledRegex
@@ -307,6 +308,10 @@ defmodule TcgCheap.Sealed.Matcher do
   # puts it beside too must not match a product that names the Pokémon without
   # it (`form_fits?/2`). Not "v": "sv1V" is a set code.
   @forms MapSet.new(~w(mega ex vmax vstar gx))
+
+  # Kind words that tell a set's products of one family apart ("Booster", "Booster
+  # Box", "Booster Box Case", "Booster Bundle"): `contradicts?/4`.
+  @sizes MapSet.new(~w(box case display bundle))
 
   # Kind words a title may leave out of its set's only product of that kind.
   @omissible MapSet.new(~w(blister collection))
@@ -945,9 +950,10 @@ defmodule TcgCheap.Sealed.Matcher do
   # The title contradicts the EAN's product when that product does not fit the
   # title's kind or language words or its pack count, or when the product the
   # title matches has a word the title names and the EAN's product lacks
-  # (another Pokémon, set or edition). A title that only leaves words out, such
-  # as "30th Celebration Booster (CHI)" for the Simplified Chinese booster,
-  # does not contradict it.
+  # (another Pokémon, set or edition), or when the EAN's product names a size
+  # the title leaves out (`names_unstated_size?/2`). A title that otherwise only
+  # leaves words out, such as "30th Celebration Booster (CHI)" for the
+  # Simplified Chinese booster, does not contradict it.
   defp contradicts?(offer_set, ean_entry, title_entry, packs?) do
     qualifiers = MapSet.intersection(offer_set, @qualifiers)
 
@@ -955,11 +961,18 @@ defmodule TcgCheap.Sealed.Matcher do
       ean_entry.tokens |> MapSet.union(ean_entry.meets) |> MapSet.union(ean_entry.code_tokens)
 
     not kind_fits?(ean_entry, qualifiers, packs?) or
+      names_unstated_size?(ean_entry, offer_set) or
       title_entry.tokens
       |> MapSet.intersection(offer_set)
       |> MapSet.difference(ean_words)
       |> Enum.any?()
   end
+
+  # The EAN's product names a size ("box", "case", "display", "bundle") the title
+  # does not: a single booster sold under its Booster Box's barcode says
+  # "Booster", and a Booster Box is no case or bundle of the same set.
+  defp names_unstated_size?(ean_entry, offer_set),
+    do: not MapSet.disjoint?(MapSet.difference(ean_entry.tokens, offer_set), @sizes)
 
   # The title's kind and language words fit the product: it names or meets
   # every qualifier, and a title counting packs is not a single one.
