@@ -572,6 +572,14 @@ defmodule TcgCheap.Sealed.Shops.Czechia do
       source: WooCommerce,
       category: "136,114,116,115,113,118,208",
       product_path: ~r|\A/product/[a-z0-9]+(?:-[a-z0-9]+)*/\z|,
+      # Its boxes come in variants named for their condition ("Běžný stav" =
+      # normal, "Normální", beside a dented or scratched one), and the Store
+      # API gives the product one variant's price and stock; the booster
+      # packs vary by artwork and are read. "Art Set" is four boosters, one of
+      # each artwork, sold as one product; no title uses a Czech word for a
+      # multi-pack ("sada", "balení").
+      normal_variant_terms: ["Běžný stav", "Normální"],
+      excluded_title_phrases: ["art set"],
       currency: "CZK",
       country: "CZ",
       max_pages: 4,

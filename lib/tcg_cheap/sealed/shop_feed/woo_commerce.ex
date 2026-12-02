@@ -39,7 +39,7 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerce do
   # can be many times longer than its stock. The array form is the one the
   # Store API documents.
   @in_stock [{"stock_status[]", "instock"}]
-  @fields "id,name,permalink,prices,categories,images,sku,is_purchasable,is_in_stock,is_on_backorder,add_to_cart"
+  @fields "id,name,permalink,prices,categories,attributes,images,sku,is_purchasable,is_in_stock,is_on_backorder,add_to_cart"
 
   @impl true
   def fetch(%Shop{} = shop, req_options) do
@@ -87,9 +87,10 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerce do
     fetch_pages(shop, query, req_options, 1, nil, [])
   end
 
-  defp fetch_pages(_shop, _query, _req_options, page, total, acc)
-       when is_integer(total) and page > total,
-       do: {:ok, acc |> Enum.reverse() |> List.flatten()}
+  defp fetch_pages(_shop, _query, _req_options, page, {pages, items}, acc) when page > pages do
+    products = acc |> Enum.reverse() |> List.flatten()
+    if length(products) == items, do: {:ok, products}, else: {:error, :incomplete_listing}
+  end
 
   defp fetch_pages(shop, query, req_options, page, total, acc) do
     with {:ok, products, page_total} <- request(shop, query, req_options, page),
@@ -98,7 +99,7 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerce do
     end
   end
 
-  defp check_total(max_pages, _total, page_total) when page_total > max_pages,
+  defp check_total(max_pages, _total, {pages, _items}) when pages > max_pages,
     do: {:error, :too_many_pages}
 
   defp check_total(_max_pages, nil, _page_total), do: :ok
@@ -181,12 +182,17 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerce do
 
   defp put_original(product, _originals), do: product
 
-  # An empty category (no single in stock) has no pages at all.
+  # The page count (an empty category, with no single in stock, has no pages
+  # at all) and the number of products the category holds (`X-WP-Total`),
+  # which the pages together must reach: valid JSON that lost a product fails
+  # the fetch.
   defp total_pages(response, products) do
     with [value | _] <- Req.Response.get_header(response, "x-wp-totalpages"),
          {pages, ""} when pages >= 1 or (pages == 0 and products == []) <-
-           Integer.parse(String.trim(value)) do
-      {:ok, pages}
+           Integer.parse(String.trim(value)),
+         [count | _] <- Req.Response.get_header(response, "x-wp-total"),
+         {items, ""} when items >= 0 <- Integer.parse(String.trim(count)) do
+      {:ok, {pages, items}}
     else
       _ -> {:error, :malformed_pagination}
     end
@@ -196,6 +202,7 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerce do
     with {:ok, title} <- ShopFeed.title(product["name"]),
          true <- sealed?(shop, product["categories"], title) || :ignore,
          true <- not excluded_slug?(shop, product["permalink"]) || :ignore,
+         true <- not normal_variant?(shop, product["attributes"]) || :ignore,
          {:ok, offer} <- offer(shop, product, title, :sealed) do
       {:ok, [offer]}
     else
@@ -214,6 +221,25 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerce do
   end
 
   defp normalize(_shop, _product), do: :invalid
+
+  # A variable product's Store API price and stock are those of one variant,
+  # not necessarily the undamaged one (Pokélio: "Běžný stav" beside variants
+  # named for a dent or a scratch); the shop's `normal_variant_terms` name
+  # that variant, and such a product is not read.
+  defp normal_variant?(%Shop{normal_variant_terms: nil}, _attributes), do: false
+
+  defp normal_variant?(%Shop{normal_variant_terms: terms}, attributes)
+       when is_list(attributes) do
+    Enum.any?(attributes, fn
+      %{"terms" => names} when is_list(names) ->
+        Enum.any?(names, &(is_map(&1) and &1["name"] in terms))
+
+      _ ->
+        false
+    end)
+  end
+
+  defp normal_variant?(_shop, _attributes), do: false
 
   # A shop marks a damaged item in its URL alone ("-small-damage"), as a
   # Shopify shop's handle is read.
