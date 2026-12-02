@@ -24,6 +24,74 @@ defmodule TcgCheap.Sealed.Shops.Belgium do
       shipping_from: nil,
       free_shipping_from: nil,
       pickup_city: nil
+    },
+    # Its Pokémon category also lists the shop's own brand of acrylic cases,
+    # sleeves and toploaders (filed under "sleeves"; the products themselves
+    # are under "strategie", where titles such as "Boosterbox (36 packs)" or
+    # "Elite Trainer Miraidon" carry no sealed word), and boxes with a torn
+    # seal or a dent.
+    # https://www.queenofgames.be/algemene-voorwaarden/ (2026-12-02): in
+    # Belgium 5.50 € to a pick-up point, free to one from 100 €.
+    %Shop{
+      key: "queenofgames",
+      name: "Queen of Games",
+      host: "www.queenofgames.be",
+      source: WooCommerce,
+      category: "1926",
+      sealed_categories: ["strategie"],
+      product_path: @product,
+      excluded_title_phrases: [
+        "acrylic",
+        "acryl",
+        "gescheurde seal",
+        "scheurtje",
+        "deukje"
+      ],
+      currency: "EUR",
+      country: "BE",
+      max_pages: 4,
+      shipping_from: Decimal.new("5.50"),
+      free_shipping_from: Decimal.new("100"),
+      pickup_city: nil
+    },
+    # https://maximus.be/algemene-voorwaarden/ (2026-12-02): "De
+    # verzendingskosten komen op 9 euro binnen België en op 13 euro naar
+    # Nederland."; it names no free delivery. Its category of accessories is
+    # not read; a box sold with an acrylic case, a loose seal, a dent or
+    # damage is not the plain product.
+    %Shop{
+      key: "maximus",
+      name: "Maximus",
+      host: "maximus.be",
+      source: WooCommerce,
+      category: "153",
+      sealed_categories: [
+        "booster-boxen",
+        "elite-trainer-boxen",
+        "promoboxen",
+        "blisters",
+        "decks",
+        "tins"
+      ],
+      product_path: @product,
+      # "schade" marks damaged boxes; "Figures Holiday Calendar" is a calendar
+      # of figures, not cards; the "japanese" in the URL slug of a Precious
+      # Collector Box whose title does not name its edition.
+      excluded_title_phrases: [
+        "acryl",
+        "losse seal",
+        "gedeukt",
+        "schade",
+        "scheur in seal",
+        "figures holiday calendar",
+        "japanese"
+      ],
+      currency: "EUR",
+      country: "BE",
+      max_pages: 4,
+      shipping_from: Decimal.new("9"),
+      free_shipping_from: nil,
+      pickup_city: nil
     }
   ]
 
