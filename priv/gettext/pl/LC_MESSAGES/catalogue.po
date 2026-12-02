@@ -1786,3 +1786,39 @@ msgstr ""
 #. contents item
 msgid "Mini Tin z dodatku Crown Zenith"
 msgstr ""
+
+#. contents item
+msgid "losowa karta z dodatku Aura Seeker"
+msgstr ""
+
+#. contents item
+msgid "losowa karta z dodatku Time Gazer"
+msgstr ""
+
+#. contents item
+msgid "losowa karta z dodatku Fairy Rise"
+msgstr ""
+
+#. contents item
+msgid "losowa karta z dodatku Dark Order"
+msgstr ""
+
+#. contents item
+msgid "losowa karta z dodatku Dragon Majesty"
+msgstr ""
+
+#. contents item
+msgid "losowa karta z dodatku Blade Awakening (w tym 6 holo)"
+msgstr ""
+
+#. contents item
+msgid "Booster Box z dodatku Destined Rivals"
+msgstr ""
+
+#. contents item
+msgid "Booster Box z dodatku Evolving Skies"
+msgstr ""
+
+#. contents item
+msgid "Build & Battle Box z dodatku Destined Rivals"
+msgstr ""

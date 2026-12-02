@@ -1786,3 +1786,39 @@ msgstr "Twilight Masquerade Booster Box"
 #. contents item
 msgid "Mini Tin z dodatku Crown Zenith"
 msgstr "Crown Zenith Mini Tin"
+
+#. contents item
+msgid "losowa karta z dodatku Aura Seeker"
+msgstr "willekeurige kaart uit Aura Seeker"
+
+#. contents item
+msgid "losowa karta z dodatku Time Gazer"
+msgstr "willekeurige kaart uit Time Gazer"
+
+#. contents item
+msgid "losowa karta z dodatku Fairy Rise"
+msgstr "willekeurige kaart uit Fairy Rise"
+
+#. contents item
+msgid "losowa karta z dodatku Dark Order"
+msgstr "willekeurige kaart uit Dark Order"
+
+#. contents item
+msgid "losowa karta z dodatku Dragon Majesty"
+msgstr "willekeurige kaart uit Dragon Majesty"
+
+#. contents item
+msgid "losowa karta z dodatku Blade Awakening (w tym 6 holo)"
+msgstr "willekeurige kaart uit Blade Awakening (waaronder 6 holo's)"
+
+#. contents item
+msgid "Booster Box z dodatku Destined Rivals"
+msgstr "Destined Rivals Booster Box"
+
+#. contents item
+msgid "Booster Box z dodatku Evolving Skies"
+msgstr "Evolving Skies Booster Box"
+
+#. contents item
+msgid "Build & Battle Box z dodatku Destined Rivals"
+msgstr "Destined Rivals Build & Battle Box"
