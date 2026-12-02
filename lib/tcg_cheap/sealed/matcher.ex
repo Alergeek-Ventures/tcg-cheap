@@ -37,7 +37,7 @@ defmodule TcgCheap.Sealed.Matcher do
   Booster Bundle, a "Half"/"Halve Booster Box" the 18-booster box, "USA" the
   "(US Version)", "PC Elite Trainer Box" the Pokémon Center one, a Japanese set
   code ("sv11b") the Japanese edition, "30th Celebrations", "30th Anniversary
-  Celebration" and "30-lecie" the 2026 set "30th Celebration" (its "30th" is a
+  Celebration", "30-lecie" and "30. rocznica" the 2026 set "30th Celebration" (its "30th" is a
   qualifier, so the 2021 "Celebrations" never answers for it and a plain
   "Celebrations" title never reaches it), "Collection Box" a collection or a box
   and "XY", "Diamond & Pearl" and "<series> Base Set" a series' own products.
@@ -127,9 +127,13 @@ defmodule TcgCheap.Sealed.Matcher do
     # The product names are split the same way ("30th" is "30 th").
     {"30 obletnica", "30 th celebration"},
     # Shops write the 2026 set "30th Celebration" as "30th Celebrations", "30th
-    # Anniversary Celebration(s)" or "30-lecie"; "30th" is then a qualifier
+    # Anniversary Celebration(s)", "30-lecie" or "30. rocznica"; "30th" is then a qualifier
     # (`@qualifiers`), so the 2021 "Celebrations" never answers for it.
     {"30 lecie", "30 th"},
+    {"30 lecia", "30 th"},
+    {"30 rocznica", "30 th"},
+    {"30 rocznicy", "30 th"},
+    {"30 rocznice", "30 th"},
     {"30 th anniversary celebrations", "30 th celebration"},
     {"30 th anniversary celebration", "30 th celebration"},
     {"30 th celebrations", "30 th celebration"},
