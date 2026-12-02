@@ -126,8 +126,8 @@ defmodule TcgCheap.Sealed.Matcher do
     {"30 th anniversary celebrations", "30 th celebration"},
     {"30 th anniversary celebration", "30 th celebration"},
     {"30 th celebrations", "30 th celebration"},
-    # "[30thC]" is the Simplified Chinese set's code.
-    {"30 thc", "30th"},
+    # "[30thC]" is the Simplified Chinese set's code: it names that edition too.
+    {"30 thc", "30th chinese"},
     {"30 th", "30th"},
     {"zbirka plakatov", "poster collection"},
     {"bojni krov", "battle deck"},
