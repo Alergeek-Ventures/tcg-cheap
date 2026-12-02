@@ -231,7 +231,7 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerce do
   defp normal_variant?(%Shop{normal_variant_terms: terms}, attributes)
        when is_list(attributes) do
     Enum.any?(attributes, fn
-      %{"terms" => names} when is_list(names) ->
+      %{"has_variations" => true, "terms" => names} when is_list(names) ->
         Enum.any?(names, &(is_map(&1) and &1["name"] in terms))
 
       _ ->
