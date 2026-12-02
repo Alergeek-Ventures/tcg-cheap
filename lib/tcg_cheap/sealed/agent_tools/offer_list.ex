@@ -1,14 +1,15 @@
 defmodule TcgCheap.Sealed.AgentTools.OfferList do
   @moduledoc """
-  One page of current unmatched offers, current automatically matched offers
-  or manual decisions (`list:` option), filtered by shop, title and product.
+  One page of current unmatched offers, current automatically matched offers,
+  current held offers or manual decisions (`list:` option), filtered by shop,
+  title and product.
   """
 
   use Ash.Resource.Actions.Implementation
 
   alias TcgCheap.Sealed
   alias TcgCheap.Sealed.AgentTools.Json
-  alias TcgCheap.Sealed.{Matcher, Shops}
+  alias TcgCheap.Sealed.{Matcher, Plausibility, Shops}
 
   @impl true
   def run(input, opts, _context) do
@@ -25,7 +26,12 @@ defmodule TcgCheap.Sealed.AgentTools.OfferList do
   end
 
   defp offers(:unmatched, now),
-    do: now |> Sealed.current_offers() |> Enum.reject(&(&1.product_id || &1.manual?))
+    do:
+      now
+      |> Sealed.current_offers()
+      |> Enum.reject(&(&1.product_id || &1.held_product_id || &1.manual?))
+
+  defp offers(:held, now), do: now |> Sealed.current_offers() |> Enum.filter(& &1.held_product_id)
 
   defp offers(:matched, now),
     do: now |> Sealed.current_offers() |> Enum.filter(&(&1.product_id && not &1.manual?))
@@ -34,7 +40,8 @@ defmodule TcgCheap.Sealed.AgentTools.OfferList do
 
   defp wanted?(offer, args) do
     (is_nil(args[:shop]) or offer.shop == args.shop) and
-      (is_nil(args[:product_id]) or offer.product_id == args.product_id) and
+      (is_nil(args[:product_id]) or
+         args.product_id in [offer.product_id, offer.held_product_id]) and
       (is_nil(args[:title]) or
          String.contains?(Matcher.normalize(offer.title), Matcher.normalize(args.title)))
   end
@@ -69,6 +76,23 @@ defmodule TcgCheap.Sealed.AgentTools.OfferList do
   defp page(:matched, offers, args, _now) do
     slice = offers |> Enum.slice(args.offset, args.limit) |> Ash.load!(:product, domain: Sealed)
     paged(offers, slice, args, &Json.offer/1)
+  end
+
+  # Each with the product it is held from and the reference price it was
+  # judged against (nil once fewer than 3 other shops of its country have the
+  # product).
+  defp page(:held, offers, args, now) do
+    current = Sealed.current_offers(now)
+
+    slice =
+      offers |> Enum.slice(args.offset, args.limit) |> Ash.load!(:held_product, domain: Sealed)
+
+    paged(offers, slice, args, fn offer ->
+      Map.merge(Json.offer(offer), %{
+        held_product: Json.product(offer.held_product),
+        reference_price: Plausibility.reference(current, offer.held_product_id, offer.shop)
+      })
+    end)
   end
 
   defp page(:manual, offers, args, now) do

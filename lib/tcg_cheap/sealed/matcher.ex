@@ -614,9 +614,54 @@ defmodule TcgCheap.Sealed.Matcher do
   def indexes(products, eans, editions),
     do: Map.new(Enum.uniq(editions), &{&1, index(products, eans, &1)})
 
-  @doc "Matches an offer (`:title`, optional `:ean`) against an index."
+  # The edition tokens `tokens/1` makes of a title.
+  @title_editions MapSet.new(~w(jp jpcode korean chinese sch tch thai indonesian german french
+                       italian spanish portuguese english))
+
+  # The editions a photo's file name may add: shops name a photo after what it
+  # shows ("30th-celebration-chn-booster.png") even when the title forgets to
+  # say it. Not European languages nor English: a photo of those is often
+  # borrowed from the publisher's English page.
+  @photo_editions MapSet.new(~w(jp korean chinese sch tch thai indonesian))
+
+  @doc """
+  The edition words a title gains from its offer's photo: the Asian editions
+  its file name names, read as a title is (`tokens/1`: "chn", "japonski",
+  "kinai"…), when the title states no edition itself; else none. Only the
+  file name's words of letters count: one mixing digits and letters is an id
+  ("71cN8wQkJpL"), whose pieces would read as a "cn".
+  """
+  @spec photo_editions(map()) :: [String.t()]
+  def photo_editions(%{title: title} = offer) do
+    with url when is_binary(url) <- Map.get(offer, :image_url),
+         false <- Enum.any?(tokens(title), &MapSet.member?(@title_editions, &1)),
+         name = (URI.parse(url).path || "") |> URI.decode() |> Path.basename() |> Path.rootname(),
+         true <- String.valid?(name) do
+      name
+      |> String.split(CompiledRegex.get(fn -> ~r/[^\p{L}\p{N}]+/u end), trim: true)
+      |> Enum.filter(&String.match?(&1, CompiledRegex.get(fn -> ~r/\A\p{L}+\z/u end)))
+      |> Enum.join(" ")
+      |> tokens()
+      |> Enum.filter(&MapSet.member?(@photo_editions, &1))
+      |> Enum.uniq()
+    else
+      _ -> []
+    end
+  end
+
+  # The title as matching reads it: with the photo's edition words.
+  defp matched_title(offer) do
+    case photo_editions(offer) do
+      [] -> offer.title
+      words -> Enum.join([offer.title | words], " ")
+    end
+  end
+
+  @doc "Matches an offer (`:title`, optional `:ean` and `:image_url`) against an index."
   @spec match(map(), t()) :: result()
   def match(%{title: title} = offer, %__MODULE__{} = index) when is_binary(title) do
+    title = matched_title(offer)
+
     case exclusion(normalize(title)) do
       nil ->
         packs? = Regex.match?(packs_regex(), title)
@@ -708,6 +753,8 @@ defmodule TcgCheap.Sealed.Matcher do
   without changing it. Returns
 
     * `:result` – exactly what `match/2` returns;
+    * `:photo_editions` – the edition words the title gains from the offer's
+      photo (`photo_editions/1`), read with the title below;
     * `:normalized` – the normalized title;
     * `:exclusion` – the exclusion phrase or rule that rejects the title, or nil;
     * `:ean_product_id` – the product identified by the known EAN, or nil
@@ -739,6 +786,7 @@ defmodule TcgCheap.Sealed.Matcher do
   """
   @spec explain(map(), t(), pos_integer()) :: map()
   def explain(%{title: title} = offer, %__MODULE__{} = index, limit \\ 5) when is_binary(title) do
+    title = matched_title(offer)
     packs? = Regex.match?(packs_regex(), title)
     offer_tokens = offer_tokens(title, index.sets, packs?)
     offer_set = MapSet.new(offer_tokens)
@@ -785,6 +833,7 @@ defmodule TcgCheap.Sealed.Matcher do
 
     %{
       result: match(offer, index),
+      photo_editions: photo_editions(offer),
       normalized: normalized,
       exclusion: exclusion(normalized),
       ean_product_id: Map.get(index.eans, Map.get(offer, :ean) || ""),

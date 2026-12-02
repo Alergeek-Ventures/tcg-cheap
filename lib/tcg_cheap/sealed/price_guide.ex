@@ -250,7 +250,9 @@ defmodule TcgCheap.Sealed.PriceGuide do
     end
   end
 
-  defp median(prices) do
+  @doc "The median of a non-empty list of prices."
+  @spec median([Decimal.t(), ...]) :: Decimal.t()
+  def median(prices) do
     sorted = Enum.sort(prices, Decimal)
     count = length(sorted)
     middle = div(count, 2)

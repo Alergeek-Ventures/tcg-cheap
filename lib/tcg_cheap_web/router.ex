@@ -38,7 +38,9 @@ defmodule TcgCheapWeb.Router do
      catalogue product (accessory, bundle, other game), exclude_offer. When unsure, leave it:
      a wrong match poisons the price history.
   4. list_matched_offers: audit automatic matches; fix a wrong one with assign_offer or exclude_offer.
-  5. list_manual_decisions and clear_manual_decision: review or undo manual decisions.
+  5. list_held_offers: automatic matches far cheaper than other shops, held out of prices. Check
+     the shop's page and photo for the edition, then assign_offer or exclude_offer.
+  6. list_manual_decisions and clear_manual_decision: review or undo manual decisions.
   Daily English singles workflow: check shop_status singles counts, list_unmatched_card_offers
   (filter shop/reason/set), explain_card_match, then search_cards. assign_card_offer fixes an exact
   identity; exclude_card_offer rejects a non-card. Never assign non-English cards to English ones.
@@ -174,6 +176,7 @@ defmodule TcgCheapWeb.Router do
         :shop_status,
         :list_unmatched_offers,
         :list_matched_offers,
+        :list_held_offers,
         :list_manual_decisions,
         :search_products,
         :get_product,

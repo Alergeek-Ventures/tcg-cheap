@@ -22,6 +22,7 @@ defmodule TcgCheap.Sealed do
     )
 
     tool(:list_matched_offers, AgentTools, :matched_offers, annotations: [read_only_hint: true])
+    tool(:list_held_offers, AgentTools, :held_offers, annotations: [read_only_hint: true])
 
     tool(:list_manual_decisions, AgentTools, :manual_decisions,
       annotations: [read_only_hint: true]
@@ -184,6 +185,7 @@ defmodule TcgCheap.Sealed do
 
     resource TcgCheap.Sealed.Offer do
       define :match_offer, action: :match, args: [:product_id]
+      define :hold_offer, action: :hold, args: [:held_product_id]
       define :assign_offer_manually, action: :assign_manually, args: [:product_id]
       define :exclude_offer_manually, action: :exclude_manually
       define :clear_manual_offer, action: :clear_manual

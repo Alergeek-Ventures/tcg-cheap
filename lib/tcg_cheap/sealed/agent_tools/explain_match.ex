@@ -26,12 +26,15 @@ defmodule TcgCheap.Sealed.AgentTools.ExplainMatch do
     case {args[:offer_id], args[:title]} do
       {id, nil} when is_binary(id) ->
         case Sealed.get_offer(id, load: [:product]) do
-          {:ok, offer} -> {:ok, %{title: offer.title, ean: offer.ean}, offer}
-          _ -> invalid(:offer_id, "no offer with this id")
+          {:ok, offer} ->
+            {:ok, %{title: offer.title, ean: offer.ean, image_url: offer.image_url}, offer}
+
+          _ ->
+            invalid(:offer_id, "no offer with this id")
         end
 
       {nil, title} when is_binary(title) ->
-        {:ok, %{title: title, ean: Ean.normalize(args[:ean])}, nil}
+        {:ok, %{title: title, ean: Ean.normalize(args[:ean]), image_url: args[:image_url]}, nil}
 
       _ ->
         invalid(:title, "give either offer_id or title")
@@ -52,6 +55,7 @@ defmodule TcgCheap.Sealed.AgentTools.ExplainMatch do
       ean: subject.ean,
       result: result,
       matched_product: matched && product.(matched),
+      photo_editions: explanation.photo_editions,
       summary: summary(explanation, offer, products),
       normalized: explanation.normalized,
       exclusion: explanation.exclusion,
@@ -119,6 +123,10 @@ defmodule TcgCheap.Sealed.AgentTools.ExplainMatch do
 
   defp manual_note(%{manual?: true}),
     do: " This offer has a manual decision, which automatic matching never changes."
+
+  defp manual_note(%{held_product_id: id}) when id != nil,
+    do:
+      " The offer is held out of prices, far cheaper than the other shops of its country (list_held_offers)."
 
   defp manual_note(_offer), do: ""
 

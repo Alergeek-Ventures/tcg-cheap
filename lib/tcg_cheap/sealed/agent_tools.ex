@@ -24,11 +24,15 @@ defmodule TcgCheap.Sealed.AgentTools do
     SuggestedPrices
   }
 
-  alias TcgCheap.Sealed.{Market, Shops}
+  alias TcgCheap.Sealed.{Market, Plausibility, Shops}
 
   @shops Enum.join(Shops.keys(), ", ")
   @current "An offer is current while it was in its shop's latest fetch and that fetch is at most 3 days old."
   @recomputes "Manual decisions are never overwritten by automatic matching. Prices, availability and today's daily prices are recomputed in the same transaction, which can take a few seconds."
+  @held_below_percent Plausibility.min_ratio()
+                      |> Decimal.mult(100)
+                      |> Decimal.normalize()
+                      |> Decimal.to_integer()
 
   actions do
     action :shop_status, {:array, :map} do
@@ -46,7 +50,7 @@ defmodule TcgCheap.Sealed.AgentTools do
     action :unmatched_offers, :map do
       description """
       Current offers matched to no catalogue product and without a manual decision, sorted by shop
-      and title. Each offer has `matcher`: `unmatched` (no product name fits the title),
+      and title; held offers are listed by list_held_offers instead. Each offer has `matcher`: `unmatched` (no product name fits the title),
       `ambiguous` (two equally specific products fit) or `excluded` with the `reason`
       (preorder, bundle of many, damaged, accessory, …; excluded offers are only listed with
       `include_excluded`). `matched` there means the catalogue changed since the last fetch and
@@ -104,6 +108,40 @@ defmodule TcgCheap.Sealed.AgentTools do
         description: "Offers to skip, for the next page."
 
       run {OfferList, list: :matched}
+    end
+
+    action :held_offers, :map do
+      description """
+      Current offers automatic matching assigned to a product but held out of every price: in
+      stock under #{@held_below_percent}% of `reference_price`, the median of the
+      lowest in-stock prices of the other shops of its country (in PLN without delivery, at least
+      3 other shops). Such
+      an offer is usually another edition (Chinese, Japanese, Korean) or another product, which
+      the shop's photo (`image_url`) and page often show when the title does not. Each has its
+      `held_product`. Check the page and photo, then assign_offer when it is that product (the
+      offer counts again) or exclude_offer, or assign_offer to the right product. Undecided, it
+      stays held until its price is plausible again. Sorted by shop and title; returns `total`,
+      `limit`, `offset` and `offers`. #{@current}
+      """
+
+      argument :shop, :string, description: "Only offers of this shop key (#{@shops})."
+
+      argument :title, :string,
+        description: "Only offers whose title contains this text (case and accents ignored)."
+
+      argument :product_id, :uuid, description: "Only offers held from this product."
+
+      argument :limit, :integer,
+        default: 50,
+        constraints: [min: 1, max: 200],
+        description: "Page size, 50 by default."
+
+      argument :offset, :integer,
+        default: 0,
+        constraints: [min: 0],
+        description: "Offers to skip, for the next page."
+
+      run {OfferList, list: :held}
     end
 
     action :manual_decisions, :map do
@@ -184,12 +222,16 @@ defmodule TcgCheap.Sealed.AgentTools do
       product does not fit the title's qualifiers or pack count, or the matched product has a word
       the title names and the EAN's product lacks ("Booster pack" with a Booster Box's EAN is the
       booster, "Mega Charizard X ex Tin" with the Mega Clefable ex Tin's EAN is the Charizard
-      tin); excluded titles never match. It changes nothing.
+      tin); a title stating no edition gains the Asian edition its photo's file name names
+      ("…-chn-booster.png", `photo_editions`); excluded titles never match. It changes nothing.
       """
 
       argument :offer_id, :uuid, description: "A stored offer to explain."
       argument :title, :string, description: "A raw offer title to explain instead of an offer."
       argument :ean, :string, description: "The EAN that goes with `title`, if any."
+
+      argument :image_url, :string,
+        description: "The shop's photo URL that goes with `title`, if any."
 
       argument :shop, :string,
         description:

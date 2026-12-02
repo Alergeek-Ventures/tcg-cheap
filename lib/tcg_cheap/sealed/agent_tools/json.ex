@@ -27,8 +27,10 @@ defmodule TcgCheap.Sealed.AgentTools.Json do
       preorder: offer.preorder,
       ean: offer.ean,
       url: offer.url,
+      image_url: offer.image_url,
       manual: offer.manual?,
       product_id: offer.product_id,
+      held_product_id: offer.held_product_id,
       last_seen_at: offer.last_seen_at
     }
     |> put_product(offer.product)

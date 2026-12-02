@@ -5,7 +5,8 @@ defmodule TcgCheap.Sealed.Refresh do
   their own lock, so they never hold up sealed price recomputations.
 
   The sealed transaction upserts every sealed offer seen and `recompute/2`s: the
-  offers just read are re-matched (manual assignments are kept), today's lowest
+  offers just read are re-matched (manual assignments are kept), automatic
+  matches priced implausibly low are held out of prices (`Plausibility`), today's lowest
   shop price is recorded per product, and each product's availability, lowest
   price (or, with nothing in stock, lowest pre-order price) and image are
   refreshed. A failed fetch writes nothing; a shop listing no products at all
@@ -29,6 +30,7 @@ defmodule TcgCheap.Sealed.Refresh do
     MarketDailyPrice,
     Matcher,
     Offer,
+    Plausibility,
     Shop,
     ShopFetch,
     Shops
@@ -316,6 +318,8 @@ defmodule TcgCheap.Sealed.Refresh do
       |> Sealed.current_offers(:all,
         select: [
           :product_id,
+          :held_product_id,
+          :manual?,
           :price,
           :shop_price,
           :currency,
@@ -325,6 +329,7 @@ defmodule TcgCheap.Sealed.Refresh do
           :image_url
         ]
       )
+      |> hold_implausible()
       |> Enum.filter(& &1.product_id)
 
     # A shop abroad counts at its price with delivery to Poland; one with an
@@ -402,7 +407,9 @@ defmodule TcgCheap.Sealed.Refresh do
   defp rematch_offers(products, rematch) do
     offers =
       Sealed.list_offers!(
-        query: [select: [:title, :ean, :manual?, :product_id, :shop]] ++ rematch_filter(rematch)
+        query:
+          [select: [:title, :ean, :image_url, :manual?, :product_id, :held_product_id, :shop]] ++
+            rematch_filter(rematch)
       )
 
     # A shop selling one edition only matches against that edition's products.
@@ -410,13 +417,36 @@ defmodule TcgCheap.Sealed.Refresh do
       Matcher.indexes(products, Sealed.known_eans(), Enum.map(offers, &Shops.edition(&1.shop)))
 
     # An offer that no longer matches (nil) is unmatched again: a wrong match
-    # poisons the price history more than a missing one.
+    # poisons the price history more than a missing one. A held offer still
+    # matching its product stays held; `hold_implausible/1` judges it again.
     for %Offer{manual?: false} = offer <- offers,
         id <- [Matcher.product_id(offer, Map.fetch!(indexes, Shops.edition(offer.shop)))],
-        id != offer.product_id do
+        id != (offer.product_id || offer.held_product_id) do
       # Nothing subscribes to offer notifications; drop them inside the transaction.
       Sealed.match_offer!(offer, id, return_notifications?: true)
     end
+  end
+
+  # Holds the automatic matches `Plausibility` finds implausibly cheap and
+  # shows again the held ones it finds plausible; returns the current offers
+  # as they now stand.
+  defp hold_implausible(offers) do
+    verdicts = Plausibility.judge(offers)
+
+    Enum.map(offers, fn offer ->
+      case {Map.get(verdicts, offer.id), offer} do
+        {:implausible, %Offer{product_id: id}} when id != nil ->
+          Sealed.hold_offer!(offer, id, return_notifications?: true)
+          %{offer | product_id: nil, held_product_id: id}
+
+        {:plausible, %Offer{held_product_id: id}} when id != nil ->
+          Sealed.match_offer!(offer, id, return_notifications?: true)
+          %{offer | product_id: id, held_product_id: nil}
+
+        _unchanged ->
+          offer
+      end
+    end)
   end
 
   # `upsert_offers/3` stamps every offer a fetch read with that fetch's time.
