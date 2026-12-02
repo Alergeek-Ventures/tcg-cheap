@@ -129,11 +129,20 @@ defmodule TcgCheap.Sealed.ShopFeed.Jumpseller do
 
   # Each theme marks a sold-out tile with its own label: "Esgotado" (sold out)
   # in a `.product-out-of-stock` node, a status label of the product block, or
-  # the image label of the slide entry.
+  # the image label of the slide entry. Roriz Lair's product blocks label a
+  # product it cannot sell "Não Disponível" (not available) instead.
+  @sold_out_labels ["esgotado", "não disponível"]
+
   defp sold_out?(node) do
     node
     |> Floki.find(@stock_labels)
-    |> Enum.any?(&(&1 |> HtmlListing.text() |> to_string() |> String.downcase() == "esgotado"))
+    |> Enum.any?(fn label ->
+      label
+      |> HtmlListing.text()
+      |> to_string()
+      |> String.downcase()
+      |> Kernel.in(@sold_out_labels)
+    end)
   end
 
   defp price_node(node) do

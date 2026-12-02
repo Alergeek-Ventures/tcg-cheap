@@ -248,7 +248,16 @@ defmodule TcgCheap.Sealed.ShopFeed.PrestaShop do
     end
   end
 
-  defp product_url(shop, url) do
+  # A product with combinations links to its default one with a fragment
+  # ("…#/74-pack_pokemon-mew"); the page is the same without it.
+  defp product_url(shop, url) when is_binary(url) do
+    [page | _fragment] = String.split(url, "#", parts: 2)
+    product_page(shop, page)
+  end
+
+  defp product_url(_shop, _url), do: :error
+
+  defp product_page(shop, url) do
     with {:ok, uri} <- ShopFeed.https_url(url, [shop.host]),
          true <- is_nil(uri.query),
          do: {:ok, url},
