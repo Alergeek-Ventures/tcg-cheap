@@ -35,7 +35,10 @@ defmodule TcgCheap.Sealed.Matcher do
   reads those forms: a Dutch "Booster Bundel" or a bare "<set> Bundle" is the
   Booster Bundle, a "Half"/"Halve Booster Box" the 18-booster box, "USA" the
   "(US Version)", "PC Elite Trainer Box" the Pokémon Center one, a Japanese set
-  code ("sv11b") the Japanese edition, "Collection Box" a collection or a box
+  code ("sv11b") the Japanese edition, "30th Celebrations", "30th Anniversary
+  Celebration" and "30-lecie" the 2026 set "30th Celebration" (its "30th" is a
+  qualifier, so the 2021 "Celebrations" never answers for it and a plain
+  "Celebrations" title never reaches it), "Collection Box" a collection or a box
   and "XY", "Diamond & Pearl" and "<series> Base Set" a series' own products.
 
   A title that sets "mega", "ex", "vmax", "vstar" or "gx" beside a Pokémon some
@@ -115,6 +118,16 @@ defmodule TcgCheap.Sealed.Matcher do
     {"mega evolutions", "mega evolution"},
     # The product names are split the same way ("30th" is "30 th").
     {"30 obletnica", "30 th celebration"},
+    # Shops write the 2026 set "30th Celebration" as "30th Celebrations", "30th
+    # Anniversary Celebration(s)" or "30-lecie"; "30th" is then a qualifier
+    # (`@qualifiers`), so the 2021 "Celebrations" never answers for it.
+    {"30 lecie", "30 th"},
+    {"30 th anniversary celebrations", "30 th celebration"},
+    {"30 th anniversary celebration", "30 th celebration"},
+    {"30 th celebrations", "30 th celebration"},
+    # "[30thC]" is the Simplified Chinese set's code.
+    {"30 thc", "30th"},
+    {"30 th", "30th"},
     {"zbirka plakatov", "poster collection"},
     {"bojni krov", "battle deck"},
     {"slim pack", "slim"},
@@ -286,7 +299,7 @@ defmodule TcgCheap.Sealed.Matcher do
                    checklane blister pack sleeved jumbo build battle prerelease deck league figure poster
                    binder pin sticker tech ultra super special illustration deluxe toolkit chest kit stadium
                    enhanced surprise pouch portfolio starter gift calendar slim jp korean chinese sch tch thai
-                   indonesian german french italian spanish portuguese)
+                   indonesian german french italian spanish portuguese 30th)
               )
 
   # Words that make a Pokémon another one: "Mega Dragonite ex Tin" is not the
@@ -1108,7 +1121,7 @@ defmodule TcgCheap.Sealed.Matcher do
   # product ("Mini Tin Bundle", "Premium Collection Bundle") is named and
   # nothing is added to it ("Prismatic Evolutions + Terapagos UPC Bundle").
   @bundle_companions MapSet.new(
-                       ~w(bundle display jp korean chinese sch tch thai indonesian german french italian spanish portuguese)
+                       ~w(bundle display jp korean chinese sch tch thai indonesian german french italian spanish portuguese 30th)
                      )
 
   # "Prismatic Evolutions & Terapagos UPC Bundle", "Prismatic Evolutions 12
