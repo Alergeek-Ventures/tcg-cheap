@@ -319,6 +319,14 @@ defmodule TcgCheap.Sealed.Matcher do
   # it (`form_fits?/2`). Not "v": "sv1V" is a set code.
   @forms MapSet.new(~w(mega ex vmax vstar gx))
 
+  # Title words that state an edition or the 2026 anniversary set, which a known
+  # EAN's product must have (`marks_conflict?/2`). Not "jp" and "chinese": the
+  # catalogue lists some Japanese and Chinese sets among the English products,
+  # and shops rightly say so in the title.
+  @marks MapSet.new(
+           ~w(korean thai indonesian german french italian spanish portuguese english 30th)
+         )
+
   # Kind words that tell a set's products of one family apart ("Booster", "Booster
   # Box", "Booster Box Case", "Booster Bundle"): `contradicts?/4`.
   @sizes MapSet.new(~w(box case display bundle))
@@ -642,7 +650,29 @@ defmodule TcgCheap.Sealed.Matcher do
     end
   end
 
-  defp ean_or_title(ean_id, _by_title, _offer_tokens, _index, _packs?), do: {:matched, ean_id}
+  defp ean_or_title(ean_id, {:matched, ean_id} = by_title, _offer_tokens, _index, _packs?),
+    do: by_title
+
+  # Nothing else fits the title, so the EAN stands, unless the title states an
+  # edition or the anniversary set the EAN's product is not (`marks_conflict?/2`).
+  defp ean_or_title(ean_id, by_title, offer_tokens, index, _packs?) do
+    with {:ok, ean_entry} <- Map.fetch(index.by_id, ean_id),
+         true <- marks_conflict?(MapSet.new(offer_tokens), ean_entry) do
+      by_title
+    else
+      _ -> {:matched, ean_id}
+    end
+  end
+
+  # An explicit edition word or "30th" of the title that the product neither
+  # names, meets nor has in its set's name: "Booster Korean" is no English booster, "Celebrations 30th
+  # …" no 2021 product. Missing words are no conflict.
+  defp marks_conflict?(offer_set, entry) do
+    offer_set
+    |> MapSet.intersection(@marks)
+    |> MapSet.difference(MapSet.union(MapSet.union(entry.tokens, entry.meets), entry.set_tokens))
+    |> MapSet.size() > 0
+  end
 
   @doc "The matched product id, or nil."
   @spec product_id(map(), t()) :: term() | nil
