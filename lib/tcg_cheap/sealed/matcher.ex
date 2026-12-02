@@ -12,7 +12,8 @@ defmodule TcgCheap.Sealed.Matcher do
     * every *qualifier* in the title (kind words such as "box", "case",
       "half", "center", "mini", and edition languages) appears in the
       product name — so "Half Booster Box" never matches "Booster Box" and a
-      Japanese offer never matches an English product. A product's language
+      Japanese offer never matches an English product, nor an offer saying
+      "English" (or "angielski", "engelsk"…) a product of another edition. A product's language
       edition answers for its language word ("JP" for a Japanese product whose
       name does not say it), a single booster for "pack" ("Booster Pack") and
       a product also sold in a Jumbo version (Chinese sets) for "slim"; such
@@ -65,12 +66,18 @@ defmodule TcgCheap.Sealed.Matcher do
   alias TcgCheap.Sealed.Editions
 
   @stopwords ~w(pokemon tcg ptcg the and of s a z na i w edycja karty kart karta oryginal oryginalne
-                oryginalny angielski angielska angielskie english en eng wersja nowy nowa prerelease
-                engelsk engelska engelskt forboka forbokning forhandsboka forhandsbokning
-                angol kiadas foliazott elorendeles elorendelheto em ingles inglesa versao engels engelse
-                anglicky anglicka anglicke anglictina jazyk verze
-                karte originalni originalna angleski angleska prednarocilo prednarocila
+                oryginalny en wersja nowy nowa prerelease
+                forboka forbokning forhandsboka forhandsbokning
+                kiadas foliazott elorendeles elorendelheto em versao jazyk verze
+                karte originalni originalna prednarocilo prednarocila
                 paketek paketki paketov)
+
+  # Words for "English" in the shops' languages. An explicit one is the "english"
+  # qualifier, which only an English product meets (`@edition_words`): a title
+  # saying so never reaches a Japanese, Chinese or other edition. A bare "en" is
+  # no edition mark (Dutch and Swedish "and"/"a").
+  @english_words ~w(english eng angielski angielska angielskie engelsk engelska engelskt engels engelse
+                    angol anglicky anglicka anglicke anglictina angleski angleska ingles inglesa)
 
   @plurals %{
     "boosters" => "booster",
@@ -257,6 +264,9 @@ defmodule TcgCheap.Sealed.Matcher do
     {"china", "chinese"},
     {"chiny", "chinese"},
     {"chn", "chinese"},
+    # Bare "CHI" too, but not Chi-Yu.
+    {"chi yu", "chiyu"},
+    {"chi", "chinese"},
     # Like "KR": a bare "CN" marks a Chinese edition ("Booster (CN)").
     {"cn", "chinese"},
     {"indonezyjski", "indonesian"},
@@ -300,7 +310,7 @@ defmodule TcgCheap.Sealed.Matcher do
                    checklane blister pack sleeved jumbo build battle prerelease deck league figure poster
                    binder pin sticker tech ultra super special illustration deluxe toolkit chest kit stadium
                    enhanced surprise pouch portfolio starter gift calendar slim jp korean chinese sch tch thai
-                   indonesian german french italian spanish portuguese 30th)
+                   indonesian german french italian spanish portuguese english 30th)
               )
 
   # Words that make a Pokémon another one: "Mega Dragonite ex Tin" is not the
@@ -320,7 +330,14 @@ defmodule TcgCheap.Sealed.Matcher do
   # (`TcgCheap.Sealed.Editions`), for a single booster, "pack", for a 1-Pack
   # Blister, "checklane" (`checklane/1`) and, for a product sold in a Jumbo
   # version too, "slim" (`meet_slim/1`).
-  @edition_words %{ja: "jp", zh: "chinese", ko: "korean", id: "indonesian", th: "thai"}
+  @edition_words %{
+    en: "english",
+    ja: "jp",
+    zh: "chinese",
+    ko: "korean",
+    id: "indonesian",
+    th: "thai"
+  }
   @kind_words %{booster: "pack"}
 
   # A count of two or more packs, as in "Booster Pack (36 boosterów)", "(36)",
@@ -1134,7 +1151,7 @@ defmodule TcgCheap.Sealed.Matcher do
   # product ("Mini Tin Bundle", "Premium Collection Bundle") is named and
   # nothing is added to it ("Prismatic Evolutions + Terapagos UPC Bundle").
   @bundle_companions MapSet.new(
-                       ~w(bundle display jp korean chinese sch tch thai indonesian german french italian spanish portuguese 30th)
+                       ~w(bundle display jp korean chinese sch tch thai indonesian german french italian spanish portuguese english 30th)
                      )
 
   # "Prismatic Evolutions & Terapagos UPC Bundle", "Prismatic Evolutions 12
@@ -1325,6 +1342,7 @@ defmodule TcgCheap.Sealed.Matcher do
     |> japanese_code()
     |> String.split(" ", trim: true)
     |> Enum.map(&Map.get(@plurals, &1, &1))
+    |> Enum.map(&if(&1 in @english_words, do: "english", else: &1))
     |> Enum.reject(&(&1 in @stopwords))
   end
 
