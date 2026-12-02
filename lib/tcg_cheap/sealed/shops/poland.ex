@@ -1608,8 +1608,10 @@ defmodule TcgCheap.Sealed.Shops.Poland do
     },
     %Shop{
       key: "pokecentrum",
-      name: "PokeCentrum",
-      host: "pokecentrum.pl",
+      # The shop's own notice: "PokeCentrum.pl to teraz DYBO.games!" The old
+      # host refuses HTTPS and redirects plain HTTP to the new one.
+      name: "DYBO.games",
+      host: "dybo.games",
       source: SkyShop,
       feed_path: "/Angielskie-c30",
       max_pages: 4,
@@ -1764,6 +1766,15 @@ defmodule TcgCheap.Sealed.Shops.Poland do
         free_shipping_from: nil,
         currency: "PLN",
         price_currency: "PLN"
+      },
+      # https://pokelio.cz/moznosti-dopravy/ (2026-12-02): "Polsko (Packeta)
+      # výdejní místo – 99 Kč" (169 Kč to an address), converted at the NBP
+      # rate of 2026-12-01 (0.1829 zł per Kč). It states its free delivery for
+      # Czechia only.
+      "pokelio" => %{
+        shipping_from: Decimal.new("18.11"),
+        free_shipping_from: nil,
+        currency: "PLN"
       },
       "pokemagic" => %{
         # €13.95 to Poland, also for an order of €270.

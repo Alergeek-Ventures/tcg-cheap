@@ -561,6 +561,24 @@ defmodule TcgCheap.Sealed.Shops.Czechia do
       free_shipping_from: nil,
       pickup_city: nil
     },
+    # Store API prices are in haléře (9900 = 99 Kč).
+    # https://pokelio.cz/moznosti-dopravy/ (2026-12-02): "Česko ✔ výdejní místo
+    # – 89 Kč ✔ doručení na adresu – 139 Kč"; "Pokud objednáš nad 3000 Kč, máš od
+    # nás dopravu ZDARMA" (its banner: "doprava po ČR ZDARMA").
+    %Shop{
+      key: "pokelio",
+      name: "Pokélio",
+      host: "pokelio.cz",
+      source: WooCommerce,
+      category: "136,114,116,115,113,118,208",
+      product_path: ~r|\A/product/[a-z0-9]+(?:-[a-z0-9]+)*/\z|,
+      currency: "CZK",
+      country: "CZ",
+      max_pages: 4,
+      shipping_from: Decimal.new("89"),
+      free_shipping_from: Decimal.new("3000"),
+      pickup_city: nil
+    },
     # Delivery terms: https://epicdecks.cz/doprava-a-reklamace/ (checked 2026-11-15).
     %Shop{
       key: "epicdecks",
