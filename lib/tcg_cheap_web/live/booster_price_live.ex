@@ -95,14 +95,6 @@ defmodule TcgCheapWeb.BoosterPriceLive do
           <SiteSearch.search_bar form={@site_search} />
           <article class="expensive-article">
             <header class="expensive-intro expensive-column">
-              <.link
-                id="booster-prices-back"
-                data-guide-back
-                navigate={Paths.products()}
-                class="guide-back"
-              >
-                <.fluent_icon name={:arrow_left} />{gettext("Wszystkie produkty")}
-              </.link>
               <p class="expensive-kicker">
                 {gettext("Poradnik · ceny z %{date}", date: Format.date(@page.today))}
               </p>

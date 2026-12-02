@@ -156,9 +156,6 @@ defmodule TcgCheapWeb.ExpensiveCardsLive do
           <SiteSearch.search_bar form={@site_search} />
           <article class="expensive-article">
             <header class="expensive-intro expensive-column">
-              <.link id="expensive-cards-back" navigate={Paths.cards()} class="guide-back">
-                <.fluent_icon name={:arrow_left} />{gettext("Wszystkie karty")}
-              </.link>
               <p class="expensive-kicker">
                 {if(@overview.priced_on,
                   do: gettext("Poradnik · ceny z %{date}", date: Format.date(@overview.priced_on)),

@@ -1,6 +1,7 @@
 defmodule TcgCheapWeb.SiteSearch do
   @moduledoc """
-  The home page's search across products and cards, on every guide page.
+  The home page's search across products and cards, on every guide page but
+  a product's or a card's own page.
 
   The home page searches as the visitor types (`TcgCheapWeb.HomeLive`).
   Elsewhere the bar leads there: Enter opens the home page's results for the
