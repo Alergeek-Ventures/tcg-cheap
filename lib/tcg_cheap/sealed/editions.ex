@@ -32,8 +32,196 @@ defmodule TcgCheap.Sealed.Editions do
     th: "Tajska"
   ]
 
+  # Japanese-only sets TCGdex lists no cards for (so rule 2 cannot link them) and
+  # whose names Cardmarket files in English. Checked on 2026-12-02 against
+  # Bulbapedia's lists of Japanese and English expansions: the name is a Japanese
+  # main set or subset and no English expansion has it. Includes Shiny Star V,
+  # Time Gazer and Aura Seeker (M7, released 2026-11-27).
+  @japanese_sets [
+    3274,
+    3279,
+    3284,
+    3289,
+    3294,
+    3384,
+    3580,
+    3826,
+    3984,
+    3989,
+    3994,
+    3999,
+    4004,
+    4009,
+    4014,
+    4019,
+    4024,
+    4029,
+    4034,
+    4039,
+    4044,
+    4049,
+    4054,
+    4059,
+    4064,
+    4069,
+    4074,
+    4094,
+    4169,
+    4180,
+    4182,
+    4184,
+    4185,
+    4193,
+    4194,
+    4195,
+    4200,
+    4201,
+    4203,
+    4204,
+    4208,
+    4209,
+    4210,
+    4213,
+    4214,
+    4261,
+    4262,
+    4265,
+    4272,
+    4273,
+    4280,
+    4286,
+    4289,
+    4297,
+    4302,
+    4304,
+    4305,
+    4308,
+    4309,
+    4313,
+    4317,
+    4318,
+    4330,
+    4463,
+    4464,
+    4465,
+    4466,
+    4467,
+    4506,
+    4507,
+    4508,
+    4509,
+    4973,
+    5021,
+    5022,
+    5023,
+    5024,
+    5025,
+    5693,
+    5700,
+    5703,
+    5709,
+    5710,
+    5711,
+    5712,
+    5713,
+    5714,
+    5864,
+    5869,
+    5872,
+    5873,
+    5877,
+    6932
+  ]
+
+  # Japanese-only decks, kits and boxes whose Bulbapedia page calls them
+  # Japan-exclusive (or lists no release outside Japan), checked on 2026-12-02,
+  # among them Start Deck 100, Start Deck 100 Battle Collection CoroCiao
+  # Version, the Single Strike and Rapid Strike Premium Trainer Boxes and the
+  # constructed starter decks of the e-Card and ADV eras. Products also released
+  # in Korean or Traditional Chinese stay out: the edition of those is not known.
+  @japanese_sealed_only [
+    3605,
+    3610,
+    3615,
+    3717,
+    3974,
+    4084,
+    4099,
+    4104,
+    4109,
+    4129,
+    4134,
+    4144,
+    4149,
+    4173,
+    4179,
+    4181,
+    4188,
+    4189,
+    4190,
+    4191,
+    4192,
+    4197,
+    4198,
+    4199,
+    4205,
+    4206,
+    4207,
+    4211,
+    4238,
+    4249,
+    4253,
+    4254,
+    4255,
+    4257,
+    4263,
+    4264,
+    4278,
+    4279,
+    4303,
+    4306,
+    4307,
+    4311,
+    4312,
+    4315,
+    4316,
+    4361,
+    4388,
+    4490,
+    5694,
+    5695,
+    5698,
+    5699,
+    5715,
+    5716,
+    5717,
+    5718,
+    5719,
+    5720,
+    5721,
+    5722,
+    5724,
+    5725,
+    5726,
+    5727,
+    5728,
+    5835,
+    5863,
+    5867,
+    5868,
+    5870,
+    5871,
+    5874,
+    5875,
+    5876,
+    5914,
+    5915,
+    6382,
+    6963
+  ]
+
   # Sealed-only expansions without TCGdex data, checked by hand on 2026-11-01.
-  @known %{
+  @known_by_hand %{
     # Eevee Heroes, Heat Wave Arena
     4239 => :ja,
     6037 => :ja,
@@ -82,6 +270,8 @@ defmodule TcgCheap.Sealed.Editions do
     6417 => :id
   }
 
+  @known Map.merge(Map.new(@japanese_sets ++ @japanese_sealed_only, &{&1, :ja}), @known_by_hand)
+
   # Products of another edition than their expansion's, by Cardmarket product
   # id, checked against Polish shop listings ("Japoński", "JPN") on 2026-11-04.
   @known_products %{
@@ -104,7 +294,14 @@ defmodule TcgCheap.Sealed.Editions do
     830_072 => :ja,
     # Pokémon Center Yokohama Special Box (2018), sold only at Pokémon Center
     # Yokohama and Pokémon Center Online (pokemon.co.jp), checked on 2026-11-09
-    575_116 => :ja
+    575_116 => :ja,
+    # 25th Anniversary Collection (s8a) Booster and Booster Box, released in Japan
+    # on 2021-10-22 (Bulbapedia's list of Japanese expansions, checked on
+    # 2026-12-02); the English counterpart is Celebrations. The expansion's
+    # Premium Collection Boxes, blisters and Special Sets stay English until
+    # their editions are known.
+    570_886 => :ja,
+    579_346 => :ja
   }
 
   @words [
