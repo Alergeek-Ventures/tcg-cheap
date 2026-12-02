@@ -654,6 +654,97 @@ defmodule TcgCheap.Sealed.Shops.Netherlands do
       shipping_from: nil,
       free_shipping_from: Decimal.new("175"),
       pickup_city: nil
+    },
+    # The four shops below are read through their Store API categories
+    # (2026-12-02).
+    # https://kaartkamer.nl/ (2026-12-02): "We verzenden uitsluitend binnen
+    # Nederland. Standaard verzending kost €6,95 per verzending." Its "RIP
+    # ONLY" boxes are opened on its live stream and not sent sealed.
+    %Shop{
+      key: "kaartkamer",
+      name: "KaartKamer",
+      host: "kaartkamer.nl",
+      source: WooCommerce,
+      category: "37,33,32,27,35,34,36",
+      product_path: @product,
+      excluded_title_phrases: ["rip only"],
+      currency: "EUR",
+      country: "NL",
+      max_pages: 3,
+      shipping_from: Decimal.new("6.95"),
+      free_shipping_from: nil,
+      pickup_city: nil
+    },
+    # Second-hand products carry "2ehands" in their title; its delivery page
+    # is not linked from the shop, so the price stays nil.
+    %Shop{
+      key: "ptcstore",
+      name: "PTC Store",
+      host: "ptc-store.com",
+      source: WooCommerce,
+      category: "1381,1385,1375,1382,1383,1376,1370",
+      sealed_categories: [
+        "blisters",
+        "booster-bundles",
+        "boosterbox",
+        "collection-box",
+        "display",
+        "elite-trainer-box",
+        "tins"
+      ],
+      product_path: @product,
+      excluded_title_phrases: ["2ehands"],
+      currency: "EUR",
+      country: "NL",
+      max_pages: 2,
+      shipping_from: nil,
+      free_shipping_from: nil,
+      pickup_city: nil
+    },
+    # Its product links hold the set and the category before the slug
+    # (`/shop/mega-evolution-sets/delta-reign/<slug>/`). Its delivery cost
+    # (https://tcguniverse.nl/verzenden/) is shown only at checkout, by weight
+    # and address.
+    %Shop{
+      key: "tcguniverse",
+      name: "TCG Universe",
+      host: "tcguniverse.nl",
+      source: WooCommerce,
+      category: "23,22,24,31,21,25",
+      product_path: ~r|\A/shop(?:/[a-z0-9_]+(?:-[a-z0-9_]+)*){1,3}/\z|,
+      currency: "EUR",
+      country: "NL",
+      max_pages: 2,
+      shipping_from: nil,
+      free_shipping_from: nil,
+      pickup_city: nil
+    },
+    # https://pokebro.nl/algemene-voorwaarden/: "Levering vindt plaats binnen
+    # Nederland en België, en eventueel andere EU-landen op aanvraag"; it
+    # states no price.
+    %Shop{
+      key: "pokebro",
+      name: "Pokébro",
+      host: "pokebro.nl",
+      source: WooCommerce,
+      category: "94,49,47,46,32,26,33,27",
+      sealed_categories: [
+        "blister-packs",
+        "booster-box-eng",
+        "booster-boxes",
+        "boosterpack-eng",
+        "boosterpacks",
+        "collectionbox",
+        "etb",
+        "tins"
+      ],
+      product_path: @product,
+      currency: "EUR",
+      country: "NL",
+      max_pages: 2,
+      shipping_from: nil,
+      free_shipping_from: nil,
+      pickup_city: nil
     }
   ]
 
@@ -719,6 +810,13 @@ defmodule TcgCheap.Sealed.Shops.Netherlands do
         free_shipping_from: nil,
         currency: "PLN"
       },
+      # https://maximus.be/algemene-voorwaarden/ (2026-12-02): "op 13 euro naar
+      # Nederland"; it names no free delivery.
+      "maximus" => %{
+        shipping_from: Decimal.new("13"),
+        free_shipping_from: nil,
+        currency: "EUR"
+      },
       # DPD 32.52 zł and 23% VAT, as its cart splits every rate.
       "paladynat" => %{
         shipping_from: Decimal.new("40"),
@@ -753,6 +851,14 @@ defmodule TcgCheap.Sealed.Shops.Netherlands do
         free_shipping_from: nil,
         currency: "EUR",
         price_currency: "EUR"
+      },
+      # https://www.queenofgames.be/algemene-voorwaarden/ (2026-12-02): to the
+      # Netherlands 10 € to an address and 7.50 € to a pick-up point; above
+      # 150 € delivery to a pick-up point is free (to an address it stays 10 €).
+      "queenofgames" => %{
+        shipping_from: Decimal.new("7.50"),
+        free_shipping_from: Decimal.new("150"),
+        currency: "EUR"
       },
       "rahtech" => %{
         shipping_from: Decimal.new("18.95"),
