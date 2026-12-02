@@ -83,7 +83,13 @@ as missing.
   imported daily; images come from matched Polish shop offers.
 - Offers: shops of every region with public product lists (feeds, store APIs
   or listing pages), fetched once a day and matched to products
-  automatically; an administrator can assign the rest by hand. Each offer shows the shop's cheapest delivery,
+  automatically; an administrator can assign the rest by hand. An automatic
+  match in stock under 65% of the median lowest price of the other shops of
+  its country (at least 3 of them) is held out of every price until an
+  administrator checks the shop's page and photo and assigns or excludes it:
+  such a price is far more often another edition or product than a deal
+  (owner decision, 2026-12-02). A title that names no edition takes an Asian
+  one its photo's file name names ("…-chn-booster.png"). Each offer shows the shop's cheapest delivery,
   free-delivery threshold and pickup city where the shop publishes them.
 - Verdict: the cheapest in-stock price against today's market. Typical price =
   median of the shops' lowest in-stock prices (one per shop, at least 3 shops).

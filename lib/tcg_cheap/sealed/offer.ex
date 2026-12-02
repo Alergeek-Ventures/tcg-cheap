@@ -4,6 +4,10 @@ defmodule TcgCheap.Sealed.Offer do
 
   `product_id` is set by automatic matching, or by an administrator when
   `manual?` is true; automatic matching never overwrites a manual assignment.
+  An automatic match priced implausibly far below the other shops
+  (`TcgCheap.Sealed.Plausibility`) is held instead: its product is in
+  `held_product_id`, `product_id` stays nil, so it counts in no price until an
+  administrator assigns or excludes it.
   """
 
   use Ash.Resource,
@@ -17,6 +21,7 @@ defmodule TcgCheap.Sealed.Offer do
 
     references do
       reference :product, on_delete: :nilify
+      reference :held_product, on_delete: :nilify
     end
 
     custom_indexes do
@@ -70,11 +75,21 @@ defmodule TcgCheap.Sealed.Offer do
       description "Automatic matching; refuses to touch manual assignments."
       accept [:product_id]
       validate attribute_equals(:manual?, false)
+      change set_attribute(:held_product_id, nil)
+    end
+
+    update :hold do
+      description "Holds an automatic match out of prices until a manual decision."
+      accept [:held_product_id]
+      validate attribute_equals(:manual?, false)
+      validate present(:held_product_id)
+      change set_attribute(:product_id, nil)
     end
 
     update :assign_manually do
       accept [:product_id]
       change set_attribute(:manual?, true)
+      change set_attribute(:held_product_id, nil)
       validate present(:product_id)
     end
 
@@ -82,11 +97,13 @@ defmodule TcgCheap.Sealed.Offer do
       description "Keeps the offer unmatched for good, e.g. after a wrong automatic match."
       change set_attribute(:manual?, true)
       change set_attribute(:product_id, nil)
+      change set_attribute(:held_product_id, nil)
     end
 
     update :clear_manual do
       change set_attribute(:manual?, false)
       change set_attribute(:product_id, nil)
+      change set_attribute(:held_product_id, nil)
     end
 
     read :seen_since do
@@ -191,6 +208,11 @@ defmodule TcgCheap.Sealed.Offer do
 
   relationships do
     belongs_to :product, TcgCheap.Sealed.Product, public?: true
+
+    belongs_to :held_product, TcgCheap.Sealed.Product do
+      description "The product of an automatic match held out of prices (see the module doc)."
+      public? true
+    end
   end
 
   identities do
