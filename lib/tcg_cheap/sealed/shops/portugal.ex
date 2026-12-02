@@ -107,6 +107,61 @@ defmodule TcgCheap.Sealed.Shops.Portugal do
       free_shipping_from: Decimal.new("150"),
       pickup_city: nil
     },
+    # Its three listings hold only Pokémon products; the Japanese boosters have
+    # a listing of their own.
+    # https://www.rorizlair.com/metodos-e-despesas-de-envios (2026-12-02): "Envio
+    # gratuito para Portugal Continental em compras superiores a 150€"; the
+    # cost under it "será calculado na finalização da compra".
+    %Shop{
+      key: "rorizlair",
+      name: "Roriz Lair",
+      host: "www.rorizlair.com",
+      source: Jumpseller,
+      listing_paths: ["/booster-boxes", "/booster", "/booster-japoneses"],
+      currency: "EUR",
+      country: "PT",
+      max_pages: 5,
+      shipping_from: nil,
+      free_shipping_from: Decimal.new("150"),
+      pickup_city: nil
+    },
+    # https://diver.pt/pt/content/1-entregas-e-envios (2026-12-02): "Portugal
+    # Continental Envio Expresso — 4,50€". Its Pokémon category also lists
+    # portfolios, deck boxes and protection, which carry no sealed title.
+    %Shop{
+      key: "diver",
+      name: "Diver",
+      host: "diver.pt",
+      source: PrestaShop,
+      listing_paths: ["/pt/17-pokemon"],
+      excluded_title_phrases: ["protection", "deck box", "portfolio", "flip box"],
+      currency: "EUR",
+      country: "PT",
+      max_pages: 4,
+      shipping_from: Decimal.new("4.50"),
+      free_shipping_from: nil,
+      pickup_city: nil
+    },
+    # https://papelinho.pt/pagina/portes-de-envio (2026-12-02): "Portes fixos de
+    # 4,95 € (IVA incluído) para Portugal continental. PORTES GRÁTIS em
+    # encomendas de valor igual ou superior a 40,00 €"; abroad "sob consulta".
+    # Its Pokémon brand page also lists card albums. A product with variants
+    # links to its default one with a fragment, which an earlier read rejected:
+    # the figure collection was then its only sealed product in stock.
+    %Shop{
+      key: "papelinho",
+      name: "Papelinho",
+      host: "papelinho.pt",
+      source: PrestaShop,
+      listing_paths: ["/marca/pokemon-tcg"],
+      excluded_title_phrases: ["album", "portefolio"],
+      currency: "EUR",
+      country: "PT",
+      max_pages: 3,
+      shipping_from: Decimal.new("4.95"),
+      free_shipping_from: Decimal.new("40"),
+      pickup_city: nil
+    },
     %Shop{
       key: "ptmerch",
       name: "PTMERCH",
