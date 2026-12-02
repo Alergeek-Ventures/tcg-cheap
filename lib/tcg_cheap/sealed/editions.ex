@@ -15,7 +15,8 @@ defmodule TcgCheap.Sealed.Editions do
        Japanese, of an English one English (`TcgCheap.Cards.Set`).
        Asian editions other than Japanese point at the Japanese expansions
        there, so only English and Japanese sets are read.
-    3. A few sealed-only Asian expansions TCGdex does not know, listed here.
+    3. The expansions neither names nor TCGdex decide, listed here by hand:
+       Japanese sets TCGdex has no cards for and sealed-only Asian products.
     4. Otherwise English, the international edition sold in Poland.
   """
 
@@ -32,11 +33,13 @@ defmodule TcgCheap.Sealed.Editions do
     th: "Tajska"
   ]
 
-  # Japanese-only sets TCGdex lists no cards for (so rule 2 cannot link them) and
+  # Japanese sets TCGdex lists no cards for (so rule 2 cannot link them) and
   # whose names Cardmarket files in English. Checked on 2026-12-02 against
   # Bulbapedia's lists of Japanese and English expansions: the name is a Japanese
-  # main set or subset and no English expansion has it. Includes Shiny Star V,
-  # Time Gazer and Aura Seeker (M7, released 2026-11-27).
+  # main set or subset and no English expansion has it. Cardmarket lists the
+  # Korean and Chinese printings of some of them under the same products; they
+  # are Japanese here as rule 2 makes the sets TCGdex does link. Includes Shiny
+  # Star V, Time Gazer and Aura Seeker (M7, released 2026-11-27).
   @japanese_sets [
     3274,
     3279,
@@ -135,7 +138,7 @@ defmodule TcgCheap.Sealed.Editions do
 
   # Japanese-only decks, kits and boxes whose Bulbapedia page calls them
   # Japan-exclusive (or lists no release outside Japan), checked on 2026-12-02,
-  # among them Start Deck 100, Start Deck 100 Battle Collection CoroCiao
+  # among them Start Deck 100 Battle Collection CoroCiao
   # Version, the Single Strike and Rapid Strike Premium Trainer Boxes and the
   # constructed starter decks of the e-Card and ADV eras. Products also released
   # in Korean or Traditional Chinese stay out: the edition of those is not known.
@@ -151,8 +154,6 @@ defmodule TcgCheap.Sealed.Editions do
     4109,
     4129,
     4134,
-    4144,
-    4149,
     4173,
     4179,
     4181,
@@ -186,7 +187,6 @@ defmodule TcgCheap.Sealed.Editions do
     4315,
     4316,
     4361,
-    4388,
     4490,
     5694,
     5695,
