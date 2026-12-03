@@ -53,7 +53,11 @@ defmodule TcgCheap.Sealed.Matcher do
   (`fewest_unexplained/2`), otherwise ambiguous and stays unmatched, because a wrong match would poison the price
   history. When nothing matches, a title may leave out what names a set's only
   product of its kind (a promo Pokémon, "Blister", "Collection"); a booster
-  display is a booster box. Titles for multi-item bundles, empty, damaged,
+  display is a booster box. A count of two or more pieces outside brackets ("Booster
+  Bundle 10 ks", "set of 3", "18×") sells that many items: "×" reads as "x" (an
+  excluded "multiple items" title), the other units add the qualifier "multiple",
+  which only a booster box, case or display meets, so they never match one item.
+  Titles for multi-item bundles, empty, damaged,
   opened or used boxes, singles and accessories are excluded outright; a title naming a
   pre-order matches like any other (`preorder_title?/1` marks the offer). Otherwise a known
   EAN (`TcgCheap.Sealed.known_eans/0`) wins over the title, unless the title matches another
@@ -314,7 +318,7 @@ defmodule TcgCheap.Sealed.Matcher do
                    checklane blister pack sleeved jumbo build battle prerelease deck league figure poster
                    binder pin sticker tech ultra super special illustration deluxe toolkit chest kit stadium
                    enhanced surprise pouch portfolio starter gift calendar slim jp korean chinese sch tch thai
-                   indonesian german french italian spanish portuguese english 30th)
+                   indonesian german french italian spanish portuguese english 30th multiple)
               )
 
   # Words that make a Pokémon another one: "Mega Dragonite ex Tin" is not the
@@ -473,6 +477,16 @@ defmodule TcgCheap.Sealed.Matcher do
     do:
       CompiledRegex.get(fn ->
         ~r/(?:\A| )(?:x ?(?:[2-9]|[1-9]\d{1,2})|(?:[2-9]|[1-9]\d{1,2}) ?x|(?:[2-9]|[1-9]\d{1,2}) (?:sztuki|sztuk|szt|pcs))(?: |\z)|\A(?:[2-9]|[1-9]\d{1,2}) ?st /
+      end)
+
+  # Two or more pieces beside a unit that `multiples_regex/0` leaves to the product
+  # (`multiple_items/2`): "10 ks", "5 db", "3 stuks", "10 buc", "4 kom", Czech
+  # "sada 4" and "set of 3" / "set van 3". Not a bare "set 2": some products
+  # are named so ("Base Set 2").
+  defp piece_count_regex,
+    do:
+      CompiledRegex.get(fn ->
+        ~r/(?:\A| )(?:(?:[2-9]|[1-9]\d) ?(?:ks|db|stuks?|buc|kom)|(?:sada|set of|set van) (?:[2-9]|[1-9]\d))(?= |\z)(?! (?:na|per|pro) )/
       end)
 
   # A shop's purchase limit in a title ("MAX 2 PER KUND", "Max 2 st per kund", Dutch "(Max 1)")
@@ -1202,11 +1216,17 @@ defmodule TcgCheap.Sealed.Matcher do
         "collection" not in name_tokens and
         not Regex.match?(CompiledRegex.get(fn -> ~r/\b(?:EX|GX)\b/ end), product.name)
 
+  # A product that holds several items of its own: a booster box, a display, a
+  # case. Not an Elite Trainer Box or a collection "box".
+  defp holds_items?(name_tokens),
+    do: Enum.any?(~w(display case), &(&1 in name_tokens)) or ~w(booster box) -- name_tokens == []
+
   defp meets(product, name_tokens, single_blister?, sch?) do
     [
       Map.get(@edition_words, Map.get(product, :edition)),
       Map.get(@kind_words, Map.get(product, :kind)),
       if(half_box?(product, name_tokens), do: "half"),
+      if(holds_items?(name_tokens), do: "multiple"),
       if(collection_word?(product, name_tokens, "box"), do: "box"),
       if(collection_word?(product, name_tokens, "collection"), do: "collection"),
       if(single_blister?, do: "checklane"),
@@ -1226,8 +1246,21 @@ defmodule TcgCheap.Sealed.Matcher do
       |> guard_half()
       |> name_half_count(packs?)
       |> booster_bundle(title)
+      |> multiple_items(title)
 
     if packs? or "premium" in tokens, do: tokens, else: checklane(tokens)
+  end
+
+  # A count of two or more pieces outside brackets ("Booster Bundle 10 ks",
+  # "Mini Tin set 5 stuks", "Booster 3 db") sells that many of the item: the
+  # "multiple" qualifier, which only a product holding several items of its own
+  # (a booster box, case or display, `meets/4`) meets. Counted in brackets, "(10 stuks)"
+  # or "[10PC]" is what a display holds. A purchase limit ("2ks na zákazníka")
+  # counts nothing.
+  defp multiple_items(tokens, title) do
+    normalized = title |> String.replace(bracket_regex(), " ") |> normalize()
+
+    if Regex.match?(piece_count_regex(), normalized), do: tokens ++ ["multiple"], else: tokens
   end
 
   # "Journey Together Bundle" is the Booster Bundle, when no other kind of
@@ -1504,6 +1537,7 @@ defmodule TcgCheap.Sealed.Matcher do
     |> :unicode.characters_to_nfd_binary()
     |> String.replace(diacritic_regex(), "")
     |> String.replace("&", " and ")
+    |> String.replace("×", "x")
     |> String.replace(non_word_regex(), " ")
     |> String.trim()
   end
