@@ -329,11 +329,11 @@ defmodule TcgCheap.Sealed.Matcher do
   @forms MapSet.new(~w(mega ex vmax vstar gx))
 
   # Title words that state an edition or the 2026 anniversary set, which a known
-  # EAN's product must have (`marks_conflict?/2`). Not "jp" and "chinese": the
-  # catalogue lists some Japanese and Chinese sets among the English products,
-  # and shops rightly say so in the title.
+  # EAN's product must have (`marks_conflict?/2`). Not "sch" and "tch": a title
+  # saying "Simplified Chinese" carries "sch", which a Chinese product does not
+  # meet (`meets/4`), though it is the right one.
   @marks MapSet.new(
-           ~w(korean thai indonesian german french italian spanish portuguese english 30th)
+           ~w(jp chinese korean thai indonesian german french italian spanish portuguese english 30th)
          )
 
   # Kind words that tell a set's products of one family apart ("Booster", "Booster
