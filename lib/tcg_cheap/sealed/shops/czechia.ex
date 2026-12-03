@@ -616,6 +616,32 @@ defmodule TcgCheap.Sealed.Shops.Czechia do
       shipping_from: Decimal.new("89"),
       free_shipping_from: nil,
       pickup_city: "Uherské Hradiště"
+    },
+    # https://www.pokebreak.eu/doprava-a-platba/ (2026-12-03): "Allegro One
+    # Point / One Box – od 65 Kč", "Balíkovna – výdejní místo / box – od 79 Kč";
+    # it names no free delivery. Only its Pokémon-only categories are read: the
+    # others also list Yu-Gi-Oh!, Star Wars and Lorcana.
+    %Shop{
+      key: "pokebreak",
+      name: "Pokébreak",
+      host: "www.pokebreak.eu",
+      source: Shoptet,
+      listing_paths: [
+        "/boostery/",
+        "/booster-boxy/",
+        "/etb/",
+        "/blistery-2/",
+        "/collection-a-boxy/"
+      ],
+      # Rip-and-ship packs are opened for the buyer, and one booster box is
+      # sold with damaged foil.
+      excluded_title_phrases: ["rip n ship", "poskozena folie"],
+      currency: "CZK",
+      country: "CZ",
+      max_pages: 12,
+      shipping_from: Decimal.new("65"),
+      free_shipping_from: nil,
+      pickup_city: nil
     }
   ]
 
@@ -800,6 +826,15 @@ defmodule TcgCheap.Sealed.Shops.Czechia do
         shipping_from: Decimal.new("5.90"),
         free_shipping_from: Decimal.new("100"),
         currency: "GBP"
+      },
+      # https://zycards.nl/verzending/ (2026-12-03): "Overige landen: € 15,-
+      # (Denemarken, Frankrijk, Italië, Luxemburg, Noorwegen, Oostenrijk, Polen,
+      # Slovenië, Slowakije, Spanje, Tsjechië en Zweden)"; no free delivery
+      # for them. Hungary, Croatia and Portugal are not named.
+      "zycards" => %{
+        shipping_from: Decimal.new("15"),
+        free_shipping_from: nil,
+        currency: "EUR"
       }
     }
   end
