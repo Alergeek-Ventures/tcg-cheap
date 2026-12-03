@@ -11,7 +11,8 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerce do
   A product whose own categories name a pre-order (name or slug, read like a
   title by `TcgCheap.Sealed.Matcher.preorder_title?/1`) is a pre-order offer
   (`preorder`), not in stock, and so is a product whose button text is the
-  shop's `bundle_only_text`. A sealed product whose permalink slug holds one
+  shop's `bundle_only_text`. A product the shop's `store_only_term` marks
+  is not in stock. A sealed product whose permalink slug holds one
   of the shop's `excluded_title_phrases` is left out like one whose title does.
   Every product of the shop's `singles_categories` (category ids, requested
   separately, in stock only, with the shop's `singles_attribute` term when it
@@ -353,8 +354,23 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerce do
 
   defp in_stock?(shop, product) do
     product["is_in_stock"] == true and product["is_purchasable"] == true and
-      product["is_on_backorder"] == false and not bundle_only?(shop, product)
+      product["is_on_backorder"] == false and not bundle_only?(shop, product) and
+      not store_only?(shop, product["attributes"])
   end
+
+  defp store_only?(%Shop{store_only_term: nil}, _attributes), do: false
+
+  defp store_only?(%Shop{store_only_term: term}, attributes) when is_list(attributes) do
+    Enum.any?(attributes, fn
+      %{"terms" => terms} when is_list(terms) ->
+        Enum.any?(terms, &(is_map(&1) and &1["slug"] == term))
+
+      _ ->
+        false
+    end)
+  end
+
+  defp store_only?(_shop, _attributes), do: false
 
   # A bundle plugin leaves such a product "in stock" and "purchasable" and only
   # swaps its button text; no other field of the Store API tells it apart, and

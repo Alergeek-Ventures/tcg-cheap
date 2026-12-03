@@ -15,7 +15,11 @@ defmodule TcgCheap.Sealed.Shop do
       `normal_variant_terms` (names of the undamaged variant of a product
       the shop also sells in damaged variants; the Store API reports one
       variant's price and stock for the product, so such a product is not
-      read; nil for none);
+      read; nil for none) and
+      `store_only_term` (the slug of the attribute term with which the shop
+      marks a product it sells only in its store; the Store API calls such a
+      product in stock and purchasable, so it is not in stock online; nil for
+      none);
     * Shopify: `collection` (the Pokémon collection handle; nil reads the
       whole shop), `excluded_markers` (vendors, product types or tags, each
       compared whole and case-insensitively, that take a product out of the
@@ -117,6 +121,7 @@ defmodule TcgCheap.Sealed.Shop do
                 :singles_attribute,
                 :bundle_only_text,
                 :normal_variant_terms,
+                :store_only_term,
                 :product_path,
                 :collection,
                 :excluded_markers,
@@ -157,6 +162,7 @@ defmodule TcgCheap.Sealed.Shop do
           singles_attribute: {String.t(), pos_integer()} | nil,
           bundle_only_text: String.t() | nil,
           normal_variant_terms: [String.t()] | nil,
+          store_only_term: String.t() | nil,
           product_path: Regex.t() | nil,
           collection: String.t() | nil,
           excluded_markers: [String.t()] | nil,
