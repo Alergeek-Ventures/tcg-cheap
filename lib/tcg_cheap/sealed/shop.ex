@@ -16,7 +16,7 @@ defmodule TcgCheap.Sealed.Shop do
       the shop also sells in damaged variants; the Store API reports one
       variant's price and stock for the product, so such a product is not
       read; nil for none) and
-      `store_only_term` (the slug of the attribute term with which the shop
+      `store_only_term` (`{attribute taxonomy, term slug}` with which the shop
       marks a product it sells only in its store; the Store API calls such a
       product in stock and purchasable, so it is not in stock online; nil for
       none);
@@ -162,7 +162,7 @@ defmodule TcgCheap.Sealed.Shop do
           singles_attribute: {String.t(), pos_integer()} | nil,
           bundle_only_text: String.t() | nil,
           normal_variant_terms: [String.t()] | nil,
-          store_only_term: String.t() | nil,
+          store_only_term: {String.t(), String.t()} | nil,
           product_path: Regex.t() | nil,
           collection: String.t() | nil,
           excluded_markers: [String.t()] | nil,

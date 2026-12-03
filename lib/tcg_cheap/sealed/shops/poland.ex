@@ -479,7 +479,7 @@ defmodule TcgCheap.Sealed.Shops.Poland do
       product_path: @produkt,
       # "Produkt dostępny tylko stacjonarnie!": the Store API still calls it
       # purchasable, and its page hides the cart button.
-      store_only_term: "noonlinesell",
+      store_only_term: {"pa_uwagi", "noonlinesell"},
       max_pages: 3,
       shipping_from: nil,
       free_shipping_from: nil,
