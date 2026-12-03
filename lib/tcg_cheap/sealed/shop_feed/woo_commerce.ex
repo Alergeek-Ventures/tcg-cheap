@@ -12,7 +12,7 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerce do
   title by `TcgCheap.Sealed.Matcher.preorder_title?/1`) is a pre-order offer
   (`preorder`), not in stock, and so is a product whose button text is the
   shop's `bundle_only_text`. A product the shop's `store_only_term` marks
-  is not in stock, and a sealed product or single whose variants' prices differ
+  is neither in stock nor a pre-order, and a sealed product or single whose variants' prices differ
   is not read (see `price_range?/1`). A sealed product whose permalink slug holds one
   of the shop's `excluded_title_phrases` is left out like one whose title does.
   Every product of the shop's `singles_categories` (category ids, requested
@@ -274,7 +274,9 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerce do
     with {:ok, id} <- product_id(product["id"]),
          {:ok, url} <- product_url(shop, product["permalink"]),
          {:ok, price} <- price(product["prices"], shop.currency, kind) do
-      preorder = Matcher.preorder_title?(title) or preorder_category?(product["categories"])
+      preorder =
+        (Matcher.preorder_title?(title) or preorder_category?(product["categories"])) and
+          not store_only?(shop, product["attributes"])
 
       {:ok,
        %{
