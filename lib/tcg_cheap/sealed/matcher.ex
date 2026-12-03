@@ -348,6 +348,9 @@ defmodule TcgCheap.Sealed.Matcher do
   # Box", "Booster Box Case", "Booster Bundle"): `contradicts?/4`.
   @sizes MapSet.new(~w(box case display bundle))
 
+  # The piece-count qualifiers of `multiple_items/2`.
+  @counts MapSet.new(~w(multiple multiples))
+
   # Kind words a title may leave out of its set's only product of that kind.
   @omissible MapSet.new(~w(blister collection))
 
@@ -744,14 +747,27 @@ defmodule TcgCheap.Sealed.Matcher do
     do: by_title
 
   # Nothing else fits the title, so the EAN stands, unless the title states an
-  # edition or the anniversary set the EAN's product is not (`marks_conflict?/2`).
+  # edition or the anniversary set the EAN's product is not (`marks_conflict?/2`),
+  # or counts pieces without naming the EAN's product in full: "Booster 10 ks"
+  # sold under its Booster Box's barcode is the booster, which the count made
+  # miss, not the box (`counted_unnamed?/2`).
   defp ean_or_title(ean_id, by_title, offer_tokens, index, _packs?) do
     with {:ok, ean_entry} <- Map.fetch(index.by_id, ean_id),
-         true <- marks_conflict?(offer_tokens, ean_entry) do
+         true <-
+           marks_conflict?(offer_tokens, ean_entry) or counted_unnamed?(offer_tokens, ean_entry) do
       by_title
     else
       _ -> {:matched, ean_id}
     end
+  end
+
+  # A title with a piece count (`multiple_items/2`) that does not name every word of
+  # the barcode's product (but those a title may leave out).
+  defp counted_unnamed?(offer_tokens, entry) do
+    offer_set = MapSet.new(offer_tokens)
+
+    not MapSet.disjoint?(offer_set, @counts) and
+      not (entry.tokens |> MapSet.difference(entry.omissible) |> MapSet.subset?(offer_set))
   end
 
   # An explicit edition word or "30th" of the title that the product neither
