@@ -1673,6 +1673,44 @@ defmodule TcgCheap.Sealed.Shops.Poland do
       free_shipping_from: nil,
       pickup_city: "Chrzanów",
       pickup_location: {50.1423, 19.4082}
+    },
+    # https://boosterbreak.pl/content/1-wysylka-i-zwroty (2026-12-03): "16 zł
+    # Paczkomat InPost 24/7 0 zł przy zamówieniu od 500 zł". Listings of its
+    # Pokémon categories (boosters, booster boxes, Elite Trainer Boxes,
+    # collections, Japanese cards); `?page=N` is not in its robots.txt.
+    %Shop{
+      key: "boosterbreak",
+      name: "BoosterBreak",
+      host: "boosterbreak.pl",
+      source: PrestaShop,
+      listing_paths: [
+        "/4-boostery-pokemon-tcg",
+        "/5-booster-boxy-pokemon-tcg",
+        "/10-elite-trainer-boxy-pokemon-tcg",
+        "/11-zestawy-kolekcjonerskie-pokemon-tcg",
+        "/215-japonskie-karty-pokemon"
+      ],
+      max_pages: 14,
+      shipping_from: Decimal.new("16"),
+      free_shipping_from: Decimal.new("500"),
+      pickup_city: nil
+    },
+    # https://skarbiec-krasnala.pl/pl/i/Czas-i-koszty-dostawy/4 (2026-12-03):
+    # "Inpost Paczkomat® 16,00 zł ... Powyżej 400 zł dostawa do paczkomatu jest
+    # gratis!". Its Pokémon category also lists another game's products
+    # (Cyberpunk TCG) and "OUTLET" boxes.
+    %Shop{
+      key: "skarbieckrasnala",
+      name: "Skarbiec Krasnala",
+      host: "skarbiec-krasnala.pl",
+      source: ShoperListing,
+      feed_path: "/pl/c/Pokemon-TCG/40",
+      mixed_listing: true,
+      excluded_title_phrases: ["outlet"],
+      max_pages: 4,
+      shipping_from: Decimal.new("16"),
+      free_shipping_from: Decimal.new("400"),
+      pickup_city: nil
     }
   ]
 
@@ -1838,6 +1876,14 @@ defmodule TcgCheap.Sealed.Shops.Poland do
       "pressstart" => %{
         shipping_from: Decimal.new("17.52"),
         free_shipping_from: Decimal.new("154"),
+        currency: "PLN"
+      },
+      # https://zycards.nl/verzending/ (2026-12-03): "Overige landen: € 15,-
+      # (… Polen …)", converted at the NBP rate of 2026-12-02 (EUR 4.432); it
+      # states no free delivery for Poland.
+      "zycards" => %{
+        shipping_from: Decimal.new("66.48"),
+        free_shipping_from: nil,
         currency: "PLN"
       }
     }
