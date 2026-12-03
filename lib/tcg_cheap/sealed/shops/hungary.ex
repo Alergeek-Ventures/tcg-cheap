@@ -266,6 +266,26 @@ defmodule TcgCheap.Sealed.Shops.Hungary do
       shipping_from: Decimal.new("1190"),
       free_shipping_from: Decimal.new("30000"),
       pickup_city: nil
+    },
+    # https://tcgcenter.hu/szallitas/ (2026-12-03): "Házhozszállítás: MPL vagy
+    # GLS Futárszolgálattal: 1800 Ft Csomagpontra szállítás: GLS CsomagPont:
+    # 1800 Ft FoxPost CsomagPont: 1800 Ft"; it names no free delivery. Its
+    # packages ("Csomag") sell several products together, and "olasz" is the
+    # Italian edition.
+    %Shop{
+      key: "tcgcenter",
+      name: "TCG Center",
+      host: "tcgcenter.hu",
+      source: WooCommerce,
+      category: "28",
+      product_path: @termek,
+      excluded_title_phrases: ["csomag", "csomagajanlat", "olasz", "half booster"],
+      currency: "HUF",
+      country: "HU",
+      max_pages: 2,
+      shipping_from: Decimal.new("1800"),
+      free_shipping_from: nil,
+      pickup_city: nil
     }
   ]
 
