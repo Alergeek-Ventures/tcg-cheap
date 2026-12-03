@@ -12,7 +12,8 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerce do
   title by `TcgCheap.Sealed.Matcher.preorder_title?/1`) is a pre-order offer
   (`preorder`), not in stock, and so is a product whose button text is the
   shop's `bundle_only_text`. A product the shop's `store_only_term` marks
-  is not in stock. A sealed product whose permalink slug holds one
+  is not in stock, and a variable product whose variants' prices differ is not
+  read (see `price_range?/1`). A sealed product whose permalink slug holds one
   of the shop's `excluded_title_phrases` is left out like one whose title does.
   Every product of the shop's `singles_categories` (category ids, requested
   separately, in stock only, with the shop's `singles_attribute` term when it
@@ -204,6 +205,7 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerce do
          true <- sealed?(shop, product["categories"], title) || :ignore,
          true <- not excluded_slug?(shop, product["permalink"]) || :ignore,
          true <- not normal_variant?(shop, product["attributes"]) || :ignore,
+         true <- not price_range?(product["prices"]) || :ignore,
          {:ok, offer} <- offer(shop, product, title, :sealed) do
       {:ok, [offer]}
     else
@@ -241,6 +243,16 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerce do
   end
 
   defp normal_variant?(_shop, _attributes), do: false
+
+  # A variable product's Store API price is its cheapest variant's and its stock
+  # is "any variant in stock" (Cardzhouse: the cheaper variant sold out, the
+  # dearer one in stock), and its variants can be different products (a box
+  # and a case, a single pack and a bundle): while the variants' prices differ
+  # (`price_range`), the price is not that of the item the title names.
+  defp price_range?(%{"price_range" => %{"min_amount" => min, "max_amount" => max}}),
+    do: min != max
+
+  defp price_range?(_prices), do: false
 
   # A shop marks a damaged item in its URL alone ("-small-damage"), as a
   # Shopify shop's handle is read.
