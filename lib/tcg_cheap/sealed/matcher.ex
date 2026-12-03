@@ -319,7 +319,7 @@ defmodule TcgCheap.Sealed.Matcher do
                    checklane blister pack sleeved jumbo build battle prerelease deck league figure poster
                    binder pin sticker tech ultra super special illustration deluxe toolkit chest kit stadium
                    enhanced surprise pouch portfolio starter gift calendar slim jp korean chinese sch tch thai
-                   indonesian german french italian spanish portuguese english 30th multiple)
+                   indonesian german french italian spanish portuguese english 30th multiple multiples)
               )
 
   # Words that make a Pokémon another one: "Mega Dragonite ex Tin" is not the
@@ -332,9 +332,17 @@ defmodule TcgCheap.Sealed.Matcher do
   # EAN's product must have (`marks_conflict?/2`). Not "sch" and "tch": a title
   # saying "Simplified Chinese" carries "sch", which a Chinese product does not
   # meet (`meets/4`), though it is the right one.
+  # "multiple" and "multiples" are the piece counts of `multiple_items/2`: only a
+  # product holding items of its own meets them, so a single item's barcode
+  # never stands for a multiplied title.
   @marks MapSet.new(
-           ~w(jp chinese korean thai indonesian german french italian spanish portuguese english 30th)
+           ~w(jp chinese korean thai indonesian german french italian spanish portuguese english 30th multiple multiples)
          )
+
+  # Marks a product's name may carry without being of that edition ("WCD 2025:
+  # … \"JP Raging Bolt\"", an English deck): they count as named only in a title
+  # that names much of the product and says the word once (`marks_conflict?/2`).
+  @name_marks MapSet.new(~w(jp chinese))
 
   # Kind words that tell a set's products of one family apart ("Booster", "Booster
   # Box", "Booster Box Case", "Booster Bundle"): `contradicts?/4`.
@@ -487,7 +495,7 @@ defmodule TcgCheap.Sealed.Matcher do
   defp piece_count_regex,
     do:
       CompiledRegex.get(fn ->
-        ~r/(?:\A| )(?:(?:[2-9]|[1-9]\d) ?(?:ks|db|stuks?|buc|kom)|(?:sada|set of|set van) (?:[2-9]|[1-9]\d))(?= |\z)(?! (?:na|per|pro) )/
+        ~r/(?:\A| )(?:([2-9]|[1-9]\d) ?(?:ks|db|stuks?|buc|kom)|(?:sada|set of|set van) ([2-9]|[1-9]\d))(?= |\z)(?! (?:na|per|pro) )/
       end)
 
   # A shop's purchase limit in a title ("MAX 2 PER KUND", "Max 2 st per kund", Dutch "(Max 1)")
@@ -664,11 +672,29 @@ defmodule TcgCheap.Sealed.Matcher do
     end
   end
 
+  # A multiplication sign outside brackets beside a number is an "x" ("18× Booster",
+  # "Booster×6"; not "Yu Nagaba × Pokémon Card Game"): the multiplier of
+  # `multiples_regex/0`. In brackets ("(×10)", "(36×)") it states what a display
+  # holds and stays a separator.
+  defp read_multiplication_signs(title) do
+    String.replace(
+      title,
+      CompiledRegex.get(fn -> ~r/[\[(][^\[\]()]*[\])]|(?<=\d)\s*×|×(?=\s*\d)/u end),
+      fn
+        "[" <> _ = bracket -> bracket
+        "(" <> _ = bracket -> bracket
+        _sign -> " x "
+      end
+    )
+  end
+
   # The title as matching reads it: with the photo's edition words.
   defp matched_title(offer) do
+    title = read_multiplication_signs(offer.title)
+
     case photo_editions(offer) do
-      [] -> offer.title
-      words -> Enum.join([offer.title | words], " ")
+      [] -> title
+      words -> Enum.join([title | words], " ")
     end
   end
 
@@ -721,7 +747,7 @@ defmodule TcgCheap.Sealed.Matcher do
   # edition or the anniversary set the EAN's product is not (`marks_conflict?/2`).
   defp ean_or_title(ean_id, by_title, offer_tokens, index, _packs?) do
     with {:ok, ean_entry} <- Map.fetch(index.by_id, ean_id),
-         true <- marks_conflict?(MapSet.new(offer_tokens), ean_entry) do
+         true <- marks_conflict?(offer_tokens, ean_entry) do
       by_title
     else
       _ -> {:matched, ean_id}
@@ -731,11 +757,31 @@ defmodule TcgCheap.Sealed.Matcher do
   # An explicit edition word or "30th" of the title that the product neither
   # names, meets nor has in its set's name: "Booster Korean" is no English booster, "Celebrations 30th
   # …" no 2021 product. Missing words are no conflict.
-  defp marks_conflict?(offer_set, entry) do
+  defp marks_conflict?(offer_tokens, entry) do
+    offer_set = MapSet.new(offer_tokens)
+
     offer_set
     |> MapSet.intersection(@marks)
-    |> MapSet.difference(MapSet.union(MapSet.union(entry.tokens, entry.meets), entry.set_tokens))
+    |> MapSet.difference(
+      MapSet.union(MapSet.union(named_tokens(entry, offer_tokens), entry.meets), entry.set_tokens)
+    )
     |> MapSet.size() > 0
+  end
+
+  # The name tokens that answer for a title's words. A mark of `@name_marks` in
+  # a name answers only when the title names at least half of the product's other
+  # name words and says the mark once: "Japanese Gift Box" or the name plus
+  # "(Japanese)" is a foreign edition's word, not the deck's.
+  defp named_tokens(entry, offer_tokens) do
+    marks = MapSet.intersection(entry.tokens, @name_marks)
+    rest = MapSet.difference(entry.tokens, marks)
+
+    shared = rest |> MapSet.intersection(MapSet.new(offer_tokens)) |> MapSet.size()
+    named? = shared * 2 >= MapSet.size(rest)
+
+    once? = Enum.all?(marks, &(Enum.count(offer_tokens, fn token -> token == &1 end) == 1))
+
+    if named? and once?, do: entry.tokens, else: rest
   end
 
   @doc "The matched product id, or nil."
@@ -1261,7 +1307,24 @@ defmodule TcgCheap.Sealed.Matcher do
   defp multiple_items(tokens, title) do
     normalized = title |> String.replace(bracket_regex(), " ") |> normalize()
 
-    if Regex.match?(piece_count_regex(), normalized), do: tokens ++ ["multiple"], else: tokens
+    case Regex.scan(piece_count_regex(), normalized) do
+      [] -> tokens
+      counts -> tokens ++ [multiple_token(normalized, counts)]
+    end
+  end
+
+  # A trailing count of six or more can be what a box, case or display holds
+  # (30 boosters, 10 mini tins, 6 boxes): "multiple". Any other, a count before
+  # the name ("3 ks Booster Box") or a small one ("Booster Box 2 ks"), counts
+  # boxes: "multiples", which no product meets.
+  defp multiple_token(normalized, counts) do
+    contents? =
+      Enum.all?(counts, fn [full | numbers] ->
+        count = numbers |> Enum.find(&(&1 != "")) |> String.to_integer()
+        count >= 6 and not String.starts_with?(normalized, String.trim_leading(full))
+      end)
+
+    if contents?, do: "multiple", else: "multiples"
   end
 
   # "Journey Together Bundle" is the Booster Bundle, when no other kind of
@@ -1409,8 +1472,25 @@ defmodule TcgCheap.Sealed.Matcher do
     "IT" => "italian",
     "ES" => "spanish",
     "DE" => "deutsch",
-    "PT" => "portuguese"
+    "PT" => "portuguese",
+    "EN" => "english",
+    "ANG" => "english"
   }
+
+  # An upper-case "EN" or "ANG" standing alone ("Booster EN", "Blister Spritzee
+  # EN") is English as well, but only in a title that also has lower-case
+  # letters: in an all-capitals title it may be the Dutch or Swedish "en" ("and").
+  # The lower-case word stays filler.
+  defp english_mark_regex,
+    do: CompiledRegex.get(fn -> ~r/(?<![\p{L}\p{N}])(?:EN|ANG)(?![\p{L}\p{N}])/u end)
+
+  defp lower_case_regex, do: CompiledRegex.get(fn -> ~r/\p{Ll}/u end)
+
+  defp name_english_mark(text) do
+    if Regex.match?(lower_case_regex(), text),
+      do: String.replace(text, english_mark_regex(), " english "),
+      else: text
+  end
 
   # Slovenian titles repeat the series and set number ("ME - Mega Evolution 6:
   # Delta Reign"), others write "ME2.5 – Ascended Heroes"; the leading ME and
@@ -1444,6 +1524,7 @@ defmodule TcgCheap.Sealed.Matcher do
       text
       |> String.replace(terminal_german_regex(), " deutsch")
       |> String.replace(bracket_regex(), &name_bracketed_editions/1)
+      |> name_english_mark()
       |> String.replace(half_series_number_regex(), " ")
       |> normalize()
       |> String.replace(digit_letter_regex(), "\\1 \\2")
@@ -1538,7 +1619,6 @@ defmodule TcgCheap.Sealed.Matcher do
     |> :unicode.characters_to_nfd_binary()
     |> String.replace(diacritic_regex(), "")
     |> String.replace("&", " and ")
-    |> String.replace("×", "x")
     |> String.replace(non_word_regex(), " ")
     |> String.trim()
   end
