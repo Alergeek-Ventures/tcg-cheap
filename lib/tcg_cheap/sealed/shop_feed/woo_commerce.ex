@@ -372,10 +372,11 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerce do
 
   defp store_only?(%Shop{store_only_term: nil}, _attributes), do: false
 
-  defp store_only?(%Shop{store_only_term: term}, attributes) when is_list(attributes) do
+  defp store_only?(%Shop{store_only_term: {taxonomy, slug}}, attributes)
+       when is_list(attributes) do
     Enum.any?(attributes, fn
-      %{"terms" => terms} when is_list(terms) ->
-        Enum.any?(terms, &(is_map(&1) and &1["slug"] == term))
+      %{"taxonomy" => ^taxonomy, "terms" => terms} when is_list(terms) ->
+        Enum.any?(terms, &(is_map(&1) and &1["slug"] == slug))
 
       _ ->
         false
