@@ -458,6 +458,15 @@ defmodule TcgCheap.Sealed.Shops.Sweden do
         shipping_from: Decimal.new("80"),
         free_shipping_from: nil,
         currency: "PLN"
+      },
+      # https://zycards.nl/verzending/ (2026-12-03): "Overige landen: € 15,-
+      # (Denemarken, Frankrijk, Italië, Luxemburg, Noorwegen, Oostenrijk, Polen,
+      # Slovenië, Slowakije, Spanje, Tsjechië en Zweden)"; no free delivery
+      # for them. Hungary, Croatia and Portugal are not named.
+      "zycards" => %{
+        shipping_from: Decimal.new("15"),
+        free_shipping_from: nil,
+        currency: "EUR"
       }
     }
   end

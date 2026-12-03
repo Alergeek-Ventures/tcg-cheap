@@ -745,6 +745,116 @@ defmodule TcgCheap.Sealed.Shops.Netherlands do
       shipping_from: nil,
       free_shipping_from: nil,
       pickup_city: nil
+    },
+    # Zy Cards, https://zycards.nl/verzending/ (2026-12-03): "Verzendkosten
+    # Nederland en België: € 4,95 (gratis verzending vanaf € 100,-)". Its
+    # categories hold boxes, blisters and packs of other games and
+    # accessories too, damaged boxes ("beschadigd", "scheurtje"), half boxes
+    # and deals of five or ten boxes.
+    %Shop{
+      key: "zycards",
+      name: "Zy Cards",
+      host: "zycards.nl",
+      source: WooCommerce,
+      category: "40,36,457,259,103,372,368,104",
+      product_path: @product,
+      excluded_title_phrases: [
+        "one piece",
+        "ultra pro",
+        "acryl",
+        "acrylic",
+        "beschadigd",
+        "scheurtje",
+        "zie afbeelding",
+        "half booster",
+        "x5 deal",
+        "x10"
+      ],
+      currency: "EUR",
+      country: "NL",
+      max_pages: 4,
+      shipping_from: Decimal.new("4.95"),
+      free_shipping_from: Decimal.new("100"),
+      pickup_city: nil
+    },
+    # Its Pokémon categories also list thousands of singles (a title rule keeps
+    # sealed products only) and accessories. Its delivery page names no price.
+    %Shop{
+      key: "globalcardshop",
+      name: "Global Card Shop",
+      host: "globalcardshop.com",
+      source: WooCommerce,
+      category: "56,61",
+      product_path: @product,
+      excluded_title_phrases: ["ninja turtles", "binder", "portfolio"],
+      currency: "EUR",
+      country: "NL",
+      max_pages: 10,
+      shipping_from: nil,
+      free_shipping_from: nil,
+      pickup_city: nil
+    },
+    # https://www.megawereld.nl/verzending-en-levering/ (2026-12-03):
+    # "Verzendkosten Nederland 4,99 België 7,99 Europa en wereldwijd
+    # Berekend"; "Gratis verzending vanaf €250".
+    %Shop{
+      key: "megawereld",
+      name: "MegaWereld",
+      host: "www.megawereld.nl",
+      source: WooCommerce,
+      category: "233,248,251,245,88,229",
+      product_path: @product,
+      excluded_title_phrases: ["half booster"],
+      currency: "EUR",
+      country: "NL",
+      max_pages: 5,
+      shipping_from: Decimal.new("4.99"),
+      free_shipping_from: Decimal.new("250"),
+      pickup_city: nil
+    },
+    # Its terms and pages name no delivery price. A damaged box says so in its
+    # title ("Licht Beschadigde Doos", "kleine beschadiging", "Schade").
+    %Shop{
+      key: "packbase",
+      name: "PackBase",
+      host: "packbase.nl",
+      source: WooCommerce,
+      category: "27,28",
+      product_path: ~r|\A/shop(?:/[a-z0-9]+(?:-[a-z0-9]+)*){2,5}/\z|,
+      excluded_title_phrases: ["beschadigde", "beschadigd", "beschadiging", "schade"],
+      currency: "EUR",
+      country: "NL",
+      max_pages: 4,
+      shipping_from: nil,
+      free_shipping_from: nil,
+      pickup_city: nil
+    },
+    # https://welpietoys.nl/informatie/veelgestelde-vragen/ (2026-12-03):
+    # "Wat zijn de verzendkosten? Parkstad en omgeving € 2,95 Nederland € 5,95
+    # Belgie & Duitsland € 9,50". Its Pokémon category also lists events and
+    # tickets, accessories and a smartwatch.
+    %Shop{
+      key: "welpietoys",
+      name: "Welpie Toys",
+      host: "welpietoys.nl",
+      source: WooCommerce,
+      category: "632",
+      product_path: ~r|\A/p/[a-z0-9]+(?:-[a-z0-9]+)*/\z|,
+      excluded_title_phrases: [
+        "event",
+        "ticket",
+        "smartwatch",
+        "acrylic",
+        "flip",
+        "alcove",
+        "pocketmap"
+      ],
+      currency: "EUR",
+      country: "NL",
+      max_pages: 2,
+      shipping_from: Decimal.new("5.95"),
+      free_shipping_from: nil,
+      pickup_city: nil
     }
   ]
 
