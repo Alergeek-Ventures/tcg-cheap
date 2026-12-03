@@ -1822,3 +1822,35 @@ msgstr "Booster Box ze setu Evolving Skies"
 #. contents item
 msgid "Build & Battle Box z dodatku Destined Rivals"
 msgstr "Build & Battle Box ze setu Destined Rivals"
+
+#. contents item
+msgid "Paldea Friends mini tin"
+msgstr "mini plechovka Paldea Friends"
+
+#. contents item
+msgid "Vibrant Paldea mini tin"
+msgstr "mini plechovka Vibrant Paldea"
+
+#. contents item
+msgid "minibooster Pokémon TCG (3 karty)"
+msgstr "minibooster Pokémon TCG (3 karty)"
+
+#. contents item
+msgid "znaczniki GX"
+msgstr "žetony GX"
+
+#. contents item
+msgid "losowa karta z dodatku Champion's Path"
+msgstr "náhodná karta ze setu Champion's Path"
+
+#. contents item
+msgid "losowa karta z dodatku Evolutions"
+msgstr "náhodná karta ze setu Evolutions"
+
+#. contents item
+msgid "losowa karta z dodatku Forbidden Light"
+msgstr "náhodná karta ze setu Forbidden Light"
+
+#. contents item
+msgid "losowa karta z dodatku Shiny Star V"
+msgstr "náhodná karta ze setu Shiny Star V"

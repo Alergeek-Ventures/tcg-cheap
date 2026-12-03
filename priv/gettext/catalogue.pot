@@ -1819,3 +1819,35 @@ msgstr ""
 #. contents item
 msgid "Build & Battle Box z dodatku Destined Rivals"
 msgstr ""
+
+#. contents item
+msgid "Paldea Friends mini tin"
+msgstr ""
+
+#. contents item
+msgid "Vibrant Paldea mini tin"
+msgstr ""
+
+#. contents item
+msgid "minibooster Pokémon TCG (3 karty)"
+msgstr ""
+
+#. contents item
+msgid "znaczniki GX"
+msgstr ""
+
+#. contents item
+msgid "losowa karta z dodatku Champion's Path"
+msgstr ""
+
+#. contents item
+msgid "losowa karta z dodatku Evolutions"
+msgstr ""
+
+#. contents item
+msgid "losowa karta z dodatku Forbidden Light"
+msgstr ""
+
+#. contents item
+msgid "losowa karta z dodatku Shiny Star V"
+msgstr ""
