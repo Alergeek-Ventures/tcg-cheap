@@ -13,7 +13,8 @@ defmodule TcgCheap.Sealed.Matcher do
       "half", "center", "mini", and edition languages) appears in the
       product name — so "Half Booster Box" never matches "Booster Box" and a
       Japanese offer never matches an English product, nor an offer saying
-      "English" (or "angielski", "engelsk"…) a product of another edition. A product's language
+      "English" (or "angielski", "engelsk", a bracketed "(EN)" or "(ANG)", an
+      upper-case "EN") a product of another edition. A product's language
       edition answers for its language word ("JP" for a Japanese product whose
       name does not say it), a single booster for "pack" ("Booster Pack") and
       a product also sold in a Jumbo version (Chinese sets) for "slim"; such
