@@ -4718,3 +4718,14 @@ msgstr "Er is geen kaart met die naam in deze set."
 #, elixir-autogen, elixir-format
 msgid "Wyczyść wyszukiwanie"
 msgstr "Zoekopdracht wissen"
+
+#: lib/tcg_cheap_web/live/browse_live.ex:515
+#: lib/tcg_cheap_web/live/browse_live.ex:519
+#, elixir-autogen, elixir-format
+msgid "Szukaj w tym secie"
+msgstr "Zoek in deze set"
+
+#: lib/tcg_cheap_web/components/set_components.ex:231
+#, elixir-autogen, elixir-format
+msgid "Pasujące: %{found} z %{total}"
+msgstr "Gevonden: %{found} van %{total}"

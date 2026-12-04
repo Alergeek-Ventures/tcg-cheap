@@ -4710,3 +4710,14 @@ msgstr "Ebben a szettben nincs ilyen nevű kártya."
 #, elixir-autogen, elixir-format
 msgid "Wyczyść wyszukiwanie"
 msgstr "Keresés törlése"
+
+#: lib/tcg_cheap_web/live/browse_live.ex:515
+#: lib/tcg_cheap_web/live/browse_live.ex:519
+#, elixir-autogen, elixir-format
+msgid "Szukaj w tym secie"
+msgstr "Keresés ebben a szettben"
+
+#: lib/tcg_cheap_web/components/set_components.ex:231
+#, elixir-autogen, elixir-format
+msgid "Pasujące: %{found} z %{total}"
+msgstr "Találat: %{found} / %{total}"

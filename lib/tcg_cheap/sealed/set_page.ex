@@ -34,8 +34,8 @@ defmodule TcgCheap.Sealed.SetPage do
 
   @doc """
   The expansion page's set (`set`) with its cards narrowed to a search's
-  matches (`Cards.Guide.matching_ids/2`), its card count and its pull rates
-  pointing at the rarity groups that remain. `id` is the expansion's
+  matches (`Cards.Guide.matching_ids/2`) and its pull rates pointing at the
+  rarity groups that remain; `card_count` stays the set's whole count. `id` is the expansion's
   Cardmarket id; nil without a set.
   """
   @spec search(map() | nil, integer(), String.t()) :: map() | nil
@@ -47,7 +47,6 @@ defmodule TcgCheap.Sealed.SetPage do
 
     set
     |> Map.put(:rarities, rarities)
-    |> Map.put(:card_count, Cards.SetCards.card_count(rarities))
     |> Map.update(:pull_rates, nil, fn
       nil -> nil
       pull_rates -> Cards.SetCards.retarget_rates(pull_rates, rarities)

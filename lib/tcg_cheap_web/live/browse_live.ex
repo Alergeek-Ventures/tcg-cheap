@@ -520,14 +520,14 @@ defmodule TcgCheapWeb.BrowseLive do
   defp card_count_label(_total, :out, _out_of_stock),
     do: gettext("%{cards} w sklepach", cards: Format.cards(0))
 
-  # The search field's label: on a set page its search covers its cards too.
+  # The search field's label: on a set page it filters that set's products and cards.
   defp search_label(:cards, _set_page), do: gettext("Szukaj karty")
   defp search_label(:products, nil), do: gettext("Szukaj produktu")
-  defp search_label(:products, _set_page), do: gettext("Szukaj produktu albo karty")
+  defp search_label(:products, _set_page), do: gettext("Szukaj w tym secie")
 
   defp search_placeholder(:cards, _set_page), do: gettext("np. Pikachu")
   defp search_placeholder(:products, nil), do: gettext("np. ETB")
-  defp search_placeholder(:products, _set_page), do: gettext("np. ETB albo Pikachu")
+  defp search_placeholder(:products, _set_page), do: gettext("Szukaj w tym secie")
 
   defp result_label(count, :cards), do: Format.cards(count)
 
@@ -841,6 +841,7 @@ defmodule TcgCheapWeb.BrowseLive do
                   priced_on={@set_cards.priced_on}
                   logo_url={@set_cards.logo_url}
                   query={@filters.query}
+                  total={@set_page.set.card_count}
                 />
               </div>
             </section>

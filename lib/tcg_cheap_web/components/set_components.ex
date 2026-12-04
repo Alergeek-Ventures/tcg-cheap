@@ -174,6 +174,11 @@ defmodule TcgCheapWeb.SetComponents do
   @doc "A set's cards by rarity, or a note that its card list is not known yet or (with a search) has no match."
   attr :rarities, :list, required: true
   attr :query, :string, default: ""
+
+  attr :total, :integer,
+    default: nil,
+    doc: "the set's whole card count, which a search's count is of"
+
   attr :cards_source_url, :string, default: nil
   attr :priced_on, Date, default: nil
   attr :logo_url, :string, default: nil
@@ -200,7 +205,12 @@ defmodule TcgCheapWeb.SetComponents do
       <div class="product-section-heading set-cards-heading">
         <h2 id="product-cards-title">
           {gettext("Karty do zdobycia")}
-          <span class="heading-count">{set_card_count(@rarities)}</span>
+          <span class="heading-count">
+            {if(@query == "",
+              do: set_card_count(@rarities),
+              else: matching_cards(@rarities, @total)
+            )}
+          </span>
         </h2>
         <img :if={@logo_url} src={@logo_url} alt="" class="set-cards-logo" />
       </div>
@@ -209,10 +219,19 @@ defmodule TcgCheapWeb.SetComponents do
         rarities={@rarities}
         cards_source_url={@cards_source_url}
         priced_on={@priced_on}
+        open_all?={@query != ""}
       />
     </section>
     """
   end
+
+  @doc ~S'"Matching: 3 of 10" for a search in a set.'
+  def matching_cards(rarities, total),
+    do:
+      gettext("Pasujące: %{found} z %{total}",
+        found: Format.number(Cards.SetCards.card_count(rarities)),
+        total: Format.number(total)
+      )
 
   @doc ~S'"295 kart w secie".'
   def set_card_count(rarities) do
@@ -233,6 +252,10 @@ defmodule TcgCheapWeb.SetComponents do
   attr :priced_on, Date, default: nil
   attr :open_first?, :boolean, default: true
 
+  attr :open_all?, :boolean,
+    default: false,
+    doc: "every group is open, as a search's hits sit in any of them"
+
   def rarity_cards(assigns) do
     ~H"""
     <p :if={@cards_source_url} id={"#{@id}-unofficial"} class="guide-note pull-rates-estimate">
@@ -249,7 +272,7 @@ defmodule TcgCheapWeb.SetComponents do
         :for={{group, index} <- Enum.with_index(@rarities)}
         id={"#{@id}-#{index}"}
         class="set-cards-group"
-        open={@open_first? and index == 0}
+        open={@open_all? or (@open_first? and index == 0)}
       >
         <summary>
           <span class="set-cards-rarity">{group.rarity || gettext("Rzadkość nieznana")}</span>
