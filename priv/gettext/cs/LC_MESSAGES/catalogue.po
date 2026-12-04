@@ -1854,3 +1854,31 @@ msgstr "náhodná karta ze setu Forbidden Light"
 #. contents item
 msgid "losowa karta z dodatku Shiny Star V"
 msgstr "náhodná karta ze setu Shiny Star V"
+
+#. contents item
+msgid "losowa karta z dodatku Steam Siege"
+msgstr "náhodná karta ze setu Steam Siege"
+
+#. contents item
+msgid "losowa karta z dodatku Boundaries Crossed"
+msgstr "náhodná karta ze setu Boundaries Crossed"
+
+#. contents item
+msgid "losowa karta z dodatku Emerging Powers"
+msgstr "náhodná karta ze setu Emerging Powers"
+
+#. contents item
+msgid "losowa karta z dodatku Power Keepers"
+msgstr "náhodná karta ze setu Power Keepers"
+
+#. contents item
+msgid "losowa karta z dodatku Sandstorm"
+msgstr "náhodná karta ze setu Sandstorm"
+
+#. contents item
+msgid "losowa karta z dodatku Legendary Treasures"
+msgstr "náhodná karta ze setu Legendary Treasures"
+
+#. contents item
+msgid "losowa (1 z 4: Oricorio, Pyukumuku, Deoxys, Latias – SWSH 168–171)"
+msgstr "náhodná (1 ze 4: Oricorio, Pyukumuku, Deoxys, Latias – SWSH 168–171)"

@@ -1854,3 +1854,31 @@ msgstr ""
 #. contents item
 msgid "losowa karta z dodatku Shiny Star V"
 msgstr ""
+
+#. contents item
+msgid "losowa karta z dodatku Steam Siege"
+msgstr ""
+
+#. contents item
+msgid "losowa karta z dodatku Boundaries Crossed"
+msgstr ""
+
+#. contents item
+msgid "losowa karta z dodatku Emerging Powers"
+msgstr ""
+
+#. contents item
+msgid "losowa karta z dodatku Power Keepers"
+msgstr ""
+
+#. contents item
+msgid "losowa karta z dodatku Sandstorm"
+msgstr ""
+
+#. contents item
+msgid "losowa karta z dodatku Legendary Treasures"
+msgstr ""
+
+#. contents item
+msgid "losowa (1 z 4: Oricorio, Pyukumuku, Deoxys, Latias – SWSH 168–171)"
+msgstr ""
