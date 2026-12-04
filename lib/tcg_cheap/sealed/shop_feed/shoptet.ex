@@ -47,8 +47,8 @@ defmodule TcgCheap.Sealed.ShopFeed.Shoptet do
   # (a tax tooltip), "€79.90" or "5.499,90 €". The amount is read whole: its
   # thousands are grouped by spaces or dots, and a dot is decimal only before
   # one or two digits ("79.90", never "5.499"). Exactly one currency sign,
-  # before or after it.
-  @shown_price ~r/\A(?:od )?(?:(?<before>\p{Sc}) ?)?(?:(?<grouped>\d{1,3}(?:\.\d{3})+)(?:,(?<grouped_cents>\d{1,2}))?|(?<whole>\d{1,3}(?: \d{3})+|\d+)(?:[,.](?<cents>\d{1,2}))?)(?: ?(?<after>\p{Sc}|\p{L}+))?(?: ?\/ ?\p{L}+\.?)?(?: \?)?\z/u
+  # before or after it. Only ASCII digits: any other text is not read.
+  @shown_price ~r/\A(?:od )?(?:(?<before>\p{Sc}) ?)?(?:(?<grouped>[0-9]{1,3}(?:\.[0-9]{3})+)(?:,(?<grouped_cents>[0-9]{1,2}))?|(?<whole>[0-9]{1,3}(?: [0-9]{3})+|[0-9]+)(?:[,.](?<cents>[0-9]{1,2}))?)(?: ?(?<after>\p{Sc}|\p{L}+))?(?: ?\/ ?\p{L}+\.?)?(?: \?)?\z/u
   # What a card's badges and a variant's name (after `Matcher.normalize/1`)
   # say about a copy that is not new, in the languages of the shops. Some
   # shops put the damage or live-opening warning only on a badge.
@@ -447,18 +447,17 @@ defmodule TcgCheap.Sealed.ShopFeed.Shoptet do
   # price (`.price-final` marked `data-testid="productCardPrice"`; a unit,
   # club or struck-through price beside it is not marked so) when the card
   # shows one and all of its text reads as one price (`@shown_price`).
-  # Otherwise nil: nothing read with certainty.
+  # Otherwise nil: nothing read with certainty. Text that is not UTF-8 is not
+  # read either (the text helpers would raise on it).
   defp shown_price(node) do
-    texts =
-      node
-      |> Floki.find(~s(.price-final[data-testid="productCardPrice"]))
-      |> Enum.map(&HtmlListing.text/1)
-      |> Enum.reject(&is_nil/1)
+    prices = Floki.find(node, ~s(.price-final[data-testid="productCardPrice"]))
 
-    with [text] <- texts,
+    with true <- Enum.all?(prices, &String.valid?(Floki.text(&1))),
+         [text] <- prices |> Enum.map(&HtmlListing.text/1) |> Enum.reject(&is_nil/1),
          %{} = parts <- Regex.named_captures(@shown_price, text),
-         {:ok, sign} <- shown_sign(parts) do
-      {sign, shown_amount(parts)}
+         {:ok, sign} <- shown_sign(parts),
+         {:ok, amount} <- shown_amount(parts) do
+      {sign, amount}
     else
       _ -> nil
     end
@@ -474,8 +473,15 @@ defmodule TcgCheap.Sealed.ShopFeed.Shoptet do
   defp shown_amount(%{"grouped" => grouped, "grouped_cents" => cents}),
     do: amount(String.replace(grouped, ".", ""), cents)
 
-  defp amount(whole, ""), do: Decimal.new(whole)
-  defp amount(whole, cents), do: Decimal.new(whole <> "." <> cents)
+  defp amount(whole, ""), do: decimal(whole)
+  defp amount(whole, cents), do: decimal(whole <> "." <> cents)
+
+  defp decimal(number) do
+    case Decimal.parse(number) do
+      {decimal, ""} -> {:ok, decimal}
+      _ -> :error
+    end
+  end
 
   # A card whose valid microdata price (`ShopFeed.decimal_price/2`) is not
   # the price it shows, in amount or in currency, is not an offer. A sign the
