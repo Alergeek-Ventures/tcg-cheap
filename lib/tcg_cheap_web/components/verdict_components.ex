@@ -107,6 +107,14 @@ defmodule TcgCheapWeb.VerdictComponents do
 
   def verdict_label(%{status: :out_of_stock}), do: gettext("Brak w sklepach")
 
+  @doc "Why a product only shops abroad have is not rated good: its delivery costs more than it does."
+  @spec delivery_over_item_note() :: String.t()
+  def delivery_over_item_note,
+    do:
+      gettext(
+        "Dostawa z zagranicy kosztuje więcej niż sam produkt, więc nie oceniamy tej ceny jako dobrej."
+      )
+
   def single_verdict_status(:cheaper), do: :good
   def single_verdict_status(:expensive), do: :expensive
   def single_verdict_status(v) when v in [:similar, :pennies], do: :normal

@@ -1325,6 +1325,11 @@ msgstr ""
 msgid "%{verdict} – typowa cena w %{shops} sklepach to %{typical}."
 msgstr ""
 
+#: lib/tcg_cheap_web/seo/product.ex:187
+#, elixir-autogen, elixir-format
+msgid "%{verdict} – typowa cena z dostawą w %{shops} sklepach to %{typical}."
+msgstr ""
+
 #: lib/tcg_cheap_web/seo/product.ex:151
 #, elixir-autogen, elixir-format
 msgid "%{name} – cena i lista kart"
@@ -4690,4 +4695,8 @@ msgstr ""
 #: lib/tcg_cheap_web/page_markdown.ex:143
 #, elixir-autogen, elixir-format
 msgid "%{cards} w sklepach"
+
+#: lib/tcg_cheap_web/components/verdict_components.ex:114
+#, elixir-autogen, elixir-format
+msgid "Dostawa z zagranicy kosztuje więcej niż sam produkt, więc nie oceniamy tej ceny jako dobrej."
 msgstr ""

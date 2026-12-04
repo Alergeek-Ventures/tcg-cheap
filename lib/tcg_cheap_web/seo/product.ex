@@ -176,13 +176,17 @@ defmodule TcgCheapWeb.SEO.Product do
   defp set_content(_page), do: [gettext("Porównanie cen w sklepach i historia cen.")]
 
   defp comparison(%{status: status, typical: typical, typical_source: :shops} = verdict)
-       when status in [:good, :normal, :expensive],
-       do:
-         gettext("%{verdict} – typowa cena w %{shops} sklepach to %{typical}.",
-           verdict: VerdictComponents.verdict_label(verdict),
-           typical: Format.limit_price(typical),
-           shops: length(verdict.shop_prices)
-         )
+       when status in [:good, :normal, :expensive] do
+    args = [
+      verdict: VerdictComponents.verdict_label(verdict),
+      typical: Format.limit_price(typical),
+      shops: length(verdict.shop_prices)
+    ]
+
+    if verdict.typical_with_delivery,
+      do: gettext("%{verdict} – typowa cena z dostawą w %{shops} sklepach to %{typical}.", args),
+      else: gettext("%{verdict} – typowa cena w %{shops} sklepach to %{typical}.", args)
+  end
 
   defp comparison(_verdict), do: nil
 

@@ -1350,6 +1350,11 @@ msgstr "%{name}: prednaročilo od %{price} v trgovini %{shop}."
 msgid "%{verdict} – typowa cena w %{shops} sklepach to %{typical}."
 msgstr "%{verdict} – tipična cena v %{shops} trgovinah je %{typical}."
 
+#: lib/tcg_cheap_web/seo/product.ex:187
+#, elixir-autogen, elixir-format
+msgid "%{verdict} – typowa cena z dostawą w %{shops} sklepach to %{typical}."
+msgstr "%{verdict} – tipična cena z dostavo v %{shops} trgovinah je %{typical}."
+
 #: lib/tcg_cheap_web/seo/product.ex:151
 #, elixir-autogen, elixir-format
 msgid "%{name} – cena i lista kart"
@@ -4746,3 +4751,8 @@ msgstr "ocena: kurirska pošiljka s popolnim zavarovanjem"
 #, elixir-autogen, elixir-format
 msgid "%{cards} w sklepach"
 msgstr "%{cards} na zalogi"
+
+#: lib/tcg_cheap_web/components/verdict_components.ex:114
+#, elixir-autogen, elixir-format
+msgid "Dostawa z zagranicy kosztuje więcej niż sam produkt, więc nie oceniamy tej ceny jako dobrej."
+msgstr "Dostava iz tujine stane več kot sam izdelek, zato te cene ne ocenjujemo kot dobre."

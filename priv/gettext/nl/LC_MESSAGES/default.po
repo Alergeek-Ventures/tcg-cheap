@@ -1326,6 +1326,11 @@ msgstr "%{name}: pre-order vanaf %{price} bij %{shop}."
 msgid "%{verdict} – typowa cena w %{shops} sklepach to %{typical}."
 msgstr "%{verdict} – de gebruikelijke prijs bij %{shops} winkels is %{typical}."
 
+#: lib/tcg_cheap_web/seo/product.ex:187
+#, elixir-autogen, elixir-format
+msgid "%{verdict} – typowa cena z dostawą w %{shops} sklepach to %{typical}."
+msgstr "%{verdict} – de gebruikelijke prijs inclusief verzending bij %{shops} winkels is %{typical}."
+
 #: lib/tcg_cheap_web/seo/product.ex:151
 #, elixir-autogen, elixir-format
 msgid "%{name} – cena i lista kart"
@@ -4692,3 +4697,8 @@ msgstr "schatting: koerierspakket met volledige verzekering"
 #, elixir-autogen, elixir-format
 msgid "%{cards} w sklepach"
 msgstr "%{cards} op voorraad"
+
+#: lib/tcg_cheap_web/components/verdict_components.ex:114
+#, elixir-autogen, elixir-format
+msgid "Dostawa z zagranicy kosztuje więcej niż sam produkt, więc nie oceniamy tej ceny jako dobrej."
+msgstr "De verzending uit het buitenland kost meer dan het product zelf, dus we beoordelen deze prijs niet als goed."

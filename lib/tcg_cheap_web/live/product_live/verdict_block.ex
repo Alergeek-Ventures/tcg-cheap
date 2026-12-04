@@ -169,6 +169,9 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
       </div>
       <p :if={@reason} id="verdict-reason" class="verdict-reason">{@reason}</p>
       <p :if={@good_bound} id="verdict-good-bound" class="verdict-reason">{@good_bound}</p>
+      <p :if={@verdict.delivery_over_item} id="verdict-delivery" class="verdict-reason">
+        {delivery_over_item_note()}
+      </p>
       <p :if={@verdict.status == :cardmarket} id="verdict-cardmarket" class="verdict-cardmarket">
         <.cardmarket_price
           price={@verdict.typical}
@@ -335,7 +338,7 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
     shops = Format.in_shops(length(verdict.shop_prices))
     price = Format.limit_price(verdict.typical)
 
-    if verdict.typical_with_delivery?,
+    if verdict.typical_with_delivery,
       do: gettext("Typowa cena dziś w %{shops}, z dostawą: %{price}", shops: shops, price: price),
       else:
         gettext("Typowa cena dziś w %{shops}, bez dostawy: %{price}", shops: shops, price: price)
