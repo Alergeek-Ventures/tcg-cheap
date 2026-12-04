@@ -406,7 +406,7 @@ defmodule TcgCheapWeb.PageMarkdown do
       search_results(query != "", product_count || length(summaries), set),
       section(gettext("Produkty"), products_table(summaries)),
       set && pull_rates(set),
-      set && set.rarities != [] && cards(set)
+      set && set.rarities != [] && cards(set, query)
     ])
   end
 
@@ -846,16 +846,20 @@ defmodule TcgCheapWeb.PageMarkdown do
 
   # Every card of the set by rarity, at the lower of its shop price and its
   # Cardmarket trend, as the set page lists them.
-  defp cards(set) do
+  defp cards(set, query) do
     section(
-      gettext("Lista kart (%{cards})",
-        cards: Format.cards(Cards.SetCards.card_count(set.rarities))
-      ),
+      gettext("Lista kart (%{cards})", cards: set_cards_count(set, query)),
       Enum.map(set.rarities, fn %{rarity: rarity, cards: cards} ->
         "### #{rarity || gettext("Bez rzadkości")}\n\n" <> list(Enum.map(cards, &card_line/1))
       end)
     )
   end
+
+  # A search counts its matches of the set's whole count; the plain list, its cards.
+  defp set_cards_count(set, ""), do: Format.cards(Cards.SetCards.card_count(set.rarities))
+
+  defp set_cards_count(set, _query),
+    do: TcgCheapWeb.SetComponents.matching_cards(set.rarities, set.card_count)
 
   defp card_line(card) do
     name = "#{card.name} #{card.number}"

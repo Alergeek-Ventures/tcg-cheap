@@ -183,16 +183,6 @@ defmodule TcgCheapWeb.MarkdownController do
     end
   end
 
-  # The HTML list trims the search and keeps this many characters of it.
-  @max_query_length 100
-  defp query_param(params),
-    do:
-      params
-      |> Map.get("q", "")
-      |> to_string()
-      |> String.trim()
-      |> String.slice(0, @max_query_length)
-
   defp search_set(nil, _id, _query), do: nil
   defp search_set(set, _id, ""), do: set
   defp search_set(set, id, query), do: SetPage.search(set, id, query)

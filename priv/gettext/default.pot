@@ -4695,6 +4695,12 @@ msgstr ""
 #: lib/tcg_cheap_web/page_markdown.ex:143
 #, elixir-autogen, elixir-format
 msgid "%{cards} w sklepach"
+msgstr ""
+
+#: lib/tcg_cheap_web/components/verdict_components.ex:114
+#, elixir-autogen, elixir-format
+msgid "Dostawa z zagranicy kosztuje więcej niż sam produkt, więc nie oceniamy tej ceny jako dobrej."
+msgstr ""
 
 #: lib/tcg_cheap_web/live/browse_live.ex:644
 #: lib/tcg_cheap_web/page_markdown.ex:379
@@ -4712,7 +4718,13 @@ msgstr ""
 msgid "Wyczyść wyszukiwanie"
 msgstr ""
 
-#: lib/tcg_cheap_web/components/verdict_components.ex:114
+#: lib/tcg_cheap_web/live/browse_live.ex:515
+#: lib/tcg_cheap_web/live/browse_live.ex:519
 #, elixir-autogen, elixir-format
-msgid "Dostawa z zagranicy kosztuje więcej niż sam produkt, więc nie oceniamy tej ceny jako dobrej."
+msgid "Szukaj w tym secie"
+msgstr ""
+
+#: lib/tcg_cheap_web/components/set_components.ex:231
+#, elixir-autogen, elixir-format
+msgid "Pasujące: %{found} z %{total}"
 msgstr ""

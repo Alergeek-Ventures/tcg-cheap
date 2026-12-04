@@ -4718,3 +4718,14 @@ msgstr "Det finns inget kort med det namnet i detta set."
 #, elixir-autogen, elixir-format
 msgid "Wyczyść wyszukiwanie"
 msgstr "Rensa sökningen"
+
+#: lib/tcg_cheap_web/live/browse_live.ex:515
+#: lib/tcg_cheap_web/live/browse_live.ex:519
+#, elixir-autogen, elixir-format
+msgid "Szukaj w tym secie"
+msgstr "Sök i det här setet"
+
+#: lib/tcg_cheap_web/components/set_components.ex:231
+#, elixir-autogen, elixir-format
+msgid "Pasujące: %{found} z %{total}"
+msgstr "Träffar: %{found} av %{total}"

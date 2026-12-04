@@ -4737,3 +4737,14 @@ msgstr "Nie ma w tym secie karty o tej nazwie."
 #, elixir-autogen, elixir-format
 msgid "Wyczyść wyszukiwanie"
 msgstr "Wyczyść wyszukiwanie"
+
+#: lib/tcg_cheap_web/live/browse_live.ex:515
+#: lib/tcg_cheap_web/live/browse_live.ex:519
+#, elixir-autogen, elixir-format
+msgid "Szukaj w tym secie"
+msgstr "Szukaj w tym secie"
+
+#: lib/tcg_cheap_web/components/set_components.ex:231
+#, elixir-autogen, elixir-format
+msgid "Pasujące: %{found} z %{total}"
+msgstr "Pasujące: %{found} z %{total}"

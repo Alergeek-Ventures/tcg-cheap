@@ -4710,3 +4710,14 @@ msgstr "There is no card by that name in this set."
 #, elixir-autogen, elixir-format
 msgid "Wyczyść wyszukiwanie"
 msgstr "Clear search"
+
+#: lib/tcg_cheap_web/live/browse_live.ex:515
+#: lib/tcg_cheap_web/live/browse_live.ex:519
+#, elixir-autogen, elixir-format
+msgid "Szukaj w tym secie"
+msgstr "Search in this set"
+
+#: lib/tcg_cheap_web/components/set_components.ex:231
+#, elixir-autogen, elixir-format
+msgid "Pasujące: %{found} z %{total}"
+msgstr "Matching: %{found} of %{total}"
