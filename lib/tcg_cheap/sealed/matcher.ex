@@ -516,8 +516,15 @@ defmodule TcgCheap.Sealed.Matcher do
   # A count of one ("1 szt.", "1 sztuka", "1 ks", "1 pcs", "1 stuk", "1 kom")
   # fills the same slot without saying how many pieces: one is what a shop sells
   # unless it says otherwise. "1st" is an edition, not a count, and stays.
+  # A number of a product's own name is no count, even followed by a unit: the
+  # catalogue numbers products after "version", "series", "vol."/"volume",
+  # "set", "part", "sheet", "file" and "stage" ("Zarude 2-Pack Blister Version 1",
+  # "Expansion Sheet Series 1: … - Sheet 1", "Golisopod Stage 1 Blister").
   defp single_item_regex,
-    do: CompiledRegex.get(fn -> ~r/ 1 (?:szt\w*|ks|db|pcs|stuk\w*|kom) / end)
+    do:
+      CompiledRegex.get(fn ->
+        ~r/ (?<!\b(?:version|series|vol|volume|sheet|set|part|file|stage) )1 (?:szt\w*|ks|db|pcs|stuk\w*|kom) /
+      end)
 
   # Pack counts such as "(36)" or "(10 boosterów)" say nothing about identity
   # (but for 18, see `half_display/1`).
