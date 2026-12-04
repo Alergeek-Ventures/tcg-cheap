@@ -231,7 +231,7 @@ defmodule TcgCheapWeb.BrowseLive do
     {unavailable, out_more?, out_count} =
       Cards.Guide.browse(Map.put(filters, :stock, :out), 0, market)
 
-    only_out? = count == 0
+    only_out? = count == 0 and out_count > 0
     rows = if only_out?, do: unavailable, else: available
 
     socket
@@ -487,14 +487,16 @@ defmodule TcgCheapWeb.BrowseLive do
     |> stream(:cards_out, rows)
   end
 
-  # A card list's counter says which cards it counts: those shops have in
-  # stock, or, when none of them has one, those only Cardmarket prices, under
-  # the same heading as a mixed list's cards without stock.
-  defp card_count_label(:in, in_stock),
+  # A card list's counter counts the cards shops have in stock, with or without
+  # a search; the cards no shop has stand under their own heading. An empty
+  # result is the plain zero.
+  defp card_count_label(0, _stock, _main), do: Format.cards(0)
+
+  defp card_count_label(_total, :in, in_stock),
     do: gettext("%{cards} w sklepach", cards: Format.cards(in_stock))
 
-  defp card_count_label(:out, out_of_stock),
-    do: gettext("Bez towaru: %{cards}", cards: Format.cards(out_of_stock))
+  defp card_count_label(_total, :out, _out_of_stock),
+    do: gettext("%{cards} w sklepach", cards: Format.cards(0))
 
   defp result_label(count, :cards), do: Format.cards(count)
 
@@ -634,7 +636,7 @@ defmodule TcgCheapWeb.BrowseLive do
                 </h2>
                 <p id="guide-result-count" aria-live="polite">
                   {if(@filters.mode == :cards,
-                    do: card_count_label(@cards_stock, @cards_main_count),
+                    do: card_count_label(@result_count, @cards_stock, @cards_main_count),
                     else: result_label(@result_count, @filters.mode)
                   )}
                 </p>
@@ -653,6 +655,13 @@ defmodule TcgCheapWeb.BrowseLive do
               >
                 {cards_delivery_note(@cards_shops)}
               </p>
+              <h3
+                :if={@filters.mode == :cards && @cards_stock == :out}
+                id="guide-cards-out-title"
+                class="guide-out-title"
+              >
+                {gettext("Bez towaru: %{cards}", cards: result_label(@cards_main_count, :cards))}
+              </h3>
               <ul
                 id="guide-products"
                 class="guide-products"
@@ -721,6 +730,13 @@ defmodule TcgCheapWeb.BrowseLive do
                 </p>
               </div>
               <%!-- A search with few results lists the cards no shop has in stock too, under the others. --%>
+              <h3
+                :if={@cards_out_count > 0 && few_results?(@filters, @result_count)}
+                id="guide-cards-out-title"
+                class="guide-out-title"
+              >
+                {gettext("Bez towaru: %{cards}", cards: result_label(@cards_out_count, :cards))}
+              </h3>
               <ul
                 :if={@cards_out_count > 0 && few_results?(@filters, @result_count)}
                 id="guide-cards-out-list"
@@ -741,7 +757,12 @@ defmodule TcgCheapWeb.BrowseLive do
                 label={gettext("Bez towaru: %{cards}", cards: result_label(@cards_out_count, :cards))}
               >
                 <ul id="guide-cards-out-list" class="guide-products" phx-update="stream">
-                  <.card_row :for={{dom_id, row} <- @streams.cards_out} id={dom_id} row={row} />
+                  <.card_row
+                    :for={{dom_id, row} <- @streams.cards_out}
+                    id={dom_id}
+                    row={row}
+                    cardmarket_caption?
+                  />
                 </ul>
                 <div :if={@cards_out_more?} class="guide-more">
                   <button

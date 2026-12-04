@@ -47,12 +47,22 @@ defmodule TcgCheapWeb.MarkdownController do
     query = query_param(params)
     expansion = expansion_param(params)
 
-    {cards, _more?, _count} = cards_on_list(query, expansion, region)
-    {out_cards, _out_more?, _out_count} = cards_off_list(query, expansion, region)
+    {cards, _more?, count} = cards_on_list(query, expansion, region)
+    {out_cards, _out_more?, out_count} = cards_off_list(query, expansion, region)
 
     market = if Region.singles?(region), do: Cards.SinglesBanner.market(region.market)
     seo = SEO.Cards.metadata(%{}, market)
-    send_markdown(conn, seo, PageMarkdown.cards(seo, cards, Date.utc_today(), query, out_cards))
+
+    send_markdown(
+      conn,
+      seo,
+      PageMarkdown.cards(seo, cards, Date.utc_today(),
+        query: query,
+        count: count,
+        out_cards: out_cards,
+        out_count: out_count
+      )
+    )
   end
 
   defp cards_on_list("", nil, region) do
