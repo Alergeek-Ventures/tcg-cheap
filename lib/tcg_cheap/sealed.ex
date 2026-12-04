@@ -71,6 +71,12 @@ defmodule TcgCheap.Sealed do
       annotations: [read_only_hint: false, destructive_hint: false, idempotent_hint: true]
     )
 
+    tool(:list_price_history, AgentTools, :price_history, annotations: [read_only_hint: true])
+
+    tool(:remove_price_points, AgentTools, :remove_price_points,
+      annotations: [read_only_hint: false, destructive_hint: true, idempotent_hint: true]
+    )
+
     tool(:set_product_eans, AgentTools, :set_product_eans,
       annotations: [read_only_hint: false, destructive_hint: false, idempotent_hint: true]
     )
@@ -245,6 +251,8 @@ defmodule TcgCheap.Sealed do
       define :list_daily_prices_on, action: :on, args: [:date]
       define :list_price_history, action: :history, args: [:product_id, :since]
       define :list_price_histories, action: :histories, args: [:product_ids, :since]
+      define :list_daily_prices_for, action: :on_dates, args: [:product_id, :dates]
+      define :clear_daily_price, action: :clear_shop_price
 
       define :get_last_stocked_day,
         action: :last_stocked,
@@ -269,6 +277,12 @@ defmodule TcgCheap.Sealed do
         args: [:product_id, :market],
         get?: true,
         not_found_error?: false
+
+      define :list_market_daily_prices_for,
+        action: :on_dates,
+        args: [:product_id, :market, :dates]
+
+      define :clear_market_daily_price, action: :clear_shop_price
     end
   end
 
