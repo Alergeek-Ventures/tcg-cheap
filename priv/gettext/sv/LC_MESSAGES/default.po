@@ -4452,10 +4452,10 @@ msgstr "från"
 msgid "premiera %{when}"
 msgstr "släpps %{when}"
 
-#: lib/tcg_cheap_web/live/home_live.ex:605
+#: lib/tcg_cheap_web/live/home_live.ex:560
 #, elixir-autogen, elixir-format
-msgid "tyle kosztuje najdroższa karta w sklepach"
-msgstr "så mycket kostar det dyraste kortet i butikerna"
+msgid "najdroższa karta w sklepach"
+msgstr "det dyraste kortet i butikerna"
 
 #: lib/tcg_cheap_web/live/home_live.ex:683
 #, elixir-autogen, elixir-format

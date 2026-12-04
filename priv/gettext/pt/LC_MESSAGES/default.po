@@ -4450,10 +4450,10 @@ msgstr "desde"
 msgid "premiera %{when}"
 msgstr "estreia %{when}"
 
-#: lib/tcg_cheap_web/live/home_live.ex:605
+#: lib/tcg_cheap_web/live/home_live.ex:560
 #, elixir-autogen, elixir-format
-msgid "tyle kosztuje najdroższa karta w sklepach"
-msgstr "é quanto custa a carta mais cara nas lojas"
+msgid "najdroższa karta w sklepach"
+msgstr "a carta mais cara nas lojas"
 
 #: lib/tcg_cheap_web/live/home_live.ex:683
 #, elixir-autogen, elixir-format

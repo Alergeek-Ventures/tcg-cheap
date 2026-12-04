@@ -4444,10 +4444,10 @@ msgstr "már"
 msgid "premiera %{when}"
 msgstr "megjelenés: %{when}"
 
-#: lib/tcg_cheap_web/live/home_live.ex:605
+#: lib/tcg_cheap_web/live/home_live.ex:560
 #, elixir-autogen, elixir-format
-msgid "tyle kosztuje najdroższa karta w sklepach"
-msgstr "ennyibe kerül a legdrágább kártya a boltokban"
+msgid "najdroższa karta w sklepach"
+msgstr "a legdrágább kártya a boltokban"
 
 #: lib/tcg_cheap_web/live/home_live.ex:683
 #, elixir-autogen, elixir-format

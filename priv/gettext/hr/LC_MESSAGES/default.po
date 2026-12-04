@@ -4470,10 +4470,10 @@ msgstr "od"
 msgid "premiera %{when}"
 msgstr "izlazi %{when}"
 
-#: lib/tcg_cheap_web/live/home_live.ex:605
+#: lib/tcg_cheap_web/live/home_live.ex:560
 #, elixir-autogen, elixir-format
-msgid "tyle kosztuje najdroższa karta w sklepach"
-msgstr "toliko košta najskuplja karta u trgovinama"
+msgid "najdroższa karta w sklepach"
+msgstr "najskuplja karta u trgovinama"
 
 #: lib/tcg_cheap_web/live/home_live.ex:683
 #, elixir-autogen, elixir-format

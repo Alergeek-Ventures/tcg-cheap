@@ -4451,9 +4451,9 @@ msgstr ""
 msgid "premiera %{when}"
 msgstr ""
 
-#: lib/tcg_cheap_web/live/home_live.ex:605
+#: lib/tcg_cheap_web/live/home_live.ex:560
 #, elixir-autogen, elixir-format
-msgid "tyle kosztuje najdroższa karta w sklepach"
+msgid "najdroższa karta w sklepach"
 msgstr ""
 
 #: lib/tcg_cheap_web/live/home_live.ex:683

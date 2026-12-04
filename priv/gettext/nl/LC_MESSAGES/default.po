@@ -4452,10 +4452,10 @@ msgstr "vanaf"
 msgid "premiera %{when}"
 msgstr "verschijnt %{when}"
 
-#: lib/tcg_cheap_web/live/home_live.ex:605
+#: lib/tcg_cheap_web/live/home_live.ex:560
 #, elixir-autogen, elixir-format
-msgid "tyle kosztuje najdroższa karta w sklepach"
-msgstr "zoveel kost de duurste kaart in de winkels"
+msgid "najdroższa karta w sklepach"
+msgstr "de duurste kaart in de winkels"
 
 #: lib/tcg_cheap_web/live/home_live.ex:683
 #, elixir-autogen, elixir-format
