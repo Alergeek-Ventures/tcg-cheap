@@ -1320,8 +1320,8 @@ msgstr "%{verdict}. Jellemző ár %{shops} boltban: %{typical}."
 
 #: lib/tcg_cheap_web/seo/product.ex:187
 #, elixir-autogen, elixir-format
-msgid "%{verdict} – typowa cena z dostawą w %{shops} sklepach to %{typical}."
-msgstr "%{verdict}. Jellemző ár szállítással %{shops} boltban: %{typical}."
+msgid "%{verdict} – typowa cena z dostawą: %{typical}."
+msgstr "%{verdict}. Jellemző ár szállítással: %{typical}."
 
 #: lib/tcg_cheap_web/seo/product.ex:151
 #, elixir-autogen, elixir-format
