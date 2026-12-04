@@ -702,14 +702,15 @@ defmodule TcgCheapWeb.BrowseLive do
                 phx-update="stream"
                 data-track-positions
               >
+                <%!-- Stays in the render (a stream container keeps what no longer renders); only:block shows it where nothing is found. --%>
                 <li
-                  :if={
-                    @filters.mode == :cards or
-                      (@result_count == 0 and
-                         (is_nil(@set_card_count) or @set_card_count == 0))
-                  }
                   id="guide-products-empty"
-                  class="guide-empty hidden only:block"
+                  class={[
+                    "guide-empty hidden",
+                    (@filters.mode == :cards or
+                       (@result_count == 0 and (is_nil(@set_card_count) or @set_card_count == 0))) &&
+                      "only:block"
+                  ]}
                 >
                   <%= if @filters.mode == :cards do %>
                     {gettext("Nie znaleźliśmy takiej karty. Wpisz angielską nazwę, np. Pikachu.")}
