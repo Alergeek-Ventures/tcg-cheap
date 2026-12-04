@@ -501,9 +501,17 @@ defmodule TcgCheap.Sealed.Matcher do
         ~r/(?:\A| )(?:([2-9]|[1-9]\d) ?(?:ks|db|stuks?|buc|kom)|(?:sada|set of|set van) ([2-9]|[1-9]\d))(?= |\z)(?! (?:na|per|pro) )/
       end)
 
-  # A shop's purchase limit in a title ("MAX 2 PER KUND", "Max 2 st per kund", Dutch "(Max 1)")
-  # names no product.
-  defp purchase_limit_regex, do: CompiledRegex.get(fn -> ~r/ max \d+ (?:st )?(?:per kund )?/ end)
+  # A shop's purchase limit in a title ("MAX 2 PER KUND", "Max 2 st per kund", Dutch "(Max 1)",
+  # Czech "1ks na zákazníka", Hungarian "[max. 1 db/fő]", Polish "LIMIT 2 szt. na osobę/firmę"
+  # or "Limit 2/os", Portuguese "Máximo 1 Por Cliente") names no product, and its count is
+  # no piece count. Read on the normalized title, where punctuation is already a space
+  # ("1ks/2ks" is "1 ks 2 ks", "…/os" is " os"); a bare "1 ks na zákazníka" carries no
+  # "limit" or "max", so the one without a marker needs the person word.
+  defp purchase_limit_regex,
+    do:
+      CompiledRegex.get(fn ->
+        ~r/ (?:limit(?:e)?|max(?:imo|imum)?|maximum|maks\w*|maximal\w*)(?: do)? \d+(?: (?:szt\w*|stuks?|stuk|pcs|buc|kom|db|ks|st))?(?: (?:na |per |por |po |pro )?(?:osob\w*|firm\w*|zakaznik\w*|kund\w*|vasarlo\w*|cliente|pessoa|customer|person|order|kupcu|klant|persoon|os|fo))?(?: firm\w*)?(?= |\z)| \d+(?: (?:szt\w*|stuks?|stuk|pcs|buc|kom|db|ks|st))? (?:na|per|por|po|pro) (?:osob\w*|firm\w*|zakaznik\w*|kund\w*|vasarlo\w*|cliente|pessoa|customer|person|order|kupcu|klant|persoon|os|fo)(?: firm\w*)?(?= |\z)/
+      end)
 
   # Pack counts such as "(36)" or "(10 boosterów)" say nothing about identity
   # (but for 18, see `half_display/1`).
@@ -1321,7 +1329,12 @@ defmodule TcgCheap.Sealed.Matcher do
   # or "[10PC]" is what a display holds. A purchase limit ("2ks na zákazníka")
   # counts nothing.
   defp multiple_items(tokens, title) do
-    normalized = title |> String.replace(bracket_regex(), " ") |> normalize()
+    normalized =
+      title
+      |> String.replace(bracket_regex(), " ")
+      |> normalize()
+      |> then(&String.replace(" " <> &1 <> " ", purchase_limit_regex(), " "))
+      |> String.trim()
 
     case Regex.scan(piece_count_regex(), normalized) do
       [] -> tokens
@@ -1642,10 +1655,13 @@ defmodule TcgCheap.Sealed.Matcher do
   defp exclusion(normalized) do
     padded = " " <> normalized <> " "
 
+    without_limit =
+      padded |> String.replace(purchase_limit_regex(), " ") |> String.trim()
+
     cond do
       phrase = Enum.find(@exclusions, &String.contains?(padded, " " <> &1 <> " ")) -> phrase
       Regex.match?(damaged_regex(), normalized) -> "damaged or used"
-      Regex.match?(multiples_regex(), normalized) -> "multiple items"
+      Regex.match?(multiples_regex(), without_limit) -> "multiple items"
       true -> nil
     end
   end
