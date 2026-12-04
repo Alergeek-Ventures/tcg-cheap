@@ -15,7 +15,10 @@ defmodule TcgCheap.Sealed.ShopFeed.Shoptet do
   no product code to tell (`purchasable?/1`). Sealed products must name a
   sealed product, and a sold-out one listed at one unit of the currency (a
   placeholder, not a price) is not an offer; singles have a 0.10 minimum and
-  no category (the title names the set).
+  no category (the title names the set). A card's microdata price must also be
+  the final price it shows (`.price-final`, which the theme writes with the
+  currency and sometimes "od" or a unit): a card whose two prices differ is not
+  read, since we cannot know which one the cart charges.
   A card showing a variant code (`product/variant`) that would be an offer in
   stock costs one more request: the product's page, which lists the variants
   and takes the cheapest variant that can be bought as new. Images
@@ -37,6 +40,10 @@ defmodule TcgCheap.Sealed.ShopFeed.Shoptet do
 
   @path ~r/\A\/[a-z0-9-]+\/\z/
   @in_stock "https://schema.org/InStock"
+  # The price a card shows (\`.price-final\`) in the theme's forms: "5 499 Kč",
+  # "od 199 Kč" (a product with variants) or "1 199,00 Kč / ks". Its currency
+  # and unit are dropped before parsing.
+  @shown_price ~r/([0-9][0-9 \x{a0}]*(?:,[0-9]{1,2})?)/u
   # What a card's badges and a variant's name (after `Matcher.normalize/1`)
   # say about a copy that is not new, in the languages of the shops. Some
   # shops put the damage or live-opening warning only on a badge.
@@ -65,7 +72,22 @@ defmodule TcgCheap.Sealed.ShopFeed.Shoptet do
 
   defp offers(shop, products, req_options) do
     products = buyable_variants(shop, products, req_options)
+    log_price_conflicts(shop, products)
     ShopFeed.offers(shop, products, fn product -> normalize(shop, product) end)
+  end
+
+  # Once per fetch: the cards left unread because their microdata price is not
+  # the price they show.
+  defp log_price_conflicts(shop, products) do
+    case Enum.count(products, fn {_kind, product} -> product.price_conflict? end) do
+      0 ->
+        :ok
+
+      count ->
+        Logger.warning(
+          "sealed fetch #{shop.key}: #{count} cards show a price other than their microdata price"
+        )
+    end
   end
 
   # A card of a product with variants prices its cheapest variant, which may
@@ -395,6 +417,7 @@ defmodule TcgCheap.Sealed.ShopFeed.Shoptet do
   defp product(node) do
     offer = HtmlListing.first(node, ~s([data-micro="offer"]))
     availability = offer && offer |> Floki.attribute("data-micro-availability") |> List.first()
+    price = offer && offer |> Floki.attribute("data-micro-price") |> List.first()
 
     %{
       id: node |> Floki.attribute("data-micro-product-id") |> List.first(),
@@ -404,11 +427,38 @@ defmodule TcgCheap.Sealed.ShopFeed.Shoptet do
       path: HtmlListing.attr(node, ~s(a[data-micro="url"]), "href"),
       # Thumbnails load lazily; the microdata names the full image.
       image: HtmlListing.attr(node, "img[data-micro-image]", "data-micro-image"),
-      price: offer && offer |> Floki.attribute("data-micro-price") |> List.first(),
+      price: price,
       currency: offer && offer |> Floki.attribute("data-micro-price-currency") |> List.first(),
+      price_conflict?: price_conflict?(price, node),
       availability: availability,
       in_stock: availability == @in_stock and purchasable?(node)
     }
+  end
+
+  # A card whose microdata price is not the price it shows is not read: we
+  # cannot know which one the cart charges. A card showing no final price (a
+  # product without one, or a theme this does not know) is compared with
+  # nothing and keeps its microdata.
+  defp price_conflict?(price, node) do
+    with price when is_binary(price) <- price,
+         {micro, ""} <- Decimal.parse(price),
+         text when is_binary(text) <-
+           node |> HtmlListing.first(".price-final") |> HtmlListing.text(),
+         [_, number] <- Regex.run(@shown_price, text),
+         {:ok, shown} <- shown_price(number) do
+      Decimal.compare(micro, shown) != :eq
+    else
+      _ -> false
+    end
+  end
+
+  defp shown_price(text) do
+    with {:ok, number} <- HtmlListing.price_text(text),
+         {shown, ""} <- Decimal.parse(number) do
+      {:ok, shown}
+    else
+      _ -> :error
+    end
   end
 
   # Some shops mark a sold-out product `InStock` in the microdata. A card
@@ -433,6 +483,7 @@ defmodule TcgCheap.Sealed.ShopFeed.Shoptet do
          {:ok, url} <- product_url(shop, product.path),
          true <- product.currency == shop.currency,
          {:ok, price} <- ShopFeed.decimal_price(product.price, kind),
+         true <- not product.price_conflict? || :ignore,
          true <- not placeholder_price?(kind, product, price) || :ignore,
          availability when is_binary(availability) <- product.availability do
       preorder =
