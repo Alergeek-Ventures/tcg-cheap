@@ -3,11 +3,13 @@ defmodule TcgCheap.Sealed.AgentTools.PriceHistory do
   A product's stored daily prices in one market (`action:` `:list`) and the
   removal of single past days a wrong offer match wrote (`:remove`).
 
-  A removal clears the shop price of a day, the way a day no shop had the
-  product is stored, instead of deleting the row: in Poland the row also
-  carries the Cardmarket trend, which the catalogue import wrote and which
-  must stay, and for every other market the two read the same everywhere the
-  history is shown.
+  A removal clears the whole day's shop price - the lowest price of all the
+  shops that had the product that day - the way a day no shop had the product
+  is stored, instead of deleting the row: in Poland the row also carries the
+  Cardmarket trend, which the catalogue import wrote and which must stay, and
+  for every other market the two read the same everywhere the history is
+  shown. All the listed days are cleared in one transaction, under the lock a
+  price recomputation takes, or none is.
   """
 
   use Ash.Resource.Actions.Implementation
@@ -17,7 +19,7 @@ defmodule TcgCheap.Sealed.AgentTools.PriceHistory do
   alias Ash.Error.Action.InvalidArgument
   alias TcgCheap.Sealed
   alias TcgCheap.Sealed.AgentTools.Json
-  alias TcgCheap.Sealed.{CacheWarmup, Market, Product, ProductPage}
+  alias TcgCheap.Sealed.{CacheWarmup, Market, Product, ProductPage, Refresh}
 
   @markets Market.all() |> Enum.map_join(", ", & &1.code)
 
@@ -33,7 +35,7 @@ defmodule TcgCheap.Sealed.AgentTools.PriceHistory do
 
   defp run(:list, args, product, market) do
     since = Map.get(args, :since) || Date.add(today(), -(ProductPage.history_days() - 1))
-    days = history(product, market, since)
+    days = ProductPage.price_history(product.id, market, since)
 
     {:ok,
      %{
@@ -48,12 +50,15 @@ defmodule TcgCheap.Sealed.AgentTools.PriceHistory do
   defp run(:remove, args, product, market) do
     dates = args.dates |> Enum.uniq() |> Enum.sort(Date)
 
-    with :ok <- removable(dates) do
-      removed = dates |> stored_days(product, market) |> Enum.sort_by(& &1.date, Date)
-      nothing_stored = dates -- Enum.map(removed, & &1.date)
+    with :ok <- removable(dates),
+         {:ok, removed, nothing_stored} <- clear(product, market, dates) do
+      if removed != [] do
+        log(product, market, removed, args.reason)
 
-      clear(removed, market)
-      if removed != [], do: log(product, market, removed, args.reason)
+        # The home page's deals and banners read the history too, and keep what
+        # they read for minutes: read them again as after a changing job.
+        CacheWarmup.reread_soon()
+      end
 
       {:ok,
        %{
@@ -70,33 +75,77 @@ defmodule TcgCheap.Sealed.AgentTools.PriceHistory do
   # The day a fetch stores prices for (UTC, as `TcgCheap.Sealed.Refresh`).
   defp today, do: DateTime.utc_now() |> DateTime.to_date()
 
-  defp history(product, market, since) do
-    if market == Market.poland(),
-      do: Sealed.list_price_history!(product.id, since),
-      else: Sealed.list_market_price_history!(product.id, market.code, since)
-  end
-
-  # A day whose row holds no shop price is one to report as nothing stored,
-  # and one that may have no row at all.
+  # A day whose row holds no shop price is one to report as nothing stored, and
+  # one that may have no row at all.
   defp stored_days(dates, product, market) do
+    query = [filter: [date: [in: dates]]]
+
     days =
       if market == Market.poland(),
-        do: Sealed.list_daily_prices_for!(product.id, dates),
-        else: Sealed.list_market_daily_prices_for!(product.id, market.code, dates)
+        do: Sealed.list_price_history!(product.id, hd(dates), query: query),
+        else: Sealed.list_market_price_history!(product.id, market.code, hd(dates), query: query)
 
     Enum.filter(days, &match?(%Decimal{}, &1.lowest_price))
   end
 
-  defp clear(days, market) do
-    Enum.each(days, fn day ->
-      if market == Market.poland(),
-        do: Sealed.clear_daily_price!(day),
-        else: Sealed.clear_market_daily_price!(day)
-    end)
+  # One transaction under the lock a recomputation takes, so a failure anywhere
+  # leaves every listed day as it was and a running recompute cannot interleave.
+  # The log line and the cache re-read happen only after the commit.
+  defp clear(product, market, dates) do
+    case Refresh.with_recompute_lock(fn -> do_clear(product, market, dates) end) do
+      {:ok, {removed, nothing_stored}} ->
+        {:ok, removed, nothing_stored}
 
-    # The home page's deals and banners read the history too, and keep what
-    # they read for minutes: read them again as after a changing job.
-    if days != [], do: CacheWarmup.reread_soon()
+      {:error, %InvalidArgument{} = error} ->
+        {:error, error}
+
+      {:error, error} ->
+        {:error,
+         invalid(
+           :dates,
+           "nothing was removed; the days could not be cleared together: " <> cause(error)
+         )}
+    end
+  end
+
+  defp do_clear(product, market, dates) do
+    days = dates |> stored_days(product, market) |> Enum.sort_by(& &1.date, Date)
+
+    case clear_all(days, market) do
+      :ok -> {:ok, {days, dates -- Enum.map(days, & &1.date)}}
+      {:error, error} -> {:error, error}
+    end
+  rescue
+    error -> {:error, error}
+  end
+
+  defp clear_all(days, market) do
+    Enum.reduce_while(days, :ok, fn day, :ok ->
+      case clear_day(day, market) do
+        {:ok, _} -> {:cont, :ok}
+        {:error, error} -> {:halt, {:error, error}}
+      end
+    end)
+  end
+
+  defp clear_day(day, market) do
+    if market == Market.poland(),
+      do: Sealed.clear_daily_price(day),
+      else: Sealed.clear_market_daily_price(day)
+  end
+
+  # The cause of a failed write, without the Ash breadcrumbs and the stack
+  # frames it appends, for the operator.
+  defp cause(error) do
+    message = error |> Exception.message() |> String.replace(~r/\s+/, " ")
+
+    message =
+      case String.split(message, "** ", parts: 2) do
+        [_, cause] -> cause
+        [message] -> message
+      end
+
+    message |> String.split(~r/ \([a-z_0-9]+ \d+\.\d+/, parts: 2) |> hd() |> String.slice(0, 300)
   end
 
   defp removable(dates) do
@@ -109,8 +158,8 @@ defmodule TcgCheap.Sealed.AgentTools.PriceHistory do
          invalid(
            :dates,
            "cannot remove #{Enum.map_join(later, ", ", &Date.to_iso8601/1)}: only past days " <>
-             "can be removed; today's price is written again by the next fetch, so fix the " <>
-             "match instead"
+             "(UTC) can be removed; fixing the match recomputes today's price at once, so fix " <>
+             "the match instead"
          )}
     end
   end
@@ -132,6 +181,19 @@ defmodule TcgCheap.Sealed.AgentTools.PriceHistory do
     if market == Market.poland(),
       do: Map.put(fields, :cardmarket_trend, day.cardmarket_trend),
       else: fields
+  end
+
+  # Both given: accepted only when they name the same product, so a client with
+  # a diverging pair never clears another product's history.
+  defp product(%{slug: slug, id: id}) when is_binary(slug) and is_binary(id) do
+    with {:ok, by_slug} <- product(%{slug: slug}),
+         {:ok, by_id} <- product(%{id: id}) do
+      if by_slug.id == by_id.id do
+        {:ok, by_slug}
+      else
+        {:error, invalid(:id, "the slug and the id name different products; give one of them")}
+      end
+    end
   end
 
   defp product(%{slug: slug}) when is_binary(slug) do

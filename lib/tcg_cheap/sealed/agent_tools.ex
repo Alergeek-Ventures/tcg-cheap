@@ -5,7 +5,8 @@ defmodule TcgCheap.Sealed.AgentTools do
   explanations, manual decisions, product barcodes, contents and photos,
   expansion logos, REBEL suggested prices, stored price history and its repair,
   fetch, import and card copy jobs. They do what the admin buying-guide desk
-  (`TcgCheapWeb.Admin.BuyingGuideLive`) does and store nothing themselves.
+  (`TcgCheapWeb.Admin.BuyingGuideLive`) does, except that stored price history
+  is repaired only here, and store nothing themselves.
   """
 
   use Ash.Resource, otp_app: :tcg_cheap, domain: TcgCheap.Sealed
@@ -306,14 +307,18 @@ defmodule TcgCheap.Sealed.AgentTools do
 
     action :remove_price_points, :map do
       description """
-      Removes the shop price of the listed past `dates` of one product (`slug` or `id`) in one
-      market, e.g. the days a wrongly matched offer priced: the day then reads as one no shop had
-      the product, and a Polish day keeps its Cardmarket trend. Give explicit dates you have seen
-      with list_price_history (1 to 100, no ranges); a day without a stored shop price is reported
-      back as nothing stored, not as an error. Today and later days are refused: today's point is
-      written again by the next fetch, so fix the match first (assign_offer, exclude_offer). A
-      `reason` is required and the removal is logged with its dates and prices, because it cannot
-      be undone. Returns the removed days with the prices they had.
+      Removes the whole day's shop price - the lowest price of all the shops that had the product
+      that day, so also the other shops' prices when more than one had it - for the listed past
+      `dates` of one product (`slug` or `id`) in one market. Remove a day only when its lowest
+      price came from a wrongly matched offer: the day then reads as a day no shop had the
+      product (a gap), and a Polish day keeps its Cardmarket trend. Give explicit dates you have
+      seen with list_price_history (1 to 100, no ranges); a day without a stored shop price is
+      reported back as nothing stored, not as an error. Today and later days (UTC) are refused:
+      fixing the match recomputes today's price at once (assign_offer, exclude_offer), while a
+      removed past day is permanent; after a fetch that ran over midnight UTC, check the day
+      again with list_price_history. A `reason` is required and the removal is logged with its
+      dates and prices, because it cannot be undone. All the listed days are cleared in one
+      transaction or none is. Returns the removed days with the prices they had.
       """
 
       argument :slug, :string, description: "The product slug, as in /produkty/{slug}."

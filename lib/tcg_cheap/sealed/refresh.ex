@@ -393,6 +393,29 @@ defmodule TcgCheap.Sealed.Refresh do
   end
 
   @doc """
+  Runs a change to stored prices in one transaction under the recompute lock,
+  so it cannot interleave with a recomputation. `fun` returns `{:ok, result}`
+  to commit or `{:error, error}` to roll back; the caller logs and warms the
+  caches only after this returns.
+  """
+  @spec with_recompute_lock((-> {:ok, result} | {:error, term()})) ::
+          {:ok, result} | {:error, term()}
+        when result: term()
+  def with_recompute_lock(fun) do
+    Repo.transaction(
+      fn ->
+        lock_recompute()
+
+        case fun.() do
+          {:ok, result} -> result
+          {:error, error} -> Repo.rollback(error)
+        end
+      end,
+      timeout: transaction_timeout()
+    )
+  end
+
+  @doc """
   Takes the transaction-level advisory lock that serializes sealed recomputations.
   Must be called inside a transaction, before any write that `recompute/2` also
   touches (offers, products), so that transactions take their locks in one

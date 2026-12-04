@@ -143,7 +143,12 @@ defmodule TcgCheap.Sealed.ProductPage do
     {rank, suspect?, ratio && Decimal.to_float(ratio)}
   end
 
-  defp price_history(product_id, market, since) do
+  @doc """
+  The stored days of one product in one market since a date: Poland's
+  `TcgCheap.Sealed.DailyPrice` or the market's `TcgCheap.Sealed.MarketDailyPrice`.
+  """
+  @spec price_history(String.t(), Market.t(), Date.t()) :: [struct()]
+  def price_history(product_id, market, since) do
     if market == Market.poland(),
       do: Sealed.list_price_history!(product_id, since),
       else: Sealed.list_market_price_history!(product_id, market.code, since)

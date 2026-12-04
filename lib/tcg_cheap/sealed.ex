@@ -251,7 +251,6 @@ defmodule TcgCheap.Sealed do
       define :list_daily_prices_on, action: :on, args: [:date]
       define :list_price_history, action: :history, args: [:product_id, :since]
       define :list_price_histories, action: :histories, args: [:product_ids, :since]
-      define :list_daily_prices_for, action: :on_dates, args: [:product_id, :dates]
       define :clear_daily_price, action: :clear_shop_price
 
       define :get_last_stocked_day,
@@ -277,10 +276,6 @@ defmodule TcgCheap.Sealed do
         args: [:product_id, :market],
         get?: true,
         not_found_error?: false
-
-      define :list_market_daily_prices_for,
-        action: :on_dates,
-        args: [:product_id, :market, :dates]
 
       define :clear_market_daily_price, action: :clear_shop_price
     end
