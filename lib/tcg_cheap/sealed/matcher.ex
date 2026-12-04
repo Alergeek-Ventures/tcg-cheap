@@ -513,6 +513,12 @@ defmodule TcgCheap.Sealed.Matcher do
         ~r/ (?:limit(?:e)?|max(?:imo|imum)?|maximum|maks\w*|maximal\w*)(?: do)? \d+(?: (?:szt\w*|stuks?|stuk|pcs|buc|kom|db|ks|st))?(?: (?:na |per |por |po |pro )?(?:osob\w*|firm\w*|zakaznik\w*|kund\w*|vasarlo\w*|cliente|pessoa|customer|person|order|kupcu|klant|persoon|os|fo))?(?: firm\w*)?(?= |\z)| \d+(?: (?:szt\w*|stuks?|stuk|pcs|buc|kom|db|ks|st))? (?:na|per|por|po|pro) (?:osob\w*|firm\w*|zakaznik\w*|kund\w*|vasarlo\w*|cliente|pessoa|customer|person|order|kupcu|klant|persoon|os|fo)(?: firm\w*)?(?= |\z)/
       end)
 
+  # A count of one ("1 szt.", "1 sztuka", "1 ks", "1 pcs", "1 stuk", "1 kom")
+  # fills the same slot without saying how many pieces: one is what a shop sells
+  # unless it says otherwise. "1st" is an edition, not a count, and stays.
+  defp single_item_regex,
+    do: CompiledRegex.get(fn -> ~r/ 1 (?:szt\w*|ks|db|pcs|stuk\w*|kom) / end)
+
   # Pack counts such as "(36)" or "(10 boosterów)" say nothing about identity
   # (but for 18, see `half_display/1`).
   defp pack_count_regex, do: CompiledRegex.get(fn -> ~r/\(\s*\d{1,3}\s*[[:alpha:]]*\s*\)/u end)
@@ -1560,7 +1566,10 @@ defmodule TcgCheap.Sealed.Matcher do
       |> String.replace(letter_digit_regex(), "\\1 \\2")
       |> String.replace(series_number_regex(), " ")
 
-    padded = String.replace(" " <> normalized <> " ", purchase_limit_regex(), " ")
+    padded =
+      (" " <> normalized <> " ")
+      |> String.replace(purchase_limit_regex(), " ")
+      |> String.replace(single_item_regex(), " ")
 
     @synonyms
     |> Enum.reduce(padded, fn {from, to}, acc ->
