@@ -122,30 +122,33 @@ defmodule TcgCheap.Sealed.AgentTools.PriceHistory do
   defp clear_all(days, market) do
     Enum.reduce_while(days, :ok, fn day, :ok ->
       case clear_day(day, market) do
-        {:ok, _} -> {:cont, :ok}
+        {:ok, _record, _notifications} -> {:cont, :ok}
         {:error, error} -> {:halt, {:error, error}}
       end
     end)
   end
 
+  # Nothing subscribes to price notifications; drop them inside the transaction,
+  # as the other sealed writes do.
   defp clear_day(day, market) do
     if market == Market.poland(),
-      do: Sealed.clear_daily_price(day),
-      else: Sealed.clear_market_daily_price(day)
+      do: Sealed.clear_daily_price(day, return_notifications?: true),
+      else: Sealed.clear_market_daily_price(day, return_notifications?: true)
   end
 
-  # The cause of a failed write, without the Ash breadcrumbs and the stack
-  # frames it appends, for the operator.
+  # The cause of a failed write for the operator: an Ash error class holds the
+  # underlying errors, whose own messages carry no breadcrumbs; the stack frames
+  # a raised error appends are cut off.
+  defp cause(%{errors: [_ | _] = errors}), do: Enum.map_join(errors, "; ", &cause/1)
+
   defp cause(error) do
-    message = error |> Exception.message() |> String.replace(~r/\s+/, " ")
+    message = error |> Exception.message() |> String.replace(~r/\s+/, " ") |> String.trim()
 
-    message =
-      case String.split(message, "** ", parts: 2) do
-        [_, cause] -> cause
-        [message] -> message
-      end
-
-    message |> String.split(~r/ \([a-z_0-9]+ \d+\.\d+/, parts: 2) |> hd() |> String.slice(0, 300)
+    message
+    |> String.replace_prefix("** ", "")
+    |> String.split(~r/ \([a-z_0-9]+ \d+\.\d+/, parts: 2)
+    |> hd()
+    |> String.slice(0, 300)
   end
 
   defp removable(dates) do

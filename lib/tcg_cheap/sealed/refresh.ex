@@ -373,23 +373,18 @@ defmodule TcgCheap.Sealed.Refresh do
           {:ok, record} | {:error, term()}
         when record: struct()
   def with_recompute(fun) do
-    Repo.transaction(
-      fn ->
-        # Lock before the write so simultaneous manual writes cannot deadlock
-        # against the offer updates performed by recompute/1.
-        lock_recompute()
+    # The lock comes before the write so simultaneous manual writes cannot
+    # deadlock against the offer updates performed by recompute/1.
+    with_recompute_lock(fn ->
+      case fun.() do
+        {:ok, record, _notifications} ->
+          recompute(DateTime.utc_now())
+          {:ok, record}
 
-        case fun.() do
-          {:ok, record, _notifications} ->
-            recompute(DateTime.utc_now())
-            record
-
-          {:error, error} ->
-            Repo.rollback(error)
-        end
-      end,
-      timeout: transaction_timeout()
-    )
+        {:error, error} ->
+          {:error, error}
+      end
+    end)
   end
 
   @doc """
