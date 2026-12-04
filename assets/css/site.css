@@ -736,6 +736,7 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
 .guide-world .offers-out { margin-top: .75rem; }
 .guide-world .offers-out summary { font-size: 1rem; }
 .guide-world .offers-out .offer-list { margin-top: .5rem; }
+.guide-world .guide-out-title { font-size: 1.25rem; margin: 1rem 0 .5rem; }
 .guide-world .offers-preorder { margin-top: .75rem; }
 .guide-world .offers-preorder h3 { align-items: center; display: flex; font: inherit; font-size: 1rem; min-height: 3rem; }
 .guide-world .offers-preorder .offer-list { margin-top: .25rem; }

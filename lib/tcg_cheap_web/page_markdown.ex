@@ -119,47 +119,51 @@ defmodule TcgCheapWeb.PageMarkdown do
   end
 
   @doc """
-  The card list, with a search's cards no shop has in stock (`out_cards`)
-  under the others and its counter saying which cards it counts.
+  The card list. A search (`search`: `:query`, the totals `:count` of cards in
+  shops and `:out_count` of cards no shop has, and the first `:out_cards`) is
+  counted as the HTML counter counts it, and its cards no shop has stand under
+  their own heading.
   """
-  def cards(seo, cards, today, query \\ "", out_cards \\ []) do
-    page(seo, today, [
-      section(
-        gettext("Karty"),
-        List.flatten([
-          cards_note(query, cards),
-          cards_in_stock(cards, out_cards),
-          cards_out(out_cards)
-        ])
-      )
-    ])
+  def cards(seo, cards, today, search \\ []) do
+    query = Keyword.get(search, :query, "")
+    out_cards = Keyword.get(search, :out_cards, [])
+    out_count = Keyword.get(search, :out_count, 0)
+    note = cards_note(query, Keyword.get(search, :count, 0), out_count)
+
+    page(seo, today, cards_sections(cards, note, out_cards, out_count))
   end
 
-  # A search whose every card lacks a shop has no in-stock list to introduce.
-  defp cards_in_stock([], [_ | _]), do: nil
+  # A search whose every card lacks a shop has no in-stock list: its counter
+  # leads the section of the cards without one.
+  defp cards_sections([], note, [_ | _] = out_cards, out_count),
+    do: [cards_out(out_cards, out_count, note)]
 
-  defp cards_in_stock(cards, _out_cards) do
+  defp cards_sections(cards, note, out_cards, out_count) do
     [
-      cards_intro(),
-      OfferComponents.cards_delivery_note(card_shops(cards)),
-      cards_table(cards)
+      section(gettext("Karty"), [
+        note,
+        cards_intro(),
+        OfferComponents.cards_delivery_note(card_shops(cards)),
+        cards_table(cards)
+      ]),
+      cards_out(out_cards, out_count, nil)
     ]
   end
 
-  # A search says how many of its cards shops have in stock; the cards only
-  # Cardmarket prices stand under their own heading, which counts them.
-  defp cards_note("", _cards), do: nil
-  defp cards_note(_query, []), do: nil
+  # The counter counts the cards in shops, as the HTML's does; an empty result
+  # is the plain zero.
+  defp cards_note("", _count, _out_count), do: nil
+  defp cards_note(_query, 0, 0), do: Format.cards(0)
 
-  defp cards_note(_query, cards),
-    do: gettext("%{cards} w sklepach", cards: Format.cards(length(cards)))
+  defp cards_note(_query, count, _out_count),
+    do: gettext("%{cards} w sklepach", cards: Format.cards(count))
 
-  defp cards_out([]), do: nil
+  defp cards_out([], _count, _note), do: nil
 
-  defp cards_out(cards) do
+  defp cards_out(cards, count, note) do
     section(
-      gettext("Bez towaru: %{cards}", cards: Format.cards(length(cards))),
-      cardmarket_cards_table(cards)
+      gettext("Bez towaru: %{cards}", cards: Format.cards(count)),
+      [note, cardmarket_cards_table(cards)]
     )
   end
 
