@@ -519,7 +519,7 @@ defmodule TcgCheapWeb.PageMarkdown do
     typical = Format.limit_price(verdict.typical)
     count = length(verdict.shop_prices)
 
-    if verdict.typical_with_delivery?,
+    if verdict.typical_with_delivery,
       do:
         gettext("Typowa cena w sklepach: %{typical} (mediana z %{count} sklepów, z dostawą)",
           typical: typical,
@@ -541,6 +541,7 @@ defmodule TcgCheapWeb.PageMarkdown do
       gettext("Ocena: %{verdict}", verdict: VerdictComponents.verdict_label(verdict)),
       verdict.cheapest && cheapest_offer(verdict.cheapest, page.preorder?),
       verdict.typical_source == :shops && typical_fact(verdict),
+      verdict.delivery_over_item && VerdictComponents.delivery_over_item_note(),
       verdict.good_max &&
         gettext("Dobra cena do %{good}, normalna do %{normal}",
           good: Format.limit_price(verdict.good_max),

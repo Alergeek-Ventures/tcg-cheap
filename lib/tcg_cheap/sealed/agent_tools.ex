@@ -180,8 +180,9 @@ defmodule TcgCheap.Sealed.AgentTools do
       One catalogue product by `slug` or `id`: its catalogue data, the public verdict on today's
       market (`status` good/normal/expensive against the median of each in-stock shop's lowest
       item price (the product alone, without delivery; with delivery when only shops abroad
-      have it in stock, except in Poland; the cheapest offer, rated against the limits, counts
-      a shop abroad with delivery), cardmarket (only compared with the Cardmarket
+      have it in stock, then `typical_with_delivery` is true, and never good while `delivery_over_item`
+      is true, i.e. delivery costs more than the product; the cheapest offer, rated against the
+      limits, counts a shop abroad with delivery), cardmarket (only compared with the Cardmarket
       trend when fewer than 3 shops have stock, no limits), insufficient_data or out_of_stock; cheapest in-stock offer,
       `shop_prices`, typical price and its source, price limits; good also needs the price at most
       95% of the 30-day usual price and of the Cardmarket trend with shipping when known,

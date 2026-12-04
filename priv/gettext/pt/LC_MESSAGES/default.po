@@ -1324,6 +1324,11 @@ msgstr "%{name}: pré-venda a partir de %{price} em %{shop}."
 msgid "%{verdict} – typowa cena w %{shops} sklepach to %{typical}."
 msgstr "%{verdict} – o preço típico em %{shops} lojas é %{typical}."
 
+#: lib/tcg_cheap_web/seo/product.ex:187
+#, elixir-autogen, elixir-format
+msgid "%{verdict} – typowa cena z dostawą w %{shops} sklepach to %{typical}."
+msgstr "%{verdict} – o preço típico com portes em %{shops} lojas é %{typical}."
+
 #: lib/tcg_cheap_web/seo/product.ex:151
 #, elixir-autogen, elixir-format
 msgid "%{name} – cena i lista kart"
@@ -4690,3 +4695,8 @@ msgstr "estimativa: encomenda por transportadora com seguro total"
 #, elixir-autogen, elixir-format
 msgid "%{cards} w sklepach"
 msgstr "%{cards} em stock"
+
+#: lib/tcg_cheap_web/components/verdict_components.ex:114
+#, elixir-autogen, elixir-format
+msgid "Dostawa z zagranicy kosztuje więcej niż sam produkt, więc nie oceniamy tej ceny jako dobrej."
+msgstr "Os portes do estrangeiro custam mais do que o próprio produto, por isso não classificamos este preço como bom."

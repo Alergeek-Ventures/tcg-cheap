@@ -121,7 +121,7 @@ defmodule TcgCheapWeb.SocialImage.Product do
     shops = Format.in_shops(length(verdict.shop_prices))
     price = Format.limit_price(typical)
 
-    if verdict.typical_with_delivery?,
+    if verdict.typical_with_delivery,
       do: gettext("Typowa cena dziś w %{shops}, z dostawą: %{price}", shops: shops, price: price),
       else:
         gettext("Typowa cena dziś w %{shops}, bez dostawy: %{price}", shops: shops, price: price)

@@ -114,8 +114,12 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
   end
 
   # The shops' median when enough shops have it, else Cardmarket with delivery.
-  defp booster_reference(%{verdict: %{typical_source: :shops} = verdict}),
-    do: {:shops, verdict.typical, length(verdict.shop_prices)}
+  # A median of delivered prices is no price "shops usually ask" for one
+  # booster, so it is not shown (nor measured against): Cardmarket is.
+  defp booster_reference(
+         %{verdict: %{typical_source: :shops, typical_with_delivery: false}} = booster
+       ),
+       do: {:shops, booster.verdict.typical, length(booster.verdict.shop_prices)}
 
   defp booster_reference(%{cardmarket_delivered_price: %Decimal{} = price}),
     do: {:cardmarket, price, nil}
@@ -126,13 +130,13 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
   # the 2×2 grid on a phone: the set's own first, then its boxes on Cardmarket.
   defp booster_facts(
          %{booster: booster, set: set, cardmarket: cardmarket, count: count},
-         reference
+         _reference
        ) do
     # Borrowed odds are another set's, so they say nothing of this one's chase.
     rarest =
       set && set.pull_rates && !set.pull_rates.borrowed_from && List.first(set.pull_rates.rates)
 
-    shop_count = match?({:shops, _typical, _shops}, reference) && elem(reference, 2)
+    shop_count = booster.verdict.typical_source == :shops && length(booster.verdict.shop_prices)
 
     [
       count > 0 && {Format.number(count), ngettext("karta w secie", "kart w secie", count)},

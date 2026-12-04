@@ -92,8 +92,12 @@ as missing.
   one its photo's file name names ("…-chn-booster.png"). Each offer shows the shop's cheapest delivery,
   free-delivery threshold and pickup city where the shop publishes them.
 - Verdict: the cheapest in-stock price against today's market. Typical price =
-  median of the shops' lowest in-stock prices (one per shop, at least 3 shops).
-  Good ≤ 95%, normal ≤ 110%, expensive above; a good price must also be ≤ 95% of
+  median of the shops' lowest in-stock prices (one per shop, at least 3 shops),
+  each without delivery; when no shop of the region itself has the product in
+  stock, every price carries delivery from abroad, so the typical price is the
+  median of the prices with delivery, and the page says so. Then a price is
+  never rated good when its delivery costs more than the product itself (the
+  page says that instead). Good ≤ 95%, normal ≤ 110%, expensive above; a good price must also be ≤ 95% of
   the 30-day usual price and of the Cardmarket trend in the region's currency
   plus a tracked parcel from Germany, when they are known (the page says which
   one lowered the limit). The limits are rounded down to whole units of the
