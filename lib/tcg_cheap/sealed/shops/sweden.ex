@@ -306,6 +306,31 @@ defmodule TcgCheap.Sealed.Shops.Sweden do
       shipping_from: Decimal.new("99"),
       free_shipping_from: Decimal.new("3000"),
       pickup_city: nil
+    },
+    # Its sealed category (WooCommerce Store API, allowed in its robots.txt,
+    # checked 2026-12-04): 156 "Pokemon boxar och boosters", which holds its
+    # booster packs, boxes and decks. Its other Pokémon categories mix sealed
+    # products with other goods ("Pokemon julpaket och julkalendrar" plushes and
+    # calendars, "Mynt och Tins" coins) and its "Pokémon Kortpaket" is bulk card
+    # lots, i.e. singles, so none is read. Delivery:
+    # https://pocketmonsters.se/frakt-och-leverans/ (2026-12-04): "Fri frakt
+    # vid köp över 1 000 kr"; the delivery price itself shows at checkout only.
+    %Shop{
+      key: "pocketmonsters",
+      name: "Pocket Monster",
+      host: "pocketmonsters.se",
+      source: WooCommerce,
+      category: "156",
+      sealed_categories: [
+        "kop-pokemon-boxar-och-boosterpacks-har-ett-stort-urval-till-laaga-priser"
+      ],
+      product_path: ~r|\A/pokemon/[a-z0-9]+(?:-[a-z0-9]+)*/\z|,
+      currency: "SEK",
+      country: "SE",
+      max_pages: 2,
+      shipping_from: nil,
+      free_shipping_from: Decimal.new("1000"),
+      pickup_city: nil
     }
   ]
 
