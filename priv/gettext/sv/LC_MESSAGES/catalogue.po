@@ -1854,3 +1854,31 @@ msgstr "slumpat kort från Forbidden Light"
 #. contents item
 msgid "losowa karta z dodatku Shiny Star V"
 msgstr "slumpat kort från Shiny Star V"
+
+#. contents item
+msgid "losowa karta z dodatku Steam Siege"
+msgstr "slumpat kort från Steam Siege"
+
+#. contents item
+msgid "losowa karta z dodatku Boundaries Crossed"
+msgstr "slumpat kort från Boundaries Crossed"
+
+#. contents item
+msgid "losowa karta z dodatku Emerging Powers"
+msgstr "slumpat kort från Emerging Powers"
+
+#. contents item
+msgid "losowa karta z dodatku Power Keepers"
+msgstr "slumpat kort från Power Keepers"
+
+#. contents item
+msgid "losowa karta z dodatku Sandstorm"
+msgstr "slumpat kort från Sandstorm"
+
+#. contents item
+msgid "losowa karta z dodatku Legendary Treasures"
+msgstr "slumpat kort från Legendary Treasures"
+
+#. contents item
+msgid "losowa (1 z 4: Oricorio, Pyukumuku, Deoxys, Latias – SWSH 168–171)"
+msgstr "slumpvis (1 av 4: Oricorio, Pyukumuku, Deoxys, Latias – SWSH 168–171)"
