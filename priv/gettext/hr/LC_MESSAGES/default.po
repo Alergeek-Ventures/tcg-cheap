@@ -1332,8 +1332,8 @@ msgstr "%{verdict} – tipična cijena je %{typical} (broj trgovina: %{shops})."
 
 #: lib/tcg_cheap_web/seo/product.ex:187
 #, elixir-autogen, elixir-format
-msgid "%{verdict} – typowa cena z dostawą w %{shops} sklepach to %{typical}."
-msgstr "%{verdict} – tipična cijena s dostavom je %{typical} (broj trgovina: %{shops})."
+msgid "%{verdict} – typowa cena z dostawą: %{typical}."
+msgstr "%{verdict} – tipična cijena s dostavom: %{typical}."
 
 #: lib/tcg_cheap_web/seo/product.ex:151
 #, elixir-autogen, elixir-format

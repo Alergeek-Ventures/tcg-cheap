@@ -1327,7 +1327,7 @@ msgstr ""
 
 #: lib/tcg_cheap_web/seo/product.ex:187
 #, elixir-autogen, elixir-format
-msgid "%{verdict} – typowa cena z dostawą w %{shops} sklepach to %{typical}."
+msgid "%{verdict} – typowa cena z dostawą: %{typical}."
 msgstr ""
 
 #: lib/tcg_cheap_web/seo/product.ex:151

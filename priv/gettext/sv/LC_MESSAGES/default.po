@@ -1328,8 +1328,8 @@ msgstr "%{verdict} – typiskt pris i %{shops} butiker är %{typical}."
 
 #: lib/tcg_cheap_web/seo/product.ex:187
 #, elixir-autogen, elixir-format
-msgid "%{verdict} – typowa cena z dostawą w %{shops} sklepach to %{typical}."
-msgstr "%{verdict} – det typiska priset med frakt i %{shops} butiker är %{typical}."
+msgid "%{verdict} – typowa cena z dostawą: %{typical}."
+msgstr "%{verdict} – typiskt pris med frakt: %{typical}."
 
 #: lib/tcg_cheap_web/seo/product.ex:151
 #, elixir-autogen, elixir-format
