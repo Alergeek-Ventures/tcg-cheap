@@ -3,8 +3,8 @@ defmodule TcgCheap.Sealed.AgentTools do
   Actions behind the MCP tools for AI agents (see the `tools` of
   `TcgCheap.Sealed`): shop status, offer lists, product detail, match
   explanations, manual decisions, product barcodes, contents and photos,
-  expansion logos, REBEL suggested prices and fetch, import and card copy jobs.
-  They do what the admin buying-guide desk
+  expansion logos, REBEL suggested prices, stored price history and its repair,
+  fetch, import and card copy jobs. They do what the admin buying-guide desk
   (`TcgCheapWeb.Admin.BuyingGuideLive`) does and store nothing themselves.
   """
 
@@ -15,6 +15,7 @@ defmodule TcgCheap.Sealed.AgentTools do
     Enqueue,
     ExplainMatch,
     OfferList,
+    PriceHistory,
     ProductDetail,
     SetContents,
     SetEans,
@@ -27,6 +28,7 @@ defmodule TcgCheap.Sealed.AgentTools do
   alias TcgCheap.Sealed.{Market, Plausibility, Shops}
 
   @shops Enum.join(Shops.keys(), ", ")
+  @markets Market.all() |> Enum.map_join(", ", & &1.code)
   @current "An offer is current while it was in its shop's latest fetch and that fetch is at most 3 days old."
   @recomputes "Manual decisions are never overwritten by automatic matching. Prices, availability and today's daily prices are recomputed in the same transaction, which can take a few seconds."
   @held_below_percent Plausibility.min_ratio()
@@ -278,6 +280,60 @@ defmodule TcgCheap.Sealed.AgentTools do
       argument :offer_id, :uuid, allow_nil?: false
 
       run {Decide, decision: :clear}
+    end
+
+    action :price_history, :map do
+      description """
+      The stored daily prices of one catalogue product (`slug` or `id`) in one market: every
+      stored day since `since` (the 90 days the product page shows by default), in order, each
+      with its `date`, `lowest_price` (the lowest in-stock price in the market's currency, null
+      when no shop had it), `shops_in_stock` and, in Poland, its `cardmarket_trend` in EUR. Use
+      it to see the days a wrong offer match wrote before remove_price_points.
+      """
+
+      argument :slug, :string, description: "The product slug, as in /produkty/{slug}."
+      argument :id, :uuid, description: "The product id."
+
+      argument :market, :string,
+        default: "pl",
+        description: "The market's region code (#{@markets}); Poland by default."
+
+      argument :since, :date,
+        description: "The first day to list; 90 days back by default, as the product page shows."
+
+      run {PriceHistory, action: :list}
+    end
+
+    action :remove_price_points, :map do
+      description """
+      Removes the shop price of the listed past `dates` of one product (`slug` or `id`) in one
+      market, e.g. the days a wrongly matched offer priced: the day then reads as one no shop had
+      the product, and a Polish day keeps its Cardmarket trend. Give explicit dates you have seen
+      with list_price_history (1 to 100, no ranges); a day without a stored shop price is reported
+      back as nothing stored, not as an error. Today and later days are refused: today's point is
+      written again by the next fetch, so fix the match first (assign_offer, exclude_offer). A
+      `reason` is required and the removal is logged with its dates and prices, because it cannot
+      be undone. Returns the removed days with the prices they had.
+      """
+
+      argument :slug, :string, description: "The product slug, as in /produkty/{slug}."
+      argument :id, :uuid, description: "The product id."
+
+      argument :market, :string,
+        default: "pl",
+        description: "The market's region code (#{@markets}); Poland by default."
+
+      argument :dates, {:array, :date},
+        allow_nil?: false,
+        constraints: [min_length: 1, max_length: 100],
+        description: "The days to remove, explicitly, at most 100."
+
+      argument :reason, :string,
+        allow_nil?: false,
+        constraints: [min_length: 1, max_length: 500],
+        description: "Why these days are wrong, e.g. the offer and the product it was matched to."
+
+      run {PriceHistory, action: :remove}
     end
 
     action :set_product_eans, :map do

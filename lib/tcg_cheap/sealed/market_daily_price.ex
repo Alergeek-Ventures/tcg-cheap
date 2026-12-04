@@ -37,6 +37,12 @@ defmodule TcgCheap.Sealed.MarketDailyPrice do
       upsert_fields [:lowest_price, :shops_in_stock, :updated_at]
     end
 
+    update :clear_shop_price do
+      description "Removes the day's shop price, as on a day no shop of the market had the product."
+      change set_attribute(:lowest_price, nil)
+      change set_attribute(:shops_in_stock, 0)
+    end
+
     read :on do
       argument :market, :string, allow_nil?: false
       argument :date, :date, allow_nil?: false
@@ -54,6 +60,18 @@ defmodule TcgCheap.Sealed.MarketDailyPrice do
              )
 
       prepare build(sort: [date: :desc], limit: 1)
+    end
+
+    read :on_dates do
+      description "The stored days of one product in one market, of the given days."
+      argument :product_id, :uuid, allow_nil?: false
+      argument :market, :string, allow_nil?: false
+      argument :dates, {:array, :date}, allow_nil?: false
+
+      filter expr(
+               product_id == ^arg(:product_id) and market == ^arg(:market) and
+                 date in ^arg(:dates)
+             )
     end
 
     read :history do
