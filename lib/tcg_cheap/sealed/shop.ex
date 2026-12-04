@@ -78,6 +78,10 @@ defmodule TcgCheap.Sealed.Shop do
       cover the whole shop) and `feed_host` (the shop's own host serving the
       export, such as its CDN, when it is not `host`); WooCommerce:
       `feed_path` (the Store API products path, nil for the usual one);
+      WooCommerce exports: `feed_path` (the published products file) and
+      `sealed_paths` (the permalink path prefixes under which the shop lists
+      its sealed Pokémon products; its export gives each product's direct
+      categories only, so a set category says nothing of the game);
       IdoSell: `feed_path` (a Pokémon category or search listing, query
       included);
     * shops read from their HTML listings: `feed_path` (the one listing) or,
@@ -130,6 +134,7 @@ defmodule TcgCheap.Sealed.Shop do
                 :singles_markers,
                 :feed_path,
                 :feed_host,
+                :sealed_paths,
                 :listing_paths,
                 :mixed_listing,
                 :preorder_path,
@@ -171,6 +176,7 @@ defmodule TcgCheap.Sealed.Shop do
           singles_markers: [String.t()] | nil,
           feed_path: String.t() | nil,
           feed_host: String.t() | nil,
+          sealed_paths: [String.t()] | nil,
           listing_paths: [String.t()] | nil,
           mixed_listing: boolean() | nil,
           preorder_path: String.t() | nil,

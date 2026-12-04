@@ -7,15 +7,17 @@ defmodule TcgCheap.Sealed.Shops.Netherlands do
   signed requests with 429 (`TcgCheap.Sealed.ShopFeed.Shopify`); a product
   counts when its title says Pokémon. The WooCommerce shops are read through
   their Store API categories, checked on 2026-11-15 (`wp-json` is allowed in
-  their robots.txt; a shop that disallows it is left out). Delivery within
-  the Netherlands is each shop's cheapest standard parcel and its free-delivery
-  threshold as the shop states them in November 2026; nil where it states
-  none. Singles have no market here yet: RareCards, TCG King and PokeMagic
-  are read for the Polish singles prices.
+  their robots.txt; a shop that disallows it is left out), except PackBase,
+  whose robots.txt names its published product feed and asks automated
+  clients to use it instead. Delivery within the Netherlands is each shop's
+  cheapest standard parcel and its free-delivery threshold as the shop states
+  them in November 2026; nil where it states none. Singles have no market
+  here yet: RareCards, TCG King and PokeMagic are read for the Polish singles
+  prices.
   """
 
   alias TcgCheap.Sealed.Shop
-  alias TcgCheap.Sealed.ShopFeed.{PrestaShop, Shopify, WooCommerce}
+  alias TcgCheap.Sealed.ShopFeed.{PrestaShop, Shopify, WooCommerce, WooCommerceExport}
 
   @product ~r|\A/product/[a-z0-9]+(?:-[a-z0-9]+)*/\z|
   @root_product ~r|\A/[a-z0-9]+(?:-[a-z0-9]+)*/\z|
@@ -813,18 +815,21 @@ defmodule TcgCheap.Sealed.Shops.Netherlands do
       pickup_city: nil
     },
     # Its terms and pages name no delivery price. A damaged box says so in its
-    # title ("Licht Beschadigde Doos", "kleine beschadiging", "Schade").
+    # title ("Licht Beschadigde Doos", "kleine beschadiging", "Schade"). Its
+    # robots.txt names its product feeds and asks automated clients to use them
+    # instead of querying the WooCommerce REST API.
     %Shop{
       key: "packbase",
       name: "PackBase",
       host: "packbase.nl",
-      source: WooCommerce,
-      category: "27,28",
+      source: WooCommerceExport,
+      feed_path: "/products.json",
+      sealed_paths: ["/shop/pokemonkaarten/"],
       product_path: ~r|\A/shop(?:/[a-z0-9]+(?:-[a-z0-9]+)*){2,5}/\z|,
       excluded_title_phrases: ["beschadigde", "beschadigd", "beschadiging", "schade"],
       currency: "EUR",
       country: "NL",
-      max_pages: 4,
+      max_pages: 1,
       shipping_from: nil,
       free_shipping_from: nil,
       pickup_city: nil

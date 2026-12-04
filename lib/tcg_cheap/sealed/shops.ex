@@ -45,6 +45,7 @@ defmodule TcgCheap.Sealed.Shops do
     TcgPark,
     Unas,
     WooCommerce,
+    WooCommerceExport,
     ZberiVse,
     ZboziFeed
   }
@@ -109,6 +110,7 @@ defmodule TcgCheap.Sealed.Shops do
   @abroad_sources [
     Shopify,
     WooCommerce,
+    WooCommerceExport,
     Chasedex,
     NopCommerce,
     Shoptet,
