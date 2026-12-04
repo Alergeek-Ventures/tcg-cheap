@@ -143,14 +143,19 @@ defmodule TcgCheapWeb.MarkdownController do
       if slug == Catalogue.slug(name, id) do
         now = DateTime.utc_now()
         market = conn.assigns.region.market
+        query = query_param(conn.params)
+
         set_page = SetPage.read(id, name, now, market)
-        {summaries, _more?, _count} = ProductList.browse(list_filters(id, nil), 0, now, market)
         seo = SEO.Expansion.metadata(%{}, %{id: id, name: name}, set_page)
+        set_page = %{set_page | set: search_set(set_page.set, id, query)}
+
+        {summaries, _more?, count} =
+          ProductList.browse(list_filters(id, nil, query), 0, now, market)
 
         send_markdown(
           conn,
           seo,
-          PageMarkdown.expansion(seo, DateTime.to_date(now), set_page, summaries)
+          PageMarkdown.expansion(seo, DateTime.to_date(now), set_page, summaries, query, count)
         )
       else
         moved(conn, SEO.Expansion.path(id, name))
@@ -178,8 +183,22 @@ defmodule TcgCheapWeb.MarkdownController do
     end
   end
 
-  defp list_filters(expansion, edition),
-    do: %{query: "", kind: nil, edition: edition, expansion: expansion}
+  # The HTML list trims the search and keeps this many characters of it.
+  @max_query_length 100
+  defp query_param(params),
+    do:
+      params
+      |> Map.get("q", "")
+      |> to_string()
+      |> String.trim()
+      |> String.slice(0, @max_query_length)
+
+  defp search_set(nil, _id, _query), do: nil
+  defp search_set(set, _id, ""), do: set
+  defp search_set(set, id, query), do: SetPage.search(set, id, query)
+
+  defp list_filters(expansion, edition, query \\ ""),
+    do: %{query: query, kind: nil, edition: edition, expansion: expansion}
 
   defp send_markdown(conn, seo, body) do
     conn

@@ -401,12 +401,32 @@ defmodule TcgCheapWeb.PageMarkdown do
     ])
   end
 
-  def expansion(seo, today, %{set: set}, summaries) do
+  def expansion(seo, today, %{set: set}, summaries, query \\ "", product_count \\ nil) do
     page(seo, today, [
+      search_results(query != "", product_count || length(summaries), set),
       section(gettext("Produkty"), products_table(summaries)),
       set && pull_rates(set),
       set && set.rarities != [] && cards(set)
     ])
+  end
+
+  # A search says what it found in both lists, and that it found nothing only
+  # when neither holds a match.
+  defp search_results(false, _products, _set), do: nil
+
+  defp search_results(true, products, set) do
+    cards = set && Cards.SetCards.card_count(set.rarities)
+
+    body =
+      if products == 0 and (cards || 0) == 0,
+        do: gettext("Nic nie znaleźliśmy."),
+        else:
+          gettext("%{products} i %{cards}",
+            products: Format.products(products),
+            cards: Format.cards(cards || 0)
+          )
+
+    section(gettext("Wyniki"), body)
   end
 
   def single(seo, page) do
@@ -828,7 +848,9 @@ defmodule TcgCheapWeb.PageMarkdown do
   # Cardmarket trend, as the set page lists them.
   defp cards(set) do
     section(
-      gettext("Lista kart (%{cards})", cards: Format.cards(set.card_count)),
+      gettext("Lista kart (%{cards})",
+        cards: Format.cards(Cards.SetCards.card_count(set.rarities))
+      ),
       Enum.map(set.rarities, fn %{rarity: rarity, cards: cards} ->
         "### #{rarity || gettext("Bez rzadkości")}\n\n" <> list(Enum.map(cards, &card_line/1))
       end)

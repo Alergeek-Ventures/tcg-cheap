@@ -4695,6 +4695,21 @@ msgstr ""
 #: lib/tcg_cheap_web/page_markdown.ex:143
 #, elixir-autogen, elixir-format
 msgid "%{cards} w sklepach"
+
+#: lib/tcg_cheap_web/live/browse_live.ex:644
+#: lib/tcg_cheap_web/page_markdown.ex:379
+#, elixir-autogen, elixir-format
+msgid "%{products} i %{cards}"
+msgstr ""
+
+#: lib/tcg_cheap_web/components/set_components.ex:190
+#, elixir-autogen, elixir-format
+msgid "Nie ma w tym secie karty o tej nazwie."
+msgstr ""
+
+#: lib/tcg_cheap_web/live/browse_live.ex:708
+#, elixir-autogen, elixir-format
+msgid "Wyczyść wyszukiwanie"
 msgstr ""
 
 #: lib/tcg_cheap_web/components/verdict_components.ex:114

@@ -38,6 +38,43 @@ defmodule TcgCheap.Cards.SetCards do
     set
   end
 
+  @doc "How many cards the cards by rarity hold."
+  @spec card_count([%{cards: list()}]) :: non_neg_integer()
+  def card_count(rarities), do: rarities |> Enum.map(&length(&1.cards)) |> Enum.sum()
+
+  @doc """
+  The cards by rarity narrowed to those whose id is in `ids`, for a search:
+  a rarity left without cards disappears from the list.
+  """
+  @spec only_ids([%{cards: list()}], MapSet.t()) :: [%{cards: list()}]
+  def only_ids(rarities, ids) do
+    rarities
+    |> Enum.map(
+      &%{&1 | cards: Enum.filter(&1.cards, fn card -> MapSet.member?(ids, card.id) end)}
+    )
+    |> Enum.reject(&(&1.cards == []))
+  end
+
+  @doc """
+  The pull rates with every rate pointing at its rarity's group in `rarities`
+  (nil when the rarity has no group there), so its link stays on the list.
+  """
+  @spec retarget_rates(map(), [%{rarity: String.t() | nil}]) :: map()
+  def retarget_rates(%{rates: rates} = pull_rates, rarities) do
+    groups =
+      rarities
+      |> Enum.with_index()
+      |> Map.new(fn {group, index} -> {group.rarity && String.downcase(group.rarity), index} end)
+
+    rates =
+      Enum.map(rates, fn rate ->
+        rarity = rate.rarity && String.downcase(rate.rarity)
+        %{rate | group: groups[rarity]}
+      end)
+
+    %{pull_rates | rates: rates}
+  end
+
   @doc """
   The expansion's set as the expansion page shows it, with the card count,
   the most valuable cards (`top_cards`, with the packs and the booster's

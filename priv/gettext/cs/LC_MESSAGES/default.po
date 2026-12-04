@@ -4721,3 +4721,19 @@ msgstr "%{cards} na skladě"
 #, elixir-autogen, elixir-format
 msgid "Dostawa z zagranicy kosztuje więcej niż sam produkt, więc nie oceniamy tej ceny jako dobrej."
 msgstr "Doprava ze zahraničí stojí víc než samotný produkt, proto tuto cenu nehodnotíme jako dobrou."
+
+#: lib/tcg_cheap_web/live/browse_live.ex:644
+#: lib/tcg_cheap_web/page_markdown.ex:379
+#, elixir-autogen, elixir-format
+msgid "%{products} i %{cards}"
+msgstr "%{products} a %{cards}"
+
+#: lib/tcg_cheap_web/components/set_components.ex:190
+#, elixir-autogen, elixir-format
+msgid "Nie ma w tym secie karty o tej nazwie."
+msgstr "V tomto setu není karta s tímto názvem."
+
+#: lib/tcg_cheap_web/live/browse_live.ex:708
+#, elixir-autogen, elixir-format
+msgid "Wyczyść wyszukiwanie"
+msgstr "Vymazat hledání"

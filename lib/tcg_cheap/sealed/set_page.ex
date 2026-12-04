@@ -33,6 +33,28 @@ defmodule TcgCheap.Sealed.SetPage do
   end
 
   @doc """
+  The expansion page's set (`set`) with its cards narrowed to a search's
+  matches (`Cards.Guide.matching_ids/2`), its card count and its pull rates
+  pointing at the rarity groups that remain. `id` is the expansion's
+  Cardmarket id; nil without a set.
+  """
+  @spec search(map() | nil, integer(), String.t()) :: map() | nil
+  def search(nil, _id, _query), do: nil
+
+  def search(set, id, query) do
+    ids = query |> Cards.Guide.matching_ids(id) |> MapSet.new()
+    rarities = Cards.SetCards.only_ids(set.rarities, ids)
+
+    set
+    |> Map.put(:rarities, rarities)
+    |> Map.put(:card_count, Cards.SetCards.card_count(rarities))
+    |> Map.update(:pull_rates, nil, fn
+      nil -> nil
+      pull_rates -> Cards.SetCards.retarget_rates(pull_rates, rarities)
+    end)
+  end
+
+  @doc """
   An expansion's English single booster as a summary with its list row's
   photos, nil when there is none. `name` is the expansion's name.
   """

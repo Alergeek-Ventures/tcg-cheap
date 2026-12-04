@@ -4702,3 +4702,19 @@ msgstr "%{cards} i lager"
 #, elixir-autogen, elixir-format
 msgid "Dostawa z zagranicy kosztuje więcej niż sam produkt, więc nie oceniamy tej ceny jako dobrej."
 msgstr "Frakten från utlandet kostar mer än själva produkten, så vi bedömer inte priset som bra."
+
+#: lib/tcg_cheap_web/live/browse_live.ex:644
+#: lib/tcg_cheap_web/page_markdown.ex:379
+#, elixir-autogen, elixir-format
+msgid "%{products} i %{cards}"
+msgstr "%{products} och %{cards}"
+
+#: lib/tcg_cheap_web/components/set_components.ex:190
+#, elixir-autogen, elixir-format
+msgid "Nie ma w tym secie karty o tej nazwie."
+msgstr "Det finns inget kort med det namnet i detta set."
+
+#: lib/tcg_cheap_web/live/browse_live.ex:708
+#, elixir-autogen, elixir-format
+msgid "Wyczyść wyszukiwanie"
+msgstr "Rensa sökningen"

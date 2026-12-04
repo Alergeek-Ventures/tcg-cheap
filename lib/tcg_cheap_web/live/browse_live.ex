@@ -65,6 +65,8 @@ defmodule TcgCheapWeb.BrowseLive do
      |> assign(
        all_expansions?: false,
        set_page: nil,
+       set_cards: nil,
+       set_card_count: nil,
        cards_shops: [],
        # A reconnect mounts the page again; its view was already counted.
        remount?: connected?(socket) and get_connect_params(socket)["_mounts"] != 0,
@@ -116,12 +118,9 @@ defmodule TcgCheapWeb.BrowseLive do
          |> push_patch(to: list_path(socket.assigns.filters, []), replace: true)}
 
       {:expansion, expansion, true} ->
-        set_page = set_page(socket, expansion)
-        seo = SEO.Expansion.metadata(params, expansion, set_page)
-
         {:noreply,
          socket
-         |> assign(set_page: set_page, seo: seo, page_title: seo.page_title)
+         |> assign_set_page(expansion, params)
          |> track_set_view(expansion, previous)
          |> track_changes(previous)}
 
@@ -175,6 +174,27 @@ defmodule TcgCheapWeb.BrowseLive do
       id
       |> SetPage.read(name, DateTime.utc_now(), socket.assigns.region.market)
       |> Map.put(:id, id)
+
+  # A search on a set page narrows its cards by the same words as the card
+  # list, so the count says what it found in both lists.
+  defp assign_set_page(socket, expansion, params) do
+    set_page = set_page(socket, expansion)
+    set_cards = search_set_page(set_page, expansion, socket.assigns.filters.query)
+    seo = SEO.Expansion.metadata(params, expansion, set_page)
+
+    assign(socket,
+      set_page: set_page,
+      set_cards: set_cards || set_page.set,
+      set_card_count: set_cards && Cards.SetCards.card_count(set_cards.rarities),
+      seo: seo,
+      page_title: seo.page_title
+    )
+  end
+
+  defp search_set_page(_set_page, _expansion, ""), do: nil
+
+  defp search_set_page(set_page, expansion, query),
+    do: SetPage.search(set_page.set, expansion.id, query)
 
   defp query_param(%{"q" => query}) when is_binary(query), do: query
   defp query_param(_params), do: ""
@@ -273,6 +293,8 @@ defmodule TcgCheapWeb.BrowseLive do
     |> assign(:facets, ProductFacets.read(sealed_filters(filters)))
     |> assign(:form, to_form(%{"q" => filters.query}))
     |> assign(:cards_out_count, 0)
+    |> assign(:set_cards, nil)
+    |> assign(:set_card_count, nil)
     |> assign(:result_count, count)
     |> assign(
       :card_matches,
@@ -498,6 +520,15 @@ defmodule TcgCheapWeb.BrowseLive do
   defp card_count_label(_total, :out, _out_of_stock),
     do: gettext("%{cards} w sklepach", cards: Format.cards(0))
 
+  # The search field's label: on a set page its search covers its cards too.
+  defp search_label(:cards, _set_page), do: gettext("Szukaj karty")
+  defp search_label(:products, nil), do: gettext("Szukaj produktu")
+  defp search_label(:products, _set_page), do: gettext("Szukaj produktu albo karty")
+
+  defp search_placeholder(:cards, _set_page), do: gettext("np. Pikachu")
+  defp search_placeholder(:products, nil), do: gettext("np. ETB")
+  defp search_placeholder(:products, _set_page), do: gettext("np. ETB albo Pikachu")
+
   defp result_label(count, :cards), do: Format.cards(count)
 
   defp result_label(count, :products),
@@ -553,10 +584,7 @@ defmodule TcgCheapWeb.BrowseLive do
             phx-mounted={JS.ignore_attributes(["data-stuck"])}
           >
             <h2 id="guide-search-title" class="sr-only">
-              {if(@filters.mode == :cards,
-                do: gettext("Szukaj karty"),
-                else: gettext("Szukaj produktu")
-              )}
+              {search_label(@filters.mode, @set_page)}
             </h2>
             <.form
               for={@form}
@@ -566,10 +594,9 @@ defmodule TcgCheapWeb.BrowseLive do
               phx-change="search"
               phx-submit="search"
             >
-              <label for="guide-search-query" class="guide-search-label">{if(@filters.mode == :cards,
-                do: gettext("Szukaj karty"),
-                else: gettext("Szukaj produktu")
-              )}</label>
+              <label for="guide-search-query" class="guide-search-label">
+                {search_label(@filters.mode, @set_page)}
+              </label>
               <div class="guide-search-field">
                 <.fluent_icon name={:search} class="guide-search-icon" />
                 <.input
@@ -580,9 +607,7 @@ defmodule TcgCheapWeb.BrowseLive do
                   maxlength="100"
                   autocomplete="off"
                   phx-debounce="300"
-                  placeholder={
-                    if(@filters.mode == :cards, do: gettext("np. Pikachu"), else: gettext("np. ETB"))
-                  }
+                  placeholder={search_placeholder(@filters.mode, @set_page)}
                 />
               </div>
               <input
@@ -635,10 +660,19 @@ defmodule TcgCheapWeb.BrowseLive do
                   {gettext("Wyniki")}
                 </h2>
                 <p id="guide-result-count" aria-live="polite">
-                  {if(@filters.mode == :cards,
-                    do: card_count_label(@result_count, @cards_stock, @cards_main_count),
-                    else: result_label(@result_count, @filters.mode)
-                  )}
+                  {cond do
+                    @filters.mode == :cards ->
+                      card_count_label(@result_count, @cards_stock, @cards_main_count)
+
+                    @set_card_count ->
+                      gettext("%{products} i %{cards}",
+                        products: result_label(@result_count, :products),
+                        cards: Format.cards(@set_card_count)
+                      )
+
+                    true ->
+                      result_label(@result_count, @filters.mode)
+                  end}
                 </p>
               </div>
               <p
@@ -668,7 +702,15 @@ defmodule TcgCheapWeb.BrowseLive do
                 phx-update="stream"
                 data-track-positions
               >
-                <li id="guide-products-empty" class="guide-empty hidden only:block">
+                <li
+                  :if={
+                    @filters.mode == :cards or
+                      (@result_count == 0 and
+                         (is_nil(@set_card_count) or @set_card_count == 0))
+                  }
+                  id="guide-products-empty"
+                  class="guide-empty hidden only:block"
+                >
                   <%= if @filters.mode == :cards do %>
                     {gettext("Nie znaleźliśmy takiej karty. Wpisz angielską nazwę, np. Pikachu.")}
                   <% else %>
@@ -682,18 +724,23 @@ defmodule TcgCheapWeb.BrowseLive do
                   <.link
                     id="guide-empty-reset"
                     patch={
-                      list_path(@filters,
-                        query: "",
-                        expansion: nil,
-                        expansion_name: nil,
-                        kind: nil,
-                        edition: default_edition(nil)
+                      if(@filters.mode == :cards or is_nil(@set_page),
+                        do:
+                          list_path(@filters,
+                            query: "",
+                            expansion: nil,
+                            expansion_name: nil,
+                            kind: nil,
+                            edition: default_edition(nil)
+                          ),
+                        else: list_path(@filters, query: "")
                       )
                     }
-                  >{if(@filters.mode == :cards,
-                    do: gettext("Pokaż wszystkie karty"),
-                    else: gettext("Pokaż wszystkie produkty")
-                  )}</.link>
+                  >{cond do
+                    @filters.mode == :cards -> gettext("Pokaż wszystkie karty")
+                    @set_page -> gettext("Wyczyść wyszukiwanie")
+                    true -> gettext("Pokaż wszystkie produkty")
+                  end}</.link>
                 </li>
                 <li :for={{dom_id, summary} <- @streams.products} id={dom_id} class="guide-product">
                   <.product_row
@@ -780,19 +827,20 @@ defmodule TcgCheapWeb.BrowseLive do
                 </div>
               </.offers_disclosure>
               <div
-                :if={@filters.mode == :products && @set_page && @set_page.set}
+                :if={@filters.mode == :products && @set_cards}
                 id="set-content"
                 class="guide-set"
               >
                 <.pull_rates
-                  pull_rates={@set_page.set.pull_rates}
-                  standard_pack_size={@set_page.set.standard_pack_size}
+                  pull_rates={@set_cards.pull_rates}
+                  standard_pack_size={@set_cards.standard_pack_size}
                 />
                 <.set_cards
-                  rarities={@set_page.set.rarities}
-                  cards_source_url={@set_page.set.cards_source_url}
-                  priced_on={@set_page.set.priced_on}
-                  logo_url={@set_page.set.logo_url}
+                  rarities={@set_cards.rarities}
+                  cards_source_url={@set_cards.cards_source_url}
+                  priced_on={@set_cards.priced_on}
+                  logo_url={@set_cards.logo_url}
+                  query={@filters.query}
                 />
               </div>
             </section>

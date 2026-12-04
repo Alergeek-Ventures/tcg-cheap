@@ -266,6 +266,16 @@ defmodule TcgCheap.Cards.Guide do
   def count(query, expansion, %Market{} = market),
     do: Repo.aggregate(browse_query(%{query: query, expansion: expansion}, market), :count)
 
+  @doc """
+  The ids of the cards a search finds in an expansion, in stock or not, by
+  the same words and typos as the card list ("matching_cards").
+  """
+  @spec matching_ids(String.t(), integer()) :: [String.t()]
+  def matching_ids(query, expansion) do
+    words = String.split(query, ~r/\s+/, trim: true)
+    Repo.all(matching_cards(words, expansion))
+  end
+
   # Exact collector numbers and name/set words outrank incidental substrings,
   # including when the query combines several identity fields.
   defp relevance(query) do
