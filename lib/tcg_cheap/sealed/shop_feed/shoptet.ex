@@ -447,13 +447,15 @@ defmodule TcgCheap.Sealed.ShopFeed.Shoptet do
   # price (`.price-final` marked `data-testid="productCardPrice"`; a unit,
   # club or struck-through price beside it is not marked so) when the card
   # shows one and all of its text reads as one price (`@shown_price`).
-  # Otherwise nil: nothing read with certainty. Text that is not UTF-8 is not
-  # read either (the text helpers would raise on it).
+  # Otherwise nil: nothing read with certainty.
   defp shown_price(node) do
-    prices = Floki.find(node, ~s(.price-final[data-testid="productCardPrice"]))
+    texts =
+      node
+      |> Floki.find(~s(.price-final[data-testid="productCardPrice"]))
+      |> Enum.map(&HtmlListing.text/1)
+      |> Enum.reject(&is_nil/1)
 
-    with true <- Enum.all?(prices, &String.valid?(Floki.text(&1))),
-         [text] <- prices |> Enum.map(&HtmlListing.text/1) |> Enum.reject(&is_nil/1),
+    with [text] <- texts,
          %{} = parts <- Regex.named_captures(@shown_price, text),
          {:ok, sign} <- shown_sign(parts),
          {:ok, amount} <- shown_amount(parts) do
