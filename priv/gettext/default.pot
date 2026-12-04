@@ -4695,6 +4695,7 @@ msgstr ""
 #: lib/tcg_cheap_web/page_markdown.ex:143
 #, elixir-autogen, elixir-format
 msgid "%{cards} w sklepach"
+msgstr ""
 
 #: lib/tcg_cheap_web/components/verdict_components.ex:114
 #, elixir-autogen, elixir-format
