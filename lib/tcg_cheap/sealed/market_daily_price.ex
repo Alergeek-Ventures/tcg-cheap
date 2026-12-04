@@ -62,18 +62,6 @@ defmodule TcgCheap.Sealed.MarketDailyPrice do
       prepare build(sort: [date: :desc], limit: 1)
     end
 
-    read :on_dates do
-      description "The stored days of one product in one market, of the given days."
-      argument :product_id, :uuid, allow_nil?: false
-      argument :market, :string, allow_nil?: false
-      argument :dates, {:array, :date}, allow_nil?: false
-
-      filter expr(
-               product_id == ^arg(:product_id) and market == ^arg(:market) and
-                 date in ^arg(:dates)
-             )
-    end
-
     read :history do
       argument :product_id, :uuid, allow_nil?: false
       argument :market, :string, allow_nil?: false

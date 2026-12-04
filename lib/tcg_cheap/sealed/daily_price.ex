@@ -54,13 +54,6 @@ defmodule TcgCheap.Sealed.DailyPrice do
       prepare build(sort: [date: :desc], limit: 1)
     end
 
-    read :on_dates do
-      description "The stored days of one product, of the given days."
-      argument :product_id, :uuid, allow_nil?: false
-      argument :dates, {:array, :date}, allow_nil?: false
-      filter expr(product_id == ^arg(:product_id) and date in ^arg(:dates))
-    end
-
     update :clear_shop_price do
       description """
       Removes the day's shop price, as on a day no shop had the product, and

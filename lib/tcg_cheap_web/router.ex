@@ -41,8 +41,9 @@ defmodule TcgCheapWeb.Router do
   5. list_held_offers: automatic matches far cheaper than other shops, held out of prices. Check
      the shop's page and photo for the edition, then assign_offer or exclude_offer.
   6. list_manual_decisions and clear_manual_decision: review or undo manual decisions.
-  list_price_history shows the stored days a wrong match priced; fix the match first, then
-  remove_price_points the past days it wrote (today's comes back with the next fetch).
+  list_price_history shows the stored days a wrong match priced; fix the match first (that
+  recomputes today's price at once), then remove_price_points the past days it wrote - each
+  day's whole shop price.
   Daily English singles workflow: check shop_status singles counts, list_unmatched_card_offers
   (filter shop/reason/set), explain_card_match, then search_cards. assign_card_offer fixes an exact
   identity; exclude_card_offer rejects a non-card. Never assign non-English cards to English ones.
