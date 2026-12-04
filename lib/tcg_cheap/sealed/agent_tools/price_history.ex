@@ -32,7 +32,7 @@ defmodule TcgCheap.Sealed.AgentTools.PriceHistory do
   end
 
   defp run(:list, args, product, market) do
-    since = args.since || Date.add(today(), -(ProductPage.history_days() - 1))
+    since = Map.get(args, :since) || Date.add(today(), -(ProductPage.history_days() - 1))
     days = history(product, market, since)
 
     {:ok,
@@ -53,7 +53,7 @@ defmodule TcgCheap.Sealed.AgentTools.PriceHistory do
       nothing_stored = dates -- Enum.map(removed, & &1.date)
 
       clear(removed, market)
-      log(product, market, removed, args.reason)
+      if removed != [], do: log(product, market, removed, args.reason)
 
       {:ok,
        %{
@@ -108,8 +108,9 @@ defmodule TcgCheap.Sealed.AgentTools.PriceHistory do
         {:error,
          invalid(
            :dates,
-           "cannot remove #{Enum.map_join(later, ", ", &Date.to_iso8601/1)}: today's price " <>
-             "is written again by the next fetch, so fix the match instead"
+           "cannot remove #{Enum.map_join(later, ", ", &Date.to_iso8601/1)}: only past days " <>
+             "can be removed; today's price is written again by the next fetch, so fix the " <>
+             "match instead"
          )}
     end
   end
