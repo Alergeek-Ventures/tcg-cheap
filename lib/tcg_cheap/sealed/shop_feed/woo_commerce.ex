@@ -203,7 +203,7 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerce do
   defp normalize(shop, {:sealed, %{} = product}) do
     with {:ok, title} <- ShopFeed.title(product["name"]),
          true <- sealed?(shop, product["categories"], title) || :ignore,
-         true <- not excluded_slug?(shop, product["permalink"]) || :ignore,
+         true <- not ShopFeed.excluded_slug?(shop, product["permalink"]) || :ignore,
          true <- not normal_variant?(shop, product["attributes"]) || :ignore,
          true <- not price_range?(product["prices"]) || :ignore,
          {:ok, offer} <- offer(shop, product, title, :sealed) do
@@ -256,19 +256,6 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerce do
     do: min != max
 
   defp price_range?(_prices), do: false
-
-  # A shop marks a damaged item in its URL alone ("-small-damage"), as a
-  # Shopify shop's handle is read.
-  defp excluded_slug?(shop, permalink) when is_binary(permalink) do
-    case URI.parse(permalink) do
-      %URI{path: path} when is_binary(path) -> ShopFeed.excluded_text?(shop, slug(path))
-      _no_path -> false
-    end
-  end
-
-  defp excluded_slug?(_shop, _permalink), do: false
-
-  defp slug(path), do: path |> String.trim("/") |> String.split("/") |> List.last()
 
   defp offer(shop, product, title, kind) do
     with {:ok, id} <- product_id(product["id"]),
