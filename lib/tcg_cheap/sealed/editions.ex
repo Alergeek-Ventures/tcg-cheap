@@ -39,7 +39,13 @@ defmodule TcgCheap.Sealed.Editions do
   # main set or subset and no English expansion has it. Cardmarket lists the
   # Korean and Chinese printings of some of them under the same products; they
   # are Japanese here as rule 2 makes the sets TCGdex does link. Includes Shiny
-  # Star V, Time Gazer and Aura Seeker (M7, released 2026-11-27).
+  # Star V, Time Gazer and Aura Seeker (M7, released 2026-11-27). Pokémon VS, the
+  # Expansion Sheet Series, the 10th Movie Commemoration Set, the LV.X Collection
+  # Packs, Rainbow Island (with Tropical Island) and McDonald's Pokémon-e Minimum
+  # Pack were checked on 2026-12-04 against their Bulbapedia product pages
+  # ("exclusively released in Japanese") and against the product lists of Pokémon
+  # Korea (pokemoncard.co.kr) and the Traditional Chinese publisher
+  # (asia.pokemon-card.com), which hold no counterpart; most predate those lists.
   @japanese_sets [
     3274,
     3279,
@@ -48,6 +54,7 @@ defmodule TcgCheap.Sealed.Editions do
     3294,
     3384,
     3580,
+    3781,
     3826,
     3984,
     3989,
@@ -69,7 +76,9 @@ defmodule TcgCheap.Sealed.Editions do
     4069,
     4074,
     4094,
+    4168,
     4169,
+    4178,
     4180,
     4182,
     4184,
@@ -92,6 +101,9 @@ defmodule TcgCheap.Sealed.Editions do
     4272,
     4273,
     4280,
+    4281,
+    4282,
+    4283,
     4286,
     4289,
     4297,
@@ -100,10 +112,12 @@ defmodule TcgCheap.Sealed.Editions do
     4305,
     4308,
     4309,
+    4310,
     4313,
     4317,
     4318,
     4330,
+    4357,
     4463,
     4464,
     4465,
@@ -137,12 +151,18 @@ defmodule TcgCheap.Sealed.Editions do
   ]
 
   # Japanese-only decks, kits and boxes whose Bulbapedia page calls them
-  # Japan-exclusive (or lists no release outside Japan), checked on 2026-12-02,
-  # among them Start Deck 100 Battle Collection CoroCiao
-  # Version, the Single Strike and Rapid Strike Premium Trainer Boxes and the
-  # constructed starter decks of the e-Card and ADV eras. Products also released
-  # in Korean or Traditional Chinese stay out: the edition of those is not known.
+  # Japan-exclusive (or lists no release outside Japan), checked on 2026-12-02
+  # and 2026-12-04, among them Start Deck 100 Battle Collection CoroCiao
+  # Version, the Single Strike and Rapid Strike Premium Trainer Boxes, the
+  # constructed starter decks of the e-Card and ADV eras, the V Starter Decks,
+  # the Trainer Battle Decks and the Original Era gym decks. The 2026-12-04 ones
+  # were also looked up in the product lists of Pokémon Korea
+  # (pokemoncard.co.kr) and of the Traditional Chinese publisher
+  # (asia.pokemon-card.com): neither has a counterpart (older products predate
+  # those lists). Products also released in Korean or Traditional Chinese stay
+  # out: the edition of those is not known.
   @japanese_sealed_only [
+    3389,
     3605,
     3610,
     3615,
@@ -157,6 +177,7 @@ defmodule TcgCheap.Sealed.Editions do
     4173,
     4179,
     4181,
+    4187,
     4188,
     4189,
     4190,
@@ -170,13 +191,19 @@ defmodule TcgCheap.Sealed.Editions do
     4207,
     4211,
     4238,
+    4248,
     4249,
     4253,
     4254,
     4255,
+    4256,
     4257,
     4263,
     4264,
+    4268,
+    4269,
+    4270,
+    4271,
     4278,
     4279,
     4303,
@@ -188,6 +215,15 @@ defmodule TcgCheap.Sealed.Editions do
     4316,
     4361,
     4490,
+    5059,
+    5061,
+    5410,
+    5681,
+    5682,
+    5683,
+    5684,
+    5685,
+    5686,
     5694,
     5695,
     5698,
@@ -200,13 +236,16 @@ defmodule TcgCheap.Sealed.Editions do
     5720,
     5721,
     5722,
+    5723,
     5724,
     5725,
     5726,
     5727,
     5728,
+    5729,
     5835,
     5863,
+    5866,
     5867,
     5868,
     5870,
@@ -217,6 +256,8 @@ defmodule TcgCheap.Sealed.Editions do
     5914,
     5915,
     6382,
+    6509,
+    6510,
     6963
   ]
 
@@ -253,6 +294,10 @@ defmodule TcgCheap.Sealed.Editions do
     # Pikachu & Eevee Quicksand Card Display Pendant Gift Box: Cardmarket's
     # expansion says "Sword & Shield S-Chinese".
     6303 => :zh,
+    # Shining Pokémon Poké Ball Gift Box, a Simplified Chinese exclusive released
+    # on 2023-03-17 (Bulbapedia "Shining Pokémon Poké Ball Gift Box (ATCG)",
+    # checked on 2026-12-04).
+    6369 => :zh,
     # "CSVNC: Land of Kitakami Special Pack" and the four Ogerpon Gift Boxes
     # that hold it (Simplified Chinese, May 2026); one code in five names is
     # below the names' third.
