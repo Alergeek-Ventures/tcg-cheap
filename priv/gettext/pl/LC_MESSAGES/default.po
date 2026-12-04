@@ -4694,3 +4694,9 @@ msgstr "paczka śledzona"
 #, elixir-autogen, elixir-format
 msgid "szacunek: paczka kurierska z pełnym ubezpieczeniem"
 msgstr "szacunek: paczka kurierska z pełnym ubezpieczeniem"
+
+#: lib/tcg_cheap_web/live/browse_live.ex:494
+#: lib/tcg_cheap_web/page_markdown.ex:143
+#, elixir-autogen, elixir-format
+msgid "%{cards} w sklepach"
+msgstr "%{cards} w sklepach"

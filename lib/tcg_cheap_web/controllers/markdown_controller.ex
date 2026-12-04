@@ -40,27 +40,43 @@ defmodule TcgCheapWeb.MarkdownController do
     send_markdown(conn, seo, PageMarkdown.products(seo, summaries, DateTime.to_date(now)))
   end
 
-  # The card list's first page, as the HTML opens it: without a search, and
-  # in the chosen expansion's cards when `rozszerzenie` names one.
+  # The card list, as the HTML opens it: a search's cards, the chosen
+  # expansion's cards when `rozszerzenie` names one, else the first page.
   def cards(conn, params) do
     region = conn.assigns.region
+    query = query_param(params)
+    expansion = expansion_param(params)
 
-    case expansion_param(params) do
-      nil ->
-        market = if Region.singles?(region), do: Cards.SinglesBanner.market(region.market)
-        %{available: {cards, _more?, _count}} = Cards.Guide.discovery(region.market)
-        send_cards(conn, market, cards)
+    {cards, _more?, _count} = cards_on_list(query, expansion, region)
+    {out_cards, _out_more?, _out_count} = cards_off_list(query, expansion, region)
 
-      expansion ->
-        filters = %{query: "", expansion: expansion, stock: :in}
-        {cards, _more?, _count} = Cards.Guide.browse(filters, 0, region.market)
-        send_cards(conn, nil, cards)
-    end
+    market = if Region.singles?(region), do: Cards.SinglesBanner.market(region.market)
+    seo = SEO.Cards.metadata(%{}, market)
+    send_markdown(conn, seo, PageMarkdown.cards(seo, cards, Date.utc_today(), query, out_cards))
   end
 
-  defp send_cards(conn, market, cards) do
-    seo = SEO.Cards.metadata(%{}, market)
-    send_markdown(conn, seo, PageMarkdown.cards(seo, cards, Date.utc_today()))
+  defp cards_on_list("", nil, region) do
+    %{available: available} = Cards.Guide.discovery(region.market)
+    available
+  end
+
+  defp cards_on_list(query, expansion, region),
+    do: Cards.Guide.browse(%{query: query, expansion: expansion, stock: :in}, 0, region.market)
+
+  # The list without a search is the in-stock one; no extra query for it.
+  defp cards_off_list("", _expansion, _region), do: {[], false, 0}
+
+  defp cards_off_list(query, expansion, region),
+    do: Cards.Guide.browse(%{query: query, expansion: expansion, stock: :out}, 0, region.market)
+
+  # The HTML list trims the search and keeps this many characters of it.
+  @max_query_length 100
+  defp query_param(params) do
+    params
+    |> Map.get("q", "")
+    |> to_string()
+    |> String.trim()
+    |> String.slice(0, @max_query_length)
   end
 
   defp expansion_param(%{"rozszerzenie" => id}) when is_binary(id) do

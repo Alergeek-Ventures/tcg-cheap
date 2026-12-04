@@ -4673,3 +4673,9 @@ msgstr "encomenda rastreada"
 #, elixir-autogen, elixir-format
 msgid "szacunek: paczka kurierska z pełnym ubezpieczeniem"
 msgstr "estimativa: encomenda por transportadora com seguro total"
+
+#: lib/tcg_cheap_web/live/browse_live.ex:494
+#: lib/tcg_cheap_web/page_markdown.ex:143
+#, elixir-autogen, elixir-format
+msgid "%{cards} w sklepach"
+msgstr "%{cards} em stock"
