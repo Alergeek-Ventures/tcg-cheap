@@ -154,8 +154,8 @@ defmodule TcgCheap.Sealed.Editions do
   # Japan-exclusive (or lists no release outside Japan), checked on 2026-12-02
   # and 2026-12-04, among them Start Deck 100 Battle Collection CoroCiao
   # Version, the Single Strike and Rapid Strike Premium Trainer Boxes, the
-  # constructed starter decks of the e-Card and ADV eras, the V Starter Decks,
-  # the Trainer Battle Decks and the Original Era gym decks. The 2026-12-04 ones
+  # constructed starter decks of the e-Card and ADV eras, the V Starter Decks
+  # and the Original Era gym decks. The 2026-12-04 ones
   # were also looked up in the product lists of Pokémon Korea
   # (pokemoncard.co.kr) and of the Traditional Chinese publisher
   # (asia.pokemon-card.com): neither has a counterpart (older products predate
@@ -191,7 +191,6 @@ defmodule TcgCheap.Sealed.Editions do
     4207,
     4211,
     4238,
-    4248,
     4249,
     4253,
     4254,
