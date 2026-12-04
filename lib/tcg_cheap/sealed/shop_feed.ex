@@ -320,6 +320,23 @@ defmodule TcgCheap.Sealed.ShopFeed do
   end
 
   @doc """
+  Whether a product's permalink slug holds one of the shop's
+  `excluded_title_phrases` as whole words, as a shop marks a damaged item in
+  its URL alone.
+  """
+  @spec excluded_slug?(Shop.t(), String.t()) :: boolean()
+  def excluded_slug?(shop, url) when is_binary(url) do
+    case URI.parse(url) do
+      %URI{path: path} when is_binary(path) -> excluded_text?(shop, slug(path))
+      _no_path -> false
+    end
+  end
+
+  def excluded_slug?(_shop, _url), do: false
+
+  defp slug(path), do: path |> String.trim("/") |> String.split("/") |> List.last()
+
+  @doc """
   The result of a fetch whose singles (`{:single, product}`) were read apart
   from its sealed `products`: all offers made with `to_offers`, or, when the
   singles failed, `{:partial, offers, reason}` with the sealed ones alone.
