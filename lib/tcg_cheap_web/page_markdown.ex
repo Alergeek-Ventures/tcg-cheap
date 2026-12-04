@@ -118,14 +118,49 @@ defmodule TcgCheapWeb.PageMarkdown do
     ])
   end
 
-  def cards(seo, cards, today) do
+  @doc """
+  The card list, with a search's cards no shop has in stock (`out_cards`)
+  under the others and its counter saying which cards it counts.
+  """
+  def cards(seo, cards, today, query \\ "", out_cards \\ []) do
     page(seo, today, [
-      section(gettext("Karty"), [
-        cards_intro(),
-        OfferComponents.cards_delivery_note(card_shops(cards)),
-        cards_table(cards)
-      ])
+      section(
+        gettext("Karty"),
+        List.flatten([
+          cards_note(query, cards),
+          cards_in_stock(cards, out_cards),
+          cards_out(out_cards)
+        ])
+      )
     ])
+  end
+
+  # A search whose every card lacks a shop has no in-stock list to introduce.
+  defp cards_in_stock([], [_ | _]), do: nil
+
+  defp cards_in_stock(cards, _out_cards) do
+    [
+      cards_intro(),
+      OfferComponents.cards_delivery_note(card_shops(cards)),
+      cards_table(cards)
+    ]
+  end
+
+  # A search says how many of its cards shops have in stock; the cards only
+  # Cardmarket prices stand under their own heading, which counts them.
+  defp cards_note("", _cards), do: nil
+  defp cards_note(_query, []), do: nil
+
+  defp cards_note(_query, cards),
+    do: gettext("%{cards} w sklepach", cards: Format.cards(length(cards)))
+
+  defp cards_out([]), do: nil
+
+  defp cards_out(cards) do
+    section(
+      gettext("Bez towaru: %{cards}", cards: Format.cards(length(cards))),
+      cardmarket_cards_table(cards)
+    )
   end
 
   defp card_shops(cards), do: for(%{offer: %{shop: shop}} <- cards, uniq: true, do: shop)

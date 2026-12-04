@@ -4729,3 +4729,9 @@ msgstr "sledena pošiljka"
 #, elixir-autogen, elixir-format
 msgid "szacunek: paczka kurierska z pełnym ubezpieczeniem"
 msgstr "ocena: kurirska pošiljka s popolnim zavarovanjem"
+
+#: lib/tcg_cheap_web/live/browse_live.ex:494
+#: lib/tcg_cheap_web/page_markdown.ex:143
+#, elixir-autogen, elixir-format
+msgid "%{cards} w sklepach"
+msgstr "%{cards} na zalogi"

@@ -487,6 +487,15 @@ defmodule TcgCheapWeb.BrowseLive do
     |> stream(:cards_out, rows)
   end
 
+  # A card list's counter says which cards it counts: those shops have in
+  # stock, or, when none of them has one, those only Cardmarket prices, under
+  # the same heading as a mixed list's cards without stock.
+  defp card_count_label(:in, in_stock),
+    do: gettext("%{cards} w sklepach", cards: Format.cards(in_stock))
+
+  defp card_count_label(:out, out_of_stock),
+    do: gettext("Bez towaru: %{cards}", cards: Format.cards(out_of_stock))
+
   defp result_label(count, :cards), do: Format.cards(count)
 
   defp result_label(count, :products),
@@ -624,7 +633,10 @@ defmodule TcgCheapWeb.BrowseLive do
                   {gettext("Wyniki")}
                 </h2>
                 <p id="guide-result-count" aria-live="polite">
-                  {result_label(@result_count, @filters.mode)}
+                  {if(@filters.mode == :cards,
+                    do: card_count_label(@cards_stock, @cards_main_count),
+                    else: result_label(@result_count, @filters.mode)
+                  )}
                 </p>
               </div>
               <p
@@ -686,6 +698,7 @@ defmodule TcgCheapWeb.BrowseLive do
                   id={dom_id}
                   row={row}
                   bare_list?={bare_set?(@set_page)}
+                  cardmarket_caption?={@cards_stock == :out}
                 />
               </ul>
               <div :if={@more?} class="guide-more">
