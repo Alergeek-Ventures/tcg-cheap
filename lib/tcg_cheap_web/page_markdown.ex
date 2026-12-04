@@ -92,13 +92,19 @@ defmodule TcgCheapWeb.PageMarkdown do
           "#{RetailDeal.chain_name(retail.chain)}, #{Format.days(retail.starts_on, retail.ends_on)}"
       end
 
-    gettext("%{product}: %{price} %{where}, zwykle %{typical} w sklepach%{percent}",
-      product: link(deal.product.name, Paths.url(Paths.product(deal.product.slug))),
-      price: Format.price(deal.price),
-      where: where,
-      typical: Format.price(deal.typical),
-      percent: if(deal.percent, do: " (−#{deal.percent}%)", else: "")
-    )
+    product = link(deal.product.name, Paths.url(Paths.product(deal.product.slug)))
+
+    # A typical price with delivery is no price shops "usually" ask: no claim.
+    if deal.delivered?,
+      do: "#{product}: #{Format.price(deal.price)} #{where}",
+      else:
+        gettext("%{product}: %{price} %{where}, zwykle %{typical} w sklepach%{percent}",
+          product: product,
+          price: Format.price(deal.price),
+          where: where,
+          typical: Format.price(deal.typical),
+          percent: if(deal.percent, do: " (−#{deal.percent}%)", else: "")
+        )
   end
 
   @doc "The products list's first page: how a price is rated, then the products."
@@ -542,7 +548,7 @@ defmodule TcgCheapWeb.PageMarkdown do
       verdict.cheapest && cheapest_offer(verdict.cheapest, page.preorder?),
       verdict.typical_source == :shops && typical_fact(verdict),
       verdict.delivery_over_item && VerdictComponents.delivery_over_item_note(),
-      verdict.good_max &&
+      verdict.good_max && !verdict.delivery_over_item &&
         gettext("Dobra cena do %{good}, normalna do %{normal}",
           good: Format.limit_price(verdict.good_max),
           normal: Format.limit_price(verdict.normal_max)

@@ -277,6 +277,10 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
   # range stays wide enough to read. A price far above the limits (a shop
   # abroad's with delivery against a typical price without it) stays at the
   # bar's end.
+  # A capped price (delivery over the item) is rated normal at best: no bar
+  # and no "good up to" line, which would draw it in the good range.
+  defp price_range(%{delivery_over_item: true}), do: nil
+
   defp price_range(%{typical_source: :shops, cheapest: %{price: cheapest}} = verdict) do
     good_max = to_float(verdict.good_max)
     normal_max = to_float(verdict.normal_max)
@@ -375,6 +379,8 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
 
   # Why the good limit is below the shops' one, when the history or
   # Cardmarket lowers it.
+  defp good_bound(%{delivery_over_item: true}, _cardmarket), do: nil
+
   defp good_bound(%{good_limits: %{shops: shops} = limits, good_max: good_max}, cardmarket) do
     if Decimal.compare(good_max, shops) == :lt do
       case Enum.find([:past, :cardmarket], &same_limit?(limits[&1], good_max)) do

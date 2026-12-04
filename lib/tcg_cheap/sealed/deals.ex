@@ -23,6 +23,9 @@ defmodule TcgCheap.Sealed.Deals do
           price: Decimal.t(),
           typical: Decimal.t(),
           percent: pos_integer() | nil,
+          # The typical price carries delivery (only shops abroad have the
+          # product): a price in a shop is not "usually" that, so no page says so.
+          delivered?: boolean(),
           photo: String.t() | nil
         }
 
@@ -115,6 +118,7 @@ defmodule TcgCheap.Sealed.Deals do
       product: product,
       price: verdict.cheapest.price,
       typical: verdict.typical,
+      delivered?: verdict.typical_with_delivery,
       percent: PriceGuide.discount_percent(verdict.cheapest.price, verdict.typical)
     }
   end
@@ -126,6 +130,7 @@ defmodule TcgCheap.Sealed.Deals do
       product: product,
       price: deal.price,
       typical: verdict.typical,
+      delivered?: verdict.typical_with_delivery,
       percent: PriceGuide.discount_percent(deal.price, verdict.typical)
     }
   end
