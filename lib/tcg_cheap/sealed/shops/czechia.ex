@@ -642,6 +642,25 @@ defmodule TcgCheap.Sealed.Shops.Czechia do
       shipping_from: Decimal.new("65"),
       free_shipping_from: nil,
       pickup_city: nil
+    },
+    # Its Pokémon listing holds every sealed Pokémon product; the booster and
+    # bundle categories are subsets of it (checked 2026-12-04). One Elite
+    # Trainer Box is sold with damaged foil. The delivery price is stated only
+    # in the order form (https://www.gordon.games/obchodni-podminky/,
+    # 2026-12-04), so none is published.
+    %Shop{
+      key: "gordon",
+      name: "GORDON-TCC",
+      host: "www.gordon.games",
+      source: Shoptet,
+      listing_paths: ["/pokemon/"],
+      excluded_title_phrases: ["poskozena folie"],
+      currency: "CZK",
+      country: "CZ",
+      max_pages: 40,
+      shipping_from: nil,
+      free_shipping_from: nil,
+      pickup_city: nil
     }
   ]
 
