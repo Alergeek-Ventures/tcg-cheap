@@ -117,12 +117,15 @@ defmodule TcgCheapWeb.SocialImage.Product do
   end
 
   # The Cardmarket comparison is already in the badge.
-  defp typical_note(%{typical: %Decimal{} = typical, typical_source: :shops} = verdict),
-    do:
-      gettext("Typowa cena dziś w %{shops}, bez dostawy: %{price}",
-        shops: Format.in_shops(length(verdict.shop_prices)),
-        price: Format.limit_price(typical)
-      )
+  defp typical_note(%{typical: %Decimal{} = typical, typical_source: :shops} = verdict) do
+    shops = Format.in_shops(length(verdict.shop_prices))
+    price = Format.limit_price(typical)
+
+    if verdict.typical_with_delivery?,
+      do: gettext("Typowa cena dziś w %{shops}, z dostawą: %{price}", shops: shops, price: price),
+      else:
+        gettext("Typowa cena dziś w %{shops}, bez dostawy: %{price}", shops: shops, price: price)
+  end
 
   defp typical_note(_verdict), do: nil
 end

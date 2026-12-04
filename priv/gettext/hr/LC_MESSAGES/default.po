@@ -739,8 +739,14 @@ msgstr[2] "%{number} trgovina"
 msgid "Tylu jeszcze nie ma, więc porównujemy z trendem Cardmarket przeliczonym po kursie NBP."
 msgstr "Toliko ih još nema pa uspoređujemo s trendom na Cardmarketu, preračunatim po tečaju NBP-a."
 
-#: lib/tcg_cheap_web/live/product_live/verdict_block.ex:336
-#: lib/tcg_cheap_web/social_image/product.ex:122
+#: lib/tcg_cheap_web/live/product_live/verdict_block.ex:339
+#: lib/tcg_cheap_web/social_image/product.ex:125
+#, elixir-autogen, elixir-format
+msgid "Typowa cena dziś w %{shops}, z dostawą: %{price}"
+msgstr "Tipična cijena danas u %{shops}, s dostavom: %{price}"
+
+#: lib/tcg_cheap_web/live/product_live/verdict_block.ex:340
+#: lib/tcg_cheap_web/social_image/product.ex:126
 #, elixir-autogen, elixir-format
 msgid "Typowa cena dziś w %{shops}, bez dostawy: %{price}"
 msgstr "Tipična cijena danas u %{shops}, bez dostave: %{price}"
@@ -3389,10 +3395,10 @@ msgstr "Boosteri specijalnih setova iz zadnjih godinu dana danas koštaju od %{s
 msgid "Build & Battle Box"
 msgstr "Build & Battle Box"
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:302
+#: lib/tcg_cheap_web/live/booster_price_live.ex:296
 #, elixir-autogen, elixir-format
-msgid "Cena pudełka to jego typowa cena: mediana cen samego pudełka, bez dostawy, w sklepach, które je mają. Porównujemy ją z typową ceną boostera z tego samego setu. Gdy pudełko ma mniej niż trzy sklepy, porównujemy najniższą cenę pudełka z najniższą ceną boostera."
-msgstr "Cijena kutije je njezina tipična cijena: medijan cijena same kutije, bez dostave, u trgovinama koje je imaju. Uspoređujemo je s tipičnom cijenom boostera iz istog seta. Kad kutiju ima manje od tri trgovine, uspoređujemo njezinu najnižu cijenu s najnižom cijenom boostera."
+msgid "Cena pudełka to jego typowa cena: mediana cen samego pudełka, bez dostawy, w sklepach, które je mają, a gdy mają je tylko sklepy za granicą – z dostawą. Porównujemy ją z typową ceną boostera z tego samego setu. Gdy pudełko ma mniej niż trzy sklepy, porównujemy najniższą cenę pudełka z najniższą ceną boostera."
+msgstr "Cijena kutije je njezina tipična cijena: medijan cijena same kutije, bez dostave, u trgovinama koje je imaju, a kad je imaju samo trgovine iz inozemstva, s dostavom. Uspoređujemo je s tipičnom cijenom boostera iz istog seta. Kad kutiju ima manje od tri trgovine, uspoređujemo njezinu najnižu cijenu s najnižom cijenom boostera."
 
 #: lib/tcg_cheap_web/live/booster_price_live.ex:384
 #, elixir-autogen, elixir-format
@@ -4257,10 +4263,15 @@ msgstr "Cardmarket trend: %{price} bez dostave, %{delivered} s dostavom iz Njema
 
 #: lib/tcg_cheap_web/page_markdown.ex:41
 #, elixir-autogen, elixir-format
-msgid "Typowa cena to mediana cen samego produktu, bez dostawy, po jednej z każdego sklepu, który ma go na stanie (co najmniej %{minimum} sklepy)."
-msgstr "Tipična cijena je medijan cijena samog proizvoda, bez dostave, po jedna iz svake trgovine koja ga ima na stanju (barem %{minimum} trgovine)."
+msgid "Typowa cena to mediana cen samego produktu, bez dostawy, po jednej z każdego sklepu, który ma go na stanie (co najmniej %{minimum} sklepy); gdy produkt mają tylko sklepy za granicą, liczymy ceny z dostawą."
+msgstr "Tipična cijena je medijan cijena samog proizvoda, bez dostave, po jedna iz svake trgovine koja ga ima na stanju (barem %{minimum} trgovine); kad proizvod imaju samo trgovine iz inozemstva, računamo cijene s dostavom."
 
 #: lib/tcg_cheap_web/page_markdown.ex:485
+#, elixir-autogen, elixir-format
+msgid "Typowa cena w sklepach: %{typical} (mediana z %{count} sklepów, z dostawą)"
+msgstr "Tipična cijena u trgovinama: %{typical} (medijan iz %{count} trgovina, s dostavom)"
+
+#: lib/tcg_cheap_web/page_markdown.ex:491
 #, elixir-autogen, elixir-format
 msgid "Typowa cena w sklepach: %{typical} (mediana cen produktu bez dostawy z %{count} sklepów)"
 msgstr "Tipična cijena u trgovinama: %{typical} (medijan cijena proizvoda bez dostave; broj trgovina: %{count})"
@@ -4559,10 +4570,10 @@ msgstr[0] "%{number} trgovina"
 msgstr[1] "%{number} trgovine"
 msgstr[2] "%{number} trgovina"
 
-#: lib/tcg_cheap_web/live/product_live/verdict_block.ex:225
+#: lib/tcg_cheap_web/live/product_live/verdict_block.ex:226
 #, elixir-autogen, elixir-format
-msgid "Typowa cena to środek stawki: z każdego sklepu, który ma produkt na stanie, bierzemy cenę samego produktu, bez dostawy (potrzebujemy co najmniej %{shops})."
-msgstr "Tipična cijena je sredina među trgovinama: iz svake trgovine koja ima proizvod na stanju uzimamo cijenu samog proizvoda, bez dostave (potrebno nam je barem %{shops})."
+msgid "Typowa cena to środek stawki: z każdego sklepu, który ma produkt na stanie, bierzemy cenę samego produktu, bez dostawy; gdy produkt mają tylko sklepy za granicą, bierzemy cenę z dostawą (potrzebujemy co najmniej %{shops})."
+msgstr "Tipična cijena je sredina među trgovinama: iz svake trgovine koja ima proizvod na stanju uzimamo cijenu samog proizvoda, bez dostave; kad proizvod imaju samo trgovine iz inozemstva, uzimamo cijenu s dostavom (potrebno nam je barem %{shops})."
 
 #: lib/tcg_cheap_web/page_markdown.ex:824
 #, elixir-autogen, elixir-format

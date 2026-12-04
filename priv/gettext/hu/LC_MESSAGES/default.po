@@ -734,8 +734,14 @@ msgstr[1] "%{number} boltban"
 msgid "Tylu jeszcze nie ma, więc porównujemy z trendem Cardmarket przeliczonym po kursie NBP."
 msgstr "Ennyi bolt még nem árulja, ezért a Cardmarket trendjével vetjük össze, NBP-árfolyamon átszámolva."
 
-#: lib/tcg_cheap_web/live/product_live/verdict_block.ex:336
-#: lib/tcg_cheap_web/social_image/product.ex:122
+#: lib/tcg_cheap_web/live/product_live/verdict_block.ex:339
+#: lib/tcg_cheap_web/social_image/product.ex:125
+#, elixir-autogen, elixir-format
+msgid "Typowa cena dziś w %{shops}, z dostawą: %{price}"
+msgstr "Jellemző ár ma %{shops}, szállítással: %{price}"
+
+#: lib/tcg_cheap_web/live/product_live/verdict_block.ex:340
+#: lib/tcg_cheap_web/social_image/product.ex:126
 #, elixir-autogen, elixir-format
 msgid "Typowa cena dziś w %{shops}, bez dostawy: %{price}"
 msgstr "Jellemző ár ma %{shops}, szállítás nélkül: %{price}"
@@ -3369,10 +3375,10 @@ msgstr "Az elmúlt év különleges szettjeinek boosterei ma %{special}-tól, a 
 msgid "Build & Battle Box"
 msgstr "Build & Battle Box"
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:302
+#: lib/tcg_cheap_web/live/booster_price_live.ex:296
 #, elixir-autogen, elixir-format
-msgid "Cena pudełka to jego typowa cena: mediana cen samego pudełka, bez dostawy, w sklepach, które je mają. Porównujemy ją z typową ceną boostera z tego samego setu. Gdy pudełko ma mniej niż trzy sklepy, porównujemy najniższą cenę pudełka z najniższą ceną boostera."
-msgstr "A doboz ára a jellemző ára: a doboz szállítás nélküli árainak mediánja azokban a boltokban, ahol kapható. Ezt vetjük össze ugyanannak a szettnek a jellemző boosterárával. Ha háromnál kevesebb bolt árulja a dobozt, a doboz legalacsonyabb árát vetjük össze a booster legalacsonyabb árával."
+msgid "Cena pudełka to jego typowa cena: mediana cen samego pudełka, bez dostawy, w sklepach, które je mają, a gdy mają je tylko sklepy za granicą – z dostawą. Porównujemy ją z typową ceną boostera z tego samego setu. Gdy pudełko ma mniej niż trzy sklepy, porównujemy najniższą cenę pudełka z najniższą ceną boostera."
+msgstr "A doboz ára a jellemző ára: a doboz szállítás nélküli árainak mediánja azokban a boltokban, ahol kapható, és ha csak külföldi boltok árulják, a szállítással együtt. Ezt vetjük össze ugyanannak a szettnek a jellemző boosterárával. Ha háromnál kevesebb bolt árulja a dobozt, a doboz legalacsonyabb árát vetjük össze a booster legalacsonyabb árával."
 
 #: lib/tcg_cheap_web/live/booster_price_live.ex:384
 #, elixir-autogen, elixir-format
@@ -4231,10 +4237,15 @@ msgstr "Cardmarket-trend: %{price} szállítási díj nélkül, %{delivered} né
 
 #: lib/tcg_cheap_web/page_markdown.ex:41
 #, elixir-autogen, elixir-format
-msgid "Typowa cena to mediana cen samego produktu, bez dostawy, po jednej z każdego sklepu, który ma go na stanie (co najmniej %{minimum} sklepy)."
-msgstr "A jellemző ár magának a terméknek a szállítás nélküli árainak mediánja, boltonként egy ár, azokból a boltokból, ahol raktáron van (legalább %{minimum} bolt)."
+msgid "Typowa cena to mediana cen samego produktu, bez dostawy, po jednej z każdego sklepu, który ma go na stanie (co najmniej %{minimum} sklepy); gdy produkt mają tylko sklepy za granicą, liczymy ceny z dostawą."
+msgstr "A jellemző ár magának a terméknek a szállítás nélküli árainak mediánja, boltonként egy ár, azokból a boltokból, ahol raktáron van (legalább %{minimum} bolt); ha csak külföldi boltoknál van, a szállítással együtt számoljuk."
 
 #: lib/tcg_cheap_web/page_markdown.ex:485
+#, elixir-autogen, elixir-format
+msgid "Typowa cena w sklepach: %{typical} (mediana z %{count} sklepów, z dostawą)"
+msgstr "Jellemző ár a boltokban: %{typical} (medián %{count} bolt alapján, szállítással)"
+
+#: lib/tcg_cheap_web/page_markdown.ex:491
 #, elixir-autogen, elixir-format
 msgid "Typowa cena w sklepach: %{typical} (mediana cen produktu bez dostawy z %{count} sklepów)"
 msgstr "Jellemző ár a boltokban: %{typical} (a termék szállítás nélküli árainak mediánja, %{count} bolt alapján)"
@@ -4532,10 +4543,10 @@ msgid_plural "%{number} sklepów"
 msgstr[0] "%{number} bolt"
 msgstr[1] "%{number} bolt"
 
-#: lib/tcg_cheap_web/live/product_live/verdict_block.ex:225
+#: lib/tcg_cheap_web/live/product_live/verdict_block.ex:226
 #, elixir-autogen, elixir-format
-msgid "Typowa cena to środek stawki: z każdego sklepu, który ma produkt na stanie, bierzemy cenę samego produktu, bez dostawy (potrzebujemy co najmniej %{shops})."
-msgstr "A jellemző ár a bolti árak középértéke. Minden boltból, ahol raktáron van a termék, magának a terméknek az árát vesszük figyelembe, szállítás nélkül (legalább %{shops} kell)."
+msgid "Typowa cena to środek stawki: z każdego sklepu, który ma produkt na stanie, bierzemy cenę samego produktu, bez dostawy; gdy produkt mają tylko sklepy za granicą, bierzemy cenę z dostawą (potrzebujemy co najmniej %{shops})."
+msgstr "A jellemző ár a bolti árak középértéke. Minden boltból, ahol raktáron van a termék, magának a terméknek az árát vesszük figyelembe, szállítás nélkül; ha csak külföldi boltoknál van raktáron, a szállítással együtt vesszük (legalább %{shops} kell)."
 
 #: lib/tcg_cheap_web/page_markdown.ex:824
 #, elixir-autogen, elixir-format

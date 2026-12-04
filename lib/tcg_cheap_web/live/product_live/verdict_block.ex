@@ -223,7 +223,7 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
         <.verdict_method id="verdict-method">
           <p>
             {gettext(
-              "Typowa cena to środek stawki: z każdego sklepu, który ma produkt na stanie, bierzemy cenę samego produktu, bez dostawy (potrzebujemy co najmniej %{shops}).",
+              "Typowa cena to środek stawki: z każdego sklepu, który ma produkt na stanie, bierzemy cenę samego produktu, bez dostawy; gdy produkt mają tylko sklepy za granicą, bierzemy cenę z dostawą (potrzebujemy co najmniej %{shops}).",
               shops: Format.shops(PriceGuide.min_shops())
             )}
             <span :if={@verdict.typical_source == :cardmarket} id="verdict-method-cardmarket">
@@ -331,12 +331,15 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
   end
 
   defp reason(%{status: status, typical_source: :shops} = verdict, _past)
-       when status in [:good, :normal, :expensive],
-       do:
-         gettext("Typowa cena dziś w %{shops}, bez dostawy: %{price}",
-           shops: Format.in_shops(length(verdict.shop_prices)),
-           price: Format.limit_price(verdict.typical)
-         )
+       when status in [:good, :normal, :expensive] do
+    shops = Format.in_shops(length(verdict.shop_prices))
+    price = Format.limit_price(verdict.typical)
+
+    if verdict.typical_with_delivery?,
+      do: gettext("Typowa cena dziś w %{shops}, z dostawą: %{price}", shops: shops, price: price),
+      else:
+        gettext("Typowa cena dziś w %{shops}, bez dostawy: %{price}", shops: shops, price: price)
+  end
 
   # Shown as the Cardmarket price with its logo instead.
   defp reason(%{status: :cardmarket}, _past), do: nil

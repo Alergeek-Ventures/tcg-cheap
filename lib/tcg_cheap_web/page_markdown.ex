@@ -39,7 +39,7 @@ defmodule TcgCheapWeb.PageMarkdown do
     [
       prices,
       gettext(
-        "Typowa cena to mediana cen samego produktu, bez dostawy, po jednej z każdego sklepu, który ma go na stanie (co najmniej %{minimum} sklepy).",
+        "Typowa cena to mediana cen samego produktu, bez dostawy, po jednej z każdego sklepu, który ma go na stanie (co najmniej %{minimum} sklepy); gdy produkt mają tylko sklepy za granicą, liczymy ceny z dostawą.",
         minimum: PriceGuide.min_shops()
       ),
       good_price,
@@ -253,7 +253,7 @@ defmodule TcgCheapWeb.PageMarkdown do
     if rows != [],
       do:
         section("Za co dopłacasz w pudełku – #{set}", [
-          "W pudełkach jednego setu są te same boostery, które kupisz osobno. Reszta ceny to dopłata za dodatki: kartę promo, akcesoria, talię albo samo opakowanie. Cena to typowa cena w sklepach (mediana cen samego pudełka, bez dostawy); gdy pudełko ma mniej niż trzy sklepy – najniższa, i wtedy boostery też liczymy po najniższej cenie.",
+          "W pudełkach jednego setu są te same boostery, które kupisz osobno. Reszta ceny to dopłata za dodatki: kartę promo, akcesoria, talię albo samo opakowanie. Cena to typowa cena w sklepach (mediana cen samego pudełka, bez dostawy, a gdy mają je tylko sklepy za granicą – z dostawą); gdy pudełko ma mniej niż trzy sklepy – najniższa, i wtedy boostery też liczymy po najniższej cenie.",
           table(["Pudełko", "Cena", "Te same boostery osobno", "Dopłata"], rows)
         ])
   end
@@ -513,6 +513,26 @@ defmodule TcgCheapWeb.PageMarkdown do
 
   defp cell(text), do: String.replace(text, "|", "\\|")
 
+  # The typical price of each shop's item alone, or with delivery when shops
+  # abroad are the only ones in stock.
+  defp typical_fact(verdict) do
+    typical = Format.limit_price(verdict.typical)
+    count = length(verdict.shop_prices)
+
+    if verdict.typical_with_delivery?,
+      do:
+        gettext("Typowa cena w sklepach: %{typical} (mediana z %{count} sklepów, z dostawą)",
+          typical: typical,
+          count: count
+        ),
+      else:
+        gettext(
+          "Typowa cena w sklepach: %{typical} (mediana cen produktu bez dostawy z %{count} sklepów)",
+          typical: typical,
+          count: count
+        )
+  end
+
   @doc "A markdown link; the URL in angle brackets, as a shop's may hold spaces or parentheses."
   def link(text, url), do: "[#{String.replace(text, ~w([ ]), &("\\" <> &1))}](<#{url}>)"
 
@@ -520,12 +540,7 @@ defmodule TcgCheapWeb.PageMarkdown do
     [
       gettext("Ocena: %{verdict}", verdict: VerdictComponents.verdict_label(verdict)),
       verdict.cheapest && cheapest_offer(verdict.cheapest, page.preorder?),
-      verdict.typical_source == :shops &&
-        gettext(
-          "Typowa cena w sklepach: %{typical} (mediana cen produktu bez dostawy z %{count} sklepów)",
-          typical: Format.limit_price(verdict.typical),
-          count: length(verdict.shop_prices)
-        ),
+      verdict.typical_source == :shops && typical_fact(verdict),
       verdict.good_max &&
         gettext("Dobra cena do %{good}, normalna do %{normal}",
           good: Format.limit_price(verdict.good_max),
