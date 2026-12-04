@@ -4702,3 +4702,19 @@ msgstr "%{cards} op voorraad"
 #, elixir-autogen, elixir-format
 msgid "Dostawa z zagranicy kosztuje więcej niż sam produkt, więc nie oceniamy tej ceny jako dobrej."
 msgstr "De verzending uit het buitenland kost meer dan het product zelf, dus we beoordelen deze prijs niet als goed."
+
+#: lib/tcg_cheap_web/live/browse_live.ex:644
+#: lib/tcg_cheap_web/page_markdown.ex:379
+#, elixir-autogen, elixir-format
+msgid "%{products} i %{cards}"
+msgstr "%{products} en %{cards}"
+
+#: lib/tcg_cheap_web/components/set_components.ex:190
+#, elixir-autogen, elixir-format
+msgid "Nie ma w tym secie karty o tej nazwie."
+msgstr "Er is geen kaart met die naam in deze set."
+
+#: lib/tcg_cheap_web/live/browse_live.ex:708
+#, elixir-autogen, elixir-format
+msgid "Wyczyść wyszukiwanie"
+msgstr "Zoekopdracht wissen"

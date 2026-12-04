@@ -171,8 +171,9 @@ defmodule TcgCheapWeb.SetComponents do
 
   defp percent(percent, places), do: Format.decimal(Decimal.round(percent, places)) <> "%"
 
-  @doc "A set's cards by rarity, or a note that its card list is not known yet."
+  @doc "A set's cards by rarity, or a note that its card list is not known yet or (with a search) has no match."
   attr :rarities, :list, required: true
+  attr :query, :string, default: ""
   attr :cards_source_url, :string, default: nil
   attr :priced_on, Date, default: nil
   attr :logo_url, :string, default: nil
@@ -184,7 +185,10 @@ defmodule TcgCheapWeb.SetComponents do
         <h2 id="product-cards-title">{gettext("Karty do zdobycia")}</h2>
       </div>
       <p id="cards-unknown" class="guide-note">
-        {gettext("Nie mamy jeszcze listy kart z tego setu.")}
+        {if(@query == "",
+          do: gettext("Nie mamy jeszcze listy kart z tego setu."),
+          else: gettext("Nie ma w tym secie karty o tej nazwie.")
+        )}
       </p>
     </section>
     """
@@ -212,7 +216,7 @@ defmodule TcgCheapWeb.SetComponents do
 
   @doc ~S'"295 kart w secie".'
   def set_card_count(rarities) do
-    count = rarities |> Enum.map(&length(&1.cards)) |> Enum.sum()
+    count = Cards.SetCards.card_count(rarities)
 
     ngettext("%{number} karta w secie", "%{number} karty w secie", count,
       number: Format.number(count)
