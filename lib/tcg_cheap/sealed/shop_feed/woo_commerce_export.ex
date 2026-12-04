@@ -28,18 +28,22 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerceExport do
   A title or category naming a pre-order is a pre-order, not in stock. EANs come
   from `sku`, images from `image`.
 
-  A row that is malformed makes the fetch fail when more than a tenth of the
-  rows read are (`@max_invalid_share`); fewer are skipped and counted in a
-  warning, as every reader does.
+  Only rows under the `sealed_paths` are validated: a malformed row of another
+  game is left out, not counted. Of those, a malformed row makes the fetch fail
+  when more than a tenth of them are (`@max_invalid_share`); fewer are skipped
+  and named (id and name) in a warning.
 
   The export is a static file the shop rewrites when a product changes, so a
   file older than `@max_age_days` is a generator that stopped: the fetch fails
   and the shop's offers age out instead of being re-stamped from it for ever. A
-  missing or unreadable `Last-Modified` fails the fetch too. See
+  missing or unreadable `Last-Modified`, or one more than a day ahead, fails
+  the fetch too. See
   `TcgCheap.Sealed.ShopFeed` for the shared limits.
   """
 
   @behaviour TcgCheap.Sealed.ShopFeed
+
+  require Logger
 
   alias TcgCheap.Sealed.{Ean, Matcher, Shop, ShopFeed}
 
@@ -55,6 +59,13 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerceExport do
   # fails the fetch.
   @max_invalid_share 0.1
 
+  # Malformed rows named in the warning; the rest are only counted.
+  @max_named_rows 20
+
+  # A Last-Modified this far ahead of now is a clock difference; beyond it the
+  # date is wrong and cannot show the file's age.
+  @max_future_days 1
+
   @months ~w(Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec)
 
   @impl true
@@ -66,11 +77,34 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerceExport do
       results = Enum.map(products, &normalize(shop, variants, &1))
       invalid = Enum.count(results, &(&1 == :invalid))
       read = Enum.count(results, &(&1 != :ignore))
+      warn_invalid(shop, products, results, invalid)
 
       if invalid > read * @max_invalid_share,
         do: {:error, {:malformed_rows, invalid, read}},
         else: {:ok, ShopFeed.offers(shop, results, & &1)}
     end
+  end
+
+  # Names the malformed rows, so an offer that vanished can be found in the log.
+  defp warn_invalid(_shop, _products, _results, 0), do: :ok
+
+  defp warn_invalid(shop, products, results, invalid) do
+    named =
+      products
+      |> Enum.zip(results)
+      |> Enum.filter(&(elem(&1, 1) == :invalid))
+      |> Enum.take(@max_named_rows)
+      |> Enum.map_join("; ", fn {product, _} -> row_label(product) end)
+
+    more = if invalid > @max_named_rows, do: " (and #{invalid - @max_named_rows} more)", else: ""
+
+    Logger.warning("sealed fetch #{shop.key}: malformed export rows (id, name): #{named}#{more}")
+  end
+
+  defp row_label(product) do
+    name = product["name"]
+    name = if is_binary(name), do: String.slice(name, 0, 40), else: inspect(name, limit: 5)
+    "#{inspect(product["id"], limit: 5)} #{inspect(name)}"
   end
 
   # The file only moves its Last-Modified when the shop rewrites it, so an old
@@ -85,9 +119,18 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerceExport do
   defp fresh_date(value) do
     case last_modified(value) do
       {:ok, date} ->
-        if Date.diff(Date.utc_today(), date) > @max_age_days,
-          do: {:error, {:stale_feed, date}},
-          else: :ok
+        today = Date.utc_today()
+
+        cond do
+          Date.diff(today, date) > @max_age_days ->
+            {:error, {:stale_feed, date}}
+
+          Date.diff(date, today) > @max_future_days ->
+            {:error, {:unreadable_last_modified, value}}
+
+          true ->
+            :ok
+        end
 
       :error ->
         {:error, {:unreadable_last_modified, value}}
@@ -160,9 +203,9 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerceExport do
 
   defp normalize(shop, variants, %{"type" => type} = product)
        when type in ["simple", "variable"] do
-    with {:ok, title} <- ShopFeed.title(product["name"]),
+    with true <- sealed_link(shop, product["permalink"]),
+         {:ok, title} <- ShopFeed.title(product["name"]),
          {:ok, uri} <- product_url(shop, product["permalink"]),
-         true <- sealed_path?(shop, uri.path) || :ignore,
          true <- Matcher.sealed_title?(title) || :ignore,
          true <- not ShopFeed.excluded_slug?(shop, uri.path) || :ignore,
          {:ok, price} <- price(shop, product),
@@ -188,10 +231,22 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerceExport do
 
   # The export gives a product's direct categories only, and a set category
   # says nothing of the game: the listing path in its permalink does.
-  defp sealed_path?(%Shop{sealed_paths: paths}, path) when is_list(paths) and is_binary(path),
-    do: Enum.any?(paths, &String.starts_with?(path, &1))
+  # The gate runs first and reads the permalink leniently, so a malformed row of
+  # another game is left out, not counted; only a permalink with no path at all
+  # is malformed.
+  defp sealed_link(%Shop{sealed_paths: paths}, permalink)
+       when is_list(paths) and is_binary(permalink) do
+    case URI.parse(permalink) do
+      %URI{path: path} when is_binary(path) ->
+        Enum.any?(paths, &String.starts_with?(path, &1)) || :ignore
 
-  defp sealed_path?(_shop, _path), do: false
+      _ ->
+        :error
+    end
+  end
+
+  defp sealed_link(%Shop{sealed_paths: paths}, _permalink) when is_list(paths), do: :error
+  defp sealed_link(_shop, _permalink), do: :ignore
 
   defp product_url(shop, url) do
     with {:ok, uri} <- ShopFeed.https_url(url, [shop.host]),
