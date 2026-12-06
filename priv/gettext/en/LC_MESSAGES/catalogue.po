@@ -1882,3 +1882,27 @@ msgstr "random card from Legendary Treasures"
 #. contents item
 msgid "losowa (1 z 4: Oricorio, Pyukumuku, Deoxys, Latias – SWSH 168–171)"
 msgstr "random (1 of 4: Oricorio, Pyukumuku, Deoxys, Latias – SWSH 168–171)"
+
+#. contents item
+msgid "Elite Trainer Box z dodatku Chaos Rising"
+msgstr "Chaos Rising Elite Trainer Box"
+
+#. contents item
+msgid "Elite Trainer Box z dodatku Shrouded Fable"
+msgstr "Shrouded Fable Elite Trainer Box"
+
+#. contents item
+msgid "Booster Box z dodatku Perfect Order"
+msgstr "Perfect Order Booster Box"
+
+#. contents item
+msgid "losowa karta z dodatku Crimson Invasion"
+msgstr "random card from Crimson Invasion"
+
+#. contents item
+msgid "losowa karta z dodatku Lost Thunder"
+msgstr "random card from Lost Thunder"
+
+#. contents item
+msgid "losowa karta z dodatku Sword & Shield"
+msgstr "random card from Sword & Shield"
