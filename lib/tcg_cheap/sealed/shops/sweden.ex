@@ -20,6 +20,7 @@ defmodule TcgCheap.Sealed.Shops.Sweden do
     Chasedex,
     GoogleFeed,
     Shopify,
+    Starweb,
     Storeborn,
     WooCommerce
   }
@@ -304,6 +305,25 @@ defmodule TcgCheap.Sealed.Shops.Sweden do
       country: "SE",
       max_pages: 3,
       shipping_from: Decimal.new("99"),
+      free_shipping_from: Decimal.new("3000"),
+      pickup_city: nil
+    },
+    # Its Pokémon category is a Starweb gallery listing that also holds plush
+    # toys, collector albums and other games; the title decides what is sealed.
+    # Delivery: https://www.coolcard.se/page/fraktalternativ (2026-12-06): DHL
+    # to a service point within Sweden, free from 3 000 kr; the price is shown
+    # at checkout and is not published.
+    %Shop{
+      key: "coolcard",
+      name: "Coolcard",
+      host: "www.coolcard.se",
+      source: Starweb,
+      feed_path: "/category/pokmon",
+      currency: "SEK",
+      country: "SE",
+      # 4 pages of 154 products in December 2026.
+      max_pages: 6,
+      shipping_from: nil,
       free_shipping_from: Decimal.new("3000"),
       pickup_city: nil
     }
