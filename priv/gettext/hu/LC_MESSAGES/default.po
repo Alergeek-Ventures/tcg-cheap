@@ -255,7 +255,7 @@ msgstr "%{loaded} / %{count} látható."
 #: lib/tcg_cheap_web/live/browse_live.ex:748
 #, elixir-autogen, elixir-format
 msgid "pokaż"
-msgstr "mutat"
+msgstr "mutasd"
 
 #: lib/tcg_cheap_web/live/browse_live.ex:678
 #: lib/tcg_cheap_web/live/browse_live.ex:719
