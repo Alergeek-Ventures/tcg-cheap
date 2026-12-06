@@ -52,10 +52,10 @@ msgstr[3] "%{number} izdelki"
 #, elixir-autogen, elixir-format
 msgid "%{number} produkt w innych wersjach językowych"
 msgid_plural "%{number} produkty w innych wersjach językowych"
-msgstr[0] "%{number} izdelek v drugi jezikovni različici"
-msgstr[1] "%{number} izdelka v drugih jezikovnih različicah"
-msgstr[2] "%{number} izdelki v drugih jezikovnih različicah"
-msgstr[3] "%{number} izdelkov v drugih jezikovnih različicah"
+msgstr[0] "%{number} izdelkov v drugih jezikovnih različicah"
+msgstr[1] "%{number} izdelek v drugih jezikovnih različicah"
+msgstr[2] "%{number} izdelka v drugih jezikovnih različicah"
+msgstr[3] "%{number} izdelki v drugih jezikovnih različicah"
 
 #: lib/tcg_cheap_web/components/offer_components.ex:285
 #, elixir-autogen, elixir-format
