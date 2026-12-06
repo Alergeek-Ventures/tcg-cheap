@@ -430,7 +430,10 @@ defmodule TcgCheap.Sealed.Matcher do
     "live opening",
     "bez obalu",
     "bez folie",
+    # Dutch "(Geen Seal)", without the shrink wrap, like "bez folii".
+    "geen seal",
     "2 jakost",
+    "ii jakost",
     "druha jakost",
     "vada obalu",
     "vady obalu",
@@ -473,11 +476,12 @@ defmodule TcgCheap.Sealed.Matcher do
   # "skadad", "öppnad", "begagnad", "Enyhén szakadt", "Kisebb esztétikai hiba",
   # "Apróbb szépséghibák", "sérült", Slovak "Malé Imperfekcie", Dutch "beschadigde box",
   # "gebruikt", "geopend", Portuguese "Embalagem danificada", Czech "poškozený",
-  # "rozbalený", "použitý"…).
+  # "rozbalený", "použitý", Polish "naderwana folia", "wgnieciony róg", Czech
+  # "natržená fólie", Dutch "scheur in seal", "kapotte seal", Swedish "trasig i plasten"…).
   defp damaged_regex,
     do:
       CompiledRegex.get(fn ->
-        ~r/(?:\A| )(?:uszkodz|naruszon|otwart|otwier|uzywan|forpackningsskad|kartongskad|skadad|skadat|oppnad|oppnat|begagnad|szakadt|esztetikai hib|szepseghib|serult|imperfekci|beschadigd|danificad|gebruikt|geopend|poskozen|rozbalen|otevren|pouziv|prazdn|nahodn|poskodovan|odprt|rabljen)/
+        ~r/(?:\A| )(?:uszkodz|naruszon|otwart|otwier|uzywan|naderwan|wgniec|forpackningsskad|kartongskad|skadad|skadat|oppnad|oppnat|begagnad|trasig|szakadt|esztetikai hib|szepseghib|serult|imperfekci|natrzen|beschadigd|scheur|kapot|danificad|gebruikt|geopend|poskozen|rozbalen|otevren|pouziv|prazdn|nahodn|poskodovan|odprt|rabljen)/
       end)
 
   # Two or more pieces ("x3", "10x", "36 szt", "3 sztuki"); "1 szt" is still one item.
