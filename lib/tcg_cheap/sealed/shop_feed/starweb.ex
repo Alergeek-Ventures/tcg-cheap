@@ -54,8 +54,9 @@ defmodule TcgCheap.Sealed.ShopFeed.Starweb do
   # -- Pages -----------------------------------------------------------------
 
   defp read_pages(shop, req_options, number, shown, total, ids, acc) do
-    with {:ok, page} <- request(shop, req_options, number),
-         :ok <- check_page(page, number, shown, total, shop.max_pages) do
+    with :ok <- within_limit(number, shop.max_pages),
+         {:ok, page} <- request(shop, req_options, number),
+         :ok <- check_page(page, shown, total) do
       ids = Enum.reduce(page.products, ids, &MapSet.put(&2, &1.id))
       acc = Enum.reverse(page.products, acc)
       total = page.total
@@ -76,9 +77,11 @@ defmodule TcgCheap.Sealed.ShopFeed.Starweb do
       else: {:error, {:incomplete_listing, read, total}}
   end
 
-  defp check_page(page, number, shown, total, max_pages) do
+  defp within_limit(number, max_pages) when number > max_pages, do: {:error, :too_many_pages}
+  defp within_limit(_number, _max_pages), do: :ok
+
+  defp check_page(page, shown, total) do
     cond do
-      number > max_pages -> {:error, :too_many_pages}
       not continues?(page, shown, total) -> {:error, :pagination_changed}
       page.products == [] and page.total > shown -> {:error, :empty_page}
       true -> :ok
@@ -154,13 +157,11 @@ defmodule TcgCheap.Sealed.ShopFeed.Starweb do
   end
 
   # "749 kr", "2 299 kr": a whole-krona gross price in the listing's currency.
+  # A reduced product shows its selling price first, then the price it had.
   defp price(tile) do
-    currency = tile |> Floki.find(".product-price .currency") |> Floki.text() |> String.trim()
-
-    amount =
-      tile
-      |> HtmlListing.first(".product-price .amount")
-      |> HtmlListing.text()
+    selling = HtmlListing.first(tile, ".product-price .price") || []
+    currency = selling |> Floki.find(".currency") |> Floki.text() |> String.trim()
+    amount = selling |> HtmlListing.first(".amount") |> HtmlListing.text()
 
     with "kr" <- String.replace(currency, @spaces, ""),
          amount when is_binary(amount) <- amount,
