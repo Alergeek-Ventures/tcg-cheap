@@ -297,6 +297,12 @@ defmodule TcgCheap.Sealed.Editions do
     # on 2023-03-17 (Bulbapedia "Shining Pokémon Poké Ball Gift Box (ATCG)",
     # checked on 2026-12-04).
     6369 => :zh,
+    # Terastal Starter Sets Skeledirge ex and Mewtwo ex (Japan, 2023-09-22) and
+    # the Eevee Heroes VMAX Special Set with its promo card pack (Japan,
+    # 2021-05-28), none printed in English (Bulbapedia, checked on 2026-12-06).
+    5476 => :ja,
+    5477 => :ja,
+    4240 => :ja,
     # "CSVNC: Land of Kitakami Special Pack" and the four Ogerpon Gift Boxes
     # that hold it (Simplified Chinese, May 2026); one code in five names is
     # below the names' third.
