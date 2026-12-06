@@ -25,7 +25,8 @@ defmodule TcgCheapWeb.SocialImage.Single do
 
     SocialImage.version(
       {page.card.name, page.card.number, page.expansion_name, page.image,
-       VerdictComponents.single_verdict_status(verdict), price, page.abroad_only?}
+       VerdictComponents.single_verdict_status(verdict),
+       VerdictComponents.single_verdict_label(verdict), price, page.abroad_only?}
     )
   end
 
