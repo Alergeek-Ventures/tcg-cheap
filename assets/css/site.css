@@ -280,6 +280,11 @@
 .guide-world .guide-empty a { display: block; font-weight: 600; margin-top: .5rem; text-decoration: underline; }
 .guide-world .guide-note { color: var(--muted); font-size: .875rem; }
 .guide-world .guide-prices-note { margin-block: 0 .5rem; }
+/* A search's matches in the editions the language filter leaves out. */
+.guide-world .guide-other-editions { margin-block: 0 .5rem; }
+.guide-world .guide-other-editions a { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
+.guide-world .guide-empty .guide-empty-other-editions { font-weight: 600; margin-block-start: .5rem; }
+.guide-world .guide-empty .guide-empty-other-editions a { display: inline; margin-top: 0; }
 
 /* Filters: a side panel on wide screens, folded behind "Filtry" on narrow ones. */
 .guide-world .guide-browse { align-items: start; display: grid; gap: 1.5rem; }

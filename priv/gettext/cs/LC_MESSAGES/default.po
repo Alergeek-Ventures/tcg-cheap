@@ -36,6 +36,14 @@ msgstr[0] "%{number} produkt"
 msgstr[1] "%{number} produkty"
 msgstr[2] "%{number} produktů"
 
+#: lib/tcg_cheap_web/format.ex:280
+#, elixir-autogen, elixir-format
+msgid "%{number} produkt w innych wersjach językowych"
+msgid_plural "%{number} produkty w innych wersjach językowych"
+msgstr[0] "%{number} produkt v jiné jazykové verzi"
+msgstr[1] "%{number} produkty v jiných jazykových verzích"
+msgstr[2] "%{number} produktů v jiných jazykových verzích"
+
 #: lib/tcg_cheap_web/components/offer_components.ex:285
 #, elixir-autogen, elixir-format
 msgid "%{shop}: przejdź do sklepu (otwiera się w nowej karcie)"
@@ -247,6 +255,12 @@ msgstr "Poslední nejnižší cena: %{price} (%{date})."
 #, elixir-autogen, elixir-format
 msgid "Pokazano %{loaded} z %{count}."
 msgstr "Zobrazeno %{loaded} z %{count}."
+
+#: lib/tcg_cheap_web/live/browse_live.ex:699
+#: lib/tcg_cheap_web/live/browse_live.ex:748
+#, elixir-autogen, elixir-format
+msgid "pokaż"
+msgstr "zobrazit"
 
 #: lib/tcg_cheap_web/live/browse_live.ex:678
 #: lib/tcg_cheap_web/live/browse_live.ex:719
