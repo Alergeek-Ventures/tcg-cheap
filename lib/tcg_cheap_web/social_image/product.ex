@@ -1,8 +1,8 @@
 defmodule TcgCheapWeb.SocialImage.Product do
   @moduledoc """
   A product's card: the same answer as its page, the verdict, the cheapest
-  in-stock price and shop, the typical and suggested prices. Its photo comes
-  only from our mirrored storage variant, shrunk before it is drawn.
+  in-stock price and shop and the typical price. Its photo comes only from our
+  mirrored storage variant, shrunk before it is drawn.
   """
 
   use Gettext, backend: TcgCheapWeb.Gettext
@@ -19,8 +19,7 @@ defmodule TcgCheapWeb.SocialImage.Product do
       {product.name, product.stored_photo_page_url, product.kind, product.set_name,
        product.edition, verdict.status,
        verdict.cheapest && {verdict.cheapest.price, verdict.cheapest.shop}, verdict.typical,
-       length(verdict.shop_prices), page.past.last_known,
-       page.suggested_price && page.suggested_price.price}
+       length(verdict.shop_prices), page.past.last_known}
     )
   end
 
@@ -82,8 +81,9 @@ defmodule TcgCheapWeb.SocialImage.Product do
     end)
   end
 
-  # The product's verdict, cheapest price and shop, then its typical and
-  # suggested prices.
+  # The product's verdict, cheapest price and shop, then its typical price.
+  # A suggested retail price stays off the card: the page explains that it is
+  # not what the verdict is judged on, and the card has no room for that.
   defp answer_block(page, x, width) do
     %{verdict: verdict, past: past} = page
 
@@ -101,17 +101,7 @@ defmodule TcgCheapWeb.SocialImage.Product do
           {nil, gettext("Teraz żaden sklep nie ma tego produktu na stanie.")}
       end
 
-    notes =
-      Enum.filter(
-        [
-          typical_note(verdict),
-          page.suggested_price &&
-            gettext("Cena sugerowana (REBEL): %{price}",
-              price: Format.price(page.suggested_price.price)
-            )
-        ],
-        &is_binary/1
-      )
+    notes = List.wrap(typical_note(verdict))
 
     Answer.stack(verdict, price, shop_line, notes, x, width)
   end

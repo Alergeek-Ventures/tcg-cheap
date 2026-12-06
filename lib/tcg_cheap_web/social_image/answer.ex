@@ -52,13 +52,15 @@ defmodule TcgCheapWeb.SocialImage.Answer do
   The guide's large verdict badge: filled for good, normal and expensive, a
   paper slip with a drawn bottom edge otherwise; text and mark carry the
   meaning, never colour alone. A badge of a given width shrinks its label to
-  fit (a longer verdict label, such as Croatian "Uobičajena cijena").
+  fit (a longer verdict label, such as Croatian "Uobičajena cijena"). A
+  verdict may carry its own label when the page words it differently
+  (`TcgCheapWeb.VerdictComponents.single_verdict_label/1`).
   """
   @spec badge(map(), number(), number(), pos_integer(), pos_integer(), number() | nil) ::
           [String.t() | nil]
   def badge(verdict, x, y, height, size, width \\ nil) do
     {fill, color, edge} = badge_colors(verdict)
-    label = verdict |> VerdictComponents.verdict_label() |> String.upcase()
+    label = verdict |> badge_label() |> String.upcase()
     mark = round(size * 0.7)
     text_x = x + 24 + mark + 14
     size = if width, do: fit_label(label, size, width - (text_x - x) - 24), else: size
@@ -85,6 +87,9 @@ defmodule TcgCheapWeb.SocialImage.Answer do
     do: {paper(), ink(), {muted(), "12 8"}}
 
   defp badge_colors(%{status: :out_of_stock}), do: {paper(), ink(), {muted(), "4 8"}}
+
+  defp badge_label(%{label: label}), do: label
+  defp badge_label(verdict), do: VerdictComponents.verdict_label(verdict)
 
   defp rise, do: SocialImage.color(:rise)
   defp fall, do: SocialImage.color(:fall)

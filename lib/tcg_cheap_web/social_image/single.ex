@@ -84,10 +84,13 @@ defmodule TcgCheapWeb.SocialImage.Single do
 
   defp answer(page, x, width) do
     %{cheapest: cheapest, verdict: verdict} = answer_row(page)
-    status = VerdictComponents.single_verdict_status(verdict)
-    # Only a judged price or a missing one has a badge; "too few shops" means
-    # nothing on a card.
-    badge = if status in [:good, :normal, :expensive, :out_of_stock], do: %{status: status}
+
+    # The badge the card's page shows: the judged price, "Za mało sklepów"
+    # with too few shops, "Brak ceny Cardmarket" without a reference.
+    badge = %{
+      status: VerdictComponents.single_verdict_status(verdict),
+      label: VerdictComponents.single_verdict_label(verdict)
+    }
 
     {price, line} =
       case {cheapest, cardmarket_answer(page)} do
