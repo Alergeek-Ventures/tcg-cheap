@@ -28,7 +28,7 @@ defmodule TcgCheap.Sealed do
       annotations: [read_only_hint: true]
     )
 
-    tool :search_products, Product, :browse do
+    tool :search_products, Product, :search do
       description """
       Searches the sealed catalogue: every word of query must start a word of the product name or
       set (case and accents ignored); a word of 4+ letters that no product holds is read as a typo
