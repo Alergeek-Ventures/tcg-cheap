@@ -220,6 +220,16 @@ defmodule TcgCheapWeb.BrowseLive do
 
   defp card_matches(_filters, _region), do: 0
 
+  # A search over the editions the language filter leaves out. The facet
+  # counts are the same search with the edition filter dropped, so the chosen
+  # one's products come off their sum: no second read of the list.
+  defp other_edition_count(%{query: query, edition: edition}, facets, count)
+       when query != "" and not is_nil(edition) do
+    max(Enum.sum_by(facets.editions, &elem(&1, 1)) - count, 0)
+  end
+
+  defp other_edition_count(_filters, _facets, _count), do: 0
+
   # Without a search or an expansion, every visitor of the region sees the same list.
   defp card_list(%{query: "", expansion: nil}, market), do: Cards.Guide.discovery(market)
 
@@ -259,6 +269,7 @@ defmodule TcgCheapWeb.BrowseLive do
       filters: filters,
       facets: %{expansions: expansions, editions: [], kinds: []},
       card_matches: 0,
+      other_edition_count: 0,
       cards_shops: card_shops(rows),
       form: to_form(%{"q" => filters.query}),
       result_count: count + out_count,
@@ -286,16 +297,18 @@ defmodule TcgCheapWeb.BrowseLive do
         socket.assigns.region.market
       )
 
+    facets = ProductFacets.read(sealed_filters(filters))
     first_summary = List.first(summaries)
 
     socket
     |> assign(:filters, filters)
-    |> assign(:facets, ProductFacets.read(sealed_filters(filters)))
+    |> assign(:facets, facets)
     |> assign(:form, to_form(%{"q" => filters.query}))
     |> assign(:cards_out_count, 0)
     |> assign(:set_cards, nil)
     |> assign(:set_card_count, nil)
     |> assign(:result_count, count)
+    |> assign(:other_edition_count, other_edition_count(filters, facets, count))
     |> assign(
       :card_matches,
       if(count == 0, do: card_matches(filters, socket.assigns.region), else: 0)
@@ -676,6 +689,14 @@ defmodule TcgCheapWeb.BrowseLive do
                 </p>
               </div>
               <p
+                :if={@filters.mode == :products && @result_count > 0 && @other_edition_count > 0}
+                id="guide-other-editions"
+                class="guide-note guide-other-editions"
+              >
+                {Format.other_edition_products(@other_edition_count)} –
+                <.link patch={list_path(@filters, edition: nil)}>{gettext("pokaż")}</.link>
+              </p>
+              <p
                 :if={@filters.mode == :products && RegionText.list_prices_note()}
                 id="guide-prices-note"
                 class="guide-note guide-prices-note"
@@ -716,6 +737,14 @@ defmodule TcgCheapWeb.BrowseLive do
                     {gettext("Nie znaleźliśmy takiej karty. Wpisz angielską nazwę, np. Pikachu.")}
                   <% else %>
                     {gettext("Nic nie znaleźliśmy.")}
+                    <p
+                      :if={@other_edition_count > 0 and @result_count == 0}
+                      id="guide-empty-other-editions"
+                      class="guide-empty-other-editions"
+                    >
+                      {Format.other_edition_products(@other_edition_count)} –
+                      <.link patch={list_path(@filters, edition: nil)}>{gettext("pokaż")}</.link>
+                    </p>
                     <.link
                       :if={@card_matches > 0}
                       id="guide-empty-cards"

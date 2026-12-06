@@ -273,6 +273,17 @@ defmodule TcgCheapWeb.Format do
   def days(count),
     do: ngettext("%{number} dnia", "%{number} dni", count, number: number(count))
 
+  @doc ~S'The count of a search in the language editions a filter leaves out.'
+  @spec other_edition_products(integer()) :: String.t()
+  def other_edition_products(count),
+    do:
+      ngettext(
+        "%{number} produkt w innych wersjach językowych",
+        "%{number} produkty w innych wersjach językowych",
+        count,
+        number: number(count)
+      )
+
   @doc ~S'The count with its noun: "1 karta", "5 kart".'
   @spec cards(integer()) :: String.t()
   def cards(count),

@@ -32,6 +32,13 @@ msgid_plural "%{number} produkty"
 msgstr[0] "%{number} product"
 msgstr[1] "%{number} products"
 
+#: lib/tcg_cheap_web/format.ex:280
+#, elixir-autogen, elixir-format
+msgid "%{number} produkt w innych wersjach językowych"
+msgid_plural "%{number} produkty w innych wersjach językowych"
+msgstr[0] "%{number} product in another language edition"
+msgstr[1] "%{number} products in other language editions"
+
 #: lib/tcg_cheap_web/components/offer_components.ex:285
 #, elixir-autogen, elixir-format
 msgid "%{shop}: przejdź do sklepu (otwiera się w nowej karcie)"
@@ -243,6 +250,12 @@ msgstr "Last lowest price: %{price} (%{date})."
 #, elixir-autogen, elixir-format
 msgid "Pokazano %{loaded} z %{count}."
 msgstr "Showing %{loaded} of %{count}."
+
+#: lib/tcg_cheap_web/live/browse_live.ex:699
+#: lib/tcg_cheap_web/live/browse_live.ex:748
+#, elixir-autogen, elixir-format
+msgid "pokaż"
+msgstr "show"
 
 #: lib/tcg_cheap_web/live/browse_live.ex:678
 #: lib/tcg_cheap_web/live/browse_live.ex:719
