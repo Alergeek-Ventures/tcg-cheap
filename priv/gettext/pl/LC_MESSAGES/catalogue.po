@@ -1882,3 +1882,27 @@ msgstr ""
 #. contents item
 msgid "losowa (1 z 4: Oricorio, Pyukumuku, Deoxys, Latias – SWSH 168–171)"
 msgstr ""
+
+#. contents item
+msgid "Elite Trainer Box z dodatku Chaos Rising"
+msgstr ""
+
+#. contents item
+msgid "Elite Trainer Box z dodatku Shrouded Fable"
+msgstr ""
+
+#. contents item
+msgid "Booster Box z dodatku Perfect Order"
+msgstr ""
+
+#. contents item
+msgid "losowa karta z dodatku Crimson Invasion"
+msgstr ""
+
+#. contents item
+msgid "losowa karta z dodatku Lost Thunder"
+msgstr ""
+
+#. contents item
+msgid "losowa karta z dodatku Sword & Shield"
+msgstr ""
