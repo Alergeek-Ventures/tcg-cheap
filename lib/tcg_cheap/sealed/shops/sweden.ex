@@ -310,6 +310,7 @@ defmodule TcgCheap.Sealed.Shops.Sweden do
     },
     # Its Pokémon category is a Starweb gallery listing that also holds plush
     # toys, collector albums and other games; the title decides what is sealed.
+    # "ENDAST FIGURER" marks an advent calendar of figures, not cards.
     # Delivery: https://www.coolcard.se/page/fraktalternativ (2026-12-06): DHL
     # to a service point within Sweden, free from 3 000 kr; the price is shown
     # at checkout and is not published.
@@ -319,6 +320,7 @@ defmodule TcgCheap.Sealed.Shops.Sweden do
       host: "www.coolcard.se",
       source: Starweb,
       feed_path: "/category/pokmon",
+      excluded_title_phrases: ["endast figurer"],
       currency: "SEK",
       country: "SE",
       # 4 pages of 154 products in December 2026.
