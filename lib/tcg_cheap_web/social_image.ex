@@ -17,7 +17,7 @@ defmodule TcgCheapWeb.SocialImage do
   """
 
   # Bump when the layout changes, so stored and cached cards are replaced.
-  @design 7
+  @design 8
 
   @width 1200
   @height 630
