@@ -186,6 +186,19 @@ defmodule TcgCheap.Sealed.Product do
       prepare Browse
     end
 
+    # The tool's list: the same products as `:browse`, without its `stock`
+    # argument, which only the page code knows to fill from its market. The
+    # tool therefore orders by the availability stored for Poland.
+    read :search do
+      description "The catalogue search: products matching a query and filters, in stock first, then the best matches, then the newest."
+      argument :query, :string, default: ""
+      argument :kind, :atom, constraints: [one_of: Kinds.choices()]
+      argument :edition, :atom, constraints: [one_of: Editions.all()]
+      argument :expansion, :integer, description: "A Cardmarket expansion id."
+      pagination offset?: true, default_limit: 30, max_page_size: 100, countable: true
+      prepare Browse
+    end
+
     read :facets do
       description "Every product the public list would show, unpaged, for its filter counts."
       argument :query, :string, default: ""
