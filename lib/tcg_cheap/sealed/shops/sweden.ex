@@ -334,7 +334,9 @@ defmodule TcgCheap.Sealed.Shops.Sweden do
     # only, of several language editions named in their titles, so the title
     # decides what is sealed. Delivery: its cart and terms (2026-12-07) state
     # free shipping within Sweden from 2 999 kr, otherwise a cost shown at
-    # checkout; it ships from Gothenburg and has no pickup.
+    # checkout; it ships from Gothenburg and has no pickup. A pre-order is
+    # marked only in the product description — the Store API reports such
+    # products in stock — so its pre-orders are stored as in stock.
     %Shop{
       key: "pokemastersvault",
       name: "Pokemasters Vault",
