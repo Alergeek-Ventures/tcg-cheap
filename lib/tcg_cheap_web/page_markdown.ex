@@ -27,7 +27,13 @@ defmodule TcgCheapWeb.PageMarkdown do
   @doc "The markdown version's URL of a page's canonical URL."
   @spec url_for(String.t()) :: String.t()
   def url_for(canonical) do
-    if String.ends_with?(canonical, "/"), do: canonical <> "index.md", else: canonical <> ".md"
+    {path, query} =
+      case String.split(canonical, "?", parts: 2) do
+        [path, query] -> {path, "?" <> query}
+        [path] -> {path, ""}
+      end
+
+    if(String.ends_with?(path, "/"), do: path <> "index.md", else: path <> ".md") <> query
   end
 
   @doc "How the guide rates a price, for the home page and llms.txt, in the current region."
@@ -111,6 +117,7 @@ defmodule TcgCheapWeb.PageMarkdown do
   def products(seo, summaries, today, opts \\ []) do
     count = Keyword.get(opts, :count, length(summaries))
     more? = Keyword.get(opts, :more?, false)
+    edition = Keyword.get(opts, :edition, :en)
 
     page(seo, today, [
       section(gettext("Jak oceniamy cenę"), list(method())),
@@ -118,15 +125,33 @@ defmodule TcgCheapWeb.PageMarkdown do
         gettext("Produkty"),
         [
           Format.products(count),
-          gettext(
-            "Najpierw produkty na stanie w sklepach, potem najnowsze; angielskie wydania. Pełna lista rozszerzeń: %{url}",
-            url: url(~p"/llms.txt")
-          ),
+          products_intro(edition),
           products_table(summaries),
           cut_note(more?, length(summaries), count)
         ]
       )
     ])
+  end
+
+  # The list's own sentence names English editions; any other edition is named
+  # by the page's label for it, and all editions by the page's word for all.
+  defp products_intro(:en) do
+    gettext(
+      "Najpierw produkty na stanie w sklepach, potem najnowsze; angielskie wydania. Pełna lista rozszerzeń: %{url}",
+      url: url(~p"/llms.txt")
+    )
+  end
+
+  defp products_intro(edition) do
+    editions = if edition, do: Editions.label(edition), else: gettext("Wszystkie")
+
+    Enum.join(
+      [
+        gettext("Wersja językowa") <> ": " <> editions,
+        gettext("Wszystkie rozszerzenia") <> ": " <> url(~p"/llms.txt")
+      ],
+      ". "
+    )
   end
 
   @doc """

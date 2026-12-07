@@ -48,14 +48,19 @@ defmodule TcgCheapWeb.MarkdownController do
           seo,
           PageMarkdown.products(seo, summaries, DateTime.to_date(now),
             count: count,
-            more?: more?
+            more?: more?,
+            edition: filters.edition
           )
         )
 
       expansion ->
         case Map.get(Expansions.names([expansion]), expansion) do
-          name when is_binary(name) -> moved(conn, SEO.Expansion.path(expansion, name))
-          _unknown -> not_found(conn)
+          name when is_binary(name) ->
+            filters = Map.put(list_filters(params, expansion), :expansion_name, name)
+            moved(conn, Filters.list_path(filters, []))
+
+          _unknown ->
+            not_found(conn)
         end
     end
   end
@@ -82,10 +87,15 @@ defmodule TcgCheapWeb.MarkdownController do
         out_cards: out_cards,
         out_count: out_count,
         out_more?: out_more?,
-        set?: not is_nil(expansion)
+        set?: set_page?(expansion)
       )
     )
   end
+
+  # The HTML list states the delivery itself only on an expansion's set page:
+  # an id no product of the catalogue names has no page and keeps the note.
+  defp set_page?(nil), do: false
+  defp set_page?(expansion), do: is_binary(Map.get(Expansions.names([expansion]), expansion))
 
   defp cards_on_list("", nil, region) do
     %{available: available} = Cards.Guide.discovery(region.market)
@@ -101,15 +111,13 @@ defmodule TcgCheapWeb.MarkdownController do
   defp cards_off_list(query, expansion, region),
     do: Cards.Guide.browse(%{query: query, expansion: expansion, stock: :out}, 0, region.market)
 
-  # The HTML list trims the search and keeps this many characters of it.
+  # The HTML list reads a search only from a binary `q`, trims it and keeps
+  # this many characters of it; `q[a]=1` and `q[]=x` read as no search.
   @max_query_length 100
-  defp query_param(params) do
-    params
-    |> Map.get("q", "")
-    |> to_string()
-    |> String.trim()
-    |> String.slice(0, @max_query_length)
-  end
+  defp query_param(%{"q" => query}) when is_binary(query),
+    do: query |> String.trim() |> String.slice(0, @max_query_length)
+
+  defp query_param(_params), do: ""
 
   defp expansion_param(%{"rozszerzenie" => id}) when is_binary(id) do
     case Paths.expansion_id_param(id) do
@@ -172,7 +180,7 @@ defmodule TcgCheapWeb.MarkdownController do
         set_page = %{set_page | set: search_set(set_page.set, id, query)}
 
         {summaries, _more?, count} =
-          ProductList.browse(list_filters(%{"q" => query}, id), 0, now, market)
+          ProductList.browse(list_filters(conn.params, id), 0, now, market)
 
         send_markdown(
           conn,
@@ -211,6 +219,7 @@ defmodule TcgCheapWeb.MarkdownController do
 
   defp list_filters(params, expansion) do
     %{
+      mode: :products,
       query: query_param(params),
       kind: Filters.kind_param(params["rodzaj"]),
       edition: Filters.edition_param(params["wersja"], expansion),
