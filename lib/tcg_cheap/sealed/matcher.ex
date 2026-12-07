@@ -776,17 +776,31 @@ defmodule TcgCheap.Sealed.Matcher do
     title = matched_title(offer)
 
     case exclusion(normalize(title)) do
-      nil ->
-        packs? = Regex.match?(packs_regex(), title)
-        offer_tokens = offer_tokens(title, index.sets, packs?)
-        ean_id = Map.get(index.eans, Map.get(offer, :ean) || "")
-        by_title = best_by_title(title, offer_tokens, index, packs?)
-        ean_or_title(ean_id, by_title, offer_tokens, index, packs?)
-
-      reason ->
-        {:excluded, reason}
+      nil -> match_title(offer, title, index)
+      reason -> {:excluded, reason}
     end
   end
+
+  defp match_title(offer, title, index) do
+    packs? = Regex.match?(packs_regex(), title)
+    offer_tokens = offer_tokens(title, index.sets, packs?)
+    ean_id = Map.get(index.eans, Map.get(offer, :ean) || "")
+    by_title = best_by_title(title, offer_tokens, index, packs?)
+
+    ean_id
+    |> ean_or_title(by_title, offer_tokens, index, packs?)
+    |> without_extra_item(offer.title, index)
+  end
+
+  # A title whose product is followed by an extra item ("…: Herní deska") does
+  # not sell the product, however its EAN or the rest of its words read.
+  defp without_extra_item({:matched, id} = result, title, index) do
+    if extra_item_after_name?(title, Map.fetch!(index.by_id, id), index.known_tokens),
+      do: :unmatched,
+      else: result
+  end
+
+  defp without_extra_item(result, _title, _index), do: result
 
   # Shops reuse one product's EAN for another: a single booster under its
   # display's barcode ("Delta Reign – Booster pack" with the Booster Box's), a
@@ -827,6 +841,41 @@ defmodule TcgCheap.Sealed.Matcher do
       by_title
     else
       _ -> {:matched, ean_id}
+    end
+  end
+
+  # A title that names a product in full and then adds, after a colon, a word no
+  # product name uses sells an extra item of the product's line: "Pokémon
+  # Trading Card Game Classic: Herní deska" is the line's game board, not the
+  # set. Every added word must be unknown to the catalogue, so a title that
+  # names another catalogue product after the colon ("…: Blastoise & Suicune ex
+  # Deck") keeps its match. A title that is not valid UTF-8 is left alone.
+  defp extra_item_after_name?(title, entry, known_tokens) do
+    if String.valid?(title) do
+      parts = String.split(title, ":")
+
+      length(parts) > 1 and
+        Enum.any?(1..(length(parts) - 1), fn split ->
+          {before, extra} = Enum.split(parts, split)
+          before = before |> Enum.join(" ") |> tokens() |> MapSet.new()
+
+          names_product? = MapSet.subset?(entry.tokens, before)
+
+          extra? =
+            extra
+            |> Enum.join(" ")
+            |> tokens()
+            |> MapSet.new()
+            |> MapSet.difference(entry.tokens)
+            |> MapSet.difference(entry.meets)
+            |> MapSet.difference(entry.code_tokens)
+            |> MapSet.difference(known_tokens)
+            |> Enum.any?()
+
+          names_product? and extra?
+        end)
+    else
+      false
     end
   end
 
