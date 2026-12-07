@@ -162,7 +162,14 @@ defmodule TcgCheap.Sealed.Matcher do
     {"brilliant illusions", "brilliant fantasy"},
     {"dark crystal blazing", "dark crystal blaze"},
     {"true mystic", "true mystery"},
-    {"reward round", ""},
+    # "Bonus Round / Reward Round" names one set once.
+    {"bonus round reward round", "bonus round"},
+    {"reward round", "bonus round"},
+    # Swedish "paket" is a booster pack. It is read before "Blister Pack", so
+    # that a "Blister paket" becomes a blister instead of a "blister pack".
+    {"paket", "pack"},
+    # A "1 Sleeved Booster" is one sleeved booster: the number is its count.
+    {"1 sleeved", "sleeved"},
     # "Blister Pack" is the blister itself, and the Pokémon are Annihilape and
     # Hydreigon.
     {"blister pack", "blister"},
@@ -200,11 +207,10 @@ defmodule TcgCheap.Sealed.Matcher do
     {"japansk", "jp"},
     {"japanska", "jp"},
     {"japanskt", "jp"},
-    # Swedish kind and count words: "paket" is a booster pack, a "LITEN Booster
-    # Box" the 18-booster half display, and "Innehåller" ("contains") only states
-    # what a box holds. The note on a sleeved booster ("[Random art på sleeven]")
-    # says which art its sleeve shows, naming no product.
-    {"paket", "pack"},
+    # Swedish kind and count words: a "LITEN Booster Box" is the 18-booster half
+    # display, and "Innehåller" ("contains") only states what a box holds. The
+    # note on a sleeved booster ("[Random art på sleeven]") says which art its
+    # sleeve shows, naming no product.
     {"liten", "half"},
     {"innehaller", ""},
     {"random art pa sleeven", ""},
@@ -396,13 +402,19 @@ defmodule TcgCheap.Sealed.Matcher do
   @kind_words %{booster: "pack"}
 
   # A count of two or more packs, as in "Booster Pack (36 boosterów)", "(36)",
-  # "Booster 3 boostery" or "3-pack": a display, a lot or a blister, never a
-  # single booster or 1-Pack Blister. A count of cards ("(10 kart)") is not one.
+  # "Booster 3 boostery", "3-pack" or Swedish "3-paket": a display, a lot or a
+  # blister, never a single booster or 1-Pack Blister. A count of cards ("(10
+  # kart)") is not one.
   defp packs_regex,
     do:
       CompiledRegex.get(fn ->
-        ~r/\(\s*(?:[2-9]|\d{2,3})\s*(?:booster(?:ów|ow|y|s)?|paczek|paczki|packs?|szt\.?|sztuk)?\s*\)|(?<![\w.,])(?:[2-9]|\d{2,3})[\s\p{Pd}]*(?:booster(?:ów|ow|y|s)|paczek|paczki|packs?)(?!\w)/iu
+        ~r/\(\s*(?:[2-9]|\d{2,3})\s*(?:booster(?:ów|ow|y|s)?|paczek|paczki|packs?|paket|szt\.?|sztuk)?\s*\)|(?<![\w.,])(?:[2-9]|\d{2,3})[\s\p{Pd}]*(?:booster(?:ów|ow|y|s)|paczek|paczki|packs?|paket)(?!\w)/iu
       end)
+
+  # Swedish "3-paket", "36 paket": the count names booster packs, the unit a
+  # box's contents are counted in, like "3 boostery". A bare "paket" is one
+  # pack (`@synonyms`).
+  defp counted_paket_regex, do: CompiledRegex.get(fn -> ~r/\b(\d{1,3}) paket\b/ end)
 
   # Words naming a kind of sealed product, as in Cardmarket's sealed product
   # names. A title with none of them is a single card or an accessory.
@@ -476,6 +488,10 @@ defmodule TcgCheap.Sealed.Matcher do
     "rip and ship",
     "rip n ship",
     "poke break",
+    # A product opened during a YouTube live stream: the buyer receives the
+    # pulled cards, not the sealed product.
+    "live youtube",
+    "youtube live",
     "single",
     "singles",
     "pojedyncza",
@@ -554,7 +570,7 @@ defmodule TcgCheap.Sealed.Matcher do
   defp single_item_regex,
     do:
       CompiledRegex.get(fn ->
-        ~r/ (?<!\b(?:version|series|vol|volume|sheet|set|part|file|stage) )1 (?:szt\w*|ks|db|pcs|stuk\w*|kom|sleeved) /
+        ~r/ (?<!\b(?:version|series|vol|volume|sheet|set|part|file|stage) )1 (?:szt\w*|ks|db|pcs|stuk\w*|kom) /
       end)
 
   # Pack counts such as "(36)" or "(10 boosterów)" say nothing about identity
@@ -1505,40 +1521,98 @@ defmodule TcgCheap.Sealed.Matcher do
   # Premium Collection") and is dropped only as the title's leading series, when
   # the set name itself follows ("Mega: Abyss Eye").
   defp strip_series(["mega" | rest] = tokens, sets) do
-    rest_set = MapSet.new(rest)
+    tokens_set = MapSet.new(tokens)
 
-    anchored? =
-      rest != [] and
-        Enum.any?(sets, fn set ->
-          Enum.member?(set, hd(rest)) and MapSet.subset?(set, rest_set)
-        end)
+    # A set name that contains "mega" and fits the title whole ("MEGA Dream
+    # ex") is the product's own name: its "Mega" is no leading series.
+    if Enum.any?(sets, fn set ->
+         MapSet.member?(set, "mega") and MapSet.subset?(set, tokens_set)
+       end) do
+      tokens
+    else
+      rest_set = MapSet.new(rest)
 
-    if anchored?, do: rest, else: drop_series_name(tokens, sets)
+      anchored? =
+        rest != [] and
+          Enum.any?(sets, fn set ->
+            Enum.member?(set, hd(rest)) and MapSet.subset?(set, rest_set)
+          end)
+
+      if anchored?, do: rest, else: drop_series_name(tokens, sets)
+    end
   end
 
   defp strip_series(tokens, sets), do: drop_series_name(tokens, sets)
 
-  defp drop_series_name(tokens, sets) do
-    text = Enum.join(tokens, " ")
+  # A set named only by series words is the series' own base set ("Sword &
+  # Shield", "Scarlet & Violet"): a title that names just the series does not
+  # name that set as well.
+  @series_words MapSet.new(Enum.flat_map(@series, &String.split(&1, " ")))
 
+  defp drop_series_name(tokens, sets) do
     Enum.find_value(@series, tokens, fn
       "mega" ->
         nil
 
       series ->
-        padded = " " <> text <> " "
-
-        with true <- String.contains?(padded, " " <> series <> " "),
-             rest =
-               padded |> String.replace(" " <> series <> " ", " ", global: false) |> String.trim(),
-             rest_tokens = String.split(rest, " ", trim: true),
-             rest_set = MapSet.new(rest_tokens),
-             true <- Enum.any?(sets, &MapSet.subset?(&1, rest_set)) do
-          rest_tokens
+        with {before, after_words} <- remove_sequence(tokens, String.split(series, " ")),
+             true <- names_set?(MapSet.new(before ++ after_words), sets) do
+          series
+          |> stripped_series(before, after_words)
+          |> drop_series_codes()
         else
           _ -> nil
         end
     end)
+  end
+
+  # A series removed as a code ("SV3") leaves its number behind; any other
+  # series ("Scarlet & Violet") does not.
+  defp stripped_series(series, before, after_words) when series in ~w(sv swsh me),
+    do: before ++ drop_code_numbers(after_words)
+
+  defp stripped_series(_series, before, after_words), do: before ++ after_words
+
+  defp names_set?(rest_set, sets) do
+    Enum.any?(sets, fn set ->
+      MapSet.subset?(set, rest_set) and not MapSet.subset?(set, @series_words)
+    end)
+  end
+
+  # A series code written into a title ("SV3", "SWSH12", "ME04") is the code of
+  # the set the title also names; its number is no word of the title. A code with
+  # no set named ("Scarlet & Violet SV06") stays, since the number is the only
+  # thing naming the set.
+  defp drop_series_codes([code | rest]) when code in ~w(sv swsh me) do
+    case drop_code_numbers(rest) do
+      ^rest -> [code | drop_series_codes(rest)]
+      rest -> drop_series_codes(rest)
+    end
+  end
+
+  defp drop_series_codes([token | rest]), do: [token | drop_series_codes(rest)]
+  defp drop_series_codes([]), do: []
+
+  # A decimal code is two numbers ("SV10.5" is "sv 10 5").
+  defp drop_code_numbers([number | rest] = tokens) do
+    if Regex.match?(CompiledRegex.get(fn -> ~r/\A\d{1,2}\z/ end), number),
+      do: drop_code_numbers(rest),
+      else: tokens
+  end
+
+  defp drop_code_numbers([]), do: []
+
+  # Splits the tokens around the first whole occurrence of the words; the
+  # tokens after the series are returned without it.
+  defp remove_sequence(tokens, [word | words]) do
+    with index when is_integer(index) <- Enum.find_index(tokens, &(&1 == word)),
+         {before, [^word | tail]} = Enum.split(tokens, index),
+         {matched, after_words} = Enum.split(tail, length(words)),
+         true <- matched == words do
+      {before, after_words}
+    else
+      _ -> nil
+    end
   end
 
   # Cardmarket names cases by unit count ("6 Booster Box Case"); shops rarely do.
@@ -1627,7 +1701,6 @@ defmodule TcgCheap.Sealed.Matcher do
       |> name_english_mark()
       |> String.replace(half_series_number_regex(), " ")
       |> normalize()
-      |> String.replace(series_code_regex(), " ")
       |> String.replace(digit_letter_regex(), "\\1 \\2")
       |> String.replace(letter_digit_regex(), "\\1 \\2")
       |> String.replace(series_number_regex(), " ")
@@ -1636,6 +1709,7 @@ defmodule TcgCheap.Sealed.Matcher do
       (" " <> normalized <> " ")
       |> String.replace(purchase_limit_regex(), " ")
       |> String.replace(single_item_regex(), " ")
+      |> String.replace(counted_paket_regex(), "\\1 booster")
 
     @synonyms
     |> Enum.reduce(padded, fn {from, to}, acc ->
@@ -1656,10 +1730,6 @@ defmodule TcgCheap.Sealed.Matcher do
   # A Mega-series code ("M1L", "M2", "M6a"), read like the ones above but with
   # the set's number split from its letter ("m 1 l").
   defp mega_code_regex, do: CompiledRegex.get(fn -> ~r/ m \d{1,2}(?: [a-z])?(?= )/ end)
-
-  # A code written into a series name ("SV3", "SWSH10", "ME04"): the set the
-  # title also names, so its number is no word of the title.
-  defp series_code_regex, do: CompiledRegex.get(fn -> ~r/\b(?:sv|swsh|me)\d{1,2}\b/ end)
 
   defp other_editions_regex,
     do:
