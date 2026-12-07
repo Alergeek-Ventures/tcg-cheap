@@ -18,10 +18,22 @@ defmodule TcgCheap.Cards.SinglesBanner do
   deal among the cards in stock in the market, how many there are of the
   catalogue's cards, how many undercut Cardmarket, the most valuable one and
   how many shops sell them. Shared for a few minutes.
+
+  The count of the cards in stock and the share undercutting Cardmarket come
+  from the card list's own entries (`TcgCheap.Cards.Guide.discovery/1`): its
+  counter shows the same count, so the fact and the list cannot state numbers
+  read on either side of a fetch. The share is a share of the cards in stock,
+  so the list's count bounds it.
   """
   @spec market(Market.t()) :: map()
-  def market(%Market{} = market),
-    do: Cache.fetch({:singles_market, market.code}, fn -> read_market(market) end)
+  def market(%Market{} = market) do
+    banner = Cache.fetch({:singles_market, market.code}, fn -> read_market(market) end)
+    in_stock = in_stock(market)
+
+    banner
+    |> Map.put(:in_stock, in_stock)
+    |> Map.update!(:cheaper, &min(&1, in_stock))
+  end
 
   @doc """
   The banner of one expansion's `cards` with the `deal` among them
@@ -86,7 +98,6 @@ defmodule TcgCheap.Cards.SinglesBanner do
 
     %{
       deal: deal && deal_view(deal, Guide.images([deal])),
-      in_stock: length(cards),
       cheaper: cheaper(cards),
       total: Guide.catalogue_size(),
       # The whole catalogue has no price of its own, as a set does.
@@ -95,6 +106,13 @@ defmodule TcgCheap.Cards.SinglesBanner do
       top: top && %{card: top, price: Guide.price(top)},
       shops: Guide.shop_count(market)
     }
+  end
+
+  # The card list's count of the cards in stock, from the entry its counter
+  # reads (`Guide.discovery/1`), so both pages state one number.
+  defp in_stock(market) do
+    {_cards, _more, count} = Guide.discovery(market).available
+    count
   end
 
   defp deal_view(deal, images) do
