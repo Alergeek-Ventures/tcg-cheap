@@ -153,6 +153,21 @@ defmodule TcgCheap.Sealed.Matcher do
     # Titles without the apostrophe of "Champion's Path", "Team Rocket's".
     {"champions path", "champion path"},
     {"team rockets", "team rocket"},
+    # A shop pluralising the Japanese set name ("Shiny Treasures ex") and
+    # Coolcard's translations of the Simplified Chinese set names: Blade
+    # Awakening, Brilliant Fantasy, Dark Crystal Blaze and True Mystery, whose
+    # "Bonus Round" the shop also calls "Reward Round".
+    {"shiny treasures", "shiny treasure"},
+    {"blade awakened", "blade awakening"},
+    {"brilliant illusions", "brilliant fantasy"},
+    {"dark crystal blazing", "dark crystal blaze"},
+    {"true mystic", "true mystery"},
+    {"reward round", ""},
+    # "Blister Pack" is the blister itself, and the Pokémon are Annihilape and
+    # Hydreigon.
+    {"blister pack", "blister"},
+    {"anninilape", "annihilape"},
+    {"hydregion", "hydreigon"},
     # Cardmarket's "Build & Battle Stadium Box" and "Build & Battle Box Display".
     {"build and battle stadium", "build and battle stadium box"},
     {"build and battle display", "build and battle box display"},
@@ -185,6 +200,17 @@ defmodule TcgCheap.Sealed.Matcher do
     {"japansk", "jp"},
     {"japanska", "jp"},
     {"japanskt", "jp"},
+    # Swedish kind and count words: "paket" is a booster pack, a "LITEN Booster
+    # Box" the 18-booster half display, and "Innehåller" ("contains") only states
+    # what a box holds. The note on a sleeved booster ("[Random art på sleeven]")
+    # says which art its sleeve shows, naming no product.
+    {"paket", "pack"},
+    {"liten", "half"},
+    {"innehaller", ""},
+    {"random art pa sleeven", ""},
+    # A Japanese booster box is labelled "Mega Expansion Pack" (拡張パック) as a
+    # category; the set's own name follows it.
+    {"mega expansion pack", ""},
     {"kinesisk", "chinese"},
     {"kinesiska", "chinese"},
     {"kinesiskt", "chinese"},
@@ -311,7 +337,8 @@ defmodule TcgCheap.Sealed.Matcher do
     "xy",
     "me",
     "sv",
-    "swsh"
+    "swsh",
+    "mega"
   ]
 
   @qualifiers MapSet.new(
@@ -527,7 +554,7 @@ defmodule TcgCheap.Sealed.Matcher do
   defp single_item_regex,
     do:
       CompiledRegex.get(fn ->
-        ~r/ (?<!\b(?:version|series|vol|volume|sheet|set|part|file|stage) )1 (?:szt\w*|ks|db|pcs|stuk\w*|kom) /
+        ~r/ (?<!\b(?:version|series|vol|volume|sheet|set|part|file|stage) )1 (?:szt\w*|ks|db|pcs|stuk\w*|kom|sleeved) /
       end)
 
   # Pack counts such as "(36)" or "(10 boosterów)" say nothing about identity
@@ -637,8 +664,9 @@ defmodule TcgCheap.Sealed.Matcher do
       products
       |> Enum.map(&Map.get(&1, :set_name))
       |> Enum.reject(&is_nil/1)
-      |> Enum.map(&(&1 |> tokens() |> Enum.join(" ")))
-      |> Enum.reject(&(&1 == "" or &1 in @series))
+      |> Enum.map(&tokens/1)
+      |> Enum.reject(&(&1 == [] or Enum.join(&1, " ") in @series))
+      |> Enum.map(&MapSet.new/1)
       |> Enum.uniq()
 
     %__MODULE__{
@@ -1469,21 +1497,47 @@ defmodule TcgCheap.Sealed.Matcher do
     String.split(text, " ", trim: true)
   end
 
-  # Drops a leading series name when a set name follows it.
-  defp strip_series(tokens, sets) do
+  # Drops a series name when a set name follows it. The set's words may come in
+  # any order and with words in between, as a Chinese set is named "CSV7C Blade
+  # Awakening" while a title writes "Scarlet & Violet - Blade Awakened (CSV7C)".
+  #
+  # "Mega" is the exception: it stays a product's own word ("Mega Venusaur ex
+  # Premium Collection") and is dropped only as the title's leading series, when
+  # the set name itself follows ("Mega: Abyss Eye").
+  defp strip_series(["mega" | rest] = tokens, sets) do
+    rest_set = MapSet.new(rest)
+
+    anchored? =
+      rest != [] and
+        Enum.any?(sets, fn set ->
+          Enum.member?(set, hd(rest)) and MapSet.subset?(set, rest_set)
+        end)
+
+    if anchored?, do: rest, else: drop_series_name(tokens, sets)
+  end
+
+  defp strip_series(tokens, sets), do: drop_series_name(tokens, sets)
+
+  defp drop_series_name(tokens, sets) do
     text = Enum.join(tokens, " ")
 
-    Enum.find_value(@series, tokens, fn series ->
-      padded = " " <> text <> " "
+    Enum.find_value(@series, tokens, fn
+      "mega" ->
+        nil
 
-      with true <- String.contains?(padded, " " <> series <> " "),
-           rest =
-             padded |> String.replace(" " <> series <> " ", " ", global: false) |> String.trim(),
-           true <- Enum.any?(sets, &String.contains?(" " <> rest <> " ", " " <> &1 <> " ")) do
-        String.split(rest, " ", trim: true)
-      else
-        _ -> nil
-      end
+      series ->
+        padded = " " <> text <> " "
+
+        with true <- String.contains?(padded, " " <> series <> " "),
+             rest =
+               padded |> String.replace(" " <> series <> " ", " ", global: false) |> String.trim(),
+             rest_tokens = String.split(rest, " ", trim: true),
+             rest_set = MapSet.new(rest_tokens),
+             true <- Enum.any?(sets, &MapSet.subset?(&1, rest_set)) do
+          rest_tokens
+        else
+          _ -> nil
+        end
     end)
   end
 
@@ -1573,6 +1627,7 @@ defmodule TcgCheap.Sealed.Matcher do
       |> name_english_mark()
       |> String.replace(half_series_number_regex(), " ")
       |> normalize()
+      |> String.replace(series_code_regex(), " ")
       |> String.replace(digit_letter_regex(), "\\1 \\2")
       |> String.replace(letter_digit_regex(), "\\1 \\2")
       |> String.replace(series_number_regex(), " ")
@@ -1597,6 +1652,14 @@ defmodule TcgCheap.Sealed.Matcher do
   # a Japanese edition as well as "Japanese" does, but for the Korean and
   # Chinese editions that reuse the code ("Booster Box sv9a KR").
   defp japanese_code_regex, do: CompiledRegex.get(fn -> ~r/ sv \d{1,2} [a-z](?= )/ end)
+
+  # A Mega-series code ("M1L", "M2", "M6a"), read like the ones above but with
+  # the set's number split from its letter ("m 1 l").
+  defp mega_code_regex, do: CompiledRegex.get(fn -> ~r/ m \d{1,2}(?: [a-z])?(?= )/ end)
+
+  # A code written into a series name ("SV3", "SWSH10", "ME04"): the set the
+  # title also names, so its number is no word of the title.
+  defp series_code_regex, do: CompiledRegex.get(fn -> ~r/\b(?:sv|swsh|me)\d{1,2}\b/ end)
 
   defp other_editions_regex,
     do:
@@ -1635,10 +1698,24 @@ defmodule TcgCheap.Sealed.Matcher do
     "sv9a" => " arena ",
     "sv9b" => " team rocket ",
     "sv11b" => " black bolt ",
-    "sv11w" => " white flare "
+    "sv11w" => " white flare ",
+    # The Mega-series sets, whose codes the shop writes with the set's number
+    # ("Mega Brave (M1L)", "Mega: Inferno X (M2)", "30th Celebration (M6a)").
+    "m1l" => " mega brave ",
+    "m1s" => " mega symphonia ",
+    "m2" => " inferno x ",
+    "m2a" => " mega dream ex ",
+    "m3" => " nihil zero ",
+    "m4" => " ninja spinner ",
+    "m5" => " abyss eye ",
+    "m6" => " storm emeralda ",
+    "m6a" => " 30th celebration ",
+    "m7" => " aura seeker "
   }
 
   defp japanese_code(text) do
+    text = String.replace(text, mega_code_regex(), &mega_code(&1, text))
+
     cond do
       Regex.match?(english_regex(), text) ->
         String.replace(text, japanese_code_regex(), " jpcode")
@@ -1648,6 +1725,17 @@ defmodule TcgCheap.Sealed.Matcher do
 
       true ->
         String.replace(text, japanese_code_regex(), &japanese_code(&1, text))
+    end
+  end
+
+  # A Mega-series code names a set only when the map above holds it: a code the
+  # catalogue has no set for ("M8") stays as written.
+  defp mega_code(match, text) do
+    cond do
+      not Map.has_key?(@japanese_code_sets, String.replace(match, " ", "")) -> match
+      Regex.match?(english_regex(), text) -> " jpcode"
+      Regex.match?(other_editions_regex(), text) -> match
+      true -> japanese_code(match, text)
     end
   end
 
