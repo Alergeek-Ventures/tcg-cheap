@@ -29,7 +29,6 @@ defmodule TcgCheapWeb.BrowseLive do
   alias TcgCheap.Sealed.{
     Catalogue,
     Expansions,
-    Kinds,
     ProductFacets,
     ProductList,
     SetPage
@@ -50,7 +49,6 @@ defmodule TcgCheapWeb.BrowseLive do
   # The most rows a returning visitor gets back at once: ten pages. The count
   # comes from the browser, so it is bounded here; further rows load on request.
   @max_restored_rows 300
-  @kind_params Map.new(Kinds.choices(), &{Atom.to_string(&1), &1})
 
   defmodule NotFound do
     @moduledoc false
@@ -145,7 +143,7 @@ defmodule TcgCheapWeb.BrowseLive do
     %{
       mode: mode,
       query: params |> query_param() |> String.trim() |> String.slice(0, @max_query_length),
-      kind: if(mode == :products, do: Map.get(@kind_params, params["rodzaj"])),
+      kind: if(mode == :products, do: kind_param(params["rodzaj"])),
       expansion: expansion,
       edition: if(mode == :products, do: edition_param(params["wersja"], expansion))
     }
@@ -263,8 +261,8 @@ defmodule TcgCheapWeb.BrowseLive do
     {unavailable, out_more?, out_count} =
       Cards.Guide.browse(Map.put(filters, :stock, :out), 0, market)
 
-    only_out? = count == 0 and out_count > 0
-    rows = if only_out?, do: unavailable, else: available
+    groups = card_groups(count, out_count)
+    rows = if groups.stock == :out, do: unavailable, else: available
 
     socket
     |> assign(
@@ -274,20 +272,20 @@ defmodule TcgCheapWeb.BrowseLive do
       other_edition_count: 0,
       cards_shops: card_shops(rows),
       form: to_form(%{"q" => filters.query}),
-      result_count: count + out_count,
-      cards_stock: if(only_out?, do: :out, else: :in),
-      cards_main_count: if(only_out?, do: out_count, else: count),
-      cards_out_count: if(only_out?, do: 0, else: out_count),
+      result_count: groups.total,
+      cards_stock: groups.stock,
+      cards_main_count: groups.main_count,
+      cards_out_count: groups.out_count,
       cards_out_loaded: length(unavailable),
       cards_out_more?: out_more?,
       cards_out_open?: false,
       loaded: length(rows),
-      more?: if(only_out?, do: out_more?, else: more?),
+      more?: if(groups.stock == :out, do: out_more?, else: more?),
       priority_product_id: nil
     )
     |> stream(:products, [], reset: true)
     |> stream(:cards, rows, reset: true)
-    |> stream(:cards_out, if(only_out?, do: [], else: unavailable), reset: true)
+    |> stream(:cards_out, if(groups.stock == :out, do: [], else: unavailable), reset: true)
   end
 
   defp list(socket, filters) do
@@ -523,17 +521,6 @@ defmodule TcgCheapWeb.BrowseLive do
     )
     |> stream(:cards_out, rows)
   end
-
-  # A card list's counter counts the cards shops have in stock, with or without
-  # a search; the cards no shop has stand under their own heading. An empty
-  # result is the plain zero.
-  defp card_count_label(0, _stock, _main), do: Format.cards(0)
-
-  defp card_count_label(_total, :in, in_stock),
-    do: gettext("%{cards} w sklepach", cards: Format.cards(in_stock))
-
-  defp card_count_label(_total, :out, _out_of_stock),
-    do: gettext("%{cards} w sklepach", cards: Format.cards(0))
 
   # The search field's label: on a set page it filters that set's products and cards.
   defp search_label(:cards, _set_page), do: gettext("Szukaj karty")

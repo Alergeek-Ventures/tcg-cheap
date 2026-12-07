@@ -108,70 +108,100 @@ defmodule TcgCheapWeb.PageMarkdown do
   end
 
   @doc "The products list's first page: how a price is rated, then the products."
-  def products(seo, summaries, today) do
+  def products(seo, summaries, today, opts \\ []) do
+    count = Keyword.get(opts, :count, length(summaries))
+    more? = Keyword.get(opts, :more?, false)
+
     page(seo, today, [
       section(gettext("Jak oceniamy cenę"), list(method())),
       section(
         gettext("Produkty"),
         [
+          Format.products(count),
           gettext(
             "Najpierw produkty na stanie w sklepach, potem najnowsze; angielskie wydania. Pełna lista rozszerzeń: %{url}",
             url: url(~p"/llms.txt")
           ),
-          products_table(summaries)
+          products_table(summaries),
+          cut_note(more?, length(summaries), count)
         ]
       )
     ])
   end
 
   @doc """
-  The card list. A search (`search`: `:query`, the totals `:count` of cards in
-  shops and `:out_count` of cards no shop has, and the first `:out_cards`) is
-  counted as the HTML counter counts it, and its cards no shop has stand under
-  their own heading.
+  The card list, counted and split as its HTML page does: the counter of the
+  cards shops have in stock (0 when no card is), their table, and under their
+  own heading the cards no shop has. `search` holds the totals `:count` of the
+  cards in shops and `:out_count` of the cards no shop has, the first
+  `:out_cards`, and whether either group continues (`:more?`, `:out_more?`);
+  `:set?` for a chosen expansion's list, whose page states the delivery itself.
   """
   def cards(seo, cards, today, search \\ []) do
-    query = Keyword.get(search, :query, "")
-    out_cards = Keyword.get(search, :out_cards, [])
-    out_count = Keyword.get(search, :out_count, 0)
-    note = cards_note(query, Keyword.get(search, :count, 0), out_count)
+    groups =
+      ListingComponents.card_groups(
+        Keyword.get(search, :count, 0),
+        Keyword.get(search, :out_count, 0)
+      )
 
-    page(seo, today, cards_sections(cards, note, out_cards, out_count))
+    out_cards = Keyword.get(search, :out_cards, [])
+    set? = Keyword.get(search, :set?, false)
+    page(seo, today, cards_groups(cards, out_cards, groups, search, set?))
   end
 
-  # A search whose every card lacks a shop has no in-stock list: its counter
-  # leads the section of the cards without one.
-  defp cards_sections([], note, [_ | _] = out_cards, out_count),
-    do: [cards_out(out_cards, out_count, note)]
-
-  defp cards_sections(cards, note, out_cards, out_count) do
+  # A search whose every card lacks a shop leads with that group: the counter
+  # and the note on its prices, then the cards under their own heading.
+  defp cards_groups(cards, out_cards, %{stock: :out} = groups, search, set?) do
     [
-      section(gettext("Karty"), [
-        note,
-        cards_intro(),
-        OfferComponents.cards_delivery_note(card_shops(cards)),
-        cards_table(cards)
-      ]),
-      cards_out(out_cards, out_count, nil)
+      card_counter(groups),
+      delivery_note(cards, set?),
+      cards_out(out_cards, groups, search)
     ]
   end
 
-  # The counter counts the cards in shops, as the HTML's does; an empty result
-  # is the plain zero.
-  defp cards_note("", _count, _out_count), do: nil
-  defp cards_note(_query, 0, 0), do: Format.cards(0)
-
-  defp cards_note(_query, count, _out_count),
-    do: gettext("%{cards} w sklepach", cards: Format.cards(count))
-
-  defp cards_out([], _count, _note), do: nil
-
-  defp cards_out(cards, count, note) do
-    section(
-      gettext("Bez towaru: %{cards}", cards: Format.cards(count)),
-      [note, cardmarket_cards_table(cards)]
-    )
+  defp cards_groups(cards, out_cards, groups, search, set?) do
+    [
+      section(gettext("Karty"), [
+        card_counter(groups),
+        cards_intro(),
+        delivery_note(cards, set?),
+        cards_table(cards),
+        cut_note(Keyword.get(search, :more?, false), length(cards), groups.count)
+      ]),
+      out_cards != [] && cards_out(out_cards, groups, search)
+    ]
   end
+
+  # The page states the delivery above the list of the shops whose cards
+  # these are; a set page states it in its own copy.
+  defp delivery_note(_cards, true), do: nil
+
+  defp delivery_note(cards, false),
+    do: OfferComponents.cards_delivery_note(card_shops(cards))
+
+  defp card_counter(groups),
+    do: ListingComponents.card_count_label(groups.total, groups.stock, groups.main_count)
+
+  # The cards no shop has: their total as the heading, the first page of them
+  # and where that page is cut.
+  defp cards_out(cards, groups, search) do
+    count = if(groups.stock == :out, do: groups.main_count, else: groups.out_count)
+
+    section(gettext("Bez towaru: %{cards}", cards: Format.cards(count)), [
+      cardmarket_cards_table(cards),
+      cut_note(Keyword.get(search, :out_more?, false), length(cards), count)
+    ])
+  end
+
+  # Where a list cuts a group at its first page, how many of it it shows.
+  defp cut_note(true, loaded, count),
+    do:
+      gettext("Pokazano %{loaded} z %{count}.",
+        loaded: Format.number(loaded),
+        count: Format.number(count)
+      )
+
+  defp cut_note(_more?, _loaded, _count), do: nil
 
   defp card_shops(cards), do: for(%{offer: %{shop: shop}} <- cards, uniq: true, do: shop)
 
@@ -712,17 +742,19 @@ defmodule TcgCheapWeb.PageMarkdown do
     if singles?(), do: shop_cards_table(cards), else: cardmarket_cards_table(cards)
   end
 
-  # Without singles shops in the region, Cardmarket's trend alone.
+  # Without singles shops in the region, Cardmarket's trend alone: the column
+  # names it, as the page's caption on a price no shop has names it.
   defp cardmarket_cards_table(cards) do
     table(
       [gettext("Karta"), gettext("Rozszerzenie"), gettext("Trend Cardmarket")],
       Enum.map(cards, fn row ->
-        price = row.cardmarket_trend
+        price =
+          Cards.Guide.price(%{offer_price: row.price, cardmarket_trend: row.cardmarket_trend})
 
         [
           link("#{row.card.name} #{row.card.number}", url_from_path(row.path)),
           row.expansion_name,
-          if(price, do: Format.price(price), else: gettext("brak ceny"))
+          if(price, do: Format.price(price), else: gettext("Cena nieznana"))
         ]
       end)
     )
