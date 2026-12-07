@@ -209,11 +209,12 @@ defmodule TcgCheap.Sealed.Matcher do
     {"japanskt", "jp"},
     # Swedish kind and count words: a "LITEN Booster Box" is the 18-booster half
     # display, and "Innehåller" ("contains") only states what a box holds. The
-    # note on a sleeved booster ("[Random art på sleeven]") says which art its
-    # sleeve shows, naming no product.
+    # note on a sleeved booster ("[Random art på sleeven]", Polish "losowa
+    # grafika") says which art its sleeve shows, naming no product.
     {"liten", "half"},
     {"innehaller", ""},
     {"random art pa sleeven", ""},
+    {"losowa grafika", ""},
     # A Japanese booster box is labelled "Mega Expansion Pack" (拡張パック) as a
     # category; the set's own name follows it.
     {"mega expansion pack", ""},
@@ -793,11 +794,19 @@ defmodule TcgCheap.Sealed.Matcher do
   end
 
   # A title whose product is followed by an extra item ("…: Herní deska") does
-  # not sell the product, however its EAN or the rest of its words read.
+  # not sell the product, however its EAN or the rest of its words read. An EAN
+  # may name a product the index leaves out (a name of fewer than two tokens),
+  # which no title can name in full: it stays a match.
   defp without_extra_item({:matched, id} = result, title, index) do
-    if extra_item_after_name?(title, Map.fetch!(index.by_id, id), index.known_tokens),
-      do: :unmatched,
-      else: result
+    case Map.fetch(index.by_id, id) do
+      {:ok, entry} ->
+        if extra_item_after_name?(title, entry, index.known_tokens),
+          do: :unmatched,
+          else: result
+
+      :error ->
+        result
+    end
   end
 
   defp without_extra_item(result, _title, _index), do: result
@@ -844,12 +853,17 @@ defmodule TcgCheap.Sealed.Matcher do
     end
   end
 
-  # A title that names a product in full and then adds, after a colon, a word no
-  # product name uses sells an extra item of the product's line: "Pokémon
-  # Trading Card Game Classic: Herní deska" is the line's game board, not the
-  # set. Every added word must be unknown to the catalogue, so a title that
+  # A title that names a product in full and then adds, after a colon, an item
+  # of its own line sells something else: "Pokémon Trading Card Game Classic:
+  # Herní deska" is the line's game board, not the set. Two words the catalogue
+  # does not know name an item; a single one may be anything, and a shop's note
+  # after the product ("…: Preorder", "…: anglická verzia", "…: cena za 1
+  # szt.", "…: (36 boosterów)", "…: losowa grafika") only says how it is sold.
+  # So the words left after the product's name and the catalogue's vocabulary
+  # must number at least two and carry no count, and the text must not be a
+  # pre-order or count note the matcher already reads as noise. A title that
   # names another catalogue product after the colon ("…: Blastoise & Suicune ex
-  # Deck") keeps its match. A title that is not valid UTF-8 is left alone.
+  # Deck") keeps its match, and one that is not valid UTF-8 is left alone.
   defp extra_item_after_name?(title, entry, known_tokens) do
     if String.valid?(title) do
       parts = String.split(title, ":")
@@ -858,25 +872,39 @@ defmodule TcgCheap.Sealed.Matcher do
         Enum.any?(1..(length(parts) - 1), fn split ->
           {before, extra} = Enum.split(parts, split)
           before = before |> Enum.join(" ") |> tokens() |> MapSet.new()
+          suffix = Enum.join(extra, " ")
 
           names_product? = MapSet.subset?(entry.tokens, before)
 
-          extra? =
-            extra
-            |> Enum.join(" ")
+          unknown =
+            suffix
             |> tokens()
             |> MapSet.new()
             |> MapSet.difference(entry.tokens)
             |> MapSet.difference(entry.meets)
             |> MapSet.difference(entry.code_tokens)
             |> MapSet.difference(known_tokens)
-            |> Enum.any?()
 
-          names_product? and extra?
+          names_product? and MapSet.size(unknown) > 1 and not note?(suffix, unknown)
         end)
     else
       false
     end
+  end
+
+  # A suffix that says how the product is sold names no item: a pre-order, a
+  # piece count or a purchase limit ("1 szt.", "(36 boosterów)", "Limit 1/os"),
+  # or an unknown word that is a number (a date, a price, a count).
+  defp note?(suffix, unknown) do
+    normalized = " " <> normalize(suffix) <> " "
+
+    Regex.match?(preorder_regex(), normalized) or
+      Enum.any?(unknown, &Regex.match?(~r/\A\d+\z/, &1)) or
+      Regex.match?(packs_regex(), suffix) or
+      Enum.any?(
+        [single_item_regex(), multiples_regex(), piece_count_regex(), purchase_limit_regex()],
+        &Regex.match?(&1, normalized)
+      )
   end
 
   # A title with a piece count (`multiple_items/2`) that does not name every word of
