@@ -56,8 +56,13 @@ defmodule TcgCheapWeb.MarkdownController do
       expansion ->
         case Map.get(Expansions.names([expansion]), expansion) do
           name when is_binary(name) ->
-            filters = Map.put(list_filters(params, expansion), :expansion_name, name)
-            moved(conn, Filters.list_path(filters, []))
+            path =
+              params
+              |> list_filters(expansion)
+              |> Map.merge(%{mode: :products, expansion_name: name})
+              |> Filters.list_path([])
+
+            moved(conn, path)
 
           _unknown ->
             not_found(conn)
@@ -219,7 +224,6 @@ defmodule TcgCheapWeb.MarkdownController do
 
   defp list_filters(params, expansion) do
     %{
-      mode: :products,
       query: query_param(params),
       kind: Filters.kind_param(params["rodzaj"]),
       edition: Filters.edition_param(params["wersja"], expansion),
