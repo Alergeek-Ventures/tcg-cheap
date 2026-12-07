@@ -328,6 +328,27 @@ defmodule TcgCheap.Sealed.Shops.Sweden do
       shipping_from: nil,
       free_shipping_from: Decimal.new("3000"),
       pickup_city: nil
+    },
+    # Its Pokémon category through the WooCommerce Store API, allowed in its
+    # robots.txt (checked 2026-12-07); the category holds its sealed products
+    # only, of several language editions named in their titles, so the title
+    # decides what is sealed. Delivery: its cart and terms (2026-12-07) state
+    # free shipping within Sweden from 2 999 kr, otherwise a cost shown at
+    # checkout; it ships from Gothenburg and has no pickup.
+    %Shop{
+      key: "pokemastersvault",
+      name: "Pokemasters Vault",
+      host: "pokemastersvault.com",
+      source: WooCommerce,
+      category: "469",
+      product_path: ~r|\A/product/[a-z0-9]+(?:-[a-z0-9]+)*/\z|,
+      currency: "SEK",
+      country: "SE",
+      # 26 products in one page in December 2026.
+      max_pages: 3,
+      shipping_from: nil,
+      free_shipping_from: Decimal.new("2999"),
+      pickup_city: nil
     }
   ]
 
