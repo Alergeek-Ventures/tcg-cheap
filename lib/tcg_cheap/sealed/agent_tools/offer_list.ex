@@ -9,7 +9,7 @@ defmodule TcgCheap.Sealed.AgentTools.OfferList do
 
   alias TcgCheap.Sealed
   alias TcgCheap.Sealed.AgentTools.Json
-  alias TcgCheap.Sealed.{Matcher, Plausibility, Shops}
+  alias TcgCheap.Sealed.{Market, Matcher, Plausibility, Shops}
 
   @impl true
   def run(input, opts, _context) do
@@ -79,18 +79,26 @@ defmodule TcgCheap.Sealed.AgentTools.OfferList do
   end
 
   # Each with the product it is held from and the reference price it was
-  # judged against (nil once fewer than 3 other shops of its country have the
-  # product).
+  # judged against, and that reference's source: the other shops' median
+  # (`shops`) or the product's Cardmarket trend (`cardmarket`), nil when
+  # neither can judge it.
   defp page(:held, offers, args, now) do
     current = Sealed.current_offers(now)
+    today = DateTime.to_date(now)
+    rate = Market.eur_pln(today)
 
     slice =
       offers |> Enum.slice(args.offset, args.limit) |> Ash.load!(:held_product, domain: Sealed)
 
     paged(offers, slice, args, fn offer ->
+      reference =
+        offer.held_product &&
+          Plausibility.reference(current, offer.held_product, offer.shop, today, rate)
+
       Map.merge(Json.offer(offer), %{
         held_product: Json.product(offer.held_product),
-        reference_price: Plausibility.reference(current, offer.held_product_id, offer.shop)
+        reference_price: reference && reference.price,
+        reference_source: reference && reference.source
       })
     end)
   end

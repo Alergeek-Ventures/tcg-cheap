@@ -58,7 +58,9 @@ defmodule TcgCheap.Sealed.Refresh do
     :available,
     :lowest_price,
     :lowest_preorder_price,
-    :image_url
+    :image_url,
+    :cardmarket_trend,
+    :cardmarket_price_updated_on
   ]
 
   @doc """
@@ -312,6 +314,8 @@ defmodule TcgCheap.Sealed.Refresh do
     lock_recompute()
     products = Sealed.list_products!(query: [select: @product_fields])
     rematch_offers(products, rematch)
+    today = DateTime.to_date(now)
+    rate = Market.eur_pln(today)
 
     matched =
       now
@@ -329,13 +333,12 @@ defmodule TcgCheap.Sealed.Refresh do
           :image_url
         ]
       )
-      |> hold_implausible()
+      |> hold_implausible(products, today, rate)
       |> Enum.filter(& &1.product_id)
 
     # A shop abroad counts at its price with delivery to Poland; one with an
     # unknown delivery price is only listed.
     current = Shops.compared(matched)
-    today = DateTime.to_date(now)
 
     record_shop_prices(current, today)
     update_products(products, current)
@@ -448,8 +451,8 @@ defmodule TcgCheap.Sealed.Refresh do
   # Holds the automatic matches `Plausibility` finds implausibly cheap and
   # shows again the held ones it finds plausible; returns the current offers
   # as they now stand.
-  defp hold_implausible(offers) do
-    verdicts = Plausibility.judge(offers)
+  defp hold_implausible(offers, products, today, rate) do
+    verdicts = Plausibility.judge(offers, products, today, rate)
 
     Enum.map(offers, fn offer ->
       case {Map.get(verdicts, offer.id), offer} do
