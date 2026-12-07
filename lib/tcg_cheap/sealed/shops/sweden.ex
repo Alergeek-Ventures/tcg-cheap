@@ -109,6 +109,9 @@ defmodule TcgCheap.Sealed.Shops.Sweden do
       name: "Samlarhobby",
       host: "www.samlarhobby.se",
       source: Shopify,
+      # A damaged copy is titled so ("… Elite Trainer Box (Damaged)") and its
+      # description adds "obs damaged plastic wrap".
+      excluded_title_phrases: ["damaged"],
       currency: "SEK",
       country: "SE",
       # 6 pages in November 2026.
@@ -335,8 +338,9 @@ defmodule TcgCheap.Sealed.Shops.Sweden do
     # decides what is sealed. Delivery: its cart and terms (2026-12-07) state
     # free shipping within Sweden from 2 999 kr, otherwise a cost shown at
     # checkout; it ships from Gothenburg and has no pickup. A pre-order is
-    # marked only in the product description — the Store API reports such
-    # products in stock — so its pre-orders are stored as in stock.
+    # marked only in the product description ("Pre-order information: …
+    # scheduled for release in Japan on …"), whose `preorder_description_phrases`
+    # mark it as one; the Store API reports such products in stock.
     %Shop{
       key: "pokemastersvault",
       name: "Pokemasters Vault",
@@ -344,6 +348,7 @@ defmodule TcgCheap.Sealed.Shops.Sweden do
       source: WooCommerce,
       category: "469",
       product_path: ~r|\A/product/[a-z0-9]+(?:-[a-z0-9]+)*/\z|,
+      preorder_description_phrases: ["pre order information"],
       currency: "SEK",
       country: "SE",
       # 26 products in one page in December 2026.

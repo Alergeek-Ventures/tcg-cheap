@@ -78,6 +78,9 @@ defmodule TcgCheap.Sealed.Shops.Netherlands do
       host: "www.bescards.com",
       source: Shopify,
       excluded_markers: ["product:single"],
+      # A copy with a damaged seal is titled so ("… Elite Trainer Box (Damaged
+      # Seal)") and filed under the shop's "damaged" category.
+      excluded_title_phrases: ["damaged"],
       currency: "EUR",
       country: "NL",
       # 14 pages in November 2026.
@@ -105,6 +108,10 @@ defmodule TcgCheap.Sealed.Shops.Netherlands do
       # The shop answers on www only: the bare domain redirects there.
       host: "www.tcgreus.nl",
       source: Shopify,
+      # A damaged copy is stated only in the description ("LET OP: er zit een
+      # scheurtje in de seal", "LET OP: het product heeft een scheurtje in de
+      # seal"), the one its title sometimes names.
+      excluded_description_phrases: ["scheurtje in de seal"],
       currency: "EUR",
       country: "NL",
       max_pages: 10,
@@ -172,11 +179,15 @@ defmodule TcgCheap.Sealed.Shops.Netherlands do
       free_shipping_from: Decimal.new("150"),
       pickup_city: nil
     },
+    # A B-stock copy says so in its title and description ("… | Beschadigd",
+    # "… | Scheurtje in de seal", "karton buitenkant licht beschadigd") and
+    # sells the rest of the box intact.
     %Shop{
       key: "nosticcards",
       name: "Nostic Cards",
       host: "www.nostic-cards.nl",
       source: Shopify,
+      excluded_title_phrases: ["beschadigd", "beschadigde", "beschadiging", "scheurtje"],
       currency: "EUR",
       country: "NL",
       max_pages: 10,
@@ -432,6 +443,15 @@ defmodule TcgCheap.Sealed.Shops.Netherlands do
         "pokemon-collection-box",
         "pokemon-elite-trainer-box"
       ],
+      # A damaged or unsealed copy is stated only in the description ("LET OP:
+      # heeft een klein scheurtje in de seal", "er zit geen folie ofwel seal om
+      # de booster box").
+      excluded_description_phrases: [
+        "geen folie",
+        "kan beschadiging hebben",
+        "kunnen ze beschadigd zijn",
+        "scheurtje"
+      ],
       product_path: @root_product,
       currency: "EUR",
       country: "NL",
@@ -650,6 +670,13 @@ defmodule TcgCheap.Sealed.Shops.Netherlands do
       product_path: @product,
       # A torn seal is stated in the URL slug of an acrylic-cased box.
       excluded_title_phrases: ["tear in seal"],
+      # Boxes it sells in a damaged copy say so in the description ("LET OP: de
+      # originele seal heeft een scheur…", "LET OP: de conditie…").
+      excluded_description_phrases: [
+        "let op de conditie",
+        "let op de originele plastic seal heeft",
+        "let op de originele seal heeft"
+      ],
       currency: "EUR",
       country: "NL",
       max_pages: 3,
@@ -772,6 +799,11 @@ defmodule TcgCheap.Sealed.Shops.Netherlands do
         "x5 deal",
         "x10"
       ],
+      # A damaged copy is also stated in the description, whose title names the
+      # damage only sometimes ("LET OP: dit product heeft een deukje in de
+      # bundle", "… een scheur in de seal"). "LET OP" alone opens other notes
+      # too (a Chinese edition), so only its damage sentence counts.
+      excluded_description_phrases: ["let op dit product heeft"],
       currency: "EUR",
       country: "NL",
       max_pages: 4,
@@ -789,6 +821,9 @@ defmodule TcgCheap.Sealed.Shops.Netherlands do
       category: "56,61",
       product_path: @product,
       excluded_title_phrases: ["ninja turtles", "binder", "portfolio"],
+      # A damaged box is stated only in the description ("LET OP: box heeft een
+      # klein scheurtje", "LET OP: kleine ronde scheurtje in de seal").
+      excluded_description_phrases: ["box heeft een klein scheurtje", "scheurtje in de seal"],
       currency: "EUR",
       country: "NL",
       max_pages: 10,

@@ -312,12 +312,53 @@ defmodule TcgCheap.Sealed.ShopFeed do
   of the shop's `excluded_title_phrases` as whole words.
   """
   @spec excluded_text?(Shop.t(), String.t()) :: boolean()
-  def excluded_text?(%Shop{excluded_title_phrases: nil}, _text), do: false
+  def excluded_text?(%Shop{excluded_title_phrases: phrases}, text),
+    do: text_holds?(phrases, text)
 
-  def excluded_text?(%Shop{excluded_title_phrases: phrases}, text) do
+  # A phrase is matched as whole words of the normalized text, so that "dent"
+  # does not hit "accident".
+  defp text_holds?(nil, _text), do: false
+
+  defp text_holds?(phrases, text) do
     text = " " <> Matcher.normalize(text) <> " "
     Enum.any?(phrases, &String.contains?(text, " #{Matcher.normalize(&1)} "))
   end
+
+  @doc """
+  What a product's description states about a sealed offer, by the shop's own
+  marker sentences in it: `:excluded` when it holds one of the shop's
+  `excluded_description_phrases` (a damaged, opened or B-stock copy), `:preorder`
+  when it holds one of its `preorder_description_phrases`, and `:plain`
+  otherwise, or when the shop states neither. The description is HTML: its tags
+  are stripped here and it is not kept.
+  """
+  @spec description_mark(Shop.t(), term()) :: :excluded | :preorder | :plain
+  def description_mark(
+        %Shop{excluded_description_phrases: nil, preorder_description_phrases: nil},
+        _html
+      ),
+      do: :plain
+
+  def description_mark(shop, html) do
+    text = description_text(html)
+
+    cond do
+      text_holds?(shop.excluded_description_phrases, text) -> :excluded
+      text_holds?(shop.preorder_description_phrases, text) -> :preorder
+      true -> :plain
+    end
+  end
+
+  # Floki drops the tags and decodes the entities of a description; its text is
+  # all the shop's markers need.
+  defp description_text(html) when is_binary(html) do
+    case Floki.parse_fragment(html) do
+      {:ok, fragment} -> fragment |> Floki.text(sep: " ") |> String.replace(@spaces, " ")
+      _malformed -> ""
+    end
+  end
+
+  defp description_text(_html), do: ""
 
   @doc """
   Whether a product's permalink slug holds one of the shop's

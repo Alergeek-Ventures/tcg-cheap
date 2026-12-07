@@ -87,6 +87,17 @@ defmodule TcgCheap.Sealed.Shops.Belgium do
         "figures holiday calendar",
         "japanese"
       ],
+      # Some damaged boxes say so only in the description, in the shop's own
+      # sentence ("LET OP: product kan lichte schade vertonen…", "deze box heeft
+      # schade aan de seal"). "schade" alone is the damage-counter dice in every
+      # elite trainer box's contents list, so only these marker sentences count.
+      excluded_description_phrases: [
+        "kan een klein deukje",
+        "kan een klein scheurtje",
+        "schade aan de seal",
+        "schade bevatten",
+        "schade vertonen"
+      ],
       currency: "EUR",
       country: "BE",
       max_pages: 4,

@@ -14,7 +14,13 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerce do
   shop's `bundle_only_text`. A product the shop's `store_only_term` marks
   is neither in stock nor a pre-order, and a sealed product or single whose variants' prices differ
   is not read (see `price_range?/1`). A sealed product whose permalink slug holds one
-  of the shop's `excluded_title_phrases` is left out like one whose title does.
+  of the shop's `excluded_title_phrases` is left out like one whose title does,
+  and so is one whose `description` (or `short_description`) holds one of its
+  `excluded_description_phrases`; a description holding one of its
+  `preorder_description_phrases` makes the product a pre-order, not in stock
+  (`TcgCheap.Sealed.ShopFeed.description_mark/2`). Those two fields are
+  requested only for a shop with such a list, so every other shop's page stays
+  the smaller one.
   Every product of the shop's `singles_categories` (category ids, requested
   separately, in stock only, with the shop's `singles_attribute` term when it
   has one, subcategories included, at most 80 pages instead of `max_pages`)
@@ -42,6 +48,10 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerce do
   # Store API documents.
   @in_stock [{"stock_status[]", "instock"}]
   @fields "id,name,permalink,prices,categories,attributes,images,sku,is_purchasable,is_in_stock,is_on_backorder,add_to_cart"
+  # Descriptions run long, so a shop's page is read with them only where the
+  # shop marks damage or pre-orders in them (its phrase lists); every other shop
+  # keeps the smaller response.
+  @description_fields @fields <> ",description,short_description"
 
   @impl true
   def fetch(%Shop{} = shop, req_options) do
@@ -108,9 +118,14 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerce do
   defp check_total(_max_pages, total, total), do: :ok
   defp check_total(_max_pages, _total, _page_total), do: {:error, :pagination_changed}
 
+  defp fields(%Shop{excluded_description_phrases: nil, preorder_description_phrases: nil}),
+    do: @fields
+
+  defp fields(_shop), do: @description_fields
+
   defp request(shop, query, req_options, page) do
     params =
-      [category: query.category, page: page, per_page: @per_page, _fields: @fields] ++
+      [category: query.category, page: page, per_page: @per_page, _fields: fields(shop)] ++
         query.filter
 
     with {:ok, response} <-
@@ -206,7 +221,9 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerce do
          true <- not ShopFeed.excluded_slug?(shop, product["permalink"]) || :ignore,
          true <- not normal_variant?(shop, product["attributes"]) || :ignore,
          true <- not price_range?(product["prices"]) || :ignore,
-         {:ok, offer} <- offer(shop, product, title, :sealed) do
+         mark = ShopFeed.description_mark(shop, description(product)),
+         true <- mark != :excluded || :ignore,
+         {:ok, offer} <- offer(shop, product, title, :sealed, mark) do
       {:ok, [offer]}
     else
       :ignore -> :ignore
@@ -257,13 +274,13 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerce do
 
   defp price_range?(_prices), do: false
 
-  defp offer(shop, product, title, kind) do
+  defp offer(shop, product, title, kind, mark \\ :plain) do
     with {:ok, id} <- product_id(product["id"]),
          {:ok, url} <- product_url(shop, product["permalink"]),
          {:ok, price} <- price(product["prices"], shop.currency, kind) do
       preorder =
-        (Matcher.preorder_title?(title) or preorder_category?(product["categories"])) and
-          not store_only?(shop, product["attributes"])
+        (Matcher.preorder_title?(title) or preorder_category?(product["categories"]) or
+           mark == :preorder) and not store_only?(shop, product["attributes"])
 
       {:ok,
        %{
@@ -303,6 +320,15 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerce do
   end
 
   defp single_category(_product), do: nil
+
+  # The Store API's two description fields: the short one often carries the
+  # shop's own condition or pre-order note, above the long product text.
+  defp description(product) do
+    case Enum.filter([product["short_description"], product["description"]], &is_binary/1) do
+      [] -> nil
+      parts -> Enum.join(parts, " ")
+    end
+  end
 
   defp sealed?(%Shop{mixed_listing: true}, _categories, title),
     do: ShopFeed.sealed_pokemon?(title, nil)

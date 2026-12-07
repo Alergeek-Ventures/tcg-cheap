@@ -36,6 +36,16 @@ defmodule TcgCheap.Sealed.Shop do
       whole list for singles, and a product is a single when it says Pokémon
       in its title or vendor and carries one of them; nil to read
       `singles_categories`);
+    * a product's description, where its reader gets one (WooCommerce Store
+      API and export, Shopify): `excluded_description_phrases` (the shop's own
+      marker sentences, such as "box is beschadigd", with which it states in a
+      product's description that the copy is damaged, opened or B-stock; a
+      sealed offer whose description holds one is dropped like an excluded
+      title; nil for none) and `preorder_description_phrases` (the same, for
+      the marker sentence with which it states that a product is a pre-order,
+      which is stored as such and never in stock; nil for none). Matching is
+      `TcgCheap.Sealed.ShopFeed.description_mark/2`; a shop's description HTML
+      is read only where it has one of the two lists;
     * `singles_categories` – where the shop lists single cards; nil disables
       singles (unless a Shopify shop has `singles_markers`). Google Merchant and Ceneo feeds: category path prefixes;
       WooCommerce: category ids (subcategories included); Shopify:
@@ -131,6 +141,8 @@ defmodule TcgCheap.Sealed.Shop do
                 :excluded_markers,
                 :excluded_phrases,
                 :excluded_title_phrases,
+                :excluded_description_phrases,
+                :preorder_description_phrases,
                 :singles_markers,
                 :feed_path,
                 :feed_host,
@@ -173,6 +185,8 @@ defmodule TcgCheap.Sealed.Shop do
           excluded_markers: [String.t()] | nil,
           excluded_phrases: [String.t()] | nil,
           excluded_title_phrases: [String.t()] | nil,
+          excluded_description_phrases: [String.t()] | nil,
+          preorder_description_phrases: [String.t()] | nil,
           singles_markers: [String.t()] | nil,
           feed_path: String.t() | nil,
           feed_host: String.t() | nil,
