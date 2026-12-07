@@ -445,11 +445,16 @@ defmodule TcgCheap.Sealed.Shops.Netherlands do
       ],
       # A damaged or unsealed copy is stated only in the description ("LET OP:
       # heeft een klein scheurtje in de seal", "er zit geen folie ofwel seal om
-      # de booster box").
+      # de booster box"). Its warning that a product's copies may be damaged and
+      # cannot be returned ("LET OP: item kan beschadiging hebben … retour op
+      # dit product is niet mogelijk", "niet case fresh en kunnen ze beschadigd
+      # zijn", "ze zijn ligt beschadigd") counts too: such a copy is not sold as
+      # the mint product.
       excluded_description_phrases: [
         "geen folie",
         "kan beschadiging hebben",
         "kunnen ze beschadigd zijn",
+        "ligt beschadigd",
         "scheurtje"
       ],
       product_path: @root_product,
