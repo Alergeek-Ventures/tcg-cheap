@@ -37,6 +37,11 @@ defmodule TcgCheap.Sealed.AgentTools do
                       |> Decimal.normalize()
                       |> Decimal.to_integer()
 
+  @held_below_trend_percent Plausibility.trend_min_ratio()
+                            |> Decimal.mult(100)
+                            |> Decimal.normalize()
+                            |> Decimal.to_integer()
+
   actions do
     action :shop_status, {:array, :map} do
       description """
@@ -118,7 +123,9 @@ defmodule TcgCheap.Sealed.AgentTools do
       Current offers automatic matching assigned to a product but held out of every price: in
       stock under #{@held_below_percent}% of `reference_price`, the median of the
       lowest in-stock prices of the other shops of its country (in PLN without delivery, at least
-      3 other shops). Such
+      3 other shops), or, when fewer shops have it, under #{@held_below_trend_percent}% of the
+      product's Cardmarket trend in PLN without delivery; `reference_source` says which one
+      (`shops` or `cardmarket`, null when neither could judge the offer). Such
       an offer is usually another edition (Chinese, Japanese, Korean) or another product, which
       the shop's photo (`image_url`) and page often show when the title does not. Each has its
       `held_product`. Check the page and photo, then assign_offer when it is that product (the
