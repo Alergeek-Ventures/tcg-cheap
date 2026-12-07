@@ -44,7 +44,7 @@ msgstr[1] "%{number} producten"
 #, elixir-autogen, elixir-format
 msgid "%{number} produkt w innych wersjach językowych"
 msgid_plural "%{number} produkty w innych wersjach językowych"
-msgstr[0] "%{number} product in andere taalversies"
+msgstr[0] "%{number} product in een andere taalversie"
 msgstr[1] "%{number} producten in andere taalversies"
 
 #: lib/tcg_cheap_web/components/offer_components.ex:285
