@@ -37,7 +37,8 @@ defmodule TcgCheap.Sealed.Shop do
       in its title or vendor and carries one of them; nil to read
       `singles_categories`);
     * a product's description, where its reader gets one (WooCommerce Store
-      API and export, Shopify): `excluded_description_phrases` (the shop's own
+      API and export, Shopify, and the product page of a shop that states a
+      condition only there): `excluded_description_phrases` (the shop's own
       marker sentences, such as "box is beschadigd", with which it states in a
       product's description that the copy is damaged, opened or B-stock; a
       sealed offer whose description holds one is dropped like an excluded

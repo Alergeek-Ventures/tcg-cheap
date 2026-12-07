@@ -49,12 +49,19 @@ defmodule TcgCheap.Sealed.Shops.Sweden do
     # bangerpack.se sells in Sweden in kronor, at its own prices. Its FAQ
     # (2026-11-16): 29 kr as a letter to the mailbox, 59 kr as a parcel to a
     # pickup point, no free delivery and no pickup at the warehouse.
+    # Its listing states no condition; the product page's JSON-LD description
+    # ends with the shop's specification list, whose "Skick" line reads
+    # "Förseglad" on a sealed copy and "B-vara, skadad förpackning" on one it
+    # sells as B-stock with a damaged box (the only values its pages stated in
+    # December 2026). "skadad" alone is also the damage counters of a box's
+    # contents list, hence the whole phrase.
     %Shop{
       key: "bangerpackse",
       name: "Bangerpack",
       host: "bangerpack.se",
       source: BangerpackSe,
       feed_path: "/pokemon",
+      excluded_description_phrases: ["b-vara", "skadad förpackning"],
       currency: "SEK",
       country: "SE",
       max_pages: 1,
