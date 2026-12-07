@@ -1080,6 +1080,10 @@ msgid "losowa karta z dodatku Temporal Forces"
 msgstr "carta aleatória da expansão Temporal Forces"
 
 #. contents item
+msgid "losowa karta z dodatku Space Juggler"
+msgstr "carta aleatória da expansão Space Juggler"
+
+#. contents item
 msgid "losowa karta z dodatku Terastal Festival ex"
 msgstr "carta aleatória da expansão Terastal Festival ex"
 
@@ -1752,6 +1756,14 @@ msgid "Booster Bundle z dodatku Black Bolt"
 msgstr "Booster Bundle de Black Bolt"
 
 #. contents item
+msgid "Booster Bundle z dodatku White Flare"
+msgstr "Booster Bundle de White Flare"
+
+#. contents item
+msgid "Booster Bundle z dodatku Shrouded Fable"
+msgstr "Booster Bundle de Shrouded Fable"
+
+#. contents item
 msgid "losowa karta z dodatku Champion Road"
 msgstr "carta aleatória da expansão Champion Road"
 
@@ -1822,6 +1834,10 @@ msgstr "Booster Box de Evolving Skies"
 #. contents item
 msgid "Build & Battle Box z dodatku Destined Rivals"
 msgstr "Build & Battle Box de Destined Rivals"
+
+#. contents item
+msgid "Build & Battle Box z dodatku Journey Together"
+msgstr "Build & Battle Box de Journey Together"
 
 #. contents item
 msgid "Paldea Friends mini tin"
