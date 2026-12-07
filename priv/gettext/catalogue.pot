@@ -1077,6 +1077,10 @@ msgid "losowa karta z dodatku Temporal Forces"
 msgstr ""
 
 #. contents item
+msgid "losowa karta z dodatku Space Juggler"
+msgstr ""
+
+#. contents item
 msgid "losowa karta z dodatku Terastal Festival ex"
 msgstr ""
 
@@ -1749,6 +1753,14 @@ msgid "Booster Bundle z dodatku Black Bolt"
 msgstr ""
 
 #. contents item
+msgid "Booster Bundle z dodatku White Flare"
+msgstr ""
+
+#. contents item
+msgid "Booster Bundle z dodatku Shrouded Fable"
+msgstr ""
+
+#. contents item
 msgid "losowa karta z dodatku Champion Road"
 msgstr ""
 
@@ -1818,6 +1830,10 @@ msgstr ""
 
 #. contents item
 msgid "Build & Battle Box z dodatku Destined Rivals"
+msgstr ""
+
+#. contents item
+msgid "Build & Battle Box z dodatku Journey Together"
 msgstr ""
 
 #. contents item
