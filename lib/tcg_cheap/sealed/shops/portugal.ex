@@ -334,11 +334,12 @@ defmodule TcgCheap.Sealed.Shops.Portugal do
     # Its Pokémon category is read from its own listing, sorted by name: the
     # listing's default order is random. The category holds only Pokémon
     # products, of several editions named in their titles.
-    # https://masterpacks.pt/pagina.php?slug=envios&lang=pt (2026-12-07): CTT and
-    # DPD to mainland Portugal, the price shown at checkout, free from 250 € as
-    # its banner says. It also takes pickups at its store in Forte da Casa
-    # (Rua 25 de Abril nr38, 2625-487 Forte da Casa); the place is the street's
-    # (OpenStreetMap, 2026-12-07).
+    # https://masterpacks.pt/pagina.php?slug=envios&lang=pt and the product
+    # pages' JSON-LD (2026-12-07): CTT and DPD to mainland Portugal, 3.90 €
+    # ("Portugal Continental - portes normais", orders up to 249.99 €), free
+    # from 250 € as its banner says. It also takes pickups at its store in
+    # Forte da Casa (Rua 25 de Abril nr38, 2625-487 Forte da Casa); the place
+    # is the street's (OpenStreetMap, 2026-12-07).
     %Shop{
       key: "masterpacks",
       name: "Masterpacks",
@@ -349,7 +350,7 @@ defmodule TcgCheap.Sealed.Shops.Portugal do
       country: "PT",
       # 9 pages of 177 products in December 2026.
       max_pages: 12,
-      shipping_from: nil,
+      shipping_from: Decimal.new("3.90"),
       free_shipping_from: Decimal.new("250"),
       pickup_city: "Forte da Casa",
       pickup_location: {38.8736, -9.0576}

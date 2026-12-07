@@ -220,13 +220,17 @@ defmodule TcgCheap.Sealed.ShopFeed.Masterpacks do
   end
 
   # "4,90 €", "110,90 €": the selling price in euro, the crossed-out price a
-  # reduced tile carries beside it never read.
+  # reduced tile carries beside it never read. An amount below the shared
+  # token-price minimum ("0,00 €") is no price: `ShopFeed.price/1` rejects it,
+  # so the page fails instead of the offer being dropped later.
   defp price(tile) do
     text = tile |> HtmlListing.first(".product-price-current") |> HtmlListing.text()
 
     with text when is_binary(text) <- text,
-         [_, whole, cents] <- Regex.run(@price, text) do
-      String.replace(whole, ".", "") <> "." <> cents
+         [_, whole, cents] <- Regex.run(@price, text),
+         value = String.replace(whole, ".", "") <> "." <> cents,
+         {:ok, _price} <- ShopFeed.price(Decimal.new(value)) do
+      value
     else
       _ -> nil
     end
@@ -258,6 +262,10 @@ defmodule TcgCheap.Sealed.ShopFeed.Masterpacks do
   defp class(node) do
     node |> Floki.attribute("class") |> Enum.join(" ")
   end
+
+  # A tile without its link (or with none of the attributes read) is
+  # unreadable, not a crash: `Floki.attribute/2` has no clause for nil.
+  defp attribute(nil, _name), do: nil
 
   defp attribute(node, name), do: node |> Floki.attribute(name) |> List.first()
 end
