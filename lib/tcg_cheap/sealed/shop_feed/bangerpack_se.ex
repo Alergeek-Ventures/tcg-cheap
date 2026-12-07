@@ -37,17 +37,19 @@ defmodule TcgCheap.Sealed.ShopFeed.BangerpackSe do
       it has any. The shop sells a dented tin or a box with a bent carton as
       a cheaper variant beside the new one ("Ny"), and the listing shows the
       cheapest variant's price. The offer then takes the price and the stock
-      of the variant named "Ny"; a product whose variants name no new copy is
-      left out.
+      of the variant named "Ny"; a product whose variants name no new copy
+      (a choice of colour, say) is left out, with a warning of its own.
 
-  A page that cannot be read, or that lacks either of the two, leaves its
-  offer out of the fetch, as an unknown condition is not priced. The fetch
-  fails as soon as more than a tenth of the pages have failed (one page is
-  always forgiven), when a page is rate-limited, and when the listing has more
-  in-stock offers than `#{inspect(__MODULE__)}` reads pages for; a refusal, a
-  path robots.txt disallows or a long wait the host asks for ends it like any
-  required request. A failed page is asked for again by the job's next
-  attempt.
+  A page that cannot be read, or that lacks the description or the variants
+  its product data announces, leaves its offer out of the fetch, as an unknown
+  condition is not priced. Its failure is kept by the fetch's journal (the
+  request is `optional`), so a later step of the same fetch does not ask for
+  it again. The fetch fails as soon as more than a tenth of the pages have
+  failed (one page is always forgiven), and when the listing has more in-stock
+  offers than this reader reads pages for. A refusal, a path robots.txt
+  disallows, a rate limit or a wait the host asks for ends the fetch at once,
+  so that the worker's own wait and reporting apply; the page that was
+  rate-limited stays out of the attempt that follows.
 
   The listing's script data also names the products the shop has announced
   but not released (`FORBOK`, its "kommer snart" page): every one of them is
@@ -59,6 +61,7 @@ defmodule TcgCheap.Sealed.ShopFeed.BangerpackSe do
 
   require Logger
 
+  alias TcgCheap.Bot
   alias TcgCheap.Sealed.{Matcher, Shop, ShopFeed}
 
   @path ~r|\A/[a-z0-9-]+(?:/[a-z0-9-]+){1,3}\z|
@@ -70,7 +73,9 @@ defmodule TcgCheap.Sealed.ShopFeed.BangerpackSe do
   # The shop had about 180 sealed Pokémon offers in stock in December 2026; a
   # listing with far more is not the page this reader knows.
   @max_condition_pages 400
-  @variants ~r/var qs_options = (\[.*?\]);/s
+  @variants ~r/\bqs_options\s*=\s*(\[.*?\]);/s
+  # The page's product data says whether the product is sold in variants.
+  @has_variants ~r/"hasVariants":\s*(true|false)/
   # The variant of a product that is its new, undamaged copy.
   @new_variant "ny"
 
@@ -162,6 +167,7 @@ defmodule TcgCheap.Sealed.ShopFeed.BangerpackSe do
     with :ok <- few_enough(total),
          {:ok, pages, failed} <- pages(shop, in_stock, req_options, max_failed(total)) do
       warn_unread(shop, failed, total)
+      warn_no_new_variant(shop, Enum.count(pages, &match?({_id, %{variant: :unknown}}, &1)))
       {:ok, Enum.flat_map(offers, &with_page(&1, pages))}
     end
   end
@@ -178,31 +184,48 @@ defmodule TcgCheap.Sealed.ShopFeed.BangerpackSe do
     )
   end
 
+  defp warn_no_new_variant(_shop, 0), do: :ok
+
+  defp warn_no_new_variant(shop, count) do
+    Logger.warning(
+      "sealed fetch #{shop.key}: #{count} offers whose variants name no new copy left out"
+    )
+  end
+
   defp max_failed(total), do: max(1, div(total * @max_failed_percent, 100))
 
-  # By product id, what each page says; stops at the first rate-limited page
-  # and as soon as more pages have failed than the fetch forgives.
+  # By product id, what each page says; stops at a page whose failure ends
+  # the fetch and as soon as more pages have failed than the fetch forgives.
   defp pages(shop, offers, req_options, max_failed) do
     Enum.reduce_while(offers, {:ok, %{}, 0}, fn offer, {:ok, pages, failed} ->
       case page(shop, offer, req_options) do
         {:ok, page} ->
           {:cont, {:ok, Map.put(pages, offer.shop_product_id, page), failed}}
 
-        {:error, {:http_status, 429} = reason} ->
-          {:halt, {:error, reason}}
-
-        {:error, _reason} when failed >= max_failed ->
-          {:halt, {:error, {:condition_pages_failed, failed + 1, length(offers)}}}
-
-        {:error, _reason} ->
-          {:cont, {:ok, pages, failed + 1}}
+        {:error, reason} ->
+          unread(reason, pages, failed, max_failed, length(offers))
       end
     end)
   end
 
+  defp unread(reason, pages, failed, max_failed, total) do
+    cond do
+      ends_fetch?(reason) -> {:halt, {:error, reason}}
+      failed >= max_failed -> {:halt, {:error, {:condition_pages_failed, failed + 1, total}}}
+      true -> {:cont, {:ok, pages, failed + 1}}
+    end
+  end
+
+  # A refused or rate-limited page ends the fetch so that the worker's own
+  # wait applies; any other unreadable page is one offer left out.
+  defp ends_fetch?({:http_status, 429}), do: true
+  defp ends_fetch?(reason), do: Bot.final?(reason) or not is_nil(Bot.wait_seconds(reason))
+
   defp with_page(%{in_stock: true} = offer, pages) do
     case Map.get(pages, offer.shop_product_id) do
       %{mark: :excluded} -> []
+      # Its variants name no new copy.
+      %{variant: :unknown} -> []
       %{mark: mark, variant: variant} -> [offer |> sold_as(variant) |> marked(mark)]
       # Its page could not be read.
       nil -> []
@@ -221,11 +244,11 @@ defmodule TcgCheap.Sealed.ShopFeed.BangerpackSe do
 
   defp marked(offer, :plain), do: offer
 
-  # A required request: a refusal, a disallowed path or a long wait ends the
-  # fetch in `ShopFeed.get/5`, and a failure is not kept by the journal, so the
-  # job's next attempt asks for the page again.
+  # An `optional` request: the journal keeps its failure, so a step that
+  # replays the fetch does not ask a failing page again and again.
   defp page(shop, offer, req_options) do
-    with {:ok, response} <- ShopFeed.get(shop, URI.parse(offer.url).path, [], req_options),
+    with {:ok, response} <-
+           ShopFeed.get(shop, URI.parse(offer.url).path, [], req_options, optional: true),
          {:ok, document} <- ShopFeed.html(response),
          {:ok, description} <- description(document, offer.url),
          {:ok, variant} <- new_variant(document) do
@@ -233,31 +256,38 @@ defmodule TcgCheap.Sealed.ShopFeed.BangerpackSe do
     end
   end
 
-  # The new copy among a product's variants: `:none` for a product without
-  # variants, whose listing price is its only one.
+  # The new copy among a product's variants: `:none` for a product its page
+  # says has no variants, whose listing price is its only one, and `:unknown`
+  # when its variants name no new copy. A page that announces variants and
+  # shows none, or says nothing about them, is unread.
   defp new_variant(document) do
     scripts = document |> Floki.find("script") |> Floki.text(js: true)
 
-    case Regex.run(@variants, scripts) do
-      nil -> {:ok, :none}
-      [_, json] -> json |> Jason.decode() |> new_among()
+    case {Regex.run(@has_variants, scripts), Regex.run(@variants, scripts)} do
+      {[_, "false"], nil} -> {:ok, :none}
+      {[_, "true"], [_, json]} -> json |> Jason.decode() |> new_among()
+      _unknown -> {:error, :no_variants}
     end
   end
 
-  defp new_among({:ok, []}), do: {:ok, :none}
-
-  defp new_among({:ok, variants}) when is_list(variants) do
-    with %{} = variant <- Enum.find(variants, &new?/1),
-         %{"price_raw" => price, "available" => available}
-         when is_integer(price) and is_boolean(available) <- variant,
-         {:ok, price} <- ShopFeed.decimal_price(Integer.to_string(price)) do
-      {:ok, %{price: price, in_stock: available}}
-    else
-      _ -> {:error, :no_new_variant}
+  defp new_among({:ok, [_ | _] = variants}) do
+    case Enum.find(variants, &new?/1) do
+      nil -> {:ok, :unknown}
+      variant -> sold(variant)
     end
   end
 
   defp new_among(_malformed), do: {:error, :malformed_variants}
+
+  defp sold(%{"price_raw" => price, "available" => available})
+       when is_boolean(available) and (is_integer(price) or is_binary(price)) do
+    case ShopFeed.decimal_price(to_string(price)) do
+      {:ok, price} -> {:ok, %{price: price, in_stock: available}}
+      :error -> {:error, :malformed_variants}
+    end
+  end
+
+  defp sold(_variant), do: {:error, :malformed_variants}
 
   defp new?(%{"title" => title}) when is_binary(title),
     do: Matcher.normalize(title) == @new_variant
