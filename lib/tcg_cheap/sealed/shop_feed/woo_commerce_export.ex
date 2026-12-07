@@ -12,7 +12,10 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerceExport do
   (`TcgCheap.Sealed.Matcher.sealed_title?/1`), so the single cards and
   accessories the shop also files there are not read. A product whose permalink
   slug holds one of the shop's `excluded_title_phrases` is left out as well,
-  as the Store API reader leaves it out.
+  as the Store API reader leaves it out, and so is one whose `description`
+  holds one of its `excluded_description_phrases`; a description holding one of
+  its `preorder_description_phrases` makes the product a pre-order, not in
+  stock (`TcgCheap.Sealed.ShopFeed.description_mark/2`).
 
   A `variation` row belongs to its `variable` parent and is never an offer of
   its own. A variable product is read only when all its variations cost the same
@@ -210,7 +213,9 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerceExport do
          true <- not ShopFeed.excluded_slug?(shop, uri.path) || :ignore,
          {:ok, price} <- price(shop, product),
          true <- uniform_variants?(variants, type, product, price) || :ignore,
-         {:ok, offer} <- offer(shop, product, uri, title, price) do
+         mark = ShopFeed.description_mark(shop, product["description"]),
+         true <- mark != :excluded || :ignore,
+         {:ok, offer} <- offer(shop, product, uri, title, price, mark) do
       {:ok, [offer]}
     else
       :ignore -> :ignore
@@ -257,10 +262,10 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerceExport do
     end
   end
 
-  defp offer(shop, product, uri, title, price) do
+  defp offer(shop, product, uri, title, price, mark) do
     with {:ok, id} <- product_id(product["id"]),
          {:ok, in_stock} <- stock(product) do
-      preorder = preorder?(product, title)
+      preorder = preorder?(product, title, mark)
 
       {:ok,
        %{
@@ -298,8 +303,9 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerceExport do
 
   defp stock(_product), do: :error
 
-  defp preorder?(product, title) do
-    Matcher.preorder_title?(title) or preorder_category?(product["categories"])
+  defp preorder?(product, title, mark) do
+    Matcher.preorder_title?(title) or preorder_category?(product["categories"]) or
+      mark == :preorder
   end
 
   # Shops file a pre-order under a category named for it while the product is

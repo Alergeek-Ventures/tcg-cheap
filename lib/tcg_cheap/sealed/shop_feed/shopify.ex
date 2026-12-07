@@ -17,7 +17,11 @@ defmodule TcgCheap.Sealed.ShopFeed.Shopify do
   `excluded_phrases` is in its title, handle or description, none of its
   `excluded_title_phrases` is in its title or handle and, when the whole shop is
   read, its title or vendor also says Pokémon (`mixed_listing: false`
-  declares a shop that sells only Pokémon, so nothing has to say it). Product
+  declares a shop that sells only Pokémon, so nothing has to say it). A
+  description that holds one of the shop's `excluded_description_phrases` (a
+  damaged copy) drops the product, as an excluded title does, and one that
+  holds a `preorder_description_phrases` phrase makes it a pre-order, not in
+  stock (`TcgCheap.Sealed.ShopFeed.description_mark/2`). Product
   URLs are built from the validated handle; images (the variant's own, else
   the product's) may come from the shop's host or Shopify's CDN; EANs come
   from variant SKUs. See `TcgCheap.Sealed.ShopFeed` for the shared limits.
@@ -207,6 +211,8 @@ defmodule TcgCheap.Sealed.ShopFeed.Shopify do
   defp normalize(shop, {kind, %{"variants" => [_ | _] = variants} = product}, prices) do
     with {:ok, title} <- ShopFeed.title(product["title"]),
          true <- (kind == :single or sealed?(shop, product, title)) || :ignore,
+         mark = description_mark(shop, kind, product),
+         true <- mark != :excluded || :ignore,
          {:ok, handle} <- handle(product["handle"]) do
       product_offer = %{
         kind: kind,
@@ -214,7 +220,8 @@ defmodule TcgCheap.Sealed.ShopFeed.Shopify do
         url: "https://#{shop.host}/products/#{handle}",
         image_url: image_url(shop, product["images"]),
         image_hosts: image_hosts(shop),
-        single?: match?([_], variants)
+        single?: match?([_], variants),
+        preorder?: mark == :preorder
       }
 
       offers = Enum.map(variants, &variant_offer(product_offer, &1, prices))
@@ -229,6 +236,15 @@ defmodule TcgCheap.Sealed.ShopFeed.Shopify do
   end
 
   defp normalize(_shop, _product, _prices), do: :invalid
+
+  # A description can state what the title does not: a damaged copy
+  # (`excluded_description_phrases`) or a pre-order
+  # (`preorder_description_phrases`). A single's condition is the shop's own
+  # business, so only sealed products are read for it.
+  defp description_mark(_shop, :single, _product), do: :plain
+
+  defp description_mark(shop, :sealed, product),
+    do: ShopFeed.description_mark(shop, product["body_html"])
 
   defp with_kind(offer, :sealed), do: offer
 
@@ -303,7 +319,8 @@ defmodule TcgCheap.Sealed.ShopFeed.Shopify do
          ean: Ean.normalize(variant["sku"]),
          price: price,
          market_prices: variant_market_prices(Map.get(prices, id, %{}), product.kind),
-         in_stock: available
+         in_stock: available and not product.preorder?,
+         preorder: product.preorder?
        }}
     end
   end
