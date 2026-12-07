@@ -125,7 +125,10 @@ defmodule TcgCheap.Sealed.AgentTools do
       lowest in-stock prices of the other shops of its country (in PLN without delivery, at least
       3 other shops), or, when fewer shops have it, under #{@held_below_trend_percent}% of the
       product's Cardmarket trend in PLN without delivery; `reference_source` says which one
-      (`shops` or `cardmarket`, null when neither could judge the offer). Such
+      (`shops` or `cardmarket`, null when neither could judge the offer). The trend can only
+      hold an offer: a held one is shown again only when its country's shops judge it
+      plausible, so an offer listed here with `cardmarket` waits for an administrator or for
+      more shops of its country to sell it. Such
       an offer is usually another edition (Chinese, Japanese, Korean) or another product, which
       the shop's photo (`image_url`) and page often show when the title does not. Each has its
       `held_product`. Check the page and photo, then assign_offer when it is that product (the
