@@ -20,11 +20,17 @@ defmodule TcgCheap.Sealed.Plausibility do
       only an offer under 15% of it is held. A trend that is missing, zero or
       older than two weeks cannot judge: the nightly import has not refreshed
       it, and a stale European price says nothing about a shop's price today.
+      The trend can only hold: it never shows a held offer again. A country
+      whose shops fall below 3 and rise again would otherwise release an offer
+      held at 50% of their median (usually far more than 15% of the European
+      trend) and hold it again day after day, its price entering the history
+      on the shown days.
 
   Without either reference an offer cannot be judged and keeps its state: a
-  held offer stays held, a shown one stays shown. Manual assignments are never
-  judged, but count in the country reference like every other offer, held ones
-  included.
+  held offer stays held, a shown one stays shown. Only the country reference
+  shows a held offer again; an administrator can always assign or exclude it.
+  Manual assignments are never judged, but count in the country reference like
+  every other offer, held ones included.
   """
 
   alias TcgCheap.Sealed.{Market, PriceGuide, Shops}
@@ -83,6 +89,12 @@ defmodule TcgCheap.Sealed.Plausibility do
         reference =
           reference(lowest, Map.get(products, product), product, offer.shop, today, rate),
         reference != nil,
+        # The trend only holds: an offer already held keeps its state until its
+        # country's shops find it plausible (or an administrator acts). Were
+        # the trend allowed to release it, an offer under 50% of the shops'
+        # median but above 15% of the European trend would toggle in and out of
+        # the prices whenever its country crosses 3 other shops.
+        not (reference.source == :cardmarket and offer.held_product_id != nil),
         into: %{} do
       {offer.id, verdict(offer.price, reference)}
     end
@@ -93,7 +105,7 @@ defmodule TcgCheap.Sealed.Plausibility do
   source: the other shops' median (`:shops`), or the product's Cardmarket
   trend converted to PLN (`:cardmarket`) when the country has fewer than 3
   other shops with it. `nil` when neither can judge. `offers` are every
-  current offer.
+  current offer. A held offer is not judged against the trend (`judge/4`).
   """
   @spec reference([offer()], product(), String.t(), Date.t(), rate()) :: basis() | nil
   def reference(offers, product, shop, %Date{} = today, rate),
