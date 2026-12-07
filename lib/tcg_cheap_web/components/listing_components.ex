@@ -100,6 +100,43 @@ defmodule TcgCheapWeb.ListingComponents do
   def placeholder_shape(:booster_box), do: ["M10 16h44v24H10z", "M10 16l6-8h44l-6 8M54 40l6-8V8"]
   def placeholder_shape(_kind), do: ["M8 10h48v30H8z", "M8 18h48M24 10v8M40 10v8"]
 
+  @doc """
+  How a card list splits its results, as its counter reads them: the cards
+  shops have in stock and those no shop has. A search whose every card lacks
+  a shop leads with the cards no shop has (`stock: :out`); its `out_count` is
+  then 0 and `main_count` is the leading group's total.
+  """
+  @spec card_groups(non_neg_integer(), non_neg_integer()) :: %{
+          total: non_neg_integer(),
+          stock: :in | :out,
+          count: non_neg_integer(),
+          main_count: non_neg_integer(),
+          out_count: non_neg_integer()
+        }
+  def card_groups(in_stock_count, out_count) do
+    only_out? = in_stock_count == 0 and out_count > 0
+
+    %{
+      total: in_stock_count + out_count,
+      stock: if(only_out?, do: :out, else: :in),
+      count: in_stock_count,
+      main_count: if(only_out?, do: out_count, else: in_stock_count),
+      out_count: if(only_out?, do: 0, else: out_count)
+    }
+  end
+
+  @doc """
+  A card list's counter: the cards shops have in stock, with or without a
+  search (0 when no card is), or the plain zero of an empty result.
+  """
+  def card_count_label(0, _stock, _main), do: Format.cards(0)
+
+  def card_count_label(_total, :in, in_stock),
+    do: gettext("%{cards} w sklepach", cards: Format.cards(in_stock))
+
+  def card_count_label(_total, :out, _out_of_stock),
+    do: gettext("%{cards} w sklepach", cards: Format.cards(0))
+
   @doc "A card's row in a list: image, name, number and set, cheapest shop, verdict and price."
   attr :id, :string, required: true
   attr :row, :map, required: true

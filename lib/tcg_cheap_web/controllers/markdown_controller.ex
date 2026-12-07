@@ -20,6 +20,7 @@ defmodule TcgCheapWeb.MarkdownController do
     SetPage
   }
 
+  alias TcgCheapWeb.BrowseLive.Filters
   alias TcgCheapWeb.{CardRecords, PageMarkdown, Paths, Region, SEO}
 
   # The home page: today's deals are Polish shops' and chains'.
@@ -30,14 +31,33 @@ defmodule TcgCheapWeb.MarkdownController do
     send_markdown(conn, seo, PageMarkdown.home(seo, deals, Date.utc_today()))
   end
 
-  # The products list's first page: English editions, as the HTML opens with.
-  def products(conn, _params) do
-    now = DateTime.utc_now()
-    market = conn.assigns.region.market
-    {summaries, _more?, _count} = ProductList.browse(list_filters(nil, :en), 0, now, market)
-    seo = SEO.Products.metadata(%{})
+  # The products list's first page, filtered as the HTML one is: a search, a
+  # kind and an edition, English editions by default. A chosen expansion is
+  # its set page, as it is there.
+  def products(conn, params) do
+    case expansion_param(params) do
+      nil ->
+        now = DateTime.utc_now()
+        market = conn.assigns.region.market
+        filters = list_filters(params, nil)
+        {summaries, more?, count} = ProductList.browse(filters, 0, now, market)
+        seo = SEO.Products.metadata(params)
 
-    send_markdown(conn, seo, PageMarkdown.products(seo, summaries, DateTime.to_date(now)))
+        send_markdown(
+          conn,
+          seo,
+          PageMarkdown.products(seo, summaries, DateTime.to_date(now),
+            count: count,
+            more?: more?
+          )
+        )
+
+      expansion ->
+        case Map.get(Expansions.names([expansion]), expansion) do
+          name when is_binary(name) -> moved(conn, SEO.Expansion.path(expansion, name))
+          _unknown -> not_found(conn)
+        end
+    end
   end
 
   # The card list, as the HTML opens it: a search's cards, the chosen
@@ -47,8 +67,8 @@ defmodule TcgCheapWeb.MarkdownController do
     query = query_param(params)
     expansion = expansion_param(params)
 
-    {cards, _more?, count} = cards_on_list(query, expansion, region)
-    {out_cards, _out_more?, out_count} = cards_off_list(query, expansion, region)
+    {cards, more?, count} = cards_on_list(query, expansion, region)
+    {out_cards, out_more?, out_count} = cards_off_list(query, expansion, region)
 
     market = if Region.singles?(region), do: Cards.SinglesBanner.market(region.market)
     seo = SEO.Cards.metadata(%{}, market)
@@ -57,10 +77,12 @@ defmodule TcgCheapWeb.MarkdownController do
       conn,
       seo,
       PageMarkdown.cards(seo, cards, Date.utc_today(),
-        query: query,
         count: count,
+        more?: more?,
         out_cards: out_cards,
-        out_count: out_count
+        out_count: out_count,
+        out_more?: out_more?,
+        set?: not is_nil(expansion)
       )
     )
   end
@@ -150,7 +172,7 @@ defmodule TcgCheapWeb.MarkdownController do
         set_page = %{set_page | set: search_set(set_page.set, id, query)}
 
         {summaries, _more?, count} =
-          ProductList.browse(list_filters(id, nil, query), 0, now, market)
+          ProductList.browse(list_filters(%{"q" => query}, id), 0, now, market)
 
         send_markdown(
           conn,
@@ -187,8 +209,14 @@ defmodule TcgCheapWeb.MarkdownController do
   defp search_set(set, _id, ""), do: set
   defp search_set(set, id, query), do: SetPage.search(set, id, query)
 
-  defp list_filters(expansion, edition, query \\ ""),
-    do: %{query: query, kind: nil, edition: edition, expansion: expansion}
+  defp list_filters(params, expansion) do
+    %{
+      query: query_param(params),
+      kind: Filters.kind_param(params["rodzaj"]),
+      edition: Filters.edition_param(params["wersja"], expansion),
+      expansion: expansion
+    }
+  end
 
   defp send_markdown(conn, seo, body) do
     conn

@@ -19,6 +19,11 @@ defmodule TcgCheapWeb.BrowseLive.Filters do
   def edition_param(param, expansion),
     do: Map.get(@edition_params, param, default_edition(expansion))
 
+  @kind_params Map.new(Kinds.choices(), &{Atom.to_string(&1), &1})
+
+  @doc "The `rodzaj` param as a kind filter: a shelf or an exact kind."
+  def kind_param(param), do: Map.get(@kind_params, param)
+
   # Most buyers want English products; an expansion has its own language, so
   # a link to one (e.g. a Japanese set) shows it whatever the edition.
   @doc "The edition a list shows unless another is chosen."
