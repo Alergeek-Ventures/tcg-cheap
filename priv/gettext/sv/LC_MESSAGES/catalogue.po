@@ -1920,5 +1920,41 @@ msgid "losowa karta z dodatku Lost Thunder"
 msgstr "slumpat kort från Lost Thunder"
 
 #. contents item
+msgid "losowa karta z dodatku Ancient Origins"
+msgstr "slumpat kort från Ancient Origins"
+
+#. contents item
+msgid "losowa karta z dodatku Celestial Storm"
+msgstr "slumpat kort från Celestial Storm"
+
+#. contents item
+msgid "losowa karta z dodatku Detective Pikachu"
+msgstr "slumpat kort från Detective Pikachu"
+
+#. contents item
+msgid "losowa karta z dodatku Generations"
+msgstr "slumpat kort från Generations"
+
+#. contents item
+msgid "losowa karta z dodatku Guardians Rising"
+msgstr "slumpat kort från Guardians Rising"
+
+#. contents item
+msgid "losowa karta z dodatku Neo Destiny"
+msgstr "slumpat kort från Neo Destiny"
+
+#. contents item
+msgid "losowa karta z dodatku Roaring Skies"
+msgstr "slumpat kort från Roaring Skies"
+
+#. contents item
+msgid "losowa karta z dodatku Team Rocket"
+msgstr "slumpat kort från Team Rocket"
+
+#. contents item
+msgid "60 kart (1 z 100 wersji)"
+msgstr "60 kort (1 av 100 versioner)"
+
+#. contents item
 msgid "losowa karta z dodatku Sword & Shield"
 msgstr "slumpat kort från Sword & Shield"

@@ -1920,5 +1920,41 @@ msgid "losowa karta z dodatku Lost Thunder"
 msgstr "náhodná karta ze setu Lost Thunder"
 
 #. contents item
+msgid "losowa karta z dodatku Ancient Origins"
+msgstr "náhodná karta ze setu Ancient Origins"
+
+#. contents item
+msgid "losowa karta z dodatku Celestial Storm"
+msgstr "náhodná karta ze setu Celestial Storm"
+
+#. contents item
+msgid "losowa karta z dodatku Detective Pikachu"
+msgstr "náhodná karta ze setu Detective Pikachu"
+
+#. contents item
+msgid "losowa karta z dodatku Generations"
+msgstr "náhodná karta ze setu Generations"
+
+#. contents item
+msgid "losowa karta z dodatku Guardians Rising"
+msgstr "náhodná karta ze setu Guardians Rising"
+
+#. contents item
+msgid "losowa karta z dodatku Neo Destiny"
+msgstr "náhodná karta ze setu Neo Destiny"
+
+#. contents item
+msgid "losowa karta z dodatku Roaring Skies"
+msgstr "náhodná karta ze setu Roaring Skies"
+
+#. contents item
+msgid "losowa karta z dodatku Team Rocket"
+msgstr "náhodná karta ze setu Team Rocket"
+
+#. contents item
+msgid "60 kart (1 z 100 wersji)"
+msgstr "60 karet (1 ze 100 verzí)"
+
+#. contents item
 msgid "losowa karta z dodatku Sword & Shield"
 msgstr "náhodná karta ze setu Sword & Shield"
