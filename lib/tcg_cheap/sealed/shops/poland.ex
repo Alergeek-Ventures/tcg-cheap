@@ -2,7 +2,8 @@ defmodule TcgCheap.Sealed.Shops.Poland do
   @moduledoc """
   Shops in Poland. Delivery prices, free-delivery thresholds and pickup
   cities were checked on the shops' own pages on 2026-10-31; Card Gallery's and
-  PokeCoffee's delivery pages on 2026-11-03, Smyk's and Empik's on 2026-11-10.
+  PokeCoffee's delivery pages on 2026-11-03, Smyk's and Empik's on 2026-11-10,
+  Best Collect's on 2026-12-08.
   Card Gallery publishes pickup in Kraków; PokeCoffee publishes no pickup or
   free threshold. Both chains also deliver to their own stores for free, which
   a single pickup city cannot show, so their delivery facts are the cheapest
@@ -122,6 +123,27 @@ defmodule TcgCheap.Sealed.Shops.Poland do
       max_pages: 3,
       shipping_from: Decimal.new("12"),
       free_shipping_from: Decimal.new("500"),
+      pickup_city: nil
+    },
+    # Best Collect (NIP 7123486311) runs its Polish shop here and
+    # bestcollect.se, the same catalogue in kronor (`sweden.ex`). Its Store
+    # API answers the Pokémon categories below on 2026-12-08 (950 products,
+    # JSON and robots.txt allowed; nginx in front). Its blisters category also
+    # files single cards named by card code ("Pokemon Manectric EX (PHF 23)"),
+    # which no sealed word in their titles matches, so the title decides the
+    # sealed ones; the shop's 10 500 singles are not read. Delivery: InPost
+    # parcel lockers from 12,99 zł, free over 200 zł
+    # ("Przy zamówieniach powyżej 200 zł – dostawa gratis!").
+    %Shop{
+      key: "bestcollect",
+      name: "Best Collect",
+      host: "bestcollect.pl",
+      source: WooCommerce,
+      category: "29,30,31,2812,2815,32",
+      product_path: @product,
+      max_pages: 12,
+      shipping_from: Decimal.new("12.99"),
+      free_shipping_from: Decimal.new("200"),
       pickup_city: nil
     },
     %Shop{

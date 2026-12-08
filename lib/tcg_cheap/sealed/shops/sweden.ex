@@ -25,6 +25,8 @@ defmodule TcgCheap.Sealed.Shops.Sweden do
     WooCommerce
   }
 
+  @product ~r|\A/product/[a-z0-9]+(?:-[a-z0-9]+)*/\z|
+
   @shops [
     # Bangerpack (White Tree AB, Helsingborg) runs two shops. bangerpack.com
     # sells abroad in euros and does not ship to Sweden (its FAQ sends Swedish
@@ -66,6 +68,37 @@ defmodule TcgCheap.Sealed.Shops.Sweden do
       country: "SE",
       max_pages: 1,
       shipping_from: Decimal.new("29"),
+      free_shipping_from: nil,
+      pickup_city: nil
+    },
+    # Best Collect's Swedish storefront of its Polish shop (`poland.ex`): the
+    # same product ids, permalinks and catalogue, prices in kronor (on
+    # 2026-12-08 exactly 2.5316 times the złoty price, so the site converts
+    # rather than prices for Sweden). Its delivery page quotes the Polish
+    # tariff only ("från 12,99 PLN", "över 200 PLN fri frakt"), so its
+    # delivery within Sweden is unknown and it is only listed there. Its
+    # translated titles name another game for 19 products and another Pokémon
+    # product for two 6-box cases ("Pokemon Evolutions Booster Box",
+    # "Pokemon Ultra Prism Booster Box"), which are dropped: read as they
+    # stand, a case would be matched to a box.
+    %Shop{
+      key: "bestcollectse",
+      name: "Best Collect",
+      host: "bestcollect.se",
+      source: WooCommerce,
+      category: "29,30,31,2812,2815,32",
+      product_path: @product,
+      excluded_title_phrases: [
+        "Yu-Gi-Oh",
+        "One Piece",
+        "Magic: The Gathering",
+        "Pokemon Evolutions Booster Box",
+        "Pokemon Ultra Prism Booster Box"
+      ],
+      currency: "SEK",
+      country: "SE",
+      max_pages: 12,
+      shipping_from: nil,
       free_shipping_from: nil,
       pickup_city: nil
     },
