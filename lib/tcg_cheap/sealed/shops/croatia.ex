@@ -9,6 +9,7 @@ defmodule TcgCheap.Sealed.Shops.Croatia do
   alias TcgCheap.Sealed.ShopFeed.WooCommerce
 
   @product ~r|\A/product/[a-z0-9]+(?:-[a-z0-9]+)*/\z|
+  @proizvod ~r|\A/proizvod/[a-z0-9]+(?:-[a-z0-9]+)*/\z|
 
   @shops [
     %Shop{
@@ -81,6 +82,24 @@ defmodule TcgCheap.Sealed.Shops.Croatia do
       currency: "EUR",
       country: "HR",
       max_pages: 3,
+      shipping_from: nil,
+      free_shipping_from: nil,
+      pickup_city: nil
+    },
+    # Its Pokémon category (Store API 34, 2026-12-08: 11 products, one in
+    # stock; the same products are filed again under 154 for its English
+    # pages). Its delivery page states no price ("obračunavaju se prilikom
+    # završetka narudžbe"), so it is unknown. Cloudflare fronts the shop.
+    %Shop{
+      key: "riplay",
+      name: "Ri-Play",
+      host: "ri-play.com",
+      source: WooCommerce,
+      category: "34",
+      product_path: @proizvod,
+      currency: "EUR",
+      country: "HR",
+      max_pages: 2,
       shipping_from: nil,
       free_shipping_from: nil,
       pickup_city: nil
