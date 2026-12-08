@@ -31,7 +31,7 @@ defmodule TcgCheapWeb.SocialImage.Answer do
     shop_top = price_top + price_height
 
     svg = [
-      verdict && badge(verdict, x, top, 72, 40, width),
+      verdict && badge(verdict, x, top, 72, stacked_badge_size(verdict, 40, width)),
       price_line(price, x, price_top),
       Text.lines(shop_lines, x, shop_top, 23, 34, :mono, :ink),
       Text.lines(note_lines, x, shop_top + shop_height + 12, 20, 30, :mono, :muted)
@@ -74,6 +74,13 @@ defmodule TcgCheapWeb.SocialImage.Answer do
         "</g>",
       ~s(<text x="#{text_x}" y="#{y + height / 2 + size * 0.36}" font-family="#{Text.display_family()}" font-weight="700" font-size="#{size}" letter-spacing="1.6" fill="#{color}">#{Text.escape(label)}</text>)
     ]
+  end
+
+  # A stacked badge hugs its label; a label wider than the column gets a
+  # smaller size instead of a wider box.
+  defp stacked_badge_size(verdict, size, width) do
+    label = verdict |> badge_label() |> String.upcase()
+    fit_label(label, size, width - (24 + round(size * 0.7) + 14) - 24)
   end
 
   defp fit_label(label, size, room),
