@@ -103,6 +103,25 @@ defmodule TcgCheap.Sealed.Shops.Croatia do
       shipping_from: nil,
       free_shipping_from: nil,
       pickup_city: nil
+    },
+    # Its Pokémon category (Store API 29, 2026-12-08: 33 products, all out of
+    # stock; the stocked tiles its category page shows belong to other games).
+    # The category also files portfolios and sticker sheets, which no catalogue
+    # product matches. DPD 3,50 €, BOX NOW 2,50 €, free over 150 € ("Besplatna
+    # dostava za kupovinu iznad 150,00 €"), pickup in its Zagreb shop.
+    %Shop{
+      key: "cartamagica",
+      name: "Carta Magica",
+      host: "cartamagica.hr",
+      source: WooCommerce,
+      category: "29",
+      product_path: @product,
+      currency: "EUR",
+      country: "HR",
+      max_pages: 2,
+      shipping_from: Decimal.new("2.50"),
+      free_shipping_from: Decimal.new("150"),
+      pickup_city: "Zagreb"
     }
   ]
 
