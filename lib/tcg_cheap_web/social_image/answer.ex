@@ -31,7 +31,7 @@ defmodule TcgCheapWeb.SocialImage.Answer do
     shop_top = price_top + price_height
 
     svg = [
-      verdict && badge(verdict, x, top, 72, 40),
+      verdict && badge(verdict, x, top, 72, 40, width),
       price_line(price, x, price_top),
       Text.lines(shop_lines, x, shop_top, 23, 34, :mono, :ink),
       Text.lines(note_lines, x, shop_top + shop_height + 12, 20, 30, :mono, :muted)

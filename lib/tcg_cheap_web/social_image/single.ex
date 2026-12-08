@@ -16,7 +16,9 @@ defmodule TcgCheapWeb.SocialImage.Single do
   @doc "A version of what the preview shows (`TcgCheap.Cards.Guide.page/4`)."
   @spec version(map()) :: String.t()
   def version(page) do
-    %{cheapest: cheapest, verdict: verdict} = answer_row(page)
+    answer = answer_row(page)
+    %{cheapest: cheapest} = answer
+    badge = VerdictComponents.single_badge(answer)
 
     price =
       if cheapest,
@@ -24,9 +26,8 @@ defmodule TcgCheapWeb.SocialImage.Single do
         else: (answer = cardmarket_answer(page)) && elem(answer, 0)
 
     SocialImage.version(
-      {page.card.name, page.card.number, page.expansion_name, page.image,
-       VerdictComponents.single_verdict_status(verdict),
-       VerdictComponents.single_verdict_label(verdict), price, page.abroad_only?}
+      {page.card.name, page.card.number, page.expansion_name, page.image, badge.status,
+       badge.label, price, page.abroad_only?}
     )
   end
 
@@ -84,14 +85,12 @@ defmodule TcgCheapWeb.SocialImage.Single do
     do: Enum.find(page.answers, & &1.cheapest) || hd(page.answers)
 
   defp answer(page, x, width) do
-    %{cheapest: cheapest, verdict: verdict} = answer_row(page)
+    row = answer_row(page)
+    %{cheapest: cheapest} = row
 
-    # The badge the card's page shows: the judged price, "Za mało sklepów"
-    # with too few shops, "Brak ceny Cardmarket" without a reference.
-    badge = %{
-      status: VerdictComponents.single_verdict_status(verdict),
-      label: VerdictComponents.single_verdict_label(verdict)
-    }
+    # The badge the card's page shows, worded by the page itself
+    # (`VerdictComponents.single_badge/1`).
+    badge = VerdictComponents.single_badge(row)
 
     {price, line} =
       case {cheapest, cardmarket_answer(page)} do
