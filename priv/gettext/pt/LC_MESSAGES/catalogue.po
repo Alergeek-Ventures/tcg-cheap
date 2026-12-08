@@ -1920,5 +1920,41 @@ msgid "losowa karta z dodatku Lost Thunder"
 msgstr "carta aleatória da expansão Lost Thunder"
 
 #. contents item
+msgid "losowa karta z dodatku Ancient Origins"
+msgstr "carta aleatória da expansão Ancient Origins"
+
+#. contents item
+msgid "losowa karta z dodatku Celestial Storm"
+msgstr "carta aleatória da expansão Celestial Storm"
+
+#. contents item
+msgid "losowa karta z dodatku Detective Pikachu"
+msgstr "carta aleatória da expansão Detective Pikachu"
+
+#. contents item
+msgid "losowa karta z dodatku Generations"
+msgstr "carta aleatória da expansão Generations"
+
+#. contents item
+msgid "losowa karta z dodatku Guardians Rising"
+msgstr "carta aleatória da expansão Guardians Rising"
+
+#. contents item
+msgid "losowa karta z dodatku Neo Destiny"
+msgstr "carta aleatória da expansão Neo Destiny"
+
+#. contents item
+msgid "losowa karta z dodatku Roaring Skies"
+msgstr "carta aleatória da expansão Roaring Skies"
+
+#. contents item
+msgid "losowa karta z dodatku Team Rocket"
+msgstr "carta aleatória da expansão Team Rocket"
+
+#. contents item
+msgid "60 kart (1 z 100 wersji)"
+msgstr "60 cartas (1 de 100 versões)"
+
+#. contents item
 msgid "losowa karta z dodatku Sword & Shield"
 msgstr "carta aleatória da expansão Sword & Shield"

@@ -1920,5 +1920,41 @@ msgid "losowa karta z dodatku Lost Thunder"
 msgstr "véletlenszerű kártya a Lost Thunder szettből"
 
 #. contents item
+msgid "losowa karta z dodatku Ancient Origins"
+msgstr "véletlenszerű kártya az Ancient Origins szettből"
+
+#. contents item
+msgid "losowa karta z dodatku Celestial Storm"
+msgstr "véletlenszerű kártya a Celestial Storm szettből"
+
+#. contents item
+msgid "losowa karta z dodatku Detective Pikachu"
+msgstr "véletlenszerű kártya a Detective Pikachu szettből"
+
+#. contents item
+msgid "losowa karta z dodatku Generations"
+msgstr "véletlenszerű kártya a Generations szettből"
+
+#. contents item
+msgid "losowa karta z dodatku Guardians Rising"
+msgstr "véletlenszerű kártya a Guardians Rising szettből"
+
+#. contents item
+msgid "losowa karta z dodatku Neo Destiny"
+msgstr "véletlenszerű kártya a Neo Destiny szettből"
+
+#. contents item
+msgid "losowa karta z dodatku Roaring Skies"
+msgstr "véletlenszerű kártya a Roaring Skies szettből"
+
+#. contents item
+msgid "losowa karta z dodatku Team Rocket"
+msgstr "véletlenszerű kártya a Team Rocket szettből"
+
+#. contents item
+msgid "60 kart (1 z 100 wersji)"
+msgstr "60 kártya (100 változat egyike)"
+
+#. contents item
 msgid "losowa karta z dodatku Sword & Shield"
 msgstr "véletlenszerű kártya a Sword & Shield szettből"
