@@ -15,7 +15,8 @@ defmodule TcgCheap.Sealed.BoosterGuide do
   cheapest against cheapest); `extra` is what the rest of the box costs on
   top, negative when the box is cheaper than its boosters. The cards it
   holds beside them (`cards`) carry their Cardmarket trend in złoty when we
-  know their Cardmarket product.
+  know their Cardmarket product. A set's Booster Box is its box of 36
+  boosters (`booster_box/1`), never an 18-booster half box or a case.
   """
 
   import Ecto.Query
@@ -150,6 +151,31 @@ defmodule TcgCheap.Sealed.BoosterGuide do
 
   def type(%{kind: :tin, name: name}), do: if(name =~ "Mini Tin", do: :mini_tin, else: :tin)
   def type(%{kind: kind}), do: kind
+
+  # A set's Booster Box holds 36 boosters; an 18-booster half box, a case or a
+  # display of bundles is another product, whatever a shop calls it.
+  @booster_box_boosters 36
+
+  @doc """
+  The Booster Boxes among `products` that hold a whole box's boosters
+  (`boosters` from their contents): never a half box, a case or a display of
+  bundles.
+  """
+  @spec booster_boxes([map()]) :: [map()]
+  def booster_boxes(products),
+    do:
+      Enum.filter(
+        products,
+        &(&1.type == :booster_box and &1.boosters == @booster_box_boosters)
+      )
+
+  @doc """
+  A set's Booster Box among `products`: its whole box, the one most shops
+  have.
+  """
+  @spec booster_box([map()]) :: map() | nil
+  def booster_box(products),
+    do: products |> booster_boxes() |> Enum.max_by(&length(&1.verdict.shop_prices), fn -> nil end)
 
   defp price(%{typical_source: :shops, typical: typical}), do: typical
   defp price(%{cheapest: %{price: price}}), do: price

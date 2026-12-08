@@ -337,8 +337,7 @@ defmodule TcgCheapWeb.BoosterPriceLive do
   # Why the price of one booster is not the first question: what the
   # biggest boxes cost today, then what to ask yourself instead.
   defp better_question(page) do
-    box =
-      page.latest && Enum.find(page.latest.products, &(&1.type == :booster_box and &1.boosters))
+    box = page.latest && BoosterGuide.booster_box(page.latest.products)
 
     special_etb =
       page.sets
@@ -874,12 +873,19 @@ defmodule TcgCheapWeb.BoosterPriceLive do
   # entries' order.
   defp shelf(boxes) do
     for type <- @shelf_types,
-        box =
-          boxes
-          |> Enum.filter(&(&1.type == type))
-          |> Enum.max_by(&length(&1.verdict.shop_prices), fn -> nil end),
+        box = pick(boxes, type),
         do: {box, %{id: entry_id(type), short: short_name(type)}}
   end
+
+  # A Booster Box is its whole 36-booster box, never a half box or a case;
+  # every other kind is the box of its kind the most shops have.
+  defp pick(boxes, :booster_box), do: BoosterGuide.booster_box(boxes)
+
+  defp pick(boxes, type),
+    do:
+      boxes
+      |> Enum.filter(&(&1.type == type))
+      |> Enum.max_by(&length(&1.verdict.shop_prices), fn -> nil end)
 
   defp entry_id(type) when type in [:booster, :sleeved_booster], do: "booster"
   defp entry_id(type) when type in [:blister, :premium_checklane], do: "blister"
@@ -916,7 +922,7 @@ defmodule TcgCheapWeb.BoosterPriceLive do
   # the newest set's that has one), its copy and today's lines and cards.
   defp entries(page) do
     by_type = page.by_type
-    example = fn type -> example(Map.get(by_type, type, [])) end
+    example = fn type -> example(kind_boxes(by_type, type)) end
 
     [
       booster(example.(:booster), example.(:sleeved_booster)),
@@ -931,6 +937,13 @@ defmodule TcgCheapWeb.BoosterPriceLive do
     ]
     |> Enum.map(&Map.put(&1, :stamp, stamp(&1.box)))
   end
+
+  # A set's Booster Box entries are only its whole box's, never a half box's
+  # or a case's; other kinds keep every box of theirs.
+  defp kind_boxes(by_type, :booster_box),
+    do: BoosterGuide.booster_boxes(Map.get(by_type, :booster_box, []))
+
+  defp kind_boxes(by_type, type), do: Map.get(by_type, type, [])
 
   # The newest set's box whose boosters we can price (newest set first), the
   # one most shops have.
