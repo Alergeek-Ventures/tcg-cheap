@@ -7,7 +7,7 @@ defmodule TcgCheapWeb.VerdictComponents do
 
   import TcgCheapWeb.OfferComponents
 
-  alias TcgCheapWeb.{Format, Region}
+  alias TcgCheapWeb.{Format, Region, RegionText}
 
   @doc """
   The verdict as a labelled badge; shape and text carry the meaning, not color
@@ -131,6 +131,27 @@ defmodule TcgCheapWeb.VerdictComponents do
 
   def single_verdict_label(verdict),
     do: verdict_label(%{status: single_verdict_status(verdict)})
+
+  @doc """
+  A card's badge, in the words its page uses: the verdict's own label while a
+  shop has it in stock; where none of the region's shops does, the region's
+  sentence for that (`TcgCheapWeb.RegionText.card_unavailable/0`); where shops
+  do not sell singles at all, the Cardmarket price alone. Both the page and its
+  link preview draw from here, so their titles cannot drift apart.
+  """
+  @spec single_badge(map()) :: %{status: atom(), label: String.t()}
+  def single_badge(%{cheapest: cheapest, verdict: verdict}) do
+    cond do
+      not Region.singles?(Region.current()) ->
+        %{status: :insufficient_data, label: gettext("Cena na Cardmarket")}
+
+      cheapest ->
+        %{status: single_verdict_status(verdict), label: single_verdict_label(verdict)}
+
+      true ->
+        %{status: single_verdict_status(verdict), label: RegionText.card_unavailable()}
+    end
+  end
 
   attr :id, :string, required: true
   attr :status, :atom, required: true

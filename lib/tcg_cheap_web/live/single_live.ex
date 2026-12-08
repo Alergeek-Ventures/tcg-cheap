@@ -51,6 +51,8 @@ defmodule TcgCheapWeb.SingleLive do
            primary: primary,
            page: page,
            shops?: shops?,
+           # The badge its preview draws too (`VerdictComponents.single_badge/1`).
+           badge: single_badge(primary),
            # A card with a shop at home, or none in stock, keeps the delivery in
            # the price it compares; the others are priced without (`Guide.for_card/2`).
            with_delivery?: !page.abroad_only?,
@@ -292,10 +294,10 @@ defmodule TcgCheapWeb.SingleLive do
                 }>{@page.expansion_name}</.link>
               </p>
             </section>
-            <.verdict_panel :if={!@shops?} id="single-verdict" status={:insufficient_data}>
+            <.verdict_panel :if={!@shops?} id="single-verdict" status={@badge.status}>
               <:header>
-                <span class="verdict-badge verdict-badge-large verdict-insufficient_data">
-                  {gettext("Cena na Cardmarket")}<.verdict_icon status={:insufficient_data} />
+                <span class={["verdict-badge", "verdict-badge-large", "verdict-#{@badge.status}"]}>
+                  {@badge.label}<.verdict_icon status={@badge.status} />
                 </span>
               </:header>
               <p :if={@primary.variant != :normal} class="guide-note">
@@ -320,20 +322,17 @@ defmodule TcgCheapWeb.SingleLive do
             <.verdict_panel
               :if={@shops?}
               id="single-verdict"
-              status={single_verdict_status(@primary.verdict)}
+              status={@badge.status}
             >
               <:header>
                 <span class={[
                   "verdict-badge",
                   "verdict-badge-large",
-                  "verdict-#{single_verdict_status(@primary.verdict)}"
+                  "verdict-#{@badge.status}"
                 ]}>
-                  {if(@primary.cheapest,
-                    do: single_verdict_label(@primary.verdict),
-                    else: RegionText.card_unavailable()
-                  )}<.verdict_icon
+                  {@badge.label}<.verdict_icon
                     :if={@primary.cheapest || @with_delivery?}
-                    status={single_verdict_status(@primary.verdict)}
+                    status={@badge.status}
                   />
                 </span>
               </:header>
