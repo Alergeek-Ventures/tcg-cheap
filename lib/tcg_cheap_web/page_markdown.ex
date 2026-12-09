@@ -24,6 +24,8 @@ defmodule TcgCheapWeb.PageMarkdown do
     VerdictComponents
   }
 
+  alias TcgCheapWeb.BrowseLive.Banners
+
   @doc "The markdown version's URL of a page's canonical URL."
   @spec url_for(String.t()) :: String.t()
   def url_for(canonical) do
@@ -113,11 +115,15 @@ defmodule TcgCheapWeb.PageMarkdown do
         )
   end
 
-  @doc "The products list's first page: how a price is rated, then the products."
+  @doc """
+  The products list's first page: how a price is rated, then the products, with
+  a search's products in the editions the chosen language leaves out.
+  """
   def products(seo, summaries, today, opts \\ []) do
     count = Keyword.get(opts, :count, length(summaries))
     more? = Keyword.get(opts, :more?, false)
     edition = Keyword.get(opts, :edition, :en)
+    other_editions = Keyword.get(opts, :other_editions)
 
     page(seo, today, [
       section(gettext("Jak oceniamy cenę"), list(method())),
@@ -125,6 +131,7 @@ defmodule TcgCheapWeb.PageMarkdown do
         gettext("Produkty"),
         [
           Format.products(count),
+          other_editions && other_editions_line(other_editions),
           products_intro(edition),
           products_table(summaries),
           cut_note(more?, length(summaries), count)
@@ -132,6 +139,11 @@ defmodule TcgCheapWeb.PageMarkdown do
       )
     ])
   end
+
+  # A search's products in the editions the chosen language leaves out, with
+  # the page's link to the list that shows them.
+  defp other_editions_line({count, path}),
+    do: Format.other_edition_products(count) <> " – " <> link(gettext("pokaż"), url_for(path))
 
   # The list's own sentence names English editions; any other edition is named
   # by the page's label for it, and all editions by the page's word for all.
@@ -160,7 +172,9 @@ defmodule TcgCheapWeb.PageMarkdown do
   own heading the cards no shop has. `search` holds the totals `:count` of the
   cards in shops and `:out_count` of the cards no shop has, the first
   `:out_cards`, and whether either group continues (`:more?`, `:out_more?`);
-  `:set?` for a chosen expansion's list, whose page states the delivery itself.
+  `:set?` for a chosen expansion's list, whose page states the delivery itself,
+  `:set_banner` for its banner, and `:filtered?` when a search or a chosen
+  expansion narrows the list.
   """
   def cards(seo, cards, today, search \\ []) do
     groups =
@@ -171,7 +185,38 @@ defmodule TcgCheapWeb.PageMarkdown do
 
     out_cards = Keyword.get(search, :out_cards, [])
     set? = Keyword.get(search, :set?, false)
-    page(seo, today, cards_groups(cards, out_cards, groups, search, set?))
+    banner = set_banner(Keyword.get(search, :set_banner))
+    seo = filtered_description(seo, groups, Keyword.get(search, :filtered?, false))
+
+    page(seo, today, [banner | cards_groups(cards, out_cards, groups, search, set?)])
+  end
+
+  # A filtered list opens with its own count, as the page's description and
+  # results headline state it, never with the whole site's.
+  defp filtered_description(seo, _groups, false), do: seo
+
+  defp filtered_description(seo, groups, true),
+    do: %{seo | description: SEO.Cards.filtered_description(groups.count)}
+
+  # The chosen set's banner above its card list, as the page states it: the
+  # set's name over its figures, then the line on delivery.
+  defp set_banner(nil), do: nil
+
+  defp set_banner({name, singles, top}) do
+    %{bare?: bare?, delivery_tile: tile, foot: foot} = Banners.singles_banner(singles)
+
+    facts =
+      [
+        "#{Format.number(singles.in_stock)} #{Banners.cards_in_stock_label(singles)}",
+        singles.set_price &&
+          "#{Format.about(singles.set_price)} #{Banners.set_price_label(bare?)}",
+        top && "#{Format.price(top.price)} #{Banners.top_card_label(top)}",
+        tile && "#{elem(tile, 0)} #{elem(tile, 1)}",
+        singles.cheaper > 0 && "#{Format.number(singles.cheaper)} #{Banners.cheaper_label()}"
+      ]
+      |> Enum.reject(&(&1 in [nil, false]))
+
+    section(name, [list(facts), foot])
   end
 
   # A search whose every card lacks a shop leads with that group: the counter

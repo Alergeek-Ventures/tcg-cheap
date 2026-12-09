@@ -218,18 +218,6 @@ defmodule TcgCheapWeb.BrowseLive do
 
   defp card_matches(_filters, _region), do: 0
 
-  # A search's products in the editions the language filter leaves out. The
-  # facet counts are the same search with the edition filter dropped: no
-  # second read of the list.
-  defp other_edition_count(%{query: query, edition: chosen}, facets)
-       when query != "" and not is_nil(chosen) do
-    for {edition, count} <- facets.editions, edition != chosen, reduce: 0 do
-      sum -> sum + count
-    end
-  end
-
-  defp other_edition_count(_filters, _facets), do: 0
-
   # Without a search or an expansion, every visitor of the region sees the same list.
   defp card_list(%{query: "", expansion: nil}, market), do: Cards.Guide.discovery(market)
 
@@ -308,7 +296,7 @@ defmodule TcgCheapWeb.BrowseLive do
     |> assign(:set_cards, nil)
     |> assign(:set_card_count, nil)
     |> assign(:result_count, count)
-    |> assign(:other_edition_count, other_edition_count(filters, facets))
+    |> assign(:other_edition_count, ProductFacets.other_edition_count(filters, facets.editions))
     |> assign(
       :card_matches,
       if(count == 0, do: card_matches(filters, socket.assigns.region), else: 0)

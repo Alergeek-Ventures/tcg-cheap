@@ -15,13 +15,14 @@ defmodule TcgCheapWeb.MarkdownController do
     Catalogue,
     Deals,
     Expansions,
+    ProductFacets,
     ProductList,
     ProductPage,
     SetPage
   }
 
   alias TcgCheapWeb.BrowseLive.Filters
-  alias TcgCheapWeb.{CardRecords, PageMarkdown, Paths, Region, SEO}
+  alias TcgCheapWeb.{CardRecords, PageMarkdown, Paths, Region, SEO, SetCanonical}
 
   # The home page: today's deals are Polish shops' and chains'.
   def home(conn, _params) do
@@ -41,6 +42,7 @@ defmodule TcgCheapWeb.MarkdownController do
         market = conn.assigns.region.market
         filters = list_filters(params, nil)
         {summaries, more?, count} = ProductList.browse(filters, 0, now, market)
+        other_editions = other_editions(filters)
         seo = SEO.Products.metadata(params)
 
         send_markdown(
@@ -49,24 +51,47 @@ defmodule TcgCheapWeb.MarkdownController do
           PageMarkdown.products(seo, summaries, DateTime.to_date(now),
             count: count,
             more?: more?,
-            edition: filters.edition
+            edition: filters.edition,
+            other_editions: other_editions
           )
         )
 
       expansion ->
         case Map.get(Expansions.names([expansion]), expansion) do
           name when is_binary(name) ->
-            path =
-              params
-              |> list_filters(expansion)
-              |> Map.merge(%{mode: :products, expansion_name: name})
-              |> Filters.list_path([])
-
-            moved(conn, path)
+            moved(conn, set_path(conn, expansion, name))
 
           _unknown ->
             not_found(conn)
         end
+    end
+  end
+
+  # A search's products in the editions the chosen language leaves out, with
+  # the path of the list that shows them.
+  defp other_editions(%{query: ""}), do: nil
+
+  defp other_editions(filters) do
+    %{editions: editions} = ProductFacets.read(filters)
+    count = ProductFacets.other_edition_count(filters, editions)
+
+    if count > 0,
+      do: {count, Filters.list_path(Map.put(filters, :mode, :products), edition: nil)}
+  end
+
+  # As the HTML redirect (`TcgCheapWeb.SetCanonical`): the set page's path
+  # with every other query parameter kept as it came – `wersja` too. Nested
+  # parameters cannot be carried over and are dropped, as there.
+  defp set_path(conn, expansion, name) do
+    params = for {key, value} <- conn.query_params, is_binary(value), into: %{}, do: {key, value}
+
+    case SetCanonical.resolve(conn.path_params, params) do
+      {:ok, path, kept} ->
+        query = URI.encode_query(kept)
+        if(query == "", do: path, else: path <> "?" <> query)
+
+      :error ->
+        SEO.Expansion.path(expansion, name)
     end
   end
 
@@ -92,9 +117,26 @@ defmodule TcgCheapWeb.MarkdownController do
         out_cards: out_cards,
         out_count: out_count,
         out_more?: out_more?,
-        set?: set_page?(expansion)
+        set?: set_page?(expansion),
+        set_banner: set_banner(expansion, region),
+        filtered?: query != "" or expansion != nil
       )
     )
+  end
+
+  # The chosen set's banner above its card list: its figures and the line on
+  # delivery, from the same set page the HTML list reads.
+  defp set_banner(nil, _region), do: nil
+
+  defp set_banner(expansion, region) do
+    with name when is_binary(name) <- Map.get(Expansions.names([expansion]), expansion),
+         true <- Region.singles?(region),
+         %{set: %{singles: %{} = singles, top_cards: top_cards}} <-
+           SetPage.read(expansion, name, DateTime.utc_now(), region.market) do
+      {name, singles, List.first(top_cards)}
+    else
+      _no_banner -> nil
+    end
   end
 
   # The HTML list states the delivery itself only on an expansion's set page:
