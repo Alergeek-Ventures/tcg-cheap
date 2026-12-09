@@ -108,14 +108,16 @@ defmodule TcgCheap.Sealed.Shops.Croatia do
     # stock; the stocked tiles its category page shows belong to other games).
     # The category also files portfolios and sticker sheets, which no catalogue
     # product matches. DPD 3,50 €, BOX NOW 2,50 €, free over 150 € ("Besplatna
-    # dostava za kupovinu iznad 150,00 €"), pickup in its Zagreb shop.
+    # dostava za kupovinu iznad 150,00 €"), pickup in its Zagreb shop. Its
+    # Store API answers product links under /product/ or /proizvod/ (both
+    # were seen within a day), so either is accepted.
     %Shop{
       key: "cartamagica",
       name: "Carta Magica",
       host: "cartamagica.hr",
       source: WooCommerce,
       category: "29",
-      product_path: @product,
+      product_path: ~r{\A/(?:product|proizvod)/[a-z0-9]+(?:-[a-z0-9]+)*/\z},
       currency: "EUR",
       country: "HR",
       max_pages: 2,
