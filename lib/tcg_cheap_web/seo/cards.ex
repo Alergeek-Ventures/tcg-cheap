@@ -45,20 +45,25 @@ defmodule TcgCheapWeb.SEO.Cards do
   end
 
   @doc """
-  A filtered list's own description: its cards in stock, never the whole
-  site's, with the list's standing sentence.
+  A filtered list's description: its cards in stock, never the whole site's,
+  with the list's standing sentence. Only a region with singles shops states
+  such a count (see `TcgCheapWeb.PageMarkdown`); the others keep the page's
+  own Cardmarket sentence.
   """
   @spec filtered_description(non_neg_integer()) :: String.t()
-  def filtered_description(in_stock),
-    do: SEO.fit_description(answer(%{in_stock: in_stock, cheaper: 0}))
+  def filtered_description(in_stock), do: SEO.fit_description(in_stock_answer(in_stock))
 
   defp answer(nil),
     do: [RegionText.cards_answer()]
 
-  defp answer(market) do
+  defp answer(market), do: in_stock_answer(market.in_stock, market.cheaper)
+
+  # The page's count of the cards in stock, the share undercutting Cardmarket
+  # when it has one, and what the list prices each card with.
+  defp in_stock_answer(in_stock, cheaper \\ 0) do
     [
-      RegionText.cards_in_stock(Format.cards(market.in_stock)),
-      market.cheaper > 0 && cheaper_than_cardmarket(market.cheaper),
+      RegionText.cards_in_stock(Format.cards(in_stock)),
+      cheaper > 0 && cheaper_than_cardmarket(cheaper),
       gettext("Najniższa cena i ocena każdej karty.")
     ]
     |> Enum.filter(&is_binary/1)

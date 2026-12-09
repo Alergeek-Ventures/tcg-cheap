@@ -59,7 +59,7 @@ defmodule TcgCheapWeb.MarkdownController do
       expansion ->
         case Map.get(Expansions.names([expansion]), expansion) do
           name when is_binary(name) ->
-            moved(conn, set_path(conn, expansion, name))
+            moved(conn, canonical_path(conn, expansion, name))
 
           _unknown ->
             not_found(conn)
@@ -68,8 +68,10 @@ defmodule TcgCheapWeb.MarkdownController do
   end
 
   # A search's products in the editions the chosen language leaves out, with
-  # the path of the list that shows them.
+  # the path of the list that shows them. With every edition chosen there is
+  # nothing to add, and no facet read.
   defp other_editions(%{query: ""}), do: nil
+  defp other_editions(%{edition: nil}), do: nil
 
   defp other_editions(filters) do
     %{editions: editions} = ProductFacets.read(filters)
@@ -79,10 +81,13 @@ defmodule TcgCheapWeb.MarkdownController do
       do: {count, Filters.list_path(Map.put(filters, :mode, :products), edition: nil)}
   end
 
-  # As the HTML redirect (`TcgCheapWeb.SetCanonical`): the set page's path
-  # with every other query parameter kept as it came – `wersja` too. Nested
-  # parameters cannot be carried over and are dropped, as there.
-  defp set_path(conn, expansion, name) do
+  # The current path of the list or set page this request belongs at, with the
+  # query parameters as they came – `wersja` too. With `widok=karty` that path
+  # is the card list, not the set page. A nested parameter has no place in a
+  # redirect target, so it is left out and the other top-level parameters stay;
+  # the HTML plug answers such a request with no redirect instead, and its
+  # LiveView then patches to the list's own filters.
+  defp canonical_path(conn, expansion, name) do
     params = for {key, value} <- conn.query_params, is_binary(value), into: %{}, do: {key, value}
 
     case SetCanonical.resolve(conn.path_params, params) do
@@ -101,6 +106,7 @@ defmodule TcgCheapWeb.MarkdownController do
     region = conn.assigns.region
     query = query_param(params)
     expansion = expansion_param(params)
+    name = expansion && Map.get(Expansions.names([expansion]), expansion)
 
     {cards, more?, count} = cards_on_list(query, expansion, region)
     {out_cards, out_more?, out_count} = cards_off_list(query, expansion, region)
@@ -117,20 +123,19 @@ defmodule TcgCheapWeb.MarkdownController do
         out_cards: out_cards,
         out_count: out_count,
         out_more?: out_more?,
-        set?: set_page?(expansion),
-        set_banner: set_banner(expansion, region),
+        set?: is_binary(name),
+        set_banner: set_banner(name, expansion, region),
         filtered?: query != "" or expansion != nil
       )
     )
   end
 
-  # The chosen set's banner above its card list: its figures and the line on
-  # delivery, from the same set page the HTML list reads.
-  defp set_banner(nil, _region), do: nil
+  # The chosen set's banner above its card list: its figures, the line on
+  # delivery and its best deal, from the same set page the HTML list reads.
+  defp set_banner(nil, _expansion, _region), do: nil
 
-  defp set_banner(expansion, region) do
-    with name when is_binary(name) <- Map.get(Expansions.names([expansion]), expansion),
-         true <- Region.singles?(region),
+  defp set_banner(name, expansion, region) when is_binary(name) do
+    with true <- Region.singles?(region),
          %{set: %{singles: %{} = singles, top_cards: top_cards}} <-
            SetPage.read(expansion, name, DateTime.utc_now(), region.market) do
       {name, singles, List.first(top_cards)}
@@ -138,11 +143,6 @@ defmodule TcgCheapWeb.MarkdownController do
       _no_banner -> nil
     end
   end
-
-  # The HTML list states the delivery itself only on an expansion's set page:
-  # an id no product of the catalogue names has no page and keeps the note.
-  defp set_page?(nil), do: false
-  defp set_page?(expansion), do: is_binary(Map.get(Expansions.names([expansion]), expansion))
 
   defp cards_on_list("", nil, region) do
     %{available: available} = Cards.Guide.discovery(region.market)

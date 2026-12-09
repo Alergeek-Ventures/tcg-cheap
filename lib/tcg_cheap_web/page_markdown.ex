@@ -143,7 +143,9 @@ defmodule TcgCheapWeb.PageMarkdown do
   # A search's products in the editions the chosen language leaves out, with
   # the page's link to the list that shows them.
   defp other_editions_line({count, path}),
-    do: Format.other_edition_products(count) <> " – " <> link(gettext("pokaż"), url_for(path))
+    do:
+      Format.other_edition_products(count) <>
+        " – " <> link(gettext("pokaż"), url_for(Paths.url(path)))
 
   # The list's own sentence names English editions; any other edition is named
   # by the page's label for it, and all editions by the page's word for all.
@@ -191,40 +193,47 @@ defmodule TcgCheapWeb.PageMarkdown do
     page(seo, today, [banner | cards_groups(cards, out_cards, groups, search, set?)])
   end
 
-  # A filtered list opens with its own count, as the page's description and
-  # results headline state it, never with the whole site's.
+  # A filtered list opens with its own count, as the page's results headline
+  # states it, never with the whole site's. A region without singles shops has
+  # no such count, so it keeps the page's own description.
   defp filtered_description(seo, _groups, false), do: seo
 
   defp filtered_description(seo, groups, true),
     do: %{seo | description: SEO.Cards.filtered_description(groups.count)}
 
   # The chosen set's banner above its card list, as the page states it: the
-  # set's name over its figures, then the line on delivery.
+  # set's best deal, its name over its figures, then the line on delivery.
   defp set_banner(nil), do: nil
 
   defp set_banner({name, singles, top}) do
-    %{bare?: bare?, delivery_tile: tile, foot: foot} = Banners.singles_banner(singles)
+    %{foot: foot} = Banners.singles_banner(singles)
+    deal = singles.deal && Banners.singles_deal(singles.deal)
 
-    facts =
-      [
-        "#{Format.number(singles.in_stock)} #{Banners.cards_in_stock_label(singles)}",
-        singles.set_price &&
-          "#{Format.about(singles.set_price)} #{Banners.set_price_label(bare?)}",
-        top && "#{Format.price(top.price)} #{Banners.top_card_label(top)}",
-        tile && "#{elem(tile, 0)} #{elem(tile, 1)}",
-        singles.cheaper > 0 && "#{Format.number(singles.cheaper)} #{Banners.cheaper_label()}"
-      ]
-      |> Enum.reject(&(&1 in [nil, false]))
-
-    section(name, [list(facts), foot])
+    section(name, [
+      deal && deal_block(deal),
+      list(Enum.map(Banners.singles_facts(singles, top), &fact_line/1)),
+      foot
+    ])
   end
 
-  # A search whose every card lacks a shop leads with that group: the counter
-  # and the note on its prices, then the cards under their own heading.
+  # The set's best deal with its card linked, as its banner on the page says.
+  defp deal_block(deal) do
+    [
+      "### #{deal.kicker}",
+      "#{link(deal.name, url_for(Paths.url(deal.path)))} – #{deal.identity}",
+      "#{deal.trend_label}: #{deal.trend} #{deal.trend_note}.",
+      "#{deal.buy_label}: #{deal.price} #{deal.source}."
+    ]
+    |> Enum.join("\n\n")
+  end
+
+  defp fact_line(%{value: value, label: label}), do: "#{value} #{label}"
+
+  # A search whose every card lacks a shop leads with its counter under the
+  # list's own heading, as the page's results do, then the cards under theirs.
   defp cards_groups(cards, out_cards, %{stock: :out} = groups, search, set?) do
     [
-      card_counter(groups),
-      delivery_note(cards, set?),
+      section(gettext("Karty"), [card_counter(groups), delivery_note(cards, set?)]),
       cards_out(out_cards, groups, search)
     ]
   end
