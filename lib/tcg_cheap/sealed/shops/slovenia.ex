@@ -222,9 +222,11 @@ defmodule TcgCheap.Sealed.Shops.Slovenia do
         free_shipping_from: nil,
         currency: "EUR"
       },
-      # https://kartonada.pl/dostawa/: DPD Classic up to 1 kg, gross (2026-12-08).
+      # https://kartonada.pl/dostawa/ (2026-12-09): DPD Classic by weight, gross;
+      # the 1–3 kg rate, which a single boxed product falls in (34,99 zł up to
+      # 1 kg; the next rate starts at 3 kg).
       "kartonada" => %{
-        shipping_from: Decimal.new("34.99"),
+        shipping_from: Decimal.new("42.99"),
         free_shipping_from: nil,
         currency: "PLN"
       },

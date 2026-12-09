@@ -69,8 +69,11 @@ defmodule TcgCheap.Sealed.Shop do
       whose buyers there have another of its shops (Bangerpack's bangerpack.com
       beside bangerpack.se): it takes part only in the markets it delivers to;
     * `deliveries` – the shop's known deliveries abroad, by the ISO code of
-      the country delivered to: `shipping_from` (the cheapest delivery price,
-      nil when unknown), `free_shipping_from` (the order value from which it
+      the country delivered to: `shipping_from` (the price of the cheapest
+      delivery method, nil when unknown; where that method's price rises with
+      the parcel's weight, the rate a single boxed product can reach, so a
+      price with delivery is never under what its buyer pays),
+      `free_shipping_from` (the order value from which it
       is free, nil for none) and the `currency` both are in. A shop takes
       part in a market (`TcgCheap.Sealed.Market`) in its home country at its
       own price, and abroad at its price with this delivery; with no known

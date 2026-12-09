@@ -40,7 +40,10 @@ as missing.
 - On desktop before buying online: compare shops and see the price history.
 - No accounts. Domestic shops' prices exclude shipping; shops abroad count with
   their cheapest delivery to the buyer's country (owner decision, 2026-11-10:
-  "liczyć jak polskie, ale z przesyłką"), and their price says so. A shop
+  "liczyć jak polskie, ale z przesyłką"), and their price says so. Where that
+  delivery's price rises with the parcel's weight, it is the rate a single
+  boxed product can reach, never the lightest parcel's (owner decision,
+  2026-12-09): a price with delivery is not under what the buyer pays. A shop
   abroad whose delivery price is unknown is only listed.
 
 ## Regions
