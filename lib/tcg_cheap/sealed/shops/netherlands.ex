@@ -913,7 +913,8 @@ defmodule TcgCheap.Sealed.Shops.Netherlands do
   @doc """
   Deliveries to the Netherlands of shops abroad, by shop key: the cheapest
   delivery of a small parcel to an Amsterdam address, in the currency the shop
-  quoted it, read from the shops' carts or delivery pages on 2026-11-16. Only
+  quoted it, read from the shops' carts or delivery pages on 2026-11-16 (a
+  rate by weight is the one a single boxed product reaches). Only
   Collecthors publishes a free-delivery threshold for the Netherlands. Shops abroad
   without a known price for the Netherlands are left out. The Shopify shops
   whose cart answered Dutch buyers in euro charge them prices of their own
