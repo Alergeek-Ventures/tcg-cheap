@@ -6,7 +6,7 @@ defmodule TcgCheap.Sealed.Shops.Croatia do
   """
 
   alias TcgCheap.Sealed.Shop
-  alias TcgCheap.Sealed.ShopFeed.WooCommerce
+  alias TcgCheap.Sealed.ShopFeed.{RajZaIgrace, WooCommerce}
 
   @product ~r|\A/product/[a-z0-9]+(?:-[a-z0-9]+)*/\z|
   @proizvod ~r|\A/proizvod/[a-z0-9]+(?:-[a-z0-9]+)*/\z|
@@ -124,6 +124,31 @@ defmodule TcgCheap.Sealed.Shops.Croatia do
       shipping_from: Decimal.new("2.50"),
       free_shipping_from: Decimal.new("150"),
       pickup_city: "Zagreb"
+    },
+    # Its Pokémon category (one page of 10 products, 2026-12-09) lists booster
+    # packs, a poster collection, an elite trainer box and a bundle next to
+    # sleeves, a playmat, binders, albums and a deck box. The reader's own
+    # sealed-title test keeps the playmat and the binders out; the sleeves
+    # ("Deck Protector ... omoti za kartice"), the albums and the deck box say
+    # a sealed word, so they are excluded by phrase. A bundle titled only
+    # "Mega Evolucija" is not read, its title naming no kind of product.
+    # Its terms https://www.rajzaigracke.hr/poslovni-uvjeti-a3 (2026-12-09)
+    # state no delivery price ("Troškove prijevoza robe razlikujemo prema
+    # odabranom načinu"); the seller they name is a Slovak company (Raj Toys
+    # s.r.o., Senec) running this Croatian storefront. Cloudflare fronts it.
+    %Shop{
+      key: "rajzaigracke",
+      name: "Raj za igrače",
+      host: "www.rajzaigracke.hr",
+      source: RajZaIgrace,
+      feed_path: "/pokemon-c23238",
+      excluded_title_phrases: ["deck protector", "omoti", "album", "deck box"],
+      currency: "EUR",
+      country: "HR",
+      max_pages: 1,
+      shipping_from: nil,
+      free_shipping_from: nil,
+      pickup_city: nil
     }
   ]
 
