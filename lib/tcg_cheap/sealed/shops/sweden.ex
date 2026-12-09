@@ -19,6 +19,7 @@ defmodule TcgCheap.Sealed.Shops.Sweden do
     BangerpackSe,
     Chasedex,
     GoogleFeed,
+    Quickbutik,
     Shopify,
     Starweb,
     Storeborn,
@@ -362,6 +363,99 @@ defmodule TcgCheap.Sealed.Shops.Sweden do
       max_pages: 3,
       shipping_from: nil,
       free_shipping_from: Decimal.new("2999"),
+      pickup_city: nil
+    },
+    # A Quickbutik storefront read from its "Sealed produkter" category (one
+    # page of 11 products in December 2026), which holds sealed products only.
+    # The title still decides what is sealed: its first-partner illustration
+    # series names no sealed product and is left out. Delivery: its terms
+    # https://packsonpacks.se/sidor/terms-and-conditions (2026-12-09) state
+    # 1-5 working days with Postnord, no price and no free-delivery threshold.
+    %Shop{
+      key: "packsonpacks",
+      name: "PacksOnPacks",
+      host: "packsonpacks.se",
+      source: Quickbutik,
+      feed_path: "/sealed-produkter",
+      currency: "SEK",
+      country: "SE",
+      max_pages: 4,
+      shipping_from: nil,
+      free_shipping_from: nil,
+      pickup_city: nil
+    },
+    # Its "alla produkter" listing of the Pokémon category (4 pages of 323
+    # products in December 2026) mixes sealed products with single and graded
+    # cards, sleeves and binders; the title decides what is sealed, and a
+    # surprise box (one title says "Endast Box") is no product of one design.
+    # Its deck boxes (also the Ultra Pro "Alcove Flip" ones and the one the 151
+    # Ultra Premium Collection ships with) and its jumbo coin are storage, not
+    # sealed products, and are kept out by phrase.
+    # Delivery: its terms https://www.shinycards.se/sidor/allmana-kopevillkor
+    # (2026-12-09) give free delivery over 3 499 kr, state no price below it
+    # ("Avgifter för frakt anges separat") and free pickup at its Helsingborg
+    # store.
+    %Shop{
+      key: "shinycards",
+      name: "Shinycards",
+      host: "www.shinycards.se",
+      source: Quickbutik,
+      feed_path: "/pokemon/82-alla-produkter",
+      excluded_title_phrases: [
+        "suprise box",
+        "endast box",
+        "psa",
+        "graded",
+        "deck box",
+        "jumbo mynt"
+      ],
+      currency: "SEK",
+      country: "SE",
+      max_pages: 6,
+      shipping_from: nil,
+      free_shipping_from: Decimal.new("3499"),
+      pickup_city: "Helsingborg"
+    },
+    # Its /pokemon category (4 pages of 191 products in December 2026) mixes
+    # sealed products with plush toys, playmats, deck boxes, binders, graded
+    # singles and other games, and sells acrylic display cases for boxes and
+    # bundles. The title decides what is sealed; the acrylic cases, deck boxes,
+    # portfolios, Topps football cards and One Piece products are excluded by
+    # phrase, as is the 30th Celebration "slumpmässigt" (random) collection,
+    # which says so only in its slug. Its battle figures, spinners, playsets,
+    # clip-on bandoliers, play-and-display cases, carry cases and the eraser
+    # sold with two booster packs are toys and stationery, not sealed products,
+    # and are kept out by phrase. Delivery: its terms
+    # https://www.swepoke.se/sidor/terms-and-conditions (2026-12-09) state
+    # 2-5 days with Postnord, no price and no free-delivery threshold.
+    %Shop{
+      key: "swepoke",
+      name: "Swepoke",
+      host: "www.swepoke.se",
+      source: Quickbutik,
+      feed_path: "/pokemon",
+      excluded_title_phrases: [
+        "clear acrylic",
+        "med akryl",
+        "deck box",
+        "deck crafter",
+        "portfolio",
+        "topps",
+        "one piece",
+        "slumpmassigt",
+        "battle figure",
+        "spinner",
+        "playset",
+        "clip n go",
+        "play n display",
+        "carry case",
+        "eraser"
+      ],
+      currency: "SEK",
+      country: "SE",
+      max_pages: 6,
+      shipping_from: nil,
+      free_shipping_from: nil,
       pickup_city: nil
     }
   ]
