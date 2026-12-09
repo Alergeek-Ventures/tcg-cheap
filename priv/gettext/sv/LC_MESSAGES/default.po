@@ -196,7 +196,7 @@ msgstr "Bara din webbläsare kommer ihåg platsen, vi sparar den inte. Avstånde
 #: lib/tcg_cheap_web/components/price_chart.ex:35
 #, elixir-autogen, elixir-format
 msgid "Mamy ceny z %{days} (od %{date}). Wykres pokażemy, gdy będzie ich co najmniej %{minimum}."
-msgstr "Vi har priser från %{days} (sedan %{date}). Vi visar ett diagram när vi har priser från minst %{minimum} dagar."
+msgstr "Vi har priser för %{days} (sedan %{date}). Vi visar ett diagram när vi har priser för minst %{minimum} dagar."
 
 #: lib/tcg_cheap_web/visitor_location.ex:305
 #, elixir-autogen, elixir-format
