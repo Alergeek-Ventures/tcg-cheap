@@ -125,7 +125,7 @@ defmodule TcgCheapWeb.MarkdownController do
         out_more?: out_more?,
         set?: is_binary(name),
         set_banner: set_banner(name, expansion, region),
-        filtered?: query != "" or expansion != nil
+        filtered?: Region.singles?(region) and (query != "" or expansion != nil)
       )
     )
   end
