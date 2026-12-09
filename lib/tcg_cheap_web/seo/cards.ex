@@ -44,6 +44,14 @@ defmodule TcgCheapWeb.SEO.Cards do
     )
   end
 
+  @doc """
+  A filtered list's own description: its cards in stock, never the whole
+  site's, with the list's standing sentence.
+  """
+  @spec filtered_description(non_neg_integer()) :: String.t()
+  def filtered_description(in_stock),
+    do: SEO.fit_description(answer(%{in_stock: in_stock, cheaper: 0}))
+
   defp answer(nil),
     do: [RegionText.cards_answer()]
 

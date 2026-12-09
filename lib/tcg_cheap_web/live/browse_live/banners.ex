@@ -140,31 +140,7 @@ defmodule TcgCheapWeb.BrowseLive.Banners do
   def set_singles(%{singles: nil} = assigns), do: ~H""
 
   def set_singles(assigns) do
-    singles = assigns.singles
-
-    # Where no singles shop is at home, or every in-stock card of the set is
-    # priced without delivery and one shop sells them all (`bare?`), the set
-    # states that shop's delivery in a tile of its own in place of a count of
-    # zero cards cheaper than Cardmarket; without the tile the foot carries the
-    # delivery. A count of zero is never shown.
-    bare? = !Region.own_singles?(Region.current()) or singles.bare?
-
-    tile =
-      with true <- bare?,
-           %{cheaper: 0, shops: [shop]} <- singles do
-        delivery_tile(shop)
-      else
-        _mixed_or_other -> nil
-      end
-
-    assigns =
-      assign(assigns,
-        bare?: bare?,
-        delivery_tile: tile,
-        foot:
-          if(tile, do: nil, else: cards_delivery_note(singles.shops, bare?)) ||
-            RegionText.singles_prices_note(bare?)
-      )
+    assigns = assign(assigns, singles_banner(assigns.singles))
 
     ~H"""
     <div
@@ -225,18 +201,15 @@ defmodule TcgCheapWeb.BrowseLive.Banners do
       >
         <li>
           <strong>{Format.number(@singles.in_stock)}</strong>
-          <span>{gettext("z %{total} kart na stanie w sklepach", total: Format.number(@singles.total))}</span>
+          <span>{cards_in_stock_label(@singles)}</span>
         </li>
         <li :if={@singles.set_price} class={@delivery_tile && "set-chase-fact-extra"}>
           <strong>{Format.about(@singles.set_price)}</strong>
-          <span>{if(@bare?,
-            do: gettext("cały set, najtaniej, bez dostawy"),
-            else: gettext("cały set, najtaniej")
-          )}</span>
+          <span>{set_price_label(@bare?)}</span>
         </li>
         <li :if={@top}>
           <strong>{Format.price(@top.price)}</strong>
-          <span>{gettext("najcenniejsza: %{card}", card: @top.card.name)}</span>
+          <span>{top_card_label(@top)}</span>
         </li>
         <li :if={@delivery_tile} id="set-singles-delivery">
           <strong>{elem(@delivery_tile, 0)}</strong>
@@ -244,7 +217,7 @@ defmodule TcgCheapWeb.BrowseLive.Banners do
         </li>
         <li :if={@singles.cheaper > 0} class={@singles.set_price && "set-chase-fact-extra"}>
           <strong>{Format.number(@singles.cheaper)}</strong>
-          <span>{gettext("taniej niż na Cardmarket")}</span>
+          <span>{cheaper_label()}</span>
         </li>
       </ul>
       <p class="set-chase-foot">
@@ -254,4 +227,59 @@ defmodule TcgCheapWeb.BrowseLive.Banners do
     </div>
     """
   end
+
+  @doc """
+  A set's singles banner as the page states it: whether its cards are all
+  priced without delivery and one shop sells them (`bare?`), that shop's
+  delivery in a figure of its own when so (`delivery_tile`), and the line
+  under the figures on delivery.
+  """
+  @spec singles_banner(map()) :: %{
+          bare?: boolean(),
+          delivery_tile: {String.t(), String.t()} | nil,
+          foot: String.t()
+        }
+  def singles_banner(singles) do
+    # Where no singles shop is at home, or every in-stock card of the set is
+    # priced without delivery and one shop sells them all (`bare?`), the set
+    # states that shop's delivery in a figure of its own in place of a count
+    # of zero cards cheaper than Cardmarket; without the figure the foot
+    # carries the delivery. A count of zero is never shown.
+    bare? = !Region.own_singles?(Region.current()) or singles.bare?
+    tile = set_delivery_tile(singles, bare?)
+
+    %{
+      bare?: bare?,
+      delivery_tile: tile,
+      foot:
+        if(tile, do: nil, else: cards_delivery_note(singles.shops, bare?)) ||
+          RegionText.singles_prices_note(bare?)
+    }
+  end
+
+  @doc "The set's cards in stock of all, as its banner states them."
+  def cards_in_stock_label(singles),
+    do:
+      gettext("z %{total} kart na stanie w sklepach",
+        total: Format.number(singles.total)
+      )
+
+  @doc "What the set's price covers, as its banner states it."
+  def set_price_label(true), do: gettext("cały set, najtaniej, bez dostawy")
+  def set_price_label(_bare?), do: gettext("cały set, najtaniej")
+
+  @doc "The set's most valuable card, as its banner states it."
+  def top_card_label(top), do: gettext("najcenniejsza: %{card}", card: top.card.name)
+
+  @doc "How many of the set's cards undercut Cardmarket."
+  def cheaper_label, do: gettext("taniej niż na Cardmarket")
+
+  defp set_delivery_tile(singles, true) do
+    case singles do
+      %{cheaper: 0, shops: [shop]} -> delivery_tile(shop)
+      _mixed_or_other -> nil
+    end
+  end
+
+  defp set_delivery_tile(_singles, false), do: nil
 end

@@ -59,6 +59,21 @@ defmodule TcgCheap.Sealed.ProductFacets do
     }
   end
 
+  @doc """
+  How many products a search finds in the language editions the chosen one
+  leaves out: the facet counts are the same search with the edition filter
+  dropped.
+  """
+  @spec other_edition_count(map(), [{atom(), pos_integer()}]) :: non_neg_integer()
+  def other_edition_count(%{query: query, edition: chosen}, editions)
+      when query != "" and not is_nil(chosen) do
+    for {edition, count} <- editions, edition != chosen, reduce: 0 do
+      sum -> sum + count
+    end
+  end
+
+  def other_edition_count(_filters, _editions), do: 0
+
   defp on_shelf(groups, nil), do: groups
   defp on_shelf(groups, kind), do: Enum.filter(groups, &(&1.kind in Kinds.members(kind)))
 
