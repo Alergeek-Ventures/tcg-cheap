@@ -336,6 +336,10 @@ msgid "Booster Box z dodatku Shiny Treasure ex"
 msgstr "Shiny Treasure ex Booster Box"
 
 #. contents item
+msgid "Booster Box z dodatku Fusion Strike"
+msgstr "Fusion Strike Booster Box"
+
+#. contents item
 msgid "etui na kartę z motywem Greninja"
 msgstr "futrola za kartu s motivom Greninje"
 
@@ -1918,6 +1922,30 @@ msgstr "nasumična karta iz seta Crimson Invasion"
 #. contents item
 msgid "losowa karta z dodatku Lost Thunder"
 msgstr "nasumična karta iz seta Lost Thunder"
+
+#. contents item
+msgid "losowa karta z dodatku Base Set"
+msgstr "nasumična karta iz seta Base Set"
+
+#. contents item
+msgid "losowa karta z dodatku Expedition Base Set"
+msgstr "nasumična karta iz seta Expedition Base Set"
+
+#. contents item
+msgid "losowa karta z dodatku Fossil"
+msgstr "nasumična karta iz seta Fossil"
+
+#. contents item
+msgid "losowa karta z dodatku Gym Challenge"
+msgstr "nasumična karta iz seta Gym Challenge"
+
+#. contents item
+msgid "losowa karta z dodatku Gym Heroes"
+msgstr "nasumična karta iz seta Gym Heroes"
+
+#. contents item
+msgid "losowa karta z dodatku Jungle"
+msgstr "nasumična karta iz seta Jungle"
 
 #. contents item
 msgid "losowa karta z dodatku Ancient Origins"

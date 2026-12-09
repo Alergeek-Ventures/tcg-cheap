@@ -336,6 +336,10 @@ msgid "Booster Box z dodatku Shiny Treasure ex"
 msgstr ""
 
 #. contents item
+msgid "Booster Box z dodatku Fusion Strike"
+msgstr ""
+
+#. contents item
 msgid "etui na kartę z motywem Greninja"
 msgstr ""
 
@@ -1917,6 +1921,30 @@ msgstr ""
 
 #. contents item
 msgid "losowa karta z dodatku Lost Thunder"
+msgstr ""
+
+#. contents item
+msgid "losowa karta z dodatku Base Set"
+msgstr ""
+
+#. contents item
+msgid "losowa karta z dodatku Expedition Base Set"
+msgstr ""
+
+#. contents item
+msgid "losowa karta z dodatku Fossil"
+msgstr ""
+
+#. contents item
+msgid "losowa karta z dodatku Gym Challenge"
+msgstr ""
+
+#. contents item
+msgid "losowa karta z dodatku Gym Heroes"
+msgstr ""
+
+#. contents item
+msgid "losowa karta z dodatku Jungle"
 msgstr ""
 
 #. contents item

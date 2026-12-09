@@ -336,6 +336,10 @@ msgid "Booster Box z dodatku Shiny Treasure ex"
 msgstr "Shiny Treasure ex Booster Box"
 
 #. contents item
+msgid "Booster Box z dodatku Fusion Strike"
+msgstr "Fusion Strike Booster Box"
+
+#. contents item
 msgid "etui na kartę z motywem Greninja"
 msgstr "Greninja card case"
 
@@ -1918,6 +1922,30 @@ msgstr "random card from Crimson Invasion"
 #. contents item
 msgid "losowa karta z dodatku Lost Thunder"
 msgstr "random card from Lost Thunder"
+
+#. contents item
+msgid "losowa karta z dodatku Base Set"
+msgstr "random card from Base Set"
+
+#. contents item
+msgid "losowa karta z dodatku Expedition Base Set"
+msgstr "random card from Expedition Base Set"
+
+#. contents item
+msgid "losowa karta z dodatku Fossil"
+msgstr "random card from Fossil"
+
+#. contents item
+msgid "losowa karta z dodatku Gym Challenge"
+msgstr "random card from Gym Challenge"
+
+#. contents item
+msgid "losowa karta z dodatku Gym Heroes"
+msgstr "random card from Gym Heroes"
+
+#. contents item
+msgid "losowa karta z dodatku Jungle"
+msgstr "random card from Jungle"
 
 #. contents item
 msgid "losowa karta z dodatku Ancient Origins"
