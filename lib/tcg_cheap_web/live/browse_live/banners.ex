@@ -140,7 +140,11 @@ defmodule TcgCheapWeb.BrowseLive.Banners do
   def set_singles(%{singles: nil} = assigns), do: ~H""
 
   def set_singles(assigns) do
-    assigns = assign(assigns, singles_banner(assigns.singles))
+    assigns =
+      assigns
+      |> assign(singles_banner(assigns.singles))
+      |> assign(:facts, singles_facts(assigns.singles, assigns.top))
+      |> assign(:deal_text, assigns.singles.deal && singles_deal(assigns.singles.deal))
 
     ~H"""
     <div
@@ -154,7 +158,7 @@ defmodule TcgCheapWeb.BrowseLive.Banners do
       <%= if deal = @singles.deal do %>
         <.link
           class="set-chase-art"
-          navigate={Paths.localize(deal.path)}
+          navigate={@deal_text.path}
           data-track="card_clicked"
           tabindex="-1"
           aria-hidden="true"
@@ -163,35 +167,33 @@ defmodule TcgCheapWeb.BrowseLive.Banners do
         </.link>
         <div class="set-chase-head">
           <p class="set-chase-kicker">
-            {gettext("Najlepsza okazja w secie")}
+            {@deal_text.kicker}
           </p>
           <h2 class="set-chase-name">
             <.link
-              navigate={Paths.localize(deal.path)}
+              navigate={@deal_text.path}
               data-track="card_clicked"
-            >{deal.card.name}</.link>
+            >{@deal_text.name}</.link>
           </h2>
           <p class="set-chase-meta">
-            {chase_identity(deal.card)}
+            {@deal_text.identity}
           </p>
         </div>
         <div class="set-chase-pair">
           <p id="set-chase-pull" class="set-chase-side set-chase-pull">
-            <span class="set-chase-label">{gettext("Na Cardmarket")}</span>
-            <strong>{Format.price(deal.trend)}</strong>
-            <span class="set-chase-detail">{RegionText.cardmarket_card_delivery(deal.abroad_only?)}</span>
+            <span class="set-chase-label">{@deal_text.trend_label}</span>
+            <strong>{@deal_text.trend}</strong>
+            <span class="set-chase-detail">{@deal_text.trend_note}</span>
           </p>
           <.link
             id="set-chase-buy"
             class="set-chase-side set-chase-buy"
-            navigate={Paths.localize(deal.path)}
+            navigate={@deal_text.path}
             data-track="card_clicked"
           >
-            <span class="set-chase-label">{gettext("Kupisz ją za")}</span>
-            <strong>{Format.price(deal.price)}</strong>
-            <span class="set-chase-detail">{chase_source(
-              {:shop, %{shop: deal.shop, abroad_only?: deal.abroad_only?}}
-            )}</span>
+            <span class="set-chase-label">{@deal_text.buy_label}</span>
+            <strong>{@deal_text.price}</strong>
+            <span class="set-chase-detail">{@deal_text.source}</span>
           </.link>
         </div>
       <% end %>
@@ -199,26 +201,12 @@ defmodule TcgCheapWeb.BrowseLive.Banners do
         id="set-singles-facts"
         class="set-chase-facts set-chase-facts-fill"
       >
-        <li>
-          <strong>{Format.number(@singles.in_stock)}</strong>
-          <span>{cards_in_stock_label(@singles)}</span>
-        </li>
-        <li :if={@singles.set_price} class={@delivery_tile && "set-chase-fact-extra"}>
-          <strong>{Format.about(@singles.set_price)}</strong>
-          <span>{set_price_label(@bare?)}</span>
-        </li>
-        <li :if={@top}>
-          <strong>{Format.price(@top.price)}</strong>
-          <span>{top_card_label(@top)}</span>
-        </li>
-        <li :if={@delivery_tile} id="set-singles-delivery">
-          <strong>{elem(@delivery_tile, 0)}</strong>
-          <span>{elem(@delivery_tile, 1)}</span>
-        </li>
-        <li :if={@singles.cheaper > 0} class={@singles.set_price && "set-chase-fact-extra"}>
-          <strong>{Format.number(@singles.cheaper)}</strong>
-          <span>{cheaper_label()}</span>
-        </li>
+        <%= for fact <- @facts do %>
+          <li {fact.attrs}>
+            <strong>{fact.value}</strong>
+            <span>{fact.label}</span>
+          </li>
+        <% end %>
       </ul>
       <p class="set-chase-foot">
         <span>{@foot}</span>
@@ -258,6 +246,7 @@ defmodule TcgCheapWeb.BrowseLive.Banners do
   end
 
   @doc "The set's cards in stock of all, as its banner states them."
+  @spec cards_in_stock_label(map()) :: String.t()
   def cards_in_stock_label(singles),
     do:
       gettext("z %{total} kart na stanie w sklepach",
@@ -265,14 +254,92 @@ defmodule TcgCheapWeb.BrowseLive.Banners do
       )
 
   @doc "What the set's price covers, as its banner states it."
+  @spec set_price_label(boolean()) :: String.t()
   def set_price_label(true), do: gettext("cały set, najtaniej, bez dostawy")
   def set_price_label(_bare?), do: gettext("cały set, najtaniej")
 
   @doc "The set's most valuable card, as its banner states it."
+  @spec top_card_label(map()) :: String.t()
   def top_card_label(top), do: gettext("najcenniejsza: %{card}", card: top.card.name)
 
   @doc "How many of the set's cards undercut Cardmarket."
+  @spec cheaper_label() :: String.t()
   def cheaper_label, do: gettext("taniej niż na Cardmarket")
+
+  @doc """
+  The banner's figures in the page's order, each with its value, its label
+  and the attributes its list item takes on the page: how many of the set's
+  cards are in stock, what the whole set costs, its most valuable card, the
+  delivery of the one shop that sells them all, and how many cards undercut
+  Cardmarket.
+  """
+  @spec singles_facts(map(), map() | nil) :: [
+          %{attrs: map(), value: String.t(), label: String.t()}
+        ]
+  def singles_facts(singles, top) do
+    %{bare?: bare?, delivery_tile: tile} = singles_banner(singles)
+
+    [
+      %{
+        attrs: %{},
+        value: Format.number(singles.in_stock),
+        label: cards_in_stock_label(singles)
+      },
+      singles.set_price &&
+        %{
+          attrs: %{class: extra_class(tile)},
+          value: Format.about(singles.set_price),
+          label: set_price_label(bare?)
+        },
+      top && %{attrs: %{}, value: Format.price(top.price), label: top_card_label(top)},
+      tile && delivery_fact(tile),
+      singles.cheaper > 0 &&
+        %{
+          attrs: %{class: extra_class(singles.set_price)},
+          value: Format.number(singles.cheaper),
+          label: cheaper_label()
+        }
+    ]
+    |> Enum.filter(&is_map/1)
+  end
+
+  @doc """
+  The set's best deal, as its banner states it: the kicker, the card's name
+  and identity, its Cardmarket trend with the delivery note, and the price
+  the shop sells it for.
+  """
+  @spec singles_deal(map()) :: %{
+          kicker: String.t(),
+          name: String.t(),
+          path: String.t(),
+          identity: String.t(),
+          trend_label: String.t(),
+          trend: String.t(),
+          trend_note: String.t(),
+          buy_label: String.t(),
+          price: String.t(),
+          source: String.t()
+        }
+  def singles_deal(deal) do
+    %{
+      kicker: gettext("Najlepsza okazja w secie"),
+      name: deal.card.name,
+      path: Paths.localize(deal.path),
+      identity: chase_identity(deal.card),
+      trend_label: gettext("Na Cardmarket"),
+      trend: Format.price(deal.trend),
+      trend_note: RegionText.cardmarket_card_delivery(deal.abroad_only?),
+      buy_label: gettext("Kupisz ją za"),
+      price: Format.price(deal.price),
+      source: chase_source({:shop, %{shop: deal.shop, abroad_only?: deal.abroad_only?}})
+    }
+  end
+
+  defp delivery_fact({value, label}),
+    do: %{attrs: %{id: "set-singles-delivery"}, value: value, label: label}
+
+  defp extra_class(nil), do: ""
+  defp extra_class(_present), do: "set-chase-fact-extra"
 
   defp set_delivery_tile(singles, true) do
     case singles do
