@@ -3,28 +3,29 @@ defmodule TcgCheap.Sealed.ShopFeed.Quickbutik do
   Reads the category listing of a Quickbutik storefront (a server-rendered shop
   whose tiles are `div.product` elements). A shop entry names its Pokémon
   categories in `listing_paths` (or the one in `feed_path`); page `n` of a
-  listing is `?page=n&sort=pid_0`, and every path is a listing of its own with
-  its own total, its products de-duplicated across paths by their shop id.
+  listing is `?page=n` (`&page=n` where the path already carries a query), and
+  every path is a listing of its own with its own total, its products
+  de-duplicated across paths by their shop id.
 
   Each page embeds the platform's `pagination` object with its page count, the
-  page it is, the product total and the listing's own sort key. The fetch fails
-  when page 1 has no such object with all four, when a page's `current_page` is
-  not the page asked for, when the page count or the total changes between
-  pages, when the listing announces more pages than the shop's `max_pages`, when
-  a page is served in another order than the one asked for, or when the distinct
-  product ids read over all pages are not the total; a page that adds no product
-  before the total is `:empty_page`, and a page whose products are none of them
-  readable (nor a recognised sold-out tile) fails as `:unrecognised_listing`
-  instead of being skipped. The page walk, the limit and the completeness check
-  are `TcgCheap.Sealed.ShopFeed.HtmlListing.read/3`; the limit is judged from
-  page 1's stated count before any later page is requested.
+  page it is and the product total. The fetch fails when page 1 has no such
+  object with all three, when a page's `current_page` is not the page asked for,
+  when the page count or the total changes between pages, when the listing
+  announces more pages than the shop's `max_pages`, or when the distinct product
+  ids read over all pages and the stated total differ; a page that adds no
+  product before the total is `:empty_page`, and a page whose products are none
+  of them readable (nor a recognised sold-out tile) fails as
+  `:unrecognised_listing` instead of being skipped. The page walk, the limit and
+  the completeness check are `TcgCheap.Sealed.ShopFeed.HtmlListing.read/3`; the
+  limit is judged from page 1's stated count before any later page is requested.
 
-  Every page is requested in one pinned order, product id (`sort=pid_0`), the
-  order key the platform's own listing script puts in the URL and one saved
-  page's default. A total order is what keeps a tie from reshuffling a product
-  from one page to another between requests; a page that states another order
-  fails the fetch rather than reading as an incomplete listing. (The parameter
-  and the key are the page's own; no page was requested to re-confirm them.)
+  A page asks the listing for nothing but its number: the order is the shop's
+  own, and no order parameter is sent because only the plain `?page=n` request
+  was proved against the shops. If the order changes between two requests, a
+  product can appear on two pages while another goes missing, and the distinct
+  ids then fall short of the stated total, so the fetch fails with
+  `{:incomplete_listing, read, stated, 1}` rather than storing a partial
+  listing.
 
   A tile gives its id (`data-pid`), its title (`data-s-title`, which the HTML
   parser has already unescaped) and its price. Three themes are read. The theme
@@ -111,13 +112,7 @@ defmodule TcgCheap.Sealed.ShopFeed.Quickbutik do
   @page_count ~r/"total_page_count":([0-9]+)/u
   @current_page ~r/"current_page":([0-9]+)/u
   @product_count ~r/"total_product_count":"?([0-9]+)"?/u
-  @sort ~r/"sort":"([^"]*)"/u
   @image_hosts ["cdn.quickbutik.com"]
-  # The order every page is asked for: product id, a total order, so no tie can
-  # reshuffle a product from one page to another. The platform's listing script
-  # sets the listing's `sort` parameter from its order selector, and one saved
-  # page's own default is this key.
-  @order "pid_0"
   # The Swedish sold-out labels the themes print.
   @sold_out_labels [
     "ej i lager",
@@ -190,11 +185,12 @@ defmodule TcgCheap.Sealed.ShopFeed.Quickbutik do
     end
   end
 
-  # Every page is asked for in the pinned order (see `@order`), so the listing
-  # cannot hand out another one; page 1 states the total and the page count.
+  # A page asks only for its number: no order parameter is sent, so the request
+  # is exactly the shape a live read of these shops has used. Page 1 states the
+  # total and the page count.
   defp page_path(path, number) do
     separator = if String.contains?(path, "?"), do: "&", else: "?"
-    path <> separator <> "page=" <> Integer.to_string(number) <> "&sort=" <> @order
+    path <> separator <> "page=" <> Integer.to_string(number)
   end
 
   defp parse_page(shop, document) do
@@ -204,7 +200,6 @@ defmodule TcgCheap.Sealed.ShopFeed.Quickbutik do
       |> Enum.filter(&readable_tile?/1)
 
     with {:ok, pagination} <- pagination(document),
-         :ok <- pinned_order(pagination.sort),
          {:ok, theme} <- theme(tiles),
          :ok <- stated_currency(shop, document) do
       products = Enum.map(tiles, &tile(shop, theme, &1))
@@ -221,15 +216,6 @@ defmodule TcgCheap.Sealed.ShopFeed.Quickbutik do
       :error -> {:error, :unrecognised_listing}
       {:error, _reason} = error -> error
     end
-  end
-
-  # A listing served in another order than the one asked for cannot be trusted
-  # to be complete over its pages, whatever it states.
-  defp pinned_order(@order), do: :ok
-
-  defp pinned_order(sort) do
-    Logger.warning("quickbutik listing served in order #{inspect(sort)}, not #{@order}")
-    {:error, {:unexpected_order, sort}}
   end
 
   # A tile this reader knows even without a price: identity (id, title, path)
@@ -297,15 +283,12 @@ defmodule TcgCheap.Sealed.ShopFeed.Quickbutik do
          [object] <- Regex.run(@pagination, script),
          [_, pages] <- Regex.run(@page_count, object),
          [_, page] <- Regex.run(@current_page, object),
-         [_, total] <- Regex.run(@product_count, object),
-         [_, sort] <- Regex.run(@sort, object),
-         true <- sort != "" do
+         [_, total] <- Regex.run(@product_count, object) do
       {:ok,
        %{
          pages: String.to_integer(pages),
          page: String.to_integer(page),
-         total: String.to_integer(total),
-         sort: sort
+         total: String.to_integer(total)
        }}
     else
       _ -> {:error, :unrecognised_listing}
