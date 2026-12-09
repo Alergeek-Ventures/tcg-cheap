@@ -368,15 +368,19 @@ defmodule TcgCheap.Sealed.Shops.Sweden do
     # A Quickbutik storefront read from its "Sealed produkter" category (one
     # page of 11 products in December 2026), which holds sealed products only.
     # The title still decides what is sealed: its first-partner illustration
-    # series names no sealed product and is left out. Delivery: its terms
-    # https://packsonpacks.se/sidor/terms-and-conditions (2026-12-09) state
-    # 1-5 working days with Postnord, no price and no free-delivery threshold.
+    # series names no sealed product and is left out. A Swedish B-stock copy is
+    # marked "B-vara" (also written "bvara"), which the matcher's damaged stems
+    # do not know, so the shop keeps both spellings out by phrase. Delivery: its
+    # terms https://packsonpacks.se/sidor/terms-and-conditions (2026-12-09)
+    # state 1-5 working days with Postnord, no price and no free-delivery
+    # threshold.
     %Shop{
       key: "packsonpacks",
       name: "PacksOnPacks",
       host: "packsonpacks.se",
       source: Quickbutik,
       feed_path: "/sealed-produkter",
+      excluded_title_phrases: ["b vara", "bvara"],
       currency: "SEK",
       country: "SE",
       max_pages: 4,
@@ -390,7 +394,11 @@ defmodule TcgCheap.Sealed.Shops.Sweden do
     # surprise box (one title says "Endast Box") is no product of one design.
     # Its deck boxes (also the Ultra Pro "Alcove Flip" ones and the one the 151
     # Ultra Premium Collection ships with) and its jumbo coin are storage, not
-    # sealed products, and are kept out by phrase.
+    # sealed products, and are kept out by phrase, as is a B-stock copy
+    # ("B-vara", also "bvara"). Its "… Paradigm Trigger Box (Japansk)" wording
+    # is kept out too: the matcher reads it as a Mystery Box, the shop's title
+    # cannot say which of the two products it is, and a wrong match prices one
+    # product with another's listings.
     # Delivery: its terms https://www.shinycards.se/sidor/allmana-kopevillkor
     # (2026-12-09) give free delivery over 3 499 kr, state no price below it
     # ("Avgifter för frakt anges separat") and free pickup at its Helsingborg
@@ -407,7 +415,10 @@ defmodule TcgCheap.Sealed.Shops.Sweden do
         "psa",
         "graded",
         "deck box",
-        "jumbo mynt"
+        "jumbo mynt",
+        "b vara",
+        "bvara",
+        "paradigm trigger box"
       ],
       currency: "SEK",
       country: "SE",
@@ -421,11 +432,19 @@ defmodule TcgCheap.Sealed.Shops.Sweden do
     # singles and other games, and sells acrylic display cases for boxes and
     # bundles. The title decides what is sealed; the acrylic cases, deck boxes,
     # portfolios, Topps football cards and One Piece products are excluded by
-    # phrase, as is the 30th Celebration "slumpmässigt" (random) collection,
-    # which says so only in its slug. Its battle figures, spinners, playsets,
-    # clip-on bandoliers, play-and-display cases, carry cases and the eraser
-    # sold with two booster packs are toys and stationery, not sealed products,
-    # and are kept out by phrase. Delivery: its terms
+    # phrase, as are the 30th Celebration "slumpmässigt" (random) collection,
+    # which says so only in its slug, and its mystery boxes, which are no product
+    # of one design. Its battle figures, battle spinners, playsets, clip-on
+    # bandoliers and play-and-display and carry cases are toys, not sealed
+    # products, and are kept out by phrase; the eraser sold with two booster
+    # packs is a sealed 2-pack blister and stays. A B-stock copy ("B-vara", also
+    # "bvara") is kept out by phrase. The shop's "Lucario Ex League Battle Deck"
+    # wording is kept out as well: it leaves out "Mega", so it cannot be told
+    # from the Mega deck, and the matcher's choice would price one product with
+    # the other's listings. Its listing names no currency; its product pages
+    # state SEK (`<meta itemprop="priceCurrency" content="SEK">` and the cart
+    # script's `currency: 'SEK'`), and every tile's shown price must name kronor.
+    # Delivery: its terms
     # https://www.swepoke.se/sidor/terms-and-conditions (2026-12-09) state
     # 2-5 days with Postnord, no price and no free-delivery threshold.
     %Shop{
@@ -443,13 +462,16 @@ defmodule TcgCheap.Sealed.Shops.Sweden do
         "topps",
         "one piece",
         "slumpmassigt",
+        "mystery",
+        "lucario ex league battle deck",
         "battle figure",
-        "spinner",
+        "battle spinner",
         "playset",
         "clip n go",
         "play n display",
         "carry case",
-        "eraser"
+        "b vara",
+        "bvara"
       ],
       currency: "SEK",
       country: "SE",

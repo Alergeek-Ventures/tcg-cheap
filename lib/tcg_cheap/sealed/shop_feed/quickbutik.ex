@@ -3,53 +3,96 @@ defmodule TcgCheap.Sealed.ShopFeed.Quickbutik do
   Reads the category listing of a Quickbutik storefront (a server-rendered shop
   whose tiles are `div.product` elements). A shop entry names its Pokémon
   categories in `listing_paths` (or the one in `feed_path`); page `n` of a
-  listing is `?page=n` (page 1 is the listing itself), and every path is a
-  listing of its own with its own total, its products de-duplicated across
-  paths by their shop id.
+  listing is `?page=n&sort=pid_0`, and every path is a listing of its own with
+  its own total, its products de-duplicated across paths by their shop id.
 
-  Each page embeds the platform's `pagination` object
-  (`total_page_count`, `current_page`, `total_product_count`). The fetch fails
-  when page 1 has no such object with all three numbers, when a page's
-  `current_page` is not the page asked, when the page count or the total
-  changes between pages, or when the distinct product ids read over all pages
-  are not the total; a page that adds no product before the total is
-  `:empty_page`. The page limit is checked before each request.
+  Each page embeds the platform's `pagination` object with its page count, the
+  page it is, the product total and the listing's own sort key. The fetch fails
+  when page 1 has no such object with all four, when a page's `current_page` is
+  not the page asked for, when the page count or the total changes between
+  pages, when the listing announces more pages than the shop's `max_pages`, when
+  a page is served in another order than the one asked for, or when the distinct
+  product ids read over all pages are not the total; a page that adds no product
+  before the total is `:empty_page`, and a page whose products are none of them
+  readable (nor a recognised sold-out tile) fails as `:unrecognised_listing`
+  instead of being skipped. The page walk, the limit and the completeness check
+  are `TcgCheap.Sealed.ShopFeed.HtmlListing.read/3`; the limit is judged from
+  page 1's stated count before any later page is requested.
 
-  A tile gives its id (`data-pid`), its title (`data-s-title`, HTML-unescaped),
-  its price and its stock. Three themes are read, each decided from its own
-  markers and a page that shows none of them fails the fetch:
+  Every page is requested in one pinned order, product id (`sort=pid_0`), the
+  order key the platform's own listing script puts in the URL and one saved
+  page's default. A total order is what keeps a tie from reshuffling a product
+  from one page to another between requests; a page that states another order
+  fails the fetch rather than reading as an incomplete listing. (The parameter
+  and the key are the page's own; no page was requested to re-confirm them.)
 
-    * "nova": the selling price is the `span.product-price` and the stock is a
-      `span` with a non-empty `data-in-stock-text` (in stock) or the
-      `span.text-soldout` ("Ej i lager", sold out);
-    * "orion"/"swift": the selling price is the `span.product-price` and the
-      stock is a `span` with `data-in-stock-text` (in stock); a tile with no
-      such span states no stock and is skipped;
+  A tile gives its id (`data-pid`), its title (`data-s-title`, which the HTML
+  parser has already unescaped) and its price. Three themes are read. The theme
+  is decided per page, in the order of how specific its marker is — "lua" by a
+  tile's `data-price`, "swift" (the orion template) by its cart icon, "nova" by
+  its cart form or, on a page of sold-out tiles only, its sold-out class — and a
+  page showing none of them fails the fetch. Because the order decides, another
+  theme's sold-out class on a lua or swift page cannot make that page
+  unreadable.
+
+    * "nova": the selling price is the `span.product-price`; in stock is the
+      shop's stock span whose printed text is its own `data-in-stock-text`
+      label, sold out is `span.text-soldout` ("Ej i lager");
+    * "swift": the same price and the same stock span; a swift tile with no
+      stock span states no stock and is skipped, as its sold-out markup was
+      never seen;
     * "lua": the selling price is the `span.text-accent` or
-      `span.text-discounted-price` and the stock is the cart button
-      (`button[aria-label="Lägg i varukorg"]`, in stock) or its sold-out link
-      ("Ej tillgänglig"). Images are the lazy `ix-src`.
+      `span.text-discounted-price` (never the crossed-out one beside it), and
+      the stock is the cart button (`button[aria-label="Lägg i varukorg"]`, in
+      stock) or its sold-out link ("Ej tillgänglig"). Images are the lazy
+      `ix-src`.
+
+  The stock is read from what the tile prints, never from an attribute alone: a
+  span carrying `data-in-stock-text` counts as in stock only when its text is
+  that label (with or without its period), and any known sold-out marker of any
+  theme in the tile — `span.text-soldout`, "Ej tillgänglig", or a span, link or
+  button printing "Ej i lager", "Slut i lager", "Slutsåld" or "Tillfälligt
+  slut" — makes it out of stock. A tile with both is not read (skipped and
+  counted, never taken as in stock). A tile a theme cannot state either way is
+  skipped and counted, not assumed out of stock. A sold-out or pre-order tile
+  that shows no price is no offer (every offer has a price) and is counted
+  apart, quietly: that is a normal state of the listing, not a broken tile, and
+  it raises no "invalid products" warning. Such a product therefore has no offer
+  while it is sold out, and none is kept as unavailable in its place. A tile that
+  says it is in stock but shows no readable price is a broken read and counts as
+  an invalid product.
 
   A reduced tile shows the crossed-out price beside the selling one; the price
   read is the selling one, and it must equal the tile's `data-s-price` (or
   `data-price`) amount. A tile whose two prices differ, or whose price cannot be
-  read, is skipped and counted rather than stored at a guessed price.
+  read, is skipped and counted rather than stored at a guessed price. The shown
+  price must say kronor ("279 kr", "2 499 kr", or "SEK"). That is the only unit
+  check where a page names no currency (Swepoke's listing), and the check is
+  partial by nature: "kr" is also the Norwegian and Danish krone, and the bot
+  keeps no session, so a foreign rendering would have to be served unasked.
+  Where a page does name a currency (its switcher, else its scripts), it must be
+  the shop's own.
 
-  Pre-orders are never in stock: a tile whose title or text marks it as one
-  (`TcgCheap.Sealed.Matcher.preorder_title?/1`, "Släpps", "Kommer snart") is a
-  pre-order. A tile marked "Ej i lager" is out of stock; a tile of a theme that
-  states no sold-out marker and no in-stock one is skipped and counted, not
-  guessed. Product links must be paths on the shop's host, photos the shop's CDN.
+  Pre-orders are never in stock, whatever button the theme renders. The shared
+  matcher's pre-order words are read from the tile's text and from the product's
+  URL slug, where a shop keeps them after dropping the mark from a released
+  title ("forhandsbokning", "forbestallning", "forbokning", "preorder",
+  "pre-order"); a tile that says "Släpps" or "Kommer snart", or whose title
+  holds a release word followed by a date ("RELEASE DEC 10"), is one too.
+
+  Product links must be paths on the shop's host, photos the shop's CDN.
 
   The categories mix plush toys, sleeves, binders, single and graded cards,
   repacks, live-break slots and other games, so a product counts when its title
   names a sealed product (`TcgCheap.Sealed.Matcher.sealed_title?/1`) and names
-  nothing the matcher excludes (damaged, opened or used copies, lots, repacks,
-  singles and accessories); a title or link the shop marks as damaged is
-  dropped too. The matcher's own exclusion rules and edition qualifiers keep
-  those apart from the English catalogue products; a title naming "Japansk",
-  "Koreansk", "Kinesisk" or a Japanese set code never matches an English one.
-  See `TcgCheap.Sealed.ShopFeed` for the shared limits.
+  nothing the matcher excludes (damaged or opened copies, lots, repacks,
+  singles and accessories); the shop's own `excluded_title_phrases` drop the
+  damaged, B-stock and ambiguous titles it marks ("b vara", "bvara"), in the
+  title or the slug, and are not shared with other shops. The matcher's edition
+  qualifiers keep Japanese, Korean and Chinese products apart from the English
+  catalogue: a title naming "Japansk", "Koreansk", "Kinesisk" or a Japanese set
+  code never matches an English product. See `TcgCheap.Sealed.ShopFeed` for the
+  shared limits.
   """
 
   @behaviour TcgCheap.Sealed.ShopFeed
@@ -61,24 +104,39 @@ defmodule TcgCheap.Sealed.ShopFeed.Quickbutik do
   alias TcgCheap.Sealed.ShopFeed.HtmlListing
 
   @spaces ~r/[\s\x{a0}]+/u
-  @price ~r/\A([0-9]{1,7})(?:[.,]([0-9]{1,2}))?\z/u
-  @shown_price ~r/\A([0-9]{1,7})(?:[.,]([0-9]{1,2}))?kr\z/iu
+  @amount ~r/\A([0-9]{1,7})(?:[.,]([0-9]{1,2}))?(?:kr|sek)?\.?\z/iu
+  @kronor ~r/(?:kr|sek)\.?\z/iu
   @pagination ~r/"pagination":\{[^{}]*\}/u
   @currency ~r/currency: '([A-Z]{3})'/u
   @page_count ~r/"total_page_count":([0-9]+)/u
   @current_page ~r/"current_page":([0-9]+)/u
   @product_count ~r/"total_product_count":"?([0-9]+)"?/u
+  @sort ~r/"sort":"([^"]*)"/u
   @image_hosts ["cdn.quickbutik.com"]
+  # The order every page is asked for: product id, a total order, so no tie can
+  # reshuffle a product from one page to another. The platform's listing script
+  # sets the listing's `sort` parameter from its order selector, and one saved
+  # page's own default is this key.
+  @order "pid_0"
+  # The Swedish sold-out labels the themes print.
+  @sold_out_labels [
+    "ej i lager",
+    "ej tillganglig",
+    "slut i lager",
+    "slutsald",
+    "tillfalligt slut"
+  ]
   # Pre-order marks the shared matcher does not know: a Swedish release date
-  # ("Släpps 2026-…") and "Kommer snart", compared as normalized whole words.
+  # ("Släpps 2026-…") and "Kommer snart", all normalized.
   @preorder_words ["slapps", "kommer snart"]
+  @release ~r/\brelease\b[^0-9]{0,15}[0-9]{1,2}\b/u
 
   @impl true
   def fetch(%Shop{} = shop, req_options) do
     with {:ok, products} <-
            HtmlListing.read_paths(paths(shop), &read_listing(shop, &1, req_options)) do
       products = Enum.reject(products, &ShopFeed.excluded_slug?(shop, &1.path))
-      {:ok, HtmlListing.offers(shop, products, &sealed?/1)}
+      {:ok, HtmlListing.offers(shop, priced(shop, products), &sealed?/1)}
     end
   end
 
@@ -86,64 +144,44 @@ defmodule TcgCheap.Sealed.ShopFeed.Quickbutik do
   def image_hosts(_shop), do: @image_hosts
 
   defp paths(%Shop{listing_paths: [_ | _] = paths}), do: paths
-  defp paths(%Shop{feed_path: path}), do: [path]
+  defp paths(%Shop{feed_path: path}) when is_binary(path) and path != "", do: [path]
+  # A shop with no path configured reads nothing rather than the empty path.
+  defp paths(_shop), do: []
 
   defp sealed?(title), do: Matcher.sealed_title?(title) and not Matcher.excluded?(title)
 
+  # An offer needs a price and a known stock state. A sold-out or pre-order tile
+  # that shows no price is no offer (every offer has a price), and neither is a
+  # tile whose theme states no stock; both are counted here and dropped before
+  # `offers/3`, quietly, because a sold-out product without a shown price is a
+  # normal state of the listing, not a broken tile. They still proved the
+  # listing complete. A tile that says it is in stock but shows no readable
+  # price is not dropped here: it reaches `offers/3` as invalid, so a broken
+  # price stays visible.
+  defp priced(shop, products) do
+    {offers, skipped} =
+      Enum.split_with(
+        products,
+        &(is_boolean(&1.in_stock) and (is_binary(&1.price) or &1.in_stock))
+      )
+
+    no_price = Enum.count(skipped, &is_nil(&1.price))
+    no_stock = length(skipped) - no_price
+
+    if skipped != [] do
+      Logger.debug(fn ->
+        "quickbutik #{shop.key}: #{no_price} without a shown price, " <>
+          "#{no_stock} without a known stock state"
+      end)
+    end
+
+    offers
+  end
+
   # -- Pages -----------------------------------------------------------------
 
-  defp read_listing(shop, path, req_options) do
-    read_pages(shop, path, req_options, 1, nil, %{}, [])
-  end
-
-  defp read_pages(shop, path, req_options, number, first, ids, acc) do
-    with :ok <- within_limit(number, shop.max_pages),
-         {:ok, page} <- request(shop, path, req_options, number),
-         :ok <- check_page(page, number, first) do
-      ids = Enum.reduce(page.products, ids, &put_id(&2, &1.id))
-      acc = Enum.reverse(page.products, acc)
-      read = map_size(ids)
-
-      Logger.debug(fn ->
-        "quickbutik #{shop.key} #{path} page #{number}: #{length(page.products)} tiles, " <>
-          "#{page.total} listed, #{read} ids so far"
-      end)
-
-      cond do
-        read > page.total -> {:error, {:incomplete_listing, read, page.total}}
-        number >= page.pages -> finish(ids, page.total, acc)
-        true -> read_pages(shop, path, req_options, number + 1, first || page, ids, acc)
-      end
-    end
-  end
-
-  defp put_id(ids, id) when is_binary(id) and id != "", do: Map.put(ids, id, true)
-  defp put_id(ids, _id), do: ids
-
-  defp finish(ids, total, acc) do
-    read = map_size(ids)
-
-    if read == total,
-      do: {:ok, Enum.reverse(acc)},
-      else: {:error, {:incomplete_listing, read, total}}
-  end
-
-  defp within_limit(number, max_pages) when number > max_pages, do: {:error, :too_many_pages}
-  defp within_limit(_number, _max_pages), do: :ok
-
-  defp check_page(page, number, first) do
-    cond do
-      page.page != number -> {:error, :pagination_changed}
-      not consistent?(page, first) -> {:error, :pagination_changed}
-      page.pages < number -> {:error, :pagination_changed}
-      page.products == [] and page.total > 0 -> {:error, :empty_page}
-      true -> :ok
-    end
-  end
-
-  # Every page of a listing must repeat its first page's page count and total.
-  defp consistent?(_page, nil), do: true
-  defp consistent?(page, first), do: page.pages == first.pages and page.total == first.total
+  defp read_listing(shop, path, req_options),
+    do: HtmlListing.read(&request(shop, path, req_options, &1), shop.max_pages)
 
   defp request(shop, path, req_options, number) do
     with {:ok, response} <- ShopFeed.get(shop, page_path(path, number), [], req_options),
@@ -152,8 +190,12 @@ defmodule TcgCheap.Sealed.ShopFeed.Quickbutik do
     end
   end
 
-  defp page_path(path, 1), do: path
-  defp page_path(path, number), do: "#{path}?page=#{number}"
+  # Every page is asked for in the pinned order (see `@order`), so the listing
+  # cannot hand out another one; page 1 states the total and the page count.
+  defp page_path(path, number) do
+    separator = if String.contains?(path, "?"), do: "&", else: "?"
+    path <> separator <> "page=" <> Integer.to_string(number) <> "&sort=" <> @order
+  end
 
   defp parse_page(shop, document) do
     tiles =
@@ -162,14 +204,18 @@ defmodule TcgCheap.Sealed.ShopFeed.Quickbutik do
       |> Enum.filter(&readable_tile?/1)
 
     with {:ok, pagination} <- pagination(document),
+         :ok <- pinned_order(pagination.sort),
          {:ok, theme} <- theme(tiles),
          :ok <- stated_currency(shop, document) do
+      products = Enum.map(tiles, &tile(shop, theme, &1))
+
       {:ok,
        %{
-         page: pagination.page,
-         pages: pagination.pages,
+         number: pagination.page,
+         last: pagination.pages,
          total: pagination.total,
-         products: Enum.map(tiles, &tile(shop, theme, &1))
+         products: products,
+         recognised: Enum.all?(products, &described?/1)
        }}
     else
       :error -> {:error, :unrecognised_listing}
@@ -177,9 +223,29 @@ defmodule TcgCheap.Sealed.ShopFeed.Quickbutik do
     end
   end
 
+  # A listing served in another order than the one asked for cannot be trusted
+  # to be complete over its pages, whatever it states.
+  defp pinned_order(@order), do: :ok
+
+  defp pinned_order(sort) do
+    Logger.warning("quickbutik listing served in order #{inspect(sort)}, not #{@order}")
+    {:error, {:unexpected_order, sort}}
+  end
+
+  # A tile this reader knows even without a price: identity (id, title, path)
+  # plus a stock state, with the price only where one is shown (an in-stock
+  # tile must show one). `HtmlListing.check_products/1` accepts a page when at
+  # least one tile is readable or the page is recognised; a page of sold-out
+  # tiles with no prices is recognised, while a page whose tiles are all
+  # unreadable fails as `:unrecognised_listing`.
+  defp described?(product) do
+    Enum.all?([:id, :title, :path], &is_binary(product[&1])) and is_boolean(product.in_stock) and
+      (is_binary(product.price) or product.in_stock == false)
+  end
+
   # A page that states its prices in another currency than the shop's own is no
-  # price of this shop. Two of the three themes never name one, so a page that
-  # names none is read as the shop's own.
+  # price of this shop. A page that names none is read as the shop's own (the
+  # price's kronor unit is checked on every tile).
   defp stated_currency(shop, document) do
     expected = shop.currency
 
@@ -198,7 +264,7 @@ defmodule TcgCheap.Sealed.ShopFeed.Quickbutik do
   end
 
   # The currency the page's prices are in: the storefront's currency switcher
-  # names it, and its analytics config repeats it.
+  # names it, and its analytics config repeats it (Shinycards' only statement).
   defp currency(document) do
     dropdown = document |> Floki.find("#currencyDropdown") |> Floki.text() |> String.trim()
 
@@ -218,8 +284,8 @@ defmodule TcgCheap.Sealed.ShopFeed.Quickbutik do
 
   # The platform's own pagination, in the page's store JSON. It is present on
   # every page of a paged listing; a category with pagination turned off states
-  # null in all three fields, which is no proof of completeness and fails the
-  # fetch like a missing object.
+  # null in all fields, which is no proof of completeness and fails the fetch
+  # like a missing object.
   defp pagination(document) do
     script =
       document
@@ -231,59 +297,65 @@ defmodule TcgCheap.Sealed.ShopFeed.Quickbutik do
          [object] <- Regex.run(@pagination, script),
          [_, pages] <- Regex.run(@page_count, object),
          [_, page] <- Regex.run(@current_page, object),
-         [_, total] <- Regex.run(@product_count, object) do
+         [_, total] <- Regex.run(@product_count, object),
+         [_, sort] <- Regex.run(@sort, object),
+         true <- sort != "" do
       {:ok,
        %{
          pages: String.to_integer(pages),
          page: String.to_integer(page),
-         total: String.to_integer(total)
+         total: String.to_integer(total),
+         sort: sort
        }}
     else
       _ -> {:error, :unrecognised_listing}
     end
   end
 
-  # A tile the listing's own template renders with a handlebars expression is
-  # not a product; neither is a div.product without a product id.
+  # A `div.product` without a product id is no product of the listing; the
+  # platform renders no tile without one.
   defp readable_tile?(tile) do
     id = attribute(tile, "data-pid")
-    class = class(tile)
-
-    is_binary(id) and id != "" and
-      not String.contains?(class, "{{") and
-      not String.contains?(class, "${") and
-      not String.contains?(Floki.text(tile), "{{")
+    is_binary(id) and id != ""
   end
 
   # -- Themes ----------------------------------------------------------------
 
   defp theme([]), do: {:ok, nil}
 
+  # A theme is decided by a marker its pages always render, in order of how
+  # specific it is: a lua tile owns its price in `data-price`, a swift one shows
+  # its cart icon, and the rest is nova, whose cart form (or, on a page of
+  # sold-out tiles only, sold-out class) is what a nova page always renders.
+  # Because the order decides, a sold-out class of another theme in a swift or
+  # lua page cannot make that page unrecognisable.
   defp theme(tiles) do
-    case for(theme <- [:lua, :nova, :swift], present?(tiles, theme), do: theme) do
-      [theme] -> {:ok, theme}
-      _none_or_several -> :error
+    cond do
+      present?(tiles, :lua) -> {:ok, :lua}
+      present?(tiles, :swift) -> {:ok, :swift}
+      present?(tiles, :nova) -> {:ok, :nova}
+      true -> :error
     end
   end
 
   defp present?(tiles, theme), do: Enum.any?(tiles, &marker?(&1, theme))
 
   defp marker?(tile, :lua), do: attribute(tile, "data-price") != nil
+  defp marker?(tile, :swift), do: Floki.find(tile, "svg.icon-list-cart") != []
 
   defp marker?(tile, :nova),
     do: Floki.find(tile, "form.qs-cart") != [] or Floki.find(tile, "span.text-soldout") != []
 
-  defp marker?(tile, :swift), do: Floki.find(tile, "svg.icon-list-cart") != []
-
   # -- Products --------------------------------------------------------------
 
   defp tile(shop, theme, tile) do
-    availability = availability(theme, tile)
+    path = product_path(shop, tile)
+    availability = availability(theme, tile, path)
 
     %{
       id: attribute(tile, "data-pid"),
       title: attribute(tile, "data-s-title"),
-      path: product_path(shop, tile),
+      path: path,
       image: image(tile),
       price: price(theme, tile),
       in_stock: availability.in_stock,
@@ -315,7 +387,9 @@ defmodule TcgCheap.Sealed.ShopFeed.Quickbutik do
   end
 
   # The charged price: the tile's own amount and the selling price shown beside
-  # any crossed-out one must agree; a tile where they do not is no price.
+  # any crossed-out one must agree; a tile where they do not is no price. The
+  # shown one must carry kronor, the only unit a page that names no currency is
+  # trusted by.
   defp price(theme, tile) do
     with {:ok, stated} <- amount(attribute(tile, "data-s-price") || attribute(tile, "data-price")),
          {:ok, shown} <- shown_price(theme, tile),
@@ -326,76 +400,97 @@ defmodule TcgCheap.Sealed.ShopFeed.Quickbutik do
     end
   end
 
+  defp shown_price(theme, tile) do
+    node =
+      case theme do
+        :lua ->
+          HtmlListing.first(tile, "span.text-accent") ||
+            HtmlListing.first(tile, "span.text-discounted-price")
+
+        _nova_or_swift ->
+          HtmlListing.first(tile, "span.product-price")
+      end
+
+    with node when node != nil <- node,
+         text when is_binary(text) <- HtmlListing.text(node),
+         true <- Regex.match?(@kronor, text) do
+      amount(text)
+    end
+  end
+
   defp amount(nil), do: :error
 
   defp amount(text) do
-    case Regex.run(@price, String.replace(text, @spaces, "")) do
+    case Regex.run(@amount, String.replace(text, @spaces, "")) do
       [_, whole] -> {:ok, Decimal.new(whole)}
       [_, whole, cents] -> {:ok, Decimal.new(whole <> "." <> cents)}
       nil -> :error
     end
   end
 
-  defp shown_price(:lua, tile) do
-    node =
-      HtmlListing.first(tile, "span.text-accent") ||
-        HtmlListing.first(tile, "span.text-discounted-price")
-
-    price_text(node)
-  end
-
-  defp shown_price(_theme, tile), do: price_text(HtmlListing.first(tile, "span.product-price"))
-
-  defp price_text(nil), do: :error
-
-  defp price_text(node) do
-    case Regex.run(@shown_price, String.replace(Floki.text(node), @spaces, "")) do
-      [_, whole] -> {:ok, Decimal.new(whole)}
-      [_, whole, cents] -> {:ok, Decimal.new(whole <> "." <> cents)}
-      nil -> :error
+  defp availability(theme, tile, path) do
+    if preorder?(tile, path) do
+      %{in_stock: false, preorder: true}
+    else
+      case {sold_out?(tile), in_stock?(theme, tile)} do
+        {true, true} -> %{in_stock: nil, preorder: false}
+        {true, false} -> %{in_stock: false, preorder: false}
+        {false, true} -> %{in_stock: true, preorder: false}
+        {false, false} -> %{in_stock: nil, preorder: false}
+      end
     end
   end
 
-  defp availability(theme, tile) do
-    if preorder?(tile),
-      do: %{in_stock: false, preorder: true},
-      else: %{in_stock: stock(theme, tile), preorder: false}
+  # A pre-order is never in stock, whatever button the theme renders. The
+  # shared matcher knows the shops' pre-order words (Swedish "Förhandsbokning",
+  # "Förhandsbeställning", "Förbeställning", "Förboka", English "pre-order"),
+  # so its test runs on the tile's text and on the product's URL slug, where the
+  # shop keeps the word after dropping it from a released title.
+  defp preorder?(tile, path) do
+    title = attribute(tile, "data-s-title") || ""
+    text = Floki.text(tile, sep: " ")
+    normalized = Matcher.normalize(title <> " " <> text)
+
+    Matcher.preorder_title?(title <> " " <> text) or
+      Matcher.preorder_title?(to_string(path)) or
+      Enum.any?(@preorder_words, &String.contains?(" " <> normalized <> " ", " " <> &1 <> " ")) or
+      Regex.match?(@release, normalized)
   end
 
-  # A pre-order is never in stock, whatever button the theme renders.
-  defp preorder?(tile) do
-    text = tile |> Floki.text(sep: " ") |> Matcher.normalize()
-    padded = " " <> text <> " "
+  # The stock a tile prints. A theme's in-stock state is its own marker: lua's
+  # buy button, else the stock span whose visible text is the shop's in-stock
+  # label. The sold-out labels of every theme are read together, so one theme's
+  # sold-out tile on another theme's page is still out of stock.
+  defp in_stock?(:lua, tile), do: labelled?(tile, "button", "Lägg i varukorg")
 
-    Matcher.preorder_title?(text) or
-      Enum.any?(@preorder_words, &String.contains?(padded, " " <> &1 <> " "))
-  end
-
-  defp stock(:nova, tile) do
-    cond do
-      in_stock_marker?(tile) -> true
-      Floki.find(tile, "span.text-soldout") != [] -> false
-      true -> nil
-    end
-  end
-
-  defp stock(:swift, tile), do: if(in_stock_marker?(tile), do: true)
-
-  defp stock(:lua, tile) do
-    cond do
-      labelled?(tile, "button", "Lägg i varukorg") -> true
-      labelled?(tile, "a", "Ej tillgänglig") -> false
-      true -> nil
-    end
-  end
-
-  defp in_stock_marker?(tile) do
+  defp in_stock?(_nova_or_swift, tile) do
     tile
-    |> Floki.find("span")
-    |> Enum.any?(
-      &(is_binary(attribute(&1, "data-in-stock-text")) and
-          attribute(&1, "data-in-stock-text") != "")
-    )
+    |> Floki.find("span[data-in-stock-text]")
+    |> Enum.any?(fn span ->
+      label = attribute(span, "data-in-stock-text")
+      text = HtmlListing.text(span) || ""
+
+      is_binary(label) and label != "" and same_label?(text, label)
+    end)
+  end
+
+  defp same_label?(text, label) do
+    text = String.downcase(text)
+    text == String.downcase(label) or text == String.downcase(label) <> "."
+  end
+
+  # Every theme's sold-out state, read from what the tile prints: nova's
+  # `span.text-soldout`, lua's "Ej tillgänglig" link, or any span, link or
+  # button whose whole text is one of the Swedish sold-out labels. Reading them
+  # together keeps one theme's sold-out tile out of stock on another theme's
+  # page.
+  defp sold_out?(tile) do
+    Floki.find(tile, "span.text-soldout") != [] or
+      labelled?(tile, "a", "Ej tillgänglig") or
+      labelled?(tile, "button", "Ej tillgänglig") or
+      tile
+      |> Floki.find("span, a, button")
+      |> Enum.any?(&(Matcher.normalize(HtmlListing.text(&1) || "") in @sold_out_labels))
   end
 
   # The "lua" theme renders its sold-out link with the attribute misspelled
@@ -405,8 +500,6 @@ defmodule TcgCheap.Sealed.ShopFeed.Quickbutik do
     |> Floki.find(tag)
     |> Enum.any?(&(attribute(&1, "aria-label") == label or attribute(&1, "area-label") == label))
   end
-
-  defp class(node), do: node |> Floki.attribute("class") |> Enum.join(" ")
 
   # A tile without the attribute read is unreadable, not a crash:
   # `Floki.attribute/2` has no clause for nil.
