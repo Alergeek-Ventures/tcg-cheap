@@ -1731,11 +1731,13 @@ defmodule TcgCheap.Sealed.Shops.Poland do
   def deliveries do
     %{
       "bangerpack" => %{
-        # To Poland €11.99, the dearest of its rates by weight (a parcel up to
-        # 4.7 kg; €10.49 up to 0.5 kg, €11.49 up to 2.7 kg), as the shipping
-        # details of its product pages state (2026-12-09; 53.21 zł at that
-        # day's 4.4382); its FAQ names no free delivery.
-        shipping_from: Decimal.new("53.21"),
+        # To Poland €11.99, the dearest of its three rates by weight (a parcel
+        # up to 4.7 kg; €10.49 up to 0.5 kg, €11.49 up to 2.7 kg), as the
+        # shipping details of its product pages state (2026-12-09): the rates
+        # lie €1.50 apart, so the dearest covers every single product.
+        # Converted at that day's 4.4382 and rounded up; its FAQ names no free
+        # delivery.
+        shipping_from: Decimal.new("53.22"),
         free_shipping_from: nil,
         currency: "PLN"
       },

@@ -298,7 +298,7 @@ defmodule TcgCheap.Sealed.Market do
 
   @doc """
   A shop's delivery to the market in the market's currency, as the shop's
-  terms give it (`terms/2`): `%{shipping_from: cheapest delivery,
+  terms give it (`terms/2`): `%{shipping_from: the delivery price of `TcgCheap.Sealed.Shop`,
   free_shipping_from: order value from which it is free or nil}`. Nil for a
   shop that is not delivering or whose delivery cannot be converted.
   """
