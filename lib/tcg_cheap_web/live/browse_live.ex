@@ -599,6 +599,16 @@ defmodule TcgCheapWeb.BrowseLive do
                   phx-debounce="300"
                   placeholder={search_placeholder(@filters.mode, @set_page)}
                 />
+                <.link
+                  :if={Paths.scanner()}
+                  id="guide-search-camera"
+                  class="scanner-camera"
+                  href={Paths.scanner()}
+                  title={gettext("Skanuj kartę aparatem")}
+                >
+                  <.fluent_icon name={:camera} class="scanner-camera-icon" />
+                  <span class="sr-only">{gettext("Skanuj kartę aparatem")}</span>
+                </.link>
               </div>
               <input
                 :if={@filters.mode == :cards and @filters.expansion}

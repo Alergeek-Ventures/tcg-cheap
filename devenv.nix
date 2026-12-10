@@ -26,6 +26,9 @@ let
   });
 in
 {
+  # Ortex compiles a Rust NIF; the ONNX Runtime it links is built during cargo.
+  languages.rust.enable = true;
+
   packages = [
     elixir
     pkgs.postgresql_18

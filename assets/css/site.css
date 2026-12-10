@@ -1681,3 +1681,122 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
 .guide-world .home-set-when { color: var(--muted); font-size: .8rem; }
 .guide-world .home-set:active { background: var(--bench-light); }
 @media (hover: hover) and (pointer: fine) { .guide-world .home-set:hover { border-color: var(--ink); } .guide-world .home-set:hover .home-set-name { color: var(--orange); } }
+
+
+/* The card scanner: the camera in a card-sized guide frame on an ink screen, then the
+   scanned card's row. The hook owns the stage's children, so every state is CSS: the line
+   the state says, the start button's return, the download's progress. */
+/* The scanner's column is the guide's article width. */
+.guide-world .scanner-page { block-size: 100dvh; display: grid; grid-template-rows: minmax(0, 1fr) auto; margin-inline: auto; max-inline-size: 36rem; }
+/* The camera stage, as a scanning app has it: on a phone the camera spans the screen
+   from edge to edge right under the header, the state's line and the controls lie on
+   the picture, and the first result shows under it without scrolling. Every child sits
+   in the one grid cell; the hook only flips data-state. */
+.guide-world .card-scanner { background: var(--ink); color: var(--paper); display: grid; grid-template: "stage" minmax(0, 1fr) / minmax(0, 1fr); min-block-size: 0; overflow: clip; position: relative; }
+.guide-world .card-scanner > * { grid-area: stage; }
+.guide-world .scanner-view { block-size: 100%; container-type: size; overflow: clip; position: relative; }
+.guide-world #card-scanner-video { block-size: 100%; display: block; inline-size: 100%; object-fit: cover; }
+/* The card's own shape, which the hook reads as the crop: four corner brackets, and
+   the picture around it dimmed so the eye goes to the frame. */
+.guide-world .scanner-frame {
+  --corner: 2.25rem; --line: 4px; --frame-color: var(--paper);
+  /* The card's shape, as large as fits between the state's line on top and the
+     controls under it: the overlays never cover it. */
+  --above: 3.5rem; --below: 5.5rem;
+  aspect-ratio: 63 / 88; block-size: min(100cqh - var(--above) - var(--below), 86cqw * 88 / 63); border-radius: .9rem; box-shadow: 0 0 0 100vmax rgb(0 0 0 / 38%);
+  background:
+    linear-gradient(var(--frame-color) 0 0) top left / var(--corner) var(--line), linear-gradient(var(--frame-color) 0 0) top left / var(--line) var(--corner),
+    linear-gradient(var(--frame-color) 0 0) top right / var(--corner) var(--line), linear-gradient(var(--frame-color) 0 0) top right / var(--line) var(--corner),
+    linear-gradient(var(--frame-color) 0 0) bottom left / var(--corner) var(--line), linear-gradient(var(--frame-color) 0 0) bottom left / var(--line) var(--corner),
+    linear-gradient(var(--frame-color) 0 0) bottom right / var(--corner) var(--line), linear-gradient(var(--frame-color) 0 0) bottom right / var(--line) var(--corner);
+  background-repeat: no-repeat; inset-block-start: calc(var(--above) + (100cqh - var(--above) - var(--below)) / 2); inset-inline-start: 50%; pointer-events: none; position: absolute; translate: -50% -50%;
+}
+.guide-world .card-scanner[data-state="found"] .scanner-frame { --frame-color: oklch(0.8 0.17 150); }
+.guide-world .card-scanner[data-state="scanning"][data-hint="hold"] .scanner-frame { --frame-color: oklch(0.85 0.15 85); }
+/* While it scans, a line sweeps the frame: the scanner is at work. */
+.guide-world .scanner-frame::after { background: linear-gradient(90deg, transparent, color-mix(in oklch, var(--frame-color) 80%, transparent), transparent); block-size: 2px; content: ""; inset-inline: 8%; opacity: 0; position: absolute; }
+@media (prefers-reduced-motion: no-preference) {
+  .guide-world .card-scanner[data-state="scanning"] .scanner-frame::after { animation: scanner-sweep 2.4s ease-in-out infinite alternate; opacity: 1; }
+  .guide-world .scanner-result:first-child { animation: scanner-new 1.6s ease-out; }
+}
+@keyframes scanner-sweep { from { inset-block-start: 6%; } to { inset-block-start: 94%; } }
+@keyframes scanner-new { from { box-shadow: 0 0 0 3px var(--orange); } to { box-shadow: 0 0 0 3px transparent; } }
+@media (prefers-reduced-motion: no-preference) {
+  .guide-world .scanner-frame { transition: scale .25s cubic-bezier(.2, .8, .2, 1); }
+  .guide-world .card-scanner[data-state="found"] .scanner-frame { scale: 1.03; }
+}
+/* The download: a thin bar along the stage's top edge. */
+.guide-world #card-scanner-progress { align-self: start; appearance: none; background: rgb(255 255 255 / 20%); block-size: .3rem; border: 0; display: none; inline-size: 100%; z-index: 1; }
+.guide-world .card-scanner[data-state="loading"] #card-scanner-progress { display: block; }
+.guide-world #card-scanner-progress::-webkit-progress-bar { background: rgb(255 255 255 / 20%); }
+.guide-world #card-scanner-progress::-webkit-progress-value { background: var(--orange); }
+.guide-world #card-scanner-progress::-moz-progress-bar { background: var(--orange); }
+/* One line for the current state, a pill on the picture's top. */
+.guide-world .scanner-status { align-self: start; backdrop-filter: blur(6px); background: rgb(20 18 16 / 72%); border-radius: 999px; display: none; font-size: .875rem; justify-self: center; line-height: 1.35; margin: max(.9rem, env(safe-area-inset-top)) 1rem 0; max-inline-size: calc(100% - 2rem); padding: .45rem .9rem; text-align: center; text-wrap: balance; z-index: 1; }
+.guide-world .card-scanner[data-state="loading"] .scanner-status[data-for="loading"],
+.guide-world .card-scanner[data-state="starting"] .scanner-status[data-for="starting"],
+.guide-world .card-scanner[data-state="scanning"]:is([data-hint="none"], :not([data-hint])) .scanner-status[data-hint="none"],
+.guide-world .card-scanner[data-state="scanning"][data-hint="align"] .scanner-status[data-hint="align"],
+.guide-world .card-scanner[data-state="scanning"][data-hint="glare"] .scanner-status[data-hint="glare"],
+.guide-world .card-scanner[data-state="scanning"][data-hint="hold"] .scanner-status[data-hint="hold"],
+.guide-world .card-scanner[data-state="scanning"][data-hint="dark"] .scanner-status[data-hint="dark"],
+.guide-world .card-scanner[data-state="scanning"][data-hint="dark-torch"] .scanner-status[data-hint="dark-torch"],
+.guide-world .card-scanner[data-state="found"] .scanner-status[data-for="found"],
+.guide-world .card-scanner[data-state="denied"] .scanner-status[data-for="denied"],
+.guide-world .card-scanner[data-state="unsupported"] .scanner-status[data-for="unsupported"],
+.guide-world .card-scanner[data-state="error"] .scanner-status[data-for="error"] { display: block; }
+.guide-world .scanner-status[data-for="found"] { background: oklch(0.42 0.11 150 / 90%); }
+.guide-world .scanner-status[data-hint="hold"] { background: oklch(0.45 0.1 75 / 90%); }
+.guide-world .scanner-status:is([data-for="denied"], [data-for="error"], [data-for="unsupported"]) { align-self: center; border-radius: .75rem; }
+/* The controls on the picture's bottom edge: what the state needs, big enough for a thumb. */
+.guide-world .scanner-controls { align-items: center; align-self: end; background: linear-gradient(transparent, rgb(0 0 0 / 55%)); display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; padding: 2rem 1rem max(1rem, env(safe-area-inset-bottom)); z-index: 1; }
+.guide-world .scanner-button, .guide-world .scanner-photo { align-items: center; backdrop-filter: blur(6px); background: rgb(20 18 16 / 60%); border: 1px solid rgb(255 255 255 / 55%); border-radius: 999px; color: var(--paper); cursor: pointer; display: inline-flex; font: inherit; font-size: .875rem; font-weight: 700; gap: .5rem; justify-content: center; min-block-size: 3rem; padding-inline: 1.1rem; }
+.guide-world #card-scanner-start { background: var(--paper); border-color: var(--paper); color: var(--ink); display: none; }
+.guide-world .card-scanner:is([data-state="idle"], [data-state="denied"], [data-state="error"]) #card-scanner-start { display: inline-flex; }
+.guide-world .scanner-icon { block-size: 1.5rem; flex: none; inline-size: 1.5rem; }
+/* Round icon buttons while the camera runs. */
+.guide-world :is(.scanner-icon-button, .scanner-photo) { inline-size: 3.25rem; min-block-size: 3.25rem; padding: 0; }
+.guide-world .scanner-torch[hidden] { display: none; }
+.guide-world .scanner-torch[aria-pressed="true"] { background: var(--paper); color: var(--ink); }
+.guide-world .scanner-torch[aria-pressed="true"] .scanner-torch-off,
+.guide-world .scanner-torch[aria-pressed="false"] .scanner-torch-on { display: none; }
+.guide-world .scanner-photo:has(input:focus-visible) { outline: 3px solid var(--orange); outline-offset: 2px; }
+.guide-world .scanner-photo-label { block-size: 1px; clip-path: inset(50%); inline-size: 1px; overflow: clip; position: absolute; white-space: nowrap; }
+/* Without a camera the photo is the way in: it says so. */
+.guide-world .card-scanner:is([data-state="denied"], [data-state="unsupported"], [data-state="error"]) .scanner-photo { inline-size: auto; padding-inline: 1.1rem; }
+.guide-world .card-scanner:is([data-state="denied"], [data-state="unsupported"], [data-state="error"]) .scanner-photo-label { block-size: auto; clip-path: none; inline-size: auto; position: static; }
+.guide-world #card-scanner-file { block-size: 1px; clip-path: inset(50%); inline-size: 1px; overflow: clip; position: absolute; white-space: nowrap; }
+.guide-world .scanner-button:active, .guide-world .scanner-photo:active { background: rgb(255 255 255 / 25%); }
+@media (hover: hover) and (pointer: fine) {
+  .guide-world .scanner-button:hover, .guide-world .scanner-photo:hover { border-color: var(--orange); }
+}
+/* The results: the card list's row, then the printings of the same picture as links. */
+/* The sheet under the camera: the logo, and the scanned cards scrolling in it so the
+   camera keeps most of the screen. */
+.guide-world .scanner-sheet { background: var(--bench); border-block-start: 1px solid var(--ink); display: grid; gap: .75rem; grid-template-rows: auto minmax(0, 1fr); block-size: clamp(11rem, 30dvh, 15rem); padding: .75rem 1rem max(.75rem, env(safe-area-inset-bottom)); }
+.guide-world .scanner-sheet-head { align-items: center; display: flex; gap: 1rem; justify-content: space-between; min-block-size: 3rem; }
+.guide-world .scanner-logo { display: inline-flex; }
+.guide-world .scanner-logo img { block-size: 1.75rem; display: block; inline-size: auto; }
+.guide-world #scanner-results { min-block-size: 0; overflow-y: auto; overscroll-behavior: contain; }
+.guide-world .scanner-empty { align-content: center; block-size: 100%; border: 1px dashed var(--rule); box-sizing: border-box; color: var(--muted); display: grid; font-size: .875rem; margin: 0; padding: .75rem 1rem; text-align: center; text-wrap: balance; }
+.guide-world .scanner-clear { align-items: center; background: none; border: 1px solid var(--rule); color: var(--muted); cursor: pointer; display: inline-flex; flex: none; font: inherit; font-size: .875rem; min-block-size: 3rem; padding-inline: .75rem; }
+.guide-world .scanner-clear:active { color: var(--orange); }
+@media (hover: hover) and (pointer: fine) { .guide-world .scanner-clear:hover { border-color: var(--ink); color: var(--ink); } }
+.guide-world .scanner-result-list { display: grid; gap: .75rem; list-style: none; margin: 0; padding: 0; }
+.guide-world .scanner-result { display: grid; gap: .5rem; min-inline-size: 0; }
+.guide-world .scanner-language { background: var(--bench-light); border-inline-start: 3px solid var(--orange); font-size: .875rem; margin: 0; padding: .5rem .75rem; }
+.guide-world .scanner-alternatives { font-size: .875rem; }
+.guide-world .scanner-alternatives > p { color: var(--muted); margin: 0 0 .25rem; }
+.guide-world .scanner-alternatives ul { list-style: none; margin: 0; padding: 0; }
+.guide-world .scanner-alternatives a { align-items: center; border-block-end: 1px solid var(--rule); color: var(--ink); display: flex; flex-wrap: wrap; gap: .25rem .75rem; justify-content: space-between; min-block-size: 3rem; padding-inline: .25rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.guide-world .scanner-alternatives a span:last-child { color: var(--muted); }
+.guide-world .scanner-alternatives a:active { color: var(--orange); }
+@media (hover: hover) and (pointer: fine) { .guide-world .scanner-alternatives a:hover { color: var(--orange); } }
+/* How it works: three short points with a square marker, then the list's search. */
+/* The camera beside a search field: a plain link, 48px square, the same in every bar. */
+.guide-world .scanner-camera { align-items: center; color: var(--ink); display: inline-flex; flex: none; justify-content: center; min-block-size: 3rem; min-inline-size: 3rem; text-decoration: none; }
+.guide-world .scanner-camera-icon { block-size: 1.5rem; inline-size: 1.5rem; }
+.guide-world .scanner-camera:active { color: var(--orange); }
+@media (hover: hover) and (pointer: fine) { .guide-world .scanner-camera:hover { color: var(--orange); } }
+/* Inside the field the button keeps its width and the query takes the rest. */
+.guide-world .guide-search-field:has(.scanner-camera) .guide-search-input { flex: 1 1 auto; inline-size: auto; min-inline-size: 0; }

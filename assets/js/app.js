@@ -7,6 +7,7 @@ import {Hooks as BackpexHooks, backpexParams} from "backpex"
 import {createLiveToastHook} from "live_toast"
 import Stuck from "./hooks/stuck"
 import VisitorLocation from "./hooks/visitor_location"
+import CardScanner from "./hooks/card_scanner"
 import initAnalytics from "./analytics"
 import initPreferences from "./preferences"
 import topbar from "../vendor/topbar"
@@ -110,7 +111,7 @@ const liveSocket = new LiveSocket("/live", Socket, {
   // No visitor location here: these params also go into the socket URL, which
   // proxies log. The VisitorLocation hook sends it as an event instead.
   params: () => ({...connectParams(), _guide_list: history.state?.guideList}),
-  hooks: {...colocatedHooks, Stuck, VisitorLocation, LiveToast: createLiveToastHook(), ...BackpexHooks},
+  hooks: {...colocatedHooks, Stuck, VisitorLocation, CardScanner, LiveToast: createLiveToastHook(), ...BackpexHooks},
   dom: {
     onNodeAdded(el) {
       const saved = history.state?.guideList

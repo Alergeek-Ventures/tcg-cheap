@@ -54,6 +54,10 @@ defmodule TcgCheap.Cards do
     tool(:record_unofficial_set_cards, AgentTools, :record_unofficial_set_cards,
       annotations: [read_only_hint: false, destructive_hint: false, idempotent_hint: true]
     )
+
+    tool(:enqueue_scanner_embeddings, AgentTools, :enqueue_scanner_embeddings,
+      annotations: [read_only_hint: false, destructive_hint: false, idempotent_hint: true]
+    )
   end
 
   resources do
@@ -93,6 +97,11 @@ defmodule TcgCheap.Cards do
 
     resource TcgCheap.Cards.Price
     resource TcgCheap.Cards.DailyPrice
+
+    resource TcgCheap.Cards.ScannerEmbedding do
+      define :record_scanner_embedding, action: :record
+    end
+
     resource AgentTools
   end
 

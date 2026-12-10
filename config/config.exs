@@ -107,6 +107,8 @@ nightly_fetches = [
   {"30 2 * * *", TcgCheap.Sealed.FetchWorker, args: %{}},
   # The cards of new TCGdex sets, for the single booster pages.
   {"0 3 * * *", TcgCheap.Cards.SyncWorker, args: %{}},
+  # The card scanner's embeddings of the cards the sync just copied, then its index.
+  {"30 3 * * *", TcgCheap.Cards.ScannerEmbeddingsWorker, args: %{}},
   # Suggested retail prices from the REBEL wholesaler, for the product pages.
   {"15 3 * * *", TcgCheap.Sealed.SuggestedPriceWorker, args: %{}}
 ]

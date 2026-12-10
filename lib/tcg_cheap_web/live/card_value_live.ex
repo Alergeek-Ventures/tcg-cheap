@@ -142,6 +142,16 @@ defmodule TcgCheapWeb.CardValueLive do
                       phx-debounce="300"
                       placeholder={gettext("np. Umbreon albo 161/131")}
                     />
+                    <.link
+                      :if={Paths.scanner()}
+                      id="value-search-camera"
+                      class="scanner-camera"
+                      href={Paths.scanner()}
+                      title={gettext("Skanuj kartę aparatem")}
+                    >
+                      <.fluent_icon name={:camera} class="scanner-camera-icon" />
+                      <span class="sr-only">{gettext("Skanuj kartę aparatem")}</span>
+                    </.link>
                   </div>
                 </div>
               </.form>

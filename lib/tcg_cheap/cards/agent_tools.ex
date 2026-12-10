@@ -168,5 +168,17 @@ defmodule TcgCheap.Cards.AgentTools do
 
       run RecordUnofficialCards
     end
+
+    action :enqueue_scanner_embeddings, :map do
+      description """
+      Queues a background run of the card scanner's embeddings (also run daily after the card sync):
+      it imports precomputed vectors if present, embeds up to 500 cards of English sets that have a
+      mirrored picture and no vector for the current model, then rebuilds the scanner's index.
+      Recognition happens in the visitor's browser; the server only embeds new cards. Returns the
+      job; `already_queued` is true when a run was already waiting or running.
+      """
+
+      run {TcgCheap.Sealed.AgentTools.Enqueue, job: :scanner_embeddings}
+    end
   end
 end

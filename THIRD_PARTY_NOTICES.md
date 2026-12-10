@@ -56,3 +56,35 @@ Mono variable font, from the Google Fonts repository
 (https://github.com/google/fonts, `ofl/barlowcondensed`, `ofl/azeretmono`).
 Both are licensed under the SIL Open Font License 1.1; the license texts are in
 the same directory.
+
+## Card scanner models and runtime
+
+The card scanner (`/skaner` and its translations) runs the runtime, the
+browser's encoder and the language classifier in the visitor's browser; the
+server's encoder runs only on the server, to embed the cards' pictures:
+
+- `priv/static/scanner/ort/` is onnxruntime-web 1.31.1 (`ort.wasm.min.mjs`,
+  `ort-wasm-simd-threaded.mjs`, `ort-wasm-simd-threaded.wasm`), copyright
+  (c) Microsoft Corporation, under the MIT License:
+  https://github.com/microsoft/onnxruntime/blob/main/LICENSE
+- `priv/scanner/model.onnx` is the pokeum image encoder `dinov2s-ft-v1.onnx`,
+  a fine-tune of DINOv2 ViT-S/14 (Meta AI, Apache License 2.0), published by
+  TBLgGamin under the Apache License 2.0
+  (https://github.com/TBLgGamin/pokeum/releases), quantized to int8 for this
+  site. `priv/scanner/seed.bin` holds this encoder's embeddings of the card
+  pictures, not the pictures.
+- `priv/scanner/browser.onnx` is a MobileNetV4-Conv-Small trained for this
+  site from timm's ImageNet weights (`mobilenetv4_conv_small.e2400_r224_in1k`,
+  Apache License 2.0, https://huggingface.co/timm/mobilenetv4_conv_small.e2400_r224_in1k)
+  to embed camera crops into the space of `priv/scanner/model.onnx`, with that
+  encoder's embeddings of card pictures as its targets.
+- `priv/static/scanner/language.onnx` is the CardCorpus language classifier
+  `models/language-classifier.onnx`, a fine-tune of timm's LCNet-050 ImageNet
+  weights, copyright 2026 The CardCorpus Authors, under the Apache License 2.0
+  (https://huggingface.co/cardcorpus/pokemon-card-scanner).
+
+Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0
+
+Pokémon and Pokémon character names are trademarks of Nintendo, Creatures and
+GAME FREAK; card pictures are © The Pokémon Company, Nintendo, Creatures and
+GAME FREAK. The models and embeddings above grant no rights in them.

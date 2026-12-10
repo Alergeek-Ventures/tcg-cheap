@@ -53,10 +53,12 @@ defmodule TcgCheapWeb.MarkdownNegotiation do
   defp home([region, "index"]), do: [region]
   defp home(path_info), do: path_info
 
-  # Every page of a region (`TcgCheapWeb.Paths`) but the bot page.
+  # Every page of a region (`TcgCheapWeb.Paths`) but the bot page and the
+  # card scanner, which have no markdown version: a markdown client gets the
+  # HTML page.
   defp guide_page?(path_info) do
     case TcgCheapWeb.Paths.parse("/" <> Enum.join(path_info, "/")) do
-      {:ok, _region, :bot} -> false
+      {:ok, _region, page} when page in [:bot, :scanner] -> false
       {:ok, _region, _page} -> true
       :error -> false
     end

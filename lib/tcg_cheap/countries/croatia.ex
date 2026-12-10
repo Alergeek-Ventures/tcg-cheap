@@ -50,7 +50,7 @@ defmodule TcgCheap.Countries.Croatia do
       # Cheapest tracked parcel from Germany up to 2 kg: DHL Paket Online.
       cardmarket_shipping_eur: Decimal.new("15.49"),
       slugs: %{products: "proizvodi", expansions: "setovi", cards: "karte"},
-      pages: %{},
+      pages: %{scanner: "skener"},
       # Bosnian visitors read Croatian; their own country has no region.
       visitors_from: ["BA"]
     }

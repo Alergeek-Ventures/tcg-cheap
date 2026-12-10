@@ -1,0 +1,386 @@
+// The card scanner (ScannerLive): the camera, the guide frame and the decision
+// that a card has been named. Recognition runs in a worker in this browser
+// (priv/static/scanner/worker.js); the LiveView only gets the named card's id
+// and shows its row. States, which the page's CSS turns into text and
+// controls: idle, loading, starting, scanning, found, denied, unsupported,
+// error. While scanning, a hint says what the camera sees (data-hint): none,
+// align, glare, hold, dark or dark-torch.
+
+// A frame names a card when its similarity is at least the model's accept in
+// two frames in a row that agree on it. Printings within its tie of the best
+// are the same picture printed again (reprints): either may lead a frame, so
+// two frames agree when one's best is among the other's tied printings; the
+// page offers the others. The model brings both (TcgCheap.Cards.ScannerModel),
+// measured on real photos of cards and on frames without one.
+// How long the frame shows the found state, and how long the named card must
+// be out of the frame before it may be named again.
+const FOUND_MS = 1200
+const REPEAT_MS = 4000
+// At most this many frames a second go to the worker: the phone stays cool.
+const FRAME_MS = 150
+// A frame this close under the model's accept holds most of a card (measured:
+// frames without one stay under it 95 times in 100; the hint takes the median
+// of the recent frames, so one stray frame does not show it): the hint asks to align it,
+// and after GLARE_MS without a name, to mind reflections and hold it flat.
+const ALIGN_MARGIN = 0.07
+const GLARE_MS = 3000
+// The crop's mean brightness (0-255) under which the hint asks for light.
+const DARK = 45
+// How many recent frames the hint looks at, so it does not flicker.
+const RECENT = 3
+
+export default {
+  mounted() {
+    this.urls = JSON.parse(this.el.dataset.urls || "null")
+    this.video = this.el.querySelector("#card-scanner-video")
+    this.frame = this.el.querySelector(".scanner-frame")
+    this.progress = this.el.querySelector("#card-scanner-progress")
+    this.torch = this.el.querySelector("#card-scanner-torch")
+    this.lastNamed = {id: null, at: 0}
+    this.requestId = 0
+    this.recent = []
+    this.hint = "none"
+    // The camera's own state: off, starting, on, denied or unsupported.
+    this.camera = "off"
+
+    this.el.querySelector("#card-scanner-start")?.addEventListener("click", () => this.start())
+    this.el.querySelector("#card-scanner-file")?.addEventListener("change", e => this.scanPhoto(e.target.files?.[0]))
+    this.torch?.addEventListener("click", () => this.toggleTorch())
+    // The camera stops while the page is hidden and comes back with it.
+    this.onVisibility = () => document.hidden ? this.stopCamera() : this.wantCamera && this.start()
+    document.addEventListener("visibilitychange", this.onVisibility)
+
+    if (!this.urls || typeof WebAssembly !== "object" || !("Worker" in window)) return this.show()
+    this.loadWorker()
+    this.start()
+  },
+
+  destroyed() {
+    document.removeEventListener("visibilitychange", this.onVisibility)
+    this.stopCamera()
+    this.worker?.terminate()
+  },
+
+  // The state the page shows, from the worker's and the camera's.
+  show() {
+    this.el.dataset.state =
+      !this.worker ? "unsupported"
+      : this.found ? "found"
+      : this.failed ? "error"
+      : this.camera === "denied" || this.camera === "unsupported" ? this.camera
+      : !this.ready ? "loading"
+      : this.camera === "on" ? "scanning"
+      : this.camera === "starting" ? "starting"
+      : "idle"
+    this.el.dataset.hint = this.hint
+  },
+
+  // What the last frames saw, for the hint: a card almost named waits for the
+  // next frame, a card nearly in the frame is to be aligned (or, for a while
+  // now, held flat without glare), a dark frame wants light.
+  setHint(score, tied) {
+    this.recent = [...this.recent, score].slice(-RECENT)
+    const median = [...this.recent].sort((a, b) => a - b)[Math.floor(this.recent.length / 2)]
+    const near = median >= this.accept - ALIGN_MARGIN
+    const now = performance.now()
+    if (!near) this.nearSince = null
+    else this.nearSince ??= now
+    const torchOff = this.torch && !this.torch.hidden && this.torch.getAttribute("aria-pressed") !== "true"
+    const hint =
+      this.brightness < DARK ? (torchOff ? "dark-torch" : "dark")
+      : tied ? "hold"
+      : near && now - this.nearSince >= GLARE_MS ? "glare"
+      : near ? "align"
+      : "none"
+    if (hint !== this.hint) {
+      this.hint = hint
+      this.show()
+    }
+  },
+
+  resetHint() {
+    this.recent = []
+    this.nearSince = null
+    this.hint = "none"
+  },
+
+  // A fresh worker: what the last one had in hand is gone with it.
+  loadWorker() {
+    this.worker?.terminate()
+    this.failed = false
+    this.ready = false
+    this.busy = false
+    this.photoBusy = false
+    this.photoRequest = null
+    this.photoCrops = []
+    this.worker = new Worker(this.urls.worker, {type: "module"})
+    this.worker.onmessage = ({data}) => this.onWorker(data)
+    this.worker.onerror = () => this.fail()
+    this.worker.postMessage({type: "init", urls: this.urls, threads: navigator.hardwareConcurrency})
+    this.show()
+  },
+
+  // The worker could not load: the start button, or a photo, tries again.
+  fail() {
+    this.failed = true
+    this.show()
+  },
+
+  onWorker(data) {
+    if (data.type === "progress") {
+      if (this.progress) this.progress.value = data.value
+    } else if (data.type === "ready") {
+      this.ready = true
+      this.input = data.input
+      this.accept = data.accept
+      this.tie = data.tie
+      if (this.progress) this.progress.value = 100
+      this.show()
+      if (this.pendingPhoto) this.scanPhoto(this.pendingPhoto)
+    } else if (data.type === "embedded") {
+      this.busy = false
+      if (data.id === this.photoRequest) this.onPhoto(data.top)
+      else this.decide(data.top)
+    } else if (data.type === "language") {
+      const r = data.result
+      if (r && r.confidence >= 0.95)
+        this.pushEvent("language", {id: data.card, language: r.language, confidence: r.confidence})
+    } else if (data.type === "error") {
+      // The language model runs beside the frames and never holds the worker.
+      if (data.stage !== "language") this.busy = false
+      if (data.stage === "init") this.fail()
+      // A photo whose crop failed gives no answer.
+      if (data.id && data.id === this.photoRequest) this.endPhoto()
+    }
+    // A photo waiting for the camera's frame in the worker goes next.
+    if (!this.busy && this.photoCrops?.length) this.nextPhotoCrop()
+  },
+
+  async start() {
+    if (this.failed) this.loadWorker()
+    // One camera at a time: a second call while the browser asks is the first's.
+    if (this.stream || this.camera === "starting") return
+    if (!navigator.mediaDevices?.getUserMedia) {
+      this.camera = "unsupported"
+      return this.show()
+    }
+    this.wantCamera = true
+    this.camera = "starting"
+    this.show()
+    let stream
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({
+        audio: false,
+        video: {facingMode: {ideal: "environment"}, width: {ideal: 1280}, height: {ideal: 720}},
+      })
+    } catch (error) {
+      this.wantCamera = false
+      this.camera = error?.name === "NotAllowedError" || error?.name === "SecurityError" ? "denied" : "unsupported"
+      return this.show()
+    }
+    // The page went to the background (or away) while the browser asked:
+    // the camera comes back with the page.
+    if (document.hidden || !this.el.isConnected) {
+      stream.getTracks().forEach(t => t.stop())
+      this.camera = "off"
+      return this.show()
+    }
+    this.stream = stream
+    this.camera = "on"
+    this.video.srcObject = this.stream
+    await this.video.play().catch(() => {})
+    const track = this.stream.getVideoTracks()[0]
+    if (this.torch && track.getCapabilities?.().torch) this.torch.hidden = false
+    this.show()
+    this.loop()
+  },
+
+  stopCamera() {
+    this.stream?.getTracks().forEach(t => t.stop())
+    this.stream = null
+    if (this.video) this.video.srcObject = null
+    // The next camera starts dark.
+    if (this.torch) {
+      this.torch.hidden = true
+      this.torch.setAttribute("aria-pressed", "false")
+    }
+    if (this.camera === "on") this.camera = "off"
+    this.resetHint()
+    this.show()
+  },
+
+  async toggleTorch() {
+    const track = this.stream?.getVideoTracks()[0]
+    if (!track) return
+    const on = this.torch.getAttribute("aria-pressed") !== "true"
+    try {
+      await track.applyConstraints({advanced: [{torch: on}]})
+      this.torch.setAttribute("aria-pressed", String(on))
+    } catch (_e) { /* the camera refused: the button keeps its state */ }
+  },
+
+  loop() {
+    let last = 0
+    const tick = now => {
+      if (!this.stream) return
+      if (this.ready && !this.busy && !this.photoBusy && now - last >= FRAME_MS && this.video.readyState >= 2) {
+        last = now
+        this.sendFrame()
+      }
+      this.video.requestVideoFrameCallback ? this.video.requestVideoFrameCallback(tick) : requestAnimationFrame(tick)
+    }
+    this.video.requestVideoFrameCallback ? this.video.requestVideoFrameCallback(tick) : requestAnimationFrame(tick)
+  },
+
+  // The part of the video under the guide frame, in the video's own pixels.
+  // The video fills its block (object-fit: cover), so part of it is cut off.
+  frameInVideo() {
+    const v = this.video.getBoundingClientRect()
+    const f = this.frame.getBoundingClientRect()
+    const vw = this.video.videoWidth, vh = this.video.videoHeight
+    const scale = Math.max(v.width / vw, v.height / vh)
+    const offsetX = (v.width - vw * scale) / 2, offsetY = (v.height - vh * scale) / 2
+    return {
+      x: (f.left - v.left - offsetX) / scale,
+      y: (f.top - v.top - offsetY) / scale,
+      width: f.width / scale,
+      height: f.height / scale,
+    }
+  },
+
+  // Pixels of a region of an image source, scaled to width × height.
+  pixels(source, region, width, height) {
+    this.canvas ||= document.createElement("canvas")
+    this.canvas.width = width
+    this.canvas.height = height
+    const context = this.canvas.getContext("2d", {willReadFrequently: true})
+    context.drawImage(source, region.x, region.y, region.width, region.height, 0, 0, width, height)
+    return context.getImageData(0, 0, width, height).data.buffer
+  },
+
+  sendFrame() {
+    const [height, width] = this.input
+    const pixels = this.pixels(this.video, this.frameInVideo(), width, height)
+    this.brightness = brightness(pixels)
+    this.busy = true
+    this.worker.postMessage({type: "embed", id: ++this.requestId, pixels, width, height}, [pixels])
+  },
+
+  // A card is named once two frames in a row agree, confidently.
+  decide(top) {
+    const best = top[0]
+    const tied = best && best.score >= this.accept ? this.tied(top).map(t => t.id) : []
+    const previous = this.previousTied || []
+    this.previousTied = tied
+    const now = performance.now()
+    // The named card still in the frame: it stays found, and is not named again.
+    if (tied.includes(this.lastNamed.id) && now - this.lastNamed.at < REPEAT_MS) {
+      this.lastNamed.at = now
+      return this.showFound()
+    }
+    this.setHint(best ? best.score : 0, tied.length > 0)
+    if (!tied.length || !previous.some(id => tied.includes(id))) return
+    this.lastNamed = {id: best.id, at: now}
+    this.name(top)
+    // A frame answered after the camera stopped has no picture left to read.
+    if (this.stream && this.video.readyState >= 2) this.checkLanguage(best.id, this.video, this.frameInVideo())
+  },
+
+  // The best match and the printings of the same picture close behind it.
+  tied(top) {
+    return top.filter(t => t.score >= top[0].score - this.tie).slice(0, 5)
+  },
+
+  name(top) {
+    const tied = this.tied(top)
+    this.pushEvent("scanned", {ids: tied.map(t => t.id), scores: tied.map(t => Math.round(t.score * 1000) / 1000)})
+    navigator.vibrate?.(30)
+    // The newest card leads the sheet: it scrolls back to it.
+    document.getElementById("scanner-results")?.scrollTo({top: 0})
+    this.resetHint()
+    this.showFound()
+  },
+
+  // The found state, for FOUND_MS after the card was last seen.
+  showFound() {
+    this.found = true
+    this.show()
+    clearTimeout(this.foundTimer)
+    this.foundTimer = setTimeout(() => {
+      this.found = false
+      this.show()
+    }, FOUND_MS)
+  },
+
+  // The card's language, read once from a sharp, large crop of it.
+  checkLanguage(card, source, region) {
+    const width = 630, height = 880
+    const pixels = this.pixels(source, region, width, height)
+    this.worker.postMessage({type: "language", card, pixels, width, height}, [pixels])
+  },
+
+  // A photo of a card (the file input): its centre at a few sizes, as the
+  // card may fill all of it or under half (a card on a screen, a table); the most confident crop names it. The
+  // camera waits meanwhile; a photo chosen during another waits for it.
+  async scanPhoto(file) {
+    if (!file || !this.worker) return
+    if (this.failed) this.loadWorker()
+    if (!this.ready || this.photoBusy) { this.pendingPhoto = file; return }
+    this.pendingPhoto = null
+    this.photoBusy = true
+    const bitmap = await createImageBitmap(file).catch(() => null)
+    if (!bitmap) return this.endPhoto()
+    this.photoResults = []
+    this.photoCrops = [0.95, 0.8, 0.65, 0.5, 0.4].map(share => {
+      const h = Math.min(bitmap.height * share, (bitmap.width * share * 88) / 63)
+      const w = (h * 63) / 88
+      return {x: (bitmap.width - w) / 2, y: (bitmap.height - h) / 2, width: w, height: h}
+    })
+    this.photoBitmap = bitmap
+    // A camera frame still in the worker goes first; its answer sends the crop.
+    if (!this.busy) this.nextPhotoCrop()
+  },
+
+  nextPhotoCrop() {
+    const region = this.photoCrops.shift()
+    this.photoRegion = region
+    const [height, width] = this.input
+    const pixels = this.pixels(this.photoBitmap, region, width, height)
+    this.photoRequest = ++this.requestId
+    this.busy = true
+    this.worker.postMessage({type: "embed", id: this.photoRequest, pixels, width, height}, [pixels])
+  },
+
+  // As with the camera's frames, two crops must agree on the card: the most
+  // confident one names it when another confident crop ties with it.
+  onPhoto(top) {
+    if (top.length && top[0].score >= this.accept) this.photoResults.push({top, region: this.photoRegion})
+    if (this.photoCrops.length) return
+    const [best, ...others] = this.photoResults.sort((a, b) => b.top[0].score - a.top[0].score)
+    const tied = best ? this.tied(best.top).map(t => t.id) : []
+    if (others.some(o => this.tied(o.top).some(t => tied.includes(t.id)))) {
+      this.name(best.top)
+      this.checkLanguage(best.top[0].id, this.photoBitmap, best.region)
+    }
+    this.endPhoto()
+  },
+
+  endPhoto() {
+    this.photoBusy = false
+    this.photoRequest = null
+    this.photoCrops = []
+    this.photoBitmap = null
+    if (this.pendingPhoto) this.scanPhoto(this.pendingPhoto)
+  },
+}
+// The mean brightness of RGBA pixels, from every 16th pixel: enough to tell a
+// dark room.
+function brightness(buffer) {
+  const data = new Uint8ClampedArray(buffer)
+  let sum = 0, count = 0
+  for (let i = 0; i < data.length; i += 64) {
+    sum += 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]
+    count++
+  }
+  return count ? sum / count : 255
+}

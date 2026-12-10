@@ -30,6 +30,7 @@ defmodule TcgCheapWeb.Paths do
           | :expensive_cards
           | :card_value
           | :bot
+          | :scanner
 
   @doc "A page's path in a region, nil when the region does not have it."
   @spec page_path(Region.t(), page()) :: String.t() | nil
@@ -151,6 +152,10 @@ defmodule TcgCheapWeb.Paths do
 
   @spec cards(Enumerable.t()) :: String.t()
   def cards(params), do: with_query(cards(), params)
+
+  @doc "The card scanner, a tool page, nil where the region has none."
+  @spec scanner() :: String.t() | nil
+  def scanner, do: page_path(Region.current(), :scanner)
 
   @spec product(String.t()) :: String.t()
   def product(slug), do: page_path(Region.current(), {:product, slug})
