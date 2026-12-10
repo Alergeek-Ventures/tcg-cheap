@@ -150,6 +150,7 @@
   .cookie-notice-actions { align-items: stretch; flex-direction: column; gap: 0; margin: 0; }
   #cookie-notice-reject { min-block-size: 2rem; }
   .report:has(~ .cookie-notice:not([hidden])) { display: none; }
+  body:has(.cookie-notice:not([hidden])) .scanner-report { display: none; }
 }
 /* LiveToast's toasts (flashes and the lost-connection notice), drawn like the cookie notice; Layouts.toast_class/1 keeps the library's layout. */
 .site-toast { --ink: #201d19; --orange: #b54125; background: #fffdf8; border: 1px solid var(--ink); box-shadow: .25rem .25rem 0 var(--ink); color: var(--ink); font: .875rem/1.5 "Azeret Mono", ui-monospace, monospace; gap: .75rem; padding: .875rem 1rem; }
@@ -1779,9 +1780,13 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
 .guide-world .scanner-logo img { block-size: 1.75rem; display: block; inline-size: auto; }
 .guide-world #scanner-results { min-block-size: 0; overflow-y: auto; overscroll-behavior: contain; }
 .guide-world .scanner-empty { align-content: center; block-size: 100%; border: 1px dashed var(--rule); box-sizing: border-box; color: var(--muted); display: grid; font-size: .875rem; margin: 0; padding: .75rem 1rem; text-align: center; text-wrap: balance; }
-.guide-world .scanner-clear { align-items: center; background: none; border: 1px solid var(--rule); color: var(--muted); cursor: pointer; display: inline-flex; flex: none; font: inherit; font-size: .875rem; min-block-size: 3rem; padding-inline: .75rem; }
-.guide-world .scanner-clear:active { color: var(--orange); }
-@media (hover: hover) and (pointer: fine) { .guide-world .scanner-clear:hover { border-color: var(--ink); color: var(--ink); } }
+.guide-world .scanner-report { align-items: center; background: none; border: 1px solid var(--rule); color: var(--muted); cursor: pointer; display: inline-flex; flex: none; inline-size: 3rem; justify-content: center; min-block-size: 3rem; padding: 0; }
+/* The scanner's sheet opens the report form from its own button; the floating one would cover the card. Without the
+   form (analytics off or cookies rejected) neither shows. */
+body:has(.scanner-page) #report-toggle { display: none; }
+body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
+.guide-world .scanner-report:active { color: var(--orange); }
+@media (hover: hover) and (pointer: fine) { .guide-world .scanner-report:hover { border-color: var(--ink); color: var(--ink); } }
 .guide-world .scanner-result-list { display: grid; gap: .75rem; list-style: none; margin: 0; padding: 0; }
 .guide-world .scanner-result { display: grid; gap: .5rem; min-inline-size: 0; }
 .guide-world .scanner-language { background: var(--bench-light); border-inline-start: 3px solid var(--orange); font-size: .875rem; margin: 0; padding: .5rem .75rem; }

@@ -1011,6 +1011,8 @@ msgstr "Illusztráció: %{item}"
 
 #: lib/tcg_cheap_web/components/site_components.ex:319
 #: lib/tcg_cheap_web/components/site_components.ex:322
+#: lib/tcg_cheap_web/live/scanner_live.ex:167
+#: lib/tcg_cheap_web/live/scanner_live.ex:168
 #, elixir-autogen, elixir-format
 msgid "Zgłoś problem"
 msgstr "Hiba jelzése"
@@ -4750,43 +4752,38 @@ msgstr "Keresés ebben a szettben"
 msgid "Pasujące: %{found} z %{total}"
 msgstr "Találat: %{found} / %{total}"
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:300
+#: lib/tcg_cheap_web/live/scanner_live.ex:283
 #, elixir-autogen, elixir-format
 msgid "Brak dostępu do kamery. Zezwól na nią w ustawieniach albo wybierz zdjęcie."
 msgstr "A kamerához nincs hozzáférés. Engedélyezd a beállításokban, vagy válassz fotót."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:198
+#: lib/tcg_cheap_web/live/scanner_live.ex:194
 #, elixir-autogen, elixir-format
 msgid "Inne wydania z tym samym obrazkiem:"
 msgstr "Más kiadások ugyanazzal a képpel:"
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:143
-#: lib/tcg_cheap_web/live/scanner_live.ex:144
+#: lib/tcg_cheap_web/live/scanner_live.ex:136
+#: lib/tcg_cheap_web/live/scanner_live.ex:137
 #, elixir-autogen, elixir-format
 msgid "Latarka"
 msgstr "Vaku"
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:311
+#: lib/tcg_cheap_web/live/scanner_live.ex:294
 #, elixir-autogen, elixir-format
 msgid "Nie ruszaj, rozpoznaję…"
 msgstr "Ne mozdulj, felismerés…"
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:117
+#: lib/tcg_cheap_web/live/scanner_live.ex:110
 #, elixir-autogen, elixir-format
 msgid "Podgląd z kamery"
 msgstr "Kamera előnézet"
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:309
+#: lib/tcg_cheap_web/live/scanner_live.ex:292
 #, elixir-autogen, elixir-format
 msgid "Prawie. Trzymaj kartę równo i nieruchomo."
 msgstr "Majdnem. Tartsd a kártyát egyenesen és mozdulatlanul."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:166
-#, elixir-autogen, elixir-format
-msgid "Rozpoznane karty"
-msgstr "Felismert kártyák"
-
-#: lib/tcg_cheap_web/live/scanner_live.ex:297
+#: lib/tcg_cheap_web/live/scanner_live.ex:280
 #, elixir-autogen, elixir-format
 msgid "Rozpoznano kartę."
 msgstr "Kártya felismerve."
@@ -4801,7 +4798,7 @@ msgstr "Kártyaszkenner"
 msgid "Skaner kart Pokémon – rozpoznaj kartę aparatem"
 msgstr "Pokémon kártyaszkenner – ismerd fel a kártyát a kamerával"
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:306
+#: lib/tcg_cheap_web/live/scanner_live.ex:289
 #, elixir-autogen, elixir-format
 msgid "Skaner się nie wczytał. Odśwież stronę albo wybierz zdjęcie."
 msgstr "A szkenner nem töltődött be. Frissítsd az oldalt, vagy válassz fotót."
@@ -4810,7 +4807,7 @@ msgstr "A szkenner nem töltődött be. Frissítsd az oldalt, vagy válassz fot�
 #: lib/tcg_cheap_web/live/browse_live.ex:610
 #: lib/tcg_cheap_web/live/card_value_live.ex:150
 #: lib/tcg_cheap_web/live/card_value_live.ex:153
-#: lib/tcg_cheap_web/live/scanner_live.ex:97
+#: lib/tcg_cheap_web/live/scanner_live.ex:90
 #: lib/tcg_cheap_web/site_search.ex:108
 #: lib/tcg_cheap_web/site_search.ex:111
 #, elixir-autogen, elixir-format
@@ -4822,124 +4819,124 @@ msgstr "Kártya szkennelése kamerával"
 msgid "Skieruj aparat na kartę Pokémon: rozpoznamy ją w twojej przeglądarce i pokażemy, ile kosztuje w sklepach."
 msgstr "Irányítsd a kamerát egy Pokémon kártyára: a böngésződben felismerjük, és megmutatjuk, mennyibe kerül a boltokban."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:303
+#: lib/tcg_cheap_web/live/scanner_live.ex:286
 #, elixir-autogen, elixir-format
 msgid "Ta przeglądarka nie obsłuży kamery. Wybierz zdjęcie."
 msgstr "Ez a böngésző nem tudja használni a kamerát. Válassz fotót."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:319
+#: lib/tcg_cheap_web/live/scanner_live.ex:302
 #, elixir-autogen, elixir-format
 msgid "Ten egzemplarz jest po angielsku. Ceny dotyczą wydania angielskiego."
 msgstr "Ez a példány angol nyelven van. Az árak az angol kiadásra vonatkoznak."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:346
+#: lib/tcg_cheap_web/live/scanner_live.ex:329
 #, elixir-autogen, elixir-format
 msgid "Ten egzemplarz jest po chińsku tradycyjnym. Ceny dotyczą wydania angielskiego."
 msgstr "Ez a példány hagyományos kínai nyelven van. Az árak az angol kiadásra vonatkoznak."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:343
+#: lib/tcg_cheap_web/live/scanner_live.ex:326
 #, elixir-autogen, elixir-format
 msgid "Ten egzemplarz jest po chińsku uproszczonym. Ceny dotyczą wydania angielskiego."
 msgstr "Ez a példány egyszerűsített kínai nyelven van. Az árak az angol kiadásra vonatkoznak."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:322
+#: lib/tcg_cheap_web/live/scanner_live.ex:305
 #, elixir-autogen, elixir-format
 msgid "Ten egzemplarz jest po francusku. Ceny dotyczą wydania angielskiego."
 msgstr "Ez a példány francia nyelven van. Az árak az angol kiadásra vonatkoznak."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:328
+#: lib/tcg_cheap_web/live/scanner_live.ex:311
 #, elixir-autogen, elixir-format
 msgid "Ten egzemplarz jest po hiszpańsku. Ceny dotyczą wydania angielskiego."
 msgstr "Ez a példány spanyol nyelven van. Az árak az angol kiadásra vonatkoznak."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:352
+#: lib/tcg_cheap_web/live/scanner_live.ex:335
 #, elixir-autogen, elixir-format
 msgid "Ten egzemplarz jest po indonezyjsku. Ceny dotyczą wydania angielskiego."
 msgstr "Ez a példány indonéz nyelven van. Az árak az angol kiadásra vonatkoznak."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:337
+#: lib/tcg_cheap_web/live/scanner_live.ex:320
 #, elixir-autogen, elixir-format
 msgid "Ten egzemplarz jest po japońsku. Ceny dotyczą wydania angielskiego."
 msgstr "Ez a példány japán nyelven van. Az árak az angol kiadásra vonatkoznak."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:340
+#: lib/tcg_cheap_web/live/scanner_live.ex:323
 #, elixir-autogen, elixir-format
 msgid "Ten egzemplarz jest po koreańsku. Ceny dotyczą wydania angielskiego."
 msgstr "Ez a példány koreai nyelven van. Az árak az angol kiadásra vonatkoznak."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:325
+#: lib/tcg_cheap_web/live/scanner_live.ex:308
 #, elixir-autogen, elixir-format
 msgid "Ten egzemplarz jest po niemiecku. Ceny dotyczą wydania angielskiego."
 msgstr "Ez a példány német nyelven van. Az árak az angol kiadásra vonatkoznak."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:334
+#: lib/tcg_cheap_web/live/scanner_live.ex:317
 #, elixir-autogen, elixir-format
 msgid "Ten egzemplarz jest po portugalsku. Ceny dotyczą wydania angielskiego."
 msgstr "Ez a példány portugál nyelven van. Az árak az angol kiadásra vonatkoznak."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:349
+#: lib/tcg_cheap_web/live/scanner_live.ex:332
 #, elixir-autogen, elixir-format
 msgid "Ten egzemplarz jest po tajsku. Ceny dotyczą wydania angielskiego."
 msgstr "Ez a példány thai nyelven van. Az árak az angol kiadásra vonatkoznak."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:331
+#: lib/tcg_cheap_web/live/scanner_live.ex:314
 #, elixir-autogen, elixir-format
 msgid "Ten egzemplarz jest po włosku. Ceny dotyczą wydania angielskiego."
 msgstr "Ez a példány olasz nyelven van. Az árak az angol kiadásra vonatkoznak."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:355
+#: lib/tcg_cheap_web/live/scanner_live.ex:338
 #, elixir-autogen, elixir-format
 msgid "Ten egzemplarz jest w innym języku. Ceny dotyczą wydania angielskiego."
 msgstr "Ez a példány más nyelven van. Az árak az angol kiadásra vonatkoznak."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:308
+#: lib/tcg_cheap_web/live/scanner_live.ex:291
 #, elixir-autogen, elixir-format
 msgid "Trzymaj kartę w ramce."
 msgstr "Tartsd a kártyát a keretben."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:179
-#, elixir-autogen, elixir-format
-msgid "Tu pojawią się zeskanowane karty z cenami."
-msgstr "Itt jelennek meg a beszkennelt kártyák az árakkal."
-
-#: lib/tcg_cheap_web/live/scanner_live.ex:310
+#: lib/tcg_cheap_web/live/scanner_live.ex:293
 #, elixir-autogen, elixir-format
 msgid "Unikaj odblasków, trzymaj kartę płasko."
 msgstr "Kerüld a tükröződést, és tartsd a kártyát egyenesen."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:122
-#: lib/tcg_cheap_web/live/scanner_live.ex:293
+#: lib/tcg_cheap_web/live/scanner_live.ex:115
+#: lib/tcg_cheap_web/live/scanner_live.ex:276
 #, elixir-autogen, elixir-format
 msgid "Wczytuję skaner…"
 msgstr "A szkenner betöltése…"
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:152
-#: lib/tcg_cheap_web/live/scanner_live.ex:155
+#: lib/tcg_cheap_web/live/scanner_live.ex:145
+#: lib/tcg_cheap_web/live/scanner_live.ex:148
 #, elixir-autogen, elixir-format
 msgid "Wybierz zdjęcie karty"
 msgstr "Fotó kiválasztása a kártyáról"
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:174
-#, elixir-autogen, elixir-format
-msgid "Wyczyść"
-msgstr "Törlés"
-
-#: lib/tcg_cheap_web/live/scanner_live.ex:135
+#: lib/tcg_cheap_web/live/scanner_live.ex:128
 #, elixir-autogen, elixir-format
 msgid "Włącz kamerę"
 msgstr "Kamera bekapcsolása"
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:295
+#: lib/tcg_cheap_web/live/scanner_live.ex:278
 #, elixir-autogen, elixir-format
 msgid "Włączam kamerę…"
 msgstr "Kamera bekapcsolása…"
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:312
+#: lib/tcg_cheap_web/live/scanner_live.ex:295
 #, elixir-autogen, elixir-format
 msgid "Za ciemno. Dodaj światła."
 msgstr "Túl sötét van. Adj több fényt."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:313
+#: lib/tcg_cheap_web/live/scanner_live.ex:296
 #, elixir-autogen, elixir-format
 msgid "Za ciemno. Włącz latarkę."
 msgstr "Túl sötét van. Kapcsold be a zseblámpát."
+
+#: lib/tcg_cheap_web/live/scanner_live.ex:159
+#, elixir-autogen, elixir-format
+msgid "Rozpoznana karta"
+msgstr "Felismert kártya"
+
+#: lib/tcg_cheap_web/live/scanner_live.ex:175
+#, elixir-autogen, elixir-format
+msgid "Tu pojawi się zeskanowana karta z ceną."
+msgstr "Itt jelenik meg a beszkennelt kártya az árával."

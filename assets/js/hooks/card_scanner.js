@@ -295,7 +295,7 @@ export default {
     const tied = this.tied(top)
     this.pushEvent("scanned", {ids: tied.map(t => t.id), scores: tied.map(t => Math.round(t.score * 1000) / 1000)})
     navigator.vibrate?.(30)
-    // The newest card leads the sheet: it scrolls back to it.
+    // A new card replaces the last one: the sheet scrolls back to its top.
     document.getElementById("scanner-results")?.scrollTo({top: 0})
     this.resetHint()
     this.showFound()
