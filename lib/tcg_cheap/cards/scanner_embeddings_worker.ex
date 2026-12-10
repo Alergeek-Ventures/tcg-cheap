@@ -5,7 +5,8 @@ defmodule TcgCheap.Cards.ScannerEmbeddingsWorker do
   `priv/scanner/seed.bin` (with `seed.json` naming the model and the ids in row
   order) for cards that have none, then embeds up to 500 cards of English
   sets that have a mirrored picture and no embedding for the current model
-  version, one at a time, and rebuilds the index (`TcgCheap.Cards.ScannerIndex`).
+  version, one at a time, and rebuilds the index (`TcgCheap.Cards.ScannerIndex`)
+  once the seed is in and again at the end.
   The browser does the recognition; the server only embeds new cards.
   """
 
