@@ -92,6 +92,8 @@ export default {
   },
 
   destroyed() {
+    // A reply still on its way finds the hook gone and starts nothing.
+    this.gone = true
     clearTimeout(this.indexRetry)
     document.removeEventListener("visibilitychange", this.onVisibility)
     document.getElementById("scanner-report")?.removeEventListener("click", this.onReport)
@@ -204,9 +206,11 @@ export default {
   // a deploy), waits for the next try. A new worker stops the tries.
   retryIndex() {
     clearTimeout(this.indexRetry)
+    if (this.gone) return
     this.indexRetry = setTimeout(() => {
       this.pushEvent("urls", {})
         .then(({urls}) => {
+          if (this.gone) return
           if (urls && urls.index !== this.urls.index) {
             this.urls = urls
             this.loadWorker()
