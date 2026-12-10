@@ -1095,6 +1095,22 @@ msgstr[0] "%{number} karta"
 msgstr[1] "%{number} karty"
 msgstr[2] "%{number} karet"
 
+#: lib/tcg_cheap_web/format.ex:295
+#, elixir-autogen, elixir-format
+msgid "%{number} kartę"
+msgid_plural "%{number} karty"
+msgstr[0] "%{number} kartu"
+msgstr[1] "%{number} karty"
+msgstr[2] "%{number} karet"
+
+#: lib/tcg_cheap_web/format.ex:300
+#, elixir-autogen, elixir-format
+msgid "%{number} karty"
+msgid_plural "%{number} kart"
+msgstr[0] "%{number} karty"
+msgstr[1] "%{number} karet"
+msgstr[2] "%{number} karet"
+
 #: lib/tcg_cheap_web/components/contents_components.ex:417
 #, elixir-autogen, elixir-format
 msgid "Energia"
@@ -2010,10 +2026,10 @@ msgstr "doprava zdarma započtena"
 msgid "w tym dostawa %{amount}"
 msgstr "včetně dopravy %{amount}"
 
-#: lib/tcg_cheap_web/live/browse_live/banners.ex:228
+#: lib/tcg_cheap_web/live/browse_live/banners.ex:251
 #, elixir-autogen, elixir-format
-msgid "z %{total} kart na stanie w sklepach"
-msgstr "z %{total} karet skladem v obchodech"
+msgid "z %{cards} na stanie w sklepach"
+msgstr "z %{cards} skladem v obchodech"
 
 #: lib/tcg_cheap_web/live/bot_live.ex:131
 #, elixir-autogen, elixir-format
@@ -4300,10 +4316,10 @@ msgstr "Typická cena v obchodech: %{typical} (medián cen produktu bez dopravy 
 msgid "Werdykt"
 msgstr "Hodnocení"
 
-#: lib/tcg_cheap_web/page_markdown.ex:531
+#: lib/tcg_cheap_web/page_markdown.ex:721
 #, elixir-autogen, elixir-format
-msgid "Wydanie"
-msgstr "Vydání"
+msgid "Wydanie: %{edition}"
+msgstr "Vydání: %{edition}"
 
 #: lib/tcg_cheap_web/page_markdown.ex:496
 #, elixir-autogen, elixir-format

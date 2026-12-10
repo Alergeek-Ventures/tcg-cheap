@@ -718,7 +718,7 @@ defmodule TcgCheapWeb.PageMarkdown do
   defp product_facts(product) do
     [
       gettext("Rodzaj") <> ": " <> Kinds.label(product.kind),
-      product.edition && gettext("Wydanie") <> ": " <> Editions.label(product.edition),
+      product.edition && gettext("Wydanie: %{edition}", edition: Editions.label(product.edition)),
       product.set_name && product.cardmarket_expansion_id &&
         gettext("Rozszerzenie") <>
           ": " <>

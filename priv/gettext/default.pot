@@ -1090,6 +1090,20 @@ msgid_plural "%{number} karty"
 msgstr[0] ""
 msgstr[1] ""
 
+#: lib/tcg_cheap_web/format.ex:295
+#, elixir-autogen, elixir-format
+msgid "%{number} kartę"
+msgid_plural "%{number} karty"
+msgstr[0] ""
+msgstr[1] ""
+
+#: lib/tcg_cheap_web/format.ex:300
+#, elixir-autogen, elixir-format
+msgid "%{number} karty"
+msgid_plural "%{number} kart"
+msgstr[0] ""
+msgstr[1] ""
+
 #: lib/tcg_cheap_web/components/contents_components.ex:417
 #, elixir-autogen, elixir-format
 msgid "Energia"
@@ -1997,9 +2011,9 @@ msgstr ""
 msgid "w tym dostawa %{amount}"
 msgstr ""
 
-#: lib/tcg_cheap_web/live/browse_live/banners.ex:228
+#: lib/tcg_cheap_web/live/browse_live/banners.ex:251
 #, elixir-autogen, elixir-format
-msgid "z %{total} kart na stanie w sklepach"
+msgid "z %{cards} na stanie w sklepach"
 msgstr ""
 
 #: lib/tcg_cheap_web/live/bot_live.ex:131
@@ -4280,9 +4294,9 @@ msgstr ""
 msgid "Werdykt"
 msgstr ""
 
-#: lib/tcg_cheap_web/page_markdown.ex:531
+#: lib/tcg_cheap_web/page_markdown.ex:721
 #, elixir-autogen, elixir-format
-msgid "Wydanie"
+msgid "Wydanie: %{edition}"
 msgstr ""
 
 #: lib/tcg_cheap_web/page_markdown.ex:496

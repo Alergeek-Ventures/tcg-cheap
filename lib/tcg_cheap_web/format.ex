@@ -289,6 +289,16 @@ defmodule TcgCheapWeb.Format do
   def cards(count),
     do: ngettext("%{number} karta", "%{number} karty", count, number: number(count))
 
+  @doc ~S'The count with its noun after "has": the accusative in Polish ("Set liczy 1 kartę"), the form the sentence needs elsewhere ("Set ima 141 kartu", "Set ima 103 karte").'
+  @spec cards_held(integer()) :: String.t()
+  def cards_held(count),
+    do: ngettext("%{number} kartę", "%{number} karty", count, number: number(count))
+
+  @doc ~S'The count with its noun after "out of": the genitive in Polish ("z 141 kart"), the form the sentence needs elsewhere ("od 141 karte", "od 165 karata").'
+  @spec cards_of(integer()) :: String.t()
+  def cards_of(count),
+    do: ngettext("%{number} karty", "%{number} kart", count, number: number(count))
+
   @doc ~S'The count with its noun: "1 sklepie", "5 sklepach"; follows "w".'
   @spec in_shops(integer()) :: String.t()
   def in_shops(count),

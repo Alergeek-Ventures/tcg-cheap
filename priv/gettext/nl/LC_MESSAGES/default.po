@@ -1091,6 +1091,20 @@ msgid_plural "%{number} karty"
 msgstr[0] "%{number} kaart"
 msgstr[1] "%{number} kaarten"
 
+#: lib/tcg_cheap_web/format.ex:295
+#, elixir-autogen, elixir-format
+msgid "%{number} kartę"
+msgid_plural "%{number} karty"
+msgstr[0] "%{number} kaart"
+msgstr[1] "%{number} kaarten"
+
+#: lib/tcg_cheap_web/format.ex:300
+#, elixir-autogen, elixir-format
+msgid "%{number} karty"
+msgid_plural "%{number} kart"
+msgstr[0] "%{number} kaart"
+msgstr[1] "%{number} kaarten"
+
 #: lib/tcg_cheap_web/components/contents_components.ex:417
 #, elixir-autogen, elixir-format
 msgid "Energia"
@@ -1998,10 +2012,10 @@ msgstr "incl. gratis verzending"
 msgid "w tym dostawa %{amount}"
 msgstr "incl. %{amount} verzending"
 
-#: lib/tcg_cheap_web/live/browse_live/banners.ex:228
+#: lib/tcg_cheap_web/live/browse_live/banners.ex:251
 #, elixir-autogen, elixir-format
-msgid "z %{total} kart na stanie w sklepach"
-msgstr "van %{total} kaarten op voorraad bij winkels"
+msgid "z %{cards} na stanie w sklepach"
+msgstr "van %{cards} op voorraad bij winkels"
 
 #: lib/tcg_cheap_web/live/bot_live.ex:131
 #, elixir-autogen, elixir-format
@@ -4281,10 +4295,10 @@ msgstr "Gebruikelijke prijs bij winkels: %{typical} (mediaan van de productprijz
 msgid "Werdykt"
 msgstr "Oordeel"
 
-#: lib/tcg_cheap_web/page_markdown.ex:531
+#: lib/tcg_cheap_web/page_markdown.ex:721
 #, elixir-autogen, elixir-format
-msgid "Wydanie"
-msgstr "Editie"
+msgid "Wydanie: %{edition}"
+msgstr "Editie: %{edition}"
 
 #: lib/tcg_cheap_web/page_markdown.ex:496
 #, elixir-autogen, elixir-format

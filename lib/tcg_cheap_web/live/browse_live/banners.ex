@@ -248,10 +248,7 @@ defmodule TcgCheapWeb.BrowseLive.Banners do
   @doc "The set's cards in stock of all, as its banner states them."
   @spec cards_in_stock_label(map()) :: String.t()
   def cards_in_stock_label(singles),
-    do:
-      gettext("z %{total} kart na stanie w sklepach",
-        total: Format.number(singles.total)
-      )
+    do: gettext("z %{cards} na stanie w sklepach", cards: Format.cards_of(singles.total))
 
   @doc "What the set's price covers, as its banner states it."
   @spec set_price_label(boolean()) :: String.t()
