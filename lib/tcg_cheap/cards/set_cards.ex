@@ -102,7 +102,6 @@ defmodule TcgCheap.Cards.SetCards do
         %{
           card: card,
           price: Guide.price(card),
-          source: Guide.price_source(card),
           image: Map.fetch!(images, card.id),
           path: card.public_path,
           packs: packs,

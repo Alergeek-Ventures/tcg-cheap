@@ -7,7 +7,7 @@ defmodule TcgCheapWeb.SetComponents do
 
   alias TcgCheap.Cards
   alias TcgCheap.Cards.PullRates.Rate
-  alias TcgCheapWeb.{Format, Paths, Region, RegionText}
+  alias TcgCheapWeb.{Format, Paths}
 
   @doc "A set's pull rates per rarity, with their sources, or a note that none are known yet."
   attr :pull_rates, :map, required: true
@@ -293,12 +293,7 @@ defmodule TcgCheapWeb.SetComponents do
         </ol>
       </details>
     </div>
-    <p class="guide-note table-note">
-      {if(Region.singles?(Region.current()),
-        do: RegionText.card_prices_note(),
-        else: gettext("Trend Cardmarket, bez dostawy.")
-      )}
-    </p>
+    <p class="guide-note table-note">{gettext("Ceny na Cardmarket, bez dostawy.")}</p>
     """
   end
 

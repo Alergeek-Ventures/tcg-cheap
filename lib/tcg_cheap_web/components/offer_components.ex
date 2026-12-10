@@ -82,22 +82,6 @@ defmodule TcgCheapWeb.OfferComponents do
     String.replace_prefix(origin_term(country), gettext("wysyłka") <> " ", "")
   end
 
-  attr :offer, :map, required: true
-  attr :note, :string, required: true, doc: "`card_row_note/1`, not nil"
-
-  @doc """
-  A card's shop and its note as two pieces that wrap only between them.
-  """
-  def card_shop(assigns) do
-    # The separator stays with the name, so a line never starts with it.
-    name = shop_name(assigns.offer) <> String.trim_trailing(card_row_separator(assigns.offer))
-    assigns = assign(assigns, name: name)
-
-    ~H"""
-    <span class="shop-part">{@name}</span> <span class="shop-part">{@note}</span>
-    """
-  end
-
   # Whether a card's price is the item price of a shop abroad, its delivery
   # stated beside it: the card has no shop at home (`Guide.for_card/2`). An
   # offer not read with its card's others goes by the market's rule.

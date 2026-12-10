@@ -251,9 +251,8 @@ defmodule TcgCheapWeb.BrowseLive.Banners do
     do: gettext("z %{cards} na stanie w sklepach", cards: Format.cards_of(singles.total))
 
   @doc "What the set's price covers, as its banner states it."
-  @spec set_price_label(boolean()) :: String.t()
-  def set_price_label(true), do: gettext("cały set, najtaniej, bez dostawy")
-  def set_price_label(_bare?), do: gettext("cały set, najtaniej")
+  @spec set_price_label() :: String.t()
+  def set_price_label, do: gettext("cały set na Cardmarket")
 
   @doc "The set's most valuable card, as its banner states it."
   @spec top_card_label(map()) :: String.t()
@@ -274,7 +273,7 @@ defmodule TcgCheapWeb.BrowseLive.Banners do
           %{attrs: map(), value: String.t(), label: String.t()}
         ]
   def singles_facts(singles, top) do
-    %{bare?: bare?, delivery_tile: tile} = singles_banner(singles)
+    %{delivery_tile: tile} = singles_banner(singles)
 
     [
       %{
@@ -286,7 +285,7 @@ defmodule TcgCheapWeb.BrowseLive.Banners do
         %{
           attrs: %{class: extra_class(tile)},
           value: Format.about(singles.set_price),
-          label: set_price_label(bare?)
+          label: set_price_label()
         },
       top && %{attrs: %{}, value: Format.price(top.price), label: top_card_label(top)},
       tile && delivery_fact(tile),

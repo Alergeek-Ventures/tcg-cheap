@@ -121,8 +121,7 @@ defmodule TcgCheapWeb.VerdictComponents do
   def single_verdict_status(:unavailable), do: :out_of_stock
   def single_verdict_status(_), do: :insufficient_data
 
-  @doc "Whether a list shows a single's verdict: \"Za mało sklepów\" yes, an offer it cannot judge no."
-  def single_verdict_shown?(:few_shops), do: true
+  @doc "Whether a list shows a single's verdict: not for an offer it cannot judge."
   def single_verdict_shown?(verdict), do: single_verdict_status(verdict) != :insufficient_data
 
   # The same short words as a sealed product's verdict; how the price was

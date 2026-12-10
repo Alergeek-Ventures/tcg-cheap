@@ -14,17 +14,17 @@ msgstr "posílá z Nizozemska"
 msgid "z wysyłką z Holandii"
 msgstr "s dopravou z Nizozemska"
 
-#: lib/tcg_cheap/countries/netherlands.ex:168
+#: lib/tcg_cheap/countries/netherlands.ex:159
 #, elixir-autogen, elixir-format
 msgid "%{expansion}: porównaj ceny boosterów, ETB, boxów i kolekcji w holenderskich sklepach i w sklepach wysyłających do Holandii."
 msgstr "%{expansion}: porovnej ceny boosterů, ETB, boxů a kolekcí v nizozemských obchodech a v obchodech s dopravou do Nizozemska."
 
-#: lib/tcg_cheap/countries/netherlands.ex:186
+#: lib/tcg_cheap/countries/netherlands.ex:177
 #, elixir-autogen, elixir-format
 msgid "%{name}: teraz żaden holenderski sklep ani sklep wysyłający do Holandii nie ma tego produktu na stanie."
 msgstr "%{name}: tento produkt teď nemá skladem žádný nizozemský obchod ani obchod s dopravou do Nizozemska."
 
-#: lib/tcg_cheap/countries/netherlands.ex:177
+#: lib/tcg_cheap/countries/netherlands.ex:168
 #, elixir-autogen, elixir-format
 msgid "Boostera %{expansion} żaden holenderski sklep ani sklep wysyłający do Holandii nie ma teraz na stanie."
 msgstr "Booster %{expansion} teď nemá skladem žádný nizozemský obchod ani obchod s dopravou do Nizozemska."
@@ -34,22 +34,22 @@ msgstr "Booster %{expansion} teď nemá skladem žádný nizozemský obchod ani 
 msgid "Ceny Pokémon TCG w holenderskich sklepach i w sklepach wysyłających do Holandii, sprawdzane codziennie."
 msgstr "Ceny Pokémon TCG v nizozemských obchodech a v obchodech s dopravou do Nizozemska, ověřované každý den."
 
-#: lib/tcg_cheap/countries/netherlands.ex:231
+#: lib/tcg_cheap/countries/netherlands.ex:222
 #, elixir-autogen, elixir-format
 msgid "Ceny holenderskich sklepów są bez wysyłki, a sklepów z zagranicy – z wysyłką do Holandii. Do Cardmarket doliczamy %{shipping} za paczkę z Niemiec."
 msgstr "V nizozemských obchodech jsou ceny bez dopravy, u zahraničních obchodů je v ceně doprava do Nizozemska. K ceně z Cardmarketu připočítáváme %{shipping} za balík z Německa."
 
-#: lib/tcg_cheap/countries/netherlands.ex:211
+#: lib/tcg_cheap/countries/netherlands.ex:202
 #, elixir-autogen, elixir-format
 msgid "Ceny pochodzą z publicznych list produktów sklepów, pobieranych raz dziennie, i są w euro. Ceny holenderskich sklepów nie obejmują dostawy, a sklepów za granicą obejmują wysyłkę do Holandii."
 msgstr "Ceny pocházejí z veřejných seznamů produktů obchodů, které stahujeme jednou denně, a jsou v eurech. Ceny v nizozemských obchodech nezahrnují dopravu, u obchodů v zahraničí je v ceně doprava do Nizozemska."
 
-#: lib/tcg_cheap/countries/netherlands.ex:197
+#: lib/tcg_cheap/countries/netherlands.ex:188
 #, elixir-autogen, elixir-format
 msgid "Ceny ze sklepów z zagranicy są z wysyłką do Holandii."
 msgstr "U zahraničních obchodů je v ceně doprava do Nizozemska."
 
-#: lib/tcg_cheap/countries/netherlands.ex:216
+#: lib/tcg_cheap/countries/netherlands.ex:207
 #, elixir-autogen, elixir-format
 msgid "Dobra cena to najwyżej 95% typowej, normalna najwyżej 110%, powyżej jest drogo. Dobra cena musi też być najwyżej 95% zwykłej ceny produktu z ostatnich %{window} dni i trendu Cardmarket w euro z przesyłką z Niemiec, gdy są znane."
 msgstr "Dobrá cena je nejvýše 95 % typické, běžná nejvýše 110 %, nad tím je draho. Dobrá cena musí být zároveň nejvýše 95 % obvyklé ceny produktu za posledních %{window} dnů a trendu Cardmarket v eurech s dopravou z Německa, pokud jsou známé."
@@ -74,7 +74,7 @@ msgstr "Porovnej ceny Pokémon TCG v nizozemských obchodech a v obchodech s dop
 msgid "Przejdź do wersji holenderskiej"
 msgstr "Přejít na nizozemskou verzi"
 
-#: lib/tcg_cheap/countries/netherlands.ex:222
+#: lib/tcg_cheap/countries/netherlands.ex:213
 #, elixir-autogen, elixir-format
 msgid "Przy mniejszej liczbie sklepów nie ma oceny, a jako kontekst podajemy trend Cardmarket w euro."
 msgstr "Při menším počtu obchodů hodnocení nevydáváme a jako kontext uvádíme trend Cardmarket v eurech."
@@ -84,12 +84,12 @@ msgstr "Při menším počtu obchodů hodnocení nevydáváme a jako kontext uv�
 msgid "Wygląda na to, że jesteś w Holandii."
 msgstr "Vypadá to, že jsi v Nizozemsku."
 
-#: lib/tcg_cheap/countries/netherlands.ex:193
+#: lib/tcg_cheap/countries/netherlands.ex:184
 #, elixir-autogen, elixir-format
 msgid "z wysyłką z Niemiec"
 msgstr "s dopravou z Německa"
 
-#: lib/tcg_cheap/countries/netherlands.ex:202
+#: lib/tcg_cheap/countries/netherlands.ex:193
 #, elixir-autogen, elixir-format
 msgid "Cena sklepu z zagranicy to ta, którą sklep podaje kupującym z Holandii. Ceny w innej walucie niż euro przeliczamy po dziennych kursach NBP. Strona sklepu może być w innym języku."
 msgstr "U zahraničních obchodů uvádíme cenu, kterou nabízejí zákazníkům z Nizozemska. Ceny v jiné měně než v eurech přepočítáváme podle denních kurzů Polské národní banky (NBP). Stránka obchodu může být v jiném jazyce."
@@ -139,27 +139,22 @@ msgstr "Není v nizozemských obchodech"
 msgid "Ceny kart Pokémon TCG w Holandii"
 msgstr "Ceny karet Pokémon TCG v Nizozemsku"
 
-#: lib/tcg_cheap/countries/netherlands.ex:155
+#: lib/tcg_cheap/countries/netherlands.ex:146
 #, elixir-autogen, elixir-format
 msgid "z wysyłką do Holandii"
 msgstr "s dopravou do Nizozemska"
-
-#: lib/tcg_cheap/countries/netherlands.ex:140
-#, elixir-autogen, elixir-format
-msgid "Typowa cena to środek stawki: z każdego holenderskiego sklepu, który ma kartę na stanie, bierzemy najtańszą ofertę (potrzebujemy co najmniej %{shops}). Dobra cena jest co najmniej 5% niższa od typowej i od Cardmarket z wysyłką. Normalna – najwyżej 10% wyższa od typowej. Wyższa – drogo. Ceny holenderskich sklepów są bez dostawy, zagranicznych – z wysyłką do Holandii."
-msgstr "Typická cena je střed: z každého nizozemského obchodu, který má kartu skladem, vezmeme nejlevnější nabídku (potřebujeme alespoň %{shops}). Dobrá cena je alespoň o 5 % nižší než typická i než Cardmarket s dopravou. Běžná – nejvýše o 10 % vyšší než typická. Vyšší – draho. Ceny nizozemských obchodů jsou bez dopravy, zahraničních – s dopravou do Nizozemska."
 
 #: lib/tcg_cheap/countries/netherlands.ex:131
 #, elixir-autogen, elixir-format
 msgid "Brak w sklepach wysyłających do Holandii"
 msgstr "Není v obchodech s dopravou do Nizozemska"
 
-#: lib/tcg_cheap/countries/netherlands.ex:149
-#, elixir-autogen, elixir-format
-msgid "Ceny bez dostawy, poza oznaczonymi „z wysyłką”, albo trend Cardmarket w euro, co tańsze."
-msgstr "Ceny bez dopravy, kromě označených „s dopravou“, nebo trend Cardmarket v eurech, podle toho, co je levnější."
-
-#: lib/tcg_cheap/countries/netherlands.ex:160
+#: lib/tcg_cheap/countries/netherlands.ex:151
 #, elixir-autogen, elixir-format
 msgid "Ceny bez dostawy, poza oznaczonymi „z wysyłką”."
 msgstr "Ceny bez dopravy, kromě označených „s dopravou“."
+
+#: lib/tcg_cheap/countries/netherlands.ex:140
+#, elixir-autogen, elixir-format
+msgid "Porównujemy najtańszą ofertę z ceną na Cardmarket z wysyłką: według niej sklepy wyceniają karty. Dobra cena jest co najmniej 5% niższa od niej i od samej ceny na Cardmarket bez wysyłki, normalna – najwyżej 10% wyższa od ceny z wysyłką, wyższa – drogo. Ceny holenderskich sklepów są bez dostawy, zagranicznych – z wysyłką do Holandii."
+msgstr "Nejlevnější nabídku porovnáváme s cenou na Cardmarketu včetně dopravy: podle ní obchody karty oceňují. Dobrá cena je alespoň o 5 % nižší než ona i než samotná cena na Cardmarketu bez dopravy, běžná nejvýš o 10 % vyšší než cena s dopravou, vyšší je draho. Ceny nizozemských obchodů jsou bez dopravy, zahraničních – s dopravou do Nizozemska."

@@ -248,7 +248,7 @@ defmodule TcgCheap.Cards.Guide do
   # Other printings a card's page offers when nobody stocks it.
   @versions 4
   # The best offer first, as the card list judges it.
-  @verdict_ranks %{cheaper: 0, similar: 1, pennies: 1, unknown: 2, few_shops: 2, expensive: 3}
+  @verdict_ranks %{cheaper: 0, similar: 1, pennies: 1, unknown: 2, expensive: 3}
   # As for sealed deals: this far under its reference, an offer is more often
   # matched to the wrong card than a real bargain.
   @suspect_ratio Decimal.new("0.6")
@@ -581,11 +581,12 @@ defmodule TcgCheap.Cards.Guide do
   # "Pennies": a card at most 3 zł, or as much in another market's currency
   # (`Market.pln_limit/3`).
   @pennies_pln Decimal.new(3)
+  @good_share Decimal.new("0.95")
 
   @doc """
   What a market's card prices are judged with on `today`: the market, the
   euro's rate there (`Market.cardmarket_rate/2`) and the most a card may cost
-  to be "pennies" (`judge/4`), nil when a rate is unknown.
+  to be "pennies" (`card_verdict/4`), nil when a rate is unknown.
   """
   @spec context(Market.t(), Date.t()) :: %{
           market: Market.t(),
@@ -642,74 +643,70 @@ defmodule TcgCheap.Cards.Guide do
   @doc """
   A card's verdict from its in-stock, ungraded offers of one printing (each
   `price` the compared one in the `context`'s market, `Market.compared/3`),
-  cheapest judged. As for sealed products (`PriceGuide.verdict/4`): the
-  typical price is the median of the market's own shops' lowest prices,
-  needing at least `PriceGuide.min_shops/0` shops, and a good price must also
-  be under the delivered Cardmarket reference. Shops abroad, whose delivery
-  is dear, stay out of the median. With fewer shops there is no verdict
-  (`:few_shops`).
+  cheapest judged against the card's Cardmarket reference: shops price
+  singles after Cardmarket, so it is the typical price, with delivery where a
+  shop at home competes (`for_card/2`). The limits are a sealed product's
+  (`PriceGuide.limits/2`): good up to 95% of it, normal up to 110%,
+  expensive above. A good price must also be 95% of the card's bare
+  Cardmarket price at most: under a cheap card's delivered reference the
+  shipping, not the card, would make it look good. Without a reference there
+  is no verdict (`:unknown`).
   """
-  def card_verdict(offers, card, variant, context),
-    do: offers |> judge(card, variant, context) |> elem(0)
+  def card_verdict([], _card, _variant, _context), do: :unavailable
 
-  @doc """
-  `card_verdict/4` with the market's own shops' `PriceGuide` answer, nil when
-  they set no typical price (also for pennies, whose page still shows it).
-  """
-  def judge([], _card, _variant, _context), do: {:unavailable, nil}
-
-  def judge(offers, card, variant, context) do
+  def card_verdict(offers, card, variant, context) do
     cheapest = Enum.min_by(offers, & &1.price, Decimal)
     reference = reference(card.cardmarket_price, variant, context)
 
     cond do
       # Special patterns and first editions have no reference of their own.
-      variant == :special or "firstEdition" in card.variants ->
-        {:unknown, nil}
+      variant == :special or "firstEdition" in card.variants or is_nil(reference) ->
+        :unknown
 
       pennies?(cheapest, reference, card.cardmarket_price, variant, context) ->
-        # Still with the shops' typical price, which the page shows.
-        {:pennies, shops_guide(offers, reference, context.market)}
+        :pennies
 
       true ->
-        case shops_guide(offers, reference, context.market) do
-          nil -> {:few_shops, nil}
-          guide -> {typical_verdict(cheapest, guide), guide}
-        end
+        bare =
+          Reference.bare_in_market(card.cardmarket_price, variant, context.rate, context.market)
+
+        reference_verdict(cheapest.price, reference, bare, context.market)
     end
+  end
+
+  # The limits are whole units of the currency, so under a few of them the
+  # normal limit can fall below the reference itself: a price no dearer than
+  # Cardmarket is never expensive.
+  defp reference_verdict(price, reference, bare, market) do
+    case PriceGuide.rate(
+           price,
+           card_limits(reference, bare, market),
+           {:cheaper, :similar, :expensive}
+         ) do
+      :expensive -> if Decimal.lte?(price, reference), do: :similar, else: :expensive
+      verdict -> verdict
+    end
+  end
+
+  # The delivered reference's limits, the good one also at most 95% of the
+  # bare Cardmarket price. That one is not rounded down to a whole unit: a
+  # bare card price of a few units would lose most of its 5% to rounding.
+  defp card_limits(reference, nil, market), do: PriceGuide.limits(reference, market)
+
+  defp card_limits(reference, bare, market) do
+    limits = PriceGuide.limits(reference, market)
+    %{limits | good_max: Decimal.min(limits.good_max, Decimal.mult(bare, @good_share))}
   end
 
   # "Pennies in both places" requires a cheap shop price too: at most
   # `@pennies_pln` and no more than the delivered reference. Never mask an
   # expensive offer.
-  defp pennies?(_cheapest, nil, _price, _variant, _context), do: false
   defp pennies?(_cheapest, _reference, _price, _variant, %{pennies_max: nil}), do: false
 
   defp pennies?(cheapest, reference, price, variant, context) do
     Decimal.lte?(cheapest.price, context.pennies_max) and
       Decimal.lte?(cheapest.price, reference) and
       shipping_dominates?(price, variant, context.market)
-  end
-
-  # The market's own shops' `PriceGuide` answer, nil when too few shops set a typical price.
-  defp shops_guide(offers, reference, market) do
-    guide =
-      offers
-      |> Enum.filter(&Shops.domestic?(&1.shop, market))
-      |> PriceGuide.verdict(nil, [cardmarket: reference], market)
-
-    if guide.typical_source == :shops, do: guide
-  end
-
-  # The cheapest offer may be a shop abroad's, which the median leaves out.
-  # The limits are whole units of the currency, so under a few of them one
-  # can fall below the typical price itself: the cheapest offer is never
-  # dearer than the typical shop, so never expensive.
-  defp typical_verdict(cheapest, guide) do
-    case PriceGuide.rate(cheapest.price, guide, {:cheaper, :similar, :expensive}) do
-      :expensive -> if Decimal.lte?(cheapest.price, guide.typical), do: :similar, else: :expensive
-      verdict -> verdict
-    end
   end
 
   @doc """
@@ -751,7 +748,7 @@ defmodule TcgCheap.Cards.Guide do
             &(&1.in_stock and is_nil(&1.grading) and &1.variant == variant)
           )
 
-        {verdict, guide} = judge(in_stock, card, variant, context)
+        verdict = card_verdict(in_stock, card, variant, context)
 
         {reference, reference_with_delivery?} =
           page_reference(card.cardmarket_price, variant, context)
@@ -761,10 +758,7 @@ defmodule TcgCheap.Cards.Guide do
           cheapest: Enum.min_by(in_stock, & &1.price, Decimal, fn -> nil end),
           reference: reference,
           reference_with_delivery?: reference_with_delivery?,
-          verdict: verdict,
-          # What the verdict compares with, when the market's own shops set it.
-          typical: guide && guide.typical,
-          shops: guide && length(guide.shop_prices)
+          verdict: verdict
         }
       end)
 
@@ -1206,27 +1200,13 @@ defmodule TcgCheap.Cards.Guide do
     |> Repo.one()
   end
 
-  @doc "The lower available card price, excluding delivery."
-  def price(card) do
-    case {Map.get(card, :offer_price), Map.get(card, :cardmarket_trend)} do
-      {nil, trend} -> trend
-      {offer, nil} -> offer
-      {offer, trend} -> Decimal.min(offer, trend)
-    end
-  end
-
   @doc """
-  The source of the chosen price; shops win ties. A shop comes as the offer
-  fields a shop note needs (`OfferComponents.card_shop_name/1`).
+  A card's price wherever a page names one: its Cardmarket trend in the
+  market's currency, without delivery, nil when Cardmarket has none. Shops
+  price singles after Cardmarket, so its trend is the source of truth the
+  guide's figures start from; the shops' offers are judged against it.
   """
-  def price_source(card) do
-    offer = Map.get(card, :offer_price)
-    trend = Map.get(card, :cardmarket_trend)
-
-    if offer && (is_nil(trend) || Decimal.lte?(offer, trend)),
-      do: {:shop, %{shop: card.offer_shop, abroad_only?: card.abroad_only?}},
-      else: :cardmarket
-  end
+  def price(card), do: Map.get(card, :cardmarket_trend)
 
   @doc "The mirrored source image of each card by id (nil when not mirrored yet), in one query."
   def images(cards) do

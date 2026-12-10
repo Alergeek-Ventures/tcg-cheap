@@ -827,8 +827,7 @@ defmodule TcgCheapWeb.PageMarkdown do
     table(
       [gettext("Karta"), gettext("Rozszerzenie"), gettext("Trend Cardmarket")],
       Enum.map(cards, fn row ->
-        price =
-          Cards.Guide.price(%{offer_price: row.price, cardmarket_trend: row.cardmarket_trend})
+        price = Cards.Guide.price(row)
 
         [
           link("#{row.card.name} #{row.card.number}", url_from_path(row.path)),
@@ -955,8 +954,8 @@ defmodule TcgCheapWeb.PageMarkdown do
         count: count
       )
 
-  # Every card of the set by rarity, at the lower of its shop price and its
-  # Cardmarket trend, as the set page lists them.
+  # Every card of the set by rarity, at its Cardmarket trend, as the set page
+  # lists them.
   defp cards(set, query) do
     section(
       gettext("Lista kart (%{cards})", cards: set_cards_count(set, query)),
@@ -976,16 +975,11 @@ defmodule TcgCheapWeb.PageMarkdown do
     name = "#{card.name} #{card.number}"
     title = if card.public_path, do: link(name, url_from_path(card.public_path)), else: name
 
-    source = if singles?(), do: Cards.Guide.price_source(card), else: :cardmarket
-
-    case {Cards.Guide.price(card), source} do
-      {nil, _source} ->
+    case Cards.Guide.price(card) do
+      nil ->
         title
 
-      {price, {:shop, offer}} ->
-        "#{title}: #{price_in_shop(price, OfferComponents.card_shop_name(offer))}"
-
-      {price, :cardmarket} ->
+      price ->
         gettext("%{title}: %{price} (trend Cardmarket, bez dostawy)",
           title: title,
           price: Format.price(price)

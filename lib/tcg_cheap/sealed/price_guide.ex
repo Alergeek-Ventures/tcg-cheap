@@ -267,9 +267,17 @@ defmodule TcgCheap.Sealed.PriceGuide do
     })
   end
 
-  defp limits(nil, _market), do: %{good_max: nil, normal_max: nil}
+  @doc """
+  The good and normal limits around a typical price: 95% and 110% of it,
+  rounded down to the market's limit step (nil limits without a price).
+  """
+  @spec limits(Decimal.t() | nil, Market.t()) :: %{
+          good_max: integer() | Decimal.t() | nil,
+          normal_max: integer() | Decimal.t() | nil
+        }
+  def limits(nil, _market), do: %{good_max: nil, normal_max: nil}
 
-  defp limits(typical, market),
+  def limits(typical, market),
     do: %{
       good_max: good_max(typical, market),
       normal_max: floor_limit(Decimal.mult(typical, @normal_factor), market)

@@ -132,20 +132,11 @@ defmodule TcgCheap.Countries.Poland do
   def card_unavailable_note, do: dgettext("poland", "Brak na stanie w polskich sklepach")
 
   @impl TcgCheapWeb.RegionText
-  def card_method(shops),
+  def card_method,
     do:
       dgettext(
         "poland",
-        "Typowa cena to środek stawki: z każdego polskiego sklepu, który ma kartę na stanie, bierzemy najtańszą ofertę (potrzebujemy co najmniej %{shops}). Dobra cena jest co najmniej 5% niższa od typowej i od Cardmarket z wysyłką. Normalna – najwyżej 10% wyższa od typowej. Wyższa – drogo. Ceny polskich sklepów są bez dostawy, zagranicznych z wysyłką.",
-        shops: shops
-      )
-
-  @impl TcgCheapWeb.RegionText
-  def card_prices_note,
-    do:
-      dgettext(
-        "poland",
-        "Ceny bez dostawy, poza oznaczonymi „z wysyłką”, albo trend Cardmarket w złotych, co tańsze."
+        "Porównujemy najtańszą ofertę z ceną na Cardmarket z wysyłką: według niej sklepy wyceniają karty. Dobra cena jest co najmniej 5% niższa od niej i od samej ceny na Cardmarket bez wysyłki, normalna – najwyżej 10% wyższa od ceny z wysyłką, wyższa – drogo. Ceny polskich sklepów są bez dostawy, zagranicznych z wysyłką."
       )
 
   @impl TcgCheapWeb.RegionText

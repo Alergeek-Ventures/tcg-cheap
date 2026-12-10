@@ -139,20 +139,11 @@ defmodule TcgCheap.Countries.Sweden do
   def card_unavailable_note, do: dgettext("sweden", "Brak na stanie w szwedzkich sklepach")
 
   @impl TcgCheapWeb.RegionText
-  def card_method(shops),
+  def card_method,
     do:
       dgettext(
         "sweden",
-        "Typowa cena to środek stawki: z każdego szwedzkiego sklepu, który ma kartę na stanie, bierzemy najtańszą ofertę (potrzebujemy co najmniej %{shops}). Dobra cena jest co najmniej 5% niższa od typowej i od Cardmarket z wysyłką. Normalna – najwyżej 10% wyższa od typowej. Wyższa – drogo. Ceny szwedzkich sklepów są bez dostawy, zagranicznych – z wysyłką do Szwecji.",
-        shops: shops
-      )
-
-  @impl TcgCheapWeb.RegionText
-  def card_prices_note,
-    do:
-      dgettext(
-        "sweden",
-        "Ceny bez dostawy, poza oznaczonymi „z wysyłką”, albo trend Cardmarket w koronach, co tańsze."
+        "Porównujemy najtańszą ofertę z ceną na Cardmarket z wysyłką: według niej sklepy wyceniają karty. Dobra cena jest co najmniej 5% niższa od niej i od samej ceny na Cardmarket bez wysyłki, normalna – najwyżej 10% wyższa od ceny z wysyłką, wyższa – drogo. Ceny szwedzkich sklepów są bez dostawy, zagranicznych – z wysyłką do Szwecji."
       )
 
   @impl TcgCheapWeb.RegionText

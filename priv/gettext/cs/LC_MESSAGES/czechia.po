@@ -14,17 +14,17 @@ msgstr "posílá z Česka"
 msgid "z wysyłką z Czech"
 msgstr "s dopravou z Česka"
 
-#: lib/tcg_cheap/countries/czechia.ex:161
+#: lib/tcg_cheap/countries/czechia.ex:152
 #, elixir-autogen, elixir-format
 msgid "%{expansion}: porównaj ceny boosterów, ETB, boxów i kolekcji w sklepach wysyłających do Czech."
 msgstr "%{expansion}: porovnej ceny boosterů, ETB, boxů a kolekcí v obchodech s dopravou do Česka."
 
-#: lib/tcg_cheap/countries/czechia.ex:179
+#: lib/tcg_cheap/countries/czechia.ex:170
 #, elixir-autogen, elixir-format
 msgid "%{name}: teraz żaden sklep wysyłający do Czech nie ma tego produktu na stanie."
 msgstr "%{name}: tento produkt teď nemá skladem žádný obchod s dopravou do Česka."
 
-#: lib/tcg_cheap/countries/czechia.ex:170
+#: lib/tcg_cheap/countries/czechia.ex:161
 #, elixir-autogen, elixir-format
 msgid "Boostera %{expansion} żaden sklep wysyłający do Czech nie ma teraz na stanie."
 msgstr "Booster %{expansion} teď nemá skladem žádný obchod s dopravou do Česka."
@@ -34,12 +34,12 @@ msgstr "Booster %{expansion} teď nemá skladem žádný obchod s dopravou do Č
 msgid "Ceny Pokémon TCG ze sklepów wysyłających do Czech, sprawdzane codziennie."
 msgstr "Ceny Pokémon TCG z obchodů s dopravou do Česka, ověřované každý den."
 
-#: lib/tcg_cheap/countries/czechia.ex:224
+#: lib/tcg_cheap/countries/czechia.ex:215
 #, elixir-autogen, elixir-format
 msgid "Ceny czeskich sklepów są bez wysyłki, a sklepów z zagranicy – z wysyłką do Czech. Do Cardmarket doliczamy %{shipping} za paczkę z Niemiec."
 msgstr "V českých obchodech jsou ceny bez dopravy, u zahraničních obchodů je v ceně doprava do Česka. K ceně z Cardmarketu připočítáváme %{shipping} za balík z Německa."
 
-#: lib/tcg_cheap/countries/czechia.ex:190
+#: lib/tcg_cheap/countries/czechia.ex:181
 #, elixir-autogen, elixir-format
 msgid "Ceny ze sklepów z zagranicy są z wysyłką do Czech."
 msgstr "U zahraničních obchodů je v ceně doprava do Česka."
@@ -69,27 +69,27 @@ msgstr "Přejít na českou verzi"
 msgid "Wygląda na to, że jesteś w Czechach."
 msgstr "Vypadá to, že jsi v Česku."
 
-#: lib/tcg_cheap/countries/czechia.ex:186
+#: lib/tcg_cheap/countries/czechia.ex:177
 #, elixir-autogen, elixir-format
 msgid "z wysyłką z Niemiec"
 msgstr "s dopravou z Německa"
 
-#: lib/tcg_cheap/countries/czechia.ex:195
+#: lib/tcg_cheap/countries/czechia.ex:186
 #, elixir-autogen, elixir-format
 msgid "Cena sklepu z zagranicy to ta, którą sklep podaje kupującym z Czech. Ceny w innej walucie niż korona czeska przeliczamy po dziennych kursach NBP. Strona sklepu może być w innym języku."
 msgstr "U zahraničních obchodů uvádíme cenu, kterou nabízejí zákazníkům z Česka. Ceny v jiné měně než v korunách přepočítáváme podle denních kurzů Polské národní banky (NBP). Stránka obchodu může být v jiném jazyce."
 
-#: lib/tcg_cheap/countries/czechia.ex:204
+#: lib/tcg_cheap/countries/czechia.ex:195
 #, elixir-autogen, elixir-format
 msgid "Ceny pochodzą z publicznych list produktów sklepów, pobieranych raz dziennie, i są w koronach czeskich. Ceny czeskich sklepów nie obejmują dostawy, a sklepów za granicą obejmują wysyłkę do Czech."
 msgstr "Ceny pocházejí z veřejných seznamů produktů obchodů, které stahujeme jednou denně, a jsou v českých korunách. Ceny v českých obchodech nezahrnují dopravu, u obchodů v zahraničí je v ceně doprava do Česka."
 
-#: lib/tcg_cheap/countries/czechia.ex:209
+#: lib/tcg_cheap/countries/czechia.ex:200
 #, elixir-autogen, elixir-format
 msgid "Dobra cena to najwyżej 95% typowej, normalna najwyżej 110%, powyżej jest drogo. Dobra cena musi też być najwyżej 95% zwykłej ceny produktu z ostatnich %{window} dni i trendu Cardmarket w koronach czeskich (po kursach NBP) z przesyłką z Niemiec, gdy są znane."
 msgstr "Dobrá cena je nejvýše 95 % typické, běžná nejvýše 110 %, nad tím je draho. Dobrá cena musí být zároveň nejvýše 95 % obvyklé ceny produktu za posledních %{window} dnů a trendu Cardmarket v českých korunách (podle kurzů Polské národní banky (NBP)) s dopravou z Německa, pokud jsou známé."
 
-#: lib/tcg_cheap/countries/czechia.ex:215
+#: lib/tcg_cheap/countries/czechia.ex:206
 #, elixir-autogen, elixir-format
 msgid "Przy mniejszej liczbie sklepów nie ma oceny, a jako kontekst podajemy trend Cardmarket w koronach czeskich."
 msgstr "Při menším počtu obchodů hodnocení nevydáváme a jako kontext uvádíme trend Cardmarket v českých korunách."
@@ -139,27 +139,22 @@ msgstr "Není v českých obchodech"
 msgid "Ceny kart Pokémon TCG w Czechach"
 msgstr "Ceny karet Pokémon TCG v Česku"
 
-#: lib/tcg_cheap/countries/czechia.ex:148
+#: lib/tcg_cheap/countries/czechia.ex:139
 #, elixir-autogen, elixir-format
 msgid "z wysyłką do Czech"
 msgstr "s dopravou do Česka"
-
-#: lib/tcg_cheap/countries/czechia.ex:133
-#, elixir-autogen, elixir-format
-msgid "Typowa cena to środek stawki: z każdego czeskiego sklepu, który ma kartę na stanie, bierzemy najtańszą ofertę (potrzebujemy co najmniej %{shops}). Dobra cena jest co najmniej 5% niższa od typowej i od Cardmarket z wysyłką. Normalna – najwyżej 10% wyższa od typowej. Wyższa – drogo. Ceny czeskich sklepów są bez dostawy, zagranicznych – z wysyłką do Czech."
-msgstr "Typická cena je střed: z každého českého obchodu, který má kartu skladem, vezmeme nejlevnější nabídku (potřebujeme alespoň %{shops}). Dobrá cena je alespoň o 5 % nižší než typická i než Cardmarket s dopravou. Běžná – nejvýše o 10 % vyšší než typická. Vyšší – draho. Ceny českých obchodů jsou bez dopravy, zahraničních – s dopravou do Česka."
 
 #: lib/tcg_cheap/countries/czechia.ex:125
 #, elixir-autogen, elixir-format
 msgid "Brak w sklepach wysyłających do Czech"
 msgstr "Není v obchodech s dopravou do Česka"
 
-#: lib/tcg_cheap/countries/czechia.ex:142
-#, elixir-autogen, elixir-format
-msgid "Ceny bez dostawy, poza oznaczonymi „z wysyłką”, albo trend Cardmarket w koronach czeskich, co tańsze."
-msgstr "Ceny bez dopravy, kromě označených „s dopravou“, nebo trend Cardmarket v českých korunách, podle toho, co je levnější."
-
-#: lib/tcg_cheap/countries/czechia.ex:153
+#: lib/tcg_cheap/countries/czechia.ex:144
 #, elixir-autogen, elixir-format
 msgid "Ceny bez dostawy, poza oznaczonymi „z wysyłką”."
 msgstr "Ceny bez dopravy, kromě označených „s dopravou“."
+
+#: lib/tcg_cheap/countries/czechia.ex:133
+#, elixir-autogen, elixir-format
+msgid "Porównujemy najtańszą ofertę z ceną na Cardmarket z wysyłką: według niej sklepy wyceniają karty. Dobra cena jest co najmniej 5% niższa od niej i od samej ceny na Cardmarket bez wysyłki, normalna – najwyżej 10% wyższa od ceny z wysyłką, wyższa – drogo. Ceny czeskich sklepów są bez dostawy, zagranicznych – z wysyłką do Czech."
+msgstr "Nejlevnější nabídku porovnáváme s cenou na Cardmarketu včetně dopravy: podle ní obchody karty oceňují. Dobrá cena je alespoň o 5 % nižší než ona i než samotná cena na Cardmarketu bez dopravy, běžná nejvýš o 10 % vyšší než cena s dopravou, vyšší je draho. Ceny českých obchodů jsou bez dopravy, zahraničních – s dopravou do Česka."

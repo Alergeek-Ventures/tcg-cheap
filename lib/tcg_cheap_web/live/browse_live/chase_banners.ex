@@ -221,7 +221,7 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
         >
           <span class="set-chase-label">{gettext("Kupisz ją za")}</span>
           <strong>{Format.price(@top.price)}</strong>
-          <span class="set-chase-detail">{chase_source(@top.source)}</span>
+          <span class="set-chase-detail">{chase_source(:cardmarket)}</span>
         </.link>
       </div>
       <div :if={@next != []} class="set-chase-rest">

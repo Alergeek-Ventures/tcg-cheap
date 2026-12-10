@@ -10,7 +10,7 @@ defmodule TcgCheapWeb.ListingComponents do
 
   alias TcgCheap.Cards
   alias TcgCheap.Sealed.{Editions, Kinds}
-  alias TcgCheapWeb.{Format, Paths, Region}
+  alias TcgCheapWeb.{Format, Paths}
 
   def card_variant_label(:normal), do: gettext("Zwykła / holo")
   def card_variant_label(:reverse), do: gettext("Reverse holo")
@@ -137,57 +137,18 @@ defmodule TcgCheapWeb.ListingComponents do
   def card_count_label(_total, :out, _out_of_stock),
     do: gettext("%{cards} w sklepach", cards: Format.cards(0))
 
-  @doc "A card's row in a list: image, name, number and set, cheapest shop, verdict and price."
+  @doc """
+  A card's row in a list: image, name, number and set, and its price, the
+  Cardmarket trend behind Cardmarket's logo (`TcgCheap.Cards.Guide.price/1`).
+  The card's page compares the shops' offers with it.
+  """
   attr :id, :string, required: true
   attr :row, :map, required: true
   attr :placement, :string, default: "list", doc: "where the click came from, for analytics"
   attr :rarity?, :boolean, default: false, doc: "name the rarity, for printings of one card"
 
-  attr :verdict?, :boolean,
-    default: true,
-    doc: "judge the shop's price; a guide for sellers shows the price alone"
-
-  attr :bare_list?, :boolean,
-    default: false,
-    doc:
-      "the list's note states the delivery of every card's shop, as where no singles shop is at home (a set whose cards one shop abroad sells)"
-
-  attr :cardmarket_caption?, :boolean,
-    default: false,
-    doc:
-      "a price from Cardmarket alone, for a card no shop has in stock, says so where a shop's name would stand (a search's rows)"
-
   def card_row(assigns) do
-    # With an offer in stock, the row answers as the card's page does: its
-    # cheapest shop, the verdict and that shop's price. Without one, the
-    # lower known price.
-    singles? = Region.singles?(Region.current())
-    # Without singles shops in the region, only Cardmarket's price.
-    offer = if(singles?, do: assigns.row.offer)
-    noted? = assigns.bare_list? or !Region.own_singles?(Region.current())
-
-    assigns =
-      assign(assigns,
-        status: single_verdict_status(assigns.row.verdict),
-        singles?: singles?,
-        offer: offer,
-        # Where no shop at home sells the card, its price has no delivery in
-        # it: the list's note says so where it states the delivery, else the
-        # row says where the shop ships from beside its name.
-        delivery_beside?: assigns.row.abroad_only?,
-        delivery_noted?: noted?,
-        shop_class:
-          if(assigns.row.abroad_only?,
-            do: "guide-product-shop guide-product-shop-beside",
-            else: "guide-product-shop"
-          ),
-        shop_note: offer && !(assigns.row.abroad_only? and noted?) && card_row_note(offer),
-        price:
-          Cards.Guide.price(%{
-            offer_price: assigns.row.price,
-            cardmarket_trend: assigns.row.cardmarket_trend
-          })
-      )
+    assigns = assign(assigns, :price, Cards.Guide.price(assigns.row))
 
     ~H"""
     <li
@@ -222,30 +183,20 @@ defmodule TcgCheapWeb.ListingComponents do
           </p>
         </div>
         <div class="guide-product-deal">
-          <%= if @offer do %>
-            <%!-- The list's note says the prices have no delivery; the row names the shop only. --%>
-            <span :if={!@shop_note} class={@shop_class}>{shop_name(@offer)}</span>
-            <span :if={@shop_note} class={@shop_class}>
-              <.card_shop offer={@offer} note={@shop_note} />
-            </span>
-            <%!-- Without a Cardmarket price there is nothing to judge; the card's page says why. --%>
-            <.verdict_badge
-              :if={@verdict? and @status != :insufficient_data}
-              verdict={%{status: @status}}
-              id={"card-verdict-#{@row.card.id}"}
-              class="guide-product-verdict"
-            />
-            <p class="guide-product-price"><strong>{Format.price(@offer.price)}</strong></p>
-          <% else %>
-            <span
-              :if={@cardmarket_caption? && @price && @singles?}
-              class="guide-product-shop guide-product-shop-beside"
-            >Cardmarket</span>
-            <p class="guide-product-price">
-              <strong :if={@price}>{Format.price(@price)}</strong>
-              <span :if={!@price}>{gettext("Cena nieznana")}</span>
-            </p>
-          <% end %>
+          <%!-- The row links to the card's page, so the logo marks the price
+               rather than linking to Cardmarket; the card's page does. --%>
+          <p class="guide-product-price">
+            <strong
+              :if={@price}
+              class="guide-product-cardmarket"
+              title={gettext("Cena na Cardmarket (bez wysyłki)")}
+            >
+              <img src={~p"/images/cardmarket.png"} alt="Cardmarket" width="16" height="16" />{Format.price(
+                @price
+              )}
+            </strong>
+            <span :if={!@price}>{gettext("Brak ceny Cardmarket")}</span>
+          </p>
         </div>
       </.link>
     </li>

@@ -162,7 +162,6 @@ defmodule TcgCheapWeb.CardValueLive do
                     id={"value-result-#{row.card.id}"}
                     row={row}
                     placement="card_value"
-                    verdict?={false}
                   />
                 </ul>
                 <.link

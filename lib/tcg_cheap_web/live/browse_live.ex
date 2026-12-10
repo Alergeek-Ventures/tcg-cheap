@@ -65,7 +65,6 @@ defmodule TcgCheapWeb.BrowseLive do
        set_page: nil,
        set_cards: nil,
        set_card_count: nil,
-       cards_shops: [],
        # A reconnect mounts the page again; its view was already counted.
        remount?: connected?(socket) and get_connect_params(socket)["_mounts"] != 0,
        list_restore: if(connected?(socket), do: get_connect_params(socket)["_guide_list"])
@@ -228,14 +227,6 @@ defmodule TcgCheapWeb.BrowseLive do
     }
   end
 
-  # A selected set whose in-stock cards one shop sells, all without delivery
-  # (`SinglesBanner.of_set/3`): its list reads as one where no singles shop is at home.
-  defp bare_set?(%{set: %{singles: %{bare?: true}}}), do: true
-  defp bare_set?(_set_page), do: false
-
-  # The shops whose offers the rows show.
-  defp card_shops(rows), do: for(%{offer: %{shop: shop}} <- rows, uniq: true, do: shop)
-
   # A search that finds this many cards or fewer lists every one of them.
   @few_results 10
   defp few_results?(%{query: query}, count), do: query != "" and count <= @few_results
@@ -258,7 +249,6 @@ defmodule TcgCheapWeb.BrowseLive do
       facets: %{expansions: expansions, editions: [], kinds: []},
       card_matches: 0,
       other_edition_count: 0,
-      cards_shops: card_shops(rows),
       form: to_form(%{"q" => filters.query}),
       result_count: groups.total,
       cards_stock: groups.stock,
@@ -473,8 +463,7 @@ defmodule TcgCheapWeb.BrowseLive do
     socket
     |> assign(
       loaded: socket.assigns.loaded + length(rows),
-      more?: more?,
-      cards_shops: Enum.uniq(socket.assigns.cards_shops ++ card_shops(rows))
+      more?: more?
     )
     |> stream(:cards, rows)
   end
@@ -693,13 +682,6 @@ defmodule TcgCheapWeb.BrowseLive do
               >
                 {RegionText.list_prices_note()}
               </p>
-              <p
-                :if={@filters.mode == :cards && !@set_page && cards_delivery_note(@cards_shops)}
-                id="guide-cards-delivery-note"
-                class="guide-note guide-prices-note"
-              >
-                {cards_delivery_note(@cards_shops)}
-              </p>
               <h3
                 :if={@filters.mode == :cards && @cards_stock == :out}
                 id="guide-cards-out-title"
@@ -773,8 +755,6 @@ defmodule TcgCheapWeb.BrowseLive do
                   :for={{dom_id, row} <- @streams.cards}
                   id={dom_id}
                   row={row}
-                  bare_list?={bare_set?(@set_page)}
-                  cardmarket_caption?={@cards_stock == :out}
                 />
               </ul>
               <div :if={@more?} class="guide-more">
@@ -814,7 +794,6 @@ defmodule TcgCheapWeb.BrowseLive do
                   :for={{dom_id, row} <- @streams.cards_out}
                   id={dom_id}
                   row={row}
-                  cardmarket_caption?
                 />
               </ul>
               <.offers_disclosure
@@ -828,7 +807,6 @@ defmodule TcgCheapWeb.BrowseLive do
                     :for={{dom_id, row} <- @streams.cards_out}
                     id={dom_id}
                     row={row}
-                    cardmarket_caption?
                   />
                 </ul>
                 <div :if={@cards_out_more?} class="guide-more">

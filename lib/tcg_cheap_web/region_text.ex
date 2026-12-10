@@ -17,7 +17,7 @@ defmodule TcgCheapWeb.RegionText do
 
   use Gettext, backend: TcgCheapWeb.Gettext
 
-  alias TcgCheapWeb.{Format, Region}
+  alias TcgCheapWeb.Region
 
   @doc ~S(The country's name in the page language, for the region control: "Węgry".)
   @callback name() :: String.t()
@@ -71,11 +71,8 @@ defmodule TcgCheapWeb.RegionText do
   @doc "The same for screen readers, under the verdict."
   @callback card_unavailable_note() :: String.t()
 
-  @doc "How a card's verdict is reached, with the `shops` it needs, counted as `Format.shops/1` writes them."
-  @callback card_method(shops :: String.t()) :: String.t()
-
-  @doc "Under a set's card list: which price each card shows."
-  @callback card_prices_note() :: String.t()
+  @doc "How a card's verdict is reached: its cheapest offer against Cardmarket with delivery."
+  @callback card_method() :: String.t()
 
   @doc "A Cardmarket card price with delivery to the country, in a set's singles banner."
   @callback cardmarket_card_delivery() :: String.t()
@@ -165,15 +162,7 @@ defmodule TcgCheapWeb.RegionText do
       )
 
   def card_unavailable_note, do: country().card_unavailable_note()
-  def card_method(minimum), do: country().card_method(Format.shops(minimum))
-  # Where no singles shop is at home, shops' card prices have no delivery in
-  # them and Cardmarket's trend none either.
-  def card_prices_note,
-    do:
-      if(own_singles?(),
-        do: country().card_prices_note(),
-        else: gettext("Ceny bez dostawy: najniższa cena sklepu albo trend Cardmarket, co tańsze.")
-      )
+  def card_method, do: country().card_method()
 
   def cardmarket_card_delivery(abroad_only? \\ !own_singles?()),
     do: if(abroad_only?, do: gettext("bez dostawy"), else: country().cardmarket_card_delivery())

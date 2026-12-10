@@ -1,7 +1,8 @@
 defmodule TcgCheapWeb.ScannerLive do
   @moduledoc """
   "Skanuj kartę aparatem": point the camera at a Pokémon card and the guide
-  names it and shows what it costs in the region's shops.
+  names it and shows its price, the Cardmarket trend in the region's currency
+  (`TcgCheap.Cards.Guide.price/1`); the card's page compares the shops with it.
 
   The recognition runs in the visitor's browser, in a worker of its own
   (`assets/js/hooks/card_scanner.js`, `priv/static/scanner/worker.js`, the
