@@ -4,6 +4,7 @@ defmodule TcgCheapWeb.CSPNonce do
   import Plug.Conn
 
   alias TcgCheap.Sealed.ExternalImage
+  alias TcgCheap.Storage.ReportPhoto
 
   @nonce_bytes 18
   def init(opts), do: opts
@@ -23,8 +24,10 @@ defmodule TcgCheapWeb.CSPNonce do
       [
         "default-src 'self'",
         "script-src 'self' 'nonce-#{nonce}'",
-        "connect-src 'self' ws: wss:",
-        "img-src #{Enum.join(ExternalImage.csp_sources(), " ")}",
+        # The bucket: the report form uploads a photo to it directly.
+        "connect-src 'self' ws: wss: #{ReportPhoto.upload_origin()}",
+        # blob: the report form's preview of the scanner's photo.
+        "img-src #{Enum.join(ExternalImage.csp_sources(), " ")} blob:",
         "style-src 'self' 'unsafe-inline'",
         "font-src 'self' data:",
         "base-uri 'self'",

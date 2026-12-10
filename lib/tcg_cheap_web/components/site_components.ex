@@ -313,6 +313,8 @@ defmodule TcgCheapWeb.SiteComponents do
       data-sending={gettext("Wysyłam…")}
       data-sent={gettext("Dzięki! Zgłoszenie dotarło.")}
       data-failed={gettext("Nie udało się wysłać. Spróbuj jeszcze raz.")}
+      data-sent-without-photo={gettext("Zgłoszenie dotarło, ale zdjęcie nie.")}
+      data-photos={~p"/report/photos"}
       hidden
     >
       <button id="report-toggle" type="button" popovertarget="report-panel">
@@ -325,6 +327,14 @@ defmodule TcgCheapWeb.SiteComponents do
         <textarea id="report-message" name="message" required autofocus></textarea>
         <label for="report-email">{gettext("E-mail, jeśli chcesz odpowiedź")}</label>
         <input id="report-email" name="email" type="email" autocomplete="email" />
+        <%!-- The card scanner's camera photo, which analytics.js shows and sends. --%>
+        <figure id="report-photo" class="report-photo" hidden>
+          <img alt="" />
+          <figcaption>{gettext("Dołączymy to zdjęcie z aparatu.")}</figcaption>
+          <button id="report-photo-remove" type="button" aria-label={gettext("Nie dołączaj zdjęcia")}>
+            <.fluent_icon name={:dismiss} class="report-photo-icon" />
+          </button>
+        </figure>
         <div class="report-actions">
           <p id="report-status" role="status"></p>
           <button

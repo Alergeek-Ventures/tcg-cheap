@@ -19,6 +19,10 @@ defmodule TcgCheapWeb.StoredImageController do
   @segment ~r/\A[A-Za-z0-9_-][A-Za-z0-9._-]*\z/
   @types ~w(image/webp image/jpeg image/png image/gif image/avif)
 
+  # Report photos (`TcgCheap.Storage.ReportPhoto`) are private: never relayed,
+  # whatever the bucket would answer.
+  def show(conn, %{"path" => ["reports" | _]}), do: not_found(conn)
+
   def show(conn, %{"path" => segments}) do
     if Enum.all?(segments, &Regex.match?(@segment, &1)),
       do: relay(conn, Enum.join(segments, "/")),

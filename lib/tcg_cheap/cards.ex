@@ -58,6 +58,10 @@ defmodule TcgCheap.Cards do
     tool(:enqueue_scanner_embeddings, AgentTools, :enqueue_scanner_embeddings,
       annotations: [read_only_hint: false, destructive_hint: false, idempotent_hint: true]
     )
+
+    tool(:get_report_photo, AgentTools, :get_report_photo,
+      annotations: [read_only_hint: true, destructive_hint: false, idempotent_hint: true]
+    )
   end
 
   resources do

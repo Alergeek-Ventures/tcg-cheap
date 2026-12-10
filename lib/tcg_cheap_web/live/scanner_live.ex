@@ -6,7 +6,9 @@ defmodule TcgCheapWeb.ScannerLive do
   The recognition runs in the visitor's browser, in a worker of its own
   (`assets/js/hooks/card_scanner.js`, `priv/static/scanner/worker.js`, the
   files of `TcgCheapWeb.ScannerAssets`): the page sends the camera's frames
-  nowhere, the worker compares their embedding with the catalogue's. It names
+  nowhere, the worker compares their embedding with the catalogue's (only a
+  report the visitor sends carries the guide frame's picture,
+  `TcgCheap.Storage.ReportPhoto`). It names
   a card, or the printings of the same picture, and the page loads their rows
   through `TcgCheap.Cards.Guide.scanner_rows/2`, as the card list's own.
   """
@@ -120,6 +122,19 @@ defmodule TcgCheapWeb.ScannerLive do
             <p :for={hint <- @hints} class="scanner-status" data-for="scanning" data-hint={hint}>
               {hint_text(hint)}
             </p>
+            <%!-- A card long in the frame and never named: the hook attaches what the
+                 camera sees to the report form, which this opens with a message. --%>
+            <button
+              id="scanner-unknown"
+              type="button"
+              class="scanner-status scanner-unknown"
+              data-for="scanning"
+              data-hint="unknown"
+              data-message={gettext("Skaner nie rozpoznał tej karty.")}
+              popovertarget="report-panel"
+            >
+              {gettext("Nie znam tej karty. Wyślij nam zdjęcie.")}
+            </button>
             <%!-- Icons while the camera runs; the photo's button names itself
                  where it is the way left (denied, unsupported, error). --%>
             <div class="scanner-controls">

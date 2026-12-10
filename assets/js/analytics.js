@@ -170,6 +170,32 @@ const keepAboveKeyboard = form => {
   })
 }
 
+// The card scanner sends what its camera sees with a report ("report:photo",
+// assets/js/hooks/card_scanner.js), already a small JPEG without metadata. It
+// goes straight to the storage bucket with a form our server signs
+// (TcgCheap.Storage.ReportPhoto); the bucket sends no CORS headers, so its
+// answer is opaque and our server says whether the photo arrived. The ticket
+// gets the address administrators open it at.
+// A bucket that does not answer must not keep the report waiting.
+const PHOTO_TIMEOUT_MS = 15000
+
+const uploadPhoto = async (jpeg, endpoint) => {
+  const signal = AbortSignal.timeout(PHOTO_TIMEOUT_MS)
+  const csrf = document.querySelector("meta[name='csrf-token']").getAttribute("content")
+  const signed = await fetch(endpoint, {method: "POST", headers: {"x-csrf-token": csrf}, signal})
+  if (!signed.ok) throw new Error("photo upload not signed")
+  const {token, url, fields, view} = await signed.json()
+
+  const body = new FormData()
+  for (const [name, value] of fields) body.append(name, value)
+  body.append("file", jpeg, "photo.jpg")
+  await fetch(url, {method: "POST", body, mode: "no-cors", signal})
+
+  const arrived = await fetch(`${endpoint}/${token}`, {signal})
+  if (!arrived.ok) throw new Error("photo not uploaded")
+  return view
+}
+
 // Each report opens a new ticket in PostHog's support inbox, through the
 // conversations API; app.css hides PostHog's own chat widget.
 const initReportForm = () => {
@@ -181,6 +207,30 @@ const initReportForm = () => {
   const submit = document.getElementById("report-submit")
   report.hidden = false
   keepAboveKeyboard(form)
+
+  const preview = document.getElementById("report-photo")
+  let photo = null
+  // The address of the photo once uploaded: sending again after a failure
+  // does not upload it again.
+  let photoView = null
+  const showPhoto = next => {
+    const image = preview.querySelector("img")
+    if (image.src) URL.revokeObjectURL(image.src)
+    photo = next
+    photoView = null
+    image.src = next ? URL.createObjectURL(next) : ""
+    preview.hidden = !next
+  }
+  // The photo is drawn after the form opens: one that comes once it closed
+  // again belongs to no report.
+  document.addEventListener("report:photo", ({detail}) => {
+    if (!form.matches(":popover-open")) return
+    showPhoto(detail.photo)
+    if (detail.message && !form.elements.message.value.trim()) form.elements.message.value = detail.message
+  })
+  document.getElementById("report-photo-remove").addEventListener("click", () => showPhoto(null))
+  // A photo belongs to the report it was taken for: closing the form drops it.
+  form.addEventListener("toggle", event => event.newState === "closed" && showPhoto(null))
   form.addEventListener("submit", async event => {
     event.preventDefault()
     const message = form.elements.message.value.trim()
@@ -191,9 +241,19 @@ const initReportForm = () => {
     submit.disabled = true
     try {
       if (!posthog.conversations.isAvailable()) throw new Error("conversations unavailable")
-      await posthog.conversations.sendMessage(message, email ? {email} : undefined, true)
-      form.reset()
-      status.textContent = report.dataset.sent
+      // A photo that did not arrive does not hold the report back.
+      const sentPhoto = photo
+      const view = sentPhoto && (photoView ?? (await uploadPhoto(sentPhoto, report.dataset.photos).catch(() => null)))
+      // The form may have closed and taken another photo meanwhile: what this
+      // send learnt belongs to its own photo only.
+      const current = photo === sentPhoto
+      if (current) photoView = view
+      const text = !sentPhoto ? message : view ? `${message}\n\n${view}` : `${message}\n\n(photo not uploaded)`
+      await posthog.conversations.sendMessage(text, email ? {email} : undefined, true)
+      // A message nobody changed while it went out is done with.
+      if (form.elements.message.value.trim() === message) form.reset()
+      if (current) showPhoto(null)
+      status.textContent = sentPhoto && !view ? report.dataset.sentWithoutPhoto : report.dataset.sent
     } catch {
       status.textContent = report.dataset.failed
     } finally {
