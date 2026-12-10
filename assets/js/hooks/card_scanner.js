@@ -41,6 +41,14 @@ const RECENT = 3
 // page loaded it: the page asks this often for the current one.
 const INDEX_RETRY_MS = 10000
 
+import {track} from "../analytics"
+
+// What a scanner visit did, for analytics (PostHog through analytics.js):
+// scanner_loaded, scanner_failed, scanner_camera_failed, card_scanned,
+// scanner_card_unknown, scanner_photo_unnamed, scanner_report_opened and, when the camera stops,
+// scanner_stopped with the session's totals. TCGdex card ids and scores only.
+const round = (value, digits = 3) => Math.round(value * 10 ** digits) / 10 ** digits
+
 export default {
   mounted() {
     this.urls = JSON.parse(this.el.dataset.urls || "null")
@@ -63,9 +71,13 @@ export default {
     this.unknown = this.el.querySelector("#scanner-unknown")
     this.unknown?.addEventListener("click", () => {
       this.reportFromHint = true
+      track("scanner_report_opened", {source: "hint"})
       this.attachReportPhoto(this.unknown.dataset.message)
     })
-    this.onReport = () => this.attachReportPhoto()
+    this.onReport = () => {
+      track("scanner_report_opened", {source: "icon", scanning: this.camera === "on"})
+      this.attachReportPhoto()
+    }
     document.getElementById("scanner-report")?.addEventListener("click", this.onReport)
     // Once the form closes, the hint starts over. Opened from the hint, whose
     // button that hides (or a new hint hid while the form was open), the focus
@@ -126,8 +138,12 @@ export default {
     const now = performance.now()
     if (!near) this.nearSince = null
     else this.nearSince ??= now
-    if (median < this.accept - UNKNOWN_MARGIN) this.cardSince = null
-    else this.cardSince ??= now
+    if (median < this.accept - UNKNOWN_MARGIN) {
+      this.cardSince = null
+      this.unknownSent = false
+    } else {
+      this.cardSince ??= now
+    }
     const torchOff = this.torch && !this.torch.hidden && this.torch.getAttribute("aria-pressed") !== "true"
     const hint =
       this.brightness < DARK ? (torchOff ? "dark-torch" : "dark")
@@ -138,6 +154,12 @@ export default {
       : "none"
     if (hint !== this.hint) {
       this.hint = hint
+      this.session?.hints.add(hint)
+      // Once per card in the frame, however often the hint comes back.
+      if (hint === "unknown" && !this.unknownSent) {
+        this.unknownSent = true
+        track("scanner_card_unknown", {score: round(median), tcgdex_id: this.bestId})
+      }
       this.show()
     }
   },
@@ -173,6 +195,7 @@ export default {
     this.recent = []
     this.nearSince = null
     this.cardSince = null
+    this.unknownSent = false
     this.hint = "none"
   },
 
@@ -186,16 +209,18 @@ export default {
     this.photoBusy = false
     this.photoRequest = null
     this.photoCrops = []
+    this.workerStarted = performance.now()
     this.worker = new Worker(this.urls.worker, {type: "module"})
     this.worker.onmessage = ({data}) => this.onWorker(data)
-    this.worker.onerror = () => this.fail()
+    this.worker.onerror = event => this.fail("worker", event?.message)
     this.worker.postMessage({type: "init", urls: this.urls, threads: navigator.hardwareConcurrency})
     this.show()
   },
 
   // The worker could not load: the start button, or a photo, tries again,
   // and a newer index loads by itself.
-  fail() {
+  fail(stage = "init", message = null) {
+    if (!this.failed) track("scanner_failed", {stage, message: message && String(message).slice(0, 120)})
     this.failed = true
     this.show()
     this.retryIndex()
@@ -228,6 +253,7 @@ export default {
     } else if (data.type === "ready") {
       this.ready = true
       if (data.rows === 0) this.retryIndex()
+      track("scanner_loaded", {load_ms: Math.round(performance.now() - this.workerStarted), rows: data.rows, threads: data.threads})
       this.input = data.input
       this.accept = data.accept
       this.tie = data.tie
@@ -245,7 +271,7 @@ export default {
     } else if (data.type === "error") {
       // The language model runs beside the frames and never holds the worker.
       if (data.stage !== "language") this.busy = false
-      if (data.stage === "init") this.fail()
+      if (data.stage === "init") this.fail("init", data.message)
       // A photo whose crop failed gives no answer.
       if (data.id && data.id === this.photoRequest) this.endPhoto()
     }
@@ -273,6 +299,7 @@ export default {
     } catch (error) {
       this.wantCamera = false
       this.camera = error?.name === "NotAllowedError" || error?.name === "SecurityError" ? "denied" : "unsupported"
+      track("scanner_camera_failed", {reason: this.camera, error: error?.name || null})
       return this.show()
     }
     // The page went to the background (or away) while the browser asked:
@@ -284,15 +311,18 @@ export default {
     }
     this.stream = stream
     this.camera = "on"
+    // The visit's totals until the camera stops (scanner_stopped).
+    this.session = {started: performance.now(), since: performance.now(), frames: 0, embedMs: 0, named: 0, best: 0, hints: new Set()}
     this.video.srcObject = this.stream
     await this.video.play().catch(() => {})
-    const track = this.stream.getVideoTracks()[0]
-    if (this.torch && track.getCapabilities?.().torch) this.torch.hidden = false
+    const videoTrack = this.stream.getVideoTracks()[0]
+    if (this.torch && videoTrack.getCapabilities?.().torch) this.torch.hidden = false
     this.show()
     this.loop()
   },
 
   stopCamera() {
+    this.endSession()
     this.stream?.getTracks().forEach(t => t.stop())
     this.stream = null
     if (this.video) this.video.srcObject = null
@@ -307,11 +337,11 @@ export default {
   },
 
   async toggleTorch() {
-    const track = this.stream?.getVideoTracks()[0]
-    if (!track) return
+    const videoTrack = this.stream?.getVideoTracks()[0]
+    if (!videoTrack) return
     const on = this.torch.getAttribute("aria-pressed") !== "true"
     try {
-      await track.applyConstraints({advanced: [{torch: on}]})
+      await videoTrack.applyConstraints({advanced: [{torch: on}]})
       this.torch.setAttribute("aria-pressed", String(on))
     } catch (_e) { /* the camera refused: the button keeps its state */ }
   },
@@ -355,17 +385,41 @@ export default {
     return context.getImageData(0, 0, width, height).data.buffer
   },
 
+  // One scanner_stopped per camera session: how long it ran, how fast the
+  // phone embedded, how many cards it named and how close it came otherwise.
+  endSession() {
+    const session = this.session
+    if (!session) return
+    this.session = null
+    track("scanner_stopped", {
+      camera_seconds: Math.round((performance.now() - session.started) / 1000),
+      frames: session.frames,
+      embed_ms: session.frames ? Math.round(session.embedMs / session.frames) : null,
+      cards_named: session.named,
+      best_score: round(session.best),
+      hints: [...session.hints].filter(h => h !== "none"),
+    })
+  },
+
   sendFrame() {
     const [height, width] = this.input
     const pixels = this.pixels(this.video, this.frameInVideo(), width, height)
     this.brightness = brightness(pixels)
     this.busy = true
+    this.frameSent = performance.now()
     this.worker.postMessage({type: "embed", id: ++this.requestId, pixels, width, height}, [pixels])
   },
 
   // A card is named once two frames in a row agree, confidently.
   decide(top) {
     const best = top[0]
+    const session = this.session
+    if (session) {
+      session.frames++
+      session.embedMs += performance.now() - this.frameSent
+      if (best && best.score > session.best) session.best = best.score
+    }
+    this.bestId = best?.id ?? null
     const tied = best && best.score >= this.accept ? this.tied(top).map(t => t.id) : []
     const previous = this.previousTied || []
     this.previousTied = tied
@@ -378,7 +432,7 @@ export default {
     this.setHint(best ? best.score : 0, tied.length > 0)
     if (!tied.length || !previous.some(id => tied.includes(id))) return
     this.lastNamed = {id: best.id, at: now}
-    this.name(top)
+    this.name(top, "camera")
     // A frame answered after the camera stopped has no picture left to read.
     if (this.stream && this.video.readyState >= 2) this.checkLanguage(best.id, this.video, this.frameInVideo())
   },
@@ -388,8 +442,21 @@ export default {
     return top.filter(t => t.score >= top[0].score - this.tie).slice(0, 5)
   },
 
-  name(top) {
+  name(top, source) {
     const tied = this.tied(top)
+    const session = this.session
+    track("card_scanned", {
+      tcgdex_id: top[0].id,
+      score: round(top[0].score),
+      printings: tied.length,
+      source,
+      // How long the visitor waited: since the camera started or the last card.
+      wait_ms: source === "camera" && session ? Math.round(performance.now() - session.since) : null,
+    })
+    if (session && source === "camera") {
+      session.named++
+      session.since = performance.now()
+    }
     this.pushEvent("scanned", {ids: tied.map(t => t.id), scores: tied.map(t => Math.round(t.score * 1000) / 1000)})
     navigator.vibrate?.(30)
     // A new card replaces the last one: the sheet scrolls back to its top.
@@ -429,6 +496,7 @@ export default {
     if (!bitmap) return this.endPhoto()
     this.lastPhoto = file
     this.photoResults = []
+    this.photoBest = 0
     this.photoCrops = [0.95, 0.8, 0.65, 0.5, 0.4].map(share => {
       const h = Math.min(bitmap.height * share, (bitmap.width * share * 88) / 63)
       const w = (h * 63) / 88
@@ -452,13 +520,16 @@ export default {
   // As with the camera's frames, two crops must agree on the card: the most
   // confident one names it when another confident crop ties with it.
   onPhoto(top) {
+    if (top.length) this.photoBest = Math.max(this.photoBest, top[0].score)
     if (top.length && top[0].score >= this.accept) this.photoResults.push({top, region: this.photoRegion})
     if (this.photoCrops.length) return
     const [best, ...others] = this.photoResults.sort((a, b) => b.top[0].score - a.top[0].score)
     const tied = best ? this.tied(best.top).map(t => t.id) : []
     if (others.some(o => this.tied(o.top).some(t => tied.includes(t.id)))) {
-      this.name(best.top)
+      this.name(best.top, "photo")
       this.checkLanguage(best.top[0].id, this.photoBitmap, best.region)
+    } else {
+      track("scanner_photo_unnamed", {best_score: round(this.photoBest)})
     }
     this.endPhoto()
   },
