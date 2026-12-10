@@ -168,7 +168,7 @@ defmodule TcgCheapWeb.SEO.Expansion do
   defp cards_sentence(%{card_count: 0}), do: nil
 
   defp cards_sentence(%{card_count: count, top_cards: []}),
-    do: gettext("Set liczy %{cards}.", cards: Format.cards(count))
+    do: gettext("Set liczy %{cards}.", cards: Format.cards_held(count))
 
   # The dearest card's price is a shop's or Cardmarket's in the region's
   # currency, where shops sell singles.
@@ -181,7 +181,7 @@ defmodule TcgCheapWeb.SEO.Expansion do
   defp dearest_card_sentence(count, top),
     do:
       gettext("Set liczy %{cards}, najdroższa to %{card} (%{price}, bez dostawy).",
-        cards: Format.cards(count),
+        cards: Format.cards_held(count),
         card: top.card.name,
         price: Format.price(top.price)
       )

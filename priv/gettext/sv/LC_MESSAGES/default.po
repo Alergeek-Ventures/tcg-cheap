@@ -1091,6 +1091,20 @@ msgid_plural "%{number} karty"
 msgstr[0] "%{number} kort"
 msgstr[1] "%{number} kort"
 
+#: lib/tcg_cheap_web/format.ex:295
+#, elixir-autogen, elixir-format
+msgid "%{number} kartę"
+msgid_plural "%{number} karty"
+msgstr[0] "%{number} kort"
+msgstr[1] "%{number} kort"
+
+#: lib/tcg_cheap_web/format.ex:300
+#, elixir-autogen, elixir-format
+msgid "%{number} karty"
+msgid_plural "%{number} kart"
+msgstr[0] "%{number} kort"
+msgstr[1] "%{number} kort"
+
 #: lib/tcg_cheap_web/components/contents_components.ex:417
 #, elixir-autogen, elixir-format
 msgid "Energia"
@@ -1998,10 +2012,10 @@ msgstr "fri frakt ingår"
 msgid "w tym dostawa %{amount}"
 msgstr "varav frakt %{amount}"
 
-#: lib/tcg_cheap_web/live/browse_live/banners.ex:228
+#: lib/tcg_cheap_web/live/browse_live/banners.ex:251
 #, elixir-autogen, elixir-format
-msgid "z %{total} kart na stanie w sklepach"
-msgstr "av %{total} kort i lager i butiker"
+msgid "z %{cards} na stanie w sklepach"
+msgstr "av %{cards} i lager i butiker"
 
 #: lib/tcg_cheap_web/live/bot_live.ex:131
 #, elixir-autogen, elixir-format
@@ -4281,10 +4295,10 @@ msgstr "Typiskt pris i butikerna: %{typical} (median av produktpriser utan frakt
 msgid "Werdykt"
 msgstr "Prisbedömning"
 
-#: lib/tcg_cheap_web/page_markdown.ex:531
+#: lib/tcg_cheap_web/page_markdown.ex:721
 #, elixir-autogen, elixir-format
-msgid "Wydanie"
-msgstr "Utgåva"
+msgid "Wydanie: %{edition}"
+msgstr "Utgåva: %{edition}"
 
 #: lib/tcg_cheap_web/page_markdown.ex:496
 #, elixir-autogen, elixir-format

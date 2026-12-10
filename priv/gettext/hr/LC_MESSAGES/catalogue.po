@@ -1981,7 +1981,7 @@ msgstr "nasumična karta iz seta Team Rocket"
 
 #. contents item
 msgid "60 kart (1 z 100 wersji)"
-msgstr "60 karata (1 od 100 verzija)"
+msgstr "od 60 karata (1 od 100 verzija)"
 
 #. contents item
 msgid "losowa karta z dodatku Sword & Shield"
