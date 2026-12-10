@@ -36,6 +36,9 @@ defmodule TcgCheap.Cards.ScannerEmbeddingsWorker do
     model = ScannerModel.load!()
 
     seeded = import_seed(model)
+    # The seed's rows serve at once: embedding the cards it lacks takes minutes,
+    # and an index filled on a deploy's first scan must not wait for them.
+    if seeded > 0, do: ScannerIndex.refresh()
     {embedded, failed} = embed_pending(model)
 
     # Always: a card or a set may also have changed or gone since the last build.
