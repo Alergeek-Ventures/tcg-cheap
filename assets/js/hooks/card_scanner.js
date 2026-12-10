@@ -176,6 +176,7 @@ export default {
 
   // A fresh worker: what the last one had in hand is gone with it.
   loadWorker() {
+    clearTimeout(this.indexRetry)
     this.worker?.terminate()
     this.failed = false
     this.ready = false
@@ -199,18 +200,21 @@ export default {
   },
 
   // Asks the server for the current index after a while and loads it when it
-  // is another one; the same one waits for the next try.
+  // is another one; the same one, or no answer (the socket reconnecting after
+  // a deploy), waits for the next try. A new worker stops the tries.
   retryIndex() {
     clearTimeout(this.indexRetry)
     this.indexRetry = setTimeout(() => {
-      this.pushEvent("urls", {}, ({urls}) => {
-        if (urls && urls.index !== this.urls.index) {
-          this.urls = urls
-          this.loadWorker()
-        } else {
-          this.retryIndex()
-        }
-      })
+      this.pushEvent("urls", {})
+        .then(({urls}) => {
+          if (urls && urls.index !== this.urls.index) {
+            this.urls = urls
+            this.loadWorker()
+          } else {
+            this.retryIndex()
+          }
+        })
+        .catch(() => this.retryIndex())
     }, INDEX_RETRY_MS)
   },
 
