@@ -37,6 +37,9 @@ const REPORT_PHOTO_SIDE = 1600
 const DARK = 45
 // How many recent frames the hint looks at, so it does not flicker.
 const RECENT = 3
+// An empty index (a deploy fills it within a minute) or one replaced while the
+// page loaded it: the page asks this often for the current one.
+const INDEX_RETRY_MS = 10000
 
 export default {
   mounted() {
@@ -89,6 +92,7 @@ export default {
   },
 
   destroyed() {
+    clearTimeout(this.indexRetry)
     document.removeEventListener("visibilitychange", this.onVisibility)
     document.getElementById("scanner-report")?.removeEventListener("click", this.onReport)
     document.getElementById("report-panel")?.removeEventListener("toggle", this.onReportToggle)
@@ -186,10 +190,28 @@ export default {
     this.show()
   },
 
-  // The worker could not load: the start button, or a photo, tries again.
+  // The worker could not load: the start button, or a photo, tries again,
+  // and a newer index loads by itself.
   fail() {
     this.failed = true
     this.show()
+    this.retryIndex()
+  },
+
+  // Asks the server for the current index after a while and loads it when it
+  // is another one; the same one waits for the next try.
+  retryIndex() {
+    clearTimeout(this.indexRetry)
+    this.indexRetry = setTimeout(() => {
+      this.pushEvent("urls", {}, ({urls}) => {
+        if (urls && urls.index !== this.urls.index) {
+          this.urls = urls
+          this.loadWorker()
+        } else {
+          this.retryIndex()
+        }
+      })
+    }, INDEX_RETRY_MS)
   },
 
   onWorker(data) {
@@ -197,6 +219,7 @@ export default {
       if (this.progress) this.progress.value = data.value
     } else if (data.type === "ready") {
       this.ready = true
+      if (data.rows === 0) this.retryIndex()
       this.input = data.input
       this.accept = data.accept
       this.tie = data.tie

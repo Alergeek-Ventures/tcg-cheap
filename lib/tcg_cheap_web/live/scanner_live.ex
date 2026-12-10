@@ -76,6 +76,14 @@ defmodule TcgCheapWeb.ScannerLive do
     end
   end
 
+  # The page's index was empty or gone (a deploy fills and rebuilds it): the
+  # files the scanner should load now.
+  @impl true
+  def handle_event("urls", _params, socket) do
+    assets = ScannerAssets.urls()
+    {:reply, %{"urls" => assets}, assign(socket, assets: assets)}
+  end
+
   @impl true
   def handle_event(_event, _params, socket), do: {:noreply, socket}
 
