@@ -180,5 +180,16 @@ defmodule TcgCheap.Cards.AgentTools do
 
       run {TcgCheap.Sealed.AgentTools.Enqueue, job: :scanner_embeddings}
     end
+
+    action :get_report_photo, :map do
+      description """
+      The picture a visitor sent with a report from the card scanner: the card in its guide frame,
+      which the scanner did not name. `id` is the end of the ticket's /admin/report-photos/<id>
+      link. Returns whether it arrived and a URL that shows it for 10 minutes.
+      """
+
+      argument :id, :string, allow_nil?: false
+      run TcgCheap.Cards.AgentTools.ReportPhoto
+    end
   end
 end

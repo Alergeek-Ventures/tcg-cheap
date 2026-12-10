@@ -4,7 +4,7 @@
 // and shows its row. States, which the page's CSS turns into text and
 // controls: idle, loading, starting, scanning, found, denied, unsupported,
 // error. While scanning, a hint says what the camera sees (data-hint): none,
-// align, glare, hold, dark or dark-torch.
+// align, glare, hold, dark, dark-torch or unknown.
 
 // A frame names a card when its similarity is at least the model's accept in
 // two frames in a row that agree on it. Printings within its tie of the best
@@ -24,6 +24,15 @@ const FRAME_MS = 150
 // and after GLARE_MS without a name, to mind reflections and hold it flat.
 const ALIGN_MARGIN = 0.07
 const GLARE_MS = 3000
+// A card that long in the frame without a name is likely one the index lacks:
+// the hint offers to send its photo with a report. Such a card scores lower
+// than ALIGN_MARGIN allows (measured on real photos with their card left out
+// of the index: median 0.63, 85 in 100 within UNKNOWN_MARGIN of accept), so it
+// has a margin of its own; frames without a card stay under it 91 times in 100.
+const UNKNOWN_MS = 8000
+const UNKNOWN_MARGIN = 0.14
+// The longer side of a photo sent with a report, in pixels.
+const REPORT_PHOTO_SIDE = 1600
 // The crop's mean brightness (0-255) under which the hint asks for light.
 const DARK = 45
 // How many recent frames the hint looks at, so it does not flicker.
@@ -46,6 +55,30 @@ export default {
     this.el.querySelector("#card-scanner-start")?.addEventListener("click", () => this.start())
     this.el.querySelector("#card-scanner-file")?.addEventListener("change", e => this.scanPhoto(e.target.files?.[0]))
     this.torch?.addEventListener("click", () => this.toggleTorch())
+    // The report form (analytics.js) gets what the camera sees as its photo,
+    // from the sheet's report icon or from the hint on a card not named.
+    this.unknown = this.el.querySelector("#scanner-unknown")
+    this.unknown?.addEventListener("click", () => {
+      this.reportFromHint = true
+      this.attachReportPhoto(this.unknown.dataset.message)
+    })
+    this.onReport = () => this.attachReportPhoto()
+    document.getElementById("scanner-report")?.addEventListener("click", this.onReport)
+    // Once the form closes, the hint starts over. Opened from the hint, whose
+    // button that hides (or a new hint hid while the form was open), the focus
+    // goes on to the sheet's report icon.
+    this.onReportToggle = event => {
+      if (event.newState !== "closed") return
+      const focused = document.activeElement
+      const refocus =
+        this.reportFromHint &&
+        (!focused || focused === document.body || focused === this.unknown || event.target.contains(focused))
+      this.reportFromHint = false
+      this.resetHint()
+      this.show()
+      if (refocus) document.getElementById("scanner-report")?.focus()
+    }
+    document.getElementById("report-panel")?.addEventListener("toggle", this.onReportToggle)
     // The camera stops while the page is hidden and comes back with it.
     this.onVisibility = () => document.hidden ? this.stopCamera() : this.wantCamera && this.start()
     document.addEventListener("visibilitychange", this.onVisibility)
@@ -57,6 +90,8 @@ export default {
 
   destroyed() {
     document.removeEventListener("visibilitychange", this.onVisibility)
+    document.getElementById("scanner-report")?.removeEventListener("click", this.onReport)
+    document.getElementById("report-panel")?.removeEventListener("toggle", this.onReportToggle)
     this.stopCamera()
     this.worker?.terminate()
   },
@@ -85,10 +120,13 @@ export default {
     const now = performance.now()
     if (!near) this.nearSince = null
     else this.nearSince ??= now
+    if (median < this.accept - UNKNOWN_MARGIN) this.cardSince = null
+    else this.cardSince ??= now
     const torchOff = this.torch && !this.torch.hidden && this.torch.getAttribute("aria-pressed") !== "true"
     const hint =
       this.brightness < DARK ? (torchOff ? "dark-torch" : "dark")
       : tied ? "hold"
+      : this.cardSince !== null && now - this.cardSince >= UNKNOWN_MS && this.canReport() ? "unknown"
       : near && now - this.nearSince >= GLARE_MS ? "glare"
       : near ? "align"
       : "none"
@@ -98,9 +136,37 @@ export default {
     }
   },
 
+  // The report form is there unless analytics is off, cookies were rejected
+  // or the narrow screen's cookie notice stands in its place (site.css).
+  canReport() {
+    const report = document.getElementById("report")
+    return !!report && !report.hidden && getComputedStyle(report).display !== "none"
+  },
+
+  // What the guide frame holds now (only the card, not the rest of what the
+  // camera sees), else the last photo the visitor picked, as a JPEG for the
+  // report form, which shows it and sends it (and fills in `message` when the
+  // visitor has written nothing). Drawing it again drops the photo's metadata.
+  async attachReportPhoto(message) {
+    const live = this.stream && this.video.readyState >= 2
+    const source = live ? this.video : this.lastPhoto && await createImageBitmap(this.lastPhoto).catch(() => null)
+    if (!source) return
+    const region = live ? this.frameInVideo() : {x: 0, y: 0, width: source.width, height: source.height}
+    const scale = Math.min(1, REPORT_PHOTO_SIDE / Math.max(region.width, region.height))
+    const canvas = document.createElement("canvas")
+    canvas.width = Math.round(region.width * scale)
+    canvas.height = Math.round(region.height * scale)
+    canvas.getContext("2d").drawImage(source, region.x, region.y, region.width, region.height, 0, 0, canvas.width, canvas.height)
+    if (!live) source.close()
+    canvas.toBlob(photo => {
+      if (photo) document.dispatchEvent(new CustomEvent("report:photo", {detail: {photo, message}}))
+    }, "image/jpeg", 0.85)
+  },
+
   resetHint() {
     this.recent = []
     this.nearSince = null
+    this.cardSince = null
     this.hint = "none"
   },
 
@@ -330,6 +396,7 @@ export default {
     this.photoBusy = true
     const bitmap = await createImageBitmap(file).catch(() => null)
     if (!bitmap) return this.endPhoto()
+    this.lastPhoto = file
     this.photoResults = []
     this.photoCrops = [0.95, 0.8, 0.65, 0.5, 0.4].map(share => {
       const h = Math.min(bitmap.height * share, (bitmap.width * share * 88) / 63)

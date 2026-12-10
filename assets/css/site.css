@@ -176,6 +176,13 @@
 #report-panel textarea { field-sizing: content; max-block-size: 12lh; min-block-size: 5lh; resize: none; }
 .report-actions { align-items: center; display: flex; gap: .5rem; margin-block-start: .5rem; }
 #report-status { color: var(--muted); flex: 1; font-size: .75rem; }
+.report-photo { align-items: center; display: grid; gap: .75rem; grid-template-columns: 4rem minmax(0, 1fr) auto; margin: .25rem 0 0; }
+.report-photo[hidden] { display: none; }
+.report-photo img { aspect-ratio: 3 / 4; border: 1px solid var(--ink); display: block; inline-size: 4rem; object-fit: cover; }
+.report-photo figcaption { font-size: .8125rem; }
+#report-photo-remove { align-items: center; background: none; border: 0; color: var(--muted); display: inline-flex; inline-size: 2.75rem; justify-content: center; padding: 0; }
+.report-photo-icon { block-size: 1.25rem; inline-size: 1.25rem; }
+#report-photo-remove:active { color: var(--orange); }
 #report-cancel { background: none; border: 1px solid var(--ink); color: var(--ink); font: 700 1rem/1 "Barlow Condensed", sans-serif; letter-spacing: .06em; padding-inline: 1rem; text-transform: uppercase; }
 #report-submit:disabled { cursor: progress; opacity: .6; }
 .report :is(button, textarea, input):focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
@@ -1742,12 +1749,15 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
 .guide-world .card-scanner[data-state="scanning"][data-hint="hold"] .scanner-status[data-hint="hold"],
 .guide-world .card-scanner[data-state="scanning"][data-hint="dark"] .scanner-status[data-hint="dark"],
 .guide-world .card-scanner[data-state="scanning"][data-hint="dark-torch"] .scanner-status[data-hint="dark-torch"],
+.guide-world .card-scanner[data-state="scanning"][data-hint="unknown"] .scanner-status[data-hint="unknown"],
 .guide-world .card-scanner[data-state="found"] .scanner-status[data-for="found"],
 .guide-world .card-scanner[data-state="denied"] .scanner-status[data-for="denied"],
 .guide-world .card-scanner[data-state="unsupported"] .scanner-status[data-for="unsupported"],
 .guide-world .card-scanner[data-state="error"] .scanner-status[data-for="error"] { display: block; }
 .guide-world .scanner-status[data-for="found"] { background: oklch(0.42 0.11 150 / 90%); }
 .guide-world .scanner-status[data-hint="hold"] { background: oklch(0.45 0.1 75 / 90%); }
+.guide-world .scanner-unknown { background: var(--orange); border: 0; color: var(--paper); cursor: pointer; font: inherit; font-size: .875rem; font-weight: 700; min-block-size: 2.75rem; text-decoration: underline; text-underline-offset: .2em; }
+.guide-world .scanner-unknown:active { background: oklch(0.45 0.15 35); }
 .guide-world .scanner-status:is([data-for="denied"], [data-for="error"], [data-for="unsupported"]) { align-self: center; border-radius: .75rem; }
 /* The controls on the picture's bottom edge: what the state needs, big enough for a thumb. */
 .guide-world .scanner-controls { align-items: center; align-self: end; background: linear-gradient(transparent, rgb(0 0 0 / 55%)); display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; padding: 2rem 1rem max(1rem, env(safe-area-inset-bottom)); z-index: 1; }

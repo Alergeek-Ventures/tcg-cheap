@@ -915,7 +915,7 @@ msgstr[1] "1 på %{number} boosters"
 msgid "1 na %{packs} paczki"
 msgstr "1 på %{packs} boosters"
 
-#: lib/tcg_cheap_web/components/site_components.ex:324
+#: lib/tcg_cheap_web/components/site_components.ex:326
 #, elixir-autogen, elixir-format
 msgid "Co się stało?"
 msgstr "Vad hände?"
@@ -930,7 +930,7 @@ msgstr "Cookies"
 msgid "Dzięki! Zgłoszenie dotarło."
 msgstr "Tack, vi har fått din rapport."
 
-#: lib/tcg_cheap_web/components/site_components.ex:326
+#: lib/tcg_cheap_web/components/site_components.ex:328
 #, elixir-autogen, elixir-format
 msgid "E-mail, jeśli chcesz odpowiedź"
 msgstr "E-post, om du vill ha svar"
@@ -1002,7 +1002,7 @@ msgstr "Vi använder cookies för besöksstatistik och rapportformuläret."
 msgid "Wysyłam…"
 msgstr "Skickar…"
 
-#: lib/tcg_cheap_web/components/site_components.ex:338
+#: lib/tcg_cheap_web/components/site_components.ex:348
 #, elixir-autogen, elixir-format
 msgid "Wyślij"
 msgstr "Skicka"
@@ -1017,15 +1017,15 @@ msgstr "Exempelbild från en annan produkt"
 msgid "Zdjęcie poglądowe: %{item}"
 msgstr "Exempelbild: %{item}"
 
-#: lib/tcg_cheap_web/components/site_components.ex:319
-#: lib/tcg_cheap_web/components/site_components.ex:322
-#: lib/tcg_cheap_web/live/scanner_live.ex:167
-#: lib/tcg_cheap_web/live/scanner_live.ex:168
+#: lib/tcg_cheap_web/components/site_components.ex:321
+#: lib/tcg_cheap_web/components/site_components.ex:324
+#: lib/tcg_cheap_web/live/scanner_live.ex:182
+#: lib/tcg_cheap_web/live/scanner_live.ex:183
 #, elixir-autogen, elixir-format
 msgid "Zgłoś problem"
 msgstr "Rapportera ett fel"
 
-#: lib/tcg_cheap_web/components/site_components.ex:323
+#: lib/tcg_cheap_web/components/site_components.ex:325
 #, elixir-autogen, elixir-format
 msgid "Zła cena, brakujący produkt albo coś nie działa? Napisz, sprawdzimy."
 msgstr "Fel pris, en produkt saknas eller något fungerar inte? Säg till, så kollar vi."
@@ -1185,7 +1185,7 @@ msgstr "Kort i boxen"
 msgid "lista kart"
 msgstr "kortlista"
 
-#: lib/tcg_cheap_web/components/site_components.ex:336
+#: lib/tcg_cheap_web/components/site_components.ex:346
 #, elixir-autogen, elixir-format
 msgid "Anuluj"
 msgstr "Avbryt"
@@ -4760,38 +4760,38 @@ msgstr "Sök i det här setet"
 msgid "Pasujące: %{found} z %{total}"
 msgstr "Träffar: %{found} av %{total}"
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:283
+#: lib/tcg_cheap_web/live/scanner_live.ex:298
 #, elixir-autogen, elixir-format
 msgid "Brak dostępu do kamery. Zezwól na nią w ustawieniach albo wybierz zdjęcie."
 msgstr "Ingen åtkomst till kameran. Tillåt den i inställningarna eller välj ett foto."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:194
+#: lib/tcg_cheap_web/live/scanner_live.ex:209
 #, elixir-autogen, elixir-format
 msgid "Inne wydania z tym samym obrazkiem:"
 msgstr "Andra tryckningar med samma bild:"
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:136
-#: lib/tcg_cheap_web/live/scanner_live.ex:137
+#: lib/tcg_cheap_web/live/scanner_live.ex:151
+#: lib/tcg_cheap_web/live/scanner_live.ex:152
 #, elixir-autogen, elixir-format
 msgid "Latarka"
 msgstr "Ficklampa"
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:294
+#: lib/tcg_cheap_web/live/scanner_live.ex:309
 #, elixir-autogen, elixir-format
 msgid "Nie ruszaj, rozpoznaję…"
 msgstr "Håll still, känner igen…"
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:110
+#: lib/tcg_cheap_web/live/scanner_live.ex:112
 #, elixir-autogen, elixir-format
 msgid "Podgląd z kamery"
 msgstr "Kameraförhandsvisning"
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:292
+#: lib/tcg_cheap_web/live/scanner_live.ex:307
 #, elixir-autogen, elixir-format
 msgid "Prawie. Trzymaj kartę równo i nieruchomo."
 msgstr "Nästan. Håll kortet rakt och stilla."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:280
+#: lib/tcg_cheap_web/live/scanner_live.ex:295
 #, elixir-autogen, elixir-format
 msgid "Rozpoznano kartę."
 msgstr "Kort igenkänt."
@@ -4806,7 +4806,7 @@ msgstr "Kortskanner"
 msgid "Skaner kart Pokémon – rozpoznaj kartę aparatem"
 msgstr "Pokémon-kortskanner – identifiera ett kort med kameran"
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:289
+#: lib/tcg_cheap_web/live/scanner_live.ex:304
 #, elixir-autogen, elixir-format
 msgid "Skaner się nie wczytał. Odśwież stronę albo wybierz zdjęcie."
 msgstr "Skannern laddades inte. Ladda om sidan eller välj ett foto."
@@ -4815,7 +4815,7 @@ msgstr "Skannern laddades inte. Ladda om sidan eller välj ett foto."
 #: lib/tcg_cheap_web/live/browse_live.ex:610
 #: lib/tcg_cheap_web/live/card_value_live.ex:150
 #: lib/tcg_cheap_web/live/card_value_live.ex:153
-#: lib/tcg_cheap_web/live/scanner_live.ex:90
+#: lib/tcg_cheap_web/live/scanner_live.ex:92
 #: lib/tcg_cheap_web/site_search.ex:108
 #: lib/tcg_cheap_web/site_search.ex:111
 #, elixir-autogen, elixir-format
@@ -4827,124 +4827,149 @@ msgstr "Skanna ett kort med kameran"
 msgid "Skieruj aparat na kartę Pokémon: rozpoznamy ją w twojej przeglądarce i pokażemy, ile kosztuje w sklepach."
 msgstr "Rikta kameran mot ett Pokémon-kort: vi identifierar det i din webbläsare och visar vad det kostar i butikerna."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:286
+#: lib/tcg_cheap_web/live/scanner_live.ex:301
 #, elixir-autogen, elixir-format
 msgid "Ta przeglądarka nie obsłuży kamery. Wybierz zdjęcie."
 msgstr "Den här webbläsaren kan inte använda kameran. Välj ett foto."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:302
+#: lib/tcg_cheap_web/live/scanner_live.ex:317
 #, elixir-autogen, elixir-format
 msgid "Ten egzemplarz jest po angielsku. Ceny dotyczą wydania angielskiego."
 msgstr "Det här exemplaret är på engelska. Priserna gäller den engelska tryckningen."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:329
+#: lib/tcg_cheap_web/live/scanner_live.ex:344
 #, elixir-autogen, elixir-format
 msgid "Ten egzemplarz jest po chińsku tradycyjnym. Ceny dotyczą wydania angielskiego."
 msgstr "Det här exemplaret är på traditionell kinesiska. Priserna gäller den engelska tryckningen."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:326
+#: lib/tcg_cheap_web/live/scanner_live.ex:341
 #, elixir-autogen, elixir-format
 msgid "Ten egzemplarz jest po chińsku uproszczonym. Ceny dotyczą wydania angielskiego."
 msgstr "Det här exemplaret är på förenklad kinesiska. Priserna gäller den engelska tryckningen."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:305
+#: lib/tcg_cheap_web/live/scanner_live.ex:320
 #, elixir-autogen, elixir-format
 msgid "Ten egzemplarz jest po francusku. Ceny dotyczą wydania angielskiego."
 msgstr "Det här exemplaret är på franska. Priserna gäller den engelska tryckningen."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:311
+#: lib/tcg_cheap_web/live/scanner_live.ex:326
 #, elixir-autogen, elixir-format
 msgid "Ten egzemplarz jest po hiszpańsku. Ceny dotyczą wydania angielskiego."
 msgstr "Det här exemplaret är på spanska. Priserna gäller den engelska tryckningen."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:335
+#: lib/tcg_cheap_web/live/scanner_live.ex:350
 #, elixir-autogen, elixir-format
 msgid "Ten egzemplarz jest po indonezyjsku. Ceny dotyczą wydania angielskiego."
 msgstr "Det här exemplaret är på indonesiska. Priserna gäller den engelska tryckningen."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:320
+#: lib/tcg_cheap_web/live/scanner_live.ex:335
 #, elixir-autogen, elixir-format
 msgid "Ten egzemplarz jest po japońsku. Ceny dotyczą wydania angielskiego."
 msgstr "Det här exemplaret är på japanska. Priserna gäller den engelska tryckningen."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:323
+#: lib/tcg_cheap_web/live/scanner_live.ex:338
 #, elixir-autogen, elixir-format
 msgid "Ten egzemplarz jest po koreańsku. Ceny dotyczą wydania angielskiego."
 msgstr "Det här exemplaret är på koreanska. Priserna gäller den engelska tryckningen."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:308
+#: lib/tcg_cheap_web/live/scanner_live.ex:323
 #, elixir-autogen, elixir-format
 msgid "Ten egzemplarz jest po niemiecku. Ceny dotyczą wydania angielskiego."
 msgstr "Det här exemplaret är på tyska. Priserna gäller den engelska tryckningen."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:317
+#: lib/tcg_cheap_web/live/scanner_live.ex:332
 #, elixir-autogen, elixir-format
 msgid "Ten egzemplarz jest po portugalsku. Ceny dotyczą wydania angielskiego."
 msgstr "Det här exemplaret är på portugisiska. Priserna gäller den engelska tryckningen."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:332
+#: lib/tcg_cheap_web/live/scanner_live.ex:347
 #, elixir-autogen, elixir-format
 msgid "Ten egzemplarz jest po tajsku. Ceny dotyczą wydania angielskiego."
 msgstr "Det här exemplaret är på thailändska. Priserna gäller den engelska tryckningen."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:314
+#: lib/tcg_cheap_web/live/scanner_live.ex:329
 #, elixir-autogen, elixir-format
 msgid "Ten egzemplarz jest po włosku. Ceny dotyczą wydania angielskiego."
 msgstr "Det här exemplaret är på italienska. Priserna gäller den engelska tryckningen."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:338
+#: lib/tcg_cheap_web/live/scanner_live.ex:353
 #, elixir-autogen, elixir-format
 msgid "Ten egzemplarz jest w innym języku. Ceny dotyczą wydania angielskiego."
 msgstr "Det här exemplaret är på ett annat språk. Priserna gäller den engelska tryckningen."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:291
+#: lib/tcg_cheap_web/live/scanner_live.ex:306
 #, elixir-autogen, elixir-format
 msgid "Trzymaj kartę w ramce."
 msgstr "Håll kortet inom ramen."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:293
+#: lib/tcg_cheap_web/live/scanner_live.ex:308
 #, elixir-autogen, elixir-format
 msgid "Unikaj odblasków, trzymaj kartę płasko."
 msgstr "Undvik reflexer och håll kortet plant."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:115
-#: lib/tcg_cheap_web/live/scanner_live.ex:276
+#: lib/tcg_cheap_web/live/scanner_live.ex:117
+#: lib/tcg_cheap_web/live/scanner_live.ex:291
 #, elixir-autogen, elixir-format
 msgid "Wczytuję skaner…"
 msgstr "Laddar skannern…"
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:145
-#: lib/tcg_cheap_web/live/scanner_live.ex:148
+#: lib/tcg_cheap_web/live/scanner_live.ex:160
+#: lib/tcg_cheap_web/live/scanner_live.ex:163
 #, elixir-autogen, elixir-format
 msgid "Wybierz zdjęcie karty"
 msgstr "Välj ett foto av kortet"
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:128
+#: lib/tcg_cheap_web/live/scanner_live.ex:143
 #, elixir-autogen, elixir-format
 msgid "Włącz kamerę"
 msgstr "Slå på kameran"
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:278
+#: lib/tcg_cheap_web/live/scanner_live.ex:293
 #, elixir-autogen, elixir-format
 msgid "Włączam kamerę…"
 msgstr "Slår på kameran…"
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:295
+#: lib/tcg_cheap_web/live/scanner_live.ex:310
 #, elixir-autogen, elixir-format
 msgid "Za ciemno. Dodaj światła."
 msgstr "För mörkt. Tänd mer ljus."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:296
+#: lib/tcg_cheap_web/live/scanner_live.ex:311
 #, elixir-autogen, elixir-format
 msgid "Za ciemno. Włącz latarkę."
 msgstr "För mörkt. Slå på ficklampan."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:159
+#: lib/tcg_cheap_web/live/scanner_live.ex:174
 #, elixir-autogen, elixir-format
 msgid "Rozpoznana karta"
 msgstr "Igenkänt kort"
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:175
+#: lib/tcg_cheap_web/live/scanner_live.ex:190
 #, elixir-autogen, elixir-format
 msgid "Tu pojawi się zeskanowana karta z ceną."
 msgstr "Det skannade kortet med priset visas här."
+
+#: lib/tcg_cheap_web/components/site_components.ex:333
+#, elixir-autogen, elixir-format
+msgid "Dołączymy to zdjęcie z aparatu."
+msgstr "Vi bifogar det här fotot från kameran."
+
+#: lib/tcg_cheap_web/components/site_components.ex:334
+#, elixir-autogen, elixir-format
+msgid "Nie dołączaj zdjęcia"
+msgstr "Bifoga inte fotot"
+
+#: lib/tcg_cheap_web/live/scanner_live.ex:136
+#, elixir-autogen, elixir-format
+msgid "Nie znam tej karty. Wyślij nam zdjęcie."
+msgstr "Jag känner inte igen det här kortet. Skicka oss ett foto."
+
+#: lib/tcg_cheap_web/live/scanner_live.ex:133
+#, elixir-autogen, elixir-format
+msgid "Skaner nie rozpoznał tej karty."
+msgstr "Skannern kände inte igen det här kortet."
+
+#: lib/tcg_cheap_web/components/site_components.ex:316
+#, elixir-autogen, elixir-format
+msgid "Zgłoszenie dotarło, ale zdjęcie nie."
+msgstr "Vi har fått din rapport, men inte fotot."

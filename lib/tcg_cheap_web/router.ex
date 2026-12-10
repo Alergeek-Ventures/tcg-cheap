@@ -21,6 +21,14 @@ defmodule TcgCheapWeb.Router do
     plug :load_from_session
   end
 
+  # The report form's photo upload, called by analytics.js with the page's CSRF token.
+  pipeline :report_photo do
+    plug :accepts, ["json"]
+    plug :fetch_session
+    plug :protect_from_forgery
+    plug :put_secure_browser_headers
+  end
+
   pipeline :admin do
     plug TcgCheapWeb.AdminAuth
   end
@@ -67,6 +75,7 @@ defmodule TcgCheapWeb.Router do
   enqueue_card_sync copies the English sets needed by singles matching. Singles decisions never
   recompute sealed prices. enqueue_scanner_embeddings embeds new cards for the card scanner (also
   run daily): recognition happens in the visitor's browser, the server only embeds new cards.
+  get_report_photo shows the picture of a card a visitor reported from the scanner.
   set_product_eans maintains verified barcodes for matching.
   set_product_contents records what a box holds (items, a fixed deck's cards, sources) for its page.
   set_product_photo replaces missing, tiny or wrong shop photos with a checked one.
@@ -219,6 +228,7 @@ defmodule TcgCheapWeb.Router do
         :enqueue_catalogue_import,
         :enqueue_card_sync,
         :enqueue_scanner_embeddings,
+        :get_report_photo,
         :enqueue_exchange_rate_fetch,
         :list_suggested_prices,
         :decide_suggested_price,
@@ -323,6 +333,19 @@ defmodule TcgCheapWeb.Router do
         end
       end
     end
+  end
+
+  scope "/report", TcgCheapWeb do
+    pipe_through :report_photo
+
+    post "/photos", ReportPhotoController, :create
+    get "/photos/:token", ReportPhotoController, :check
+  end
+
+  scope "/admin", TcgCheapWeb do
+    pipe_through [:browser, :admin]
+
+    get "/report-photos/:id", ReportPhotoController, :show
   end
 
   scope "/admin", TcgCheapWeb do
