@@ -13,8 +13,10 @@ defmodule TcgCheap.Cards.ScannerIndex do
 
   import Ecto.Query
 
-  alias TcgCheap.Cards.{Card, ScannerEmbedding, ScannerModel, Set}
+  alias TcgCheap.Cards.{Card, ScannerEmbedding, ScannerEmbeddingsWorker, ScannerModel, Set}
   alias TcgCheap.Repo
+
+  require Logger
 
   @key {__MODULE__, :index}
 
@@ -71,10 +73,29 @@ defmodule TcgCheap.Cards.ScannerIndex do
   defp build do
     with {:ok, model} <- ScannerModel.load(),
          {:ok, rows} <- rows(model) do
+      if rows == [], do: fill_soon()
       index = compose(model, rows)
 
       :persistent_term.put(@key, index)
       {:ok, index}
+    end
+  end
+
+  # A new deploy or model version has no rows until the embedding worker imports
+  # the seed; the first build queues it instead of waiting for its nightly run.
+  # The worker's own rebuild queues nothing: its job, still executing, is unique.
+  # Without Oban running (a script outside the application) there is no queue.
+  defp fill_soon do
+    if Oban.whereis(Oban), do: enqueue_fill()
+  end
+
+  defp enqueue_fill do
+    case ScannerEmbeddingsWorker.enqueue() do
+      {:ok, _job} ->
+        :ok
+
+      {:error, reason} ->
+        Logger.warning("scanner index empty, fill not queued: #{inspect(reason)}")
     end
   end
 

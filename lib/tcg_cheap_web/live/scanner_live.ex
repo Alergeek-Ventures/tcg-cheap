@@ -25,8 +25,6 @@ defmodule TcgCheapWeb.ScannerLive do
   # A request may carry more, never fewer than one.
   @max_ids 20
   @max_id_length 60
-  # How many scanned cards the page keeps: a phone-sized list of results.
-  @max_results 5
   # The card languages the scanner's model tells apart, English being the one
   # the catalogue prices.
   @card_languages ~w(en fr de es it pt ja ko zh-Hans zh-Hant th id)
@@ -74,11 +72,6 @@ defmodule TcgCheapWeb.ScannerLive do
     else
       {:noreply, socket}
     end
-  end
-
-  @impl true
-  def handle_event("clear", _params, socket) do
-    {:noreply, assign(socket, results: [])}
   end
 
   @impl true
@@ -163,20 +156,23 @@ defmodule TcgCheapWeb.ScannerLive do
               <.link id="scanner-home" class="scanner-logo" navigate={Paths.home()}>
                 <img src={~p"/images/tcg-cheap.webp"} alt="TCG Cheap" width="135" height="32" />
               </.link>
-              <h2 id="scanner-found-title" class="sr-only">{gettext("Rozpoznane karty")}</h2>
+              <h2 id="scanner-found-title" class="sr-only">{gettext("Rozpoznana karta")}</h2>
+              <%!-- Opens the site's report form (the root layout's #report-panel) in
+                   place of its floating button, which would cover the sheet. --%>
               <button
-                :if={@results != []}
-                id="scanner-clear"
+                id="scanner-report"
                 type="button"
-                class="scanner-clear"
-                phx-click="clear"
+                class="scanner-report"
+                popovertarget="report-panel"
+                title={gettext("Zgłoś problem")}
+                aria-label={gettext("Zgłoś problem")}
               >
-                {gettext("Wyczyść")}
+                <.fluent_icon name={:chat_warning} class="scanner-icon" />
               </button>
             </div>
             <div id="scanner-results" aria-live="polite">
               <p :if={@results == []} id="scanner-empty" class="scanner-empty">
-                {gettext("Tu pojawią się zeskanowane karty z cenami.")}
+                {gettext("Tu pojawi się zeskanowana karta z ceną.")}
               </p>
               <ul :if={@results != []} id="scanner-result-list" class="scanner-result-list">
                 <li
@@ -222,9 +218,9 @@ defmodule TcgCheapWeb.ScannerLive do
     """
   end
 
-  # The model read the language of a card in the list: its row says it, unless
-  # it is English, the language of the guide's prices. The language of a card
-  # not in the list is nobody's.
+  # The model read the language of the card in the sheet: its row says it,
+  # unless it is English, the language of the guide's prices. The language of a
+  # card no longer in the sheet is nobody's.
   defp note_language(socket, id, "en"), do: note_language(socket, id, nil)
 
   defp note_language(socket, id, language) do
@@ -237,8 +233,9 @@ defmodule TcgCheapWeb.ScannerLive do
     assign(socket, results: results)
   end
 
-  # Newest first, the scanned card's row and the printings of its picture as
-  # links. Scanning a card again moves it to the top instead of repeating it.
+  # The scanned card's row and the printings of its picture as links. The sheet
+  # shows the last scanned card only: opening its page leaves the scanner, so a
+  # list of earlier cards had nothing to offer.
   defp add_scan(socket, ids) do
     market = socket.assigns.region.market
     rows = Guide.scanner_rows(ids, market)
@@ -248,30 +245,16 @@ defmodule TcgCheapWeb.ScannerLive do
         socket
 
       [row | alternatives] ->
-        named = MapSet.new(ids)
-        {again, others} = Enum.split_with(socket.assigns.results, &named_any?(&1, named))
-
         # A card held in the frame is named again every few seconds: it keeps
         # its language until the model reads it confidently again (English
         # clears it, see note_language/3).
         language =
-          Enum.find_value(again, fn entry ->
+          Enum.find_value(socket.assigns.results, fn entry ->
             entry.row.card.tcgdex_id == row.card.tcgdex_id && entry.language
           end)
 
-        results =
-          Enum.take(
-            [%{row: row, alternatives: alternatives, language: language} | others],
-            @max_results
-          )
-
-        assign(socket, results: results)
+        assign(socket, results: [%{row: row, alternatives: alternatives, language: language}])
     end
-  end
-
-  defp named_any?(%{row: row} = entry, named) do
-    MapSet.member?(named, row.card.tcgdex_id) or
-      Enum.any?(entry.alternatives, &MapSet.member?(named, &1.card.tcgdex_id))
   end
 
   # The ids of a frame: one to #{@max_ids} TCGdex card ids, without repeats.
