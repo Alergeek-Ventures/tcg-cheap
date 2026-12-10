@@ -64,8 +64,8 @@ as missing.
   delivery there, the Cardmarket trend converted at the NBP rate. In a euro region the
   trend is taken as is, without conversion.
 - Not every part exists everywhere yet. Polish only: articles, retail chain
-  deals and today's deals on the home page. Singles from shops, with the same
-  verdict rule, and a set's most valuable cards are in every region where a
+  deals and today's deals on the home page. Singles from shops, judged against
+  Cardmarket (see the set pages below), and a set's most valuable cards are in every region where a
   shop selling singles is at home or has a delivery there (shops abroad with
   their delivery, in the region's currency); a region without one gives a
   card's Cardmarket trend in its currency, and its set page opens with the
@@ -128,18 +128,28 @@ as missing.
   way (a set without card prices, and every set of a region without singles
   shops, shows its single booster instead). The page then lists the set's
   products with their verdicts, its pull rates and its cards. One card price is
-  used everywhere: the lower of the cheapest shop offer and the Cardmarket
-  trend, without delivery, in the region's currency (a shop abroad's offer
-  counts with its delivery only for a card a shop at home also has in stock);
-  in a region without singles shops it is the Cardmarket trend. A card search also
+  used everywhere (card lists and search, the scanner, set banners and set
+  totals, the most valuable cards): the Cardmarket trend, without delivery,
+  in the region's currency, beside Cardmarket's logo (owner decision,
+  2026-12-10). Shops price singles after Cardmarket, so it is the source of
+  truth: the strongest signal, the main metric and the basis of the guide's
+  card calculations. The card page keeps its answer, the cheapest shop offer
+  and its verdict, but the verdict always compares that offer with
+  Cardmarket (with delivery where a shop at home has the card, without it
+  where only shops abroad do): good up to 95% of it and of the bare
+  Cardmarket price (so a cheap card's shipping never makes a shop price
+  look good, owner decision, 2026-12-10), normal up to 110% of the
+  reference, expensive above, without the shops' median or "Za mało
+  sklepów". Search
+  texts keep their wording. A card search also
   finds cards no shop has in stock, after those that are. Pages state the answer in their first sentence and
   search metadata, so search engines and AI assistants can quote it.
 - The card list (`/pl/karty`, `/hu/kartyak`, `/se/kort`, `/hr/karte`, `/si/karte`, `/pt/cartas`, `/nl/kaarten`, `/cz/karty`) filters by expansion like the
   product list; where shops sell singles a chosen expansion opens with a
   singles banner in the same style: the set's best deal (a shop price furthest
   under the Cardmarket price, with delivery or without it as the card's price
-  has it), its cards in stock in the region's shops, the whole set at the
-  lowest prices (a sum that needs every card priced) and its most valuable card. Only a normal print's offer
+  has it), its cards in stock in the region's shops, the whole set at its
+  cards' Cardmarket prices (a sum that needs every card priced) and its most valuable card. Only a normal print's offer
   is compared with the Cardmarket price, as on the card's page.
 - The home page (`/pl/`, owner decision, 2026-11-16) leads to the two lists
   rather than being one: first one search across products and cards, their

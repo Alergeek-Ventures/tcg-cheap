@@ -38,8 +38,8 @@ defmodule TcgCheap.Cards.SinglesBanner do
   @doc """
   The banner of one expansion's `cards` with the `deal` among them
   (`best_deal/2`) and the `images` of the cards it shows: how many of the
-  set's cards are in stock in the market and what the whole set costs at the
-  lower of the two prices.
+  set's cards are in stock in the market and what the whole set costs at its
+  cards' Cardmarket trends (`Guide.price/1`).
   """
   @spec of_set([map()], map() | nil, map()) :: map()
   def of_set(cards, deal, images) do

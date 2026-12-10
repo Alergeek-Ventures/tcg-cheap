@@ -7,7 +7,6 @@ defmodule TcgCheapWeb.SocialImage.Expansion do
 
   use Gettext, backend: TcgCheapWeb.Gettext
 
-  alias TcgCheap.Sealed.Shops
   alias TcgCheapWeb.{Format, SocialImage}
   alias TcgCheapWeb.SocialImage.{Figures, Picture}
 
@@ -18,7 +17,7 @@ defmodule TcgCheapWeb.SocialImage.Expansion do
 
     SocialImage.version(
       {name, Enum.map(scan_cards(set_page), &{&1.card.id, &1.image}),
-       top && {top.card.name, Format.whole_price(top.price), top.source},
+       top && {top.card.name, Format.whole_price(top.price)},
        (booster = booster_price(set_page)) && Format.price(booster)}
     )
   end
@@ -87,14 +86,6 @@ defmodule TcgCheapWeb.SocialImage.Expansion do
 
   defp booster_price(_set_page), do: nil
 
-  # Where the set's top card price comes from, as the set page says it.
-  defp top_card_caption(%{source: {:shop, %{shop: shop} = offer}}) do
-    Enum.join(
-      [gettext("najcenniejsza karta · najtaniej w %{shop}", shop: Shops.name(shop))] ++
-        if(offer.abroad_only?, do: [gettext("bez dostawy")], else: []),
-      " · "
-    )
-  end
-
+  # The set's top card is priced at its Cardmarket trend, as the set page says.
   defp top_card_caption(_top), do: gettext("najcenniejsza karta · Cardmarket")
 end

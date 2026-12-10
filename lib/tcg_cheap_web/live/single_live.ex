@@ -12,7 +12,7 @@ defmodule TcgCheapWeb.SingleLive do
   import TcgCheapWeb.VerdictComponents
 
   alias TcgCheap.Cards
-  alias TcgCheap.Sealed.{Market, Matcher, PriceGuide, SetPage}
+  alias TcgCheap.Sealed.{Market, Matcher, SetPage}
 
   alias TcgCheapWeb.{
     Analytics,
@@ -130,12 +130,12 @@ defmodule TcgCheapWeb.SingleLive do
   end
 
   # Where no singles shop is at home, prices are the shops' without delivery.
-  defp card_method(true), do: RegionText.card_method(PriceGuide.min_shops())
+  defp card_method(true), do: RegionText.card_method()
 
   defp card_method(false),
     do:
       gettext(
-        "Cena sklepu to cena karty bez dostawy, którą sklep podaje kupującym z tego kraju. Dostawę podajemy przy każdej ofercie, bo kupuje się zwykle wiele kart w jednej paczce. Porównujemy ją z trendem Cardmarket bez wysyłki."
+        "Cena sklepu to cena karty bez dostawy, którą sklep podaje kupującym z tego kraju. Dostawę podajemy przy każdej ofercie, bo kupuje się zwykle wiele kart w jednej paczce. Porównujemy ją z ceną na Cardmarket bez wysyłki: dobra cena jest co najmniej 5% niższa, normalna – najwyżej 10% wyższa, wyższa – drogo."
       )
 
   defp group(%{grading: grade, in_stock: false}) when is_binary(grade), do: :graded_out
@@ -370,13 +370,6 @@ defmodule TcgCheapWeb.SingleLive do
               </p>
               <p :if={!@primary.cheapest && @with_delivery?} id="single-empty" class="sr-only">
                 {RegionText.card_unavailable_note()}
-              </p>
-              <p :if={@primary.typical} id="single-typical" class="verdict-reason">
-                {gettext("Typowa cena dziś w %{shops}: %{price}",
-                  shops: Format.in_shops(@primary.shops),
-                  # Grosze below 10 zł: cheap cards' typical prices are fractions.
-                  price: Format.rough_price(@primary.typical)
-                )}
               </p>
               <p
                 :if={@primary.reference && (@primary.cheapest || @with_delivery?)}

@@ -244,8 +244,6 @@
 /* Keep the shop, verdict and price together without stretching their gaps. */
 .guide-world .guide-product-deal { align-items: center; display: flex; flex: 0 1 auto; flex-wrap: wrap; gap: .35rem .75rem; justify-content: flex-end; margin-inline-start: auto; max-inline-size: 26rem; min-width: 0; text-align: right; }
 .guide-world .guide-product-shop { font-size: .875rem; overflow-wrap: anywhere; text-align: start; }
-/* A shop and its note wrap only between them, unless one alone is wider than the line. */
-.guide-world .guide-product-shop .shop-part { display: inline-block; }
 .guide-world .guide-product-link:hover { background: var(--bench-light); }
 /* A product row is one link, its name's, stretched over the row; the verdict note sits above it. */
 .guide-world .guide-product-link { position: relative; }
@@ -275,6 +273,9 @@
 .guide-world .guide-product-meta { color: var(--muted); font-size: .875rem; margin: .25rem 0 0; overflow-wrap: anywhere; }
 .guide-world .guide-product-price { align-items: baseline; display: flex; flex-wrap: wrap; font-size: .875rem; gap: .2rem .5rem; justify-content: flex-end; margin: 0; }
 .guide-world .guide-product-price strong { font: 700 1.5rem/1 "Barlow Condensed", sans-serif; }
+/* a card's Cardmarket price: the logo marks whose price it is */
+.guide-world .guide-product-cardmarket { align-items: center; display: inline-flex; gap: .35rem; }
+.guide-world .guide-product-cardmarket img { block-size: .8em; inline-size: .8em; }
 /* A Cardmarket price is its logo and the amount, linking to the product on Cardmarket. */
 .guide-world .cardmarket-price { align-items: center; color: var(--ink); display: inline-flex; gap: .35rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; white-space: nowrap; }
 .guide-world .cardmarket-price:hover { color: var(--orange); }
@@ -874,7 +875,6 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
   .guide-world .guide-product-shop { display: none; }
   /* A card's price without delivery, and a Cardmarket price: the shop (or Cardmarket) stays beside the price. */
   /* The shop takes the width left beside the price and wraps; the price never shrinks or wraps. */
-  .guide-world .guide-product-shop.guide-product-shop-beside { display: block; flex: 1 1 0; min-width: 0; }
   .guide-world .guide-product-deal .verdict-badge { min-inline-size: 0; }
   .guide-world .guide-product-price, .guide-world .guide-product-price:has(.guide-product-preorder) { align-items: flex-end; flex-direction: column; flex: none; margin-inline-start: auto; }
   .guide-world .guide-product-deal .verdict-insufficient_data { letter-spacing: 0; padding-inline: .4rem; }

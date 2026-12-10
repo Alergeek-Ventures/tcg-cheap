@@ -11,17 +11,17 @@ msgstr ""
 "Language: sv\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: lib/tcg_cheap/countries/croatia.ex:161
+#: lib/tcg_cheap/countries/croatia.ex:152
 #, elixir-autogen, elixir-format
 msgid "%{expansion}: porównaj ceny boosterów, ETB, boxów i kolekcji w sklepach wysyłających do Chorwacji."
 msgstr "%{expansion}: jämför priser på boosters, ETB, boxar och Collection Boxar i butiker som skickar till Kroatien."
 
-#: lib/tcg_cheap/countries/croatia.ex:179
+#: lib/tcg_cheap/countries/croatia.ex:170
 #, elixir-autogen, elixir-format
 msgid "%{name}: teraz żaden sklep wysyłający do Chorwacji nie ma tego produktu na stanie."
 msgstr "%{name}: just nu har ingen butik som skickar till Kroatien produkten i lager."
 
-#: lib/tcg_cheap/countries/croatia.ex:170
+#: lib/tcg_cheap/countries/croatia.ex:161
 #, elixir-autogen, elixir-format
 msgid "Boostera %{expansion} żaden sklep wysyłający do Chorwacji nie ma teraz na stanie."
 msgstr "Ingen butik som skickar till Kroatien har %{expansion}-boostern i lager just nu."
@@ -31,12 +31,12 @@ msgstr "Ingen butik som skickar till Kroatien har %{expansion}-boostern i lager 
 msgid "Ceny Pokémon TCG ze sklepów wysyłających do Chorwacji, sprawdzane codziennie."
 msgstr "Priser på Pokémon TCG från butiker som skickar till Kroatien, kontrollerade varje dag."
 
-#: lib/tcg_cheap/countries/croatia.ex:224
+#: lib/tcg_cheap/countries/croatia.ex:215
 #, elixir-autogen, elixir-format
 msgid "Ceny chorwackich sklepów są bez wysyłki, a sklepów z zagranicy – z wysyłką do Chorwacji. Do Cardmarket doliczamy %{shipping} za paczkę z Niemiec."
 msgstr "Kroatiska butikers priser är utan frakt, butiker utomlands har frakt till Kroatien inräknad. För Cardmarket lägger vi till %{shipping} för ett paket från Tyskland."
 
-#: lib/tcg_cheap/countries/croatia.ex:190
+#: lib/tcg_cheap/countries/croatia.ex:181
 #, elixir-autogen, elixir-format
 msgid "Ceny ze sklepów z zagranicy są z wysyłką do Chorwacji."
 msgstr "Priser från butiker utomlands inkluderar frakt till Kroatien."
@@ -61,7 +61,7 @@ msgstr "Jämför priser på Pokémon TCG i butiker som skickar till Kroatien. Se
 msgid "Przejdź do wersji chorwackiej"
 msgstr "Byt till kroatisk version"
 
-#: lib/tcg_cheap/countries/croatia.ex:195
+#: lib/tcg_cheap/countries/croatia.ex:186
 #, elixir-autogen, elixir-format
 msgid "Cena sklepu z zagranicy to ta, którą sklep podaje kupującym z Chorwacji. Ceny w innej walucie niż euro przeliczamy po dziennych kursach NBP. Strona sklepu może być w innym języku."
 msgstr "Priset från en butik utomlands är det som butiken anger för köpare i Kroatien. Priser i andra valutor än euro räknar vi om med dagliga växelkurser från polska centralbanken (NBP). Butikens sida kan vara på ett annat språk."
@@ -81,22 +81,22 @@ msgstr "skickas från Kroatien"
 msgid "z wysyłką z Chorwacji"
 msgstr "med frakt från Kroatien"
 
-#: lib/tcg_cheap/countries/croatia.ex:186
+#: lib/tcg_cheap/countries/croatia.ex:177
 #, elixir-autogen, elixir-format
 msgid "z wysyłką z Niemiec"
 msgstr "med frakt från Tyskland"
 
-#: lib/tcg_cheap/countries/croatia.ex:204
+#: lib/tcg_cheap/countries/croatia.ex:195
 #, elixir-autogen, elixir-format
 msgid "Ceny pochodzą z publicznych feedów produktowych sklepów, pobieranych raz dziennie, i są w euro. Ceny chorwackich sklepów nie obejmują dostawy, a sklepów za granicą obejmują wysyłkę do Chorwacji."
 msgstr "Priserna kommer från butikernas publika produktflöden, som hämtas en gång om dagen, och anges i euro. Kroatiska butikers priser är utan frakt, utländska butikers priser inkluderar frakt till Kroatien."
 
-#: lib/tcg_cheap/countries/croatia.ex:209
+#: lib/tcg_cheap/countries/croatia.ex:200
 #, elixir-autogen, elixir-format
 msgid "Dobra cena to najwyżej 95% typowej, normalna najwyżej 110%, powyżej jest drogo. Dobra cena musi też być najwyżej 95% zwykłej ceny produktu z ostatnich %{window} dni i trendu Cardmarket w euro z przesyłką z Niemiec, gdy są znane."
 msgstr "Bra pris är högst 95% av det typiska priset, normalt pris högst 110%, över det är det dyrt. Ett bra pris måste också vara högst 95% av produktens vanliga pris de senaste %{window} dagarna och av Cardmarket-trenden i euro med frakt från Tyskland, när de är kända."
 
-#: lib/tcg_cheap/countries/croatia.ex:215
+#: lib/tcg_cheap/countries/croatia.ex:206
 #, elixir-autogen, elixir-format
 msgid "Przy mniejszej liczbie sklepów nie ma oceny, a jako kontekst podajemy trend Cardmarket w euro."
 msgstr "Med färre butiker ger vi ingen bedömning och visar i stället Cardmarket-trenden i euro."
@@ -141,12 +141,7 @@ msgstr "Inte i lager i kroatiska butiker"
 msgid "Brak w chorwackich sklepach"
 msgstr "Saknas i kroatiska butiker"
 
-#: lib/tcg_cheap/countries/croatia.ex:146
-#, elixir-autogen, elixir-format
-msgid "Ceny bez dostawy (z zagranicy z wysyłką) albo trend Cardmarket w euro, co tańsze."
-msgstr "Priser utan frakt (från utlandet med frakt) eller Cardmarket-trenden i euro, det som är billigast."
-
-#: lib/tcg_cheap/countries/croatia.ex:156
+#: lib/tcg_cheap/countries/croatia.ex:147
 #, elixir-autogen, elixir-format
 msgid "Ceny bez dostawy. Z zagranicy: z wysyłką do Chorwacji."
 msgstr "Priser utan frakt. Från utlandet: med frakt till Kroatien."
@@ -156,17 +151,17 @@ msgstr "Priser utan frakt. Från utlandet: med frakt till Kroatien."
 msgid "Ceny kart Pokémon TCG w Chorwacji"
 msgstr "Priser på Pokémon TCG-kort i Kroatien"
 
-#: lib/tcg_cheap/countries/croatia.ex:152
+#: lib/tcg_cheap/countries/croatia.ex:143
 #, elixir-autogen, elixir-format
 msgid "z wysyłką do Chorwacji"
 msgstr "med frakt till Kroatien"
-
-#: lib/tcg_cheap/countries/croatia.ex:137
-#, elixir-autogen, elixir-format
-msgid "Typowa cena to środek stawki: z każdego chorwackiego sklepu, który ma kartę na stanie, bierzemy najtańszą ofertę (potrzebujemy co najmniej %{shops}). Dobra cena jest co najmniej 5% niższa od typowej i od Cardmarket z wysyłką. Normalna – najwyżej 10% wyższa od typowej. Wyższa – drogo. Ceny chorwackich sklepów są bez dostawy, zagranicznych – z wysyłką do Chorwacji."
-msgstr "Typiskt pris är medianen: från varje kroatisk butik som har kortet i lager tar vi det billigaste erbjudandet (minst %{shops} krävs). Ett bra pris ligger minst 5% under det typiska priset och under Cardmarket med frakt. Normalt är högst 10% över det typiska. Högre än så är dyrt. Kroatiska butikers priser är utan frakt, utländska butikers med frakt till Kroatien."
 
 #: lib/tcg_cheap/countries/croatia.ex:129
 #, elixir-autogen, elixir-format
 msgid "Brak w sklepach wysyłających do Chorwacji"
 msgstr "Saknas i butiker som skickar till Kroatien"
+
+#: lib/tcg_cheap/countries/croatia.ex:137
+#, elixir-autogen, elixir-format
+msgid "Porównujemy najtańszą ofertę z ceną na Cardmarket z wysyłką: według niej sklepy wyceniają karty. Dobra cena jest co najmniej 5% niższa od niej i od samej ceny na Cardmarket bez wysyłki, normalna – najwyżej 10% wyższa od ceny z wysyłką, wyższa – drogo. Ceny chorwackich sklepów są bez dostawy, zagranicznych – z wysyłką do Chorwacji."
+msgstr "Vi jämför det billigaste erbjudandet med priset på Cardmarket inklusive frakt: butikerna sätter kortpriser efter det. Ett bra pris ligger minst 5 % under det och under Cardmarket-priset utan frakt, normalt högst 10 % över priset med frakt, högre är dyrt. Kroatiska butikers priser är utan frakt, utländska butikers med frakt till Kroatien."

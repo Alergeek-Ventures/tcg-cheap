@@ -102,8 +102,6 @@ defmodule TcgCheapWeb.SEO.Single do
       else: RegionText.card_description(name, number, price)
   end
 
-  # "Za mało sklepów." would read as "not available" in a snippet.
-  defp verdict_sentence(:few_shops), do: nil
   defp verdict_sentence(verdict), do: VerdictComponents.single_verdict_label(verdict) <> "."
 
   # Like a sealed product's: only current, in-stock, ungraded offers at their

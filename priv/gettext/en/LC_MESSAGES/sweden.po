@@ -21,17 +21,17 @@ msgstr "ships from Sweden"
 msgid "z wysyłką ze Szwecji"
 msgstr "with delivery from Sweden"
 
-#: lib/tcg_cheap/countries/sweden.ex:172
+#: lib/tcg_cheap/countries/sweden.ex:163
 #, elixir-autogen, elixir-format
 msgid "%{expansion}: porównaj ceny boosterów, ETB, boxów i kolekcji w szwedzkich sklepach i w sklepach wysyłających do Szwecji."
 msgstr "%{expansion}: compare prices of boosters, ETBs, boxes and collections in Swedish shops and shops delivering to Sweden."
 
-#: lib/tcg_cheap/countries/sweden.ex:190
+#: lib/tcg_cheap/countries/sweden.ex:181
 #, elixir-autogen, elixir-format
 msgid "%{name}: teraz żaden szwedzki sklep ani sklep wysyłający do Szwecji nie ma tego produktu na stanie."
 msgstr "%{name}: no Swedish shop and no shop delivering to Sweden has this product in stock right now."
 
-#: lib/tcg_cheap/countries/sweden.ex:181
+#: lib/tcg_cheap/countries/sweden.ex:172
 #, elixir-autogen, elixir-format
 msgid "Boostera %{expansion} żaden szwedzki sklep ani sklep wysyłający do Szwecji nie ma teraz na stanie."
 msgstr "No Swedish shop and no shop delivering to Sweden has the %{expansion} booster in stock right now."
@@ -41,12 +41,12 @@ msgstr "No Swedish shop and no shop delivering to Sweden has the %{expansion} bo
 msgid "Ceny Pokémon TCG w szwedzkich sklepach i w sklepach wysyłających do Szwecji, sprawdzane codziennie."
 msgstr "Pokémon TCG prices in Swedish shops and shops delivering to Sweden, checked daily."
 
-#: lib/tcg_cheap/countries/sweden.ex:235
+#: lib/tcg_cheap/countries/sweden.ex:226
 #, elixir-autogen, elixir-format
 msgid "Ceny szwedzkich sklepów są bez wysyłki, a sklepów z zagranicy – z wysyłką do Szwecji. Do Cardmarket doliczamy %{shipping} za paczkę z Niemiec."
 msgstr "Swedish shops' prices exclude shipping; shops abroad include shipping to Sweden. For Cardmarket we add %{shipping} for a parcel from Germany."
 
-#: lib/tcg_cheap/countries/sweden.ex:201
+#: lib/tcg_cheap/countries/sweden.ex:192
 #, elixir-autogen, elixir-format
 msgid "Ceny ze sklepów z zagranicy są z wysyłką do Szwecji."
 msgstr "Prices from shops abroad include delivery to Sweden."
@@ -66,7 +66,7 @@ msgstr "Compare Pokémon TCG prices in Swedish shops and shops delivering to Swe
 msgid "Przejdź do wersji szwedzkiej"
 msgstr "Switch to the Swedish version"
 
-#: lib/tcg_cheap/countries/sweden.ex:206
+#: lib/tcg_cheap/countries/sweden.ex:197
 #, elixir-autogen, elixir-format
 msgid "Cena sklepu z zagranicy to ta, którą sklep podaje kupującym ze Szwecji. Gdy podaje ją tylko w swojej walucie, przeliczamy ją na korony po dziennych kursach NBP. Strona sklepu może być w innym języku."
 msgstr "A shop abroad's price is the one the shop gives buyers in Sweden. When it gives it only in its own currency, we convert it to kronor at daily NBP rates. The shop's page may be in another language."
@@ -81,22 +81,22 @@ msgstr "Sweden"
 msgid "Wygląda na to, że jesteś w Szwecji."
 msgstr "Looks like you're in Sweden."
 
-#: lib/tcg_cheap/countries/sweden.ex:197
+#: lib/tcg_cheap/countries/sweden.ex:188
 #, elixir-autogen, elixir-format
 msgid "z wysyłką z Niemiec"
 msgstr "with delivery from Germany"
 
-#: lib/tcg_cheap/countries/sweden.ex:215
+#: lib/tcg_cheap/countries/sweden.ex:206
 #, elixir-autogen, elixir-format
 msgid "Ceny pochodzą z publicznych list produktów i feedów sklepów, pobieranych raz dziennie, i są w koronach szwedzkich. Ceny szwedzkich sklepów nie obejmują dostawy, a sklepów za granicą obejmują wysyłkę do Szwecji."
 msgstr "Prices come from the shops' public product lists and feeds, fetched once a day, and are in Swedish kronor. Swedish shops' prices exclude delivery; shops abroad include delivery to Sweden."
 
-#: lib/tcg_cheap/countries/sweden.ex:220
+#: lib/tcg_cheap/countries/sweden.ex:211
 #, elixir-autogen, elixir-format
 msgid "Dobra cena to najwyżej 95% typowej, normalna najwyżej 110%, powyżej jest drogo. Dobra cena musi też być najwyżej 95% zwykłej ceny produktu z ostatnich %{window} dni i trendu Cardmarket w koronach (po kursach NBP) z przesyłką z Niemiec, gdy są znane."
 msgstr "A good price is at most 95% of the typical price, a normal one at most 110%, above that it is expensive. A good price must also be at most 95% of the product's usual price over the last %{window} days and of the Cardmarket trend in kronor (at NBP rates) with delivery from Germany, when known."
 
-#: lib/tcg_cheap/countries/sweden.ex:226
+#: lib/tcg_cheap/countries/sweden.ex:217
 #, elixir-autogen, elixir-format
 msgid "Przy mniejszej liczbie sklepów nie ma oceny, a jako kontekst podajemy trend Cardmarket w koronach."
 msgstr "With fewer shops there is no verdict; as context we give the Cardmarket trend in kronor."
@@ -146,22 +146,17 @@ msgstr "Not in Swedish shops"
 msgid "Ceny kart Pokémon TCG w Szwecji"
 msgstr "Pokémon TCG card prices in Sweden"
 
-#: lib/tcg_cheap/countries/sweden.ex:159
+#: lib/tcg_cheap/countries/sweden.ex:150
 #, elixir-autogen, elixir-format
 msgid "z wysyłką do Szwecji"
 msgstr "including delivery to Sweden"
 
-#: lib/tcg_cheap/countries/sweden.ex:144
-#, elixir-autogen, elixir-format
-msgid "Typowa cena to środek stawki: z każdego szwedzkiego sklepu, który ma kartę na stanie, bierzemy najtańszą ofertę (potrzebujemy co najmniej %{shops}). Dobra cena jest co najmniej 5% niższa od typowej i od Cardmarket z wysyłką. Normalna – najwyżej 10% wyższa od typowej. Wyższa – drogo. Ceny szwedzkich sklepów są bez dostawy, zagranicznych – z wysyłką do Szwecji."
-msgstr "The typical price is the middle of the pack: from each Swedish shop that has the card in stock we take the cheapest offer (we need at least %{shops}). A good price is at least 5% below the typical one and below Cardmarket including delivery. Normal is at most 10% above typical. Higher is expensive. Swedish shops' prices exclude delivery; prices of shops abroad include delivery to Sweden."
-
-#: lib/tcg_cheap/countries/sweden.ex:153
-#, elixir-autogen, elixir-format
-msgid "Ceny bez dostawy, poza oznaczonymi „z wysyłką”, albo trend Cardmarket w koronach, co tańsze."
-msgstr "Prices excluding delivery, except those marked “with delivery”, or the Cardmarket trend in Swedish kronor, whichever is lower."
-
-#: lib/tcg_cheap/countries/sweden.ex:164
+#: lib/tcg_cheap/countries/sweden.ex:155
 #, elixir-autogen, elixir-format
 msgid "Ceny bez dostawy, poza oznaczonymi „z wysyłką”."
 msgstr "Prices without delivery, except those marked “with delivery”."
+
+#: lib/tcg_cheap/countries/sweden.ex:144
+#, elixir-autogen, elixir-format
+msgid "Porównujemy najtańszą ofertę z ceną na Cardmarket z wysyłką: według niej sklepy wyceniają karty. Dobra cena jest co najmniej 5% niższa od niej i od samej ceny na Cardmarket bez wysyłki, normalna – najwyżej 10% wyższa od ceny z wysyłką, wyższa – drogo. Ceny szwedzkich sklepów są bez dostawy, zagranicznych – z wysyłką do Szwecji."
+msgstr "We compare the cheapest offer with the Cardmarket price including shipping: shops price cards by it. A good price is at least 5% below it and below the Cardmarket price without shipping, normal at most 10% above the price with shipping, higher is expensive. Swedish shops' prices exclude delivery; prices of shops abroad include delivery to Sweden."
