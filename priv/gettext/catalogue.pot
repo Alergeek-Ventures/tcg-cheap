@@ -1983,3 +1983,11 @@ msgstr ""
 #. contents item
 msgid "losowa karta z dodatku Sword & Shield"
 msgstr ""
+
+#. contents item
+msgid "losowa karta z dodatku Full Metal Wall"
+msgstr ""
+
+#. contents item
+msgid "losowa karta z dodatku GG End"
+msgstr ""

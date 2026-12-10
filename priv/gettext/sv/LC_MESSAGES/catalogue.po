@@ -1986,3 +1986,11 @@ msgstr "60 kort (1 av 100 versioner)"
 #. contents item
 msgid "losowa karta z dodatku Sword & Shield"
 msgstr "slumpat kort från Sword & Shield"
+
+#. contents item
+msgid "losowa karta z dodatku Full Metal Wall"
+msgstr "slumpat kort från Full Metal Wall"
+
+#. contents item
+msgid "losowa karta z dodatku GG End"
+msgstr "slumpat kort från GG End"

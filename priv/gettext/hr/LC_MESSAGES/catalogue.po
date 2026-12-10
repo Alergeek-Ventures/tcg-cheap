@@ -1986,3 +1986,11 @@ msgstr "60 karata (1 od 100 verzija)"
 #. contents item
 msgid "losowa karta z dodatku Sword & Shield"
 msgstr "nasumična karta iz seta Sword & Shield"
+
+#. contents item
+msgid "losowa karta z dodatku Full Metal Wall"
+msgstr "nasumična karta iz seta Full Metal Wall"
+
+#. contents item
+msgid "losowa karta z dodatku GG End"
+msgstr "nasumična karta iz seta GG End"
