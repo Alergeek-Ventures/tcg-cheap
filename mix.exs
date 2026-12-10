@@ -56,6 +56,11 @@ defmodule TcgCheap.MixProject do
       {:ash, "~> 3.37"},
       {:ash_ai, "~> 1.4"},
       {:req, "~> 0.7"},
+      # The card scanner's embedding model runs on the CPU through ONNX
+      # Runtime. "image" already restricts nx to ~> 0.12; ortex 0.1.10 needs
+      # nx ~> 0.6, and builds its rustler/ort NIF at compile time.
+      {:nx, "~> 0.12"},
+      {:ortex, "~> 0.1.10"},
       {:sentry, "~> 14.0"},
       {:ash_storage,
        github: "ash-project/ash_storage", ref: "28b895410cb9a4b90b49242ce8617682a7b8fc77"},

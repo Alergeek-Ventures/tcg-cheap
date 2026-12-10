@@ -150,6 +150,15 @@ defmodule TcgCheap.Cards.Guide do
       end
 
     page = rows |> Enum.take(@page_size) |> Enum.map(&Map.delete(&1, :count))
+
+    {card_rows(page, market), length(rows) > @page_size, count}
+  end
+
+  # The rows the card list shows and the card scanner reuses: a card, its set
+  # and its Cardmarket price in, its cheapest shop, verdict, price, link and
+  # image out, in the order given. One query for the images and one for the
+  # offers, never one per row.
+  defp card_rows(page, %Market{} = market) do
     ids = Enum.map(page, & &1.set.cardmarket_expansion_id)
     numbers = Enum.map(page, & &1.card.number)
     collisions = collision_ids(ids, numbers)
@@ -164,37 +173,60 @@ defmodule TcgCheap.Cards.Guide do
     context = context(market)
     offers = in_stock_prices(Enum.map(page, & &1.card.id), market)
 
-    results =
-      Enum.map(page, fn %{cardmarket: cardmarket} = row ->
-        name = Map.fetch!(names, row.set.cardmarket_expansion_id)
-        card = %{row.card | cardmarket_price: cardmarket}
-        card_offers = Map.get(offers, card.id, [])
-        card_context = for_card(context, card_offers)
-        {variant, variant_offers} = primary_offers(card_offers)
-        offer = List.first(variant_offers)
+    Enum.map(page, fn %{cardmarket: cardmarket} = row ->
+      name = Map.fetch!(names, row.set.cardmarket_expansion_id)
+      card = %{row.card | cardmarket_price: cardmarket}
+      card_offers = Map.get(offers, card.id, [])
+      card_context = for_card(context, card_offers)
+      {variant, variant_offers} = primary_offers(card_offers)
+      offer = List.first(variant_offers)
 
-        image =
-          row.set
-          |> Image.single_sources(card.number)
-          |> Enum.find_value(&Map.get(mirrored, Image.source_hash(&1)))
+      image =
+        row.set
+        |> Image.single_sources(card.number)
+        |> Enum.find_value(&Map.get(mirrored, Image.source_hash(&1)))
 
-        row
-        |> Map.delete(:cardmarket)
-        |> Map.merge(%{
-          card: card,
-          offer: offer,
-          price: cheapest_price(card_offers),
-          abroad_only?: card_context.abroad_only?,
-          verdict: card_verdict(variant_offers, card, variant, card_context),
-          cardmarket_trend:
-            Market.in_market(cardmarket && cardmarket.trend, context.rate, market),
-          expansion_name: name,
-          path: path(card, name, row.set.cardmarket_expansion_id, collisions),
-          image: image
-        })
-      end)
+      row
+      |> Map.delete(:cardmarket)
+      |> Map.merge(%{
+        card: card,
+        offer: offer,
+        price: cheapest_price(card_offers),
+        abroad_only?: card_context.abroad_only?,
+        verdict: card_verdict(variant_offers, card, variant, card_context),
+        cardmarket_trend: Market.in_market(cardmarket && cardmarket.trend, context.rate, market),
+        expansion_name: name,
+        path: path(card, name, row.set.cardmarket_expansion_id, collisions),
+        image: image
+      })
+    end)
+  end
 
-    {results, length(rows) > @page_size, count}
+  # How many ids one scanner frame may name: the best match and its reprints.
+  @scanner_ids 20
+
+  @doc """
+  The cards of these TCGdex ids as `browse/3` rows, in the order asked: the
+  card scanner's results. An id the catalogue does not know is left out.
+  """
+  @spec scanner_rows([String.t()], Market.t()) :: [map()]
+  def scanner_rows(tcgdex_ids, %Market{} = market) when is_list(tcgdex_ids) do
+    ids = tcgdex_ids |> Enum.take(@scanner_ids) |> Enum.uniq()
+
+    found =
+      from(c in Card,
+        join: s in Set,
+        on: c.tcgdex_set_id == s.id,
+        left_join: p in Price,
+        on: p.cardmarket_id == c.cardmarket_id,
+        where: c.tcgdex_id in ^ids and s.language == "en",
+        where: not is_nil(s.cardmarket_expansion_id),
+        select: %{card: c, set: s, cardmarket: p}
+      )
+      |> Repo.all()
+      |> Map.new(&{&1.card.tcgdex_id, &1})
+
+    card_rows(for(id <- ids, row = found[id], do: row), market)
   end
 
   # The list's price is the cheapest compared offer, as the page query used to

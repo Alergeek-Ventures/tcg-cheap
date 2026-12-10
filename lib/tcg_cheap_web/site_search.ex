@@ -71,6 +71,8 @@ defmodule TcgCheapWeb.SiteSearch do
   the masthead; once it sticks, the choice folds away (the `Stuck` hook).
   """
   def search_bar(assigns) do
+    assigns = assign(assigns, :scanner, Paths.scanner())
+
     ~H"""
     <.form
       for={@form}
@@ -98,6 +100,16 @@ defmodule TcgCheapWeb.SiteSearch do
           placeholder={gettext("np. ETB albo Pikachu")}
         />
       </div>
+      <.link
+        :if={@scanner}
+        id={"#{@id}-camera"}
+        class="scanner-camera"
+        href={@scanner}
+        title={gettext("Skanuj kartę aparatem")}
+      >
+        <.fluent_icon name={:camera} class="scanner-camera-icon" />
+        <span class="sr-only">{gettext("Skanuj kartę aparatem")}</span>
+      </.link>
       <fieldset class="site-search-scope">
         <legend class="sr-only">{gettext("Szukaj w")}</legend>
         <label :for={{value, label} <- scope_choices()}>

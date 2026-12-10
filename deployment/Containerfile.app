@@ -3,8 +3,13 @@ FROM docker.io/hexpm/elixir:1.20.5-erlang-29.1.2-debian-trixie-20261027-slim@sha
 ENV MIX_ENV=prod
 WORKDIR /app
 
-RUN apt-get update && apt-get install -y --no-install-recommends build-essential git ca-certificates \
-    && rm -rf /var/lib/apt/lists/*
+# Ortex compiles a Rust NIF; the ort crate links a prebuilt ONNX Runtime,
+# downloaded during the cargo build. Rust 1.99 is the newest toolchain
+# ortex/ort 2.0.0-rc.8 supports.
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential git ca-certificates curl \
+    && rm -rf /var/lib/apt/lists/* \
+    && curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain 1.99.1
+ENV PATH="/root/.cargo/bin:${PATH}"
 
 COPY mix.exs mix.lock ./
 RUN mkdir config
@@ -29,7 +34,8 @@ ENV MIX_ENV=prod PHX_SERVER=true PORT=4004 \
     LANG=C.UTF-8 LANGUAGE=C.UTF-8 LC_ALL=C.UTF-8
 WORKDIR /app
 
-RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl libncurses6 libsctp1 openssl \
+# libstdc++6/libgcc-s1 are the C++ runtime the ortex NIF links against.
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl libncurses6 libsctp1 openssl libstdc++6 libgcc-s1 \
     && rm -rf /var/lib/apt/lists/* \
     && useradd --system --uid 10001 --create-home --home-dir /home/tcgcheap tcgcheap
 

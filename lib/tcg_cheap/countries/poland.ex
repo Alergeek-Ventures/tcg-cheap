@@ -54,7 +54,8 @@ defmodule TcgCheap.Countries.Poland do
         booster_prices: "ile-kosztuje-booster-pokemon",
         expensive_cards: "najdrozsze-karty-pokemon",
         card_value: "jak-sprawdzic-wartosc-karty-pokemon",
-        bot: "bot"
+        bot: "bot",
+        scanner: "skaner"
       }
     }
   end

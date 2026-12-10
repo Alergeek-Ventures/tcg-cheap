@@ -51,7 +51,7 @@ defmodule TcgCheap.Countries.Slovenia do
       # Cheapest tracked parcel from Germany up to 2 kg: DHL Paket Online.
       cardmarket_shipping_eur: Decimal.new("15.49"),
       slugs: %{products: "izdelki", expansions: "seti", cards: "karte"},
-      pages: %{}
+      pages: %{scanner: "skener"}
     }
   end
 

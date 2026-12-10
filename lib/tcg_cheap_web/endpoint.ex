@@ -18,6 +18,12 @@ defmodule TcgCheapWeb.Endpoint do
     # Keep idle polls below the ten-second timeout seen in PageSpeed's requests.
     longpoll: [window_ms: 5_000, connect_info: [:peer_data, session: @session_options]]
 
+  # A worker started by a cross-origin isolated page is a nested agent: the
+  # browser starts it only when its script response declares the embedder policy
+  # it will inherit (otherwise ERR_BLOCKED_BY_RESPONSE). Only the scanner page is
+  # cross-origin isolated, and all its files live under /scanner.
+  plug :scanner_embedder_policy
+
   # Static files from "priv/static". Outside code reloading the digested,
   # gzipped files are served.
   plug Plug.Static,
@@ -70,6 +76,13 @@ defmodule TcgCheapWeb.Endpoint do
   # A page loads dozens of images; StoredImageController logs its failures.
   def log_level(%Plug.Conn{path_info: ["img" | _]}), do: false
   def log_level(_conn), do: :info
+
+  @doc false
+  def scanner_embedder_policy(%Plug.Conn{path_info: ["scanner" | _]} = conn, _opts) do
+    Plug.Conn.put_resp_header(conn, "cross-origin-embedder-policy", "credentialless")
+  end
+
+  def scanner_embedder_policy(conn, _opts), do: conn
 
   # A connection's process serves its requests one after another: one must
   # not inherit the region or language the previous one rendered in. Guide

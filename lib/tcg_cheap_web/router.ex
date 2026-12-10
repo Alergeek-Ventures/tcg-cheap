@@ -29,6 +29,21 @@ defmodule TcgCheapWeb.Router do
     plug :accepts, ["json"]
   end
 
+  # The card scanner compiles its model with WebAssembly threads, which browsers
+  # run only in a cross-origin isolated document: the opener policy separates it
+  # from other documents, the embedder policy from other origins' resources.
+  # `credentialless` still lets cross-origin card images load, just without
+  # cookies.
+  pipeline :cross_origin_isolated do
+    plug :cross_origin_isolation
+  end
+
+  defp cross_origin_isolation(conn, _opts) do
+    conn
+    |> Plug.Conn.put_resp_header("cross-origin-opener-policy", "same-origin")
+    |> Plug.Conn.put_resp_header("cross-origin-embedder-policy", "credentialless")
+  end
+
   @mcp_instructions """
   TCG Cheap buying guide: a Cardmarket sealed Pokémon catalogue, offers from Polish shops matched
   to it automatically, and daily prices. Your job is keeping offer matching correct:
@@ -50,7 +65,8 @@ defmodule TcgCheapWeb.Router do
   list_matched_card_offers suspicious=true audits price and variant outliers; special patterned
   prints have no reference. list_card_decisions and clear_card_decision review and undo decisions.
   enqueue_card_sync copies the English sets needed by singles matching. Singles decisions never
-  recompute sealed prices.
+  recompute sealed prices. enqueue_scanner_embeddings embeds new cards for the card scanner (also
+  run daily): recognition happens in the visitor's browser, the server only embeds new cards.
   set_product_eans maintains verified barcodes for matching.
   set_product_contents records what a box holds (items, a fixed deck's cards, sources) for its page.
   set_product_photo replaces missing, tiny or wrong shop photos with a checked one.
@@ -83,6 +99,9 @@ defmodule TcgCheapWeb.Router do
   scope "/", TcgCheapWeb do
     get "/#{TcgCheapWeb.Region.poland().code}", RegionController, :polish_home
     get "/media/tcgdex/:hash/:size", RemoteImageController, :show
+    # The card scanner's model and index: content-addressed, immutable, no session or cookies.
+    get "/scanner/index/:file", ScannerAssetController, :index
+    get "/scanner/model/:file", ScannerAssetController, :model
     get "/img/*path", StoredImageController, :show
     get "/sitemap.xml", CrawlController, :sitemap
 
@@ -121,8 +140,9 @@ defmodule TcgCheapWeb.Router do
       get "/#{products}", MarkdownController, :products
       get "/#{cards}", MarkdownController, :cards
 
+      # The bot page and the scanner have no Markdown version.
       for {page, slug} <- region.pages,
-          page != :bot,
+          page not in [:bot, :scanner],
           do: get("/#{slug}", MarkdownController, page)
 
       get "/#{products}/:slug", MarkdownController, :product
@@ -139,7 +159,7 @@ defmodule TcgCheapWeb.Router do
       get "/", SocialImageController, :home
       get "/#{products}/:slug", SocialImageController, :product
 
-      for {page, slug} <- region.pages, page != :bot do
+      for {page, slug} <- region.pages, page not in [:bot, :scanner] do
         get "/#{slug}",
             SocialImageController,
             if(page == :booster_prices, do: :boosters, else: page)
@@ -198,6 +218,7 @@ defmodule TcgCheapWeb.Router do
         :enqueue_shop_fetch,
         :enqueue_catalogue_import,
         :enqueue_card_sync,
+        :enqueue_scanner_embeddings,
         :enqueue_exchange_rate_fetch,
         :list_suggested_prices,
         :decide_suggested_price,
@@ -250,7 +271,7 @@ defmodule TcgCheapWeb.Router do
         # The card list, the products list's equal; its expansion stays a filter.
         live "/#{cards}", BrowseLive, :cards
 
-        for {page, slug} <- region.pages do
+        for {page, slug} <- region.pages, page != :scanner do
           live "/#{slug}",
                Map.fetch!(
                  %{
@@ -284,6 +305,22 @@ defmodule TcgCheapWeb.Router do
         pipe_through [:browser, :"region_#{code}", :single_canonical]
 
         live "/#{expansions}/:slug/#{cards}/:card_slug", SingleLive
+      end
+    end
+
+    # The card scanner is a tool of its own: its own session makes every visit
+    # a full document load, so even a LiveView navigation arrives with the
+    # cross-origin isolation headers the in-browser model needs.
+    # The scanner is the camera and its sheet alone: no footer, no search bar.
+    live_session :"scanner_#{code}",
+      on_mount: [{TcgCheapWeb.Locale, code}],
+      session: {TcgCheapWeb.Locale, :session, []} do
+      scope "/#{code}", TcgCheapWeb do
+        pipe_through [:browser, :"region_#{code}", :cross_origin_isolated]
+
+        for {page, slug} <- region.pages, page == :scanner do
+          live "/#{slug}", ScannerLive, :scanner
+        end
       end
     end
   end
