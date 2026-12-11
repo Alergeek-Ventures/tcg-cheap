@@ -244,6 +244,40 @@ defmodule TcgCheap.Sealed.Shops.UnitedKingdom do
       shipping_from: nil,
       free_shipping_from: Decimal.new("40"),
       pickup_city: nil
+    },
+    # Read from its WooCommerce Store API (checked 2026-12-11). Its Pokémon
+    # product types are top-level categories of their own, so the English
+    # sealed ones are requested together by id: English half booster boxes,
+    # booster packs, collection boxes, collection tins and Elite Trainer
+    # Boxes. Its trade is mostly Japanese, Korean and Chinese, and those boxes
+    # sit in categories of their own; a product in one of the read categories
+    # whose title names another edition is left out. It links no terms page;
+    # https://pokestadiumcards.co.uk/contact/ (2026-12-11) publishes only a VAT
+    # number, with no company name or address. It offers no collection.
+    # https://pokestadiumcards.co.uk/ (2026-12-11): "all orders are sent royal
+    # mail 24 as standard. free shipping on all orders over £50." No paid rate
+    # is published, so the cheapest paid delivery stays unknown.
+    %Shop{
+      key: "pokestadium",
+      name: "Pokestadium",
+      host: "pokestadiumcards.co.uk",
+      source: WooCommerce,
+      product_path: ~r|\A/shop/[a-z0-9]+(?:-[a-z0-9]+)*/\z|,
+      category: "79,55,58,59,57",
+      sealed_categories: [
+        "booster-packs",
+        "collection-boxes",
+        "collection-tins",
+        "elite-trainers-boxes",
+        "english-booster-boxes"
+      ],
+      excluded_title_phrases: ["chinese", "japanese", "korean", "simplified"],
+      currency: "GBP",
+      country: "GB",
+      max_pages: 3,
+      shipping_from: nil,
+      free_shipping_from: Decimal.new("50"),
+      pickup_city: nil
     }
   ]
 
