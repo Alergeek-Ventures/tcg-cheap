@@ -81,10 +81,10 @@ defmodule TcgCheapWeb.ArticleLive do
   defp read(socket, module, slug) do
     region = socket.assigns.region
 
-    # Only the article's own read is rescued: its data, blocks, title and
-    # answer. A bug in the page around it (search metadata, the notice, the
-    # assigns) is a plain 500, not a quiet "unavailable" that hides it.
-    case read_article(module, region) do
+    # Only the article's own read is rescued (in `Article.read_or_error/2`): a
+    # bug in the page around it (search metadata, the notice, the assigns) is a
+    # plain 500, not a quiet "unavailable" that hides it.
+    case Article.read_or_error(module, region) do
       {:ok, article} ->
         seo =
           Gettext.with_locale(TcgCheapWeb.Gettext, region.language, fn ->
@@ -109,12 +109,6 @@ defmodule TcgCheapWeb.ArticleLive do
         TcgCheapWeb.ArticleFailure.report(:read, module, region, error, stacktrace)
         :unavailable
     end
-  end
-
-  defp read_article(module, region) do
-    {:ok, Article.read(module, region)}
-  rescue
-    error -> {:error, error, __STACKTRACE__}
   end
 
   # A slug no article has, or an article whose read failed, reached by a live

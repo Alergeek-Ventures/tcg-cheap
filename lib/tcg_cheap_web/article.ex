@@ -348,6 +348,19 @@ defmodule TcgCheapWeb.Article do
     end
   end
 
+  @doc false
+  # The read as a result, for the pages that answer a failed article with the
+  # 503 status page instead of a crash: only the article's own read (its data,
+  # blocks, title and answer) is rescued, so a bug elsewhere in a page stays
+  # the 500 it is.
+  @spec read_or_error(module(), Region.t()) ::
+          {:ok, read()} | {:error, Exception.t(), Exception.stacktrace()}
+  def read_or_error(module, %Region{} = region) do
+    {:ok, read(module, region)}
+  rescue
+    error -> {:error, error, __STACKTRACE__}
+  end
+
   # A writer edits an article and the code reloads, but the cached read would
   # keep the old prose for ten minutes; in development there is no cache, so a
   # reload is enough. `code_reloader` is on only there (config/dev.exs).
