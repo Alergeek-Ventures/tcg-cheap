@@ -1,7 +1,8 @@
 defmodule TcgCheap.Sealed.Shops.Czechia do
   @moduledoc """
   Shops in Czechia, the guide's region `/cz/` in koruna, and the deliveries to
-  Czechia of shops abroad (`TcgCheap.Sealed.Shops`). The Shoptet and
+  Czechia of shops abroad (`TcgCheap.Sealed.Shops`). Kouzelné hry's Hungarian
+  shop sells to Hungary alone, outside the Czech market. The Shoptet and
   WooCommerce shops are read from their public Pokémon listings (TLAMA games,
   whose robots.txt forbids listing pagination, from its Zboží feed and product
   pages). Delivery
@@ -182,6 +183,56 @@ defmodule TcgCheap.Sealed.Shops.Czechia do
       shipping_from: Decimal.new("89"),
       free_shipping_from: Decimal.new("3900"),
       pickup_city: "Kadaň"
+    },
+    # Gamebrand s.r.o. (Kadaň), which runs Kouzelné hry above, sells to Hungary
+    # at varazslatosjatekok.hu in forints. Its terms
+    # (https://www.varazslatosjatekok.hu/uzleti-feltetelek/, 2026-12-11): "Az
+    # eladó Gamebrand s.r.o., cégjegyzékszám: 21691509, adószám:CZ21691509,
+    # székhely Chomutovská 1361 Kadaň, 432 01, Cseh Köztársaság", and "Az eladó
+    # csak a Cseh Köztársaság, a Szlovák Köztársaság és Magyarország területén
+    # szállítja az árut." Czech buyers have kouzelnehry.cz, so the shop is
+    # outside the Czech market; it takes part in the Hungarian one with its
+    # delivery to Hungary (`TcgCheap.Sealed.Shops.Hungary.deliveries/0`).
+    %Shop{
+      key: "varazslatosjatekok",
+      name: "Varázslatos Játékok",
+      host: "www.varazslatosjatekok.hu",
+      source: Shoptet,
+      listing_paths: [
+        "/pokemon-boosterek/",
+        "/pokemon-booster-boxok/",
+        "/pokemon-elite-trainer-boxok/",
+        "/pokemon-jatek-csomagok/",
+        "/pokemon-specialis-termekek/",
+        "/pokemon-ajandek-v-boxok/",
+        # Its gifts listing carries the Lumiose City mini tins, which the
+        # sealed categories above do not.
+        "/pokemon-kis-ajandekok/"
+      ],
+      # "MEGSÉRÜLT FÓLIA", "ENYHÉN MEGSÉRÜLT FÓLIA", "MEGSÉRÜLT TERMÉK" and
+      # "SÉRÜLT CSOMAGOLÁS": the same product with damaged shrink wrap or box,
+      # sold under its own product id. Phrases match whole words, so "sérült"
+      # does not cover "megsérült". Its titles ending in "Booster csomag"
+      # (Hungarian for booster pack) are six-pack bundles, as their product
+      # pages state, which a single booster's price does not answer; its single
+      # packs say "Booster" or "kiegészítő csomag". "Iron Thorns" names the
+      # Temporal Forces Elite Trainer Box the catalogue does not list beside
+      # the Iron Leaves one, and "Puzzle" is the Ravensburger 3D puzzle ball
+      # its gifts listing sells, whose "ball" reads as a sealed word.
+      excluded_title_phrases: [
+        "megsérült",
+        "sérült",
+        "booster csomag",
+        "iron thorns",
+        "puzzle"
+      ],
+      currency: "HUF",
+      country: "CZ",
+      home_market: false,
+      max_pages: 20,
+      shipping_from: nil,
+      free_shipping_from: nil,
+      pickup_city: nil
     },
     %Shop{
       key: "realmerch",
