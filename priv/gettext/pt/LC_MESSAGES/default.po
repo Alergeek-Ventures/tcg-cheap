@@ -4940,7 +4940,7 @@ msgstr "Recebemos a tua mensagem, mas não a foto."
 #: lib/tcg_cheap_web/live/single_live.ex:137
 #, elixir-autogen, elixir-format
 msgid "Cena sklepu to cena karty bez dostawy, którą sklep podaje kupującym z tego kraju. Dostawę podajemy przy każdej ofercie, bo kupuje się zwykle wiele kart w jednej paczce. Porównujemy ją z ceną na Cardmarket bez wysyłki: dobra cena jest co najmniej 5% niższa, normalna – najwyżej 10% wyższa, wyższa – drogo."
-msgstr "O preço da loja é o preço da carta sem portes, tal como a loja o cobra aos compradores deste país. Indicamos os portes em cada oferta, porque normalmente se compram várias cartas numa só encomenda. Comparamos com o preço no Cardmarket sem portes: um bom preço fica pelo menos 5% abaixo, um preço normal até 10% acima, acima disso é caro."
+msgstr "O preço da loja é o preço da carta sem portes, tal como a loja o cobra aos compradores deste país. Indicamos os portes em cada oferta, porque normalmente se compram várias cartas numa só encomenda. Comparamos com o preço no Cardmarket sem portes: um bom preço fica pelo menos 5 % abaixo, um preço normal até 10 % acima, acima disso é caro."
 
 #: lib/tcg_cheap_web/components/set_components.ex:296
 #, elixir-autogen, elixir-format
