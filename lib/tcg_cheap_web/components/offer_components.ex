@@ -66,7 +66,7 @@ defmodule TcgCheapWeb.OfferComponents do
   @spec card_row_note(map()) :: String.t() | nil
   def card_row_note(%{shop: key} = offer) do
     if item_price?(offer) and own_singles?(),
-      do: key |> ships_from() |> glue_short_words(),
+      do: key |> Format.ships_from() |> glue_short_words(),
       else: card_shop_note(offer)
   end
 
@@ -74,13 +74,6 @@ defmodule TcgCheapWeb.OfferComponents do
     do: if(item_price?(offer) and own_singles?(), do: " · ", else: ", ")
 
   defp own_singles?, do: Shops.own_singles?(Region.current().market)
-
-  # "ze Szwecji": the shop's `Country.shipped_from/0` without its leading noun
-  # or verb ("wysyłka"), which the language may not have.
-  defp ships_from(key) do
-    {:ok, %{country: country}} = Shops.fetch(key)
-    String.replace_prefix(origin_term(country), gettext("wysyłka") <> " ", "")
-  end
 
   # Whether a card's price is the item price of a shop abroad, its delivery
   # stated beside it: the card has no shop at home (`Guide.for_card/2`). An

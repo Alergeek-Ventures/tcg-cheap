@@ -13,7 +13,8 @@ defmodule TcgCheapWeb.Format do
   use Gettext, backend: TcgCheapWeb.Gettext
 
   alias TcgCheap.Cards.PullRates.Rate
-  alias TcgCheap.Sealed.Market
+  alias TcgCheap.Countries
+  alias TcgCheap.Sealed.{Market, Shops}
   alias TcgCheapWeb.{Languages, Region}
 
   # A no-break space keeps "1 299,99 zł" on one line.
@@ -26,6 +27,27 @@ defmodule TcgCheapWeb.Format do
   @doc ~S(A region's currency as prices write it: "zł" for "PLN", "Ft" for "HUF".)
   @spec currency_symbol(String.t()) :: String.t()
   def currency_symbol(currency), do: symbol(currency)
+
+  @doc """
+  The country a shop ships from, as the product page words it: "z Polski"
+  (Polish), "uit Polen" (Dutch), "from Poland" (English). Takes a shop key
+  (`TcgCheap.Sealed.Shops.fetch/1`); `nil` for a key the guide does not
+  know, so a sentence leaves the shop's origin out rather than print an ISO
+  code. The phrase drops the leading noun in the languages that have one and
+  keeps the country's own form, so it fits after a shop's name ("sklep z
+  Niemiec", "winkel uit Polen").
+  """
+  @spec ships_from(String.t()) :: String.t() | nil
+  def ships_from(shop) do
+    case Shops.fetch(shop) do
+      {:ok, %{country: country}} ->
+        phrase = Countries.fetch!(country).shipped_from()
+        String.replace_prefix(phrase, gettext("wysyłka") <> " ", "")
+
+      :error ->
+        nil
+    end
+  end
 
   defp currency, do: Region.current().market.currency
 
