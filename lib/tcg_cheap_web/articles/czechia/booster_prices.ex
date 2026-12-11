@@ -9,6 +9,11 @@ defmodule TcgCheapWeb.Articles.Czechia.BoosterPrices do
   cached read the guide's Polish booster page uses. Nothing is quoted from a
   price list or a publisher's recommendation.
 
+  The import section states only what the acts and the Commission guidance
+  listed in its sources say, with the scope they give: distance sales from
+  outside the EU, who is charged, and what counts as an item. Whether the tables
+  can contain an import at all is computed from the rows they print.
+
   Two dates are named separately: the page's date is the day the shops were
   read, and the hand-checked facts (customs, counterfeit packs) carry the day
   they were last checked, in a note of their own.
@@ -23,6 +28,12 @@ defmodule TcgCheapWeb.Articles.Czechia.BoosterPrices do
   # The products a buyer compares with a single booster.
   @box_kinds [:booster_bundle, :elite_trainer_box, :booster_box]
   @box_order %{booster_bundle: 0, elite_trainer_box: 1, booster_box: 2}
+
+  # The shops behind the tables send from these countries. A parcel from outside
+  # the EU pays the customs duty and the Union handling fee; one from inside it
+  # does not, so the section on imports must not look like a surcharge on the
+  # prices the page lists.
+  @eu_countries ~w(AT BE BG CY CZ DE DK EE ES FI FR GR HR HU IE IT LT LU LV MT NL PL PT RO SE SI SK)
 
   # Customs, the handling fee and the counterfeit warning were checked here and
   # are not read from the database; the page dates them separately.
@@ -74,6 +85,7 @@ defmodule TcgCheapWeb.Articles.Czechia.BoosterPrices do
   def data(region, _now) do
     page = BoosterGuide.guide(region.market)
     newest = List.first(page.boosters)
+    boxes = boxes(page, region)
 
     %{
       today: page.today,
@@ -82,10 +94,36 @@ defmodule TcgCheapWeb.Articles.Czechia.BoosterPrices do
       cheapest_domestic: page.cheapest_domestic,
       cheapest_abroad: page.cheapest_abroad,
       newest: newest && newest.product.set_name,
-      boxes: boxes(page, region),
+      boxes: boxes,
+      # The newest set's loose booster, the figure a box's price is compared
+      # with; nil when no shop prices it.
+      loose_price: newest && newest.verdict.cheapest.price,
+      packs_known?: Enum.any?(boxes, & &1.per_pack),
+      eu_only: eu_only?(page, boxes),
       products_path: Paths.page_path(region, :products),
       facts_checked_on: @facts_checked_on
     }
+  end
+
+  # Whether every shop whose price the page prints sends from the EU, the set
+  # table's rows and the box table's together: the import section then says so
+  # instead of leaving the reader to assume that the prices come before customs.
+  defp eu_only?(page, boxes) do
+    shop_keys =
+      (Enum.flat_map(page.boosters, &shop_keys(&1.verdict.shop_prices)) ++
+         Enum.flat_map(boxes, & &1.shop_keys))
+      |> Enum.uniq()
+
+    shop_keys != [] and Enum.all?(shop_keys, &eu_shop?/1)
+  end
+
+  defp shop_keys(shop_prices), do: Enum.map(shop_prices, & &1.shop)
+
+  defp eu_shop?(key) do
+    case Shops.fetch(key) do
+      {:ok, shop} -> shop.country in @eu_countries
+      :error -> false
+    end
   end
 
   defp set_row(region, summary) do
@@ -109,7 +147,10 @@ defmodule TcgCheapWeb.Articles.Czechia.BoosterPrices do
         name: product.product.name,
         path: Paths.page_path(region, {:product, product.product.slug}),
         price: product.cheapest,
-        shops: length(product.verdict.shop_prices)
+        shops: length(product.verdict.shop_prices),
+        shop_keys: shop_keys(product.verdict.shop_prices),
+        per_pack: product.per_pack,
+        loose_price: product.single
       }
     end)
   end
@@ -119,8 +160,7 @@ defmodule TcgCheapWeb.Articles.Czechia.BoosterPrices do
   @impl true
   def blocks(%{cheapest: nil}) do
     [
-      {:lead,
-       "Dnes žádný obchod neprodává anglický booster na skladě. Ceny se obnovují každý den."}
+      {:lead, "Dnes nemá anglický booster skladem žádný obchod. Ceny se obnovují každý den."}
     ]
   end
 
@@ -129,13 +169,54 @@ defmodule TcgCheapWeb.Articles.Czechia.BoosterPrices do
       {:lead, lead(data)},
       {:h2, "Kolik stojí booster podle setu"},
       {:p,
-       "Tabulka ukazuje nejnižší cenu, kterou dnes obchody pro Česko mají na skladě. " <>
-         "U českého obchodu je to cena bez dopravy, u zahraničního včetně dopravy do Česka. " <>
-         "Předobjednávky se nepočítají."},
+       "Tabulka ukazuje nejnižší cenu, kterou dnes najdeš skladem v obchodech " <>
+         "dodávajících do Česka. U českého obchodu je to cena bez dopravy, u " <>
+         "zahraničního včetně dopravy do Česka. Předobjednávky se nepočítají." <>
+         customs_scope(data)},
       {:table, ["Set", "Nejnižší cena", "Obchodů"], set_rows(data)},
-      {:h2, "Co stojí bundle, Elite Trainer Box a Booster Box"},
-      {:p, "Stejný den, stejný set: #{data.newest}. Ceny jsou nejnižší nabídky na skladě."},
-      box_block(data),
+      {:h2, "Co stojí Booster Bundle, Elite Trainer Box a Booster Box"},
+      {:p, "Ceny nejnovějšího setu, #{data.newest}: vždy nejnižší nabídka skladem."}
+    ] ++
+      box_section(data) ++ box_note(data) ++ rest_blocks(data)
+  end
+
+  # A table and its note go together: with no box in stock the section is one
+  # sentence and nothing explains a table that is not there.
+  defp box_section(%{boxes: boxes} = data) when is_list(boxes) and boxes != [] do
+    [{:table, ["Produkt", "Nejnižší cena", "Obchodů"], box_rows(data)}]
+  end
+
+  defp box_section(_no_boxes) do
+    [
+      {:p,
+       "Pro tuto edici dnes žádný obchod neprodává Booster Bundle, Elite Trainer Box " <>
+         "ani Booster Box na skladě."}
+    ]
+  end
+
+  defp box_rows(%{boxes: boxes}) do
+    Enum.map(boxes, fn row ->
+      [
+        ArticleText.link(row.name, row.path),
+        Format.price(row.price),
+        Format.shops(row.shops)
+      ]
+    end)
+  end
+
+  defp box_note(%{boxes: []}), do: []
+
+  defp box_note(data) do
+    [
+      {:note,
+       "Počet obchodů za cenou říká, z kolika nabídek vybíráš. Názvy produktů jsou " <>
+         "z katalogu Cardmarketu: „Booster Box (18 Boosters)“ je poloviční box." <>
+         pack_sentence(data)}
+    ]
+  end
+
+  defp rest_blocks(data) do
+    [
       {:p,
        "Celý " <>
          ArticleText.link("přehled produktů", data.products_path) <>
@@ -143,21 +224,26 @@ defmodule TcgCheapWeb.Articles.Czechia.BoosterPrices do
       {:h2, "Kdy booster nekupovat"},
       {:list,
        [
-         "Padělky: diskuse z roku 2023 zmiňuje falešné kartičky; obchod Bubuobchod " <>
-           "radí, jak je rozeznat.",
+         "Padělky: podle obchodu Bubuobchod se originální booster nesežene pod 50 Kč. " <>
+           "Pravý booster nemá na okrajích zoubky a má grafiku přesně uprostřed.",
          "Předobjednávka není skladem. Obchod ji odešle až po vydání setu."
        ]},
       {:h2, "Dovoz ze zahraničí"},
       {:p,
-       "Od 1. července 2026 platí u zásilek ze zemí mimo EU do 150 eur clo 3 eura za " <>
-         "položku. Položkou není jednotlivý balíček, ale zboží stejného druhu v jedné " <>
-         "zásilce: pět stejných boosterů je jedna položka, booster a podložka dvě. Od " <>
-         "1. listopadu 2026 se k tomu přidává manipulační poplatek EU 2 eura za položku " <>
-         "u zboží koupeného na dálku ze zemí mimo EU. U zásilky nad 150 eur se clo 3 eura neplatí " <>
-         "a platí běžné clo podle celního sazebníku; poplatek 2 eura zůstává. Clo " <>
-         "i poplatek vybírá celní správa při dovozu; zaplatit je " <>
-         "můžeš i tehdy, když jsi DPH zaplatil už při nákupu. Clo 3 eura skončí " <>
-         "1. července 2028."},
+       "Od 1. července 2026 platí u zásilek ze zemí mimo EU do 150 eur clo 3 eura " <>
+         "za položku. Clo 3 eura skončí 1. července 2028."},
+      {:p,
+       "Clo se nepočítá za každý kus: položkou je zboží stejného druhu v jedné " <>
+         "zásilce. Pět stejných boosterů je jedna položka, booster a podložka dvě."},
+      {:p,
+       "Od 1. listopadu 2026 se k tomu přidává manipulační poplatek EU 2 eura za " <>
+         "položku u zboží koupeného na dálku ze zemí mimo EU. U zásilky nad 150 eur " <>
+         "se clo 3 eura neplatí a platí běžné clo podle celního sazebníku; poplatek " <>
+         "2 eura zůstává."},
+      {:p,
+       "Clo i poplatek platí prodejce nebo dovozce a k tobě se dostanou přes " <>
+         "platformu, poštu nebo kurýra, spolu s poplatkem za proclení, který si " <>
+         "účtuje dopravce. Účtují se i tehdy, když byla DPH zaplacena už při nákupu."},
       {:note,
        "Údaje o cle, poplatcích a padělcích jsou ověřené " <>
          Format.date(data.facts_checked_on) <> "."},
@@ -171,16 +257,23 @@ defmodule TcgCheapWeb.Articles.Czechia.BoosterPrices do
           "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R2152"},
          {"Evropská komise: dočasné clo 3 eura (vodítko, 8. 6. 2026)",
           "https://taxation-customs.ec.europa.eu/news/guidance-and-legal-text-temporary-flat-fee-low-value-imports-which-will-apply-until-1-july-2028-2026-06-08_en"},
-         {"Celní správa: zásilky e-commerce",
-          "https://celnisprava.gov.cz/cz/clo/e-commerce/Stranky/Z%C3%A1silky-e-commerce.aspx"},
-         {"Celní správa: manipulační poplatek 2 eura",
+         {"Celní správa: manipulační poplatek 2 eura (tisková zpráva z 24. 9. 2026)",
           "https://celnisprava.gov.cz/cz/tiskove-zpravy/2026/Stranky/Evropsk%C3%A1-unie-zav%C3%A1d%C3%AD-nov%C4%9B-manipula%C4%8Dn%C3%AD-poplatek-2-EUR-na-dovoz-z%C3%A1silek-ze-t%C5%99et%C3%ADch-zem%C3%AD.aspx"},
          {"Bubuobchod: jak poznat falešné Pokémon produkty",
-          "https://www.bubuobchod.cz/jak-poznat-falesne-pokemon-produkty"},
-         {"eMimino: falešné kartičky (diskuse z roku 2023)",
-          "https://www.emimino.cz/diskuse/pokemon-ne-originalni-karticky-488230/"}
+          "https://www.bubuobchod.cz/jak-poznat-falesne-pokemon-produkty"}
        ]}
     ]
+  end
+
+  defp customs_scope(%{eu_only: true}) do
+    " Obchody, jejichž ceny tu uvádíme, posílají ze zemí EU, takže se clo ani " <>
+      "manipulační poplatek neplatí: podle pravidel EU se platí jen u zásilek ze " <>
+      "zemí mimo EU."
+  end
+
+  defp customs_scope(_data) do
+    " Některé obchody, jejichž ceny tu uvádíme, posílají ze zemí mimo EU; u nich " <>
+      "se clo nebo manipulační poplatek může objevit."
   end
 
   # The answer names the set its price is from: the cheapest booster is often
@@ -214,8 +307,15 @@ defmodule TcgCheapWeb.Articles.Czechia.BoosterPrices do
   defp abroad_sentence(nil), do: ""
 
   # "Obvykle" is a shop price: a Cardmarket trend is a reference, not what shops ask.
+  defp typical_sentence(%{
+         typical_source: :shops,
+         typical: %Decimal{} = typical,
+         typical_with_delivery: true
+       }),
+       do: " Běžná cena u obchodů je #{Format.price(typical)} i s dopravou."
+
   defp typical_sentence(%{typical_source: :shops, typical: %Decimal{} = typical}),
-    do: " Obvykle stojí #{Format.price(typical)}."
+    do: " Běžná cena u obchodů je #{Format.price(typical)}."
 
   defp typical_sentence(_verdict), do: ""
 
@@ -229,25 +329,25 @@ defmodule TcgCheapWeb.Articles.Czechia.BoosterPrices do
     end)
   end
 
-  defp box_rows(%{boxes: boxes}) when is_list(boxes) and boxes != [] do
-    Enum.map(boxes, fn row ->
-      [
-        ArticleText.link(row.name, row.path),
-        Format.price(row.price),
-        Format.shops(row.shops)
-      ]
-    end)
+  # A box's price per booster is what a buyer compares with loose packs. It is
+  # printed only where the shops record the pack count; otherwise the page says
+  # why it is missing and gives the loose booster's price instead of inventing
+  # a count.
+  defp pack_sentence(%{packs_known?: true, boxes: boxes}) do
+    boxes
+    |> Enum.filter(& &1.per_pack)
+    |> Enum.map(fn row -> "#{row.name}: #{Format.price(row.per_pack)} za booster" end)
+    |> case do
+      [] -> ""
+      list -> " Cena za jeden booster v boxu: " <> Enum.join(list, ", ") <> "."
+    end
   end
 
-  # Missing data is a sentence, not a table row: a row of zeroes reads as a
-  # price list.
-  defp box_block(%{boxes: boxes} = data) when is_list(boxes) and boxes != [] do
-    {:table, ["Produkt", "Nejnižší cena", "Obchodů"], box_rows(data)}
+  defp pack_sentence(%{loose_price: %Decimal{} = loose, newest: newest}) do
+    " Cenu za jeden booster v boxu nespočítáme, protože počet boosterů v boxu " <>
+      "naše data neuvádějí. Samostatný booster setu #{newest} stojí " <>
+      Format.price(loose) <> "."
   end
 
-  defp box_block(_no_boxes) do
-    {:p,
-     "Pro tuto edici dnes žádný obchod neprodává Booster Bundle, Elite Trainer Box " <>
-       "ani Booster Box na skladě."}
-  end
+  defp pack_sentence(_data), do: ""
 end
