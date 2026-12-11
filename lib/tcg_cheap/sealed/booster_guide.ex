@@ -75,16 +75,36 @@ defmodule TcgCheap.Sealed.BoosterGuide do
     Cache.fetch({:booster_guide, market.code}, fn -> read(market, DateTime.utc_now()) end)
   end
 
+  @typedoc """
+  The cheapest offer of one basis over the whole page: the summary it prices
+  (with its set and verdict), the product, the price on that basis and the
+  offer's shop key.
+  """
+  @type page_offer :: %{
+          summary: Summary.t(),
+          product: Product.t(),
+          price: Decimal.t(),
+          shop: String.t()
+        }
+
   @doc """
   The booster price page: each English single booster a shop of the market has in
   stock (`boosters`, summaries, newest expansion first, at most #{@booster_sets}),
   the cheapest of them (`cheapest`, nil when none; it carries the same
   `domestic` and `abroad` offers as every summary) and the retail chains'
   deals running today (`retail_deals`).
+
+  `cheapest` is one summary, so its own `domestic` can be nil while another
+  set has a domestic offer. The page's cheapest offer of each basis over every
+  summary is `cheapest_domestic` and `cheapest_abroad`, each a `page_offer()`
+  or nil; a lead that says "only shops abroad have it" reads these, not one
+  summary's.
   """
   @spec prices(DateTime.t(), Market.t()) :: %{
           boosters: [Summary.t()],
           cheapest: Summary.t() | nil,
+          cheapest_domestic: page_offer() | nil,
+          cheapest_abroad: page_offer() | nil,
           retail_deals: list(),
           today: Date.t()
         }
@@ -112,9 +132,31 @@ defmodule TcgCheap.Sealed.BoosterGuide do
     %{
       boosters: boosters,
       cheapest: Enum.min_by(boosters, & &1.verdict.cheapest.price, Decimal, fn -> nil end),
+      cheapest_domestic: page_offer(boosters, :domestic),
+      cheapest_abroad: page_offer(boosters, :abroad),
       retail_deals: retail_deals(market, today),
       today: today
     }
+  end
+
+  # The cheapest offer of one basis across every summary on the page, so a
+  # summary whose own basis offer is nil cannot hide another set's.
+  defp page_offer(boosters, basis) do
+    boosters
+    |> Enum.filter(& &1[basis])
+    |> Enum.min_by(& &1[basis].price, Decimal, fn -> nil end)
+    |> case do
+      nil ->
+        nil
+
+      %{product: product} = summary ->
+        %{
+          summary: summary,
+          product: product,
+          price: summary[basis].price,
+          shop: summary[basis].shop
+        }
+    end
   end
 
   # Retail chains' deals are recorded for Poland only (its shops file holds
