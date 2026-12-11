@@ -34,8 +34,11 @@ defmodule TcgCheapWeb.Languages.Croatian do
   @impl true
   def decimal_separator, do: ","
 
+  # A price keeps a no-break space before its currency sign ("5,99 €"), as
+  # prices were written before the language formatted them. This module's
+  # @nbsp is a plain space, which its dates and thousands separator need.
   @impl true
-  def currency_first?, do: false
+  def with_currency(amount, symbol), do: amount <> "\u00A0" <> symbol
 
   @impl true
   def thousands_separator, do: @nbsp

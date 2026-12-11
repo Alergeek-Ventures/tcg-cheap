@@ -17,9 +17,6 @@ defmodule TcgCheapWeb.Format do
   alias TcgCheap.Sealed.{Market, Shops}
   alias TcgCheapWeb.{Languages, Region}
 
-  # A no-break space keeps "1 299,99 zł" on one line.
-  @nbsp "\u00A0"
-
   @doc ~S(The current region's currency as its prices write it: "zł", "Ft".)
   @spec currency_symbol() :: String.t()
   def currency_symbol, do: Region.current().currency_symbol
@@ -159,7 +156,7 @@ defmodule TcgCheapWeb.Format do
   @doc ~S'The lower bound of a range whose upper bound is a whole price: bare where the symbol follows the amount ("od 10 do 20 zł"), priced where it leads ("van € 10 tot € 20").'
   @spec range_start(integer()) :: String.t()
   def range_start(value) when is_integer(value),
-    do: if(language().currency_first?(), do: whole_price(value), else: number(value))
+    do: if(currency_first?(), do: whole_price(value), else: number(value))
 
   @doc """
   A price band's edge: whole units, or a fraction where the edge is below one
@@ -231,16 +228,16 @@ defmodule TcgCheapWeb.Format do
   defp about(value, currency) when currency != "PLN" do
     cond do
       Decimal.gte?(value, 1_000_000) ->
-        gettext("ok. %{amount} mln %{currency}",
-          amount: value |> Decimal.div(1_000_000) |> Decimal.round(1) |> decimal(),
-          currency: symbol(currency)
-        )
+        {amount, sign} = about_parts(value, currency, 1_000_000, 1)
+
+        gettext("ok. %{amount} mln %{currency}", amount: amount, currency: sign)
+        |> String.trim_trailing()
 
       Decimal.gte?(value, 10_000) ->
-        gettext("ok. %{amount} tys. %{currency}",
-          amount: value |> Decimal.div(1_000) |> Decimal.round(0) |> decimal(),
-          currency: symbol(currency)
-        )
+        {amount, sign} = about_parts(value, currency, 1_000, 0)
+
+        gettext("ok. %{amount} tys. %{currency}", amount: amount, currency: sign)
+        |> String.trim_trailing()
 
       true ->
         about_rounded(value)
@@ -262,6 +259,17 @@ defmodule TcgCheapWeb.Format do
       true ->
         about_rounded(value)
     end
+  end
+
+  # The pound leads its amount in every language ("£12 thousand"), so it joins
+  # the number and the sentence's own currency placeholder stays empty.
+  defp about_parts(value, "GBP", divisor, places) do
+    amount = value |> Decimal.div(divisor) |> Decimal.round(places) |> decimal()
+    {"£" <> amount, ""}
+  end
+
+  defp about_parts(value, currency, divisor, places) do
+    {value |> Decimal.div(divisor) |> Decimal.round(places) |> decimal(), symbol(currency)}
   end
 
   defp about_rounded(value) do
@@ -448,11 +456,13 @@ defmodule TcgCheapWeb.Format do
   defp decimal_separator, do: language().decimal_separator()
 
   # The currency after the amount ("1 299,99 zł") or, as Dutch writes it, before it ("€ 1.299,99").
-  defp with_currency(amount, symbol) do
-    if language().currency_first?(),
-      do: symbol <> @nbsp <> amount,
-      else: amount <> @nbsp <> symbol
-  end
+  # The pound leads in every language the guide renders in ("£5.99"): its place
+  # belongs to the currency, not to the language around it.
+  defp with_currency(amount, "£"), do: "£" <> amount
+  defp with_currency(amount, symbol), do: language().with_currency(amount, symbol)
+
+  defp currency_first?,
+    do: String.starts_with?(with_currency("0", currency_symbol()), currency_symbol())
 
   defp group(digits) do
     {sign, digits} =
