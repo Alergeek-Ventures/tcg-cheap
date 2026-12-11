@@ -701,6 +701,13 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
    the reading column (a phone, or a long translation) it scrolls sideways where
    it stands, instead of its last column being clipped by the page. */
 .guide-world .article-table { margin-block: 1rem; max-inline-size: 100%; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; }
+/* An article's table shares its width by content, not by giving the first
+   column all of it: a price and the delivery note beside it stay on one line
+   where the screen has room, and wrap only where it does not. */
+.guide-world .article-table .pull-rates :is(th, td):first-child { inline-size: auto; }
+/* On a phone the same table loses a little cell padding, so three short
+   columns fit without scrolling. */
+@media (max-width: 30rem) { .guide-world .article-table .pull-rates :is(th, td) { padding-inline: .5rem; } }
 .guide-world .pull-rates { background: var(--paper); border-collapse: collapse; inline-size: 100%; }
 .guide-world .pull-rates :is(th, td) { border-block-end: 1px solid var(--rule); padding: .5rem .75rem; text-align: start; vertical-align: baseline; }
 .guide-world .pull-rates thead th { color: var(--muted); font-size: .8125rem; font-weight: 400; text-wrap: balance; }
