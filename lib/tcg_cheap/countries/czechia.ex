@@ -49,7 +49,7 @@ defmodule TcgCheap.Countries.Czechia do
       # Cheapest tracked parcel from Germany up to 2 kg: DHL Paket Online.
       cardmarket_shipping_eur: Decimal.new("15.49"),
       slugs: %{products: "produkty", expansions: "sety", cards: "karty"},
-      pages: %{scanner: "skener", shops: "obchody"}
+      pages: %{scanner: "skener", graded_cards: "gradovane-karty", shops: "obchody"},
     }
   end
 

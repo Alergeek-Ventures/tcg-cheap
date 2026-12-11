@@ -137,7 +137,13 @@ defmodule TcgCheapWeb.CrawlController do
           path = Paths.page_path(region, topic),
           do: {Paths.url(path), guide_lastmod(region, topic, today)}
 
+    # The graded list only where the region's shops have a graded card in
+    # stock; it prices today, so it changes every day.
+    graded =
+      if Cards.Graded.any?(region.market), do: [{at.(:graded_cards), today}], else: []
+
     [{at.(:home), nil}, {at.(:products), nil}, {at.(:cards), nil}] ++
+      graded ++
       guides ++
       for(
         page <- [:shops],

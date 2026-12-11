@@ -80,6 +80,12 @@ defmodule TcgCheap.Cards.Guide do
     end
   end
 
+  @doc false
+  # The cards whose slug within their set needs the printed TCGdex id
+  # (`path/4`), for a read model that links its own rows.
+  @spec collisions([integer()] | nil, [String.t()] | nil) :: MapSet.t()
+  def collisions(ids \\ nil, numbers \\ nil), do: collision_ids(ids, numbers)
+
   # Collisions use the stable TCGdex id, including subset, only where necessary.
   # One bounded catalogue query per read model, never one query per link.
   defp collision_ids(ids \\ nil, numbers \\ nil) do
@@ -908,11 +914,16 @@ defmodule TcgCheap.Cards.Guide do
                 ^item_only,
                 ^compared_price(terms, market)
               )
-            )
+            ),
+          # The same decision the price carries, for a caller that labels it:
+          # false exactly when the card is abroad-only (see `card_home/4`).
+          home: dynamic([o, h], h.home)
         }
       )
     else
-      select_merge(query, ^%{price: item_only})
+      # No shop of the market's own sells singles, so every card is sold only
+      # by shops abroad: the same decision the price carries.
+      select_merge(query, ^%{price: item_only, home: dynamic([o], fragment("FALSE"))})
     end
   end
 

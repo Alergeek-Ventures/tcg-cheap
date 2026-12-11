@@ -19,7 +19,7 @@ defmodule TcgCheapWeb.Paths do
 
   use TcgCheapWeb, :verified_routes
 
-  alias TcgCheap.Cards.Bands
+  alias TcgCheap.Cards.{Bands, Graded}
   alias TcgCheapWeb.Region
 
   @type page ::
@@ -32,6 +32,7 @@ defmodule TcgCheapWeb.Paths do
           | :booster_prices
           | :expensive_cards
           | :card_value
+          | :graded_cards
           | {:article, atom()}
           | :bot
           | :scanner
@@ -130,14 +131,23 @@ defmodule TcgCheapWeb.Paths do
 
   @doc """
   The same page in another region, without its query (filters are the
-  region's own), or that region's home page when it has no such page.
+  region's own), that region's card list when the page is the graded list and
+  the region's shops have no slab (the page would answer 404 there), or its
+  home page when it has no such page.
   """
   @spec switch(String.t(), Region.t()) :: String.t()
   def switch(path, %Region{} = to) do
     case parse(path) do
+      {:ok, _from, :graded_cards} -> graded_or_cards(to)
       {:ok, _from, page} -> page_path(to, page) || page_path(to, :home)
       :error -> page_path(to, :home)
     end
+  end
+
+  defp graded_or_cards(%Region{} = to) do
+    if Graded.any?(to.market),
+      do: page_path(to, :graded_cards),
+      else: page_path(to, :cards)
   end
 
   @doc """
@@ -192,6 +202,14 @@ defmodule TcgCheapWeb.Paths do
       nil -> cards()
     end
   end
+
+  @doc """
+  The graded cards list's path in the current region. The page answers 404
+  where the shops have no slab today (`TcgCheap.Cards.Graded.any?/1`), which
+  is why a link to it asks first.
+  """
+  @spec graded_cards() :: String.t() | nil
+  def graded_cards, do: page_path(Region.current(), :graded_cards)
 
   @doc "The card scanner, a tool page, nil where the region has none."
   @spec scanner() :: String.t() | nil

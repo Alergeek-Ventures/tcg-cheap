@@ -340,6 +340,11 @@ defmodule TcgCheapWeb.Format do
   def offers(count),
     do: ngettext("%{number} oferta", "%{number} oferty", count, number: number(count))
 
+  @doc ~S'The count with its noun after "out of": the genitive in Polish ("z 62 ofert").'
+  @spec offers_of(integer()) :: String.t()
+  def offers_of(count),
+    do: ngettext("%{number} oferty", "%{number} ofert", count, number: number(count))
+
   @doc ~S'The count with its noun: "1 dnia", "5 dni".'
   @spec days(integer()) :: String.t()
   def days(count),

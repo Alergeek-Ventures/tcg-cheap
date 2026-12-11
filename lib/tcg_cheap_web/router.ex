@@ -172,7 +172,9 @@ defmodule TcgCheapWeb.Router do
       get "/", SocialImageController, :home
       get "/#{products}/:slug", SocialImageController, :product
 
-      for {page, slug} <- region.pages, page not in [:bot, :scanner, :shops] do
+      # The graded and shops lists have no preview of their own, and the cards one
+      # would price a list no crawler asked for; they keep the home page's card.
+      for {page, slug} <- region.pages, page not in [:bot, :scanner, :graded_cards, :shops] do
         get "/#{slug}",
             SocialImageController,
             if(page == :booster_prices, do: :boosters, else: page)
@@ -318,6 +320,7 @@ defmodule TcgCheapWeb.Router do
                    booster_prices: BoosterPriceLive,
                    expensive_cards: ExpensiveCardsLive,
                    card_value: CardValueLive,
+                   graded_cards: GradedCardsLive,
                    bot: BotLive,
                    shops: ShopsLive
                  },

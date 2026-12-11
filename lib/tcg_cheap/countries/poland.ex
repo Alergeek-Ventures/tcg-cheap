@@ -57,7 +57,8 @@ defmodule TcgCheap.Countries.Poland do
         card_value: "jak-sprawdzic-wartosc-karty-pokemon",
         bot: "bot",
         scanner: "skaner",
-        shops: "sklepy"
+        graded_cards: "karty-gradowane",
+        shops: "sklepy",
       }
     }
   end

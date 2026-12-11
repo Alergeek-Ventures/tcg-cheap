@@ -574,6 +574,88 @@ defmodule TcgCheapWeb.PageMarkdown do
     )
   end
 
+  @doc """
+  The graded cards list: today's counts, then the priciest slabs with their
+  grade, shop and price, beside the cheapest ungraded offer of the same card
+  and the card's Cardmarket trend.
+  """
+  @spec graded_cards(SEO.t(), map()) :: String.t()
+  def graded_cards(seo, result) do
+    page(seo, result.on, [
+      section(gettext("Gradowane karty dziś"), [
+        graded_counts(result),
+        gettext(
+          "Obok ceny gradowanej karty pokazujemy cenę tej samej karty bez gradingu i trend Cardmarket."
+        ),
+        gettext(
+          "Ceny sklepów są bez dostawy, chyba że przy sklepie jest napisane „z wysyłką”. Trend Cardmarket jest bez wysyłki."
+        ),
+        if(result.slabs == [],
+          do: link(gettext("Karty w sklepach"), url_for(Paths.cards()))
+        ),
+        if(result.slabs != [], do: graded_table(result.slabs))
+      ])
+    ])
+  end
+
+  defp graded_counts(%{graded: 0}),
+    do: gettext("Dziś żaden sklep, który sprawdzamy, nie ma karty z oceną na stanie.")
+
+  defp graded_counts(%{graded: graded, graded_shops: shops, raw: raw, raw_shops: raw_shops}) do
+    gettext(
+      "Dziś %{graded} z oceną w %{graded_shops}; %{raw} bez oceny w %{raw_shops}. Liczymy tylko angielskie karty.",
+      graded: Format.offers(graded),
+      graded_shops: Format.in_shops(shops),
+      raw: Format.offers(raw),
+      raw_shops: Format.in_shops(raw_shops)
+    )
+  end
+
+  defp raw_note(raw),
+    do: if(note = ListingComponents.card_offer_note(raw), do: ", " <> note, else: "")
+
+  defp graded_table(slabs) do
+    table(
+      [
+        gettext("Karta"),
+        gettext("Rozszerzenie"),
+        gettext("Ocena"),
+        gettext("Cena gradowanej"),
+        gettext("Sklep"),
+        gettext("Bez gradingu"),
+        gettext("Trend Cardmarket")
+      ],
+      Enum.map(slabs, fn slab ->
+        [
+          if(slab.path,
+            do:
+              link(
+                "#{slab.card.name} #{slab.card.number}",
+                url_from_path(slab.path)
+              ),
+            else: "#{slab.card.name} #{slab.card.number}"
+          ),
+          slab.expansion_name || "",
+          slab.grading,
+          Format.shop_price(slab.price),
+          link(OfferComponents.card_row_name(slab), OfferComponents.offer_url(slab)),
+          if(slab.raw,
+            do:
+              price_in_shop(
+                slab.raw.price,
+                OfferComponents.card_row_name(slab.raw) <> raw_note(slab.raw)
+              ),
+            else: gettext("brak")
+          ),
+          if(slab.cardmarket,
+            do: Format.price(slab.cardmarket),
+            else: gettext("Brak ceny Cardmarket")
+          )
+        ]
+      end)
+    )
+  end
+
   def product(seo, page) do
     product = page.product
 

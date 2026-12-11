@@ -311,6 +311,27 @@
 .guide-world .guide-empty { background: var(--paper); padding: 1rem; }
 .guide-world .guide-empty a { display: block; font-weight: 600; margin-top: .5rem; text-decoration: underline; }
 .guide-world .guide-note { color: var(--muted); font-size: .875rem; }
+/* The graded cards list: a card, then its slab's ask beside its ungraded copy. */
+.guide-world .guide-graded-link a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: .15em; }
+.guide-world .graded-page h1 { font-size: clamp(2rem, 1.4rem + 2.4vw, 2.75rem); line-height: 1; margin-block: .5rem .75rem; overflow-wrap: break-word; }
+.guide-world .graded-lead { max-inline-size: 46rem; }
+.guide-world .graded-count { background: var(--bench-light); border: 1px solid var(--rule); font-weight: 600; margin-block: .75rem 0; padding: .75rem 1rem; }
+.guide-world .graded-card { background: var(--paper); display: grid; gap: .5rem; padding: .5rem .75rem .75rem .5rem; }
+/* The graded row's photo is the card list's: 3rem on a phone, up to 5.5rem. */
+.guide-world .graded-card .guide-product-image { flex: 0 0 clamp(3rem, 6vw, 5.5rem); inline-size: clamp(3rem, 6vw, 5.5rem); }
+.guide-world .graded-card-top { align-items: center; display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+.guide-world .graded-card-grade { font: 700 .9rem/1.1 "Azeret Mono", ui-monospace, monospace; margin: .35rem 0 0; }
+.guide-world .graded-card-prices { border-top: 1px solid var(--rule); display: grid; gap: .5rem 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); padding-block-start: .5rem; }
+.guide-world .graded-card-offer, .guide-world .graded-card-raw { align-content: start; display: grid; gap: .15rem; min-inline-size: 0; }
+.guide-world .graded-card-label { color: var(--muted); font-size: .8rem; }
+.guide-world .graded-card-price { font: 700 1.6rem/1 "Barlow Condensed", sans-serif; white-space: nowrap; }
+.guide-world .graded-card-offer .guide-product-shop, .guide-world .graded-card-raw .guide-product-shop { display: block; text-align: start; }
+.guide-world .graded-card-offer .offer-link { grid-area: auto; justify-self: start; min-height: 2rem; padding-inline: 0; }
+.guide-world .graded-card-trend { align-items: center; color: var(--muted); display: flex; flex-wrap: wrap; font-size: .875rem; gap: .35rem; margin: 0; }
+.guide-world .graded-card-trend img { block-size: 1rem; inline-size: 1rem; }
+.guide-world .graded-card-trend strong { color: var(--ink); }
+.guide-world .graded-prices-note { margin-block: .75rem 0; }
+.guide-world .graded-page .product-section-heading { margin-block-start: 1rem; }
 .guide-world .guide-prices-note { margin-block: 0 .5rem; }
 /* A search's matches in the editions the language filter leaves out. */
 .guide-world .guide-other-editions { margin-block: 0 .5rem; }

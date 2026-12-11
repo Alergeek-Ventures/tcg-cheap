@@ -230,6 +230,19 @@ defmodule TcgCheapWeb.MarkdownController do
     send_markdown(conn, seo, PageMarkdown.card_value(seo, guide))
   end
 
+  def graded_cards(conn, _params) do
+    result = Cards.Graded.graded(conn.assigns.region.market)
+
+    # The same 404 as the page: a region whose shops have no slab has no list.
+    if result.graded == 0 do
+      not_found(conn)
+    else
+      seo = SEO.GradedCards.metadata(result)
+
+      send_markdown(conn, seo, PageMarkdown.graded_cards(seo, result))
+    end
+  end
+
   # A region's article, in the region's language, which the region prefix put
   # in the process; the article's own blocks are the page's (TcgCheapWeb.Article).
   def article(conn, %{"slug" => slug}) do

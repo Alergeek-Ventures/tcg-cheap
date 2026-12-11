@@ -17,6 +17,29 @@ defmodule TcgCheapWeb.ListingComponents do
   def card_variant_label(:special), do: gettext("Wzór specjalny")
 
   @doc """
+  The print and condition an ungraded offer's price is for, as the card pages
+  name them: "Reverse holo · Near Mint"; nil for the plain normal print of an
+  unrecorded or unheard condition.
+  """
+  @spec card_offer_note(map()) :: String.t() | nil
+  def card_offer_note(offer) do
+    print =
+      case Map.get(offer, :variant) do
+        nil -> nil
+        :normal -> nil
+        variant -> card_variant_label(variant)
+      end
+
+    [print, condition_label(Map.get(offer, :condition))]
+    |> Enum.reject(&is_nil/1)
+    |> Enum.join(" · ")
+    |> case do
+      "" -> nil
+      note -> note
+    end
+  end
+
+  @doc """
   Product packaging image from our storage, else a placeholder drawn for its kind.
 
   With a `blur` (the photo's tiny inline preview), the preview shows blurred
