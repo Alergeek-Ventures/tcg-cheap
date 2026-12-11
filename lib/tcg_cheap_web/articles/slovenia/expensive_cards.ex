@@ -157,7 +157,7 @@ defmodule TcgCheapWeb.Articles.Slovenia.ExpensiveCards do
 
   defp graded(region) do
     result = Graded.graded(region.market, limit: 50)
-    %{count: result.graded, shops: result.shop_count}
+    %{count: result.graded}
   end
 
   @impl true

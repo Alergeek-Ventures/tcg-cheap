@@ -179,17 +179,17 @@ defmodule TcgCheapWeb.Articles.Sweden.CardValue do
     ]
   end
 
-  defp break_even(%{gaps: [], graded: 0}) do
+  defp break_even(%{comparison: nil, graded: 0}) do
     "Guiden hittar inte ett enda graderat kort i lager i dag, så den kan inte jämföra ett " <>
       "graderat kort med ett ograderat."
   end
 
-  defp break_even(%{gaps: [], graded: graded}) do
+  defp break_even(%{comparison: nil, graded: graded}) do
     "Guiden hittar #{Format.number(graded)} graderade kort i lager i dag, men inget av dem " <>
       "finns också ograderat, så den kan inte jämföra dem."
   end
 
-  defp break_even(%{gaps: [gap | _]}) do
+  defp break_even(%{comparison: gap}) do
     "Ett kort finns både graderat och ograderat i lager: #{gap.card.name}. Det billigaste " <>
       "ograderade exemplaret begärs för #{Format.price(gap.raw)}, och det billigaste " <>
       "graderade för #{Format.price(gap.graded)} (#{gap.grading} hos #{gap.shop_name}). " <>

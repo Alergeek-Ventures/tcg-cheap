@@ -14,6 +14,19 @@ defmodule TcgCheapWeb.OfferComponents do
   def shop_name(%{shop: shop}), do: Shops.name(shop)
 
   @doc """
+  A card's recorded condition, as the card pages name it: "Near Mint".
+  """
+  @spec condition_label(atom() | nil) :: String.t() | nil
+  def condition_label(:mint), do: "Mint"
+  def condition_label(:near_mint), do: "Near Mint"
+  def condition_label(:excellent), do: "Excellent"
+  def condition_label(:good), do: "Good"
+  def condition_label(:light_played), do: "Light Played"
+  def condition_label(:played), do: "Played"
+  def condition_label(:poor), do: "Poor"
+  def condition_label(_condition), do: nil
+
+  @doc """
   The shop of a compared price (`Shops.compared/1`), saying when the price
   includes delivery from abroad: "Bangerpack, z wysyłką ze Szwecji".
   """

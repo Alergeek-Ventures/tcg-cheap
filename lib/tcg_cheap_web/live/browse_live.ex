@@ -269,6 +269,7 @@ defmodule TcgCheapWeb.BrowseLive do
       filters: filters,
       facets: %{expansions: expansions, editions: [], kinds: []},
       card_bands: Bands.all(market),
+      graded_any: Cards.Graded.any?(market),
       rate_missing?: rate_missing?(filters, market),
       card_matches: 0,
       other_edition_count: 0,
@@ -306,6 +307,7 @@ defmodule TcgCheapWeb.BrowseLive do
     |> assign(:facets, facets)
     |> assign(:form, to_form(%{"q" => filters.query}))
     |> assign(:cards_out_count, 0)
+    |> assign(:graded_any, false)
     |> assign(:rate_missing?, false)
     |> assign(:set_cards, nil)
     |> assign(:set_card_count, nil)

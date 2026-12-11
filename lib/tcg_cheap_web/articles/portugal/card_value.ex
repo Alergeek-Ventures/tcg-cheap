@@ -56,7 +56,7 @@ defmodule TcgCheapWeb.Articles.Portugal.CardValue do
       spread: value.spread,
       graded: graded.graded,
       raw: graded.raw,
-      gap: gap_row(List.first(graded.gaps)),
+      gap: gap_row(graded.comparison),
       cards_path: Paths.page_path(region, :cards)
     }
   end
