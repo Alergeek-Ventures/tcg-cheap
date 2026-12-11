@@ -8,6 +8,7 @@ defmodule TcgCheap.Sealed.Shops.UnitedKingdom do
   alias TcgCheap.Sealed.ShopFeed.{NopCommerce, WooCommerce}
 
   @root_product ~r|\A/[a-z0-9]+(?:-[a-z0-9]+)*/\z|
+  @product ~r|\A/product/[a-z0-9]+(?:-[a-z0-9]+)*/\z|
 
   @shops [
     # It is Unicorn Cards and Games Ltd, in Saltaire
@@ -64,6 +65,33 @@ defmodule TcgCheap.Sealed.Shops.UnitedKingdom do
       max_pages: 3,
       shipping_from: Decimal.new("2.40"),
       free_shipping_from: Decimal.new("120"),
+      pickup_city: nil
+    },
+    # Read from its WooCommerce Store API (checked 2026-12-11). Its collection
+    # box category mixes English, Japanese and Chinese stock, and its other
+    # categories other games, so only its two English Pokémon categories are
+    # read and a title naming another edition is left out. The seller is in
+    # Stewarton; it is an online shop with no collection. Its Store
+    # API keeps sold-out lines out of the catalogue: a request for its
+    # out-of-stock products returns none (checked 2026-12-11), so every line it
+    # lists is buyable. A Pokémon Center edition it spells "Centre" reads as
+    # the plain edition, so those lines are left out by title, as is a CDU (a
+    # display of bundles).
+    # https://visiontcg.co.uk/delivery-information/ (2026-12-11): "Tracked 48
+    # – £10.00", "Tracked 24 – £15.00"; no free delivery threshold is stated.
+    %Shop{
+      key: "visiontcg",
+      name: "Vision TCG",
+      host: "visiontcg.co.uk",
+      source: WooCommerce,
+      category: "20,23",
+      excluded_title_phrases: ["cdu", "centre", "chinese", "japanese", "korean"],
+      product_path: @product,
+      currency: "GBP",
+      country: "GB",
+      max_pages: 3,
+      shipping_from: Decimal.new("10"),
+      free_shipping_from: nil,
       pickup_city: nil
     }
   ]
