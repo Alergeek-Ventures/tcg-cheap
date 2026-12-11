@@ -736,9 +736,10 @@ defmodule TcgCheap.Cards.Guide do
     end
   end
 
-  # The limits are whole units of the currency, so under a few of them the
-  # normal limit can fall below the reference itself: a price no dearer than
-  # Cardmarket is never expensive.
+  # The limits are rounded down to the currency's step (a whole unit, or
+  # 0.10 euro or pound), so under a few of them the normal limit can fall
+  # below the reference itself: a price no dearer than Cardmarket is never
+  # expensive.
   defp reference_verdict(price, reference, bare, market) do
     case PriceGuide.rate(
            price,
