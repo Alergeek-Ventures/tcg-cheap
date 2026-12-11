@@ -1,0 +1,232 @@
+defmodule TcgCheap.Cards.Priciest do
+  @moduledoc """
+  The most expensive single cards a market can buy today: each card once, at
+  the price its card page prints for it, with its shop, language, condition
+  and its Cardmarket trend in the market's currency. The page prices a card
+  at the cheapest in-stock, ungraded offer of its first printing with an
+  offer (normal, then reverse, then special), the compared price of its
+  shops (`TcgCheap.Cards.Guide.compared_query/2`). A graded slab is not the
+  card's price: `TcgCheap.Cards.Graded` lists those.
+
+  `basis` says whose prices the rows are: `:shops` for the market's own
+  shops, `:abroad` for the shops abroad that sell there when it has no singles
+  shop at home (their card pages' item price), and `:cardmarket` when no shop
+  sells singles there or none has a card in stock today, where the list is
+  Cardmarket's trend alone. A caller thus never presents a trend as a shop
+  price.
+  """
+
+  import Ecto.Query
+
+  alias TcgCheap.Cards.{Card, Expensive, Guide, Price, Set}
+  alias TcgCheap.Repo
+  alias TcgCheap.Sealed.{Cache, Market, Shops}
+
+  @limit 25
+  @max_limit 100
+
+  @type row :: %{
+          card: map(),
+          set: map(),
+          shop: String.t() | nil,
+          shop_name: String.t() | nil,
+          offer_url: String.t() | nil,
+          price: Decimal.t() | nil,
+          cardmarket: Decimal.t() | nil,
+          language: String.t() | nil,
+          condition: atom() | nil,
+          variant: atom() | nil,
+          shops: non_neg_integer()
+        }
+
+  @type basis :: :shops | :abroad | :cardmarket
+
+  @type result :: %{
+          basis: basis(),
+          market: String.t(),
+          currency: String.t(),
+          on: Date.t(),
+          priced_on: Date.t() | nil,
+          shop_count: non_neg_integer(),
+          cards: [row()]
+        }
+
+  @doc """
+  The `limit` most expensive cards the market can buy today (at most
+  #{@max_limit}), each with its Cardmarket trend in the market's currency;
+  `basis` says whose price it is (see the module doc). Shared for the cache's
+  lifetime: the ranking is read once per market and cut here, and the read
+  takes the time itself.
+  """
+  @spec market(Market.t(), keyword()) :: result()
+  def market(%Market{} = market, opts \\ []) do
+    limit = opts |> Keyword.get(:limit, @limit) |> max(1) |> min(@max_limit)
+
+    market
+    |> ranking()
+    |> Map.update!(:cards, &Enum.take(&1, limit))
+  end
+
+  defp ranking(%Market{} = market) do
+    Cache.fetch({:priciest_cards, market.code}, fn -> read(market, DateTime.utc_now()) end)
+  end
+
+  defp read(market, now) do
+    today = DateTime.to_date(now)
+    shop_cards = if Shops.singles?(market), do: shop_rows(market, today, @max_limit), else: []
+
+    base = %{
+      market: market.code,
+      currency: market.currency,
+      on: today,
+      priced_on: priced_on()
+    }
+
+    # A market whose shops sell singles but stock none of them today has no
+    # shop price to rank: the list is Cardmarket's trend, and says so.
+    if shop_cards != [] do
+      Map.merge(base, %{
+        basis: shop_basis(market),
+        shop_count: Guide.shop_count(market),
+        cards: shop_cards
+      })
+    else
+      Map.merge(base, %{
+        basis: :cardmarket,
+        shop_count: 0,
+        cards: trend_rows(market, today)
+      })
+    end
+  end
+
+  # Whose prices the rows are: the market's own shops, or, where it has no
+  # singles shop at home, the shops abroad that sell there (their card pages'
+  # item price).
+  defp shop_basis(market),
+    do: if(Shops.own_singles?(market), do: :shops, else: :abroad)
+
+  # Each card's price as its page prints it: the cheapest compared offer of
+  # the first printing it has in stock, normal then reverse then special. One
+  # row per card, dearest first.
+  defp shop_rows(market, today, limit) do
+    winners = market |> card_prices() |> Enum.take(limit)
+    ids = Enum.map(winners, & &1.card_id)
+    offers = market |> offers_for(ids) |> Enum.group_by(& &1.card.id)
+    rate = Market.cardmarket_rate(market, today)
+
+    Enum.flat_map(winners, fn winner ->
+      offers = Map.get(offers, winner.card_id, [])
+
+      case winning_offer(offers, winner.variant) do
+        nil ->
+          []
+
+        offer ->
+          [
+            %{
+              card: offer.card,
+              set: offer.set,
+              shop: offer.shop,
+              shop_name: Shops.name(offer.shop),
+              offer_url: offer.url,
+              price: winner.price,
+              cardmarket: Market.in_market(offer.trend, rate, market),
+              language: offer.language || "en",
+              condition: offer.condition,
+              variant: offer.variant,
+              shops: offers |> Enum.uniq_by(& &1.shop) |> length()
+            }
+          ]
+      end
+    end)
+  end
+
+  # The cheapest compared price of each card's first printing in stock (the
+  # printing its page answers with), dearest first.
+  defp card_prices(market) do
+    from(o in subquery(Guide.compared_query(market, :all_cards)),
+      join: c in Card,
+      on: c.id == o.card_id,
+      join: s in Set,
+      on: s.id == c.tcgdex_set_id,
+      where:
+        o.in_stock and is_nil(o.grading) and s.language == "en" and
+          not is_nil(s.cardmarket_expansion_id),
+      group_by: c.id,
+      select: %{
+        card_id: c.id,
+        normal: filter(min(o.price), o.variant == :normal),
+        reverse: filter(min(o.price), o.variant == :reverse),
+        special: filter(min(o.price), o.variant == :special)
+      }
+    )
+    |> Repo.all()
+    |> Enum.flat_map(fn row ->
+      case Guide.printing(row.normal, row.reverse, row.special) do
+        nil -> []
+        {variant, price} -> [%{card_id: row.card_id, variant: variant, price: price}]
+      end
+    end)
+    |> Enum.sort_by(& &1.price, {:desc, Decimal})
+  end
+
+  defp offers_for(_market, []), do: []
+
+  defp offers_for(market, ids) do
+    from(o in subquery(Guide.compared_query(market, :some_cards)),
+      join: c in Card,
+      on: c.id == o.card_id,
+      join: s in Set,
+      on: s.id == c.tcgdex_set_id,
+      left_join: p in Price,
+      on: p.cardmarket_id == c.cardmarket_id,
+      where:
+        o.in_stock and is_nil(o.grading) and s.language == "en" and
+          c.id in ^ids,
+      select: %{
+        card: c,
+        set: s,
+        price: o.price,
+        shop: o.shop,
+        url: o.url,
+        language: o.language,
+        condition: o.condition,
+        variant: o.variant,
+        trend: p.trend
+      }
+    )
+    |> Repo.all()
+  end
+
+  defp winning_offer(offers, variant) do
+    offers
+    |> Enum.filter(&(&1.variant == variant))
+    |> Enum.min_by(& &1.price, Decimal, fn -> nil end)
+  end
+
+  # Without singles shops, what the market's card list ranks: Cardmarket's
+  # trend, without a shop, as `TcgCheap.Cards.Expensive` reads it.
+  defp trend_rows(market, today) do
+    market
+    |> Expensive.trend_ranking(today, @max_limit)
+    |> Enum.map(fn row ->
+      %{
+        card: row.card,
+        set: row.set,
+        shop: nil,
+        shop_name: nil,
+        offer_url: nil,
+        price: row.price,
+        cardmarket: row.price,
+        language: "en",
+        condition: nil,
+        variant: nil,
+        shops: 0
+      }
+    end)
+  end
+
+  defp priced_on do
+    from(p in Price, select: max(p.priced_on)) |> Repo.one()
+  end
+end

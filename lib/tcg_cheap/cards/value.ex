@@ -1,9 +1,19 @@
 defmodule TcgCheap.Cards.Value do
   @moduledoc """
   What the guide "Jak sprawdzić wartość karty Pokémon" reads: every English
-  card in stock in a Polish shop today at its cheapest offer there, how those
+  card in stock in a market today at its cheapest offer there, how those
   prices spread, and a typical card for each of a few prices. Its page, its
-  markdown version and its link preview read the same `guide/0`.
+  markdown version and its link preview read the same `guide/0`; a caller
+  reads `guide/1` for another market.
+
+  Every card counts once at its cheapest in-stock, ungraded offer in a shop of
+  the market, at the price the market compares
+  (`TcgCheap.Cards.Guide.compared_query/2`). A market with no singles shop of
+  its own has none of its own to read, so there each card counts at the item
+  price of the shops abroad that sell it, as its card pages price it too.
+  Without the rates to put the prices in the market's currency there is no
+  spread: the guide says it does not know rather than chart another country's
+  amounts.
   """
 
   import Ecto.Query
@@ -13,32 +23,118 @@ defmodule TcgCheap.Cards.Value do
 
   alias TcgCheap.Sealed.{Cache, Market, Shops}
 
-  # "Co kupisz za złotówkę, a co za tysiąc?": a card for each price.
+  # "Co kupisz za złotówkę, a co za tysiąc?": a card for each price, in the
+  # market's currency, scaled to its size by `scale/2`.
   @example_prices [1, 10, 100, 1000]
 
   # The chart's price ranges in złoty, each from its edge to the next; the
-  # last has no end.
+  # last has no end. Another market's ranges are these converted at today's
+  # rate and rounded to a decade (`scale/2`).
   @spread_edges [0, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000]
 
-  @doc """
-  The spread (nil without stock) and the examples, shared by every reader
-  for the cache's lifetime: the stock is a scan of every current offer.
-  """
-  def guide, do: Cache.fetch(:card_value, &read/0)
+  @type spread :: %{
+          on: Date.t(),
+          count: non_neg_integer(),
+          median: Decimal.t(),
+          ninetieth: Decimal.t(),
+          max: Decimal.t(),
+          over: non_neg_integer(),
+          over_count: non_neg_integer(),
+          bins: [%{from: integer(), to: integer() | nil, count: non_neg_integer()}]
+        }
 
-  defp read do
-    stock = polish_stock()
-    %{spread: spread(stock), examples: examples(stock, @example_prices)}
+  @type example :: %{price: integer(), row: map()}
+
+  @type basis :: :shops | :abroad
+
+  @type guide :: %{
+          market: String.t(),
+          currency: String.t(),
+          basis: basis(),
+          scale: pos_integer() | nil,
+          spread: spread() | nil,
+          examples: [example()]
+        }
+
+  @doc "The guide's figures for Poland, as its page reads them."
+  @spec guide() :: guide()
+  def guide, do: guide(Market.poland())
+
+  @doc """
+  The spread (nil without stock or without the rates to scale it) and the
+  examples for the market, in its currency. Every English card in stock in the
+  market counts once at its cheapest ungraded offer there (see the module doc);
+  `basis` says which shops those prices are: `:shops`, the market's own
+  singles shops, or `:abroad`, the shops abroad that sell there when it has
+  none at home. The prices' spread is charted in ranges scaled to the currency
+  (`scale/2`), and a few typical cards stand for a few prices. Shared by every
+  reader for the cache's lifetime: the stock is a scan of every current offer,
+  and the read takes the time itself.
+  """
+  @spec guide(Market.t()) :: guide()
+  def guide(%Market{} = market) do
+    Cache.fetch({:card_value, market.code}, fn -> read(market, DateTime.utc_now()) end)
   end
 
-  # Every English card in stock in a Polish shop, once, at its cheapest
-  # ungraded offer there, with its Cardmarket price in złoty when it has one.
-  # Shops abroad are left out: their prices include delivery.
-  defp polish_stock do
-    polish = for %{key: key, country: "PL"} <- Shops.all(), do: key
-    rate = Market.eur_pln(Date.utc_today())
+  defp read(market, now) do
+    today = DateTime.to_date(now)
+    base = %{market: market.code, currency: market.currency, basis: basis(market)}
 
-    from(o in Guide.current_query(),
+    case scale(market, today) do
+      nil ->
+        Map.merge(base, %{scale: nil, spread: nil, examples: []})
+
+      scale ->
+        stock = stock(market, today)
+
+        Map.merge(base, %{
+          scale: scale,
+          spread: spread(stock, today, scale),
+          examples: examples(stock, Enum.map(@example_prices, &(&1 * scale)), market, now)
+        })
+    end
+  end
+
+  # The shops the cards are priced from, which their card pages price them at
+  # (`TcgCheap.Cards.Guide.compared_query/2`): the market's own singles shops
+  # when it has one, else the shops abroad that sell there, at their item
+  # price (see `TcgCheap.Sealed.Shops.own_singles?/1`).
+  defp basis(market) do
+    if Shops.own_singles?(market), do: :shops, else: :abroad
+  end
+
+  # How many units of the market's currency one złoty is worth, rounded to a
+  # decade (at least 1): a forint market charts its cards in hundreds of
+  # forints, a koruna market in tens of korunas, as the Polish chart does in
+  # złoty. Nil without the rates to know: a chart in złoty-sized ranges would
+  # be wrong, so the guide shows none.
+  defp scale(%Market{code: "pl"}, _today), do: 1
+
+  defp scale(market, today) do
+    with %{rate: local} <- Market.cardmarket_rate(market, today),
+         %{rate: pln} <- Market.eur_pln(today) do
+      case local |> Decimal.div(pln) |> Decimal.to_float() do
+        factor when factor > 0 ->
+          factor |> :math.log10() |> round() |> then(&:math.pow(10, &1)) |> round() |> max(1)
+
+        _not_positive ->
+          nil
+      end
+    else
+      _unknown -> nil
+    end
+  end
+
+  # Every English card in stock in a shop of the market, once, at its cheapest
+  # in-stock ungraded offer there at the price the market compares
+  # (`Guide.compared_query/2`), with its Cardmarket price in the market's
+  # currency when it has one. Poland reads its own shops, as it always has; a
+  # market with no singles shop at home has none to read, so there the shops
+  # abroad that sell it count, at the item price their card pages print.
+  defp stock(market, today) do
+    rate = Market.cardmarket_rate(market, today)
+
+    from(o in subquery(Guide.compared_query(market, :all_cards)),
       join: c in Card,
       on: c.id == o.card_id,
       join: s in Set,
@@ -46,29 +142,45 @@ defmodule TcgCheap.Cards.Value do
       left_join: p in Price,
       on: p.cardmarket_id == c.cardmarket_id,
       where:
-        o.in_stock and is_nil(o.grading) and o.shop in ^polish and s.language == "en" and
+        o.in_stock and is_nil(o.grading) and s.language == "en" and
           not is_nil(s.cardmarket_expansion_id),
       group_by: c.tcgdex_id,
       select: {c.tcgdex_id, min(o.price), max(p.trend)}
     )
+    |> at_home(market)
     |> Repo.all()
     |> Enum.map(fn {tcgdex_id, price, trend} ->
-      %{tcgdex_id: tcgdex_id, price: price, cardmarket: Market.to_pln(trend, rate)}
+      %{tcgdex_id: tcgdex_id, price: price, cardmarket: Market.in_market(trend, rate, market)}
     end)
   end
 
-  # Half cost the median or less, nine in ten the ninetieth percentile or
-  # less; how many cost over 100 zł and how many fall in each price range.
-  defp spread([]), do: nil
+  # The shops whose prices a card is read at: the market's own singles shops
+  # where it has one, else the shops abroad that sell there (the compared
+  # query's item price), which its card pages price it at too.
+  defp at_home(query, market) do
+    if Shops.own_singles?(market) do
+      home = Enum.filter(Shops.keys(), &Market.domestic?(&1, market))
+      where(query, [o], o.shop in ^home)
+    else
+      query
+    end
+  end
 
-  defp spread(stock) do
+  # Half cost the median or less, nine in ten the ninetieth percentile or
+  # less; `over` is 100 złoty in the market's currency (scaled by `scale`) and
+  # `over_count` how many cards cost more, then how many fall in each range.
+  defp spread([], _today, _scale), do: nil
+
+  defp spread(stock, today, scale) do
     prices = stock |> Enum.map(& &1.price) |> Enum.sort(Decimal)
     count = length(prices)
     at = fn share -> Enum.at(prices, min(count - 1, floor(count * share))) end
-    ends = tl(@spread_edges) ++ [nil]
+    edges = Enum.map(@spread_edges, &(&1 * scale))
+    ends = tl(edges) ++ [nil]
+    over = 100 * scale
 
     bins =
-      for {from, to} <- Enum.zip(@spread_edges, ends) do
+      for {from, to} <- Enum.zip(edges, ends) do
         in_range =
           Enum.count(prices, fn price ->
             not Decimal.lt?(price, from) and (is_nil(to) or Decimal.lt?(price, to))
@@ -78,32 +190,36 @@ defmodule TcgCheap.Cards.Value do
       end
 
     %{
-      on: Date.utc_today(),
+      on: today,
       count: count,
       median: at.(0.5),
       ninetieth: at.(0.9),
       max: List.last(prices),
-      over_100: Enum.count(prices, &Decimal.gt?(&1, 100)),
+      over: over,
+      over_count: Enum.count(prices, &Decimal.gt?(&1, over)),
       bins: bins
     }
   end
 
-  # A card for about each of `prices` (złoty), with a picture. Of the cards a
-  # Polish shop sells within 15% of the price, the one priced most like on
-  # Cardmarket, so the example is a typical card rather than an odd offer;
-  # without any, the nearest. Offers far from their Cardmarket price are
-  # never examples, and a price with no card is left out.
-  defp examples(stock, prices) do
+  # A card for about each of `prices` (in the market's currency), with a
+  # picture. Of the cards a shop of the market sells within 15% of the price,
+  # the one priced most like on Cardmarket, so the example is a typical card
+  # rather than an odd offer; without any, the nearest. Offers far from their
+  # Cardmarket price are never examples, and a price with no card is left out.
+  # The example's tile shows a shop's offer (`TcgCheap.Cards.Expensive.cards/3`),
+  # which is the market's own shops: a market that has no singles shop at home
+  # gets the spread without examples, never another country's offers.
+  defp examples(stock, prices, market, now) do
     candidates = Enum.filter(stock, &comparable?/1)
     nearest = for target <- prices, do: {target, typical(candidates, target)}
 
-    # The article's presented rows: the card's link, picture and cheapest
-    # Polish offer of its normal print.
+    # The presented rows: the card's link, picture and cheapest offer of its
+    # normal print in the market's shops.
     rows =
       nearest
       |> Enum.flat_map(fn {_target, near} -> Enum.map(near, & &1.tcgdex_id) end)
       |> Enum.uniq()
-      |> Expensive.cards()
+      |> Expensive.cards(market, now)
       |> Map.new(&{&1.card.tcgdex_id, &1})
 
     {examples, _used} = Enum.flat_map_reduce(nearest, MapSet.new(), &pick(&1, &2, rows))

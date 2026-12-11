@@ -201,10 +201,10 @@ defmodule TcgCheapWeb.CardValueLive do
                   ninetieth: Format.whole_price_ceiling(@spread.ninetieth)
                 )
                 |> glue_short_words()}
-                {if(@spread.over_100 > 0,
+                {if(@spread.over_count > 0,
                   do:
                     gettext("Ponad 100 zł kosztuje tylko 1 karta na %{count}.",
-                      count: round(@spread.count / @spread.over_100)
+                      count: round(@spread.count / @spread.over_count)
                     )
                 )}
               </p>

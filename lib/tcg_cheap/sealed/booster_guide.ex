@@ -7,16 +7,23 @@ defmodule TcgCheap.Sealed.BoosterGuide do
   the newest set's products in stock (`latest`) and every recent set's
   products in stock by type (`by_type`, newest set first).
 
-  A product's `price` is its typical shop price (the median of each shop's
-  lowest item price, delivery not counted) when enough shops have it, else
-  its cheapest (`few_shops?`). Its
-  boosters bought one by one (`loose`) cost as many of its set's single
+  A row names both of its prices. `cheapest` is the one the product page
+  prints (`TcgCheap.Sealed.PriceGuide.verdict/4`'s `cheapest`); `typical` is
+  the median of each shop's lowest item price, delivery not counted, when at
+  least `TcgCheap.Sealed.PriceGuide.min_shops/0` shops have the product, else
+  Cardmarket's reference. Each has its `cheapest_per_pack` and
+  `typical_per_pack`. `price` and `per_pack` keep the figure the page has
+  always shown: the typical price when enough shops have the product, else
+  the cheapest (`few_shops?`).
+
+  Its boosters bought one by one (`loose`) cost as many of its set's single
   boosters at the same kind of price (`single`: typical against typical,
   cheapest against cheapest); `extra` is what the rest of the box costs on
   top, negative when the box is cheaper than its boosters. The cards it
-  holds beside them (`cards`) carry their Cardmarket trend in złoty when we
-  know their Cardmarket product. A set's Booster Box is its box of 36
-  boosters (`booster_box/1`), never an 18-booster half box or a case.
+  holds beside them (`cards`) carry their Cardmarket trend in the market's
+  currency when we know their Cardmarket product. A set's Booster Box is its
+  box of 36 boosters (`booster_box/1`), never an 18-booster half box or a
+  case.
   """
 
   import Ecto.Query
@@ -41,7 +48,23 @@ defmodule TcgCheap.Sealed.BoosterGuide do
   # Sets on the booster price page: about a year of releases.
   @booster_sets 12
 
-  def guide, do: Cache.fetch(:booster_guide, &read/0)
+  # A set's Booster Box holds 36 boosters; an 18-booster half box, a case or a
+  # display of bundles is another product, whatever a shop calls it.
+  @booster_box_boosters 36
+
+  @doc "The booster price guide for Poland, as its page reads it."
+  def guide, do: guide(Market.poland())
+
+  @doc """
+  The booster price guide for the market, in its currency: the same facts as
+  `guide/0` for Poland, read from the shops and prices of that market. Shared
+  for the cache's lifetime; the read takes the time itself, so a cache re-run
+  after a fetch prices at the new rate and stock.
+  """
+  @spec guide(Market.t()) :: map()
+  def guide(%Market{} = market) do
+    Cache.fetch({:booster_guide, market.code}, fn -> read(market, DateTime.utc_now()) end)
+  end
 
   @doc """
   The booster price page: each English single booster a shop of the market has in
@@ -78,14 +101,18 @@ defmodule TcgCheap.Sealed.BoosterGuide do
     %{
       boosters: boosters,
       cheapest: Enum.min_by(boosters, & &1.verdict.cheapest.price, Decimal, fn -> nil end),
-      retail_deals: Sealed.list_current_retail_deals!(today),
+      retail_deals: retail_deals(market, today),
       today: today
     }
   end
 
-  defp read do
-    now = DateTime.utc_now()
-    page = prices(now)
+  # Retail chains' deals are recorded for Poland only (its shops file holds
+  # them); another market has none to show.
+  defp retail_deals(%Market{code: "pl"}, today), do: Sealed.list_current_retail_deals!(today)
+  defp retail_deals(%Market{}, _today), do: []
+
+  defp read(market, now) do
+    page = prices(now, market)
     names = Enum.map(page.boosters, & &1.product.set_name)
     order = names |> Enum.with_index() |> Map.new()
 
@@ -95,35 +122,42 @@ defmodule TcgCheap.Sealed.BoosterGuide do
         &{&1.product.set_name, %{typical: price(&1.verdict), cheapest: &1.verdict.cheapest.price}}
       )
 
-    rate = Market.eur_pln(page.today)
+    rate = Market.cardmarket_rate(market, page.today)
 
     products =
       names
-      |> set_products(now)
+      |> set_products(now, market)
       |> Enum.filter(&(&1.verdict.cheapest && not &1.preorder?))
       |> Enum.map(&priced(&1, single))
-      |> with_card_values(rate)
-      |> Enum.sort_by(&{order[&1.product.set_name], Decimal.to_float(&1.price)})
+      |> with_card_values(rate, market)
+      |> Enum.sort_by(& &1.price, Decimal)
+      |> Enum.sort_by(&order[&1.product.set_name])
 
     by_set = Enum.group_by(products, & &1.product.set_name)
     latest = List.first(names)
 
     Map.merge(page, %{
+      market: market.code,
+      currency: market.currency,
       sets: sets(page.boosters, by_set),
       latest: latest && %{set: latest, products: Map.get(by_set, latest, [])},
       by_type: Enum.group_by(products, & &1.type)
     })
   end
 
-  defp set_products([], _now), do: []
+  defp set_products([], _now, _market), do: []
 
-  defp set_products(names, now) do
+  defp set_products(names, now, %Market{} = market) do
     [
-      query: [filter: [available: true, edition: :en, set_name: [in: names], kind: [in: @kinds]]],
+      query: [
+        filter:
+          Stock.in_stock_filter(market, now) ++
+            [edition: :en, set_name: [in: names], kind: [in: @kinds]]
+      ],
       load: [:stored_photo_small_url, :stored_photo_card_url, :photo_placeholder]
     ]
     |> Sealed.list_products!()
-    |> Summary.list(now)
+    |> Summary.list(now, market)
   end
 
   @doc """
@@ -152,10 +186,6 @@ defmodule TcgCheap.Sealed.BoosterGuide do
   def type(%{kind: :tin, name: name}), do: if(name =~ "Mini Tin", do: :mini_tin, else: :tin)
   def type(%{kind: kind}), do: kind
 
-  # A set's Booster Box holds 36 boosters; an 18-booster half box, a case or a
-  # display of bundles is another product, whatever a shop calls it.
-  @booster_box_boosters 36
-
   @doc """
   The Booster Boxes among `products` that hold a whole box's boosters
   (`boosters` from their contents): never a half box, a case or a display of
@@ -182,6 +212,9 @@ defmodule TcgCheap.Sealed.BoosterGuide do
 
   defp priced(%{product: product, verdict: verdict} = summary, single) do
     price = price(verdict)
+    cheapest = verdict.cheapest.price
+    typical = verdict.typical
+    packs = pack_count(product)
     few_shops? = verdict.typical_source != :shops
     {boosters, own_set?} = boosters(product)
 
@@ -198,6 +231,11 @@ defmodule TcgCheap.Sealed.BoosterGuide do
     Map.merge(summary, %{
       type: type(product),
       price: price,
+      per_pack: per_pack(price, packs),
+      cheapest: cheapest,
+      cheapest_per_pack: per_pack(cheapest, packs),
+      typical: typical,
+      typical_per_pack: per_pack(typical, packs),
       few_shops?: few_shops?,
       boosters: boosters,
       single: set_booster,
@@ -206,6 +244,24 @@ defmodule TcgCheap.Sealed.BoosterGuide do
       items: items(product)
     })
   end
+
+  defp per_pack(%Decimal{} = price, boosters) when is_integer(boosters) and boosters > 0,
+    do: price |> Decimal.div(boosters) |> Decimal.round(2)
+
+  defp per_pack(_price, _boosters), do: nil
+
+  @doc """
+  How many boosters a product holds: from its contents or else its name
+  ("3-Pack Blister"). Nil where neither records it (a tin, a collection, a
+  box the catalogue has no contents for), so the guide does not invent a
+  count that varies by product.
+  """
+  @spec pack_count(%{
+          required(:kind) => atom(),
+          required(:name) => String.t(),
+          optional(atom()) => term()
+        }) :: non_neg_integer() | nil
+  def pack_count(%{kind: _kind, name: _name} = product), do: product |> boosters() |> elem(0)
 
   # How many boosters a box holds, and whether they are all its own set's:
   # from its contents, else from its name ("3-Pack Blister").
@@ -232,8 +288,8 @@ defmodule TcgCheap.Sealed.BoosterGuide do
   defp items(_product), do: []
 
   # Each card a box holds beside its boosters, with its Cardmarket trend in
-  # złoty when known (nil otherwise).
-  defp with_card_values(boxes, rate) do
+  # the market's currency when known (nil otherwise).
+  defp with_card_values(boxes, rate, %Market{} = market) do
     ids =
       for box <- boxes,
           item <- box.items,
@@ -251,7 +307,10 @@ defmodule TcgCheap.Sealed.BoosterGuide do
     Enum.map(boxes, fn box ->
       cards =
         for item <- box.items, item.type in @card_types do
-          %{item: item, value: Market.to_pln(Map.get(trends, item.cardmarket_id), rate)}
+          %{
+            item: item,
+            value: Market.in_market(Map.get(trends, item.cardmarket_id), rate, market)
+          }
         end
 
       Map.put(box, :cards, cards)
