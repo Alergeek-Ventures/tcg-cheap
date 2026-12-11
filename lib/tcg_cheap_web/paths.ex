@@ -19,6 +19,7 @@ defmodule TcgCheapWeb.Paths do
 
   use TcgCheapWeb, :verified_routes
 
+  alias TcgCheap.Cards.Bands
   alias TcgCheapWeb.Region
 
   @type page ::
@@ -170,6 +171,27 @@ defmodule TcgCheapWeb.Paths do
 
   @spec cards(Enumerable.t()) :: String.t()
   def cards(params), do: with_query(cards(), params)
+
+  @doc """
+  The card list from the cheapest card first (`:asc`) or the dearest
+  (`:desc`), by the Cardmarket trend each row shows.
+  """
+  @spec cards_sorted(:asc | :desc) :: String.t()
+  def cards_sorted(direction) when direction in [:asc, :desc],
+    do: cards(sort: Atom.to_string(direction))
+
+  @doc """
+  The card list of one of the market's price bands
+  (`TcgCheap.Cards.Bands.all/1`): the first band holds the cheapest cards,
+  and an index past the last band gives the whole list.
+  """
+  @spec cards_in_band(non_neg_integer()) :: String.t()
+  def cards_in_band(index) when is_integer(index) and index >= 0 do
+    case Enum.at(Bands.all(Region.current().market), index) do
+      {_from, _to} = band -> cards(cena: Bands.value(band))
+      nil -> cards()
+    end
+  end
 
   @doc "The card scanner, a tool page, nil where the region has none."
   @spec scanner() :: String.t() | nil

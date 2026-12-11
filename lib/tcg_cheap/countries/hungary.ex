@@ -25,6 +25,7 @@ defmodule TcgCheap.Countries.Hungary do
       currency: "HUF",
       currency_symbol: "Ft",
       decimals: 0,
+      bands: [0, 100, 200, 500, 1000, 2000, 5000, 10_000, 20_000, 50_000],
       language: "hu",
       hreflang: "hu-HU",
       popular_languages: [],

@@ -38,13 +38,14 @@ defmodule TcgCheap.Sealed.Market do
     :cardmarket_letter_tiers,
     :cardmarket_shipping_eur
   ]
-  defstruct @enforce_keys
+  defstruct @enforce_keys ++ [bands: []]
 
   @type t :: %__MODULE__{
           code: String.t(),
           country: String.t(),
           currency: String.t(),
           decimals: non_neg_integer(),
+          bands: [Decimal.t()],
           cardmarket_letter_tiers: [TcgCheap.Cards.Reference.tier()],
           cardmarket_shipping_eur: Decimal.t()
         }
@@ -59,6 +60,7 @@ defmodule TcgCheap.Sealed.Market do
       country: region.country,
       currency: region.currency,
       decimals: region.decimals,
+      bands: region |> Map.get(:bands, []) |> Enum.map(&Decimal.new/1),
       cardmarket_letter_tiers: region.cardmarket_letter_tiers,
       cardmarket_shipping_eur: region.cardmarket_shipping_eur
     }

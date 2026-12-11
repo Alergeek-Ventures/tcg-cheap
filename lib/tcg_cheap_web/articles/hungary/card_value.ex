@@ -308,13 +308,13 @@ defmodule TcgCheapWeb.Articles.Hungary.CardValue do
 
   defp under_200(bins) do
     bins
-    |> Enum.filter(&(&1.to && &1.to <= 200))
+    |> Enum.filter(&(&1.to && Decimal.lte?(&1.to, 200)))
     |> Enum.map(& &1.count)
     |> Enum.sum()
   end
 
   defp price_rows(bins) do
-    {head, tail} = Enum.split_while(bins, &(&1.from < 5000))
+    {head, tail} = Enum.split_while(bins, &Decimal.lt?(&1.from, 5000))
 
     rows =
       Enum.map(head, fn bin ->
@@ -326,8 +326,8 @@ defmodule TcgCheapWeb.Articles.Hungary.CardValue do
     rows ++ [[Format.whole_price(5000) <> "-tól", Format.number(tail_count)]]
   end
 
-  defp range_label(%{from: from, to: nil}), do: Format.whole_price(from) <> " felett"
-  defp range_label(%{from: from, to: to}), do: Format.whole_price_range(from, to)
+  defp range_label(%{from: from, to: nil}), do: Format.band_price(from) <> " felett"
+  defp range_label(%{from: from, to: to}), do: Format.band_range(from, to)
 
   defp facts_note(data) do
     "A Cardmarket-, KaijuBolt- és PSA-adatok ellenőrzése: " <>

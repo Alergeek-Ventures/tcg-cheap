@@ -585,14 +585,18 @@ defmodule TcgCheapWeb.CardValueLive do
     """
   end
 
-  defp range_label(%{from: 0, to: to}),
-    do: gettext("poniżej %{price}", price: Format.whole_price(to))
+  defp range_label(%{from: from, to: to}) do
+    cond do
+      Decimal.eq?(from, 0) ->
+        gettext("poniżej %{price}", price: Format.band_price(to))
 
-  defp range_label(%{from: from, to: nil}),
-    do: gettext("od %{price}", price: Format.whole_price(from))
+      is_nil(to) ->
+        gettext("od %{price}", price: Format.band_price(from))
 
-  defp range_label(%{from: from, to: to}),
-    do: gettext("od %{from} do %{to}", from: Format.range_start(from), to: Format.whole_price(to))
+      true ->
+        gettext("od %{from} do %{to}", from: Format.band_start(from), to: Format.band_price(to))
+    end
+  end
 
   defp percent(0, _total), do: "0%"
 

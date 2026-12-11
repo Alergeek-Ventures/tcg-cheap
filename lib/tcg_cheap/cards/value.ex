@@ -20,7 +20,7 @@ defmodule TcgCheap.Cards.Value do
 
   import Ecto.Query
 
-  alias TcgCheap.Cards.{Card, Expensive, Guide, Price, Set}
+  alias TcgCheap.Cards.{Bands, Card, Expensive, Guide, Price, Set}
   alias TcgCheap.Repo
 
   alias TcgCheap.Sealed.{Cache, Market, Shops}
@@ -29,10 +29,12 @@ defmodule TcgCheap.Cards.Value do
   # market's currency, scaled to its size by `scale/2`.
   @example_prices [1, 10, 100, 1000]
 
-  # The chart's price ranges in złoty, each from its edge to the next; the
-  # last has no end. Another market's ranges are these converted at today's
-  # rate and rounded to a decade (`scale/2`).
-  @spread_edges [0, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000]
+  @typedoc """
+  A band's edge as the guide reads it: a whole amount of the market's currency
+  where the region's band names one, or a `Decimal` where the band starts
+  below a unit ("0.25 €").
+  """
+  @type edge :: integer() | Decimal.t()
 
   @type spread :: %{
           on: Date.t(),
@@ -42,7 +44,7 @@ defmodule TcgCheap.Cards.Value do
           max: Decimal.t(),
           over: non_neg_integer(),
           over_count: non_neg_integer(),
-          bins: [%{from: integer(), to: integer() | nil, count: non_neg_integer()}]
+          bins: [%{from: edge(), to: edge() | nil, count: non_neg_integer()}]
         }
 
   @type example :: %{price: integer(), row: map()}
@@ -95,7 +97,7 @@ defmodule TcgCheap.Cards.Value do
 
         Map.merge(base, %{
           scale: scale,
-          spread: spread(stock, today, scale),
+          spread: spread(stock, today, market, scale),
           examples: examples(stock, Enum.map(@example_prices, &(&1 * scale)), market, now)
         })
     end
@@ -180,14 +182,23 @@ defmodule TcgCheap.Cards.Value do
 
   # Half cost the median or less, nine in ten the ninetieth percentile or
   # less; `over` is 100 złoty in the market's currency (scaled by `scale`) and
-  # `over_count` how many cards cost more, then how many fall in each range.
-  defp spread([], _today, _scale), do: nil
+  # `over_count` how many cards cost more, then how many fall in each of the
+  # currency's bands (`TcgCheap.Cards.Bands`), each edge a whole amount or,
+  # below a unit, a `Decimal`. A market with no bands has no spread.
+  defp spread([], _today, _market, _scale), do: nil
 
-  defp spread(stock, today, scale) do
+  defp spread(stock, today, market, scale) do
+    case Bands.edges(market) do
+      [] -> nil
+      band_edges -> counted_spread(stock, today, band_edges, scale)
+    end
+  end
+
+  defp counted_spread(stock, today, band_edges, scale) do
     prices = stock |> Enum.map(& &1.price) |> Enum.sort(Decimal)
     count = length(prices)
     at = fn share -> Enum.at(prices, min(count - 1, floor(count * share))) end
-    edges = Enum.map(@spread_edges, &(&1 * scale))
+    edges = Enum.map(band_edges, &edge/1)
     ends = tl(edges) ++ [nil]
     over = 100 * scale
 
@@ -212,6 +223,9 @@ defmodule TcgCheap.Cards.Value do
       bins: bins
     }
   end
+
+  defp edge(%Decimal{} = value),
+    do: if(Decimal.integer?(value), do: Decimal.to_integer(value), else: value)
 
   # A card for about each of `prices` (in the market's currency), with a
   # picture. Of the cards a shop of the market sells within 15% of the price,

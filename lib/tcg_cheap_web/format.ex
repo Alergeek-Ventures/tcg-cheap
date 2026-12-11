@@ -161,6 +161,38 @@ defmodule TcgCheapWeb.Format do
   def range_start(value) when is_integer(value),
     do: if(language().currency_first?(), do: whole_price(value), else: number(value))
 
+  @doc """
+  A price band's edge: whole units, or a fraction where the edge is below one
+  ("1 zł", "0,25 €", "1 000 zł").
+  """
+  @spec band_price(Decimal.t() | integer()) :: String.t()
+  def band_price(value) when is_integer(value), do: whole_price(value)
+
+  def band_price(%Decimal{} = value),
+    do: if(Decimal.integer?(value), do: whole_price(value), else: price(value))
+
+  @doc ~S'A price band: "0–1 zł", "0,25 €–0,50 €".'
+  @spec band_range(Decimal.t() | integer(), Decimal.t() | integer()) :: String.t()
+  def band_range(from, to) when is_integer(from) and is_integer(to),
+    do: whole_price_range(from, to)
+
+  def band_range(from, to) do
+    if Decimal.integer?(from) and Decimal.integer?(to),
+      do: whole_price_range(Decimal.to_integer(from), Decimal.to_integer(to)),
+      else: band_price(from) <> "–" <> band_price(to)
+  end
+
+  @doc """
+  A band range's lower bound beside its upper: bare where the currency follows
+  ("od 10 do 20 zł"), priced where it leads or the edge has a fraction.
+  """
+  @spec band_start(Decimal.t() | integer()) :: String.t()
+  def band_start(value) when is_integer(value), do: range_start(value)
+
+  def band_start(%Decimal{} = value),
+    do:
+      if(Decimal.integer?(value), do: range_start(Decimal.to_integer(value)), else: price(value))
+
   @doc ~S'A verdict limit or reference: whole currency units, or decimals for a market with a fractional step.'
   @spec limit_price(integer() | Decimal.t()) :: String.t()
   def limit_price(value) do
