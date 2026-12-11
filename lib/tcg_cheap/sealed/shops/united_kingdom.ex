@@ -167,6 +167,36 @@ defmodule TcgCheap.Sealed.Shops.UnitedKingdom do
       shipping_from: nil,
       free_shipping_from: Decimal.new("100"),
       pickup_city: "Waterlooville"
+    },
+    # Read from its WooCommerce Store API (checked 2026-12-11). It is Elite 4
+    # Collectables Limited, in Royston
+    # (https://elite4collectables.com/terms-and-conditions/). Its sealed
+    # categories hold Pokémon only, other games having their own, so they are
+    # read whole.
+    # https://elite4collectables.com/terms-and-conditions/ (2026-12-11) §9
+    # gives no rate, no free threshold and no collection: the cheapest delivery
+    # stays unknown.
+    %Shop{
+      key: "elite4collectables",
+      name: "Elite 4 Collectables",
+      host: "elite4collectables.com",
+      source: WooCommerce,
+      category: "37,38,39,45,46",
+      sealed_categories: [
+        "booster-boxes-packs",
+        "elite-trainer-boxes",
+        "collection-box",
+        "ultra-premium-collection",
+        "sealed-case"
+      ],
+      excluded_title_phrases: ["chinese", "japanese", "korean"],
+      product_path: @product,
+      currency: "GBP",
+      country: "GB",
+      max_pages: 2,
+      shipping_from: nil,
+      free_shipping_from: nil,
+      pickup_city: nil
     }
   ]
 
