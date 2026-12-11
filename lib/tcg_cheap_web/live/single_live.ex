@@ -8,10 +8,12 @@ defmodule TcgCheapWeb.SingleLive do
   use Gettext, backend: TcgCheapWeb.Gettext
   import TcgCheapWeb.ListingComponents
   import TcgCheapWeb.OfferComponents
+  import TcgCheapWeb.PriceChart
   import TcgCheapWeb.SiteComponents
   import TcgCheapWeb.VerdictComponents
 
   alias TcgCheap.Cards
+  alias TcgCheap.Cards.History
   alias TcgCheap.Sealed.{Market, Matcher, SetPage}
 
   alias TcgCheapWeb.{
@@ -39,7 +41,7 @@ defmodule TcgCheapWeb.SingleLive do
         page = Cards.Guide.page(card, name, Paths.localize(path), market)
         seo = SEO.Single.metadata(page)
         groups = Enum.group_by(page.offers, &group/1)
-        primary = Enum.find(page.answers, & &1.cheapest) || hd(page.answers)
+        primary = Cards.Guide.primary(page)
 
         # The euro's rate in the region's currency, behind its Cardmarket
         # prices and their rate note.
@@ -74,6 +76,7 @@ defmodule TcgCheapWeb.SingleLive do
                do: [],
                else: Cards.Guide.in_stock_versions(card, market)
              ),
+           history: History.of(card.cardmarket_id, primary.variant, euro_rate, market),
            seo: seo,
            page_title: seo.page_title,
            counts: Map.new(groups, fn {k, v} -> {k, length(v)} end)
@@ -222,6 +225,17 @@ defmodule TcgCheapWeb.SingleLive do
       offer.grading
     ]
     |> Enum.reject(&is_nil/1)
+  end
+
+  defp history_series(history) do
+    [
+      %{
+        key: "cardmarket",
+        label: gettext("Trend Cardmarket"),
+        class: "cardmarket",
+        points: history.points
+      }
+    ]
   end
 
   @impl true
@@ -506,6 +520,73 @@ defmodule TcgCheapWeb.SingleLive do
               </ul>
             </.offers_disclosure>
             <.offer_disclaimer id="single-disclaimer" />
+          </section>
+          <section
+            id="single-history"
+            class="product-section"
+            aria-labelledby="single-history-title"
+          >
+            <div class="product-section-heading">
+              <h2 id="single-history-title">{gettext("Historia ceny Cardmarket")}</h2>
+              <p>
+                {gettext(
+                  "trend na Cardmarket, bez dostawy · wersja: %{print} · wszystkie języki i stany kart",
+                  print: card_variant_label(@primary.variant)
+                )}
+              </p>
+            </div>
+            <p :if={@euro_rate == nil} id="single-history-rate" class="guide-note">
+              {gettext(
+                "Nie mamy teraz kursu NBP, więc nie przeliczymy historii tej karty na walutę tego kraju."
+              )}
+            </p>
+            <p
+              :if={@euro_rate != nil && @history.points == []}
+              id="single-history-empty"
+              class="guide-note"
+            >
+              {gettext("Nie mamy jeszcze zapisanej historii ceny tej karty.")}
+            </p>
+            <p
+              :if={
+                @euro_rate != nil && @history.points != [] &&
+                  length(@history.points) < min_days()
+              }
+              id="single-history-start"
+              class="guide-note"
+            >
+              {gettext(
+                "Mamy ceny z %{days} (od %{date}). Wykres pokażemy, gdy będzie ich co najmniej %{minimum}.",
+                days: Format.days(length(@history.points)),
+                date: Format.date(@history.first),
+                minimum: min_days()
+              )}
+            </p>
+            <div
+              :if={@euro_rate != nil && length(@history.points) >= min_days()}
+              id="single-history-chart"
+            >
+              <.price_chart
+                id="single-history-price-chart"
+                series={history_series(@history)}
+                from={@history.first}
+                to={@history.last}
+                scale={:magnitude}
+              />
+              <p id="single-history-range" class="guide-note">
+                {gettext(
+                  "Ceny z %{days} (od %{first} do %{last}): najniżej %{low}, najwyżej %{high}.",
+                  days: Format.days(length(@history.points)),
+                  first: Format.date(@history.first),
+                  last: Format.date(@history.last),
+                  low: Format.limit_price(@history.low),
+                  high: Format.limit_price(@history.high)
+                )}
+              </p>
+            </div>
+            <p :if={@history.points != [] && !euro_region?()} class="guide-note">
+              {euro_rate_note(@euro_rate)}
+            </p>
           </section>
           <section
             :if={@versions != []}

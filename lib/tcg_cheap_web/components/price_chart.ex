@@ -1,18 +1,23 @@
 defmodule TcgCheapWeb.PriceChart do
-  @moduledoc "The server-rendered chart of a product's daily prices."
+  @moduledoc "The server-rendered chart of a product's or a card's daily prices."
 
   use TcgCheapWeb, :html
 
   use Gettext, backend: TcgCheapWeb.Gettext
 
-  alias TcgCheapWeb.Format
+  alias TcgCheapWeb.{Format, Region}
 
   # Fewer days than this would draw a line or two at the edge of an empty frame.
   @min_chart_days 7
 
+  @doc "The days a chart needs before it draws a line."
+  @spec min_days() :: pos_integer()
+  def min_days, do: @min_chart_days
+
   @doc """
-  A server-rendered chart of daily prices in PLN; days without a value are
-  gaps. Each series is `%{key, label, class, points: [{date, price}]}`.
+  A server-rendered chart of daily prices in the region's currency; days
+  without a value are gaps. Each series is `%{key, label, class, points:
+  [{date, price}]}`.
   """
   attr :id, :string, required: true
   attr :series, :list, required: true
@@ -20,8 +25,14 @@ defmodule TcgCheapWeb.PriceChart do
   attr :to, Date, required: true
   attr :typical, :any, default: nil
 
+  attr :scale, :atom,
+    default: :product,
+    values: [:product, :magnitude],
+    doc:
+      "the vertical scale: a product's four-unit floor, or one that shrinks with a cheap card's own amount"
+
   def price_chart(assigns) do
-    assigns = assigns |> assign(:chart, chart(assigns)) |> assign(:min_days, @min_chart_days)
+    assigns = assigns |> assign(:chart, chart(assigns)) |> assign(:min_days, min_days())
 
     ~H"""
     <figure id={@id} class="price-chart">
@@ -134,7 +145,7 @@ defmodule TcgCheapWeb.PriceChart do
   @width 600
   @height 200
 
-  defp chart(%{series: series, from: from, to: to, typical: typical}) do
+  defp chart(%{series: series, from: from, to: to, typical: typical, scale: scale}) do
     series =
       Enum.map(series, fn line ->
         points =
@@ -157,12 +168,12 @@ defmodule TcgCheapWeb.PriceChart do
         %{empty?: false, few_days: {length(dates), Enum.min(dates, Date)}}
 
       true ->
-        plot(series, all_prices, from, to, typical)
+        plot(series, all_prices, from, to, typical, scale)
     end
   end
 
-  defp plot(series, all_prices, from, to, typical) do
-    {low, high, step} = price_scale(all_prices ++ List.wrap(typical))
+  defp plot(series, all_prices, from, to, typical, scale) do
+    {low, high, step} = price_scale(all_prices ++ List.wrap(typical), scale)
     days = max(Date.diff(to, from), 1)
 
     x = fn date -> Float.round(Date.diff(date, from) / days * @width, 2) end
@@ -181,23 +192,50 @@ defmodule TcgCheapWeb.PriceChart do
     }
   end
 
-  # A round złoty scale with three to five gridlines that contains every price.
-  defp price_scale(prices) do
+  # A round scale with three to five gridlines that contains every price. A
+  # product's range keeps its four-unit floor; a cheaper series, a card at a
+  # few groszy or cents, scales with its own amount instead, so its line is
+  # not a flat sliver at the foot of the frame.
+  defp price_scale(prices, scale) do
     low = prices |> Enum.min(Decimal) |> Decimal.to_float()
     high = prices |> Enum.max(Decimal) |> Decimal.to_float()
-    span = max(high - low, max(high * 0.1, 4.0))
-    step = nice_step(span / 3)
+    span = max(high - low, min_span(high, scale))
+    step = nice_step(span / 3) |> tick_step(scale)
     low = max(Float.floor(low / step) * step, 0.0)
     high = Float.ceil(high / step) * step
-    high = if high - low < step * 2, do: low + step * 2, else: high
+    high = extend_scale(low, high, step, scale)
 
     {low, high, step}
   end
 
+  # A card's tick never goes finer than its currency can be paid: a euro card
+  # moving between 0,02 and 0,03 gets those two ticks, not invented
+  # thousandths. A product's four-unit floor already keeps it coarser.
+  defp tick_step(step, :magnitude), do: max(step, :math.pow(10, -decimals()))
+  defp tick_step(step, :product), do: step
+
+  # A product's scale keeps its three gridlines; a card's two are enough when
+  # its line is one step tall.
+  defp extend_scale(low, high, step, :product) do
+    if high - low < step * 2, do: low + step * 2, else: high
+  end
+
+  defp extend_scale(low, high, step, :magnitude) do
+    if high <= low, do: low + step, else: high
+  end
+
+  # A product keeps the four-unit floor its chart has always had. A card's
+  # history, often a few groszy or cents, never gets more than a quarter of
+  # its dearest price as the span, so its line is not a sliver at the foot.
+  defp min_span(high, :product) when high > 0, do: max(high * 0.1, 4.0)
+  defp min_span(_high, :product), do: 4.0
+
+  defp min_span(high, :magnitude) when high > 0, do: max(high * 0.1, min(4.0, high * 0.25))
+  defp min_span(_high, :magnitude), do: 4.0
+
   defp nice_step(raw) do
     magnitude = :math.pow(10, Float.floor(:math.log10(raw)))
-    step = Enum.find([1, 2, 5, 10], &(&1 * magnitude >= raw)) * magnitude
-    max(step, 1.0)
+    Enum.find([1, 2, 5, 10], &(&1 * magnitude >= raw)) * magnitude
   end
 
   defp y_ticks(low, high, step, y) do
@@ -206,9 +244,16 @@ defmodule TcgCheapWeb.PriceChart do
     for index <- 0..count do
       price = Decimal.from_float(low + index * step)
       y_value = y.(price)
-      %{y: y_value, at: percent(y_value, @height), label: Format.whole_price(price)}
+      %{y: y_value, at: percent(y_value, @height), label: tick_label(price, step)}
     end
   end
+
+  # Whole units for a product's scale; a scale below one unit writes the
+  # currency's own fraction, so a cent never turns into an invented thousandth.
+  defp tick_label(price, step) when step < 1, do: Format.chart_price(price, decimals())
+  defp tick_label(price, _step), do: Format.whole_price(price)
+
+  defp decimals, do: Region.current().market.decimals
 
   # The first day of each month inside the window.
   defp x_ticks(from, to, x) do

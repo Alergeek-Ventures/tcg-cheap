@@ -100,7 +100,10 @@ defmodule TcgCheap.Cards do
     end
 
     resource TcgCheap.Cards.Price
-    resource TcgCheap.Cards.DailyPrice
+
+    resource TcgCheap.Cards.DailyPrice do
+      define :card_history, action: :history, args: [:cardmarket_id, :since, :until]
+    end
 
     resource TcgCheap.Cards.ScannerEmbedding do
       define :record_scanner_embedding, action: :record

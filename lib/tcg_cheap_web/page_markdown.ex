@@ -610,7 +610,7 @@ defmodule TcgCheapWeb.PageMarkdown do
     section(gettext("Wyniki"), body)
   end
 
-  def single(seo, page) do
+  def single(seo, page, history) do
     card = page.card
     today = Date.utc_today()
 
@@ -626,6 +626,7 @@ defmodule TcgCheapWeb.PageMarkdown do
           ),
         else: section("Cardmarket", cardmarket_trend(page))
       ),
+      history_section(history),
       section(
         gettext("Karta"),
         list([
@@ -640,6 +641,35 @@ defmodule TcgCheapWeb.PageMarkdown do
         ])
       ),
       singles?() && card_offers(page, today)
+    ])
+  end
+
+  # The card's stored Cardmarket trend, as plainly as the page states it.
+  defp history_section(%{points: []}),
+    do:
+      section(
+        gettext("Historia ceny Cardmarket"),
+        gettext("Nie mamy jeszcze zapisanej historii ceny tej karty.")
+      )
+
+  defp history_section(%{points: [_one], first: first}),
+    do:
+      section(
+        gettext("Historia ceny Cardmarket"),
+        gettext("Historia ceny tej karty zaczyna się %{date}.", date: Format.date(first))
+      )
+
+  defp history_section(history) do
+    section(gettext("Historia ceny Cardmarket"), [
+      gettext("Trend na Cardmarket, bez dostawy: ceny z %{days} (od %{first} do %{last}).",
+        days: Format.days(length(history.points)),
+        first: Format.date(history.first),
+        last: Format.date(history.last)
+      ),
+      gettext("Najniżej %{low}, najwyżej %{high}.",
+        low: Format.limit_price(history.low),
+        high: Format.limit_price(history.high)
+      )
     ])
   end
 

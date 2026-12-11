@@ -311,9 +311,19 @@ defmodule TcgCheapWeb.MarkdownController do
         path = Paths.localize(path)
 
         if path == Paths.page_path(conn.assigns.region, {:card, set, slug}) do
-          page = Cards.Guide.page(card, name, path, conn.assigns.region.market)
+          market = conn.assigns.region.market
+          page = Cards.Guide.page(card, name, path, market)
           seo = SEO.Single.metadata(page)
-          send_markdown(conn, seo, PageMarkdown.single(seo, page))
+
+          history =
+            Cards.History.of(
+              card.cardmarket_id,
+              Cards.Guide.primary(page).variant,
+              page.rate,
+              market
+            )
+
+          send_markdown(conn, seo, PageMarkdown.single(seo, page, history))
         else
           moved(conn, path)
         end
