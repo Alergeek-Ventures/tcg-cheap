@@ -12,6 +12,18 @@ defmodule TcgCheap.Sealed.ShopDirectory do
 
   Shops are fixed in code (`TcgCheap.Sealed.Shops`), so this is the same list
   the guide's offers come from, never a directory of every shop in a country.
+  It lists **every configured shop** that takes part in the market, including
+  one with no offers today: its counts are then 0, which means "none in its
+  latest fetch", not that the shop is gone.
+
+  `singles?` says the shop publishes single cards at all; `singles_only?` that
+  it is read only for them (its sealed products are ignored). To say what the
+  market has today, filter, do not take the list's length:
+  `Enum.filter(directory.shops, &(&1.sealed.in_stock > 0))` for a shop with
+  sealed stock today, `Enum.filter(directory.shops, & &1.singles?)` for one
+  selling singles, and `Enum.filter(directory.shops, & &1.singles_only?)` for a
+  singles-only shop. `shops` are those at home, `abroad` those delivering
+  there.
   """
 
   import Ecto.Query
@@ -30,6 +42,7 @@ defmodule TcgCheap.Sealed.ShopDirectory do
           url: String.t(),
           country: String.t(),
           singles?: boolean(),
+          singles_only?: boolean(),
           shipping_from: Decimal.t() | nil,
           free_shipping_from: Decimal.t() | nil,
           pickup_city: String.t() | nil,
@@ -44,6 +57,7 @@ defmodule TcgCheap.Sealed.ShopDirectory do
           url: String.t(),
           country: String.t(),
           singles?: boolean(),
+          singles_only?: boolean(),
           delivery: %{shipping_from: Decimal.t(), free_shipping_from: Decimal.t() | nil} | nil,
           sealed: counts(),
           singles: counts()
@@ -108,6 +122,7 @@ defmodule TcgCheap.Sealed.ShopDirectory do
       url: "https://" <> shop.host,
       country: shop.country,
       singles?: MapSet.member?(single_shops, shop.key),
+      singles_only?: shop.singles_only,
       shipping_from: shop.shipping_from,
       free_shipping_from: shop.free_shipping_from,
       pickup_city: shop.pickup_city,
@@ -124,6 +139,7 @@ defmodule TcgCheap.Sealed.ShopDirectory do
       url: "https://" <> shop.host,
       country: shop.country,
       singles?: MapSet.member?(single_shops, shop.key),
+      singles_only?: shop.singles_only,
       delivery: delivery(priced, shop.key),
       sealed: Map.get(sealed, shop.key, %{offers: 0, in_stock: 0}),
       singles: Map.get(singles, shop.key, %{offers: 0, in_stock: 0})
