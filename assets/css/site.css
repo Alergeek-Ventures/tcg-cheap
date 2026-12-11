@@ -690,7 +690,7 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
 /* An article's table keeps the width its content needs; when that is wider than
    the reading column (a phone, or a long translation) it scrolls sideways where
    it stands, instead of its last column being clipped by the page. */
-.guide-world .article-table { max-inline-size: 100%; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; }
+.guide-world .article-table { margin-block: 1rem; max-inline-size: 100%; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; }
 .guide-world .pull-rates { background: var(--paper); border-collapse: collapse; inline-size: 100%; }
 .guide-world .pull-rates :is(th, td) { border-block-end: 1px solid var(--rule); padding: .5rem .75rem; text-align: start; vertical-align: baseline; }
 .guide-world .pull-rates thead th { color: var(--muted); font-size: .8125rem; font-weight: 400; text-wrap: balance; }
