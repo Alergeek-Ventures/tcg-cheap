@@ -60,6 +60,11 @@ defmodule TcgCheapWeb.Articles.Czechia.BoosterPrices do
   # The sitemap reads no data; the page reads today's prices, so it changes daily.
   def updated_on(_no_data), do: Date.utc_today()
 
+  # The home page's leaflet: the cheapest booster of the same cached read the
+  # page makes, or no price when the market has none.
+  @impl true
+  def cover(data), do: %{cheapest: Map.get(data, :cheapest)}
+
   @impl true
   def data(region, _now) do
     page = BoosterGuide.guide(region.market)

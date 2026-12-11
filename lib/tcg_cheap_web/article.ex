@@ -99,6 +99,21 @@ defmodule TcgCheapWeb.Article do
   """
   @callback updated_on(map() | nil) :: Date.t() | nil
 
+  @doc """
+  The drawing of the home page's cover, from the data the article read: a map
+  with the keys of the drawing the article chooses, such as `:cheapest` for
+  the leaflet of the cheapest boosters, `:record` for a showcase or
+  `:spread` for the spread of what cards cost; or `nil` for the plain
+  cover.
+
+  It is optional: without it the home page draws the plain cover and reads no
+  data for it. An article that implements it must not raise on an empty
+  market, like `data/2`: a read that raises only leaves the cover plain.
+  """
+  @callback cover(map()) :: map() | nil
+
+  @optional_callbacks cover: 1
+
   @doc "Makes a module an article of the guide."
   defmacro __using__(_opts) do
     quote do
