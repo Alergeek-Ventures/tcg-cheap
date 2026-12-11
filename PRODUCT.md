@@ -10,7 +10,7 @@ web
 
 ## Users
 
-- Pokémon TCG fans in Poland, Hungary, Sweden, Croatia, Slovenia, Portugal, the Netherlands and Czechia (players, collectors,
+- Pokémon TCG fans in Poland, Hungary, Sweden, Croatia, Slovenia, Portugal, the Netherlands, Czechia and the United Kingdom (players, collectors,
   parents buying gifts) who want to buy sealed products (boosters, bundles, booster boxes,
   Elite Trainer Boxes, tins, collections) without overpaying.
 - The same fans when trading single cards with friends or in a local shop.
@@ -51,7 +51,7 @@ as missing.
 - A region is a country: its shops (domestic ones, and shops abroad with a
   delivery there), its currency and its own URLs – Poland under `/pl/` in
   złoty, Hungary under `/hu/` in forints, Sweden under `/se/` in kronor,
-  Czechia under `/cz/` in koruna, Croatia under `/hr/`, Slovenia under `/si/`, Portugal under `/pt/` and the Netherlands under `/nl/` in euro. The root redirects to the visitor's region
+  Czechia under `/cz/` in koruna, Croatia under `/hr/`, Slovenia under `/si/`, Portugal under `/pt/` and the Netherlands under `/nl/` in euro, and the United Kingdom under `/uk/` in pounds sterling. The root redirects to the visitor's region
   (their choice, else their location; Bosnia and Herzegovina to Croatia's,
   Poland for any other country). Polish URLs from before regions, including
   old home links with list filters, redirect permanently to their Polish page
