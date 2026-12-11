@@ -12,6 +12,21 @@ defmodule TcgCheapWeb.ArticleComponents do
 
   alias TcgCheapWeb.ArticleText
 
+  # The language wrapper below walks the render tree LiveView keeps for change
+  # tracking: `%Phoenix.LiveView.Rendered{dynamic: (changed? -> [dynamic])}`
+  # and a comprehension's keyed entry `{key, vars, (vars_changed, track?) ->
+  # [dynamic]}`. Both are documented and typed in LiveView's engine, but not an
+  # API promise: `mix.exs` allows `phoenix_live_view ~> 1.2`, so a later minor
+  # version may change either shape. On a LiveView upgrade, open an article page
+  # with another language chosen and use it once; an unexpected shape raises
+  # with this module named instead of rendering the visitor's language.
+  #
+  # A LiveComponent is not supported inside an article slot: LiveView renders
+  # components outside its parent's dynamic closure, so the wrapper cannot set
+  # the article's language while a component runs. There is none today; the
+  # guard below makes adding one fail loudly rather than silently render in the
+  # visitor's language.
+
   attr :read, :map,
     required: true,
     doc: "the article read for the page (`TcgCheapWeb.Article.read/2`)"
@@ -140,6 +155,13 @@ defmodule TcgCheapWeb.ArticleComponents do
   it is the article's language; HEEx renders slots lazily, so the wrapper is
   what makes the language rule true for the three pages whose prose is a
   template of `gettext` calls, not only for an article module.
+
+  It walks LiveView's private render tree (the comment on
+  `article_locale_rendered/2` names what it relies on), which a LiveView minor
+  upgrade may change: after one, open an article page with another language
+  chosen and use it once. An unknown shape raises with this module named, and
+  a LiveComponent in the slot is refused, instead of rendering the visitor's
+  language.
   """
   def article_language(assigns) do
     ~H"""
@@ -164,15 +186,40 @@ defmodule TcgCheapWeb.ArticleComponents do
     %{comprehension | entries: entries}
   end
 
-  defp article_locale_rendered(_language, value), do: value
+  # Every other part of a dynamic list is iodata (or nil) that HEEx already
+  # evaluated inside a wrapped closure: a binary, a nested list or an integer.
+  defp article_locale_rendered(_language, value)
+       when is_binary(value) or is_list(value) or is_nil(value) or is_integer(value),
+       do: value
+
+  defp article_locale_rendered(_language, %Phoenix.LiveView.Component{}) do
+    raise ArgumentError,
+          "TcgCheapWeb.ArticleComponents.article_language/1 cannot render a LiveComponent " <>
+            "inside an article slot: a component renders outside the slot's dynamic closure, " <>
+            "so the article's language cannot be set while it runs. Use a function component instead."
+  end
+
+  defp article_locale_rendered(_language, value) do
+    raise ArgumentError,
+          "TcgCheapWeb.ArticleComponents.article_locale_rendered/2 met an unexpected render " <>
+            "shape, #{inspect(value)}. LiveView's render tree changed; check this wrapper " <>
+            "against the installed phoenix_live_view version."
+  end
 
   # A comprehension entry's render function has its own arity; wrap it so the
   # language is set while it runs, not only while the outer slot rendered.
-  defp localized_entry(language, {key, vars, render}) do
+  defp localized_entry(language, {key, vars, render}) when is_function(render, 2) do
     {key, vars,
      fn vars_changed, track_changes? ->
        localized(language, render, [vars_changed, track_changes?])
      end}
+  end
+
+  defp localized_entry(_language, entry) do
+    raise ArgumentError,
+          "TcgCheapWeb.ArticleComponents.localized_entry/2 met an unexpected comprehension " <>
+            "entry, #{inspect(entry)}. LiveView's render tree changed; check this wrapper " <>
+            "against the installed phoenix_live_view version."
   end
 
   defp localized(language, render, args) do
