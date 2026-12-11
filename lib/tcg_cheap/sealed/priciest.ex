@@ -138,16 +138,18 @@ defmodule TcgCheap.Sealed.Priciest do
 
   # A domestic shop's compared price is its item price (delivery is only added
   # for a shop abroad), so the item field is the "without delivery" figure a
-  # lead quotes; an abroad price is the delivered one.
+  # lead quotes; an abroad price is the delivered one. The split is the market's
+  # own test (`Market.domestic?/2`), the one `compared/3` used, so a shop it kept
+  # as domestic is not counted here as a shop abroad.
   defp cheapest_at(offers, market, :domestic) do
     offers
-    |> Enum.filter(&Shops.domestic?(&1.shop, market))
+    |> Enum.filter(&Market.domestic?(&1.shop, market))
     |> Enum.min_by(&Map.get(&1, :item_price, &1.price), Decimal, fn -> nil end)
   end
 
   defp cheapest_at(offers, market, :abroad) do
     offers
-    |> Enum.reject(&Shops.domestic?(&1.shop, market))
+    |> Enum.reject(&Market.domestic?(&1.shop, market))
     |> Enum.min_by(& &1.price, Decimal, fn -> nil end)
   end
 

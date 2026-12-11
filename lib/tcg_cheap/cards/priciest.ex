@@ -216,16 +216,17 @@ defmodule TcgCheap.Cards.Priciest do
   # compared price too, which carries its delivery only when a shop at home
   # also has the card (`Guide.for_card/2`); otherwise it is the item price.
   # The row's `price` is the cheapest of either, so a lead needs these two
-  # figures to keep the bases apart.
+  # figures to keep the bases apart. Both are split by the market's own test
+  # (`Market.domestic?/2`), the one their compared prices were built with.
   defp cheapest_at(offers, market, :domestic) do
     offers
-    |> Enum.filter(&Shops.domestic?(&1.shop, market))
+    |> Enum.filter(&Market.domestic?(&1.shop, market))
     |> Enum.min_by(& &1.price, Decimal, fn -> nil end)
   end
 
   defp cheapest_at(offers, market, :abroad) do
     offers
-    |> Enum.reject(&Shops.domestic?(&1.shop, market))
+    |> Enum.reject(&Market.domestic?(&1.shop, market))
     |> Enum.min_by(& &1.price, Decimal, fn -> nil end)
   end
 
