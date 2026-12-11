@@ -30,6 +30,14 @@ defmodule TcgCheapWeb.SocialImageController do
     )
   end
 
+  # A region's article shares the home page's card (TcgCheapWeb.SEO.home_image/0).
+  def article(conn, %{"slug" => slug}) do
+    case TcgCheapWeb.Article.fetch(conn.assigns.region, slug) do
+      nil -> conn |> put_resp_header("cache-control", "no-store") |> send_resp(404, "")
+      _module -> home(conn, %{})
+    end
+  end
+
   def product(conn, %{"slug" => slug}) do
     case ProductPage.read(slug, DateTime.utc_now(), conn.assigns.region.market) do
       {:ok, page} ->

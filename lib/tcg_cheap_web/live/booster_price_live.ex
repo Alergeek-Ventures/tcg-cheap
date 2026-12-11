@@ -17,6 +17,7 @@ defmodule TcgCheapWeb.BoosterPriceLive do
 
   use Gettext, backend: TcgCheapWeb.Gettext
 
+  import TcgCheapWeb.ArticleComponents
   import TcgCheapWeb.ContentsComponents
   import TcgCheapWeb.ListingComponents
   import TcgCheapWeb.OfferComponents
@@ -25,7 +26,7 @@ defmodule TcgCheapWeb.BoosterPriceLive do
 
   alias TcgCheap.Cards
   alias TcgCheap.Sealed.BoosterGuide
-  alias TcgCheapWeb.{Format, Paths, SEO, SiteSearch, VisitorLocation}
+  alias TcgCheapWeb.{Article, Format, Locale, Paths, SEO, SiteSearch, VisitorLocation}
 
   @impl true
   def mount(_params, _session, socket) do
@@ -35,6 +36,10 @@ defmodule TcgCheapWeb.BoosterPriceLive do
     {:ok,
      socket
      |> assign(page: page, seo: seo, page_title: seo.page_title)
+     |> assign(
+       notice: Article.notice(socket.assigns.region, :booster_prices, socket.assigns.locale)
+     )
+     |> Locale.put_article_language()
      |> VisitorLocation.assign_location()}
   end
 
@@ -76,7 +81,7 @@ defmodule TcgCheapWeb.BoosterPriceLive do
     ~H"""
     <Layouts.app flash={@flash}>
       <SEO.sync seo={@seo} />
-      <div class="guide-world">
+      <div class="guide-world" lang={@locale}>
         <.site_header
           region={@region}
           locale={@locale}
@@ -93,7 +98,8 @@ defmodule TcgCheapWeb.BoosterPriceLive do
         </.site_header>
         <main id="booster-prices" class="guide-main expensive-cards">
           <SiteSearch.search_bar form={@site_search} />
-          <article class="expensive-article">
+          <.language_notice :if={@notice} notice={@notice} />
+          <article class="expensive-article" lang={@region.language}>
             <header class="expensive-intro expensive-column">
               <p class="expensive-kicker">
                 {gettext("Poradnik · ceny z %{date}", date: Format.date(@page.today))}

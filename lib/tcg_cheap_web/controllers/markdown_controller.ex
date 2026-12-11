@@ -22,7 +22,17 @@ defmodule TcgCheapWeb.MarkdownController do
   }
 
   alias TcgCheapWeb.BrowseLive.Filters
-  alias TcgCheapWeb.{CardRecords, PageMarkdown, Paths, Region, SEO, SetCanonical}
+
+  alias TcgCheapWeb.{
+    Article,
+    ArticleMarkdown,
+    CardRecords,
+    PageMarkdown,
+    Paths,
+    Region,
+    SEO,
+    SetCanonical
+  }
 
   # The home page: today's deals are Polish shops' and chains'.
   def home(conn, _params) do
@@ -199,6 +209,27 @@ defmodule TcgCheapWeb.MarkdownController do
     seo = SEO.CardValue.metadata(guide)
 
     send_markdown(conn, seo, PageMarkdown.card_value(seo, guide))
+  end
+
+  # A region's article, in the region's language, which the region prefix put
+  # in the process; the article's own blocks are the page's (TcgCheapWeb.Article).
+  def article(conn, %{"slug" => slug}) do
+    region = conn.assigns.region
+
+    case Article.fetch(region, slug) do
+      nil ->
+        not_found(conn)
+
+      module ->
+        read = Article.read(module, region)
+
+        seo =
+          Gettext.with_locale(TcgCheapWeb.Gettext, region.language, fn ->
+            Article.seo(module, region, read.data)
+          end)
+
+        send_markdown(conn, seo, ArticleMarkdown.body(read, seo))
+    end
   end
 
   def product(conn, %{"slug" => slug}) do

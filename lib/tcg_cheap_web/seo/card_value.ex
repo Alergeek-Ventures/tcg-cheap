@@ -27,6 +27,7 @@ defmodule TcgCheapWeb.SEO.CardValue do
         |> Enum.filter(&is_binary/1)
       ),
       canonical,
+      alternates: SEO.alternates(:card_value),
       social_image:
         SEO.social_image(Paths.page(:card_value), SocialImage.CardValue.version(guide)),
       social_image_alt:

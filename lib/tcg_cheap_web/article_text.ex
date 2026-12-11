@@ -1,0 +1,72 @@
+defmodule TcgCheapWeb.ArticleText do
+  @moduledoc """
+  The articles' inline markup: `[label](url)` and `**bold**`, nothing else.
+
+  A block's text is split into text, bold and link segments so both renderers
+  (`TcgCheapWeb.ArticleComponents` for HTML, `TcgCheapWeb.ArticleMarkdown` for
+  Markdown) write the same words. Links are only the guide's own paths (built
+  with `TcgCheapWeb.Paths`) and `https` sources; any other URL renders as its
+  label alone. Bold text itself holds no `*`.
+  """
+
+  @token ~r/\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\)/
+
+  @type segment ::
+          {:text, String.t()}
+          | {:bold, String.t()}
+          | {:link, String.t(), String.t()}
+
+  @doc "A block's text as its segments, in order."
+  @spec segments(String.t()) :: [segment()]
+  def segments(text) do
+    @token
+    |> Regex.split(text, include_captures: true, trim: true)
+    |> Enum.flat_map(&segment/1)
+  end
+
+  defp segment("**" <> rest) do
+    case String.split(rest, "**", parts: 2) do
+      [bold, ""] -> [{:bold, bold}]
+      _unclosed -> [{:text, "**" <> rest}]
+    end
+  end
+
+  defp segment("[" <> rest) do
+    with [label, url] <- Regex.run(~r/^\[([^\]]+)\]\(([^)\s]+)\)$/, "[" <> rest) |> tl(),
+         true <- safe_url?(url) do
+      [{:link, label, url}]
+    else
+      _not_a_safe_link -> [{:text, "[" <> rest}]
+    end
+  end
+
+  defp segment(text), do: [{:text, text}]
+
+  @doc "Whether a link may be rendered: a local path or an `https` source."
+  @spec safe_url?(String.t()) :: boolean()
+  def safe_url?(url) do
+    local? =
+      String.starts_with?(url, "/") and not String.starts_with?(url, "//") and
+        not String.contains?(url, "\\")
+
+    local? or String.starts_with?(url, "https://")
+  end
+
+  @doc """
+  A block list split into what comes before the first heading and its sections:
+  each `:h2` opens a section of the blocks that follow it.
+  """
+  @spec sections([{atom(), term()}]) :: {[{atom(), term()}], [{String.t(), [{atom(), term()}]}]}
+  def sections(blocks) do
+    {intro, sections} = Enum.reduce(blocks, {[], []}, &split/2)
+
+    {Enum.reverse(intro),
+     sections |> Enum.reverse() |> Enum.map(fn {title, rev} -> {title, Enum.reverse(rev)} end)}
+  end
+
+  defp split({:h2, title}, {intro, sections}), do: {intro, [{title, []} | sections]}
+
+  defp split(block, {intro, []}), do: {[block | intro], []}
+
+  defp split(block, {intro, [{title, rev} | rest]}), do: {intro, [{title, [block | rev]} | rest]}
+end

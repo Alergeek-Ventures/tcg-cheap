@@ -24,6 +24,7 @@ defmodule TcgCheapWeb.SEO.BoosterPrices do
         )
       ),
       canonical,
+      alternates: SEO.alternates(:booster_prices),
       social_image:
         SEO.social_image(Paths.page(:booster_prices), SocialImage.BoosterPrices.version(page)),
       social_image_alt: gettext("Ile kosztuje booster Pokémon: najtańsze boostery w sklepach"),

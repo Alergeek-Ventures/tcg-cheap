@@ -157,6 +157,10 @@ defmodule TcgCheapWeb.Router do
       get "/#{products}/:slug", MarkdownController, :product
       get "/#{expansions}/:slug", MarkdownController, :expansion
       get "/#{expansions}/:slug/#{cards}/:card_slug", MarkdownController, :single
+
+      # The region's own articles, under their slugs in its language; the
+      # paths above match first.
+      get "/:slug", MarkdownController, :article
     end
 
     # Link-preview cards for crawlers: no session, cookies or HTML. A region's
@@ -179,6 +183,10 @@ defmodule TcgCheapWeb.Router do
         get "/#{expansions}/:slug", SocialImageController, :expansion
         get "/#{expansions}/:slug/#{cards}/:card_slug", SocialImageController, :card
       end
+
+      # Any other one-segment path is a region article, which shares the home
+      # page's card (TcgCheapWeb.SEO.home_image/0); the paths above match first.
+      get "/:slug", SocialImageController, :article
     end
   end
 
@@ -315,6 +323,14 @@ defmodule TcgCheapWeb.Router do
         pipe_through [:browser, :"region_#{code}", :single_canonical]
 
         live "/#{expansions}/:slug/#{cards}/:card_slug", SingleLive
+      end
+
+      # The region's articles last: any other one-segment path is a page above,
+      # and an unknown slug is a 404 (TcgCheapWeb.ArticleLive).
+      scope "/#{code}", TcgCheapWeb do
+        pipe_through [:browser, :"region_#{code}", :set_canonical]
+
+        live "/:slug", ArticleLive
       end
     end
 

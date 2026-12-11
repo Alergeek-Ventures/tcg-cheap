@@ -24,6 +24,7 @@ defmodule TcgCheapWeb.SEO.ExpensiveCards do
       SEO.fit_description(answer(overview, hd(records))),
       canonical,
       robots: if(filtered?, do: "noindex, follow", else: "index, follow"),
+      alternates: SEO.alternates(:expensive_cards),
       social_image:
         SEO.social_image(
           Paths.page(:expensive_cards),

@@ -620,7 +620,8 @@ defmodule TcgCheapWeb.PageMarkdown do
     """
   end
 
-  defp page(seo, today, sections) do
+  @doc "A page's Markdown: its title, its answer, its URL and date, then its sections."
+  def page(seo, today, sections) do
     [
       "# #{seo.title}",
       "> #{seo.description}",
@@ -632,13 +633,16 @@ defmodule TcgCheapWeb.PageMarkdown do
     |> Kernel.<>("\n")
   end
 
-  defp section(title, body),
+  @doc "A section: its title over its paragraphs, lists and tables."
+  def section(title, body),
     do: Enum.join(["## #{title}" | body |> List.wrap() |> Enum.reject(&is_nil/1)], "\n\n")
 
-  defp list(items),
+  @doc "Bullet points, one item a line."
+  def list(items),
     do: items |> Enum.reject(&(&1 in [nil, false])) |> Enum.map_join("\n", &"- #{&1}")
 
-  defp table(header, rows) do
+  @doc "A table: its header row over its rows."
+  def table(header, rows) do
     lines =
       [header, Enum.map(header, fn _ -> "---" end) | rows]
       |> Enum.map(fn cells -> "| " <> Enum.map_join(cells, " | ", &cell/1) <> " |" end)

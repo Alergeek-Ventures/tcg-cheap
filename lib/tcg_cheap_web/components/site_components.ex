@@ -5,7 +5,32 @@ defmodule TcgCheapWeb.SiteComponents do
 
   use Gettext, backend: TcgCheapWeb.Gettext
 
-  alias TcgCheapWeb.{Format, Languages, Paths, Region, SEO}
+  alias TcgCheapWeb.{Article, Format, Languages, Paths, Region, SEO}
+
+  # The footer's guides: every topic the region has a page on. Poland's three
+  # keep the chrome's names; a region's own article is named as it is written,
+  # in its language (the chrome around it stays the visitor's).
+  defp footer_guides do
+    region = Region.current()
+
+    for topic <- Article.topics(),
+        path = Paths.page_path(region, topic),
+        do: %{path: path, title: footer_guide_title(region, topic)}
+  end
+
+  defp footer_guide_title(region, topic) do
+    if Map.has_key?(region.pages, topic) do
+      built_in_title(topic)
+    else
+      Gettext.with_locale(TcgCheapWeb.Gettext, region.language, fn ->
+        (Article.for_topic(region, topic) || raise("no article #{topic}")).title(nil)
+      end)
+    end
+  end
+
+  defp built_in_title(:booster_prices), do: gettext("Ile kosztuje booster Pokémon?")
+  defp built_in_title(:expensive_cards), do: gettext("Najdroższe karty Pokémon")
+  defp built_in_title(:card_value), do: gettext("Ile jest warta twoja karta?")
 
   @doc """
   The public masthead: the wordmark, linking to the region's guide, the
@@ -230,6 +255,8 @@ defmodule TcgCheapWeb.SiteComponents do
   leads to them, then who built it.
   """
   def site_footer(assigns) do
+    assigns = assign(assigns, guides: footer_guides())
+
     ~H"""
     <footer id="site-footer" class="site-footer">
       <div class="site-footer-columns">
@@ -247,20 +274,8 @@ defmodule TcgCheapWeb.SiteComponents do
             <li><.link navigate={Paths.products()}>{gettext("Ceny produktów")}</.link></li>
             <li><.link navigate={Paths.cards()}>{gettext("Ceny kart")}</.link></li>
             <%!-- The articles and the bot page are Polish only. --%>
-            <li :if={Paths.page(:booster_prices)}>
-              <.link navigate={Paths.page(:booster_prices)}>
-                {gettext("Ile kosztuje booster Pokémon?")}
-              </.link>
-            </li>
-            <li :if={Paths.page(:expensive_cards)}>
-              <.link navigate={Paths.page(:expensive_cards)}>
-                {gettext("Najdroższe karty Pokémon")}
-              </.link>
-            </li>
-            <li :if={Paths.page(:card_value)}>
-              <.link navigate={Paths.page(:card_value)}>
-                {gettext("Ile jest warta twoja karta?")}
-              </.link>
+            <li :for={guide <- @guides}>
+              <.link navigate={guide.path}>{guide.title}</.link>
             </li>
             <li :if={Paths.page(:bot)}>
               <.link navigate={Paths.page(:bot)}>{gettext("Dla sklepów: nasz bot")}</.link>
