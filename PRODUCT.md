@@ -105,8 +105,8 @@ as missing.
   the 30-day usual price and of the Cardmarket trend in the region's currency
   plus a tracked parcel from Germany, when they are known (the page says which
   one lowered the limit). The limits are rounded down to whole units of the
-  region's currency, or 0.10 euro in a euro region, so a price seen in a
-  physical shop can be judged too. With fewer shops there is no verdict: the
+  region's currency, or 0.10 euro in a euro region and 0.10 pound in the
+  United Kingdom, so a price seen in a physical shop can be judged too. With fewer shops there is no verdict: the
   list row and the product page say "Za mało sklepów", which opens a short note
   on why and how many shops have the product now (owner decision,
   2026-11-16), and the product page gives the Cardmarket trend in the region's

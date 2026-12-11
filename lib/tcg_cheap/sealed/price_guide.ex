@@ -26,7 +26,8 @@ defmodule TcgCheap.Sealed.PriceGuide do
 
   Prices and references are in one market's currency (`TcgCheap.Sealed.Market`;
   złoty and PLN above are Poland's): the limits are whole units where a unit
-  is small (złoty, forints, kronor), and 0.10 euro in a euro market.
+  is small (złoty, forints, kronor), and 0.10 euro in a euro market or 0.10
+  pound in the United Kingdom.
 
   With fewer shops the price is only compared with the Cardmarket trend
   converted to PLN with the latest NBP rate (`:cardmarket`, no limits): a
