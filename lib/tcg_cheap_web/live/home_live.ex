@@ -17,6 +17,8 @@ defmodule TcgCheapWeb.HomeLive do
 
   use Gettext, backend: TcgCheapWeb.Gettext
 
+  require Logger
+
   import TcgCheapWeb.ListingComponents
   import TcgCheapWeb.SiteComponents
 
@@ -165,8 +167,11 @@ defmodule TcgCheapWeb.HomeLive do
   # The region's articles, each with a cover of its own drawn from what it
   # tells today: a leaflet of the cheapest boosters, the record card in a
   # showcase, the spread of what cards cost. Poland's three keep their covers;
-  # a region's own article is named and teased in its language, and a cover it
-  # has no drawing for stays plain.
+  # a region's own article is named and teased in its language, and draws a
+  # cover only when it implements the optional `cover/1`, which is what keeps
+  # its topic from deciding the drawing. An article without it, or whose data
+  # cannot be read, stays plain: the home page lists every article even when
+  # one of them is broken.
   defp articles(region) do
     for topic <- Article.topics(),
         path = Paths.page_path(region, topic) do
@@ -185,22 +190,54 @@ defmodule TcgCheapWeb.HomeLive do
         %{
           title: module.title(nil),
           text: module.description(nil),
-          cover: article_cover_data(region, topic)
+          cover: article_cover(region, module)
         }
       end)
     end
   end
 
-  # What a region's own article cover is drawn from: today's cheapest booster
-  # of its market, or nothing to draw when no data of the cover's kind is read.
-  defp article_cover_data(region, :booster_prices) do
-    # The article's own cached read, not a second one for the cover: the same
-    # prices draw both.
-    module = Article.for_topic(region, :booster_prices)
-    %{cheapest: Article.read(module, region).data.cheapest}
+  # What a region's own article cover is drawn from: its optional `cover/1`,
+  # given the data it read (the article's cached read, the same the page uses),
+  # or nothing to draw.
+  defp article_cover(region, module) do
+    if Code.ensure_loaded?(module) and function_exported?(module, :cover, 1) do
+      case read_data(module, region) do
+        {:ok, data} -> drawn_cover(module, data)
+        :error -> %{}
+      end
+    else
+      %{}
+    end
   end
 
-  defp article_cover_data(_region, _topic), do: %{}
+  # A cover callback that raises is a bug in one drawing, not a reason to lose
+  # the whole home page: it goes plain and is logged.
+  defp drawn_cover(module, data) do
+    module.cover(data) || %{}
+  rescue
+    error ->
+      Logger.error(
+        "Home: " <>
+          inspect(module) <> " cover/1 raised, its cover goes plain: " <> Exception.message(error)
+      )
+
+      %{}
+  end
+
+  # A `data/2` that raises costs the article its cover, not the home page: the
+  # reader gets the article's title and answer, read without data, and the
+  # failure is logged once per read instead of returning a 500 for the region.
+  defp read_data(module, region) do
+    {:ok, Article.read(module, region).data}
+  rescue
+    error ->
+      Logger.error(
+        "Home: #{inspect(module)} in #{region.code} could not be read, its page and cover go on without data: " <>
+          Exception.message(error)
+      )
+
+      :error
+  end
 
   defp built_in_article(:booster_prices) do
     guide = BoosterGuide.guide()
@@ -528,9 +565,10 @@ defmodule TcgCheapWeb.HomeLive do
 
   attr :article, :map, required: true
 
-  # Each article's cover is its own picture, so three side by side never
-  # read as one template.
-  defp article_cover(%{article: %{id: :booster_prices, cover: cover}} = assigns) do
+  # Each cover is drawn from what its map carries, not from the article's
+  # topic: two regions' articles on one topic can draw different pictures, and
+  # a region's own article that draws none stays plain.
+  defp article_cover(%{article: %{cover: %{cheapest: _} = cover}} = assigns) do
     assigns = assign(assigns, cover: cover)
 
     ~H"""
@@ -547,7 +585,7 @@ defmodule TcgCheapWeb.HomeLive do
     """
   end
 
-  defp article_cover(%{article: %{id: :expensive_cards, cover: cover}} = assigns) do
+  defp article_cover(%{article: %{cover: %{record: _} = cover}} = assigns) do
     assigns = assign(assigns, cover: cover)
 
     ~H"""
@@ -567,7 +605,7 @@ defmodule TcgCheapWeb.HomeLive do
     """
   end
 
-  defp article_cover(%{article: %{id: :card_value, cover: cover}} = assigns) do
+  defp article_cover(%{article: %{cover: %{spread: _} = cover}} = assigns) do
     assigns = assign(assigns, cover: cover)
 
     ~H"""
