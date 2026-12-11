@@ -26,6 +26,12 @@
   font-display: swap;
 }
 
+/* The display face has an "fi" ligature that joins the f's hook to the i and
+   drops the i's dot, so the pair reads as a dotless "ı" in every word
+   (Hungarian "figyelembe", Polish "oficjalnego") at body size. The pages are
+   prose, not code: keep the two letters apart everywhere. */
+html { font-variant-ligatures: none; }
+
 /* App rhythm tokens: spacing only; artwork, borders, tracking, and breakpoints
    intentionally retain their intrinsic values. */
 :is(.guide-world, .admin-world, .admin-login-world) {
