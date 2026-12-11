@@ -4688,7 +4688,7 @@ msgstr "dostava"
 #: lib/tcg_cheap_web/live/single_live.ex:361
 #, elixir-autogen, elixir-format
 msgid "trend na Cardmarket, bez dostawy"
-msgstr "trend Cardmarket, brez dostave"
+msgstr "trend na Cardmarketu, brez dostave"
 
 #: lib/tcg_cheap_web/seo/cards.ex:77
 #, elixir-autogen, elixir-format

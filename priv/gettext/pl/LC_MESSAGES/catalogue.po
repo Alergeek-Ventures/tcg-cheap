@@ -1481,7 +1481,7 @@ msgstr "Journey Together Build & Battle"
 
 #. deck
 msgid "losowa talia (60 kart, co najmniej 2 karty Pokémon ex)"
-msgstr ""
+msgstr "losowa (60 kart, co najmniej 2 karty Pokémon ex)"
 
 #. deck
 msgid "Ondřej Škubal — ADP (60 kart)"
@@ -1993,4 +1993,12 @@ msgstr ""
 
 #. contents item
 msgid "losowa karta z dodatku GG End"
+msgstr ""
+
+#. contents item
+msgid "Booster Box z dodatku Journey Together"
+msgstr ""
+
+#. contents item
+msgid "Booster Box z dodatku Lost Origin"
 msgstr ""

@@ -1994,3 +1994,11 @@ msgstr "slumpat kort från Full Metal Wall"
 #. contents item
 msgid "losowa karta z dodatku GG End"
 msgstr "slumpat kort från GG End"
+
+#. contents item
+msgid "Booster Box z dodatku Journey Together"
+msgstr "Booster Box från Journey Together"
+
+#. contents item
+msgid "Booster Box z dodatku Lost Origin"
+msgstr "Booster Box från Lost Origin"

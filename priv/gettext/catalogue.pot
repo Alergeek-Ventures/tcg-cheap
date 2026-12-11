@@ -1991,3 +1991,11 @@ msgstr ""
 #. contents item
 msgid "losowa karta z dodatku GG End"
 msgstr ""
+
+#. contents item
+msgid "Booster Box z dodatku Journey Together"
+msgstr ""
+
+#. contents item
+msgid "Booster Box z dodatku Lost Origin"
+msgstr ""
