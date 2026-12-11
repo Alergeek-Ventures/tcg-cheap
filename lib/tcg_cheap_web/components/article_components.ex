@@ -60,18 +60,20 @@ defmodule TcgCheapWeb.ArticleComponents do
     assigns = assign(assigns, header: header, rows: rows)
 
     ~H"""
-    <table class="pull-rates">
-      <thead>
-        <tr>
-          <th :for={cell <- @header} scope="col">{inline(cell)}</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr :for={row <- @rows}>
-          <td :for={cell <- row}>{inline(cell)}</td>
-        </tr>
-      </tbody>
-    </table>
+    <div class="article-table">
+      <table class="pull-rates">
+        <thead>
+          <tr>
+            <th :for={cell <- @header} scope="col">{inline(cell)}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr :for={row <- @rows}>
+            <td :for={cell <- row}>{inline(cell)}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
     """
   end
 
@@ -141,14 +143,43 @@ defmodule TcgCheapWeb.ArticleComponents do
   """
   def article_language(assigns) do
     ~H"""
-    {Gettext.with_locale(TcgCheapWeb.Gettext, @region.language, fn ->
-      # A slot renders lazily: the engine would render it after this component
-      # returns, under the visitor's language again. `to_iodata/1` renders it
-      # now, still inside `with_locale/3`, so every `gettext` call in the
-      # article is the article's language; the chrome keeps the visitor's.
-      {:safe, Phoenix.HTML.Safe.to_iodata(render_slot(@inner_block))}
-    end)}
+    {article_locale_rendered(@region.language, render_slot(@inner_block))}
     """
+  end
+
+  # The slot stays a structured render. Flattening it to a string (to_iodata)
+  # would put the language right and drop the stream metadata and change
+  # tracking of everything inside it, so every later diff would resend the
+  # whole article and `reset: true` could no longer clear a stream. Wrapping
+  # each rendered part's dynamic function in `with_locale/3` instead keeps the
+  # tree the engine diffs, with the article's language set while its
+  # expressions run, on the first render and on every later one.
+  defp article_locale_rendered(language, %Phoenix.LiveView.Rendered{} = rendered) do
+    %{rendered | dynamic: fn changed? -> localized(language, rendered.dynamic, [changed?]) end}
+  end
+
+  defp article_locale_rendered(language, %Phoenix.LiveView.Comprehension{} = comprehension) do
+    entries = Enum.map(comprehension.entries, fn entry -> localized_entry(language, entry) end)
+
+    %{comprehension | entries: entries}
+  end
+
+  defp article_locale_rendered(_language, value), do: value
+
+  # A comprehension entry's render function has its own arity; wrap it so the
+  # language is set while it runs, not only while the outer slot rendered.
+  defp localized_entry(language, {key, vars, render}) do
+    {key, vars,
+     fn vars_changed, track_changes? ->
+       localized(language, render, [vars_changed, track_changes?])
+     end}
+  end
+
+  defp localized(language, render, args) do
+    Gettext.with_locale(TcgCheapWeb.Gettext, language, fn ->
+      apply(render, args)
+      |> Enum.map(&article_locale_rendered(language, &1))
+    end)
   end
 
   attr :notice, :map, required: true
