@@ -33,6 +33,8 @@ defmodule TcgCheap.Sealed.Priciest do
           set_name: String.t() | nil,
           price: Decimal.t(),
           item_price: Decimal.t(),
+          domestic_price: Decimal.t() | nil,
+          abroad_price: Decimal.t() | nil,
           shop: String.t(),
           shop_name: String.t(),
           offer_url: String.t() | nil,
@@ -87,7 +89,7 @@ defmodule TcgCheap.Sealed.Priciest do
     top =
       products
       |> Enum.filter(&Map.has_key?(cheapest, &1.id))
-      |> Enum.sort_by(&cheapest[&1.id].price, {:desc, Decimal})
+      |> Enum.sort_by(&cheapest[&1.id].cheapest.price, {:desc, Decimal})
       |> Enum.take(@max_limit)
 
     summaries =
@@ -99,7 +101,7 @@ defmodule TcgCheap.Sealed.Priciest do
       market: market.code,
       currency: market.currency,
       on: today,
-      products: Enum.map(summaries, &row/1)
+      products: Enum.map(summaries, &row(&1, cheapest[&1.product.id]))
     }
   end
 
@@ -125,11 +127,31 @@ defmodule TcgCheap.Sealed.Priciest do
     |> Enum.filter(& &1.in_stock)
     |> Enum.group_by(& &1.product_id)
     |> Map.new(fn {product_id, offers} ->
-      {product_id, Enum.min_by(offers, & &1.price, Decimal)}
+      {product_id,
+       %{
+         cheapest: Enum.min_by(offers, & &1.price, Decimal),
+         domestic: cheapest_at(offers, market, :domestic),
+         abroad: cheapest_at(offers, market, :abroad)
+       }}
     end)
   end
 
-  defp row(%{product: product, verdict: verdict} = summary) do
+  # A domestic shop's compared price is its item price (delivery is only added
+  # for a shop abroad), so the item field is the "without delivery" figure a
+  # lead quotes; an abroad price is the delivered one.
+  defp cheapest_at(offers, market, :domestic) do
+    offers
+    |> Enum.filter(&Shops.domestic?(&1.shop, market))
+    |> Enum.min_by(&Map.get(&1, :item_price, &1.price), Decimal, fn -> nil end)
+  end
+
+  defp cheapest_at(offers, market, :abroad) do
+    offers
+    |> Enum.reject(&Shops.domestic?(&1.shop, market))
+    |> Enum.min_by(& &1.price, Decimal, fn -> nil end)
+  end
+
+  defp row(%{product: product, verdict: verdict} = summary, places) do
     cheapest = verdict.cheapest
 
     %{
@@ -141,6 +163,9 @@ defmodule TcgCheap.Sealed.Priciest do
       set_name: product.set_name,
       price: cheapest.price,
       item_price: cheapest.item_price,
+      domestic_price:
+        places.domestic && Map.get(places.domestic, :item_price, places.domestic.price),
+      abroad_price: places.abroad && places.abroad.price,
       shop: cheapest.shop,
       shop_name: Shops.name(cheapest.shop),
       offer_url: cheapest.url,

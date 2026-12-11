@@ -32,6 +32,8 @@ defmodule TcgCheap.Cards.Priciest do
           shop_name: String.t() | nil,
           offer_url: String.t() | nil,
           price: Decimal.t() | nil,
+          domestic_price: Decimal.t() | nil,
+          abroad_price: Decimal.t() | nil,
           cardmarket: Decimal.t() | nil,
           language: String.t() | nil,
           condition: atom() | nil,
@@ -122,6 +124,10 @@ defmodule TcgCheap.Cards.Priciest do
           []
 
         offer ->
+          same_variant = Enum.filter(offers, &(&1.variant == winner.variant))
+          domestic = cheapest_at(same_variant, market, :domestic)
+          abroad = cheapest_at(same_variant, market, :abroad)
+
           [
             %{
               card: offer.card,
@@ -130,6 +136,8 @@ defmodule TcgCheap.Cards.Priciest do
               shop_name: Shops.name(offer.shop),
               offer_url: offer.url,
               price: winner.price,
+              domestic_price: domestic && domestic.price,
+              abroad_price: abroad && abroad.price,
               cardmarket: Market.in_market(offer.trend, rate, market),
               language: offer.language || "en",
               condition: offer.condition,
@@ -204,6 +212,23 @@ defmodule TcgCheap.Cards.Priciest do
     |> Enum.min_by(& &1.price, Decimal, fn -> nil end)
   end
 
+  # A domestic shop's compared price is its item price. A shop abroad's is the
+  # compared price too, which carries its delivery only when a shop at home
+  # also has the card (`Guide.for_card/2`); otherwise it is the item price.
+  # The row's `price` is the cheapest of either, so a lead needs these two
+  # figures to keep the bases apart.
+  defp cheapest_at(offers, market, :domestic) do
+    offers
+    |> Enum.filter(&Shops.domestic?(&1.shop, market))
+    |> Enum.min_by(& &1.price, Decimal, fn -> nil end)
+  end
+
+  defp cheapest_at(offers, market, :abroad) do
+    offers
+    |> Enum.reject(&Shops.domestic?(&1.shop, market))
+    |> Enum.min_by(& &1.price, Decimal, fn -> nil end)
+  end
+
   # Without singles shops, what the market's card list ranks: Cardmarket's
   # trend, without a shop, as `TcgCheap.Cards.Expensive` reads it.
   defp trend_rows(market, today) do
@@ -217,6 +242,8 @@ defmodule TcgCheap.Cards.Priciest do
         shop_name: nil,
         offer_url: nil,
         price: row.price,
+        domestic_price: nil,
+        abroad_price: nil,
         cardmarket: row.price,
         language: "en",
         condition: nil,

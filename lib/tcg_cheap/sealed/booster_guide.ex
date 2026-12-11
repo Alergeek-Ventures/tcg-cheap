@@ -7,6 +7,13 @@ defmodule TcgCheap.Sealed.BoosterGuide do
   the newest set's products in stock (`latest`) and every recent set's
   products in stock by type (`by_type`, newest set first).
 
+  Every booster summary and every product row also names the cheapest in-stock
+  offer of each basis: `domestic`, a shop of the market's own country at its
+  item price (no delivery), and `abroad`, a shop abroad with delivery to the
+  market, each `%{shop: key, price: Decimal.t()}` or `nil`. Both come from the
+  row's own `verdict.shop_prices`, so a lead can say which price is which
+  without another read.
+
   A row names both of its prices. `cheapest` is the one the product page
   prints (`TcgCheap.Sealed.PriceGuide.verdict/4`'s `cheapest`); `typical` is
   the median of each shop's lowest item price, delivery not counted, and is
@@ -71,7 +78,8 @@ defmodule TcgCheap.Sealed.BoosterGuide do
   @doc """
   The booster price page: each English single booster a shop of the market has in
   stock (`boosters`, summaries, newest expansion first, at most #{@booster_sets}),
-  the cheapest of them (`cheapest`, nil when none) and the retail chains'
+  the cheapest of them (`cheapest`, nil when none; it carries the same
+  `domestic` and `abroad` offers as every summary) and the retail chains'
   deals running today (`retail_deals`).
   """
   @spec prices(DateTime.t(), Market.t()) :: %{
@@ -99,6 +107,7 @@ defmodule TcgCheap.Sealed.BoosterGuide do
       # `available` is as of the last refresh: keep the ones in stock now.
       |> Enum.filter(&(&1.verdict.cheapest && not &1.preorder?))
       |> Enum.take(@booster_sets)
+      |> Enum.map(&with_basis_offers(&1, market))
 
     %{
       boosters: boosters,
@@ -130,6 +139,7 @@ defmodule TcgCheap.Sealed.BoosterGuide do
       names
       |> set_products(now, market)
       |> Enum.filter(&(&1.verdict.cheapest && not &1.preorder?))
+      |> Enum.map(&with_basis_offers(&1, market))
       |> Enum.map(&priced(&1, single))
       |> with_card_values(rate, market)
       |> Enum.sort_by(& &1.price, Decimal)
@@ -208,6 +218,27 @@ defmodule TcgCheap.Sealed.BoosterGuide do
   @spec booster_box([map()]) :: map() | nil
   def booster_box(products),
     do: products |> booster_boxes() |> Enum.max_by(&length(&1.verdict.shop_prices), fn -> nil end)
+
+  # The cheapest in-stock offer of each basis, from the shop prices the verdict
+  # already holds (no query of its own): at home its item price, without
+  # delivery; abroad its price with delivery to the market. A lead quotes one
+  # basis, and the row's `cheapest` may be either.
+  defp with_basis_offers(%{verdict: verdict} = summary, %Market{} = market) do
+    Map.merge(summary, %{
+      domestic: basis_offer(verdict.shop_prices, market, :domestic),
+      abroad: basis_offer(verdict.shop_prices, market, :abroad)
+    })
+  end
+
+  defp basis_offer(shop_prices, market, basis) do
+    shop_prices
+    |> Enum.filter(&(Market.domestic?(&1.shop, market) == (basis == :domestic)))
+    |> Enum.min_by(& &1.price, Decimal, fn -> nil end)
+    |> case do
+      nil -> nil
+      %{shop: shop, price: price} -> %{shop: shop, price: price}
+    end
+  end
 
   defp price(%{typical_source: :shops, typical: typical}), do: typical
   defp price(%{cheapest: %{price: price}}), do: price
