@@ -687,6 +687,10 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
 /* Pull rates: one row per rarity, the rarest first; the chance on the right, "1 na 5 paczek" under the rarity. */
 .guide-world .pull-rates-estimate { align-items: start; display: flex; gap: .5rem; margin: 0 0 1rem; max-inline-size: 70ch; }
 .guide-world .pull-rates-estimate svg { flex: none; margin-block-start: .1rem; }
+/* An article's table keeps the width its content needs; when that is wider than
+   the reading column (a phone, or a long translation) it scrolls sideways where
+   it stands, instead of its last column being clipped by the page. */
+.guide-world .article-table { max-inline-size: 100%; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; }
 .guide-world .pull-rates { background: var(--paper); border-collapse: collapse; inline-size: 100%; }
 .guide-world .pull-rates :is(th, td) { border-block-end: 1px solid var(--rule); padding: .5rem .75rem; text-align: start; vertical-align: baseline; }
 .guide-world .pull-rates thead th { color: var(--muted); font-size: .8125rem; font-weight: 400; text-wrap: balance; }
