@@ -99,21 +99,21 @@ defmodule TcgCheap.Sealed.GiftPicks do
       Sealed.list_products!(query: [filter: [id: [in: ids], edition: :en, kind: [in: @kinds]]])
       |> Map.new(&{&1.id, &1})
 
-    deliveries = Delivered.deliveries(market, today)
+    deliveries = Delivered.deliveries(market)
 
     rows =
       offers
       |> Enum.filter(&Map.has_key?(products, &1.product_id))
       |> Enum.group_by(& &1.product_id)
-      |> Enum.map(fn {_product_id, offers} -> pick(offers, products, deliveries, market) end)
+      |> Enum.map(fn {_product_id, offers} -> pick(offers, products, deliveries) end)
 
     %{on: today, rows: rows}
   end
 
-  defp pick(offers, products, deliveries, market) do
+  defp pick(offers, products, deliveries) do
     offer = Enum.min_by(offers, & &1.price, Decimal)
     product = Map.fetch!(products, offer.product_id)
-    {shipping_from, free_shipping_from} = domestic_delivery(offer.shop, market, deliveries)
+    {shipping_from, free_shipping_from} = Map.get(deliveries, offer.shop, {nil, nil})
 
     %{
       product: product,
@@ -128,14 +128,6 @@ defmodule TcgCheap.Sealed.GiftPicks do
       shop_name: Shops.name(offer.shop),
       offer_url: offer.url
     }
-  end
-
-  # A shop at home's published delivery stands beside a price that excludes
-  # it; a shop abroad's is already inside its price.
-  defp domestic_delivery(shop, market, deliveries) do
-    if Market.domestic?(shop, market),
-      do: Map.get(deliveries, shop, {nil, nil}),
-      else: {nil, nil}
   end
 
   defp picks(rows, %Decimal{} = budget) do

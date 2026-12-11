@@ -4,16 +4,17 @@ defmodule TcgCheap.Sealed.Delivered do
   product page prints for that shop (`TcgCheap.Sealed.Market.compared/3`): a
   shop at home's item price, a shop abroad's with its delivery to the market.
 
-  The shop's published delivery from its own terms (`shipping_from`) and the
-  order value from which it is free (`free_shipping_from`) stand beside that
-  price as "from" figures and are never added to it: the product page shows
-  them that way, and a delivery price is often for another parcel. An offer
-  the market cannot price is left out, so an unknown delivery is never shown
-  as free.
+  A shop at home's published delivery from its own terms (`shipping_from`) and
+  the order value from which it is free (`free_shipping_from`) stand beside
+  that price as "from" figures and are never added to it: the product page
+  shows them that way, and a delivery price is often for another parcel. A
+  shop abroad's delivery is already inside its price and is not repeated. An
+  offer the market cannot price is left out, so an unknown delivery is never
+  shown as free.
   """
 
   alias TcgCheap.Sealed
-  alias TcgCheap.Sealed.{Market, Shop, Shops}
+  alias TcgCheap.Sealed.{Market, Shops}
 
   @type row :: %{
           shop: String.t(),
@@ -51,7 +52,7 @@ defmodule TcgCheap.Sealed.Delivered do
       |> Market.compared(market, today)
       |> Enum.filter(& &1.in_stock)
 
-    deliveries = deliveries(market, today)
+    deliveries = deliveries(market)
 
     %{
       product: product,
@@ -66,20 +67,18 @@ defmodule TcgCheap.Sealed.Delivered do
   end
 
   @doc """
-  The delivery each shop of the market publishes there, as
-  `{shipping_from, free_shipping_from}` by shop key, for a read that prices
-  many offers from the same shops. A shop at home's is its own; a shop
-  abroad's is the delivery `TcgCheap.Sealed.Market.price_terms/2` prices into
-  the market's currency for it. Read once for all shops, with one lookup per
-  currency, never once per offer.
+  The delivery each shop at home publishes, as `{shipping_from,
+  free_shipping_from}` by shop key, for a read that prices many offers from
+  the same shops. A shop abroad's delivery is already inside its compared
+  price, so it is not repeated here.
   """
-  @spec deliveries(Market.t(), Date.t()) :: %{
+  @spec deliveries(Market.t()) :: %{
           String.t() => {Decimal.t() | nil, Decimal.t() | nil}
         }
-  def deliveries(%Market{} = market, %Date{} = today) do
-    priced = Market.price_terms(market, today)
-
-    Map.new(Shops.keys(), &{&1, delivery(&1, market, priced)})
+  def deliveries(%Market{} = market) do
+    for shop <- Shops.all(), Market.domestic?(shop.key, market), into: %{} do
+      {shop.key, {shop.shipping_from, shop.free_shipping_from}}
+    end
   end
 
   defp row(offer, deliveries) do
@@ -94,19 +93,5 @@ defmodule TcgCheap.Sealed.Delivered do
       delivery_from: delivery_from,
       free_shipping_from: free_shipping_from
     }
-  end
-
-  defp delivery(shop, market, priced) do
-    if Market.domestic?(shop, market) do
-      case Shops.fetch(shop) do
-        {:ok, %Shop{shipping_from: shipping, free_shipping_from: free}} -> {shipping, free}
-        :error -> {nil, nil}
-      end
-    else
-      case Map.get(priced, shop) do
-        {_item_terms, {shipping, free}} -> {shipping, free}
-        _absent -> {nil, nil}
-      end
-    end
   end
 end
