@@ -26,7 +26,7 @@ defmodule TcgCheapWeb.Article do
 
   alias TcgCheap.ModuleDir
   alias TcgCheap.Sealed.Cache
-  alias TcgCheapWeb.{Languages, Paths, Region, SEO}
+  alias TcgCheapWeb.{LanguageNames, Paths, Region, SEO}
 
   @typedoc """
   One piece of an article:
@@ -234,18 +234,17 @@ defmodule TcgCheapWeb.Article do
   The notice to show when the chosen language is not the page's and a region in
   that language has a page on the same topic: nil otherwise.
 
-  The sentence is in the chosen language, the chrome's, and names the language
-  the page is written in; the link is the target page's own title, in that
-  language, and carries its `lang` and `hreflang`.
+  The sentence is in the chosen language, the chrome's; it names the language
+  the page is written in, then names the chosen language before the target
+  page's own title, which is the link and carries its `lang` and `hreflang`.
   """
   @spec notice(Region.t(), atom(), String.t()) ::
           %{
             language: String.t(),
             hreflang: String.t(),
             path: String.t(),
-            text: String.t(),
             article_language: String.t(),
-            article_language_name: String.t(),
+            link_language: String.t(),
             label: String.t()
           }
           | nil
@@ -257,9 +256,8 @@ defmodule TcgCheapWeb.Article do
           language: target.language,
           hreflang: target.hreflang,
           path: path,
-          text: gettext("Ten artykuł jest w innym języku."),
-          article_language: region.language,
-          article_language_name: Languages.get(region.language).name(),
+          article_language: LanguageNames.adverb(region.language),
+          link_language: capitalize_first(LanguageNames.adverb(target.language)),
           label: page_title(target, topic)
         }
       end)
@@ -267,6 +265,11 @@ defmodule TcgCheapWeb.Article do
       _same_language_or_no_target -> nil
     end
   end
+
+  # "Po polsku:" starts the second half of the notice's sentence; the adverb
+  # is written lowercase for the first half ("... jest po czesku").
+  defp capitalize_first(<<first::utf8, rest::binary>>),
+    do: String.upcase(<<first::utf8>>) <> rest
 
   # The target page's title in its own language: its article's title or one of
   # Poland's three pages' (which have no article module).
