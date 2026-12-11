@@ -5,9 +5,16 @@ defmodule TcgCheap.Sealed.Shops.UnitedKingdom do
   """
 
   alias TcgCheap.Sealed.Shop
-  alias TcgCheap.Sealed.ShopFeed.NopCommerce
+  alias TcgCheap.Sealed.ShopFeed.{NopCommerce, WooCommerce}
+
+  @root_product ~r|\A/[a-z0-9]+(?:-[a-z0-9]+)*/\z|
 
   @shops [
+    # It is Unicorn Cards and Games Ltd, in Saltaire
+    # (https://unicorncards.co.uk/uk-shipping, 2026-12-11): "Enjoy FREE Royal
+    # Mail 48h Tracked delivery on single card orders over £20 and on sealed
+    # product orders over £30!" Nothing else publishes a rate, so the
+    # cheapest paid delivery stays unknown; the shop reads single cards only.
     %Shop{
       key: "unicorncards",
       name: "Unicorn Cards",
@@ -20,6 +27,43 @@ defmodule TcgCheap.Sealed.Shops.UnitedKingdom do
       max_pages: 40,
       shipping_from: nil,
       free_shipping_from: nil,
+      pickup_city: nil
+    },
+    # Read from its WooCommerce Store API (checked 2026-12-11). Its Pokémon
+    # category also lists Japanese and Korean boxes, binders, portfolios and
+    # playmats, so only its sealed categories are read and a title naming
+    # another edition is left out. It is a UK online shop in Crewe with no
+    # collection.
+    # https://trainershaven.co.uk/shipping-policy/ (2026-12-11): "Free UK
+    # shipping on orders over £120", "Flat-rate UK shipping of £2.40 on all
+    # other orders".
+    %Shop{
+      key: "trainershaven",
+      name: "Trainer's Haven",
+      host: "trainershaven.co.uk",
+      source: WooCommerce,
+      category: "72",
+      sealed_categories: [
+        "booster-boxes",
+        "collection-boxes",
+        "trainer-boxes",
+        "booster-bundles",
+        "battle-decks",
+        "booster-packs",
+        "tins-pokemon",
+        "special-sets",
+        "blister-sets",
+        "mini-tins",
+        "poster-collection",
+        "sticker-collection"
+      ],
+      excluded_title_phrases: ["japanese", "korean"],
+      product_path: @root_product,
+      currency: "GBP",
+      country: "GB",
+      max_pages: 3,
+      shipping_from: Decimal.new("2.40"),
+      free_shipping_from: Decimal.new("120"),
       pickup_city: nil
     }
   ]
