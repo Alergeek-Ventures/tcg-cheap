@@ -108,10 +108,7 @@ defmodule TcgCheapWeb.Articles.Czechia.BoosterPrices do
   def blocks(%{cheapest: nil}) do
     [
       {:lead,
-       "Dnes žádný obchod neprodává anglický booster na skladě. Ceny se obnovují každý den."},
-      {:h2, "Zdroje"},
-      {:sources,
-       [{"CDMC: 30th Celebration a jazykové verze", "https://cdmc.cz/30th-celebration"}]}
+       "Dnes žádný obchod neprodává anglický booster na skladě. Ceny se obnovují každý den."}
     ]
   end
 
@@ -126,7 +123,7 @@ defmodule TcgCheapWeb.Articles.Czechia.BoosterPrices do
       {:table, ["Set", "Nejnižší cena", "Obchodů"], set_rows(data)},
       {:h2, "Co stojí bundle, Elite Trainer Box a Booster Box"},
       {:p, "Stejný den, stejný set: #{data.newest}. Ceny jsou nejnižší nabídky na skladě."},
-      {:table, ["Produkt", "Nejnižší cena", "Obchodů"], box_rows(data)},
+      box_block(data),
       {:p,
        "Celý " <>
          ArticleText.link("přehled produktů", data.products_path) <>
@@ -134,10 +131,8 @@ defmodule TcgCheapWeb.Articles.Czechia.BoosterPrices do
       {:h2, "Kdy booster nekupovat"},
       {:list,
        [
-         "Padělky: diskuse z roku 2023 zmiňuje balíčky za 10 až 30 Kč; obchod Bubuobchod " <>
+         "Padělky: diskuse z roku 2023 zmiňuje falešné kartičky; obchod Bubuobchod " <>
            "radí, jak je rozeznat.",
-         "Česky tištěné boostery neexistují. Sada 30th Celebration vyšla 16. září 2026 " <>
-           "současně ve dvanácti jazykových verzích a čeština mezi nimi není.",
          "Předobjednávka není skladem. Obchod ji odešle až po vydání setu."
        ]},
       {:h2, "Dovoz ze zahraničí"},
@@ -145,24 +140,25 @@ defmodule TcgCheapWeb.Articles.Czechia.BoosterPrices do
        "Od 1. července 2026 platí u zásilek ze zemí mimo EU do 150 eur clo 3 eura za " <>
          "položku. Položkou není jednotlivý balíček, ale zboží stejného druhu v jedné " <>
          "zásilce: pět stejných boosterů je jedna položka, booster a podložka dvě. Od " <>
-         "1. listopadu 2026 se k tomu přidává manipulační poplatek EU 2 eura za položku, " <>
-         "a to bez ohledu na hodnotu zásilky. U zásilky nad 150 eur se clo 3 eura neplatí " <>
-         "a clo se počítá obvykle podle země původu, druhu a hodnoty zboží; poplatek " <>
-         "2 eura zůstává. Clo i poplatek vybírá celní správa při dovozu, často přes " <>
-         "dopravce nebo poštu, která si k nim účtuje vlastní poplatek za proclení; " <>
-         "zaplatit je můžeš i tehdy, když jsi DPH zaplatil už při nákupu. Clo 3 eura " <>
-         "skončí 1. července 2028."},
+         "1. listopadu 2026 se k tomu přidává manipulační poplatek EU 2 eura za položku " <>
+         "u všech dovezených zásilek. U zásilky nad 150 eur se clo 3 eura neplatí " <>
+         "a platí běžné clo podle celního sazebníku; poplatek 2 eura zůstává. Clo " <>
+         "i poplatek vybírá celní správa při dovozu; zaplatit je " <>
+         "můžeš i tehdy, když jsi DPH zaplatil už při nákupu. Clo 3 eura skončí " <>
+         "1. července 2028."},
       {:note,
        "Údaje o cle, poplatcích a padělcích jsou ověřené " <>
          Format.date(data.facts_checked_on) <> "."},
       {:h2, "Zdroje"},
       {:sources,
        [
-         {"Nařízení Rady (EU) 2026/382 ze 11. února 2026: clo 3 eura",
+         {"Nařízení Rady (EU) 2026/382 z 11. února 2026: clo 3 eura",
           "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R0382"},
          {"Nařízení Komise v přenesené pravomoci (EU) 2026/2152 z 21. září 2026: " <>
             "manipulační poplatek 2 eura",
           "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R2152"},
+         {"Evropská komise: dočasné clo 3 eura (vodítko, 8. 6. 2026)",
+          "https://taxation-customs.ec.europa.eu/news/guidance-and-legal-text-temporary-flat-fee-low-value-imports-which-will-apply-until-1-july-2028-2026-06-08_en"},
          {"Celní správa: zásilky e-commerce",
           "https://celnisprava.gov.cz/cz/clo/e-commerce/Stranky/Z%C3%A1silky-e-commerce.aspx"},
          {"Celní správa: manipulační poplatek 2 eura",
@@ -170,8 +166,7 @@ defmodule TcgCheapWeb.Articles.Czechia.BoosterPrices do
          {"Bubuobchod: jak poznat falešné Pokémon produkty",
           "https://www.bubuobchod.cz/jak-poznat-falesne-pokemon-produkty"},
          {"eMimino: falešné kartičky (diskuse z roku 2023)",
-          "https://www.emimino.cz/diskuse/pokemon-ne-originalni-karticky-488230/"},
-         {"CDMC: 30th Celebration a jazykové verze", "https://cdmc.cz/30th-celebration"}
+          "https://www.emimino.cz/diskuse/pokemon-ne-originalni-karticky-488230/"}
        ]}
     ]
   end
@@ -213,7 +208,15 @@ defmodule TcgCheapWeb.Articles.Czechia.BoosterPrices do
     end)
   end
 
-  defp box_rows(_no_boxes) do
-    [["Bundle, Elite Trainer Box a Booster Box", "Dnes nejsou na skladě", "0 obchodů"]]
+  # Missing data is a sentence, not a table row: a row of zeroes reads as a
+  # price list.
+  defp box_block(%{boxes: boxes} = data) when is_list(boxes) and boxes != [] do
+    {:table, ["Produkt", "Nejnižší cena", "Obchodů"], box_rows(data)}
+  end
+
+  defp box_block(_no_boxes) do
+    {:p,
+     "Pro tuto edici dnes žádný obchod neprodává Booster Bundle, Elite Trainer Box " <>
+       "ani Booster Box na skladě."}
   end
 end
