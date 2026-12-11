@@ -1,25 +1,32 @@
 defmodule TcgCheapWeb.Articles.Czechia.BoosterPrices do
   @moduledoc """
   Czechia's "Kolik stojí Pokémon booster?": today's cheapest boosters in the
-  shops of the Czech market, the same set's Booster Bundle, Elite Trainer Box
+  shops of the Czech market, the newest set's Booster Bundle, Elite Trainer Box
   and Booster Box, and what a buyer should not pay.
 
-  Every price is today's: the boosters come from
-  `TcgCheap.Sealed.BoosterGuide.prices/2` for the region's market, and the
-  boxes from the same shops' in-stock offers (`TcgCheap.Sealed.Summary`).
-  Nothing is quoted from a price list or a publisher's recommendation.
+  Every number is today's, from `TcgCheap.Sealed.BoosterGuide.guide/1` for the
+  region's market: the boosters, their shops and the box prices are the same
+  cached read the guide's Polish booster page uses. Nothing is quoted from a
+  price list or a publisher's recommendation.
+
+  Two dates are named separately: the page's date is the day the shops were
+  read, and the hand-checked facts (customs, counterfeit packs) carry the day
+  they were last checked, in a note of their own.
   """
 
   use TcgCheapWeb.Article
 
-  alias TcgCheap.Sealed
-  alias TcgCheap.Sealed.{BoosterGuide, Stock, Summary}
+  alias TcgCheap.Sealed.BoosterGuide
   alias TcgCheap.Sealed.Shops
-  alias TcgCheapWeb.{Format, Paths}
+  alias TcgCheapWeb.{ArticleText, Format, Paths}
 
   # The products a buyer compares with a single booster.
   @box_kinds [:booster_bundle, :elite_trainer_box, :booster_box]
   @box_order %{booster_bundle: 0, elite_trainer_box: 1, booster_box: 2}
+
+  # Customs, the handling fee and the counterfeit warning were checked here and
+  # are not read from the database; the page dates them separately.
+  @facts_checked_on ~D[2026-12-11]
 
   @impl true
   def topic, do: :booster_prices
@@ -47,25 +54,25 @@ defmodule TcgCheapWeb.Articles.Czechia.BoosterPrices do
       "Elite Trainer Box a Booster Box a kdy nekupovat."
   end
 
-  # Prices change every day the shops are read, so the article is as fresh as
-  # today's data; a day without a fetch keeps the last prices it has.
   @impl true
-  def updated_on(_data), do: Date.utc_today()
+  def updated_on(%{today: today}), do: today
+
+  # The sitemap reads no data; the page reads today's prices, so it changes daily.
+  def updated_on(_no_data), do: Date.utc_today()
 
   @impl true
-  def data(region, now) do
-    %{boosters: boosters, cheapest: cheapest, today: today} =
-      BoosterGuide.prices(now, region.market)
-
-    newest = List.first(boosters)
+  def data(region, _now) do
+    page = BoosterGuide.guide(region.market)
+    newest = List.first(page.boosters)
 
     %{
-      today: today,
-      sets: Enum.map(boosters, &set_row(region, &1)),
-      cheapest: cheapest,
+      today: page.today,
+      sets: Enum.map(page.boosters, &set_row(region, &1)),
+      cheapest: page.cheapest,
       newest: newest && newest.product.set_name,
-      boxes: newest && boxes(region, now, newest.product.set_name),
-      products_path: Paths.page_path(region, :products)
+      boxes: boxes(page, region),
+      products_path: Paths.page_path(region, :products),
+      facts_checked_on: @facts_checked_on
     }
   end
 
@@ -78,45 +85,33 @@ defmodule TcgCheapWeb.Articles.Czechia.BoosterPrices do
     }
   end
 
-  # The newest set's bundle, Elite Trainer Box and Booster Box where its
-  # shops have them in stock, cheapest first within their order. A box's
-  # price is the lowest one a buyer can pay today, not a typical one.
-  defp boxes(region, now, set) do
-    now
-    |> in_stock_boxes(region, set)
-    |> Summary.list(now, region.market)
-    |> Enum.filter(&(&1.verdict.cheapest && not &1.preorder?))
-    |> Enum.sort_by(
-      &{Map.fetch!(@box_order, &1.product.kind), Decimal.to_float(&1.verdict.cheapest.price)}
-    )
-    |> Enum.map(fn summary ->
+  # The newest set's bundle, Elite Trainer Box and Booster Box where the
+  # market's shops have them: the guide's own read of that set's products, so
+  # the page and the home cover price the same rows.
+  defp boxes(%{latest: %{products: products}}, region) do
+    products
+    |> Enum.filter(&(&1.product.kind in @box_kinds))
+    |> Enum.sort_by(&{Map.fetch!(@box_order, &1.product.kind), Decimal.to_float(&1.cheapest)})
+    |> Enum.map(fn product ->
       %{
-        name: summary.product.name,
-        path: Paths.page_path(region, {:product, summary.product.slug}),
-        price: summary.verdict.cheapest.price,
-        shops: length(summary.verdict.shop_prices)
+        name: product.product.name,
+        path: Paths.page_path(region, {:product, product.product.slug}),
+        price: product.cheapest,
+        shops: length(product.verdict.shop_prices)
       }
     end)
   end
 
-  defp in_stock_boxes(now, region, set) do
-    Sealed.list_products!(
-      query: [
-        filter:
-          Stock.in_stock_filter(region.market, now) ++
-            [edition: :en, set_name: set, kind: [in: @box_kinds]],
-        select: Summary.fields()
-      ]
-    )
-  end
+  defp boxes(_no_latest_set, _region), do: []
 
   @impl true
   def blocks(%{cheapest: nil}) do
     [
       {:lead,
        "Dnes žádný obchod neprodává anglický booster na skladě. Ceny se obnovují každý den."},
-      {:p,
-       "Česky tištěné boostery neexistují: hra vychází ve dvanácti jazykových verzích a čeština mezi nimi není."}
+      {:h2, "Zdroje"},
+      {:sources,
+       [{"CDMC: 30th Celebration a jazykové verze", "https://cdmc.cz/30th-celebration"}]}
     ]
   end
 
@@ -133,59 +128,75 @@ defmodule TcgCheapWeb.Articles.Czechia.BoosterPrices do
       {:p, "Stejný den, stejný set: #{data.newest}. Ceny jsou nejnižší nabídky na skladě."},
       {:table, ["Produkt", "Nejnižší cena", "Obchodů"], box_rows(data)},
       {:p,
-       "Celý [přehled produktů](#{data.products_path}) ukazuje i ostatní edice a nabídky jednotlivých obchodů."},
+       "Celý " <>
+         ArticleText.link("přehled produktů", data.products_path) <>
+         " ukazuje i ostatní edice a nabídky jednotlivých obchodů."},
       {:h2, "Kdy booster nekupovat"},
       {:list,
        [
-         "Originální booster nekoupíš pod zhruba 50 Kč. Balíčky za 10 až 30 Kč z večerek a " <>
-           "vietnamských prodejen jsou téměř vždy falzifikáty; ceny 10 až 30 Kč uvádí diskuse " <>
-           "z roku 2023.",
-         "Starší sety a limitované boxy mají přirážku. Než zaplatíš, porovnej cenu s " <>
-           "Cardmarketem a s dnešními nabídkami v přehledu.",
-         "Česky tištěné boostery neexistují. Hra vychází ve dvanácti jazykových verzích a čeština " <>
-           "mezi nimi není. V češtině vyšla pravidla sady Battle Academy 2024 CZ/SK; jazyk jejích " <>
-           "karet výrobce neuvádí.",
+         "Padělky: diskuse z roku 2023 zmiňuje balíčky za 10 až 30 Kč; obchod Bubuobchod " <>
+           "radí, jak je rozeznat.",
+         "Česky tištěné boostery neexistují. Sada 30th Celebration vyšla 16. září 2026 " <>
+           "současně ve dvanácti jazykových verzích a čeština mezi nimi není.",
          "Předobjednávka není skladem. Obchod ji odešle až po vydání setu."
        ]},
       {:h2, "Dovoz ze zahraničí"},
       {:p,
-       "Od 1. července 2026 platí u zásilek do 150 eur clo 3 eura za položku. Od 1. listopadu " <>
-         "2026 k tomu Evropská unie přidala manipulační poplatek 2 eura za položku; jeho výši " <>
-         "stanovil unijní akt z 26. října 2026. K obojímu se připočítává 21 % DPH; u dražší " <>
-         "zásilky clo 3 eura neplatí, poplatek a DPH ano."},
+       "Od 1. července 2026 platí u zásilek ze zemí mimo EU do 150 eur clo 3 eura za " <>
+         "položku. Položkou není jednotlivý balíček, ale zboží stejného druhu v jedné " <>
+         "zásilce: pět stejných boosterů je jedna položka, booster a podložka dvě. Od " <>
+         "1. listopadu 2026 se k tomu přidává manipulační poplatek EU 2 eura za položku, " <>
+         "a to bez ohledu na hodnotu zásilky. U zásilky nad 150 eur se clo 3 eura neplatí " <>
+         "a clo se počítá obvykle podle země původu, druhu a hodnoty zboží; poplatek " <>
+         "2 eura zůstává. Clo i poplatek vybírá celní správa při dovozu, často přes " <>
+         "dopravce nebo poštu, která si k nim účtuje vlastní poplatek za proclení; " <>
+         "zaplatit je můžeš i tehdy, když jsi DPH zaplatil už při nákupu. Clo 3 eura " <>
+         "skončí 1. července 2028."},
+      {:note,
+       "Údaje o cle, poplatcích a padělcích jsou ověřené " <>
+         Format.date(data.facts_checked_on) <> "."},
       {:h2, "Zdroje"},
       {:sources,
        [
-         {"Celní správa: manipulační poplatek 2 eura",
-          "https://celnisprava.gov.cz/cz/tiskove-zpravy/2026/Stranky/Evropsk%C3%A1-unie-zav%C3%A1d%C3%AD-nov%C4%9B-manipula%C4%8Dn%C3%AD-poplatek-2-EUR-na-dovoz-z%C3%A1silek-ze-t%C5%99et%C3%ADch-zem%C3%AD.aspx"},
+         {"Nařízení Rady (EU) 2026/382 ze 11. února 2026: clo 3 eura",
+          "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R0382"},
+         {"Nařízení Komise v přenesené pravomoci (EU) 2026/2152 z 21. září 2026: " <>
+            "manipulační poplatek 2 eura",
+          "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R2152"},
          {"Celní správa: zásilky e-commerce",
           "https://celnisprava.gov.cz/cz/clo/e-commerce/Stranky/Z%C3%A1silky-e-commerce.aspx"},
+         {"Celní správa: manipulační poplatek 2 eura",
+          "https://celnisprava.gov.cz/cz/tiskove-zpravy/2026/Stranky/Evropsk%C3%A1-unie-zav%C3%A1d%C3%AD-nov%C4%9B-manipula%C4%8Dn%C3%AD-poplatek-2-EUR-na-dovoz-z%C3%A1silek-ze-t%C5%99et%C3%ADch-zem%C3%AD.aspx"},
          {"Bubuobchod: jak poznat falešné Pokémon produkty",
           "https://www.bubuobchod.cz/jak-poznat-falesne-pokemon-produkty"},
          {"eMimino: falešné kartičky (diskuse z roku 2023)",
           "https://www.emimino.cz/diskuse/pokemon-ne-originalni-karticky-488230/"},
-         {"CDMC: 30th Celebration a jazykové verze", "https://cdmc.cz/30th-celebration"},
-         {"Mysi doupě: Battle Academy 2024 CZ/SK",
-          "https://www.mysidoupe.eu/pokemon-tcg--battle-academy-2024-cz-sk/"}
+         {"CDMC: 30th Celebration a jazykové verze", "https://cdmc.cz/30th-celebration"}
        ]}
     ]
   end
 
-  defp lead(%{cheapest: cheapest, newest: newest}) do
-    %{verdict: verdict} = cheapest
+  # The answer names the set its price is from: the cheapest booster is often
+  # not the newest set's, and the two must not be mixed.
+  defp lead(%{cheapest: cheapest}) do
+    %{product: product, verdict: verdict} = cheapest
     shop = Shops.name(verdict.cheapest.shop)
 
-    "Booster z nejnovější edice #{newest} stojí dnes od #{Format.price(verdict.cheapest.price)} " <>
-      "v obchodě #{shop}.#{typical_sentence(verdict.typical)}"
+    "Nejlevnější booster je dnes z edice #{product.set_name}: od " <>
+      "#{Format.price(verdict.cheapest.price)} v obchodě #{shop}." <>
+      typical_sentence(verdict)
   end
 
-  defp typical_sentence(%Decimal{} = typical), do: " Obvykle stojí #{Format.price(typical)}."
-  defp typical_sentence(_unknown), do: ""
+  # "Obvykle" is a shop price: a Cardmarket trend is a reference, not what shops ask.
+  defp typical_sentence(%{typical_source: :shops, typical: %Decimal{} = typical}),
+    do: " Obvykle stojí #{Format.price(typical)}."
+
+  defp typical_sentence(_verdict), do: ""
 
   defp set_rows(data) do
     Enum.map(data.sets, fn row ->
       [
-        "[#{row.name}](#{row.path})",
+        ArticleText.link(row.name, row.path),
         Format.price(row.price),
         Format.shops(row.shops)
       ]
@@ -195,7 +206,7 @@ defmodule TcgCheapWeb.Articles.Czechia.BoosterPrices do
   defp box_rows(%{boxes: boxes}) when is_list(boxes) and boxes != [] do
     Enum.map(boxes, fn row ->
       [
-        "[#{row.name}](#{row.path})",
+        ArticleText.link(row.name, row.path),
         Format.price(row.price),
         Format.shops(row.shops)
       ]
