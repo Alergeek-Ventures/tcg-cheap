@@ -8,6 +8,8 @@ defmodule TcgCheapWeb.MarkdownController do
 
   use TcgCheapWeb, :controller
 
+  alias Plug.Conn.Status
+
   alias TcgCheap.Cards
 
   alias TcgCheap.Sealed.{
@@ -214,22 +216,35 @@ defmodule TcgCheapWeb.MarkdownController do
   # A region's article, in the region's language, which the region prefix put
   # in the process; the article's own blocks are the page's (TcgCheapWeb.Article).
   def article(conn, %{"slug" => slug}) do
+    case Article.fetch(conn.assigns.region, slug) do
+      nil -> not_found(conn)
+      module -> article_page(conn, module)
+    end
+  end
+
+  defp article_page(conn, module) do
     region = conn.assigns.region
 
-    case Article.fetch(region, slug) do
-      nil ->
-        not_found(conn)
-
-      module ->
-        read = Article.read(module, region)
-
-        seo =
-          Gettext.with_locale(TcgCheapWeb.Gettext, region.language, fn ->
-            Article.seo(module, region, read.data)
-          end)
-
-        send_markdown(conn, seo, ArticleMarkdown.body(read, seo))
+    case Article.read_or_error(module, region) do
+      {:ok, read} -> send_article(conn, module, region, read)
+      {:error, error, stacktrace} -> article_unavailable(conn, module, region, error, stacktrace)
     end
+  end
+
+  defp send_article(conn, module, region, read) do
+    seo =
+      Gettext.with_locale(TcgCheapWeb.Gettext, region.language, fn ->
+        Article.seo(module, region, read.data)
+      end)
+
+    send_markdown(conn, seo, ArticleMarkdown.body(read, seo))
+  end
+
+  # A failed read is reported and answered with the same 503 the article's HTML
+  # page gives, instead of a bare 500.
+  defp article_unavailable(conn, module, region, error, stacktrace) do
+    TcgCheapWeb.ArticleFailure.report(:read, module, region, error, stacktrace)
+    unavailable(conn)
   end
 
   def product(conn, %{"slug" => slug}) do
@@ -324,5 +339,14 @@ defmodule TcgCheapWeb.MarkdownController do
     |> put_resp_content_type("text/markdown")
     |> put_resp_header("x-robots-tag", "noindex")
     |> send_resp(404, PageMarkdown.not_found())
+  end
+
+  # An article the site has but cannot read today: its HTML page's 503, with
+  # the status's own phrase (which that page also prints).
+  defp unavailable(conn) do
+    conn
+    |> put_resp_content_type("text/markdown")
+    |> put_resp_header("x-robots-tag", "noindex")
+    |> send_resp(503, "# #{Status.reason_phrase(503)}\n")
   end
 end
