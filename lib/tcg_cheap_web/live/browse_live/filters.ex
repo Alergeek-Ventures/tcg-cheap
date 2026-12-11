@@ -5,6 +5,7 @@ defmodule TcgCheapWeb.BrowseLive.Filters do
 
   use Gettext, backend: TcgCheapWeb.Gettext
 
+  alias TcgCheap.Cards.Bands
   alias TcgCheap.Sealed.{Editions, Kinds}
   alias TcgCheapWeb.{Format, Paths, SEO}
 
@@ -50,13 +51,13 @@ defmodule TcgCheapWeb.BrowseLive.Filters do
     filters = Map.merge(filters, Map.new(changes))
 
     params =
-      [
-        q: filters.query,
-        rodzaj: filters.kind,
-        wersja: edition_value(filters),
-        rozszerzenie: if(filters.mode == :cards, do: filters.expansion),
-        sort: if(filters.mode == :products, do: filters[:sort])
-      ]
+      ([
+         q: filters.query,
+         rodzaj: filters.kind,
+         wersja: edition_value(filters),
+         rozszerzenie: if(filters.mode == :cards, do: filters.expansion),
+         sort: filters[:sort] && Atom.to_string(filters.sort)
+       ] ++ card_params(filters))
       |> Enum.reject(fn {_key, value} -> value in [nil, ""] end)
       |> Enum.map(fn {key, value} -> {key, to_string(value)} end)
 
@@ -71,8 +72,15 @@ defmodule TcgCheapWeb.BrowseLive.Filters do
 
   def base_path(_filters), do: Paths.products()
 
-  @doc "Whether a kind, an edition or an expansion is chosen."
-  def filtered?(filters), do: filters.kind || edition_value(filters) || filters.expansion
+  # The card list's price band, in the region's currency.
+  defp card_params(%{mode: :cards} = filters),
+    do: [cena: filters[:band] && Bands.value(filters.band)]
+
+  defp card_params(_filters), do: []
+
+  @doc "Whether a kind, an edition, an expansion or a price band is chosen."
+  def filtered?(filters),
+    do: filters.kind || edition_value(filters) || filters.expansion || filters[:band]
 
   attr :filters, :map, required: true
   attr :facets, :map, required: true

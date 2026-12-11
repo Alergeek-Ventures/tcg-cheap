@@ -344,6 +344,9 @@ defmodule TcgCheapWeb.CrawlController do
     Disallow: /health
     Disallow: /lang/
     Disallow: /region/
+    # Each list's filters are their own uncached lists, and a crawler has the
+    # list without them.
+    Disallow: /*?*cena=
     Disallow: /*?*sort=
 
     Sitemap: #{url(~p"/sitemap.xml")}

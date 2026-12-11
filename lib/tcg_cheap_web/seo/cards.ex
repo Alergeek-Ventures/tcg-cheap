@@ -31,7 +31,7 @@ defmodule TcgCheapWeb.SEO.Cards do
       social_image_alt: if(market, do: RegionText.cards_title(), else: SEO.home_image_alt()),
       alternates: SEO.alternates(:cards),
       robots:
-        if(Enum.any?(~w(q rozszerzenie), &Map.has_key?(params, &1)),
+        if(Enum.any?(~w(q rozszerzenie cena sort), &Map.has_key?(params, &1)),
           do: "noindex, follow",
           else: "index, follow"
         ),

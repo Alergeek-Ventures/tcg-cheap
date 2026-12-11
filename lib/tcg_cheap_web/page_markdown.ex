@@ -530,9 +530,13 @@ defmodule TcgCheapWeb.PageMarkdown do
     ])
   end
 
-  defp spread_range(%{from: 0, to: to}), do: "poniżej #{Format.whole_price(to)}"
-  defp spread_range(%{from: from, to: nil}), do: "od #{Format.whole_price(from)}"
-  defp spread_range(%{from: from, to: to}), do: Format.whole_price_range(from, to)
+  defp spread_range(%{from: from, to: to}) do
+    cond do
+      Decimal.eq?(from, 0) -> "poniżej #{Format.band_price(to)}"
+      is_nil(to) -> "od #{Format.band_price(from)}"
+      true -> Format.band_range(from, to)
+    end
+  end
 
   defp spread_share(count, total) do
     case round(count * 100 / total) do

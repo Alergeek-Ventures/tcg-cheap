@@ -29,6 +29,7 @@ defmodule TcgCheap.Countries.Sweden do
       # cheap cards' converted trends, keep öre – and only when they have any
       # ("8 kr", "3,50 kr").
       decimals: 2,
+      bands: [0, 5, 10, 20, 50, 100, 200, 500, 1000, 2000],
       whole_prices_from: Decimal.new(10),
       language: "sv",
       hreflang: "sv-SE",

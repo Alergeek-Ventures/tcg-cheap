@@ -217,10 +217,10 @@ defmodule TcgCheapWeb.Articles.Portugal.CardValue do
   end
 
   defp band_row(%{to: nil} = bin),
-    do: ["acima de " <> Format.whole_price(bin.from), count(bin.count)]
+    do: ["acima de " <> Format.band_price(bin.from), count(bin.count)]
 
   defp band_row(bin),
-    do: [Format.whole_price_range(bin.from, bin.to), count(bin.count)]
+    do: [Format.band_range(bin.from, bin.to), count(bin.count)]
 
   defp count(number),
     do: "#{Format.number(number)} #{ArticleText.plural(number, ["carta", "cartas"])}"
@@ -231,7 +231,7 @@ defmodule TcgCheapWeb.Articles.Portugal.CardValue do
     last = Enum.find(Enum.reverse(bins), &(&1.count > 0))
 
     if last && last.to do
-      {:p, "Acima de #{Format.whole_price(last.to)} não há nenhuma carta em stock hoje."}
+      {:p, "Acima de #{Format.band_price(last.to)} não há nenhuma carta em stock hoje."}
     end
   end
 

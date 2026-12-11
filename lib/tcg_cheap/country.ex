@@ -18,6 +18,10 @@ defmodule TcgCheap.Country do
     * `currency` – the ISO code its prices are in, with the
       `currency_symbol` prices write after the amount and the `decimals`
       they show (0 for whole units, as forints are);
+    * `bands` – the price bands its own amounts fall between, in whole
+      units of that currency, lowest first from zero, with strings for edges
+      below one ("0.25"); the value guide and the card list read them, and a
+      region without them gets no band filter;
     * `language` – the page language unless the visitor chose another, and
       `hreflang`, the language and country search engines are told;
     * `popular_languages` – at most two other languages many people there
@@ -45,6 +49,7 @@ defmodule TcgCheap.Country do
           currency: String.t(),
           currency_symbol: String.t(),
           decimals: non_neg_integer(),
+          bands: [integer() | String.t()],
           language: String.t(),
           hreflang: String.t(),
           popular_languages: [String.t()],

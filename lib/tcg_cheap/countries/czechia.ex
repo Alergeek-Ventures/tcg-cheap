@@ -25,6 +25,7 @@ defmodule TcgCheap.Countries.Czechia do
       currency: "CZK",
       currency_symbol: "Kč",
       decimals: 0,
+      bands: [0, 25, 50, 100, 250, 500, 1000, 2500, 5000],
       language: "cs",
       hreflang: "cs-CZ",
       # Slovak is read here too, but the guide has no Slovak interface yet.

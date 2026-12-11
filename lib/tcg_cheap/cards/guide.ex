@@ -133,9 +133,18 @@ defmodule TcgCheap.Cards.Guide do
     ]
 
     order =
-      if filters.query == "",
-        do: [desc_nulls_last: dynamic([_, _, _, p], p.trend)] ++ order,
-        else: order
+      case Map.get(filters, :sort) do
+        :asc ->
+          [{:asc_nulls_last, dynamic([_, _, _, p], p.trend)} | order]
+
+        :desc ->
+          [{:desc_nulls_last, dynamic([_, _, _, p], p.trend)} | order]
+
+        nil ->
+          if filters.query == "",
+            do: [desc_nulls_last: dynamic([_, _, _, p], p.trend)] ++ order,
+            else: order
+      end
 
     # The sort already reads every matching card, so the window counts them
     # in the same pass.
@@ -356,9 +365,42 @@ defmodule TcgCheap.Cards.Guide do
     words = String.split(filters.query, ~r/\s+/, trim: true)
     expansion = Map.get(filters, :expansion)
 
-    if Shops.singles?(market),
-      do: offered_cards(filters, words, expansion, market),
-      else: catalogue_cards(filters, words, expansion, market)
+    query =
+      if Shops.singles?(market),
+        do: offered_cards(filters, words, expansion, market),
+        else: catalogue_cards(filters, words, expansion, market)
+
+    band_filter(query, Map.get(filters, :band), market)
+  end
+
+  # A price band is in the market's currency while the trend is in euro, so
+  # the band compares the amount the row shows: the trend converted at the
+  # market's Cardmarket rate and rounded to its decimals.
+  defp band_filter(query, nil, _market), do: query
+
+  defp band_filter(query, {from, to}, market) do
+    case Market.cardmarket_rate(market, Date.utc_today()) do
+      %{rate: rate} ->
+        query
+        |> where(
+          [_, _, _, p],
+          fragment("round(? * ?, ?) >= ?", p.trend, ^rate, ^market.decimals, ^from)
+        )
+        |> below(to, rate, market.decimals)
+
+      nil ->
+        where(query, false)
+    end
+  end
+
+  defp below(query, nil, _rate, _digits), do: query
+
+  defp below(query, to, rate, digits) do
+    where(
+      query,
+      [_, _, _, p],
+      fragment("round(? * ?, ?) < ?", p.trend, ^rate, ^digits, ^to)
+    )
   end
 
   # A search also finds the cards no shop stocks (they have pages with the
