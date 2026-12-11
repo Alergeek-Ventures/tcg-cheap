@@ -16,6 +16,21 @@ defmodule TcgCheapWeb.ArticleText do
           | {:bold, String.t()}
           | {:link, String.t(), String.t()}
 
+  @doc """
+  The form a count takes, from the language's plural forms in order: one, few,
+  many – and Slovenian's dual between one and few. The forms are the wording
+  around the number, not the number itself:
+  `ArticleText.plural(3, ["obchod", "obchody", "obchodů"])` is
+  `"obchody"`, so the sentence supplies the count ("3 obchody").
+  Gettext's plural rule for the page's language picks the form; a language
+  with fewer forms than the list ignores the rest.
+  """
+  @spec plural(integer(), [String.t()]) :: String.t()
+  def plural(count, forms) when is_integer(count) and count >= 0 and forms != [] do
+    locale = Gettext.get_locale(TcgCheapWeb.Gettext)
+    Enum.at(forms, Gettext.Plural.plural(locale, count), List.last(forms))
+  end
+
   @doc "A block's text as its segments, in order."
   @spec segments(String.t()) :: [segment()]
   def segments(text) do
