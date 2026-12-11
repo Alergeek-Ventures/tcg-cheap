@@ -81,9 +81,22 @@ defmodule TcgCheapWeb.Format do
 
   defp price(value, region), do: fractional_price(value, region)
 
-  defp fractional_price(value, region) do
-    rounded = Decimal.round(value, region.market.decimals)
-    [whole, fraction] = rounded |> Decimal.to_string(:normal) |> String.split(".")
+  defp fractional_price(value, region, places \\ nil)
+
+  defp fractional_price(value, _region, 0), do: value |> Decimal.round(0) |> whole_price()
+
+  defp fractional_price(value, region, nil),
+    do: fractional_price(value, region, region.market.decimals)
+
+  defp fractional_price(value, region, places) do
+    [whole | rest] =
+      value |> Decimal.round(places) |> Decimal.to_string(:normal) |> String.split(".")
+
+    fraction =
+      rest
+      |> List.first("")
+      |> String.pad_trailing(places, "0")
+
     with_currency(group(whole) <> decimal_separator() <> fraction, region.currency_symbol)
   end
 
@@ -132,6 +145,11 @@ defmodule TcgCheapWeb.Format do
 
   def whole_price(value) when is_integer(value),
     do: with_currency(number(value), currency_symbol())
+
+  @doc ~S(A chart tick below one whole unit, in the currency's own fraction: "0,12 zł", "0,02 €".)
+  @spec chart_price(Decimal.t(), non_neg_integer()) :: String.t()
+  def chart_price(%Decimal{} = value, places) when is_integer(places),
+    do: fractional_price(value, Region.current(), places)
 
   @doc ~S'Whole amounts from–to with one currency symbol: "9 570–12 228 zł", "€ 9.570–12.228".'
   @spec whole_price_range(integer(), integer()) :: String.t()

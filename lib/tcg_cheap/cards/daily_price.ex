@@ -21,6 +21,21 @@ defmodule TcgCheap.Cards.DailyPrice do
   actions do
     defaults [:read]
 
+    read :history do
+      description "A card's stored daily trends for a period, earliest day first."
+
+      argument :cardmarket_id, :integer, allow_nil?: false
+      argument :since, :date, allow_nil?: false
+      argument :until, :date, allow_nil?: false
+
+      filter expr(
+               cardmarket_id == ^arg(:cardmarket_id) and priced_on >= ^arg(:since) and
+                 priced_on <= ^arg(:until)
+             )
+
+      prepare build(sort: [priced_on: :asc])
+    end
+
     create :record do
       accept [:cardmarket_id, :priced_on, :trend, :trend_holo]
       upsert? true

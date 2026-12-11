@@ -724,6 +724,12 @@ defmodule TcgCheap.Cards.Guide do
   end
 
   @doc """
+  The answer a card page leads with: the first variant with a shop price,
+  else the first one.
+  """
+  def primary(%{answers: answers}), do: Enum.find(answers, & &1.cheapest) || hd(answers)
+
+  @doc """
   A card's page in the market: every current offer of its shops there, each
   `price` the item price in the market's currency, with `compared` (by offer
   id) its compared price, nil for a shop only listed; and an answer per
