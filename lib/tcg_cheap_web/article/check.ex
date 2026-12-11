@@ -50,6 +50,15 @@ defmodule TcgCheapWeb.Article.Check do
             "#{region.code}: article slug #{inspect(slug)} is not lowercase ASCII kebab-case"
     end
 
+    # `TcgCheapWeb.SetCanonical` reads the end of a one-segment path with
+    # `Paths.expansion_id/1` (`-<digits>`), so it would 301 the article to a set
+    # page; the Markdown and link-preview routes would still serve it.
+    for slug <- slugs, Regex.match?(~r/-\d+\z/, slug) do
+      raise ArgumentError,
+            "#{region.code}: article slug #{inspect(slug)} ends in -<digits>, " <>
+              "which the site takes for a set URL and redirects; end it with a word instead"
+    end
+
     for slug <- slugs, slug in pages do
       raise ArgumentError,
             "#{region.code}: article slug #{inspect(slug)} is also a page of the region"
