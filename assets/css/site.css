@@ -100,7 +100,14 @@
 /* The region hint: a strip under the masthead, never a redirect. */
 .guide-world .region-hint { align-items: center; background: var(--bench-light); border-block-end: 1px solid var(--rule); display: flex; flex-wrap: wrap; font-size: .875rem; gap: .25rem 1rem; padding-block: .5rem; padding-inline: max(1rem, calc((100% - 72rem) / 2 + 1rem)); }
 /* The language notice stands between the chrome and the article: keep the kicker off its border. */
-.guide-world .article-language { margin-block-end: 1.5rem; }
+.guide-world .region-hint.article-language { display: block; margin-block-end: 1.5rem; }
+/* One sentence with the link in it, wrapping freely: no button, no icon column,
+   no second column (the region hint's own flex row is for its flags). */
+.guide-world .region-hint.article-language p { display: block; flex: none; }
+.guide-world .region-hint.article-language a { color: var(--ink); display: inline; font-weight: 700; min-block-size: 0; text-decoration: underline; text-underline-offset: .2em; }
+.guide-world .region-hint.article-language a:active { color: var(--orange); }
+/* On a phone the whole sentence and the title still fit two lines. */
+@media (max-width: 30rem) { .guide-world .region-hint.article-language { font-size: .8125rem; } }
 .guide-world .region-hint p { align-items: center; display: flex; flex: 1 1 16rem; gap: .5rem; margin: 0; }
 .guide-world .region-hint img { border-radius: 2px; box-shadow: 0 0 0 1px var(--rule); flex: none; }
 /* Switching is the action, a dark button; staying is a quiet underlined link. */

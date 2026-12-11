@@ -8,6 +8,8 @@ defmodule TcgCheapWeb.ArticleComponents do
 
   use TcgCheapWeb, :html
 
+  use Gettext, backend: TcgCheapWeb.Gettext
+
   alias TcgCheapWeb.ArticleText
 
   attr :read, :map,
@@ -153,25 +155,26 @@ defmodule TcgCheapWeb.ArticleComponents do
 
   @doc """
   The notice of a page on a topic another region has in the chosen language
-  (`TcgCheapWeb.Article.notice/3`): a sentence in the chosen language and the
-  name of the language the page is written in, then a link to the same page in
-  the chosen language, named as that page names itself. Both names carry their
-  `lang`, the link also its `hreflang`.
+  (`TcgCheapWeb.Article.notice/3`): one sentence in the chosen language. It
+  names the language the page is written in, then names the chosen language
+  before the same page's title there, which is the link and carries its
+  `lang` and `hreflang`.
   """
   def language_notice(assigns) do
     ~H"""
     <aside id="article-language" class="region-hint article-language">
       <p>
-        {@notice.text}
-        <span lang={@notice.article_language}>{@notice.article_language_name}</span>
+        {gettext("Ten artykuł jest %{article_language}. %{link_language}:",
+          article_language: @notice.article_language,
+          link_language: @notice.link_language
+        )}
+        <a
+          id="article-language-link"
+          href={@notice.path}
+          hreflang={@notice.hreflang}
+          lang={@notice.language}
+        >{@notice.label}</a>
       </p>
-      <a
-        id="article-language-link"
-        class="region-hint-switch"
-        href={@notice.path}
-        hreflang={@notice.hreflang}
-        lang={@notice.language}
-      >{@notice.label}</a>
     </aside>
     """
   end
