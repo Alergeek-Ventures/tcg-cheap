@@ -94,7 +94,11 @@ defmodule TcgCheap.Cards.SinglesBanner do
     cards = Guide.market_cards(market)
     deal = best_deal(cards, market)
     deal = deal && Guide.with_public_identity(deal)
-    top = Enum.max_by(cards, &Guide.price/1, Decimal, fn -> nil end)
+    # A card in stock that Cardmarket does not price has no price to rank by.
+    top =
+      cards
+      |> Enum.filter(&Guide.price/1)
+      |> Enum.max_by(&Guide.price/1, Decimal, fn -> nil end)
 
     %{
       deal: deal && deal_view(deal, Guide.images([deal])),
