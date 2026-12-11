@@ -27,8 +27,8 @@ defmodule TcgCheapWeb.Language do
   @doc ~S(The decimal separator of numbers in text: "," or ".".)
   @callback decimal_separator() :: String.t()
 
-  @doc ~S(Whether a price writes its currency before the amount: "€ 69,95" in Dutch, "69,95 €" elsewhere.)
-  @callback currency_first?() :: boolean()
+  @doc ~S(An amount with its currency symbol: "€ 69,95" in Dutch, "69,95 €" elsewhere, "£5.99" in English.)
+  @callback with_currency(amount :: String.t(), symbol :: String.t()) :: String.t()
 
   @doc ~S(The separator between groups of three digits: a no-break space, "." in Dutch, "," in English.)
   @callback thousands_separator() :: String.t()

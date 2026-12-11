@@ -30,7 +30,7 @@ defmodule TcgCheapWeb.Languages.Czech do
   def decimal_separator, do: ","
 
   @impl true
-  def currency_first?, do: false
+  def with_currency(amount, symbol), do: amount <> @nbsp <> symbol
 
   @impl true
   # Czech groups thousands with a no-break space: "1 299 Kč".

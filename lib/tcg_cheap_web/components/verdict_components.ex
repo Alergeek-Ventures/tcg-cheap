@@ -374,6 +374,16 @@ defmodule TcgCheapWeb.VerdictComponents do
             date: Format.date(rate.date)
           )
 
+        # The pound leads its amount ("£0.84"), so the rate takes its symbol;
+        # the empty currency placeholder leaves the one space it stood in.
+        "£" ->
+          gettext("Kurs %{rate} %{currency} za euro z kursów NBP z %{date}.",
+            rate: Format.price(rate.rate),
+            currency: "",
+            date: Format.date(rate.date)
+          )
+          |> String.replace("  ", " ")
+
         # A rate tens or hundreds of units to the euro reads in hundredths.
         currency ->
           gettext("Kurs %{rate} %{currency} za euro z kursów NBP z %{date}.",

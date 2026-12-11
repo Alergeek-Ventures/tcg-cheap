@@ -33,7 +33,7 @@ defmodule TcgCheapWeb.Languages.Polish do
   def decimal_separator, do: ","
 
   @impl true
-  def currency_first?, do: false
+  def with_currency(amount, symbol), do: amount <> @nbsp <> symbol
 
   @impl true
   def thousands_separator, do: @nbsp

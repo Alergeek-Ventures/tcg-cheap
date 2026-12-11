@@ -36,7 +36,7 @@ defmodule TcgCheapWeb.Languages.Slovenian do
   def decimal_separator, do: ","
 
   @impl true
-  def currency_first?, do: false
+  def with_currency(amount, symbol), do: amount <> @nbsp <> symbol
 
   @impl true
   # Slovenian shops group thousands with a period: "1.299,00 €".
