@@ -141,4 +141,25 @@ defmodule TcgCheapWeb.Region do
   @doc "The region this process renders; Poland's when none was set."
   @spec current() :: t()
   def current, do: Process.get(__MODULE__) || poland()
+
+  @doc """
+  Runs `fun` with `region` as the process's region, restoring the previous one
+  afterwards. A read shared through `TcgCheap.Sealed.Cache` runs in whichever
+  process reads it again (a request, or the cache's background refresh), so it
+  must set the region its formatting needs instead of inheriting one.
+  """
+  @spec with(t(), (-> result)) :: result when result: term()
+  def with(%__MODULE__{} = region, fun) do
+    previous = Process.get(__MODULE__)
+    put(region)
+
+    try do
+      fun.()
+    after
+      case previous do
+        nil -> Process.delete(__MODULE__)
+        previous -> Process.put(__MODULE__, previous)
+      end
+    end
+  end
 end

@@ -159,11 +159,10 @@ defmodule TcgCheapWeb.SEO do
   @doc "An article by us, last changed on `modified_on` (nil when no data says)."
   @spec article(String.t(), Date.t() | nil, String.t()) :: map()
   def article(headline, modified_on, canonical) do
-    %{
+    data = %{
       "@type" => "Article",
       "headline" => headline,
       "inLanguage" => Gettext.get_locale(TcgCheapWeb.Gettext),
-      "dateModified" => modified_on && Date.to_iso8601(modified_on),
       "author" => %{
         "@type" => "Organization",
         "name" => "TCG Cheap",
@@ -171,6 +170,9 @@ defmodule TcgCheapWeb.SEO do
       },
       "mainEntityOfPage" => canonical
     }
+
+    # No date is not "changed today": leave the key out rather than send null.
+    if modified_on, do: Map.put(data, "dateModified", Date.to_iso8601(modified_on)), else: data
   end
 
   @doc "The price range of in-stock offers (each with a `Decimal` `price`), for a Product."

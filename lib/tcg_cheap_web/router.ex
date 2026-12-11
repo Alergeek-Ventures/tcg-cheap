@@ -279,6 +279,24 @@ defmodule TcgCheapWeb.Router do
       plug TcgCheapWeb.Locale, code
     end
 
+    # The card scanner is a tool of its own: its own session makes every visit
+    # a full document load, so even a LiveView navigation arrives with the
+    # cross-origin isolation headers the in-browser model needs. It is declared
+    # before the guide's session: routes match in definition order, and the
+    # guide's one-segment article route would shadow the scanner's slug.
+    # The scanner is the camera and its sheet alone: no footer, no search bar.
+    live_session :"scanner_#{code}",
+      on_mount: [{TcgCheapWeb.Locale, code}],
+      session: {TcgCheapWeb.Locale, :session, []} do
+      scope "/#{code}", TcgCheapWeb do
+        pipe_through [:browser, :"region_#{code}", :cross_origin_isolated]
+
+        for {page, slug} <- region.pages, page == :scanner do
+          live "/#{slug}", ScannerLive, :scanner
+        end
+      end
+    end
+
     live_session :"guide_#{code}",
       on_mount: [{TcgCheapWeb.Locale, code}, TcgCheapWeb.SiteFooter, TcgCheapWeb.SiteSearch],
       session: {TcgCheapWeb.Locale, :session, []} do
@@ -331,22 +349,6 @@ defmodule TcgCheapWeb.Router do
         pipe_through [:browser, :"region_#{code}", :set_canonical]
 
         live "/:slug", ArticleLive
-      end
-    end
-
-    # The card scanner is a tool of its own: its own session makes every visit
-    # a full document load, so even a LiveView navigation arrives with the
-    # cross-origin isolation headers the in-browser model needs.
-    # The scanner is the camera and its sheet alone: no footer, no search bar.
-    live_session :"scanner_#{code}",
-      on_mount: [{TcgCheapWeb.Locale, code}],
-      session: {TcgCheapWeb.Locale, :session, []} do
-      scope "/#{code}", TcgCheapWeb do
-        pipe_through [:browser, :"region_#{code}", :cross_origin_isolated]
-
-        for {page, slug} <- region.pages, page == :scanner do
-          live "/#{slug}", ScannerLive, :scanner
-        end
       end
     end
   end

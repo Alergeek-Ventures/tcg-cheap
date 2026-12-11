@@ -57,24 +57,20 @@ defmodule TcgCheapWeb.Paths do
   # lists (Poland's three articles), else nil.
   def page_path(%Region{pages: pages} = region, page) when is_atom(page) do
     case pages do
-      %{^page => slug} -> join(region, [slug])
-      %{} -> article_path(region, page)
+      %{^page => slug} ->
+        join(region, [slug])
+
+      %{} ->
+        case TcgCheapWeb.Article.slug(region, page) do
+          nil -> nil
+          slug -> join(region, [slug])
+        end
     end
   end
 
-  def page_path(%Region{} = region, {:article, topic}) do
-    case TcgCheapWeb.Article.slug(region, topic) do
-      nil -> nil
-      slug -> join(region, [slug])
-    end
-  end
-
-  defp article_path(region, topic) do
-    case TcgCheapWeb.Article.slug(region, topic) do
-      nil -> nil
-      slug -> join(region, [slug])
-    end
-  end
+  # The same page by the name a parsed article carries: {:article, :booster_prices}
+  # is the page the atom names in the region, Poland's built-in one included.
+  def page_path(%Region{} = region, {:article, topic}), do: page_path(region, topic)
 
   # Each segment encoded as a verified route encodes an interpolated one.
   defp join(%Region{code: code}, segments),
