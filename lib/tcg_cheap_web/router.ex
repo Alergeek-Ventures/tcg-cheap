@@ -269,6 +269,10 @@ defmodule TcgCheapWeb.Router do
     plug TcgCheapWeb.SetCanonical
   end
 
+  pipeline :article_route do
+    plug TcgCheapWeb.ArticleRoute
+  end
+
   # A region's public pages share history and LiveView navigation. Crossing a
   # live_session boundary forces a full document reload, including on Safari:
   # switching regions reloads anyway.
@@ -344,9 +348,10 @@ defmodule TcgCheapWeb.Router do
       end
 
       # The region's articles last: any other one-segment path is a page above,
-      # and an unknown slug is a 404 (TcgCheapWeb.ArticleLive).
+      # and a slug no article has is a 404 before the LiveView mounts
+      # (TcgCheapWeb.ArticleRoute).
       scope "/#{code}", TcgCheapWeb do
-        pipe_through [:browser, :"region_#{code}", :set_canonical]
+        pipe_through [:browser, :"region_#{code}", :set_canonical, :article_route]
 
         live "/:slug", ArticleLive
       end
