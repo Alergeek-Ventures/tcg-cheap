@@ -45,7 +45,7 @@ defmodule TcgCheap.Countries.Netherlands do
       # Cheapest tracked parcel from Germany up to 2 kg: DHL Paket Online.
       cardmarket_shipping_eur: Decimal.new("15.49"),
       slugs: %{products: "producten", expansions: "sets", cards: "kaarten"},
-      pages: %{scanner: "scanner", graded_cards: "gegradeerde-kaarten", shops: "winkels"},
+      pages: %{scanner: "scanner", graded_cards: "gegradeerde-kaarten", shops: "winkels"}
     }
   end
 

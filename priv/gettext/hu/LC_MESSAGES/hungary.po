@@ -11,62 +11,62 @@ msgstr ""
 "Language: hu\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: lib/tcg_cheap/countries/hungary.ex:149
+#: lib/tcg_cheap/countries/hungary.ex:150
 #, elixir-autogen, elixir-format
 msgid "%{expansion}: porównaj ceny boosterów, ETB, boxów i kolekcji w sklepach wysyłających na Węgry."
 msgstr "%{expansion}: hasonlítsd össze a boosterek, ETB-k, boxok és gyűjtői dobozok árait a Magyarországra szállító boltokban."
 
-#: lib/tcg_cheap/countries/hungary.ex:167
+#: lib/tcg_cheap/countries/hungary.ex:168
 #, elixir-autogen, elixir-format
 msgid "%{name}: teraz żaden sklep wysyłający na Węgry nie ma tego produktu na stanie."
 msgstr "%{name}: most egyik Magyarországra szállító boltban sincs raktáron."
 
-#: lib/tcg_cheap/countries/hungary.ex:158
+#: lib/tcg_cheap/countries/hungary.ex:159
 #, elixir-autogen, elixir-format
 msgid "Boostera %{expansion} żaden sklep wysyłający na Węgry nie ma teraz na stanie."
 msgstr "%{expansion} boostert most egyik Magyarországra szállító bolt sem tart raktáron."
 
-#: lib/tcg_cheap/countries/hungary.ex:83
+#: lib/tcg_cheap/countries/hungary.ex:84
 #, elixir-autogen, elixir-format
 msgid "Ceny Pokémon TCG ze sklepów wysyłających na Węgry, sprawdzane codziennie."
 msgstr "Pokémon TCG árak a Magyarországra szállító boltokból, naponta ellenőrizve."
 
-#: lib/tcg_cheap/countries/hungary.ex:212
+#: lib/tcg_cheap/countries/hungary.ex:213
 #, elixir-autogen, elixir-format
 msgid "Ceny węgierskich sklepów są bez wysyłki, a sklepów z zagranicy – z wysyłką na Węgry. Do Cardmarket doliczamy %{shipping} za paczkę z Niemiec."
 msgstr "A magyar boltok árait szállítási díj nélkül, a külföldiekét magyarországi szállítással mutatjuk. A Cardmarket-árhoz egy Németországból küldött csomag szállítási díját adjuk hozzá: %{shipping}."
 
-#: lib/tcg_cheap/countries/hungary.ex:178
+#: lib/tcg_cheap/countries/hungary.ex:179
 #, elixir-autogen, elixir-format
 msgid "Ceny ze sklepów z zagranicy są z wysyłką na Węgry."
 msgstr "A külföldi boltok árai a magyarországi szállítást is tartalmazzák."
 
-#: lib/tcg_cheap/countries/hungary.ex:90
+#: lib/tcg_cheap/countries/hungary.ex:91
 #, elixir-autogen, elixir-format
 msgid "Najtańsze oferty Pokémon TCG w sklepach wysyłających na Węgry."
 msgstr "A legolcsóbb Pokémon TCG ajánlatok a Magyarországra szállító boltokban."
 
-#: lib/tcg_cheap/countries/hungary.ex:75
+#: lib/tcg_cheap/countries/hungary.ex:76
 #, elixir-autogen, elixir-format
 msgid "Porównaj ceny Pokémon TCG w sklepach wysyłających na Węgry. Sprawdź oferty boosterów, ETB i boxów, historię cen i czy warto kupić teraz."
 msgstr "Hasonlítsd össze a Pokémon TCG árakat a Magyarországra szállító boltokban. Nézd meg a boosterek, ETB-k és boxok ajánlatait, az ár alakulását, és hogy megéri-e most venni."
 
-#: lib/tcg_cheap/countries/hungary.ex:63
+#: lib/tcg_cheap/countries/hungary.ex:64
 #, elixir-autogen, elixir-format
 msgid "Przejdź do wersji węgierskiej"
 msgstr "Váltás a magyar oldalra"
 
-#: lib/tcg_cheap/countries/hungary.ex:183
+#: lib/tcg_cheap/countries/hungary.ex:184
 #, elixir-autogen, elixir-format
 msgid "Cena sklepu z zagranicy to ta, którą sklep podaje kupującym z Węgier. Gdy podaje ją tylko w swojej walucie (polskie sklepy w złotych), przeliczamy ją na forinty po dziennych kursach NBP. Strona sklepu może być po polsku albo w innym języku."
 msgstr "A külföldi bolt ára az, amelyet a bolt a magyarországi vásárlóknak ad meg. Ha csak a saját pénznemében adja meg (a lengyel boltok zlotyban), a napi NBP-árfolyamokon számoljuk át forintra. A bolt oldala lehet lengyel vagy más nyelvű."
 
-#: lib/tcg_cheap/countries/hungary.ex:60
+#: lib/tcg_cheap/countries/hungary.ex:61
 #, elixir-autogen, elixir-format
 msgid "Wygląda na to, że jesteś na Węgrzech."
 msgstr "Úgy tűnik, Magyarországon vagy."
 
-#: lib/tcg_cheap/countries/hungary.ex:57
+#: lib/tcg_cheap/countries/hungary.ex:58
 #, elixir-autogen, elixir-format
 msgid "Węgry"
 msgstr "Magyarország"
@@ -76,7 +76,7 @@ msgstr "Magyarország"
 msgid "wysyłka z Węgier"
 msgstr "Magyarországról"
 
-#: lib/tcg_cheap/countries/hungary.ex:174
+#: lib/tcg_cheap/countries/hungary.ex:175
 #, elixir-autogen, elixir-format
 msgid "z wysyłką z Niemiec"
 msgstr "Németországból, szállítással együtt"
@@ -86,142 +86,142 @@ msgstr "Németországból, szállítással együtt"
 msgid "z wysyłką z Węgier"
 msgstr "Magyarországról, szállítással együtt"
 
-#: lib/tcg_cheap/countries/hungary.ex:192
+#: lib/tcg_cheap/countries/hungary.ex:193
 #, elixir-autogen, elixir-format
 msgid "Ceny pochodzą z publicznych feedów produktowych sklepów, pobieranych raz dziennie, i są w forintach. Ceny węgierskich sklepów nie obejmują dostawy, a sklepów za granicą obejmują wysyłkę na Węgry."
 msgstr "Az árak a boltok nyilvános termékfeedjeiből származnak, naponta egyszer töltjük le őket, és forintban vannak. A magyar boltok árai nem tartalmazzák a szállítást, a külföldi boltok árai a Magyarországra szállítást is."
 
-#: lib/tcg_cheap/countries/hungary.ex:197
+#: lib/tcg_cheap/countries/hungary.ex:198
 #, elixir-autogen, elixir-format
 msgid "Dobra cena to najwyżej 95% typowej, normalna najwyżej 110%, powyżej jest drogo. Dobra cena musi też być najwyżej 95% zwykłej ceny produktu z ostatnich %{window} dni i trendu Cardmarket w forintach (po kursach NBP) z przesyłką z Niemiec, gdy są znane."
 msgstr "Jó ár: legfeljebb a jellemző ár 95%-a, átlagos ár: legfeljebb 110%-a, afölött drága. A jó árnak emellett legfeljebb a termék elmúlt %{window} napban szokásos árának 95%-a, és – ha ismert – a Cardmarket-trend forintban (NBP-árfolyamon), Németországból szállítással számolt értékének 95%-a lehet."
 
-#: lib/tcg_cheap/countries/hungary.ex:203
+#: lib/tcg_cheap/countries/hungary.ex:204
 #, elixir-autogen, elixir-format
 msgid "Przy mniejszej liczbie sklepów nie ma oceny, a jako kontekst podajemy trend Cardmarket w forintach."
 msgstr "Ha kevesebb bolt árulja, nincs értékelés; kontextusként a Cardmarket-trendet mutatjuk forintban."
 
-#: lib/tcg_cheap/countries/hungary.ex:67
+#: lib/tcg_cheap/countries/hungary.ex:68
 #, elixir-autogen, elixir-format
 msgid "Ta lokalizacja jest poza Węgrami. Wpisz miejscowość."
 msgstr "Ez a hely Magyarországon kívül van. Írj be egy települést."
 
-#: lib/tcg_cheap/countries/hungary.ex:70
+#: lib/tcg_cheap/countries/hungary.ex:71
 #, elixir-autogen, elixir-format
 msgid "np. Debrecen"
 msgstr "pl. Debrecen"
 
-#: lib/tcg_cheap/countries/hungary.ex:101
+#: lib/tcg_cheap/countries/hungary.ex:102
 #, elixir-autogen, elixir-format
 msgid "%{card} – cena karty Pokémon na Węgrzech"
 msgstr "%{card}: Pokémon-kártya ára Magyarországon"
 
-#: lib/tcg_cheap/countries/hungary.ex:106
+#: lib/tcg_cheap/countries/hungary.ex:107
 #, elixir-autogen, elixir-format
 msgid "%{name} %{number}: od %{price} w sklepach wysyłających na Węgry."
 msgstr "%{name} %{number}: %{price}-tól a Magyarországra szállító boltokban."
 
-#: lib/tcg_cheap/countries/hungary.ex:94
+#: lib/tcg_cheap/countries/hungary.ex:95
 #, elixir-autogen, elixir-format
 msgid "Angielskie karty Pokémon TCG w sklepach wysyłających na Węgry."
 msgstr "Angol Pokémon TCG kártyák a Magyarországra szállító boltokban."
 
-#: lib/tcg_cheap/countries/hungary.ex:115
+#: lib/tcg_cheap/countries/hungary.ex:116
 #, elixir-autogen, elixir-format
 msgid "Angielskie karty Pokémon TCG w sklepach wysyłających na Węgry: %{cards} na stanie."
 msgstr "Angol Pokémon TCG kártyák a Magyarországra szállító boltokban: %{cards} raktáron."
 
-#: lib/tcg_cheap/countries/hungary.ex:129
+#: lib/tcg_cheap/countries/hungary.ex:130
 #, elixir-autogen, elixir-format
 msgid "Brak na stanie w węgierskich sklepach"
 msgstr "Magyar boltokban nincs raktáron"
 
-#: lib/tcg_cheap/countries/hungary.ex:122
+#: lib/tcg_cheap/countries/hungary.ex:123
 #, elixir-autogen, elixir-format
 msgid "Brak w węgierskich sklepach"
 msgstr "Magyar boltokban nincs"
 
-#: lib/tcg_cheap/countries/hungary.ex:144
+#: lib/tcg_cheap/countries/hungary.ex:145
 #, elixir-autogen, elixir-format
 msgid "Ceny bez dostawy. Z zagranicy: z wysyłką na Węgry."
 msgstr "Az árak szállítási díj nélkül értendők. Külföldről: Magyarországra szállítással."
 
-#: lib/tcg_cheap/countries/hungary.ex:97
+#: lib/tcg_cheap/countries/hungary.ex:98
 #, elixir-autogen, elixir-format
 msgid "Ceny kart Pokémon TCG na Węgrzech"
 msgstr "Pokémon TCG kártyaárak Magyarországon"
 
-#: lib/tcg_cheap/countries/hungary.ex:140
+#: lib/tcg_cheap/countries/hungary.ex:141
 #, elixir-autogen, elixir-format
 msgid "z wysyłką na Węgry"
 msgstr "Magyarországra szállítással"
 
-#: lib/tcg_cheap/countries/hungary.ex:126
+#: lib/tcg_cheap/countries/hungary.ex:127
 #, elixir-autogen, elixir-format
 msgid "Brak w sklepach wysyłających na Węgry"
 msgstr "Nincs a Magyarországra szállító boltokban"
 
-#: lib/tcg_cheap/countries/hungary.ex:134
+#: lib/tcg_cheap/countries/hungary.ex:135
 #, elixir-autogen, elixir-format
 msgid "Porównujemy najtańszą ofertę z ceną na Cardmarket z wysyłką: według niej sklepy wyceniają karty. Dobra cena jest co najmniej 5% niższa od niej i od samej ceny na Cardmarket bez wysyłki, normalna – najwyżej 10% wyższa od ceny z wysyłką, wyższa – drogo. Ceny węgierskich sklepów są bez dostawy, zagranicznych – z wysyłką na Węgry."
 msgstr "A legolcsóbb ajánlatot a Cardmarket szállítással számolt árához mérjük: a boltok ehhez igazítják a kártyák árát. A jó ár legalább 5%-kal alacsonyabb nála és a szállítás nélküli Cardmarket-árnál is, a normál legfeljebb 10%-kal magasabb a szállítással számolt árnál, e fölött drága. A magyar boltok árai szállítási díj nélkül értendők, a külföldieké Magyarországra szállítással."
 
-#: lib/tcg_cheap/countries/hungary.ex:259
+#: lib/tcg_cheap/countries/hungary.ex:260
 #, elixir-autogen, elixir-format
 msgid "Dziś żaden sklep na Węgrzech nie ma nic na stanie."
 msgstr "Ma egyetlen üzlet Magyarországon sem tart semmit készleten."
 
-#: lib/tcg_cheap/countries/hungary.ex:251
+#: lib/tcg_cheap/countries/hungary.ex:252
 #, elixir-autogen, elixir-format
 msgid "Dziś żaden sklep na Węgrzech nie ma sealed produktu na stanie."
 msgstr "Ma egyetlen üzlet Magyarországon sem tart készleten sealed terméket."
 
-#: lib/tcg_cheap/countries/hungary.ex:247
+#: lib/tcg_cheap/countries/hungary.ex:248
 #, elixir-autogen, elixir-format
 msgid "Nie znamy jeszcze sklepów na Węgrzech."
 msgstr "Még nem ismerünk üzleteket Magyarországon."
 
-#: lib/tcg_cheap/countries/hungary.ex:219
+#: lib/tcg_cheap/countries/hungary.ex:220
 #, elixir-autogen, elixir-format
 msgid "Sklepy i dostawa na Węgrzech"
 msgstr "Üzletek és szállítás Magyarországon"
 
-#: lib/tcg_cheap/countries/hungary.ex:225
+#: lib/tcg_cheap/countries/hungary.ex:226
 #, elixir-autogen, elixir-format
 msgid "Sklepy na Węgrzech"
 msgstr "Üzletek Magyarországon"
 
-#: lib/tcg_cheap/countries/hungary.ex:222
+#: lib/tcg_cheap/countries/hungary.ex:223
 #, elixir-autogen, elixir-format
 msgid "Sklepy z Pokémon TCG i ceny dostawy na Węgrzech"
 msgstr "Pokémon TCG üzletek és szállítási árak Magyarországon"
 
-#: lib/tcg_cheap/countries/hungary.ex:232
+#: lib/tcg_cheap/countries/hungary.ex:233
 #, elixir-autogen, elixir-format
 msgid "Sklepy z zagranicy z dostawą na Węgry"
 msgstr "Külföldi üzletek, amelyek Magyarországra szállítanak"
 
-#: lib/tcg_cheap/countries/hungary.ex:236
+#: lib/tcg_cheap/countries/hungary.ex:237
 #, elixir-autogen, elixir-format
 msgid "Sklepy z zagranicy z dostawą na Węgry: %{count}."
 msgstr "Külföldi üzletek, amelyek Magyarországra szállítanak: %{count}."
 
-#: lib/tcg_cheap/countries/hungary.ex:229
+#: lib/tcg_cheap/countries/hungary.ex:230
 #, elixir-autogen, elixir-format
 msgid "W sklepie na Węgrzech (cena bez dostawy, sklep)"
 msgstr "Magyarországi üzletben (termékár szállítás nélkül, üzlet)"
 
-#: lib/tcg_cheap/countries/hungary.ex:255
+#: lib/tcg_cheap/countries/hungary.ex:256
 #, elixir-autogen, elixir-format
 msgid "Żaden znany nam sklep z zagranicy nie dostarcza na Węgry."
 msgstr "Általunk ismert külföldi üzlet nem szállít Magyarországra."
 
-#: lib/tcg_cheap/countries/hungary.ex:262
+#: lib/tcg_cheap/countries/hungary.ex:263
 #, elixir-autogen, elixir-format
 msgid "Na Węgrzech"
 msgstr "Magyarországon"
 
-#: lib/tcg_cheap/countries/hungary.ex:241
+#: lib/tcg_cheap/countries/hungary.ex:242
 #, elixir-autogen, elixir-format
 msgid "Liczby to produkty z ostatniego sprawdzenia sklepu; nie wszystkie muszą być dostępne z dostawą na Węgry."
 msgstr "A számok a bolt legutóbbi ellenőrzésének termékei; nem mindegyiket lehet Magyarországra szállítani."
