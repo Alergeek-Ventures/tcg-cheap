@@ -43,10 +43,15 @@ defmodule TcgCheapWeb.Articles.Czechia.BoosterPrices do
       "Elite Trainer Box a Booster Box a kdy nekupovat."
   end
 
-  def description(%{cheapest: %{product: product, verdict: verdict}}) do
-    "Booster z edice #{product.set_name} stojí dnes od " <>
-      "#{Format.price(verdict.cheapest.price)}. Ceny boosterů podle setů a boxů " <>
-      "pro Česko."
+  def description(%{cheapest_domestic: %{product: product, price: price}}) do
+    "Booster z edice #{product.set_name} stojí dnes od #{Format.price(price)} " <>
+      "v českém obchodě. Ceny boosterů podle setů a boxů pro Česko."
+  end
+
+  def description(%{cheapest_abroad: %{product: product, price: price}}) do
+    "Booster z edice #{product.set_name} mají dnes jen zahraniční obchody: " <>
+      "s dopravou do Česka od #{Format.price(price)}. Ceny boosterů podle setů " <>
+      "a boxů pro Česko."
   end
 
   def description(_no_offers) do
@@ -74,6 +79,8 @@ defmodule TcgCheapWeb.Articles.Czechia.BoosterPrices do
       today: page.today,
       sets: Enum.map(page.boosters, &set_row(region, &1)),
       cheapest: page.cheapest,
+      cheapest_domestic: page.cheapest_domestic,
+      cheapest_abroad: page.cheapest_abroad,
       newest: newest && newest.product.set_name,
       boxes: boxes(page, region),
       products_path: Paths.page_path(region, :products),
@@ -177,15 +184,34 @@ defmodule TcgCheapWeb.Articles.Czechia.BoosterPrices do
   end
 
   # The answer names the set its price is from: the cheapest booster is often
-  # not the newest set's, and the two must not be mixed.
-  defp lead(%{cheapest: cheapest}) do
-    %{product: product, verdict: verdict} = cheapest
-    shop = Shops.name(verdict.cheapest.shop)
-
-    "Nejlevnější booster je dnes z edice #{product.set_name}: od " <>
-      "#{Format.price(verdict.cheapest.price)} v obchodě #{shop}." <>
-      typical_sentence(verdict)
+  # not the newest set's, and the two must not be mixed. It answers with the
+  # cheapest booster in a Czech shop (its item price, "bez dopravy", as the
+  # product page words it); a delivered price from abroad is a second, labelled
+  # sentence. "Only shops abroad have it" reads the page-level offers over every
+  # set, not one summary's.
+  defp lead(
+         %{cheapest_domestic: %{summary: summary, product: product, price: price, shop: shop}} =
+           data
+       ) do
+    "Nejlevnější booster je dnes z edice #{product.set_name}: #{Format.price(price)} " <>
+      "bez dopravy v českém obchodě #{Shops.name(shop)}." <>
+      abroad_sentence(data.cheapest_abroad) <>
+      typical_sentence(summary.verdict)
   end
+
+  defp lead(%{cheapest_abroad: %{summary: summary, product: product, price: price, shop: shop}}) do
+    "Nejlevnější booster je dnes z edice #{product.set_name}: v Česku ho nemá " <>
+      "žádný obchod, ze zahraničí ho s dopravou do Česka koupíš od " <>
+      "#{Format.price(price)} v obchodě #{Shops.name(shop)}." <>
+      typical_sentence(summary.verdict)
+  end
+
+  defp abroad_sentence(%{price: price, shop: shop}) do
+    " Ze zahraničí ho s dopravou do Česka koupíš od #{Format.price(price)} " <>
+      "v obchodě #{Shops.name(shop)}."
+  end
+
+  defp abroad_sentence(nil), do: ""
 
   # "Obvykle" is a shop price: a Cardmarket trend is a reference, not what shops ask.
   defp typical_sentence(%{typical_source: :shops, typical: %Decimal{} = typical}),
