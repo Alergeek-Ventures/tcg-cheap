@@ -23,6 +23,12 @@ defmodule TcgCheap.Sealed.Cache do
   @cached_for_ms :timer.minutes(10)
   @refreshes __MODULE__.Refreshes
 
+  @doc false
+  # How long a stored read lives, for a reporter that must not flood more often
+  # than the read it reports on.
+  @spec cached_for_ms() :: pos_integer()
+  def cached_for_ms, do: @cached_for_ms
+
   # Set in the process of `reread_all/0` to the time its run began: an entry
   # read before that is not fresh there, whatever its expiry says.
   @rereading {__MODULE__, :rereading_since}

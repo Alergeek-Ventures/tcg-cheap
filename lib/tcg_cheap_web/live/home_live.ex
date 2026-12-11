@@ -17,8 +17,6 @@ defmodule TcgCheapWeb.HomeLive do
 
   use Gettext, backend: TcgCheapWeb.Gettext
 
-  require Logger
-
   import TcgCheapWeb.ListingComponents
   import TcgCheapWeb.SiteComponents
 
@@ -188,8 +186,8 @@ defmodule TcgCheapWeb.HomeLive do
         module = Article.for_topic(region, topic)
 
         %{
-          title: module.title(nil),
-          text: module.description(nil),
+          title: Article.link_title(module, region),
+          text: Article.link_description(module, region),
           cover: article_cover(region, module)
         }
       end)
@@ -202,7 +200,7 @@ defmodule TcgCheapWeb.HomeLive do
   defp article_cover(region, module) do
     if Code.ensure_loaded?(module) and function_exported?(module, :cover, 1) do
       case read_data(module, region) do
-        {:ok, data} -> drawn_cover(module, data)
+        {:ok, data} -> drawn_cover(module, region, data)
         :error -> %{}
       end
     else
@@ -211,31 +209,71 @@ defmodule TcgCheapWeb.HomeLive do
   end
 
   # A cover callback that raises is a bug in one drawing, not a reason to lose
-  # the whole home page: it goes plain and is logged.
-  defp drawn_cover(module, data) do
-    module.cover(data) || %{}
+  # the whole home page: it goes plain and is reported once per cache period.
+  # A map with an unknown or partial shape is refused the same way, because a
+  # drawing reads keys this render cannot check for: a `%{spread: …}` without
+  # `bars`, or a `cheapest` without a price, would otherwise raise in render.
+  defp drawn_cover(module, region, data) do
+    case module.cover(data) do
+      nil ->
+        %{}
+
+      cover ->
+        if valid_cover?(cover) do
+          cover
+        else
+          invalid_cover(module, region, cover)
+        end
+    end
   rescue
     error ->
-      Logger.error(
-        "Home: " <>
-          inspect(module) <> " cover/1 raised, its cover goes plain: " <> Exception.message(error)
-      )
-
+      TcgCheapWeb.ArticleFailure.report(:cover, module, region, error, __STACKTRACE__)
       %{}
   end
 
+  defp invalid_cover(module, region, cover) do
+    error = %ArgumentError{
+      message:
+        "cover/1 returned #{inspect(cover)}; expected %{cheapest: summary | nil} " <>
+          "or no cover/1 at all"
+    }
+
+    TcgCheapWeb.ArticleFailure.report(:cover, module, region, error, [])
+    %{}
+  end
+
+  # The keys each drawing reads in render (:583-630): the leaflet a summary or
+  # nil, the showcase a record with its dollar amount, an image and today's
+  # card sources, the spread its max and HomeLive's own bars.
+  defp valid_cover?(%{cheapest: cheapest} = cover) when map_size(cover) == 1,
+    do: is_nil(cheapest) or match?(%{verdict: %{cheapest: %{price: %Decimal{}}}}, cheapest)
+
+  defp valid_cover?(%{record: record, record_image: image, today: today} = cover)
+       when map_size(cover) == 3 do
+    is_map(record) and is_number(Map.get(record, :usd)) and
+      (is_nil(image) or is_binary(image)) and is_list(today) and
+      Enum.all?(today, &is_binary/1)
+  end
+
+  defp valid_cover?(%{spread: spread, bars: bars} = cover) when map_size(cover) == 2 do
+    match?(%{max: %Decimal{}}, spread) and is_list(bars) and
+      Enum.all?(
+        bars,
+        &(is_map(&1) and is_number(Map.get(&1, :height)) and
+            is_boolean(Map.get(&1, :dearest?)))
+      )
+  end
+
+  defp valid_cover?(_cover), do: false
+
   # A `data/2` that raises costs the article its cover, not the home page: the
   # reader gets the article's title and answer, read without data, and the
-  # failure is logged once per read instead of returning a 500 for the region.
+  # failure is reported once per cache period instead of a 500 for the region.
   defp read_data(module, region) do
     {:ok, Article.read(module, region).data}
   rescue
     error ->
-      Logger.error(
-        "Home: #{inspect(module)} in #{region.code} could not be read, its page and cover go on without data: " <>
-          Exception.message(error)
-      )
-
+      TcgCheapWeb.ArticleFailure.report(:read, module, region, error, __STACKTRACE__)
       :error
   end
 
