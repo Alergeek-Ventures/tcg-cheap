@@ -286,6 +286,30 @@ defmodule TcgCheap.Sealed.Shops.Hungary do
       shipping_from: Decimal.new("1800"),
       free_shipping_from: nil,
       pickup_city: nil
+    },
+    %Shop{
+      key: "geekstore",
+      name: "Geekstore",
+      host: "www.geekstore.hu",
+      source: ShopRenter,
+      listing_paths: ["/tarsasjatekok/pokemon-tcg"],
+      # "Delta Reign (3 db booster)" and its 6- and 9-booster siblings sell
+      # that many boosters, which a single booster's price does not answer.
+      excluded_title_phrases: ["db booster"],
+      currency: "HUF",
+      country: "HU",
+      max_pages: 3,
+      # https://www.geekstore.hu/fizetes-szallitas-34 (2026-12-11): "Házhozszállítás
+      # GLS futárszolgálattal ... Szállítási díj: bruttó 1690 Ft" and "GLS
+      # Csomagpont ... Szállítási díj: bruttó 1490 Ft". Its product pages show
+      # "Szállítási díj: 1.390 Ft", a rate the delivery page does not list (a
+      # parcel locker or pickup point, most likely), so the cheapest method it
+      # publishes is recorded. The page names no free delivery, and "Személyes
+      # átvételre az üzletünkben van lehetőség" at 1067 Budapest, Teréz krt. 9.,
+      # with no fee stated.
+      shipping_from: Decimal.new("1490"),
+      free_shipping_from: nil,
+      pickup_city: "Budapest"
     }
   ]
 
