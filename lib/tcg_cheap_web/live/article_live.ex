@@ -18,31 +18,70 @@ defmodule TcgCheapWeb.ArticleLive do
   import TcgCheapWeb.ArticleComponents
   import TcgCheapWeb.SiteComponents
 
+  alias Plug.Conn.Status
   alias TcgCheapWeb.{Article, Format, Locale, SEO, SiteSearch, VisitorLocation}
+
+  require Logger
 
   defmodule NotFound do
     @moduledoc false
     defexception message: "article not found", plug_status: 404
   end
 
+  # An article whose own read fails: the request is answered with a 503, the
+  # status the failure is, instead of the repeated drops of a crashing mount.
+  defmodule Unavailable do
+    @moduledoc false
+    defexception message: "article unavailable", plug_status: 503
+  end
+
   @impl true
-  def mount(%{"slug" => slug}, _session, socket),
-    do: {:ok, read(socket, slug)}
+  def mount(%{"slug" => slug}, _session, socket) do
+    case page(socket, slug) do
+      {:ok, socket} ->
+        {:ok, socket}
+
+      # A request for a slug no article has: the dead render answers it with a
+      # 404 like the other missing pages, and nothing is left running to retry.
+      # A live navigation stays on the page and says it found nothing.
+      :not_found ->
+        if connected?(socket),
+          do: {:ok, error_page(socket, slug, 404)},
+          else: raise(NotFound)
+
+      :unavailable ->
+        if connected?(socket),
+          do: {:ok, error_page(socket, slug, 503)},
+          else: raise(Unavailable)
+    end
+  end
 
   @impl true
   def handle_params(%{"slug" => slug}, _uri, socket) do
-    if socket.assigns[:slug] == slug,
-      do: {:noreply, socket},
-      else: {:noreply, read(socket, slug)}
+    if socket.assigns[:slug] == slug do
+      {:noreply, socket}
+    else
+      case page(socket, slug) do
+        {:ok, socket} -> {:noreply, socket}
+        :not_found -> {:noreply, error_page(socket, slug, 404)}
+        :unavailable -> {:noreply, error_page(socket, slug, 503)}
+      end
+    end
   end
 
   @impl true
   def handle_event("location-" <> _ = event, params, socket),
     do: {:noreply, VisitorLocation.handle_event(event, params, socket)}
 
-  defp read(socket, slug) do
+  defp page(socket, slug) do
+    case Article.fetch(socket.assigns.region, slug) do
+      nil -> :not_found
+      module -> read(socket, module, slug)
+    end
+  end
+
+  defp read(socket, module, slug) do
     region = socket.assigns.region
-    module = Article.fetch(region, slug) || raise NotFound
     article = Article.read(module, region)
 
     seo =
@@ -50,14 +89,42 @@ defmodule TcgCheapWeb.ArticleLive do
         Article.seo(module, region, article.data)
       end)
 
+    {:ok,
+     socket
+     |> assign(
+       slug: slug,
+       topic: module.topic(),
+       article: article,
+       seo: seo,
+       page_title: seo.page_title,
+       error_status: nil,
+       notice: Article.notice(region, module.topic(), socket.assigns.locale)
+     )
+     |> Locale.put_article_language()
+     |> VisitorLocation.assign_location()}
+  rescue
+    error ->
+      Logger.error(
+        "Article #{inspect(module)} in #{socket.assigns.region.code} could not be read: " <>
+          Exception.message(error)
+      )
+
+      :unavailable
+  end
+
+  # A slug no article has, or an article whose read failed, reached by a live
+  # navigation: the page keeps its chrome and names the status. The status
+  # itself is on the dead render's exception; a live navigation cannot set one.
+  defp error_page(socket, slug, status) do
     socket
     |> assign(
       slug: slug,
-      topic: module.topic(),
-      article: article,
-      seo: seo,
-      page_title: seo.page_title,
-      notice: Article.notice(region, module.topic(), socket.assigns.locale)
+      topic: nil,
+      article: nil,
+      seo: nil,
+      page_title: Status.reason_phrase(status),
+      error_status: status,
+      notice: nil
     )
     |> Locale.put_article_language()
     |> VisitorLocation.assign_location()
@@ -67,7 +134,7 @@ defmodule TcgCheapWeb.ArticleLive do
   def render(assigns) do
     ~H"""
     <Layouts.app flash={@flash}>
-      <SEO.sync seo={@seo} />
+      <SEO.sync :if={@seo} seo={@seo} />
       <div class="guide-world" lang={@locale}>
         <.site_header
           region={@region}
@@ -83,18 +150,27 @@ defmodule TcgCheapWeb.ArticleLive do
             error={@location_error}
           />
         </.site_header>
-        <main id={"article-#{@topic}"} class="guide-main expensive-cards">
+        <main id={@topic && "article-#{@topic}"} class="guide-main expensive-cards">
           <SiteSearch.search_bar form={@site_search} />
-          <.language_notice :if={@notice} notice={@notice} />
-          <.article_language region={@region}>
-            <article class="expensive-article" lang={@region.language}>
+          <%= if @article do %>
+            <.language_notice :if={@notice} notice={@notice} />
+            <.article_language region={@region}>
+              <article class="expensive-article" lang={@region.language}>
+                <header class="expensive-intro expensive-column">
+                  <p class="expensive-kicker">{kicker(@article)}</p>
+                  <h1 id={"article-#{@topic}-title"}>{@article.title}</h1>
+                </header>
+                <.article_body read={@article} />
+              </article>
+            </.article_language>
+          <% else %>
+            <%!-- The status line is Plug's English phrase, not the page's copy. --%>
+            <article id="article-error" class="expensive-article" lang="en">
               <header class="expensive-intro expensive-column">
-                <p class="expensive-kicker">{kicker(@article)}</p>
-                <h1 id={"article-#{@topic}-title"}>{@article.title}</h1>
+                <h1 id="article-error-title">{Status.reason_phrase(@error_status)}</h1>
               </header>
-              <.article_body read={@article} />
             </article>
-          </.article_language>
+          <% end %>
         </main>
         <.site_footer sets={@footer_sets} />
       </div>
