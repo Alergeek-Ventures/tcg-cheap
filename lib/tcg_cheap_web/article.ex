@@ -341,7 +341,19 @@ defmodule TcgCheapWeb.Article do
   """
   @spec read(module(), Region.t()) :: read()
   def read(module, %Region{} = region) do
-    Cache.fetch({:article, module, region.code}, fn -> read_in_region(module, region) end)
+    if cache?() do
+      Cache.fetch({:article, module, region.code}, fn -> read_in_region(module, region) end)
+    else
+      read_in_region(module, region)
+    end
+  end
+
+  # A writer edits an article and the code reloads, but the cached read would
+  # keep the old prose for ten minutes; in development there is no cache, so a
+  # reload is enough. `code_reloader` is on only there (config/dev.exs).
+  defp cache? do
+    not (Code.ensure_loaded?(TcgCheapWeb.Endpoint) and
+           TcgCheapWeb.Endpoint.config(:code_reloader))
   end
 
   # The cache hands the read task to another process, which is not in the
