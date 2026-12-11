@@ -9,12 +9,14 @@ defmodule TcgCheap.Sealed.BoosterGuide do
 
   A row names both of its prices. `cheapest` is the one the product page
   prints (`TcgCheap.Sealed.PriceGuide.verdict/4`'s `cheapest`); `typical` is
-  the median of each shop's lowest item price, delivery not counted, when at
-  least `TcgCheap.Sealed.PriceGuide.min_shops/0` shops have the product, else
-  Cardmarket's reference. Each has its `cheapest_per_pack` and
-  `typical_per_pack`. `price` and `per_pack` keep the figure the page has
-  always shown: the typical price when enough shops have the product, else
-  the cheapest (`few_shops?`).
+  the median of each shop's lowest item price, delivery not counted, and is
+  nil unless at least `TcgCheap.Sealed.PriceGuide.min_shops/0` shops have the
+  product; `typical_source` says where it came from, `:shops` for that
+  median (also Cardmarket's reference for a product with fewer shops, but
+  then `typical` stays nil rather than pass the reference off as a shop
+  price). Each has its `cheapest_per_pack` and `typical_per_pack`. `price` and
+  `per_pack` keep the figure the page has always shown: the typical price when
+  enough shops have the product, else the cheapest (`few_shops?`).
 
   Its boosters bought one by one (`loose`) cost as many of its set's single
   boosters at the same kind of price (`single`: typical against typical,
@@ -210,10 +212,15 @@ defmodule TcgCheap.Sealed.BoosterGuide do
   defp price(%{typical_source: :shops, typical: typical}), do: typical
   defp price(%{cheapest: %{price: price}}), do: price
 
+  # The shop median only: Cardmarket's reference for a thin product is not a
+  # price the shops have, so the row leaves `typical` unset for it.
+  defp typical(%{typical_source: :shops, typical: typical}), do: typical
+  defp typical(_verdict), do: nil
+
   defp priced(%{product: product, verdict: verdict} = summary, single) do
     price = price(verdict)
     cheapest = verdict.cheapest.price
-    typical = verdict.typical
+    typical = typical(verdict)
     packs = pack_count(product)
     few_shops? = verdict.typical_source != :shops
     {boosters, own_set?} = boosters(product)
@@ -236,6 +243,7 @@ defmodule TcgCheap.Sealed.BoosterGuide do
       cheapest_per_pack: per_pack(cheapest, packs),
       typical: typical,
       typical_per_pack: per_pack(typical, packs),
+      typical_source: verdict.typical_source,
       few_shops?: few_shops?,
       boosters: boosters,
       single: set_booster,

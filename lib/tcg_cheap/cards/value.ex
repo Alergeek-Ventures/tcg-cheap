@@ -10,10 +10,12 @@ defmodule TcgCheap.Cards.Value do
   the market, at the price the market compares
   (`TcgCheap.Cards.Guide.compared_query/2`). A market with no singles shop of
   its own has none of its own to read, so there each card counts at the item
-  price of the shops abroad that sell it, as its card pages price it too.
-  Without the rates to put the prices in the market's currency there is no
-  spread: the guide says it does not know rather than chart another country's
-  amounts.
+  price of the shops abroad that sell it, as its card pages price it too. A
+  market where no shop sells singles at all reads no prices: `basis` is
+  `:cardmarket` (the word `TcgCheap.Cards.Priciest` uses too), with no spread
+  and no examples. Without the rates to put the prices in the market's
+  currency there is no spread either: the guide says it does not know rather
+  than chart another country's amounts.
   """
 
   import Ecto.Query
@@ -45,7 +47,7 @@ defmodule TcgCheap.Cards.Value do
 
   @type example :: %{price: integer(), row: map()}
 
-  @type basis :: :shops | :abroad
+  @type basis :: :shops | :abroad | :cardmarket
 
   @type guide :: %{
           market: String.t(),
@@ -61,15 +63,19 @@ defmodule TcgCheap.Cards.Value do
   def guide, do: guide(Market.poland())
 
   @doc """
-  The spread (nil without stock or without the rates to scale it) and the
-  examples for the market, in its currency. Every English card in stock in the
-  market counts once at its cheapest ungraded offer there (see the module doc);
-  `basis` says which shops those prices are: `:shops`, the market's own
-  singles shops, or `:abroad`, the shops abroad that sell there when it has
-  none at home. The prices' spread is charted in ranges scaled to the currency
-  (`scale/2`), and a few typical cards stand for a few prices. Shared by every
-  reader for the cache's lifetime: the stock is a scan of every current offer,
-  and the read takes the time itself.
+  The spread (nil without stock, without the rates to scale it, or without a
+  shop selling singles in the market) and the examples for the market, in its
+  currency. Every English card in stock in the market counts once at its
+  cheapest ungraded offer there (see the module doc); `basis` says which shops
+  those prices are: `:shops`, the market's own singles shops; `:abroad`, the
+  shops abroad that sell there when it has none at home; or `:cardmarket`
+  when no shop sells singles in the market at all, the word
+  `TcgCheap.Cards.Priciest` uses for that market, whose spread and examples
+  are empty. The prices' spread is charted in ranges scaled to the currency
+  (`scale/2`). A few typical cards stand for a few prices, from the market's
+  own shops, so `examples` is empty for `:abroad` and `:cardmarket`. Shared
+  by every reader for the cache's lifetime: the stock is a scan of every
+  current offer, and the read takes the time itself.
   """
   @spec guide(Market.t()) :: guide()
   def guide(%Market{} = market) do
@@ -98,9 +104,15 @@ defmodule TcgCheap.Cards.Value do
   # The shops the cards are priced from, which their card pages price them at
   # (`TcgCheap.Cards.Guide.compared_query/2`): the market's own singles shops
   # when it has one, else the shops abroad that sell there, at their item
-  # price (see `TcgCheap.Sealed.Shops.own_singles?/1`).
+  # price (see `TcgCheap.Sealed.Shops.own_singles?/1`). A market where no shop
+  # sells singles at all has no shop price, `:cardmarket`, as in
+  # `TcgCheap.Cards.Priciest`.
   defp basis(market) do
-    if Shops.own_singles?(market), do: :shops, else: :abroad
+    cond do
+      not Shops.singles?(market) -> :cardmarket
+      Shops.own_singles?(market) -> :shops
+      true -> :abroad
+    end
   end
 
   # How many units of the market's currency one złoty is worth, rounded to a
