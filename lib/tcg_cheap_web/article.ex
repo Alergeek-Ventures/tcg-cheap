@@ -175,6 +175,13 @@ defmodule TcgCheapWeb.Article do
     files != @files
   end
 
+  @doc """
+  The article directories: one per country file they are written for, named as
+  the file is (`czechia`, not the module).
+  """
+  @spec countries() :: [String.t()]
+  def countries, do: @countries
+
   @doc "Every article of every region."
   @spec all() :: [module()]
   def all, do: Enum.map(@modules, &elem(&1, 1))
