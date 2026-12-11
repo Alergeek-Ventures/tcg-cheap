@@ -82,6 +82,17 @@ window.addEventListener("phx:before-navigate", ({detail}) => {
 // A new page has joined; a patch keeps the page (and history traversal of a
 // patch reports no loading), so it ends the wait at once.
 window.addEventListener("phx:page-loading-stop", () => { leaving = false })
+// The page's `lang` follows what it shows: an article's prose is its region's
+// language, the rest is the visitor's. The root layout states it for the first
+// paint; a live navigation must state it again, or an English list keeps the
+// last article's Czech.
+const syncLang = () => {
+  const world = document.querySelector(".guide-world")
+  const lang = world?.querySelector(".expensive-article[lang]")?.getAttribute("lang") ||
+    world?.getAttribute("lang")
+  if (lang && lang !== document.documentElement.lang) document.documentElement.lang = lang
+}
+window.addEventListener("phx:page-loading-stop", syncLang)
 window.addEventListener("phx:navigate", ({detail}) => {
   if (detail.patch) leaving = false
   if (!detail.pop && !detail.patch && returnTo) {

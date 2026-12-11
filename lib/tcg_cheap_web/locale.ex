@@ -52,27 +52,8 @@ defmodule TcgCheapWeb.Locale do
     conn
     |> Plug.Conn.assign(:region, region)
     |> Plug.Conn.assign(:locale, language)
-    |> Plug.Conn.assign(:html_lang, page_language(conn, region, language))
     |> Plug.Conn.assign(:region_hint, region_hint(conn, region))
   end
-
-  # An article's prose is written in its region's language whatever the visitor
-  # chose, so its page says so; the chrome carries the chosen language instead
-  # (`lang` on the page's root).
-  defp page_language(conn, region, language) do
-    case TcgCheapWeb.Paths.parse(conn.request_path) do
-      {:ok, %Region{code: code}, page} when code == region.code ->
-        if article?(page), do: region.language, else: language
-
-      _other ->
-        language
-    end
-  end
-
-  # The pages whose prose is an article's: a region's own, and the three topics
-  # Poland already had as pages, which are articles of the same guide.
-  defp article?({:article, _topic}), do: true
-  defp article?(page), do: page in [:booster_prices, :expensive_cards, :card_value]
 
   # Without a language cookie, a language kept in the session (`:locale`)
   # becomes the cookie and leaves the session.

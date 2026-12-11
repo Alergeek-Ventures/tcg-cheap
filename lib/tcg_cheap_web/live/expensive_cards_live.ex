@@ -168,506 +168,517 @@ defmodule TcgCheapWeb.ExpensiveCardsLive do
         <main id="expensive-cards" class="guide-main expensive-cards">
           <SiteSearch.search_bar form={@site_search} />
           <.language_notice :if={@notice} notice={@notice} />
-          <article class="expensive-article" lang={@region.language}>
-            <header class="expensive-intro expensive-column">
-              <p class="expensive-kicker">
-                {if(@overview.priced_on,
-                  do: gettext("Poradnik · ceny z %{date}", date: Format.date(@overview.priced_on)),
-                  else: gettext("Poradnik")
-                )}
-              </p>
-              <h1 id="expensive-cards-title">{gettext("Najdroższe karty Pokémon")}</h1>
-              <p id="expensive-cards-lead" class="expensive-lead">
-                {gettext(
-                  "Najdroższa karta Pokémon w historii kosztowała 16,49 mln dolarów. To Pikachu Illustrator – nagroda z japońskiego konkursu z 1998 roku, której nigdy nie dało się kupić w sklepie. Ale rekordy z aukcji to jedno, a karty, które realnie da się dziś kupić, to drugie. Opowiadamy o jednych i drugich – z cenami, które codziennie aktualizujemy."
-                )
-                |> glue_short_words()}
-              </p>
-            </header>
-
-            <section
-              class="expensive-stats expensive-wide"
-              aria-label={gettext("Najważniejsze liczby")}
-            >
-              <.stat
-                id="stat-record"
-                label={gettext("Rekord wszech czasów")}
-                to={@record.usd / 1_000_000}
-                decimals={2}
-                value={CardRecords.usd(@record.usd)}
-                caption={@record.name}
-                detail={"#{@record.grade} · #{elem(@record.sold, 0)}"}
-                {CardRecords.usd_format()}
-              />
-              <.stat
-                id="stat-english"
-                label={gettext("Rekord karty po angielsku")}
-                to={@english.usd / 1_000_000}
-                decimals={1}
-                value={CardRecords.usd(@english.usd)}
-                caption={@english.name}
-                detail={"#{@english.grade} · #{elem(@english.sold, 0)}"}
-                {CardRecords.usd_format()}
-              />
-              <.stat
-                :if={@top}
-                id="stat-today"
-                label={gettext("Najdroższa karta dziś")}
-                to={Decimal.to_float(@top.value)}
-                decimals={0}
-                suffix={" " <> Format.currency_symbol()}
-                value={Format.whole_price(@top.value)}
-                caption={"#{@top.card.name} #{@top.card.number}"}
-                detail={@top.card.expansion_name}
-              />
-              <.stat
-                :if={@top_in_stock}
-                id="stat-shop"
-                label={gettext("Najdroższa w polskim sklepie")}
-                to={Decimal.to_float(@top_in_stock.offer.price)}
-                decimals={0}
-                prefix={gettext("od ")}
-                suffix={" " <> Format.currency_symbol()}
-                value={gettext("od %{price}", price: Format.whole_price(@top_in_stock.offer.price))}
-                caption={@top_in_stock.card.name}
-                detail={shop_name(@top_in_stock.offer)}
-              />
-            </section>
-
-            <nav class="expensive-toc expensive-column" aria-labelledby="expensive-toc-title">
-              <h2 id="expensive-toc-title">{gettext("W artykule")}</h2>
-              <ol>
-                <li :for={item <- toc(assigns)}>
-                  <a href={"##{item.id}"} class="expensive-toc-item">
-                    <img
-                      :if={item.image}
-                      src={item.image}
-                      alt=""
-                      loading="lazy"
-                      width="56"
-                      height="78"
-                    />
-                    <span :if={!item.image} class="expensive-toc-icon" aria-hidden="true">
-                      {item.icon}
-                    </span>
-                    <span class="expensive-toc-text">
-                      <strong>{item.title}</strong>
-                      <span>{item.teaser}</span>
-                    </span>
-                  </a>
-                </li>
-              </ol>
-            </nav>
-
-            <section id="rekordy" class="expensive-section" aria-labelledby="rekordy-title">
-              <div class="expensive-column">
-                <h2 id="rekordy-title">{gettext("Najdroższe karty Pokémon w historii")}</h2>
-                <p class="expensive-prose">
+          <.article_language region={@region}>
+            <article class="expensive-article" lang={@region.language}>
+              <header class="expensive-intro expensive-column">
+                <p class="expensive-kicker">
+                  {if(@overview.priced_on,
+                    do: gettext("Poradnik · ceny z %{date}", date: Format.date(@overview.priced_on)),
+                    else: gettext("Poradnik")
+                  )}
+                </p>
+                <h1 id="expensive-cards-title">{gettext("Najdroższe karty Pokémon")}</h1>
+                <p id="expensive-cards-lead" class="expensive-lead">
                   {gettext(
-                    "W 2021 roku rekordem było 5,3 mln dolarów za jedną kartę. W 2026 ten sam egzemplarz poszedł za ponad trzy razy więcej, a karty, które kiedyś można było po prostu wyciągnąć z boostera, przekroczyły milion. Każda z tych kart to jeden konkretny egzemplarz: oceniony przez firmę gradingową, zamknięty w plastikowym etui i sprzedany na publicznej aukcji."
+                    "Najdroższa karta Pokémon w historii kosztowała 16,49 mln dolarów. To Pikachu Illustrator – nagroda z japońskiego konkursu z 1998 roku, której nigdy nie dało się kupić w sklepie. Ale rekordy z aukcji to jedno, a karty, które realnie da się dziś kupić, to drugie. Opowiadamy o jednych i drugich – z cenami, które codziennie aktualizujemy."
                   )
                   |> glue_short_words()}
                 </p>
-              </div>
-              <ol class="expensive-records expensive-wide">
-                <li :for={{record, rank} <- Enum.with_index(@records, 1)} id={"rekord-#{record.id}"}>
-                  <.slab record={record} card={@record_cards[record.tcgdex_id]} />
-                  <div class="expensive-record-body">
-                    <p class="expensive-record-rank">
-                      <span class="sr-only">{gettext("Miejsce")}</span> {rank}
-                    </p>
-                    <h3>{record.name}</h3>
-                    <p class="expensive-record-detail">{record.detail}</p>
-                    <p class="expensive-record-price">
-                      <strong>{CardRecords.usd(record.usd)}</strong>
-                      <span>
-                        {CardRecords.month(record.sold)}, {record.house} ·
-                        <a href={record.source} rel="noopener" target="_blank">{gettext("źródło")}</a>
-                      </span>
-                    </p>
-                    <p class="expensive-record-story">{record.story |> glue_short_words()}</p>
-                  </div>
-                </li>
-              </ol>
-            </section>
+              </header>
 
-            <section
-              id="dlaczego"
-              class="expensive-section expensive-column expensive-prose"
-              aria-labelledby="dlaczego-title"
-            >
-              <h2 id="dlaczego-title">{gettext("Skąd takie ceny")}</h2>
-              <p>
-                {gettext(
-                  "Rekordowe karty łączą trzy rzeczy: jest ich bardzo mało, są w idealnym stanie i przedstawiają Pokémony, które ludzie kochają od dzieciństwa."
-                )
-                |> glue_short_words()}
-              </p>
-              <h3>{gettext("Mało egzemplarzy")}</h3>
-              <figure class="expensive-aside">
-                <img
-                  src={~p"/images/records/blastoise-presentation.webp"}
-                  alt={gettext("Karta pokazowa Blastoise z 1998 roku")}
-                  loading="lazy"
-                  width="245"
-                  height="342"
+              <section
+                class="expensive-stats expensive-wide"
+                aria-label={gettext("Najważniejsze liczby")}
+              >
+                <.stat
+                  id="stat-record"
+                  label={gettext("Rekord wszech czasów")}
+                  to={@record.usd / 1_000_000}
+                  decimals={2}
+                  value={CardRecords.usd(@record.usd)}
+                  caption={@record.name}
+                  detail={"#{@record.grade} · #{elem(@record.sold, 0)}"}
+                  {CardRecords.usd_format()}
                 />
-                <figcaption>
-                  {gettext("Karta pokazowa Blastoise, CGC 8.5: 360 000 $ w 2021 roku.")}
-                  <span>
-                    {gettext("Zdjęcie:")}
-                    <a
-                      href="https://www.cgccards.com/news/article/8832/pokemon-blastoise-auction-record/"
-                      rel="noopener"
-                      target="_blank"
-                    >CGC</a>
-                  </span>
-                </figcaption>
-              </figure>
-              <p>
-                {gettext(
-                  "Najdroższe karty często w ogóle nie trafiały do sprzedaży. Pikachu Illustrator i Mudkip z Art Academy były nagrodami w konkursach na ilustrację, trofea Pikachu dostawali zwycięzcy turniejów. W 1998 roku Wizards of the Coast wydrukowało dwie karty pokazowe, żeby pokazać Nintendo, jak gra będzie wyglądać na Zachodzie – jedna z nich, z Blastoise'em, poszła w 2021 roku za 360 000 dolarów. Gdy na świecie jest kilkadziesiąt sztuk, każda aukcja jest wydarzeniem."
-                )
-                |> glue_short_words()}
-              </p>
-              <h3>{gettext("Idealny stan")}</h3>
-              <p>
-                {gettext(
-                  "Firmy takie jak PSA i CGC oceniają stan karty w skali od 1 do 10 i zamykają ją w plastikowym etui z etykietą. Dziesiątka zdarza się rzadko i to ona robi różnicę: Torchic ☆ z oceną 10 kosztował 2,7 mln dolarów, a ten sam Torchic z oceną 9 – siedemnaście razy mniej."
-                )
-                |> glue_short_words()}
-                <.link navigate={~p"/pl/jak-sprawdzic-wartosc-karty-pokemon#grading"}>
-                  {gettext("Jak działa ocena i kiedy się opłaca")}&nbsp;→
-                </.link>
-              </p>
-              <h3>{gettext("Pierwsze wydanie i ulubieńcy")}</h3>
-              <p>
-                {gettext(
-                  "Karty z pierwszego angielskiego wydania z 1999 roku mają po lewej stronie, pod ilustracją, znaczek „Edition 1” i kosztują wielokrotnie więcej niż późniejsze dodruki. A wśród nowych kart najdrożej sprzedają się pełnoobrazkowe wersje ulubionych Pokémonów: Pikachu, Charizarda, Mew czy Umbreona."
-                )
-                |> glue_short_words()}
-              </p>
-            </section>
+                <.stat
+                  id="stat-english"
+                  label={gettext("Rekord karty po angielsku")}
+                  to={@english.usd / 1_000_000}
+                  decimals={1}
+                  value={CardRecords.usd(@english.usd)}
+                  caption={@english.name}
+                  detail={"#{@english.grade} · #{elem(@english.sold, 0)}"}
+                  {CardRecords.usd_format()}
+                />
+                <.stat
+                  :if={@top}
+                  id="stat-today"
+                  label={gettext("Najdroższa karta dziś")}
+                  to={Decimal.to_float(@top.value)}
+                  decimals={0}
+                  suffix={" " <> Format.currency_symbol()}
+                  value={Format.whole_price(@top.value)}
+                  caption={"#{@top.card.name} #{@top.card.number}"}
+                  detail={@top.card.expansion_name}
+                />
+                <.stat
+                  :if={@top_in_stock}
+                  id="stat-shop"
+                  label={gettext("Najdroższa w polskim sklepie")}
+                  to={Decimal.to_float(@top_in_stock.offer.price)}
+                  decimals={0}
+                  prefix={gettext("od ")}
+                  suffix={" " <> Format.currency_symbol()}
+                  value={gettext("od %{price}", price: Format.whole_price(@top_in_stock.offer.price))}
+                  caption={@top_in_stock.card.name}
+                  detail={shop_name(@top_in_stock.offer)}
+                />
+              </section>
 
-            <section
-              :if={@mews != []}
-              id="mew"
-              class="expensive-section"
-              aria-labelledby="mew-title"
-            >
-              <div class="expensive-column expensive-prose">
-                <h2 id="mew-title">{gettext("Trzy Mew, których nie było na liście")}</h2>
-                <p>
-                  {gettext(
-                    "Najdroższe karty, jakie można dziś kupić, pochodzą z 30th Celebration – jubileuszowego rozszerzenia na 30-lecie Pokémonów, które 16 września 2026 roku jako pierwsze w historii wyszło tego samego dnia po japońsku i po angielsku. Na oficjalnej liście kart ich nie było. Trzy sekretne Mew – czerwony, zielony i niebieski, oznaczone literami R, G i B – wypadły z pierwszych paczek, zanim ktokolwiek o nich usłyszał."
-                  )
-                  |> glue_short_words()}
-                </p>
-                <p>
-                  {gettext(
-                    "Kolory to ukłon w stronę pierwszych gier: Pokémon Red, Green i Blue. W nich Mew był ukrytym, 151. Pokémonem, o którym Pokédex mówił, że jest tak rzadki, iż wielu ekspertów uważa go za fatamorganę. Karty okazały się równie nieuchwytne: sklep TCGplayer otworzył przed premierą ponad 3000 paczek i nie trafił ani jednego."
-                  )
-                  |> glue_short_words()}
-                </p>
-              </div>
-              <ul class="expensive-mews expensive-wide">
-                <li :for={row <- @mews} id={"mew-#{row.card.number}"}>
-                  <.link
-                    navigate={Paths.localize(row.card.public_path)}
-                    class="expensive-mew"
-                    data-track="card_clicked"
-                    data-track-placement="expensive_mew"
-                    data-track-card={row.card.id}
-                  >
-                    <img
-                      :if={row.image_large || row.image}
-                      src={row.image_large || row.image}
-                      alt={gettext("Mew %{letter} z 30th Celebration", letter: row.card.number)}
-                      loading="lazy"
-                      width="245"
-                      height="342"
-                    />
-                    <span class="expensive-mew-name">{gettext("Mew %{letter}",
-                      letter: row.card.number
-                    )}</span>
-                    <strong :if={row.value}>{Format.whole_price(row.value)}</strong>
-                    <span class={["expensive-stock", !row.offer && "expensive-stock-none"]}>
-                      <%= if row.offer do %>
-                        {gettext("W sklepach od %{price}", price: Format.whole_price(row.offer.price))}
-                      <% else %>
-                        {gettext("Brak w polskich sklepach")}
-                      <% end %>
-                    </span>
-                  </.link>
-                </li>
-              </ul>
-              <p class="expensive-note expensive-sources">
-                {gettext("Źródła:")}
-                <a
-                  href="https://www.pokebeach.com/2026/09/30th-celebration-pull-rates-and-most-valuable-cards-worldwide-friendliest-pull-rates-of-the-modern-era"
-                  rel="noopener"
-                  target="_blank"
-                >PokeBeach</a>, <a
-                  href="https://www.tcgplayer.com/content/article/Pok%C3%A9mon-TCG-30th-Celebration-Pull-Rates/587b3657-481a-4ab8-827c-68cd3ab585b0"
-                  rel="noopener"
-                  target="_blank"
-                >TCGplayer</a>.
-              </p>
-            </section>
-
-            <section id="dzis" class="expensive-section" aria-labelledby="dzis-title">
-              <div class="expensive-column expensive-prose">
-                <h2 id="dzis-title">{gettext("Najdroższe karty Pokémon dziś")}</h2>
-                <p :if={@top}>
-                  {gettext(
-                    "Rekordy z aukcji to pojedyncze egzemplarze, ocenione i zamknięte w etui. Karty z ostatnich lat kupuje się zwyczajnie – od innych kolekcjonerów na"
-                  )
-                  |> glue_short_words()}&nbsp;<a
-                    id="expensive-cardmarket"
-                    href="https://www.cardmarket.com/en/Pokemon"
-                    target="_blank"
-                    rel="noopener nofollow"
-                    class="cardmarket-price"
-                    data-track="cardmarket_link_clicked"
-                    data-track-placement="expensive_intro"
-                  ><img src={~p"/images/cardmarket.png"} alt="" width="16" height="16" />Cardmarket</a>{gettext(
-                    ", największym takim serwisie w Europie. Najdroższe z nich kosztują dziś nie miliony dolarów, tylko tysiące złotych."
-                  )
-                  |> glue_short_words()}
-                </p>
-              </div>
-              <ol class="expensive-tiles expensive-wide">
-                <li :for={row <- @overview.highlights} id={"dzis-#{row.card.id}"}>
-                  <.card_tile row={row} placement="expensive_today" says_absent?={false} />
-                </li>
-              </ol>
-              <div :if={@top} class="expensive-column expensive-prose">
-                <p class="expensive-note">
-                  {@overview.highlights |> stock_summary() |> glue_short_words()}
-                </p>
-                <p>
-                  {gettext(
-                    "Część ludzi kupuje karty jak akcje – licząc, że za kilka lat sprzedadzą je drożej. Przy najrzadszych kartach to się czasem udaje, co widać po rekordach z początku tego artykułu: Pikachu Illustrator w niecałe pięć lat podrożał ponad trzykrotnie. Ale ceny potrafią też spaść – po dodruku, gdy moda przemija albo gdy na rynek trafi więcej egzemplarzy – a przy sprzedaży część pieniędzy zabierają prowizje i wysyłka. Dlatego tego nie polecamy: kupuj karty, które chcesz mieć, a nie takie, na których chcesz zarobić."
-                  )
-                  |> glue_short_words()}
-                </p>
-              </div>
-            </section>
-
-            <section id="w-polsce" class="expensive-section" aria-labelledby="w-polsce-title">
-              <div class="expensive-column expensive-prose">
-                <h2 id="w-polsce-title">{gettext("Najdroższe karty w polskich sklepach")}</h2>
-                <p>
-                  {gettext(
-                    "Codziennie sprawdzamy oferty kilkudziesięciu sklepów z kartami. %{in_stock} ze %{count} najdroższych kart ma teraz na stanie przynajmniej jeden z nich. Przy każdej karcie mówimy też, czy sklep ją wycenia taniej, podobnie czy drożej, niż kosztowałoby jej sprowadzenie z Cardmarket.",
-                    in_stock: @overview.top_in_stock,
-                    count: @overview.top_count
-                  )
-                  |> glue_short_words()}
-                </p>
-              </div>
-              <ol class="expensive-shop-list expensive-wide">
-                <li :for={row <- @overview.in_stock} id={"w-polsce-#{row.card.id}"}>
-                  <.link
-                    navigate={Paths.localize(row.card.public_path)}
-                    class="expensive-shop-row"
-                    data-track="card_clicked"
-                    data-track-placement="expensive_shops"
-                    data-track-card={row.card.id}
-                  >
-                    <img :if={row.image} src={row.image} alt="" loading="lazy" width="88" height="88" />
-                    <span class="expensive-shop-copy">
-                      <span class="expensive-shop-name">{row.card.name}</span>
-                      <span class="expensive-shop-meta">
-                        {row.card.number} · {row.card.expansion_name}
-                      </span>
-                      <span class="expensive-shop-meta">
-                        {gettext("cena rynkowa %{value}", value: Format.whole_price(row.value))}
-                      </span>
-                    </span>
-                    <span class="expensive-shop-deal">
-                      <.verdict_badge
-                        :if={single_verdict_shown?(row.verdict)}
-                        verdict={%{status: single_verdict_status(row.verdict)}}
-                        class="expensive-verdict"
+              <nav class="expensive-toc expensive-column" aria-labelledby="expensive-toc-title">
+                <h2 id="expensive-toc-title">{gettext("W artykule")}</h2>
+                <ol>
+                  <li :for={item <- toc(assigns)}>
+                    <a href={"##{item.id}"} class="expensive-toc-item">
+                      <img
+                        :if={item.image}
+                        src={item.image}
+                        alt=""
+                        loading="lazy"
+                        width="56"
+                        height="78"
                       />
-                      <span class="expensive-shop-price">
-                        <strong>{Format.whole_price(row.offer.price)}</strong>
-                        <span>{priced_shop_name(row.offer)}</span>
+                      <span :if={!item.image} class="expensive-toc-icon" aria-hidden="true">
+                        {item.icon}
                       </span>
+                      <span class="expensive-toc-text">
+                        <strong>{item.title}</strong>
+                        <span>{item.teaser}</span>
+                      </span>
+                    </a>
+                  </li>
+                </ol>
+              </nav>
+
+              <section id="rekordy" class="expensive-section" aria-labelledby="rekordy-title">
+                <div class="expensive-column">
+                  <h2 id="rekordy-title">{gettext("Najdroższe karty Pokémon w historii")}</h2>
+                  <p class="expensive-prose">
+                    {gettext(
+                      "W 2021 roku rekordem było 5,3 mln dolarów za jedną kartę. W 2026 ten sam egzemplarz poszedł za ponad trzy razy więcej, a karty, które kiedyś można było po prostu wyciągnąć z boostera, przekroczyły milion. Każda z tych kart to jeden konkretny egzemplarz: oceniony przez firmę gradingową, zamknięty w plastikowym etui i sprzedany na publicznej aukcji."
+                    )
+                    |> glue_short_words()}
+                  </p>
+                </div>
+                <ol class="expensive-records expensive-wide">
+                  <li :for={{record, rank} <- Enum.with_index(@records, 1)} id={"rekord-#{record.id}"}>
+                    <.slab record={record} card={@record_cards[record.tcgdex_id]} />
+                    <div class="expensive-record-body">
+                      <p class="expensive-record-rank">
+                        <span class="sr-only">{gettext("Miejsce")}</span> {rank}
+                      </p>
+                      <h3>{record.name}</h3>
+                      <p class="expensive-record-detail">{record.detail}</p>
+                      <p class="expensive-record-price">
+                        <strong>{CardRecords.usd(record.usd)}</strong>
+                        <span>
+                          {CardRecords.month(record.sold)}, {record.house} ·
+                          <a href={record.source} rel="noopener" target="_blank">{gettext("źródło")}</a>
+                        </span>
+                      </p>
+                      <p class="expensive-record-story">{record.story |> glue_short_words()}</p>
+                    </div>
+                  </li>
+                </ol>
+              </section>
+
+              <section
+                id="dlaczego"
+                class="expensive-section expensive-column expensive-prose"
+                aria-labelledby="dlaczego-title"
+              >
+                <h2 id="dlaczego-title">{gettext("Skąd takie ceny")}</h2>
+                <p>
+                  {gettext(
+                    "Rekordowe karty łączą trzy rzeczy: jest ich bardzo mało, są w idealnym stanie i przedstawiają Pokémony, które ludzie kochają od dzieciństwa."
+                  )
+                  |> glue_short_words()}
+                </p>
+                <h3>{gettext("Mało egzemplarzy")}</h3>
+                <figure class="expensive-aside">
+                  <img
+                    src={~p"/images/records/blastoise-presentation.webp"}
+                    alt={gettext("Karta pokazowa Blastoise z 1998 roku")}
+                    loading="lazy"
+                    width="245"
+                    height="342"
+                  />
+                  <figcaption>
+                    {gettext("Karta pokazowa Blastoise, CGC 8.5: 360 000 $ w 2021 roku.")}
+                    <span>
+                      {gettext("Zdjęcie:")}
+                      <a
+                        href="https://www.cgccards.com/news/article/8832/pokemon-blastoise-auction-record/"
+                        rel="noopener"
+                        target="_blank"
+                      >CGC</a>
                     </span>
+                  </figcaption>
+                </figure>
+                <p>
+                  {gettext(
+                    "Najdroższe karty często w ogóle nie trafiały do sprzedaży. Pikachu Illustrator i Mudkip z Art Academy były nagrodami w konkursach na ilustrację, trofea Pikachu dostawali zwycięzcy turniejów. W 1998 roku Wizards of the Coast wydrukowało dwie karty pokazowe, żeby pokazać Nintendo, jak gra będzie wyglądać na Zachodzie – jedna z nich, z Blastoise'em, poszła w 2021 roku za 360 000 dolarów. Gdy na świecie jest kilkadziesiąt sztuk, każda aukcja jest wydarzeniem."
+                  )
+                  |> glue_short_words()}
+                </p>
+                <h3>{gettext("Idealny stan")}</h3>
+                <p>
+                  {gettext(
+                    "Firmy takie jak PSA i CGC oceniają stan karty w skali od 1 do 10 i zamykają ją w plastikowym etui z etykietą. Dziesiątka zdarza się rzadko i to ona robi różnicę: Torchic ☆ z oceną 10 kosztował 2,7 mln dolarów, a ten sam Torchic z oceną 9 – siedemnaście razy mniej."
+                  )
+                  |> glue_short_words()}
+                  <.link navigate={~p"/pl/jak-sprawdzic-wartosc-karty-pokemon#grading"}>
+                    {gettext("Jak działa ocena i kiedy się opłaca")}&nbsp;→
                   </.link>
-                </li>
-              </ol>
-            </section>
-
-            <section
-              :if={@overview.new_sets != []}
-              id="nowe-rozszerzenia"
-              class="expensive-section"
-              aria-labelledby="nowe-rozszerzenia-title"
-            >
-              <div class="expensive-column expensive-prose">
-                <h2 id="nowe-rozszerzenia-title">
-                  {gettext("Najdroższa karta z każdego nowego rozszerzenia")}
-                </h2>
-                <p :if={@newest}>
-                  {gettext(
-                    "Co kilka miesięcy wychodzi nowe rozszerzenie, a z nim nowa karta, na którą polują wszyscy. W najnowszym, %{set}, najdroższy jest dziś %{card}.",
-                    set: @newest.card.expansion_name,
-                    card: @newest.card.name
-                  )
-                  |> glue_short_words()}
                 </p>
-              </div>
-              <ol class="expensive-tiles expensive-wide">
-                <li :for={row <- @overview.new_sets} id={"nowe-#{row.card.id}"}>
-                  <.card_tile row={row} placement="expensive_new_sets" set_first?={true} />
-                </li>
-              </ol>
-            </section>
-
-            <section
-              :if={@overview.movers.rising != [] or @overview.movers.falling != []}
-              id="zmiany"
-              class="expensive-section"
-              aria-labelledby="zmiany-title"
-            >
-              <div class="expensive-column expensive-prose">
-                <h2 id="zmiany-title">{gettext("Co drożeje, a co tanieje")}</h2>
+                <h3>{gettext("Pierwsze wydanie i ulubieńcy")}</h3>
                 <p>
                   {gettext(
-                    "Ceny kart potrafią się zmienić w kilka dni: po premierze rozszerzenia, gdy Pokémon staje się modny albo gdy na rynek trafia dodruk. Poniżej karty spośród %{count} najdroższych, których cena w ostatnim tygodniu najbardziej odbiegła od średniej z miesiąca.",
-                    count: @overview.top_count
+                    "Karty z pierwszego angielskiego wydania z 1999 roku mają po lewej stronie, pod ilustracją, znaczek „Edition 1” i kosztują wielokrotnie więcej niż późniejsze dodruki. A wśród nowych kart najdrożej sprzedają się pełnoobrazkowe wersje ulubionych Pokémonów: Pikachu, Charizarda, Mew czy Umbreona."
                   )
                   |> glue_short_words()}
                 </p>
-              </div>
-              <div class="expensive-chart expensive-wide">
-                <.movers
-                  rising={@overview.movers.rising}
-                  falling={@overview.movers.falling}
-                  scale={@movers_scale}
-                />
-              </div>
-            </section>
+              </section>
 
-            <section id="ranking" class="expensive-section" aria-labelledby="ranking-title">
-              <div class="expensive-column expensive-prose">
-                <h2 id="ranking-title">{gettext("Pełny ranking najdroższych kart")}</h2>
+              <section
+                :if={@mews != []}
+                id="mew"
+                class="expensive-section"
+                aria-labelledby="mew-title"
+              >
+                <div class="expensive-column expensive-prose">
+                  <h2 id="mew-title">{gettext("Trzy Mew, których nie było na liście")}</h2>
+                  <p>
+                    {gettext(
+                      "Najdroższe karty, jakie można dziś kupić, pochodzą z 30th Celebration – jubileuszowego rozszerzenia na 30-lecie Pokémonów, które 16 września 2026 roku jako pierwsze w historii wyszło tego samego dnia po japońsku i po angielsku. Na oficjalnej liście kart ich nie było. Trzy sekretne Mew – czerwony, zielony i niebieski, oznaczone literami R, G i B – wypadły z pierwszych paczek, zanim ktokolwiek o nich usłyszał."
+                    )
+                    |> glue_short_words()}
+                  </p>
+                  <p>
+                    {gettext(
+                      "Kolory to ukłon w stronę pierwszych gier: Pokémon Red, Green i Blue. W nich Mew był ukrytym, 151. Pokémonem, o którym Pokédex mówił, że jest tak rzadki, iż wielu ekspertów uważa go za fatamorganę. Karty okazały się równie nieuchwytne: sklep TCGplayer otworzył przed premierą ponad 3000 paczek i nie trafił ani jednego."
+                    )
+                    |> glue_short_words()}
+                  </p>
+                </div>
+                <ul class="expensive-mews expensive-wide">
+                  <li :for={row <- @mews} id={"mew-#{row.card.number}"}>
+                    <.link
+                      navigate={Paths.localize(row.card.public_path)}
+                      class="expensive-mew"
+                      data-track="card_clicked"
+                      data-track-placement="expensive_mew"
+                      data-track-card={row.card.id}
+                    >
+                      <img
+                        :if={row.image_large || row.image}
+                        src={row.image_large || row.image}
+                        alt={gettext("Mew %{letter} z 30th Celebration", letter: row.card.number)}
+                        loading="lazy"
+                        width="245"
+                        height="342"
+                      />
+                      <span class="expensive-mew-name">{gettext("Mew %{letter}",
+                        letter: row.card.number
+                      )}</span>
+                      <strong :if={row.value}>{Format.whole_price(row.value)}</strong>
+                      <span class={["expensive-stock", !row.offer && "expensive-stock-none"]}>
+                        <%= if row.offer do %>
+                          {gettext("W sklepach od %{price}",
+                            price: Format.whole_price(row.offer.price)
+                          )}
+                        <% else %>
+                          {gettext("Brak w polskich sklepach")}
+                        <% end %>
+                      </span>
+                    </.link>
+                  </li>
+                </ul>
+                <p class="expensive-note expensive-sources">
+                  {gettext("Źródła:")}
+                  <a
+                    href="https://www.pokebeach.com/2026/09/30th-celebration-pull-rates-and-most-valuable-cards-worldwide-friendliest-pull-rates-of-the-modern-era"
+                    rel="noopener"
+                    target="_blank"
+                  >PokeBeach</a>, <a
+                    href="https://www.tcgplayer.com/content/article/Pok%C3%A9mon-TCG-30th-Celebration-Pull-Rates/587b3657-481a-4ab8-827c-68cd3ab585b0"
+                    rel="noopener"
+                    target="_blank"
+                  >TCGplayer</a>.
+                </p>
+              </section>
+
+              <section id="dzis" class="expensive-section" aria-labelledby="dzis-title">
+                <div class="expensive-column expensive-prose">
+                  <h2 id="dzis-title">{gettext("Najdroższe karty Pokémon dziś")}</h2>
+                  <p :if={@top}>
+                    {gettext(
+                      "Rekordy z aukcji to pojedyncze egzemplarze, ocenione i zamknięte w etui. Karty z ostatnich lat kupuje się zwyczajnie – od innych kolekcjonerów na"
+                    )
+                    |> glue_short_words()}&nbsp;<a
+                      id="expensive-cardmarket"
+                      href="https://www.cardmarket.com/en/Pokemon"
+                      target="_blank"
+                      rel="noopener nofollow"
+                      class="cardmarket-price"
+                      data-track="cardmarket_link_clicked"
+                      data-track-placement="expensive_intro"
+                    ><img src={~p"/images/cardmarket.png"} alt="" width="16" height="16" />Cardmarket</a>{gettext(
+                      ", największym takim serwisie w Europie. Najdroższe z nich kosztują dziś nie miliony dolarów, tylko tysiące złotych."
+                    )
+                    |> glue_short_words()}
+                  </p>
+                </div>
+                <ol class="expensive-tiles expensive-wide">
+                  <li :for={row <- @overview.highlights} id={"dzis-#{row.card.id}"}>
+                    <.card_tile row={row} placement="expensive_today" says_absent?={false} />
+                  </li>
+                </ol>
+                <div :if={@top} class="expensive-column expensive-prose">
+                  <p class="expensive-note">
+                    {@overview.highlights |> stock_summary() |> glue_short_words()}
+                  </p>
+                  <p>
+                    {gettext(
+                      "Część ludzi kupuje karty jak akcje – licząc, że za kilka lat sprzedadzą je drożej. Przy najrzadszych kartach to się czasem udaje, co widać po rekordach z początku tego artykułu: Pikachu Illustrator w niecałe pięć lat podrożał ponad trzykrotnie. Ale ceny potrafią też spaść – po dodruku, gdy moda przemija albo gdy na rynek trafi więcej egzemplarzy – a przy sprzedaży część pieniędzy zabierają prowizje i wysyłka. Dlatego tego nie polecamy: kupuj karty, które chcesz mieć, a nie takie, na których chcesz zarobić."
+                    )
+                    |> glue_short_words()}
+                  </p>
+                </div>
+              </section>
+
+              <section id="w-polsce" class="expensive-section" aria-labelledby="w-polsce-title">
+                <div class="expensive-column expensive-prose">
+                  <h2 id="w-polsce-title">{gettext("Najdroższe karty w polskich sklepach")}</h2>
+                  <p>
+                    {gettext(
+                      "Codziennie sprawdzamy oferty kilkudziesięciu sklepów z kartami. %{in_stock} ze %{count} najdroższych kart ma teraz na stanie przynajmniej jeden z nich. Przy każdej karcie mówimy też, czy sklep ją wycenia taniej, podobnie czy drożej, niż kosztowałoby jej sprowadzenie z Cardmarket.",
+                      in_stock: @overview.top_in_stock,
+                      count: @overview.top_count
+                    )
+                    |> glue_short_words()}
+                  </p>
+                </div>
+                <ol class="expensive-shop-list expensive-wide">
+                  <li :for={row <- @overview.in_stock} id={"w-polsce-#{row.card.id}"}>
+                    <.link
+                      navigate={Paths.localize(row.card.public_path)}
+                      class="expensive-shop-row"
+                      data-track="card_clicked"
+                      data-track-placement="expensive_shops"
+                      data-track-card={row.card.id}
+                    >
+                      <img
+                        :if={row.image}
+                        src={row.image}
+                        alt=""
+                        loading="lazy"
+                        width="88"
+                        height="88"
+                      />
+                      <span class="expensive-shop-copy">
+                        <span class="expensive-shop-name">{row.card.name}</span>
+                        <span class="expensive-shop-meta">
+                          {row.card.number} · {row.card.expansion_name}
+                        </span>
+                        <span class="expensive-shop-meta">
+                          {gettext("cena rynkowa %{value}", value: Format.whole_price(row.value))}
+                        </span>
+                      </span>
+                      <span class="expensive-shop-deal">
+                        <.verdict_badge
+                          :if={single_verdict_shown?(row.verdict)}
+                          verdict={%{status: single_verdict_status(row.verdict)}}
+                          class="expensive-verdict"
+                        />
+                        <span class="expensive-shop-price">
+                          <strong>{Format.whole_price(row.offer.price)}</strong>
+                          <span>{priced_shop_name(row.offer)}</span>
+                        </span>
+                      </span>
+                    </.link>
+                  </li>
+                </ol>
+              </section>
+
+              <section
+                :if={@overview.new_sets != []}
+                id="nowe-rozszerzenia"
+                class="expensive-section"
+                aria-labelledby="nowe-rozszerzenia-title"
+              >
+                <div class="expensive-column expensive-prose">
+                  <h2 id="nowe-rozszerzenia-title">
+                    {gettext("Najdroższa karta z każdego nowego rozszerzenia")}
+                  </h2>
+                  <p :if={@newest}>
+                    {gettext(
+                      "Co kilka miesięcy wychodzi nowe rozszerzenie, a z nim nowa karta, na którą polują wszyscy. W najnowszym, %{set}, najdroższy jest dziś %{card}.",
+                      set: @newest.card.expansion_name,
+                      card: @newest.card.name
+                    )
+                    |> glue_short_words()}
+                  </p>
+                </div>
+                <ol class="expensive-tiles expensive-wide">
+                  <li :for={row <- @overview.new_sets} id={"nowe-#{row.card.id}"}>
+                    <.card_tile row={row} placement="expensive_new_sets" set_first?={true} />
+                  </li>
+                </ol>
+              </section>
+
+              <section
+                :if={@overview.movers.rising != [] or @overview.movers.falling != []}
+                id="zmiany"
+                class="expensive-section"
+                aria-labelledby="zmiany-title"
+              >
+                <div class="expensive-column expensive-prose">
+                  <h2 id="zmiany-title">{gettext("Co drożeje, a co tanieje")}</h2>
+                  <p>
+                    {gettext(
+                      "Ceny kart potrafią się zmienić w kilka dni: po premierze rozszerzenia, gdy Pokémon staje się modny albo gdy na rynek trafia dodruk. Poniżej karty spośród %{count} najdroższych, których cena w ostatnim tygodniu najbardziej odbiegła od średniej z miesiąca.",
+                      count: @overview.top_count
+                    )
+                    |> glue_short_words()}
+                  </p>
+                </div>
+                <div class="expensive-chart expensive-wide">
+                  <.movers
+                    rising={@overview.movers.rising}
+                    falling={@overview.movers.falling}
+                    scale={@movers_scale}
+                  />
+                </div>
+              </section>
+
+              <section id="ranking" class="expensive-section" aria-labelledby="ranking-title">
+                <div class="expensive-column expensive-prose">
+                  <h2 id="ranking-title">{gettext("Pełny ranking najdroższych kart")}</h2>
+                  <p>
+                    {gettext(
+                      "500 najdroższych angielskich kart od ery Sword & Shield, od najdroższej. Wybierz rozszerzenie albo pokaż tylko te, które kupisz teraz w polskim sklepie."
+                    )
+                    |> glue_short_words()}
+                  </p>
+                </div>
+                <div class="expensive-column">
+                  <.ranking
+                    rows={@streams.ranking}
+                    total={@ranking_total}
+                    shown={@ranking_shown}
+                    filters={@filters}
+                    sets={@sets}
+                    page={@page_size}
+                  />
+                </div>
+              </section>
+
+              <section
+                id="jak-sprawdzic"
+                class="expensive-section expensive-column expensive-prose"
+                aria-labelledby="jak-sprawdzic-title"
+              >
+                <h2 id="jak-sprawdzic-title">{gettext("Ile jest warta twoja karta")}</h2>
                 <p>
                   {gettext(
-                    "500 najdroższych angielskich kart od ery Sword & Shield, od najdroższej. Wybierz rozszerzenie albo pokaż tylko te, które kupisz teraz w polskim sklepie."
+                    "Masz w szufladzie stare karty albo właśnie wyciągnąłeś coś błyszczącego? Numer z dołu karty, wersja i stan mówią, ile jest warta – a większość kart kosztuje niewiele."
                   )
                   |> glue_short_words()}
+                  <.link navigate={Paths.page(:card_value)}>
+                    {gettext("Jak sprawdzić wartość karty Pokémon")}&nbsp;→
+                  </.link>
                 </p>
-              </div>
-              <div class="expensive-column">
-                <.ranking
-                  rows={@streams.ranking}
-                  total={@ranking_total}
-                  shown={@ranking_shown}
-                  filters={@filters}
-                  sets={@sets}
-                  page={@page_size}
-                />
-              </div>
-            </section>
+              </section>
 
-            <section
-              id="jak-sprawdzic"
-              class="expensive-section expensive-column expensive-prose"
-              aria-labelledby="jak-sprawdzic-title"
-            >
-              <h2 id="jak-sprawdzic-title">{gettext("Ile jest warta twoja karta")}</h2>
-              <p>
-                {gettext(
-                  "Masz w szufladzie stare karty albo właśnie wyciągnąłeś coś błyszczącego? Numer z dołu karty, wersja i stan mówią, ile jest warta – a większość kart kosztuje niewiele."
-                )
-                |> glue_short_words()}
-                <.link navigate={Paths.page(:card_value)}>
-                  {gettext("Jak sprawdzić wartość karty Pokémon")}&nbsp;→
-                </.link>
-              </p>
-            </section>
+              <section
+                id="pytania"
+                class="expensive-section expensive-column expensive-prose"
+                aria-labelledby="pytania-title"
+              >
+                <h2 id="pytania-title">{gettext("Najczęstsze pytania")}</h2>
+                <dl class="expensive-faq">
+                  <dt>{gettext("Jaka jest najdroższa karta Pokémon na świecie?")}</dt>
+                  <dd>
+                    {gettext(
+                      "Pikachu Illustrator z oceną PSA 10, sprzedany w lutym 2026 roku na aukcji Goldin za 16 492 000 dolarów. To rekord Guinnessa dla wszystkich kart kolekcjonerskich."
+                    )
+                    |> glue_short_words()}
+                  </dd>
+                  <dt>{gettext("Jaka jest najdroższa karta Pokémon po angielsku?")}</dt>
+                  <dd>
+                    {gettext(
+                      "Torchic ☆ (Gold Star) z rozszerzenia EX Team Rocket Returns z oceną PSA 10, sprzedany we wrześniu 2026 roku za 2,7 mln dolarów."
+                    )
+                    |> glue_short_words()}
+                  </dd>
+                  <dt :if={@top_in_stock}>
+                    {gettext("Ile kosztuje najdroższa karta w polskim sklepie?")}
+                  </dt>
+                  <dd :if={@top_in_stock}>
+                    {gettext(
+                      "Dziś najdroższa karta na stanie w sklepach, które śledzimy, to %{card} (%{number}, %{set}): od %{price} w %{shop}.",
+                      card: @top_in_stock.card.name,
+                      number: @top_in_stock.card.number,
+                      set: @top_in_stock.card.expansion_name,
+                      price: Format.whole_price(@top_in_stock.offer.price),
+                      shop: priced_shop_name(@top_in_stock.offer)
+                    )
+                    |> glue_short_words()}
+                  </dd>
+                </dl>
+              </section>
 
-            <section
-              id="pytania"
-              class="expensive-section expensive-column expensive-prose"
-              aria-labelledby="pytania-title"
-            >
-              <h2 id="pytania-title">{gettext("Najczęstsze pytania")}</h2>
-              <dl class="expensive-faq">
-                <dt>{gettext("Jaka jest najdroższa karta Pokémon na świecie?")}</dt>
-                <dd>
-                  {gettext(
-                    "Pikachu Illustrator z oceną PSA 10, sprzedany w lutym 2026 roku na aukcji Goldin za 16 492 000 dolarów. To rekord Guinnessa dla wszystkich kart kolekcjonerskich."
-                  )
-                  |> glue_short_words()}
-                </dd>
-                <dt>{gettext("Jaka jest najdroższa karta Pokémon po angielsku?")}</dt>
-                <dd>
-                  {gettext(
-                    "Torchic ☆ (Gold Star) z rozszerzenia EX Team Rocket Returns z oceną PSA 10, sprzedany we wrześniu 2026 roku za 2,7 mln dolarów."
-                  )
-                  |> glue_short_words()}
-                </dd>
-                <dt :if={@top_in_stock}>
-                  {gettext("Ile kosztuje najdroższa karta w polskim sklepie?")}
-                </dt>
-                <dd :if={@top_in_stock}>
-                  {gettext(
-                    "Dziś najdroższa karta na stanie w sklepach, które śledzimy, to %{card} (%{number}, %{set}): od %{price} w %{shop}.",
-                    card: @top_in_stock.card.name,
-                    number: @top_in_stock.card.number,
-                    set: @top_in_stock.card.expansion_name,
-                    price: Format.whole_price(@top_in_stock.offer.price),
-                    shop: priced_shop_name(@top_in_stock.offer)
-                  )
-                  |> glue_short_words()}
-                </dd>
-              </dl>
-            </section>
-
-            <section
-              id="metoda"
-              class="expensive-section expensive-column expensive-method"
-              aria-labelledby="metoda-title"
-            >
-              <h2 id="metoda-title">{gettext("Skąd te liczby")}</h2>
-              <ul>
-                <li>
-                  {gettext(
-                    "Rekordy to wyniki publicznych aukcji z prowizją kupującego, potwierdzone przez dom aukcyjny, Księgę rekordów Guinnessa albo duże media. Przy każdej karcie jest link do źródła. Stan na %{date}.",
-                    date: Format.date(CardRecords.checked_on())
-                  )
-                  |> Format.sentence()}
-                </li>
-                <li :if={@overview.priced_on && @overview.rate}>
-                  {gettext(
-                    "Cena rynkowa to trend ceny angielskiej karty bez oceny na Cardmarket z %{date}, przeliczony po kursie NBP %{rate} zł za euro. Aktualizujemy ją codziennie.",
-                    date: Format.date(@overview.priced_on),
-                    rate: Format.rate(@overview.rate.rate)
-                  )}
-                </li>
-                <li>
-                  {gettext(
-                    "Ceny z dziś podajemy dla kart od ery Sword & Shield (od listopada 2019). Przy starszych kartach trend Cardmarket miesza egzemplarze w różnym stanie i z oceną, więc nie mówi, ile kosztuje karta: zwykły Gengar ze Skyridge miał trend 8549 €, a najtańszy egzemplarz kosztował 325 €."
-                  )}
-                </li>
-                <li>
-                  {gettext(
-                    "Zmiana porównuje średnią cenę sprzedaży z ostatnich 7 dni ze średnią z 30 dni. Liczymy ją tylko dla 100 najdroższych kart – tańsze sprzedają się rzadko i pojedyncza transakcja za bardzo ją przesuwa."
-                  )}
-                </li>
-                <li>
-                  {gettext(
-                    "W polskich sklepach podajemy najniższą cenę zwykłej wersji karty bez oceny na stanie, z oceną jak na stronie karty. Bierzemy pod uwagę tylko sklepy z Polski. Pomijamy karty, których nie umiemy jednoznacznie połączyć z ceną na Cardmarket."
-                  )}
-                </li>
-              </ul>
-            </section>
-          </article>
+              <section
+                id="metoda"
+                class="expensive-section expensive-column expensive-method"
+                aria-labelledby="metoda-title"
+              >
+                <h2 id="metoda-title">{gettext("Skąd te liczby")}</h2>
+                <ul>
+                  <li>
+                    {gettext(
+                      "Rekordy to wyniki publicznych aukcji z prowizją kupującego, potwierdzone przez dom aukcyjny, Księgę rekordów Guinnessa albo duże media. Przy każdej karcie jest link do źródła. Stan na %{date}.",
+                      date: Format.date(CardRecords.checked_on())
+                    )
+                    |> Format.sentence()}
+                  </li>
+                  <li :if={@overview.priced_on && @overview.rate}>
+                    {gettext(
+                      "Cena rynkowa to trend ceny angielskiej karty bez oceny na Cardmarket z %{date}, przeliczony po kursie NBP %{rate} zł za euro. Aktualizujemy ją codziennie.",
+                      date: Format.date(@overview.priced_on),
+                      rate: Format.rate(@overview.rate.rate)
+                    )}
+                  </li>
+                  <li>
+                    {gettext(
+                      "Ceny z dziś podajemy dla kart od ery Sword & Shield (od listopada 2019). Przy starszych kartach trend Cardmarket miesza egzemplarze w różnym stanie i z oceną, więc nie mówi, ile kosztuje karta: zwykły Gengar ze Skyridge miał trend 8549 €, a najtańszy egzemplarz kosztował 325 €."
+                    )}
+                  </li>
+                  <li>
+                    {gettext(
+                      "Zmiana porównuje średnią cenę sprzedaży z ostatnich 7 dni ze średnią z 30 dni. Liczymy ją tylko dla 100 najdroższych kart – tańsze sprzedają się rzadko i pojedyncza transakcja za bardzo ją przesuwa."
+                    )}
+                  </li>
+                  <li>
+                    {gettext(
+                      "W polskich sklepach podajemy najniższą cenę zwykłej wersji karty bez oceny na stanie, z oceną jak na stronie karty. Bierzemy pod uwagę tylko sklepy z Polski. Pomijamy karty, których nie umiemy jednoznacznie połączyć z ceną na Cardmarket."
+                    )}
+                  </li>
+                </ul>
+              </section>
+            </article>
+          </.article_language>
         </main>
         <.site_footer sets={@footer_sets} />
       </div>

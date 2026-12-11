@@ -108,23 +108,54 @@ defmodule TcgCheapWeb.ArticleComponents do
 
   defp escape(value), do: value |> html_escape() |> Phoenix.HTML.safe_to_string()
 
+  attr :region, :map, required: true
+  slot :inner_block, required: true
+
+  @doc """
+  An article's part of a page, rendered under the region's language whatever
+  the visitor chose: its prose, kicker, prices and dates are the article's,
+  while the chrome around it keeps the visitor's language.
+
+  The slot renders inside `Gettext.with_locale/3`, so every `gettext` call in
+  it is the article's language; HEEx renders slots lazily, so the wrapper is
+  what makes the language rule true for the three pages whose prose is a
+  template of `gettext` calls, not only for an article module.
+  """
+  def article_language(assigns) do
+    ~H"""
+    {Gettext.with_locale(TcgCheapWeb.Gettext, @region.language, fn ->
+      # A slot renders lazily: the engine would render it after this component
+      # returns, under the visitor's language again. `to_iodata/1` renders it
+      # now, still inside `with_locale/3`, so every `gettext` call in the
+      # article is the article's language; the chrome keeps the visitor's.
+      {:safe, Phoenix.HTML.Safe.to_iodata(render_slot(@inner_block))}
+    end)}
+    """
+  end
+
   attr :notice, :map, required: true
 
   @doc """
   The notice of a page on a topic another region has in the chosen language
-  (`TcgCheapWeb.Article.notice/3`): the text in the chosen language, the link
-  named in the target language.
+  (`TcgCheapWeb.Article.notice/3`): a sentence in the chosen language and the
+  name of the language the page is written in, then a link to the same page in
+  the chosen language, named as that page names itself. Both names carry their
+  `lang`, the link also its `hreflang`.
   """
   def language_notice(assigns) do
     ~H"""
-    <aside id="article-language" class="region-hint">
-      <p>{@notice.text}</p>
+    <aside id="article-language" class="region-hint article-language">
+      <p>
+        {@notice.text}
+        <span lang={@notice.article_language}>{@notice.article_language_name}</span>
+      </p>
       <a
         id="article-language-link"
         class="region-hint-switch"
         href={@notice.path}
         hreflang={@notice.hreflang}
-      ><span lang={@notice.language}>{@notice.label}</span></a>
+        lang={@notice.language}
+      >{@notice.label}</a>
     </aside>
     """
   end

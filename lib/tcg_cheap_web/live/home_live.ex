@@ -169,8 +169,10 @@ defmodule TcgCheapWeb.HomeLive do
   # has no drawing for stays plain.
   defp articles(region) do
     for topic <- Article.topics(),
-        path = Paths.page_path(region, topic),
-        do: Map.merge(%{id: topic, path: path}, article(region, topic))
+        path = Paths.page_path(region, topic) do
+      own? = not Map.has_key?(region.pages, topic)
+      Map.merge(%{id: topic, path: path, lang: own? && region.language}, article(region, topic))
+    end
   end
 
   defp article(region, topic) do
@@ -192,7 +194,10 @@ defmodule TcgCheapWeb.HomeLive do
   # What a region's own article cover is drawn from: today's cheapest booster
   # of its market, or nothing to draw when no data of the cover's kind is read.
   defp article_cover_data(region, :booster_prices) do
-    %{cheapest: BoosterGuide.prices(DateTime.utc_now(), region.market).cheapest}
+    # The article's own cached read, not a second one for the cover: the same
+    # prices draw both.
+    module = Article.for_topic(region, :booster_prices)
+    %{cheapest: Article.read(module, region).data.cheapest}
   end
 
   defp article_cover_data(_region, _topic), do: %{}
@@ -255,7 +260,7 @@ defmodule TcgCheapWeb.HomeLive do
     ~H"""
     <Layouts.app flash={@flash}>
       <SEO.sync seo={@seo} />
-      <div class="guide-world">
+      <div class="guide-world" lang={@locale}>
         <.site_header
           region={@region}
           locale={@locale}
@@ -376,11 +381,12 @@ defmodule TcgCheapWeb.HomeLive do
                 <h3>
                   <.link
                     navigate={article.path}
+                    lang={article.lang}
                     data-track="home_article_clicked"
                     data-track-article={article.id}
                   >{article.title}</.link>
                 </h3>
-                <p>{article.text}</p>
+                <p lang={article.lang}>{article.text}</p>
               </li>
             </ul>
           </section>

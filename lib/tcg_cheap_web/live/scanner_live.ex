@@ -93,7 +93,7 @@ defmodule TcgCheapWeb.ScannerLive do
     ~H"""
     <Layouts.app flash={@flash}>
       <SEO.sync seo={@seo} />
-      <div class="guide-world">
+      <div class="guide-world" lang={@locale}>
         <%!-- The whole screen is the camera, as in a scanning app, with the scanned
              cards in a sheet under it; the title stays for screen readers and
              search engines. --%>
