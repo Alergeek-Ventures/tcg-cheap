@@ -93,6 +93,34 @@ defmodule TcgCheap.Sealed.Shops.UnitedKingdom do
       shipping_from: Decimal.new("10"),
       free_shipping_from: nil,
       pickup_city: nil
+    },
+    # Read from its WooCommerce Store API (checked 2026-12-11). It is Invicta
+    # TCG Ltd, in Congleton (https://invictatcg.co.uk/terms-and-conditions/).
+    # Its English
+    # Pokémon category and the cross-game collection box category some English
+    # boxes are filed under are read; the title must name Pokémon, so other
+    # games' boxes stay out, and one naming another edition is left out. A line
+    # priced 0 (not for sale) is left out for having no price, and one spelling
+    # a Pokémon Center edition "Centre" as the plain edition.
+    # https://invictatcg.co.uk/delivery-policy/ (2026-12-11): it delivers
+    # "primarily within Great Britain" and shows the charge at checkout; its
+    # product pages state "UK delivery: DPD Next Day, £2.99". No free threshold
+    # and no collection.
+    %Shop{
+      key: "invictatcg",
+      name: "Invicta TCG",
+      host: "invictatcg.co.uk",
+      source: WooCommerce,
+      category: "257,237",
+      mixed_listing: true,
+      excluded_title_phrases: ["centre", "chinese", "japanese", "korean"],
+      product_path: @product,
+      currency: "GBP",
+      country: "GB",
+      max_pages: 4,
+      shipping_from: Decimal.new("2.99"),
+      free_shipping_from: nil,
+      pickup_city: nil
     }
   ]
 
