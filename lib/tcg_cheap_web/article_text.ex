@@ -17,9 +17,18 @@ defmodule TcgCheapWeb.ArticleText do
           | {:link, String.t(), String.t()}
 
   @doc """
-  The form a count takes, from the language's plural forms in order: one, few,
-  many – and Slovenian's dual between one and few. The forms are the wording
-  around the number, not the number itself:
+  The form a count takes, from the language's plural forms in Gettext order:
+  one, few (2–4), many for Polish, Czech and Croatian; one, other elsewhere.
+  Slovenian has four forms and its list starts with the class for 0 and 5+,
+  then one, two, and three–four:
+  `["trgovin", "trgovino", "trgovini", "trgovine"]`.
+
+  Hungarian is the exception the helper handles itself: a Hungarian number is
+  followed by the singular noun ("3 bolt", not "3 boltok"), so it returns the
+  first form for every count. Give it the singular form first; a second form
+  is ignored.
+
+  The forms are the wording around the number, not the number itself:
   `ArticleText.plural(3, ["obchod", "obchody", "obchodů"])` is
   `"obchody"`, so the sentence supplies the count ("3 obchody").
   Gettext's plural rule for the page's language picks the form; a language
@@ -27,9 +36,13 @@ defmodule TcgCheapWeb.ArticleText do
   """
   @spec plural(integer(), [String.t()]) :: String.t()
   def plural(count, forms) when is_integer(count) and count >= 0 and forms != [] do
-    locale = Gettext.get_locale(TcgCheapWeb.Gettext)
-    Enum.at(forms, Gettext.Plural.plural(locale, count), List.last(forms))
+    Enum.at(forms, form_index(Gettext.get_locale(TcgCheapWeb.Gettext), count), List.last(forms))
   end
+
+  # A Hungarian number takes the singular noun, whatever its count: the
+  # catalogue's `Format.shops` carries "bolt" in both plural forms for this.
+  defp form_index("hu", _count), do: 0
+  defp form_index(locale, count), do: Gettext.Plural.plural(locale, count)
 
   @doc "A block's text as its segments, in order."
   @spec segments(String.t()) :: [segment()]
