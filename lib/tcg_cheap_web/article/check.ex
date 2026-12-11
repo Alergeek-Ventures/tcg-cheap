@@ -14,11 +14,22 @@ defmodule TcgCheapWeb.Article.Check do
   so they do not exist yet while it compiles.
   """
 
+  alias TcgCheap.ModuleDir
   alias TcgCheapWeb.{Article, Region}
 
   # Wait for every article module the parallel compiler is still building: a
   # module named by a variable is no compile-time dependency of its own.
   for module <- Article.all(), do: Code.ensure_compiled!(module)
+
+  # An article directory must name a country file: `articles/cz/` (a typo for
+  # `czechia`) compiles, is kept off every route by `modules/1`, and would
+  # otherwise leave its writer with a page that never appears.
+  countries = MapSet.new(Region.all(), &ModuleDir.name(&1.country))
+
+  for country <- Article.countries(), country not in countries do
+    raise ArgumentError,
+          "articles/#{country} matches no country: there is no lib/tcg_cheap/countries/#{country}.ex"
+  end
 
   for region <- Region.all() do
     modules = Article.modules(region)
