@@ -30,8 +30,13 @@ defmodule TcgCheapWeb.BoosterPriceLive do
 
   @impl true
   def mount(_params, _session, socket) do
-    page = BoosterGuide.guide()
-    seo = SEO.BoosterPrices.metadata(page)
+    # The page's data and search metadata are the article's, so they are read
+    # in the region's language; the notice below stays the visitor's.
+    {page, seo} =
+      article_locale(socket.assigns.region, fn ->
+        page = BoosterGuide.guide()
+        {page, SEO.BoosterPrices.metadata(page)}
+      end)
 
     {:ok,
      socket
@@ -49,34 +54,39 @@ defmodule TcgCheapWeb.BoosterPriceLive do
 
   @impl true
   def render(assigns) do
-    page = assigns.page
-    latest = page.latest
-    set = latest && latest.set
-    boxes = if latest, do: latest.products, else: []
-    entries = entries(page)
-    examples = Enum.flat_map(entries, &List.wrap(&1.box))
-    shelf = shelf(boxes)
-
+    # Labels, teasers, box names and their group names are the article's, so
+    # they are derived in its language; the slot below renders them under it.
     assigns =
-      assign(assigns,
-        set: set,
-        logos: Map.new(page.sets, &{&1.name, &1.logo}),
-        latest_booster: Enum.find(boxes, &(&1.product.name == &1.product.set_name <> " Booster")),
-        shelf: shelf,
-        intents: intents(page, shelf),
-        compared:
-          shelf
-          |> Enum.map(&elem(&1, 0))
-          |> Enum.filter(& &1.extra)
-          |> Enum.sort_by(&(-ratio(&1.extra, &1.price))),
-        groups: groups(entries),
-        fallback:
-          examples
-          |> Enum.map(& &1.product.set_name)
-          |> Enum.reject(&(&1 == set))
-          |> Enum.uniq(),
-        special: Enum.reject(page.sets, & &1.booster_box?)
-      )
+      article_locale(assigns.region, fn ->
+        page = assigns.page
+        latest = page.latest
+        set = latest && latest.set
+        boxes = if latest, do: latest.products, else: []
+        entries = entries(page)
+        examples = Enum.flat_map(entries, &List.wrap(&1.box))
+        shelf = shelf(boxes)
+
+        assign(assigns,
+          set: set,
+          logos: Map.new(page.sets, &{&1.name, &1.logo}),
+          latest_booster:
+            Enum.find(boxes, &(&1.product.name == &1.product.set_name <> " Booster")),
+          shelf: shelf,
+          intents: intents(page, shelf),
+          compared:
+            shelf
+            |> Enum.map(&elem(&1, 0))
+            |> Enum.filter(& &1.extra)
+            |> Enum.sort_by(&(-ratio(&1.extra, &1.price))),
+          groups: groups(entries),
+          fallback:
+            examples
+            |> Enum.map(& &1.product.set_name)
+            |> Enum.reject(&(&1 == set))
+            |> Enum.uniq(),
+          special: Enum.reject(page.sets, & &1.booster_box?)
+        )
+      end)
 
     ~H"""
     <Layouts.app flash={@flash}>

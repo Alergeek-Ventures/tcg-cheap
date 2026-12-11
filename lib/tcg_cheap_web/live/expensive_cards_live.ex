@@ -40,7 +40,9 @@ defmodule TcgCheapWeb.ExpensiveCardsLive do
 
   @impl true
   def mount(_params, _session, socket) do
-    records = CardRecords.all()
+    # The records carry their own prose, the article's: read in its language.
+    # The notice below stays the visitor's.
+    records = article_locale(socket.assigns.region, &CardRecords.all/0)
 
     {:ok,
      socket
@@ -66,7 +68,11 @@ defmodule TcgCheapWeb.ExpensiveCardsLive do
   @impl true
   def handle_params(params, _uri, socket) do
     filters = parse_filters(params, socket.assigns.sets)
-    seo = SEO.ExpensiveCards.metadata(socket.assigns.overview, socket.assigns.records, filters)
+
+    seo =
+      article_locale(socket.assigns.region, fn ->
+        SEO.ExpensiveCards.metadata(socket.assigns.overview, socket.assigns.records, filters)
+      end)
 
     socket =
       if filters == socket.assigns.filters,

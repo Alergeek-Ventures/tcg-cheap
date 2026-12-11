@@ -108,6 +108,22 @@ defmodule TcgCheapWeb.ArticleComponents do
 
   defp escape(value), do: value |> html_escape() |> Phoenix.HTML.safe_to_string()
 
+  @doc """
+  Runs a page's article-side work under the region's language: the data,
+  prose, labels and search metadata that the article shows are computed in
+  `fun`, so their `gettext` calls are the article's language whatever the
+  visitor chose. The chrome around the article stays in the visitor's
+  language.
+
+  An article's template renders inside `article_language/1` and is therefore
+  covered; anything the LiveView computes earlier (`mount`, `handle_params`,
+  the assigns a page derives before rendering) must run in this.
+  """
+  @spec article_locale(map(), (-> result)) :: result when result: term()
+  def article_locale(%{language: language}, fun) do
+    Gettext.with_locale(TcgCheapWeb.Gettext, language, fun)
+  end
+
   attr :region, :map, required: true
   slot :inner_block, required: true
 

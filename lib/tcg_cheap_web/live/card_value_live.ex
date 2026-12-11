@@ -27,8 +27,15 @@ defmodule TcgCheapWeb.CardValueLive do
 
   @impl true
   def mount(_params, _session, socket) do
-    %{spread: spread, examples: examples} = guide = Cards.Value.guide()
-    seo = SEO.CardValue.metadata(guide)
+    # The guide's data and search metadata are the article's: read in the
+    # region's language. The notice below stays the visitor's.
+    {guide, seo} =
+      article_locale(socket.assigns.region, fn ->
+        guide = Cards.Value.guide()
+        {guide, SEO.CardValue.metadata(guide)}
+      end)
+
+    %{spread: spread, examples: examples} = guide
 
     {:ok,
      socket
