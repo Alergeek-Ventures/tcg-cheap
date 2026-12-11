@@ -7,6 +7,11 @@ defmodule TcgCheap.Cards.Guide do
 
   alias TcgCheap.Sealed.{Cache, Catalogue, ExpansionLogo, Expansions, Market, PriceGuide, Shops}
 
+  # A card's printings, in the order its page answers with them: normal, then
+  # reverse, then special. The one statement of the rule, read by `printing/3`
+  # for the card readers and by `primary_offers/1` for the page's own rows.
+  @printings [:normal, :reverse, :special]
+
   def slug(card, collisions \\ MapSet.new()) do
     name = Catalogue.slug(card.name, 0) |> String.replace_suffix("-0", "")
     base = "#{card.number}-#{name}"
@@ -235,15 +240,24 @@ defmodule TcgCheap.Cards.Guide do
   defp cheapest_price([]), do: nil
 
   # The offers the card's page answers with (`page/3`): those of its first
-  # variant in stock, normal before reverse before special, cheapest first.
+  # variant in stock, as `printing/3` chooses it, cheapest first.
   defp primary_offers(offers) do
-    Enum.find_value([:normal, :reverse, :special], {nil, []}, fn variant ->
-      case Enum.filter(offers, &(&1.variant == variant)) do
-        [] -> nil
-        in_variant -> {variant, in_variant}
-      end
-    end)
+    by_variant = Enum.group_by(offers, & &1.variant)
+
+    case printing(
+           first_price(by_variant[:normal]),
+           first_price(by_variant[:reverse]),
+           first_price(by_variant[:special])
+         ) do
+      {variant, _price} -> {variant, Map.fetch!(by_variant, variant)}
+      nil -> {nil, []}
+    end
   end
+
+  # The first offer's price of a printing; `in_stock_prices/2` sorts them
+  # cheapest first.
+  defp first_price([%{price: %Decimal{} = price} | _offers]), do: price
+  defp first_price(_none), do: nil
 
   # Other printings a card's page offers when nobody stocks it.
   @versions 4
@@ -740,7 +754,7 @@ defmodule TcgCheap.Cards.Guide do
 
     answers =
       variants
-      |> Enum.sort_by(&Enum.find_index([:normal, :reverse, :special], fn v -> v == &1 end))
+      |> Enum.sort_by(&Enum.find_index(@printings, fn v -> v == &1 end))
       |> Enum.map(fn variant ->
         in_stock =
           Enum.filter(
@@ -856,13 +870,16 @@ defmodule TcgCheap.Cards.Guide do
 
   @doc """
   The printing a card's page answers with and that offer's price, given its
-  cheapest in-stock offer of each: the first printing it has one for, normal
-  before reverse before special, as `page/4` answers. Nil when it has none.
+  cheapest in-stock offer of each: the first of #{inspect(@printings)} it has
+  one for, which is also how `primary_offers/1` picks the page's own rows. Nil
+  when it has none.
   """
   @spec printing(Decimal.t() | nil, Decimal.t() | nil, Decimal.t() | nil) ::
           nil | {atom(), Decimal.t()}
   def printing(normal, reverse, special) do
-    Enum.find_value([normal: normal, reverse: reverse, special: special], fn
+    @printings
+    |> Enum.zip([normal, reverse, special])
+    |> Enum.find_value(fn
       {variant, %Decimal{} = price} -> {variant, price}
       _none -> nil
     end)
