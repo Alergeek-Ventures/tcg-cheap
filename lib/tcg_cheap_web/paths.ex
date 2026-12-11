@@ -2,8 +2,10 @@ defmodule TcgCheapWeb.Paths do
   @moduledoc """
   The guide's public paths. Each region has its own path segments in its
   language (`/pl/produkty/…`, `/hu/termekek/…`, `TcgCheap.Country.region/0`)
-  under the same product, set and card slugs; the articles and the bot page
-  exist only in the regions that list them (`pages`), Poland so far.
+  under the same product, set and card slugs. A topic's page is the region's
+  own article (`TcgCheapWeb.Article`) or, for the three Poland already had, the
+  page it lists in `pages`; the bot page and the scanner exist only in the
+  regions that list them.
 
   Poland's home page is the root (`/`), the page visitors from countries
   without a region of their own get too; its other pages keep the `/pl`
@@ -29,6 +31,7 @@ defmodule TcgCheapWeb.Paths do
           | :booster_prices
           | :expensive_cards
           | :card_value
+          | {:article, atom()}
           | :bot
           | :scanner
 
@@ -50,10 +53,26 @@ defmodule TcgCheapWeb.Paths do
   def page_path(%Region{slugs: slugs} = region, {:card, set, card}),
     do: join(region, [slugs.expansions, set, slugs.cards, card])
 
+  # A region's own article where it has one on the topic, else the page it
+  # lists (Poland's three articles), else nil.
   def page_path(%Region{pages: pages} = region, page) when is_atom(page) do
     case pages do
       %{^page => slug} -> join(region, [slug])
-      %{} -> nil
+      %{} -> article_path(region, page)
+    end
+  end
+
+  def page_path(%Region{} = region, {:article, topic}) do
+    case TcgCheapWeb.Article.slug(region, topic) do
+      nil -> nil
+      slug -> join(region, [slug])
+    end
+  end
+
+  defp article_path(region, topic) do
+    case TcgCheapWeb.Article.slug(region, topic) do
+      nil -> nil
+      slug -> join(region, [slug])
     end
   end
 
@@ -79,33 +98,35 @@ defmodule TcgCheapWeb.Paths do
 
   defp parse_page(_region, []), do: {:ok, :home}
 
-  defp parse_page(%Region{slugs: slugs, pages: pages}, segments) do
-    %{products: products, expansions: expansions, cards: cards} = slugs
+  defp parse_page(%Region{slugs: slugs}, [segment]) when segment == slugs.products,
+    do: {:ok, :products}
 
-    case segments do
-      [^products] ->
-        {:ok, :products}
+  defp parse_page(%Region{slugs: slugs}, [segment]) when segment == slugs.cards,
+    do: {:ok, :cards}
 
-      [^cards] ->
-        {:ok, :cards}
+  defp parse_page(%Region{slugs: slugs}, [segment, slug]) when segment == slugs.products,
+    do: {:ok, {:product, slug}}
 
-      [^products, slug] ->
-        {:ok, {:product, slug}}
+  defp parse_page(%Region{slugs: slugs}, [segment, slug]) when segment == slugs.expansions,
+    do: {:ok, {:expansion, slug}}
 
-      [^expansions, slug] ->
-        {:ok, {:expansion, slug}}
+  defp parse_page(%Region{slugs: slugs}, [segment, set, cards, card])
+       when segment == slugs.expansions and cards == slugs.cards,
+       do: {:ok, {:card, set, card}}
 
-      [^expansions, set, ^cards, card] ->
-        {:ok, {:card, set, card}}
+  defp parse_page(%Region{pages: pages} = region, [slug]) do
+    case Enum.find(pages, fn {_page, page_slug} -> page_slug == slug end) do
+      {page, ^slug} -> {:ok, page}
+      nil -> parse_article(region, slug)
+    end
+  end
 
-      [slug] ->
-        Enum.find_value(pages, :error, fn
-          {page, ^slug} -> {:ok, page}
-          _other -> nil
-        end)
+  defp parse_page(_region, _segments), do: :error
 
-      _other ->
-        :error
+  defp parse_article(region, slug) do
+    case TcgCheapWeb.Article.topic_for_slug(region, slug) do
+      nil -> :error
+      topic -> {:ok, {:article, topic}}
     end
   end
 

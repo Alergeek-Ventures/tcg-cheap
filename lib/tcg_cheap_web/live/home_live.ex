@@ -25,6 +25,7 @@ defmodule TcgCheapWeb.HomeLive do
 
   alias TcgCheapWeb.{
     Analytics,
+    Article,
     CardRecords,
     Format,
     Paths,
@@ -58,7 +59,7 @@ defmodule TcgCheapWeb.HomeLive do
        deals: if(polish?, do: Deals.current(), else: []),
        sealed: if(polish?, do: Deals.market()),
        singles: if(Region.singles?(region), do: Cards.SinglesBanner.market(region.market)),
-       articles: articles(),
+       articles: articles(region),
        sets: news_sets(today)
      )
      |> stream_configure(:found_products, dom_id: &"home-product-#{&1.product.slug}")
@@ -163,14 +164,40 @@ defmodule TcgCheapWeb.HomeLive do
 
   # The region's articles, each with a cover of its own drawn from what it
   # tells today: a leaflet of the cheapest boosters, the record card in a
-  # showcase, the spread of what cards cost.
-  defp articles do
-    for page <- [:booster_prices, :expensive_cards, :card_value],
-        path = Paths.page(page),
-        do: Map.merge(%{id: page, path: path}, article(page))
+  # showcase, the spread of what cards cost. Poland's three keep their covers;
+  # a region's own article is named and teased in its language, and a cover it
+  # has no drawing for stays plain.
+  defp articles(region) do
+    for topic <- Article.topics(),
+        path = Paths.page_path(region, topic),
+        do: Map.merge(%{id: topic, path: path}, article(region, topic))
   end
 
-  defp article(:booster_prices) do
+  defp article(region, topic) do
+    if Map.has_key?(region.pages, topic) do
+      built_in_article(topic)
+    else
+      Gettext.with_locale(TcgCheapWeb.Gettext, region.language, fn ->
+        module = Article.for_topic(region, topic)
+
+        %{
+          title: module.title(nil),
+          text: module.description(nil),
+          cover: article_cover_data(region, topic)
+        }
+      end)
+    end
+  end
+
+  # What a region's own article cover is drawn from: today's cheapest booster
+  # of its market, or nothing to draw when no data of the cover's kind is read.
+  defp article_cover_data(region, :booster_prices) do
+    %{cheapest: BoosterGuide.prices(DateTime.utc_now(), region.market).cheapest}
+  end
+
+  defp article_cover_data(_region, _topic), do: %{}
+
+  defp built_in_article(:booster_prices) do
     guide = BoosterGuide.guide()
 
     %{
@@ -180,7 +207,7 @@ defmodule TcgCheapWeb.HomeLive do
     }
   end
 
-  defp article(:expensive_cards) do
+  defp built_in_article(:expensive_cards) do
     record = hd(CardRecords.all())
 
     %{
@@ -199,7 +226,7 @@ defmodule TcgCheapWeb.HomeLive do
     }
   end
 
-  defp article(:card_value) do
+  defp built_in_article(:card_value) do
     %{spread: spread} = Cards.Value.guide()
 
     %{
@@ -556,6 +583,16 @@ defmodule TcgCheapWeb.HomeLive do
       </p>
       <%!-- Your card: somewhere on this spread. --%>
       <span class="home-cover-mystery">?</span>
+    </div>
+    """
+  end
+
+  # An article with no drawing of its own: a card-shaped mark, not a picture
+  # of numbers it does not read.
+  defp article_cover(assigns) do
+    ~H"""
+    <div class="home-article-cover home-cover-plain" aria-hidden="true">
+      <span class="home-cover-mystery">TCG</span>
     </div>
     """
   end

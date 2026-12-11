@@ -7,7 +7,15 @@ defmodule TcgCheapWeb.CrawlController do
   alias TcgCheap.Sealed
   alias TcgCheap.Sealed.{Cache, Catalogue, Market, ProductFacets, Shops, Sitemap, Stock}
   alias TcgCheap.WebBotAuth
-  alias TcgCheapWeb.{Format, PageMarkdown, Paths, Region, SEO}
+
+  alias TcgCheapWeb.{
+    Article,
+    Format,
+    PageMarkdown,
+    Paths,
+    Region,
+    SEO
+  }
 
   # Every region's pages: each lists its home page, card list and set pages
   # alike; a product page where its region's shops have it in stock now
@@ -109,10 +117,13 @@ defmodule TcgCheapWeb.CrawlController do
   defp region_locations(region, expansions, products, cards, today) do
     at = &Paths.url(Paths.page_path(region, &1))
 
+    # Every topic the region has a page on: the three Poland already had (they
+    # read today's prices, so they change every day), and its own articles,
+    # which change on the day their facts were checked.
     guides =
-      for page <- [:booster_prices, :expensive_cards, :card_value],
-          Paths.page_path(region, page),
-          do: {at.(page), today}
+      for topic <- Article.topics(),
+          path = Paths.page_path(region, topic),
+          do: {Paths.url(path), guide_lastmod(region, topic, today)}
 
     [{at.(:home), nil}, {at.(:products), nil}, {at.(:cards), nil}] ++
       guides ++
@@ -121,6 +132,44 @@ defmodule TcgCheapWeb.CrawlController do
       Enum.map(cards, fn {_id, _name, path} ->
         {Paths.url(Paths.localize(region, path)), nil}
       end)
+  end
+
+  # The other regions' articles, for the map: llms.txt is written in Polish, so
+  # each line names the region in Polish and links the article under its own
+  # title, in the language it is written in.
+  defp other_regions do
+    lines =
+      for region <- Region.all(),
+          not Region.poland?(region),
+          modules = Article.modules(region),
+          modules != [] do
+        # llms.txt is Polish, so the region is named as the Polish chrome names it.
+        name = Gettext.with_locale(TcgCheapWeb.Gettext, "pl", fn -> region.country.name() end)
+
+        "- #{name} (#{String.upcase(region.language)}): #{region_titles(region, modules)}"
+      end
+
+    case lines do
+      [] -> ""
+      lines -> "## Inne regiony\n\n" <> Enum.join(lines, "\n") <> "\n"
+    end
+  end
+
+  defp region_titles(region, modules) do
+    titles =
+      Enum.map(
+        modules,
+        &PageMarkdown.link(&1.title(nil), PageMarkdown.url_for(Article.path(region, &1.topic())))
+      )
+
+    Gettext.with_locale(TcgCheapWeb.Gettext, region.language, fn -> Enum.join(titles, " · ") end)
+  end
+
+  defp guide_lastmod(region, topic, today) do
+    case Article.for_topic(region, topic) do
+      nil -> today
+      module -> module.updated_on() || today
+    end
   end
 
   # The cards a region's shops have in stock, where they sell singles at all
@@ -239,6 +288,8 @@ defmodule TcgCheapWeb.CrawlController do
     ## Rozszerzenia
 
     #{sets}
+
+    #{other_regions()}
 
     ## Optional
 

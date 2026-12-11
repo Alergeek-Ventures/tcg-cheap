@@ -11,13 +11,14 @@ defmodule TcgCheapWeb.CardValueLive do
 
   use Gettext, backend: TcgCheapWeb.Gettext
 
+  import TcgCheapWeb.ArticleComponents
   import TcgCheapWeb.ListingComponents
   import TcgCheapWeb.OfferComponents
   import TcgCheapWeb.SiteComponents
 
   alias TcgCheap.Cards
   alias TcgCheap.Sealed.Market
-  alias TcgCheapWeb.{Format, Paths, SEO, SiteSearch, VisitorLocation}
+  alias TcgCheapWeb.{Article, Format, Locale, Paths, SEO, SiteSearch, VisitorLocation}
 
   # The guide answers with the first few cards; the card list has the rest.
   @shown 5
@@ -39,8 +40,10 @@ defmodule TcgCheapWeb.CardValueLive do
        query: "",
        results: [],
        result_count: 0,
-       form: to_form(%{"q" => ""})
+       form: to_form(%{"q" => ""}),
+       notice: Article.notice(socket.assigns.region, :card_value, socket.assigns.locale)
      )
+     |> Locale.put_article_language()
      |> VisitorLocation.assign_location()}
   end
 
@@ -78,7 +81,7 @@ defmodule TcgCheapWeb.CardValueLive do
     ~H"""
     <Layouts.app flash={@flash}>
       <SEO.sync seo={@seo} />
-      <div class="guide-world">
+      <div class="guide-world" lang={@locale}>
         <.site_header
           region={@region}
           locale={@locale}
@@ -95,7 +98,8 @@ defmodule TcgCheapWeb.CardValueLive do
         </.site_header>
         <main id="card-value" class="guide-main expensive-cards">
           <SiteSearch.search_bar form={@site_search} />
-          <article class="expensive-article">
+          <.language_notice :if={@notice} notice={@notice} />
+          <article class="expensive-article" lang={@region.language}>
             <header class="expensive-intro expensive-column">
               <p class="expensive-kicker">
                 {if(@spread,

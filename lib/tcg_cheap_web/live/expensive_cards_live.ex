@@ -12,12 +12,23 @@ defmodule TcgCheapWeb.ExpensiveCardsLive do
 
   use Gettext, backend: TcgCheapWeb.Gettext
 
+  import TcgCheapWeb.ArticleComponents
   import TcgCheapWeb.OfferComponents
   import TcgCheapWeb.SiteComponents
   import TcgCheapWeb.VerdictComponents
 
   alias TcgCheap.Cards
-  alias TcgCheapWeb.{CardRecords, Format, Paths, SEO, SiteSearch, VisitorLocation}
+
+  alias TcgCheapWeb.{
+    Article,
+    CardRecords,
+    Format,
+    Locale,
+    Paths,
+    SEO,
+    SiteSearch,
+    VisitorLocation
+  }
 
   @page 30
   # The movers chart's fixed scale: a change past it draws a full bar and
@@ -44,8 +55,10 @@ defmodule TcgCheapWeb.ExpensiveCardsLive do
          |> Map.new(&{&1.card.tcgdex_id, &1}),
        mews: Cards.Expensive.cards(@mews),
        sets: Cards.Expensive.sets(),
-       filters: nil
+       filters: nil,
+       notice: Article.notice(socket.assigns.region, :expensive_cards, socket.assigns.locale)
      )
+     |> Locale.put_article_language()
      |> stream_configure(:ranking, dom_id: &"ranking-#{&1.card.id}")
      |> VisitorLocation.assign_location()}
   end
@@ -137,7 +150,7 @@ defmodule TcgCheapWeb.ExpensiveCardsLive do
     ~H"""
     <Layouts.app flash={@flash}>
       <SEO.sync seo={@seo} />
-      <div class="guide-world">
+      <div class="guide-world" lang={@locale}>
         <.site_header
           region={@region}
           locale={@locale}
@@ -154,7 +167,8 @@ defmodule TcgCheapWeb.ExpensiveCardsLive do
         </.site_header>
         <main id="expensive-cards" class="guide-main expensive-cards">
           <SiteSearch.search_bar form={@site_search} />
-          <article class="expensive-article">
+          <.language_notice :if={@notice} notice={@notice} />
+          <article class="expensive-article" lang={@region.language}>
             <header class="expensive-intro expensive-column">
               <p class="expensive-kicker">
                 {if(@overview.priced_on,
