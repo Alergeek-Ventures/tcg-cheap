@@ -435,6 +435,18 @@ defmodule TcgCheap.Sealed.Shops.Hungary do
         shipping_from: Decimal.new("80"),
         free_shipping_from: nil,
         currency: "PLN"
+      },
+      # Gamebrand s.r.o. (Kadaň) sells to Hungary at varazslatosjatekok.hu;
+      # https://www.varazslatosjatekok.hu/szallitasi_ar/ (2026-12-11):
+      # "Csomagküldő 1490 Ft DPD 2690 Ft A megadott összegek 49000 Ft-ig
+      # terjedő megrendelésekre vonatkoznak. A 74900 Ft feletti megrendelések
+      # ingyenes kiszállításra vonatkoznak." The page states no price for
+      # orders between 49 000 and 74 900 Ft; the cheapest rate is taken for
+      # them. It prices in forints, so the delivery needs no price_currency.
+      "varazslatosjatekok" => %{
+        shipping_from: Decimal.new("1490"),
+        free_shipping_from: Decimal.new("74900"),
+        currency: "HUF"
       }
     }
   end
