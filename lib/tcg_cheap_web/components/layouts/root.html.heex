@@ -4,7 +4,11 @@
   data-region={assigns[:region] && @region.code}
   data-slugs={
     assigns[:region] &&
-      Jason.encode!(Map.put(@region.slugs, :booster_prices, @region.pages[:booster_prices]))
+      Jason.encode!(
+        @region.slugs
+        |> Map.put(:booster_prices, @region.pages[:booster_prices])
+        |> Map.put(:article_slugs, TcgCheapWeb.Article.slugs(@region))
+      )
   }
 >
   <head>

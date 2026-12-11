@@ -99,217 +99,219 @@ defmodule TcgCheapWeb.BoosterPriceLive do
         <main id="booster-prices" class="guide-main expensive-cards">
           <SiteSearch.search_bar form={@site_search} />
           <.language_notice :if={@notice} notice={@notice} />
-          <article class="expensive-article" lang={@region.language}>
-            <header class="expensive-intro expensive-column">
-              <p class="expensive-kicker">
-                {gettext("Poradnik · ceny z %{date}", date: Format.date(@page.today))}
-              </p>
-              <h1 id="booster-prices-title">{gettext("Ile kosztuje booster Pokémon?")}</h1>
-              <p id="booster-prices-answer" class="expensive-lead">
-                <%= if @latest_booster do %>
-                  {lead(@latest_booster)}
-                <% else %>
-                  {Enum.join(SEO.BoosterPrices.answer(@page), " ")}
-                <% end %>
-              </p>
-              <p class="expensive-lead">{better_question(@page)}</p>
-            </header>
-
-            <nav class="expensive-toc expensive-column" aria-labelledby="po-co-title">
-              <h2 id="po-co-title">{gettext("Najpierw: czego chcesz?")}</h2>
-              <ol>
-                <li :for={intent <- @intents}>
-                  <a href={intent.href} class="expensive-toc-item boosters-intent">
-                    <img :if={intent.image} src={intent.image} alt="" loading="lazy" />
-                    <span class="expensive-toc-text">
-                      <strong>{intent.title}</strong>
-                      <span>{intent.teaser}</span>
-                    </span>
-                  </a>
-                </li>
-              </ol>
-            </nav>
-
-            <section
-              :if={@shelf != []}
-              id="w-sklepach"
-              class="expensive-section expensive-wide boosters-today"
-              aria-labelledby="w-sklepach-title"
-            >
-              <.today_head
-                id="w-sklepach-title"
-                title={gettext("%{set} w sklepach", set: @set)}
-                logo={@logos[@set]}
-                date={@page.today}
-              />
-              <ul class="boosters-shelf">
-                <li :for={{box, entry} <- @shelf}>
-                  <a href={"#produkt-#{entry.id}"} class="boosters-shelf-item">
-                    <.product_image
-                      small_photo={box.product.stored_photo_small_url}
-                      photo={box.product.stored_photo_card_url}
-                      blur={box.product.photo_placeholder}
-                      kind={box.product.kind}
-                      sizes="(max-width: 42rem) 40vw, 9rem"
-                      alt=""
-                      class="boosters-shelf-image"
-                    />
-                    <span class="boosters-shelf-name">{entry.short}</span>
-                    <strong>{shelf_price(box)}</strong>
-                  </a>
-                </li>
-              </ul>
-            </section>
-
-            <section
-              id="premiery"
-              class="expensive-section expensive-column expensive-prose"
-              aria-labelledby="premiery-title"
-            >
-              <h2 id="premiery-title">{gettext("Jak wychodzą nowe sety")}</h2>
-              <p>
-                {gettext(
-                  "Nowy angielski set wychodzi mniej więcej co dwa miesiące. Najpierw są turnieje przedpremierowe, czyli prerelease: do dwóch tygodni przed premierą sklepy z oficjalnego programu Play! Pokémon sprzedają na nie Build & Battle Box, a gracze grają talią z tego pudełka. W dniu premiery w sklepach pojawia się reszta: pojedyncze boostery, blistry, Booster Bundle, Elite Trainer Box i Booster Box. Puszki i kolekcje dochodzą później, czasem z boosterami kilku setów."
-                )
-                |> glue_short_words()}
-              </p>
-              <p>
-                {gettext(
-                  "Co kilka setów wychodzi set specjalny. Nie ma Booster Boxa, więc jego boostery kupisz w ETB, Booster Bundle, blistrach, puszkach i kolekcjach, a puszek i kolekcji wychodzi wtedy dużo więcej."
-                )
-                |> glue_short_words()}
-              </p>
-              <div :if={@page.sets != []} class="boosters-today">
-                <.today_head
-                  id="sets-title"
-                  title={
-                    gettext("%{count} ostatnich setów: najtańszy booster dziś",
-                      count: length(@page.sets)
-                    )
-                  }
-                  date={@page.today}
-                />
-                <p :if={@special != []} class="boosters-today-text">
-                  {special_sets(@special, @page.sets, @page.today)}
+          <.article_language region={@region}>
+            <article class="expensive-article" lang={@region.language}>
+              <header class="expensive-intro expensive-column">
+                <p class="expensive-kicker">
+                  {gettext("Poradnik · ceny z %{date}", date: Format.date(@page.today))}
                 </p>
-                <.set_timeline sets={@page.sets} />
-              </div>
-            </section>
+                <h1 id="booster-prices-title">{gettext("Ile kosztuje booster Pokémon?")}</h1>
+                <p id="booster-prices-answer" class="expensive-lead">
+                  <%= if @latest_booster do %>
+                    {lead(@latest_booster)}
+                  <% else %>
+                    {Enum.join(SEO.BoosterPrices.answer(@page), " ")}
+                  <% end %>
+                </p>
+                <p class="expensive-lead">{better_question(@page)}</p>
+              </header>
 
-            <section
-              :if={@compared != [] and @latest_booster}
-              id="doplata"
-              class="expensive-section expensive-column expensive-prose"
-              aria-labelledby="doplata-title"
-            >
-              <h2 id="doplata-title">{gettext("Za co dopłacasz w pudełku")}</h2>
-              <p>
-                {gettext(
-                  "W pudełkach jednego setu są te same boostery, które kupisz osobno. Reszta ceny to dopłata za dodatki: kartę promo, akcesoria, talię albo samo opakowanie."
-                )
-                |> glue_short_words()}
-              </p>
-              <div class="boosters-today">
+              <nav class="expensive-toc expensive-column" aria-labelledby="po-co-title">
+                <h2 id="po-co-title">{gettext("Najpierw: czego chcesz?")}</h2>
+                <ol>
+                  <li :for={intent <- @intents}>
+                    <a href={intent.href} class="expensive-toc-item boosters-intent">
+                      <img :if={intent.image} src={intent.image} alt="" loading="lazy" />
+                      <span class="expensive-toc-text">
+                        <strong>{intent.title}</strong>
+                        <span>{intent.teaser}</span>
+                      </span>
+                    </a>
+                  </li>
+                </ol>
+              </nav>
+
+              <section
+                :if={@shelf != []}
+                id="w-sklepach"
+                class="expensive-section expensive-wide boosters-today"
+                aria-labelledby="w-sklepach-title"
+              >
                 <.today_head
-                  id="doplata-chart-title"
-                  title={gettext("Dziś w %{set}", set: @set)}
+                  id="w-sklepach-title"
+                  title={gettext("%{set} w sklepach", set: @set)}
                   logo={@logos[@set]}
                   date={@page.today}
                 />
-                <p class="boosters-today-text">
+                <ul class="boosters-shelf">
+                  <li :for={{box, entry} <- @shelf}>
+                    <a href={"#produkt-#{entry.id}"} class="boosters-shelf-item">
+                      <.product_image
+                        small_photo={box.product.stored_photo_small_url}
+                        photo={box.product.stored_photo_card_url}
+                        blur={box.product.photo_placeholder}
+                        kind={box.product.kind}
+                        sizes="(max-width: 42rem) 40vw, 9rem"
+                        alt=""
+                        class="boosters-shelf-image"
+                      />
+                      <span class="boosters-shelf-name">{entry.short}</span>
+                      <strong>{shelf_price(box)}</strong>
+                    </a>
+                  </li>
+                </ul>
+              </section>
+
+              <section
+                id="premiery"
+                class="expensive-section expensive-column expensive-prose"
+                aria-labelledby="premiery-title"
+              >
+                <h2 id="premiery-title">{gettext("Jak wychodzą nowe sety")}</h2>
+                <p>
                   {gettext(
-                    "Pojedynczy booster kosztuje tu %{single}. Ciemna część paska to boostery z pudełka po tej cenie, pomarańczowa to dopłata.",
-                    single: shelf_price(@latest_booster)
+                    "Nowy angielski set wychodzi mniej więcej co dwa miesiące. Najpierw są turnieje przedpremierowe, czyli prerelease: do dwóch tygodni przed premierą sklepy z oficjalnego programu Play! Pokémon sprzedają na nie Build & Battle Box, a gracze grają talią z tego pudełka. W dniu premiery w sklepach pojawia się reszta: pojedyncze boostery, blistry, Booster Bundle, Elite Trainer Box i Booster Box. Puszki i kolekcje dochodzą później, czasem z boosterami kilku setów."
                   )
                   |> glue_short_words()}
                 </p>
-                <.extras_chart boxes={@compared} />
-              </div>
-            </section>
-
-            <section
-              id="produkty"
-              class="expensive-section expensive-column"
-              aria-labelledby="produkty-title"
-            >
-              <div class="expensive-prose">
-                <h2 id="produkty-title">{gettext("Co jest w każdym pudełku")}</h2>
                 <p>
                   {gettext(
-                    "Każdy set wychodzi w podobnych pudełkach, więc opisy pasują do każdego setu."
-                  )}
-                  {products_today(@set, @fallback)}
+                    "Co kilka setów wychodzi set specjalny. Nie ma Booster Boxa, więc jego boostery kupisz w ETB, Booster Bundle, blistrach, puszkach i kolekcjach, a puszek i kolekcji wychodzi wtedy dużo więcej."
+                  )
+                  |> glue_short_words()}
                 </p>
-              </div>
-              <div :for={{id, label, group} <- @groups} id={"grupa-#{id}"} class="boosters-group">
-                <p class="boosters-group-label">{label}</p>
-                <.entry
-                  :for={entry <- group}
-                  entry={entry}
-                  logos={@logos}
-                  today={@page.today}
-                  sets={@page.sets}
+                <div :if={@page.sets != []} class="boosters-today">
+                  <.today_head
+                    id="sets-title"
+                    title={
+                      gettext("%{count} ostatnich setów: najtańszy booster dziś",
+                        count: length(@page.sets)
+                      )
+                    }
+                    date={@page.today}
+                  />
+                  <p :if={@special != []} class="boosters-today-text">
+                    {special_sets(@special, @page.sets, @page.today)}
+                  </p>
+                  <.set_timeline sets={@page.sets} />
+                </div>
+              </section>
+
+              <section
+                :if={@compared != [] and @latest_booster}
+                id="doplata"
+                class="expensive-section expensive-column expensive-prose"
+                aria-labelledby="doplata-title"
+              >
+                <h2 id="doplata-title">{gettext("Za co dopłacasz w pudełku")}</h2>
+                <p>
+                  {gettext(
+                    "W pudełkach jednego setu są te same boostery, które kupisz osobno. Reszta ceny to dopłata za dodatki: kartę promo, akcesoria, talię albo samo opakowanie."
+                  )
+                  |> glue_short_words()}
+                </p>
+                <div class="boosters-today">
+                  <.today_head
+                    id="doplata-chart-title"
+                    title={gettext("Dziś w %{set}", set: @set)}
+                    logo={@logos[@set]}
+                    date={@page.today}
+                  />
+                  <p class="boosters-today-text">
+                    {gettext(
+                      "Pojedynczy booster kosztuje tu %{single}. Ciemna część paska to boostery z pudełka po tej cenie, pomarańczowa to dopłata.",
+                      single: shelf_price(@latest_booster)
+                    )
+                    |> glue_short_words()}
+                  </p>
+                  <.extras_chart boxes={@compared} />
+                </div>
+              </section>
+
+              <section
+                id="produkty"
+                class="expensive-section expensive-column"
+                aria-labelledby="produkty-title"
+              >
+                <div class="expensive-prose">
+                  <h2 id="produkty-title">{gettext("Co jest w każdym pudełku")}</h2>
+                  <p>
+                    {gettext(
+                      "Każdy set wychodzi w podobnych pudełkach, więc opisy pasują do każdego setu."
+                    )}
+                    {products_today(@set, @fallback)}
+                  </p>
+                </div>
+                <div :for={{id, label, group} <- @groups} id={"grupa-#{id}"} class="boosters-group">
+                  <p class="boosters-group-label">{label}</p>
+                  <.entry
+                    :for={entry <- group}
+                    entry={entry}
+                    logos={@logos}
+                    today={@page.today}
+                    sets={@page.sets}
+                  />
+                </div>
+              </section>
+
+              <section
+                id="zasady"
+                class="expensive-section expensive-column expensive-prose"
+                aria-labelledby="zasady-title"
+              >
+                <h2 id="zasady-title">{gettext("Zanim kupisz")}</h2>
+                <.rules page={@page} set={@set} />
+              </section>
+
+              <section
+                id="szanse"
+                class="expensive-section expensive-column expensive-prose"
+                aria-labelledby="szanse-title"
+              >
+                <h2 id="szanse-title">{gettext("Czy w którymś pudełku łatwiej o rzadką kartę?")}</h2>
+                <p>
+                  {gettext(
+                    "Wydawca nie podaje, jak często trafiają się rzadkie karty, ani jak układa boostery w kartonach. Szanse na stronach boosterów to szacunki fanów, policzone z otwartych paczek. Część kolekcjonerów uważa, że w Booster Boxie liczba rzadkich kart jest z góry ustalona, więc boostery pakowane osobno, na przykład w blistrach, mają inne szanse. Nikt tego nie potwierdził danymi, więc traktuj to jako opinię, nie regułę."
+                  )
+                  |> glue_short_words()}
+                </p>
+              </section>
+
+              <div :if={@page.retail_deals != []} class="expensive-column">
+                <.retail_deals
+                  id="booster-prices-retail-deals"
+                  title={gettext("Okazje w sieciówkach")}
+                  deals={@page.retail_deals}
+                  products?
                 />
               </div>
-            </section>
 
-            <section
-              id="zasady"
-              class="expensive-section expensive-column expensive-prose"
-              aria-labelledby="zasady-title"
-            >
-              <h2 id="zasady-title">{gettext("Zanim kupisz")}</h2>
-              <.rules page={@page} set={@set} />
-            </section>
-
-            <section
-              id="szanse"
-              class="expensive-section expensive-column expensive-prose"
-              aria-labelledby="szanse-title"
-            >
-              <h2 id="szanse-title">{gettext("Czy w którymś pudełku łatwiej o rzadką kartę?")}</h2>
-              <p>
-                {gettext(
-                  "Wydawca nie podaje, jak często trafiają się rzadkie karty, ani jak układa boostery w kartonach. Szanse na stronach boosterów to szacunki fanów, policzone z otwartych paczek. Część kolekcjonerów uważa, że w Booster Boxie liczba rzadkich kart jest z góry ustalona, więc boostery pakowane osobno, na przykład w blistrach, mają inne szanse. Nikt tego nie potwierdził danymi, więc traktuj to jako opinię, nie regułę."
-                )
-                |> glue_short_words()}
-              </p>
-            </section>
-
-            <div :if={@page.retail_deals != []} class="expensive-column">
-              <.retail_deals
-                id="booster-prices-retail-deals"
-                title={gettext("Okazje w sieciówkach")}
-                deals={@page.retail_deals}
-                products?
-              />
-            </div>
-
-            <section
-              id="metoda"
-              class="expensive-section expensive-column expensive-method"
-              aria-labelledby="metoda-title"
-            >
-              <h2 id="metoda-title">{gettext("Skąd te liczby")}</h2>
-              <ul>
-                <li>
-                  {gettext(
-                    "Ceny to ceny na stanie w sklepach internetowych, bez dostawy; sklepy z zagranicy z wysyłką do Polski. Aktualizujemy je codziennie."
-                  )}
-                </li>
-                <li>
-                  {gettext(
-                    "Cena pudełka to jego typowa cena: mediana cen samego pudełka, bez dostawy, w sklepach, które je mają, a gdy mają je tylko sklepy za granicą – z dostawą. Porównujemy ją z typową ceną boostera z tego samego setu. Gdy pudełko ma mniej niż trzy sklepy, porównujemy najniższą cenę pudełka z najniższą ceną boostera."
-                  )}
-                </li>
-                <li>
-                  {gettext(
-                    "Wartość kart z pudełek to średnia cena sprzedaży z Cardmarketu (trend) w złotych. Zawartość pudełek sprawdzamy na stronach wydawcy i sklepów; przy każdym produkcie są źródła."
-                  )}
-                </li>
-              </ul>
-            </section>
-          </article>
+              <section
+                id="metoda"
+                class="expensive-section expensive-column expensive-method"
+                aria-labelledby="metoda-title"
+              >
+                <h2 id="metoda-title">{gettext("Skąd te liczby")}</h2>
+                <ul>
+                  <li>
+                    {gettext(
+                      "Ceny to ceny na stanie w sklepach internetowych, bez dostawy; sklepy z zagranicy z wysyłką do Polski. Aktualizujemy je codziennie."
+                    )}
+                  </li>
+                  <li>
+                    {gettext(
+                      "Cena pudełka to jego typowa cena: mediana cen samego pudełka, bez dostawy, w sklepach, które je mają, a gdy mają je tylko sklepy za granicą – z dostawą. Porównujemy ją z typową ceną boostera z tego samego setu. Gdy pudełko ma mniej niż trzy sklepy, porównujemy najniższą cenę pudełka z najniższą ceną boostera."
+                    )}
+                  </li>
+                  <li>
+                    {gettext(
+                      "Wartość kart z pudełek to średnia cena sprzedaży z Cardmarketu (trend) w złotych. Zawartość pudełek sprawdzamy na stronach wydawcy i sklepów; przy każdym produkcie są źródła."
+                    )}
+                  </li>
+                </ul>
+              </section>
+            </article>
+          </.article_language>
         </main>
         <.site_footer sets={@footer_sets} />
       </div>

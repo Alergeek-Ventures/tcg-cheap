@@ -34,6 +34,7 @@ const pageType = path => {
   if (first === slugs.cards && !second) return "cards"
   if (first === slugs.products && !second) return "products"
   if (slugs.booster_prices && first === slugs.booster_prices && !second) return "booster_prices"
+  if (Array.isArray(slugs.article_slugs) && slugs.article_slugs.includes(first) && !second) return "article"
   if (first === slugs.products && second) return "product"
   if (first === slugs.expansions && third === slugs.cards) return "card"
   if (first === slugs.expansions && second) return "set"
@@ -49,15 +50,21 @@ const hasLocation = () => {
   }
 }
 
+// The visitor's language is the chrome's, which the guide world states: an
+// article's own `lang` (and so the root's) is its region's language.
+const pageLanguage = () =>
+  document.querySelector(".guide-world")?.getAttribute("lang") ||
+  document.documentElement.lang
+
 // What every event says about the site's own settings. The SDK's events
 // ($autocapture, $pageleave, $web_vitals, …) get it from `posthog.register`.
 const siteContext = () => ({
-  locale: document.documentElement.lang,
+  locale: pageLanguage(),
   // The site region (which shops and currency) and language (the text) are
   // separate. `market`, not `region`: events already use `region` for a
   // product's edition (en, ja, …).
   market: document.documentElement.dataset.region || null,
-  language: document.documentElement.lang,
+  language: pageLanguage(),
 })
 
 // Read when the event happens: a queued or held one is captured later,

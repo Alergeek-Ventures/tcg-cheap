@@ -86,13 +86,15 @@ defmodule TcgCheapWeb.ArticleLive do
         <main id={"article-#{@topic}"} class="guide-main expensive-cards">
           <SiteSearch.search_bar form={@site_search} />
           <.language_notice :if={@notice} notice={@notice} />
-          <article class="expensive-article" lang={@region.language}>
-            <header class="expensive-intro expensive-column">
-              <p class="expensive-kicker">{kicker(@article)}</p>
-              <h1 id={"article-#{@topic}-title"}>{@article.title}</h1>
-            </header>
-            <.article_body read={@article} />
-          </article>
+          <.article_language region={@region}>
+            <article class="expensive-article" lang={@region.language}>
+              <header class="expensive-intro expensive-column">
+                <p class="expensive-kicker">{kicker(@article)}</p>
+                <h1 id={"article-#{@topic}-title"}>{@article.title}</h1>
+              </header>
+              <.article_body read={@article} />
+            </article>
+          </.article_language>
         </main>
         <.site_footer sets={@footer_sets} />
       </div>

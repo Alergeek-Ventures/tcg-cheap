@@ -229,7 +229,7 @@ defmodule TcgCheapWeb.SingleLive do
     ~H"""
     <Layouts.app flash={@flash}>
       <SEO.sync seo={@seo} />
-      <div class="guide-world">
+      <div class="guide-world" lang={@locale}>
         <.site_header
           region={@region}
           locale={@locale}

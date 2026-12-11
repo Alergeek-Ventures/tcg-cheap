@@ -9,13 +9,16 @@ defmodule TcgCheapWeb.SiteComponents do
 
   # The footer's guides: every topic the region has a page on. Poland's three
   # keep the chrome's names; a region's own article is named as it is written,
-  # in its language (the chrome around it stays the visitor's).
+  # in its language, which the link states (the chrome around it stays the
+  # visitor's).
   defp footer_guides do
     region = Region.current()
 
     for topic <- Article.topics(),
-        path = Paths.page_path(region, topic),
-        do: %{path: path, title: footer_guide_title(region, topic)}
+        path = Paths.page_path(region, topic) do
+      own? = not Map.has_key?(region.pages, topic)
+      %{path: path, title: footer_guide_title(region, topic), lang: own? && region.language}
+    end
   end
 
   defp footer_guide_title(region, topic) do
@@ -275,7 +278,7 @@ defmodule TcgCheapWeb.SiteComponents do
             <li><.link navigate={Paths.cards()}>{gettext("Ceny kart")}</.link></li>
             <%!-- The articles and the bot page are Polish only. --%>
             <li :for={guide <- @guides}>
-              <.link navigate={guide.path}>{guide.title}</.link>
+              <.link navigate={guide.path} lang={guide.lang}>{guide.title}</.link>
             </li>
             <li :if={Paths.page(:bot)}>
               <.link navigate={Paths.page(:bot)}>{gettext("Dla sklepów: nasz bot")}</.link>
