@@ -61,9 +61,9 @@ defmodule TcgCheapWeb.SocialImage.CardValue do
           size: 64,
           caption: gettext("kosztuje połowa kart w sklepach")
         },
-        spread.over_100 > 0 &&
+        spread.over_count > 0 &&
           %{
-            text: gettext("1 na %{count}", count: round(spread.count / spread.over_100)),
+            text: gettext("1 na %{count}", count: round(spread.count / spread.over_count)),
             size: 48,
             caption: gettext("kosztuje ponad 100 zł")
           }

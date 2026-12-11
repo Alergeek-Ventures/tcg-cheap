@@ -20,7 +20,7 @@ defmodule TcgCheap.Cards.Expensive do
   alias TcgCheap.Cards.{Card, Guide, Image, Price, Reference, Set}
   alias TcgCheap.{Repo, Storage}
 
-  alias TcgCheap.Sealed.{Cache, Expansions, Market, Shops}
+  alias TcgCheap.Sealed.{Cache, Expansions, Market}
 
   # The slice the page works with: enough for every list and for paging the
   # ranking, small enough to judge and enrich in one pass.
@@ -54,7 +54,7 @@ defmodule TcgCheap.Cards.Expensive do
       # red, green and blue) is one entry, with its range.
       highlights: rows |> group_printings() |> Enum.take(@highlights),
       in_stock: rows |> Enum.filter(& &1.offer) |> Enum.take(@highlights),
-      new_sets: newest_sets(rate),
+      new_sets: newest_sets(Market.poland(), Date.utc_today(), rate),
       rising:
         movable
         |> Enum.filter(&Decimal.positive?(&1.change))
@@ -68,7 +68,7 @@ defmodule TcgCheap.Cards.Expensive do
     }
 
     # Every list's cards are presented in one pass.
-    show = lists |> Map.values() |> Enum.concat() |> presenter()
+    show = lists |> Map.values() |> Enum.concat() |> presenter(Market.poland())
     shown = Map.new(lists, fn {key, list} -> {key, Enum.map(list, show)} end)
 
     %{
@@ -83,15 +83,19 @@ defmodule TcgCheap.Cards.Expensive do
     }
   end
 
-  @doc """
-  Cards by TCGdex id with their pictures, value and offers, in the order
-  asked: the cards an article names by hand. A card without a Cardmarket
-  price, or sharing its Cardmarket product with another card, comes with a
-  nil value.
-  """
+  @doc "The cards of Poland's shops by TCGdex id (`cards/3`)."
   @spec cards([String.t()]) :: [map()]
-  def cards(tcgdex_ids) do
-    rate = Market.eur_pln(Date.utc_today())
+  def cards(tcgdex_ids), do: cards(tcgdex_ids, Market.poland(), DateTime.utc_now())
+
+  @doc """
+  Cards by TCGdex id with their pictures, value and offers in the market's
+  own shops, in the order asked: the cards the caller names by hand. A card
+  without a Cardmarket price, or sharing its Cardmarket product with another
+  card, comes with a nil value.
+  """
+  @spec cards([String.t()], Market.t(), DateTime.t()) :: [map()]
+  def cards(tcgdex_ids, %Market{} = market, %DateTime{} = now) do
+    today = DateTime.to_date(now)
     shared = shared_ids() |> Repo.all() |> MapSet.new()
 
     rows =
@@ -107,11 +111,46 @@ defmodule TcgCheap.Cards.Expensive do
       |> Enum.map(fn {card, set, price} ->
         {card, set, if(MapSet.member?(shared, card.cardmarket_id), do: nil, else: price)}
       end)
-      |> priced(rate)
-      |> present()
+      |> priced(market, today)
+      |> present(market)
       |> Map.new(&{&1.card.tcgdex_id, &1})
 
     for id <- tcgdex_ids, row = rows[id], do: row
+  end
+
+  @doc """
+  The market's most expensive cards by Cardmarket's trend, without a shop
+  price: what a list of shop prices reads where the market has no
+  shop-stocked card. Each `price` is the trend in the market's currency. Empty
+  without an exchange rate, as nothing then has a value in that currency to
+  rank by.
+  """
+  @spec trend_ranking(Market.t(), Date.t(), pos_integer()) :: [
+          %{card: map(), set: map(), price: Decimal.t()}
+        ]
+  def trend_ranking(%Market{} = market, %Date{} = today, limit)
+      when is_integer(limit) and limit > 0 do
+    case Market.cardmarket_rate(market, today) do
+      nil -> []
+      rate -> trend_rows(market, rate, limit)
+    end
+  end
+
+  defp trend_rows(market, rate, limit) do
+    from(c in Card,
+      join: s in Set,
+      on: c.tcgdex_set_id == s.id,
+      join: p in Price,
+      on: p.cardmarket_id == c.cardmarket_id,
+      where: s.language == "en" and not is_nil(s.cardmarket_expansion_id),
+      where: s.released_on >= ^@since,
+      where: not is_nil(p.trend) and c.cardmarket_id not in subquery(shared_ids()),
+      order_by: [desc: p.trend, asc: c.id],
+      limit: ^limit,
+      select: %{card: c, set: s, trend: p.trend}
+    )
+    |> Repo.all()
+    |> Enum.map(&%{card: &1.card, set: &1.set, price: Market.in_market(&1.trend, rate, market)})
   end
 
   @doc """
@@ -127,7 +166,7 @@ defmodule TcgCheap.Cards.Expensive do
       |> Enum.with_index(1)
       |> Enum.slice(offset, count)
       |> Enum.map(fn {row, place} -> Map.put(row, :place, place) end)
-      |> present()
+      |> present(Market.poland())
 
     %{total: length(rows), cards: cards}
   end
@@ -163,7 +202,10 @@ defmodule TcgCheap.Cards.Expensive do
 
   defp read_ranked(set) do
     rate = Market.eur_pln(Date.utc_today())
-    %{set: set} |> slice(rate) |> priced(rate)
+
+    %{set: set}
+    |> slice(rate)
+    |> priced(Market.poland(), Date.utc_today())
   end
 
   # Without an exchange rate nothing has a value in złoty to rank by.
@@ -200,14 +242,18 @@ defmodule TcgCheap.Cards.Expensive do
   defp set_filter(query, nil), do: query
   defp set_filter(query, id), do: where(query, [_, s], s.cardmarket_expansion_id == ^id)
 
-  # What the page needs of every row of the slice, cheaply: the value in
-  # złoty, the change, and the Polish shops' offer with its verdict. Links and
-  # pictures come later, for the rows shown (`present/1`).
-  defp priced([], _rate), do: []
+  # What the page needs of every row of the slice, cheaply: the value in the
+  # market's currency, the change, and its own shops' offer with its verdict.
+  # Links and pictures come later, for the rows shown (`present/2`).
+  defp priced([], _market, _today), do: []
 
-  defp priced(rows, rate) do
-    offers = rows |> Enum.map(fn {card, _set, _price} -> card.id end) |> polish_offers()
-    context = Guide.context(Market.poland())
+  defp priced(rows, %Market{} = market, %Date{} = today) do
+    rate = Market.cardmarket_rate(market, today)
+
+    offers =
+      rows |> Enum.map(fn {card, _set, _price} -> card.id end) |> market_offers(market, today)
+
+    context = Guide.context(market, today)
 
     Enum.map(rows, fn {card, set, price} ->
       card = %{card | cardmarket_price: price, tcgdex_set: set}
@@ -217,7 +263,7 @@ defmodule TcgCheap.Cards.Expensive do
       %{
         card: card,
         set: set,
-        value: price && Market.to_pln(price.trend, rate),
+        value: price && Market.in_market(price.trend, rate, market),
         change: change(price),
         offer: offer,
         shops: card_offers |> Enum.uniq_by(& &1.shop) |> length(),
@@ -226,16 +272,18 @@ defmodule TcgCheap.Cards.Expensive do
     end)
   end
 
-  # The article is about what can be bought in Poland: only Polish shops, and
-  # only the card's normal print without a grade, as its value is that
-  # print's. Cheapest first, as `Guide.current_offers/1` sorts them.
-  defp polish_offers(card_ids) do
+  # The read is about what can be bought in the market: only its own shops,
+  # and only the card's normal print without a grade, as its value is that
+  # print's. Cheapest first, at the price the market compares.
+  defp market_offers(card_ids, market, today) do
     card_ids
     |> Guide.current_offers()
     |> Enum.filter(
       &(&1.in_stock and is_nil(&1.grading) and &1.variant == :normal and
-          Shops.domestic?(&1.shop, Market.poland()))
+          Market.domestic?(&1.shop, market))
     )
+    |> Market.compared(market, today)
+    |> Enum.sort_by(& &1.price, Decimal)
     |> Enum.group_by(& &1.card_id)
   end
 
@@ -247,7 +295,8 @@ defmodule TcgCheap.Cards.Expensive do
   defp verdict([], _card, _context), do: nil
 
   defp verdict([offer | _] = offers, card, context) do
-    reference = Reference.pln(card.cardmarket_price, :normal, context.rate)
+    reference =
+      Reference.in_market(card.cardmarket_price, :normal, context.rate, context.market)
 
     if reference && Decimal.positive?(reference) &&
          Decimal.lt?(Decimal.div(offer.price, reference), @suspect_ratio),
@@ -287,11 +336,13 @@ defmodule TcgCheap.Cards.Expensive do
     end)
   end
 
+  # Without an exchange rate nothing has a value in złoty to rank a set by:
+  # the section is left out rather than formatted from nil values.
+  defp newest_sets(_market, _today, nil), do: []
+
   # The newest expansions by release, each with its most expensive card: a
   # new set's top card is often far from the overall top 500.
-  defp newest_sets(nil), do: []
-
-  defp newest_sets(rate) do
+  defp newest_sets(market, today, _rate) do
     ranked =
       from(c in Card,
         join: s in Set,
@@ -331,7 +382,7 @@ defmodule TcgCheap.Cards.Expensive do
         select: {c, s, p}
       )
       |> Repo.all()
-      |> priced(rate)
+      |> priced(market, today)
       |> Map.new(&{&1.card.id, &1})
 
     Enum.map(ids, &Map.fetch!(rows, &1))
@@ -339,16 +390,15 @@ defmodule TcgCheap.Cards.Expensive do
 
   # The rows shown, with what they show: the card's link, set name and
   # picture. A grouped row's printings get them too.
-  defp present(rows), do: Enum.map(rows, presenter(rows))
+  defp present(rows, market), do: Enum.map(rows, presenter(rows, market))
 
   # How to show any of the rows: each card's link, set name and picture, all
   # read at once. A grouped row's printings get them too.
-  defp presenter(rows) do
+  defp presenter(rows, market) do
     all = Enum.flat_map(rows, &[&1 | Map.get(&1, :printings, [])])
     sets = all |> Enum.map(& &1.set) |> Enum.uniq_by(& &1.id)
 
-    cards =
-      all |> Enum.map(& &1.card) |> Enum.uniq_by(& &1.id) |> Guide.enrich(sets, Market.poland())
+    cards = all |> Enum.map(& &1.card) |> Enum.uniq_by(& &1.id) |> Guide.enrich(sets, market)
 
     cards = Map.new(cards, &{&1.id, &1})
 

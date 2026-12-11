@@ -854,6 +854,20 @@ defmodule TcgCheap.Cards.Guide do
     end
   end
 
+  @doc """
+  The printing a card's page answers with and that offer's price, given its
+  cheapest in-stock offer of each: the first printing it has one for, normal
+  before reverse before special, as `page/4` answers. Nil when it has none.
+  """
+  @spec printing(Decimal.t() | nil, Decimal.t() | nil, Decimal.t() | nil) ::
+          nil | {atom(), Decimal.t()}
+  def printing(normal, reverse, special) do
+    Enum.find_value([normal: normal, reverse: reverse, special: special], fn
+      {variant, %Decimal{} = price} -> {variant, price}
+      _none -> nil
+    end)
+  end
+
   # The current offers that count in the market, before any price is chosen.
   defp counted_query(market, terms) do
     from(o in current_query(),
