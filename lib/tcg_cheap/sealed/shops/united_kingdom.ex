@@ -5,7 +5,7 @@ defmodule TcgCheap.Sealed.Shops.UnitedKingdom do
   """
 
   alias TcgCheap.Sealed.Shop
-  alias TcgCheap.Sealed.ShopFeed.{NopCommerce, WooCommerce}
+  alias TcgCheap.Sealed.ShopFeed.{MagicMadhouse, NopCommerce, WooCommerce}
 
   @root_product ~r|\A/[a-z0-9]+(?:-[a-z0-9]+)*/\z|
   @product ~r|\A/product/[a-z0-9]+(?:-[a-z0-9]+)*/\z|
@@ -196,6 +196,53 @@ defmodule TcgCheap.Sealed.Shops.UnitedKingdom do
       max_pages: 2,
       shipping_from: nil,
       free_shipping_from: nil,
+      pickup_city: nil
+    },
+    # Read from the JSON its BigCommerce (Stencil) category pages embed
+    # (checked 2026-12-11). It is Magic Madhouse, in Enfield
+    # (https://magicmadhouse.co.uk/terms-conditions/). Its sealed ranges also
+    # hold Japanese, Chinese and Korean stock, so a product filed under
+    # another language is not read and a title naming one is left out.
+    # https://magicmadhouse.co.uk/delivery-returns (2026-12-11) names the
+    # services it uses but no rate, which is shown at checkout; the banner on
+    # every page says "Free UK Delivery Available from £40", so the cheapest
+    # paid delivery stays unknown.
+    %Shop{
+      key: "magicmadhouse",
+      name: "Magic Madhouse",
+      host: "magicmadhouse.co.uk",
+      source: MagicMadhouse,
+      listing_paths: [
+        "/pokemon/pokemon-sealed-product/advent-calendars",
+        "/pokemon/pokemon-sealed-product/blisters",
+        "/pokemon/pokemon-sealed-product/booster-box",
+        "/pokemon/pokemon-sealed-product/booster-pack",
+        "/pokemon/pokemon-sealed-product/collection-box-set",
+        "/pokemon/pokemon-sealed-product/decks",
+        "/pokemon/pokemon-sealed-product/elite-trainer-boxes",
+        "/pokemon/pokemon-sealed-product/prerelease-packs",
+        "/pokemon/pokemon-sealed-product/tins"
+      ],
+      # Left out as well: a printing the shop names the American one (the
+      # catalogue's product of that name is the EU version), a misprinted
+      # pack (the catalogue prices the ordinary one), a booster in the shop's
+      # cardboard sleeve (the catalogue's sleeved booster, priced separately)
+      # and a large tin (the catalogue's tin of that name is the standard one).
+      excluded_title_phrases: [
+        "american version",
+        "cardboard packaging",
+        "chinese",
+        "indonesian",
+        "japanese",
+        "korean",
+        "large tin",
+        "misprinted"
+      ],
+      currency: "GBP",
+      country: "GB",
+      max_pages: 8,
+      shipping_from: nil,
+      free_shipping_from: Decimal.new("40"),
       pickup_city: nil
     }
   ]
