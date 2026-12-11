@@ -1457,11 +1457,11 @@ msgstr "damage counters"
 
 #. deck
 msgid "40 kart (1 z 4 wersji)"
-msgstr "40 kaarten (1 van 4 versies)"
+msgstr "40-kaarts (1 van 4 versies)"
 
 #. deck
 msgid "40 kart (2 z 4 losowych grup kart)"
-msgstr "40 kaarten (2 van 4 willekeurige kaartgroepen)"
+msgstr "40-kaarts (2 van 4 willekeurige kaartgroepen)"
 
 #. deck
 msgid "Build & Battle (40 kart)"
@@ -1469,19 +1469,19 @@ msgstr "Build & Battle (40 kaarten)"
 
 #. deck
 msgid "Build & Battle 40-card deck"
-msgstr "Build & Battle-deck van 40 kaarten"
+msgstr "Build & Battle 40-kaarts"
 
 #. deck
 msgid "Destined Rivals prerelease deck"
-msgstr "Destined Rivals-prereleasedeck"
+msgstr "Destined Rivals-prerelease"
 
 #. deck
 msgid "Journey Together Build & Battle deck"
-msgstr "Journey Together Build & Battle-deck"
+msgstr "Journey Together Build & Battle"
 
 #. deck
 msgid "losowa talia (60 kart, co najmniej 2 karty Pokémon ex)"
-msgstr "willekeurig deck (60 kaarten, minstens 2 Pokémon ex-kaarten)"
+msgstr "willekeurig (60 kaarten, minstens 2 Pokémon ex-kaarten)"
 
 #. deck
 msgid "Ondřej Škubal — ADP (60 kart)"
@@ -1994,3 +1994,11 @@ msgstr "willekeurige kaart uit Full Metal Wall"
 #. contents item
 msgid "losowa karta z dodatku GG End"
 msgstr "willekeurige kaart uit GG End"
+
+#. contents item
+msgid "Booster Box z dodatku Journey Together"
+msgstr "Journey Together Booster Box"
+
+#. contents item
+msgid "Booster Box z dodatku Lost Origin"
+msgstr "Lost Origin Booster Box"

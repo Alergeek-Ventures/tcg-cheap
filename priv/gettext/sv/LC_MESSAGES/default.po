@@ -1491,7 +1491,7 @@ msgstr "Fler kort: öppna boosters eller köp"
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:222
 #, elixir-autogen, elixir-format
 msgid "Kupisz ją za"
-msgstr "Billigast just nu"
+msgstr "Du kan köpa det för"
 
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:194
 #, elixir-autogen, elixir-format

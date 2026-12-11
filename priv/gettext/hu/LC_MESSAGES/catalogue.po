@@ -1994,3 +1994,11 @@ msgstr "véletlenszerű kártya a Full Metal Wall szettből"
 #. contents item
 msgid "losowa karta z dodatku GG End"
 msgstr "véletlenszerű kártya a GG End szettből"
+
+#. contents item
+msgid "Booster Box z dodatku Journey Together"
+msgstr "Journey Together Booster Box"
+
+#. contents item
+msgid "Booster Box z dodatku Lost Origin"
+msgstr "Lost Origin Booster Box"

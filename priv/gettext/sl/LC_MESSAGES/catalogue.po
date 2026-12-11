@@ -1469,19 +1469,19 @@ msgstr "Build & Battle (40 kart)"
 
 #. deck
 msgid "Build & Battle 40-card deck"
-msgstr "Build & Battle deck s 40 kartami"
+msgstr "Build & Battle s 40 kartami"
 
 #. deck
 msgid "Destined Rivals prerelease deck"
-msgstr "Destined Rivals prerelease deck"
+msgstr "za prerelease Destined Rivals"
 
 #. deck
 msgid "Journey Together Build & Battle deck"
-msgstr "Journey Together Build & Battle deck"
+msgstr "Journey Together Build & Battle"
 
 #. deck
 msgid "losowa talia (60 kart, co najmniej 2 karty Pokémon ex)"
-msgstr "naključni deck (60 kart, vsaj 2 karti Pokémon ex)"
+msgstr "(naključni, 60 kart, vsaj 2 karti Pokémon ex)"
 
 #. deck
 msgid "Ondřej Škubal — ADP (60 kart)"
@@ -1994,3 +1994,11 @@ msgstr "naključna karta iz seta Full Metal Wall"
 #. contents item
 msgid "losowa karta z dodatku GG End"
 msgstr "naključna karta iz seta GG End"
+
+#. contents item
+msgid "Booster Box z dodatku Journey Together"
+msgstr "Booster Box iz seta Journey Together"
+
+#. contents item
+msgid "Booster Box z dodatku Lost Origin"
+msgstr "Booster Box iz seta Lost Origin"

@@ -496,7 +496,7 @@ msgstr "winkellocaties: ©"
 #: lib/tcg_cheap_web/components/offer_components.ex:280
 #, elixir-autogen, elixir-format
 msgid "sprawdzono %{when}"
-msgstr "gecontroleerd %{when}"
+msgstr "%{when} gecontroleerd"
 
 #: lib/tcg_cheap_web/format.ex:248
 #, elixir-autogen, elixir-format
@@ -662,7 +662,7 @@ msgstr "deckbox"
 #: lib/tcg_cheap_web/components/set_components.ex:44
 #, elixir-autogen, elixir-format
 msgid "sprawdzono %{date}"
-msgstr "gecontroleerd %{date}"
+msgstr "gecontroleerd op %{date}"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:57
 #, elixir-autogen, elixir-format
@@ -857,7 +857,7 @@ msgstr "niet op voorraad"
 #: lib/tcg_cheap_web/components/offer_components.ex:285
 #, elixir-autogen, elixir-format
 msgid "brak na stanie, sprawdzono %{when}"
-msgstr "niet op voorraad, gecontroleerd %{when}"
+msgstr "niet op voorraad, %{when} gecontroleerd"
 
 #: lib/tcg_cheap_web/components/verdict_components.ex:106
 #, elixir-autogen, elixir-format
@@ -4098,7 +4098,7 @@ msgstr "%{price} bij %{shop}"
 #: lib/tcg_cheap_web/page_markdown.ex:807
 #, elixir-autogen, elixir-format
 msgid "%{stock}, sprawdzono %{when}"
-msgstr "%{stock}, gecontroleerd %{when}"
+msgstr "%{stock}, %{when} gecontroleerd"
 
 #: lib/tcg_cheap_web/page_markdown.ex:983
 #, elixir-autogen, elixir-format
