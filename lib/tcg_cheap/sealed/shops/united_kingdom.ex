@@ -121,6 +121,52 @@ defmodule TcgCheap.Sealed.Shops.UnitedKingdom do
       shipping_from: Decimal.new("2.99"),
       free_shipping_from: nil,
       pickup_city: nil
+    },
+    # Read from its WooCommerce Store API (checked 2026-12-11). It is
+    # Waterlooville TCG LTD, in Waterlooville
+    # (https://waterloovilletcg.co.uk/about-us/). Its
+    # Pokémon card categories hold singles, graded cards and Japanese stock
+    # beside the sealed ranges, so only its sealed categories are read and a
+    # title naming another edition is left out. Left out by title as well: a
+    # Pokémon Center edition spelled "Centre" (it reads as the plain edition),
+    # a ballot entry (a lottery, not a product), an artwork set (several packs)
+    # and a box sold with an acrylic display case (it matched a six-box case).
+    # https://waterloovilletcg.co.uk/delivery-information/ (2026-12-11):
+    # "Free UK tracked delivery on orders of £100 or more", "Orders from £100
+    # to £149.99 qualify for free Royal Mail Tracked 48"; "Below £100, normal
+    # delivery charges apply", calculated at checkout, so the cheapest paid
+    # rate is unknown. "Local Collection" is offered in Waterlooville.
+    %Shop{
+      key: "waterloovilletcg",
+      name: "Waterlooville TCG",
+      host: "waterloovilletcg.co.uk",
+      source: WooCommerce,
+      category: "20,21,22,18,19,17,23",
+      sealed_categories: [
+        "blisters-checklane",
+        "elite-trainer-boxes",
+        "booster-boxes",
+        "booster-bundles",
+        "sleeved-booster-packs",
+        "single-booster-packs",
+        "ultra-premium-collection-upc-collection-boxes"
+      ],
+      excluded_title_phrases: [
+        "acrylic case",
+        "artwork set",
+        "ballot",
+        "centre",
+        "chinese",
+        "japanese",
+        "korean"
+      ],
+      product_path: @product,
+      currency: "GBP",
+      country: "GB",
+      max_pages: 2,
+      shipping_from: nil,
+      free_shipping_from: Decimal.new("100"),
+      pickup_city: "Waterlooville"
     }
   ]
 
