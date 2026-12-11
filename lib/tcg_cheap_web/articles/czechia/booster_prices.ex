@@ -146,7 +146,7 @@ defmodule TcgCheapWeb.Articles.Czechia.BoosterPrices do
          "položku. Položkou není jednotlivý balíček, ale zboží stejného druhu v jedné " <>
          "zásilce: pět stejných boosterů je jedna položka, booster a podložka dvě. Od " <>
          "1. listopadu 2026 se k tomu přidává manipulační poplatek EU 2 eura za položku " <>
-         "u všech dovezených zásilek. U zásilky nad 150 eur se clo 3 eura neplatí " <>
+         "u zboží koupeného na dálku ze zemí mimo EU. U zásilky nad 150 eur se clo 3 eura neplatí " <>
          "a platí běžné clo podle celního sazebníku; poplatek 2 eura zůstává. Clo " <>
          "i poplatek vybírá celní správa při dovozu; zaplatit je " <>
          "můžeš i tehdy, když jsi DPH zaplatil už při nákupu. Clo 3 eura skončí " <>
