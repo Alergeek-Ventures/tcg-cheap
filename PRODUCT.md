@@ -150,7 +150,19 @@ as missing.
   under the Cardmarket price, with delivery or without it as the card's price
   has it), its cards in stock in the region's shops, the whole set at its
   cards' Cardmarket prices (a sum that needs every card priced) and its most valuable card. Only a normal print's offer
-  is compared with the Cardmarket price, as on the card's page.
+  is compared with the Cardmarket price, as on the card's page. It also
+  filters by a Cardmarket price band and orders by that price, cheapest or
+  dearest first (a search orders by relevance unless another order is
+  chosen); each region's own currency sets its bands, and a region that
+  defines none offers no price filter. Where the region's shops have graded
+  cards, the list links to their page (`/pl/karty-gradowane`, …), which
+  prices every slab beside the cheapest ungraded offer of the same print and
+  its Cardmarket trend, and says nothing about what grading adds.
+- A card page charts the Cardmarket trend of the print it answers for: the
+  stored days of the last 90, converted at the same rate as the card's price,
+  with a line from seven stored days; fewer show their own sentence, and a
+  missing NBP rate says so instead. The section names the print, the rate and
+  the lowest and highest price.
 - The home page (`/pl/`, owner decision, 2026-11-16) leads to the two lists
   rather than being one: first one search across products and cards, their
   first results right under it, narrowed to one kind only when the visitor
