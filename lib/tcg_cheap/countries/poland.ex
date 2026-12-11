@@ -58,7 +58,7 @@ defmodule TcgCheap.Countries.Poland do
         bot: "bot",
         scanner: "skaner",
         graded_cards: "karty-gradowane",
-        shops: "sklepy",
+        shops: "sklepy"
       }
     }
   end

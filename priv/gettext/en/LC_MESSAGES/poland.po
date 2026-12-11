@@ -11,68 +11,68 @@ msgstr ""
 "Language: en\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: lib/tcg_cheap/countries/poland.ex:109
-#, elixir-autogen, elixir-format
+#: lib/tcg_cheap/countries/poland.ex:111
+#, elixir-autogen
 msgid "%{card} – cena karty Pokémon w Polsce"
 msgstr "%{card} – Pokémon card price in Poland"
 
-#: lib/tcg_cheap/countries/poland.ex:157
-#, elixir-autogen, elixir-format
+#: lib/tcg_cheap/countries/poland.ex:159
+#, elixir-autogen
 msgid "%{expansion}: porównaj ceny boosterów, ETB, boxów i kolekcji w sklepach wysyłających do Polski."
 msgstr "%{expansion}: compare prices of boosters, ETBs, boxes and collections in shops delivering to Poland."
 
-#: lib/tcg_cheap/countries/poland.ex:173
-#, elixir-autogen, elixir-format
+#: lib/tcg_cheap/countries/poland.ex:175
+#, elixir-autogen
 msgid "%{name}: teraz żaden polski sklep nie ma tego produktu na stanie."
 msgstr "%{name}: no Polish shop has this product in stock right now."
 
-#: lib/tcg_cheap/countries/poland.ex:102
-#, elixir-autogen, elixir-format
+#: lib/tcg_cheap/countries/poland.ex:104
+#, elixir-autogen
 msgid "Angielskie karty Pokémon TCG w sklepach wysyłających do Polski."
 msgstr "English Pokémon TCG cards in shops delivering to Poland."
 
-#: lib/tcg_cheap/countries/poland.ex:166
-#, elixir-autogen, elixir-format
+#: lib/tcg_cheap/countries/poland.ex:168
+#, elixir-autogen
 msgid "Boostera %{expansion} żaden polski sklep nie ma teraz na stanie."
 msgstr "No Polish shop has the %{expansion} booster in stock right now."
 
-#: lib/tcg_cheap/countries/poland.ex:91
-#, elixir-autogen, elixir-format
+#: lib/tcg_cheap/countries/poland.ex:93
+#, elixir-autogen
 msgid "Ceny Pokémon TCG ze sklepów wysyłających do Polski, sprawdzane codziennie."
 msgstr "Pokémon TCG prices from shops delivering to Poland, checked daily."
 
-#: lib/tcg_cheap/countries/poland.ex:105
-#, elixir-autogen, elixir-format
+#: lib/tcg_cheap/countries/poland.ex:107
+#, elixir-autogen
 msgid "Ceny kart Pokémon TCG w Polsce"
 msgstr "Pokémon TCG card prices in Poland"
 
-#: lib/tcg_cheap/countries/poland.ex:202
-#, elixir-autogen, elixir-format
+#: lib/tcg_cheap/countries/poland.ex:204
+#, elixir-autogen
 msgid "Ceny polskich sklepów są bez wysyłki, a sklepów z zagranicy – z wysyłką do Polski. Do Cardmarket doliczamy %{shipping} za paczkę z Niemiec."
 msgstr "Polish shops' prices exclude shipping; shops abroad include shipping to Poland. For Cardmarket we add %{shipping} for a parcel from Germany."
 
-#: lib/tcg_cheap/countries/poland.ex:98
-#, elixir-autogen, elixir-format
+#: lib/tcg_cheap/countries/poland.ex:100
+#, elixir-autogen
 msgid "Najtańsze oferty Pokémon TCG w sklepach wysyłających do Polski."
 msgstr "The cheapest Pokémon TCG offers in shops delivering to Poland."
 
-#: lib/tcg_cheap/countries/poland.ex:65
-#, elixir-autogen, elixir-format
+#: lib/tcg_cheap/countries/poland.ex:67
+#, elixir-autogen
 msgid "Polska"
 msgstr "Poland"
 
-#: lib/tcg_cheap/countries/poland.ex:83
-#, elixir-autogen, elixir-format
+#: lib/tcg_cheap/countries/poland.ex:85
+#, elixir-autogen
 msgid "Porównaj ceny Pokémon TCG w sklepach wysyłających do Polski. Sprawdź oferty boosterów, ETB, boxów i angielskich kart, historię cen i czy warto kupić teraz."
 msgstr "Compare Pokémon TCG prices in shops delivering to Poland. Find booster, ETB, box and English card offers, price history and whether now is the time to buy."
 
-#: lib/tcg_cheap/countries/poland.ex:71
-#, elixir-autogen, elixir-format
+#: lib/tcg_cheap/countries/poland.ex:73
+#, elixir-autogen
 msgid "Przejdź do wersji polskiej"
 msgstr "Switch to the Polish version"
 
-#: lib/tcg_cheap/countries/poland.ex:68
-#, elixir-autogen, elixir-format
+#: lib/tcg_cheap/countries/poland.ex:70
+#, elixir-autogen
 msgid "Wygląda na to, że jesteś w Polsce."
 msgstr "Looks like you're in Poland."
 
@@ -81,9 +81,9 @@ msgstr "Looks like you're in Poland."
 msgid "wysyłka z Polski"
 msgstr "ships from Poland"
 
-#: lib/tcg_cheap/countries/poland.ex:144
-#: lib/tcg_cheap/countries/poland.ex:179
-#, elixir-autogen, elixir-format
+#: lib/tcg_cheap/countries/poland.ex:146
+#: lib/tcg_cheap/countries/poland.ex:181
+#, elixir-autogen
 msgid "z wysyłką do Polski"
 msgstr "with delivery to Poland"
 
@@ -92,102 +92,102 @@ msgstr "with delivery to Poland"
 msgid "z wysyłką z Polski"
 msgstr "with delivery from Poland"
 
-#: lib/tcg_cheap/countries/poland.ex:75
-#, elixir-autogen, elixir-format
+#: lib/tcg_cheap/countries/poland.ex:77
+#, elixir-autogen
 msgid "Ta lokalizacja jest poza Polską. Wpisz miejscowość."
 msgstr "This location is outside Poland. Enter a town."
 
-#: lib/tcg_cheap/countries/poland.ex:78
-#, elixir-autogen, elixir-format
+#: lib/tcg_cheap/countries/poland.ex:80
+#, elixir-autogen
 msgid "np. Gdańsk"
 msgstr "e.g. Gdańsk"
 
-#: lib/tcg_cheap/countries/poland.ex:114
-#, elixir-autogen, elixir-format
+#: lib/tcg_cheap/countries/poland.ex:116
+#, elixir-autogen
 msgid "%{name} %{number}: od %{price} w sklepach wysyłających do Polski."
 msgstr "%{name} %{number}: from %{price} in shops delivering to Poland."
 
-#: lib/tcg_cheap/countries/poland.ex:123
-#, elixir-autogen, elixir-format
+#: lib/tcg_cheap/countries/poland.ex:125
+#, elixir-autogen
 msgid "Angielskie karty Pokémon TCG w sklepach wysyłających do Polski: %{cards} na stanie."
 msgstr "English Pokémon TCG cards in shops delivering to Poland: %{cards} in stock."
 
-#: lib/tcg_cheap/countries/poland.ex:133
-#, elixir-autogen, elixir-format
+#: lib/tcg_cheap/countries/poland.ex:135
+#, elixir-autogen
 msgid "Brak na stanie w polskich sklepach"
 msgstr "Out of stock in Polish shops"
 
-#: lib/tcg_cheap/countries/poland.ex:130
-#, elixir-autogen, elixir-format
+#: lib/tcg_cheap/countries/poland.ex:132
+#, elixir-autogen
 msgid "Brak w polskich sklepach"
 msgstr "Not in Polish shops"
 
-#: lib/tcg_cheap/countries/poland.ex:149
-#, elixir-autogen, elixir-format
+#: lib/tcg_cheap/countries/poland.ex:151
+#, elixir-autogen
 msgid "Ceny bez dostawy, poza oznaczonymi „z wysyłką”."
 msgstr "Prices without delivery, except those marked “with delivery”."
 
-#: lib/tcg_cheap/countries/poland.ex:138
-#, elixir-autogen, elixir-format
+#: lib/tcg_cheap/countries/poland.ex:140
+#, elixir-autogen
 msgid "Porównujemy najtańszą ofertę z ceną na Cardmarket z wysyłką: według niej sklepy wyceniają karty. Dobra cena jest co najmniej 5% niższa od niej i od samej ceny na Cardmarket bez wysyłki, normalna – najwyżej 10% wyższa od ceny z wysyłką, wyższa – drogo. Ceny polskich sklepów są bez dostawy, zagranicznych z wysyłką."
 msgstr "We compare the cheapest offer with the Cardmarket price including shipping: shops price cards by it. A good price is at least 5% below it and below the Cardmarket price without shipping, normal at most 10% above the price with shipping, higher is expensive. Polish shop prices exclude delivery; shops abroad include it."
 
-#: lib/tcg_cheap/countries/poland.ex:249
+#: lib/tcg_cheap/countries/poland.ex:251
 #, elixir-autogen, elixir-format
 msgid "Dziś żaden sklep w Polsce nie ma nic na stanie."
 msgstr "Today no shop in Poland has anything in stock."
 
-#: lib/tcg_cheap/countries/poland.ex:241
+#: lib/tcg_cheap/countries/poland.ex:243
 #, elixir-autogen, elixir-format
 msgid "Dziś żaden sklep w Polsce nie ma sealed produktu na stanie."
 msgstr "Today no shop in Poland has a sealed product in stock."
 
-#: lib/tcg_cheap/countries/poland.ex:237
+#: lib/tcg_cheap/countries/poland.ex:239
 #, elixir-autogen, elixir-format
 msgid "Nie znamy jeszcze sklepów w Polsce."
 msgstr "We do not know any shops in Poland yet."
 
-#: lib/tcg_cheap/countries/poland.ex:209
+#: lib/tcg_cheap/countries/poland.ex:211
 #, elixir-autogen, elixir-format
 msgid "Sklepy i dostawa w Polsce"
 msgstr "Shops and delivery in Poland"
 
-#: lib/tcg_cheap/countries/poland.ex:215
+#: lib/tcg_cheap/countries/poland.ex:217
 #, elixir-autogen, elixir-format
 msgid "Sklepy w Polsce"
 msgstr "Shops in Poland"
 
-#: lib/tcg_cheap/countries/poland.ex:212
+#: lib/tcg_cheap/countries/poland.ex:214
 #, elixir-autogen, elixir-format
 msgid "Sklepy z Pokémon TCG i ceny dostawy w Polsce"
 msgstr "Pokémon TCG shops and delivery prices in Poland"
 
-#: lib/tcg_cheap/countries/poland.ex:222
+#: lib/tcg_cheap/countries/poland.ex:224
 #, elixir-autogen, elixir-format
 msgid "Sklepy z zagranicy z dostawą do Polski"
 msgstr "Foreign shops that deliver to Poland"
 
-#: lib/tcg_cheap/countries/poland.ex:226
+#: lib/tcg_cheap/countries/poland.ex:228
 #, elixir-autogen, elixir-format
 msgid "Sklepy z zagranicy z dostawą do Polski: %{count}."
 msgstr "Foreign shops that deliver to Poland: %{count}."
 
-#: lib/tcg_cheap/countries/poland.ex:219
+#: lib/tcg_cheap/countries/poland.ex:221
 #, elixir-autogen, elixir-format
 msgid "W sklepie w Polsce (cena bez dostawy, sklep)"
 msgstr "At a shop in Poland (item price without delivery, shop)"
 
-#: lib/tcg_cheap/countries/poland.ex:245
+#: lib/tcg_cheap/countries/poland.ex:247
 #, elixir-autogen, elixir-format
 msgid "Żaden znany nam sklep z zagranicy nie dostarcza do Polski."
 msgstr "No shop we know of abroad delivers to Poland."
 
-#: lib/tcg_cheap/countries/poland.ex:252
+#: lib/tcg_cheap/countries/poland.ex:254
 #, elixir-autogen, elixir-format
 msgid "W Polsce"
 msgstr "In Poland"
 
-#: lib/tcg_cheap/countries/poland.ex:231
+#: lib/tcg_cheap/countries/poland.ex:233
 #, elixir-autogen, elixir-format
 msgid "Liczby to produkty z ostatniego sprawdzenia sklepu; nie wszystkie muszą być dostępne z dostawą do Polski."
 msgstr "The figures are the products of the shop's latest check; not all of them need be available for delivery to Poland."

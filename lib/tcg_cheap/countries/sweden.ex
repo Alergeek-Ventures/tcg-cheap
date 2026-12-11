@@ -54,7 +54,7 @@ defmodule TcgCheap.Countries.Sweden do
       # Cheapest tracked parcel from Germany up to 2 kg: DHL Paket Online.
       cardmarket_shipping_eur: Decimal.new("15.49"),
       slugs: %{products: "produkter", expansions: "set", cards: "kort"},
-      pages: %{scanner: "skanner", graded_cards: "graderade-kort", shops: "butiker"},
+      pages: %{scanner: "skanner", graded_cards: "graderade-kort", shops: "butiker"}
     }
   end
 

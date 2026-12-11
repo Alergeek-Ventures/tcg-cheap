@@ -50,7 +50,7 @@ defmodule TcgCheap.Countries.Hungary do
       # Cheapest tracked parcel from Germany up to 2 kg: DHL Paket Online.
       cardmarket_shipping_eur: Decimal.new("15.49"),
       slugs: %{products: "termekek", expansions: "szettek", cards: "kartyak"},
-      pages: %{scanner: "szkenner", graded_cards: "gradelt-kartyak", shops: "uzletek"},
+      pages: %{scanner: "szkenner", graded_cards: "gradelt-kartyak", shops: "uzletek"}
     }
   end
 

@@ -21,207 +21,207 @@ msgstr "wysyłka z Holandii"
 msgid "z wysyłką z Holandii"
 msgstr ""
 
-#: lib/tcg_cheap/countries/netherlands.ex:159
+#: lib/tcg_cheap/countries/netherlands.ex:160
 #, elixir-autogen, elixir-format
 msgid "%{expansion}: porównaj ceny boosterów, ETB, boxów i kolekcji w holenderskich sklepach i w sklepach wysyłających do Holandii."
 msgstr ""
 
-#: lib/tcg_cheap/countries/netherlands.ex:177
+#: lib/tcg_cheap/countries/netherlands.ex:178
 #, elixir-autogen, elixir-format
 msgid "%{name}: teraz żaden holenderski sklep ani sklep wysyłający do Holandii nie ma tego produktu na stanie."
 msgstr ""
 
-#: lib/tcg_cheap/countries/netherlands.ex:168
+#: lib/tcg_cheap/countries/netherlands.ex:169
 #, elixir-autogen, elixir-format
 msgid "Boostera %{expansion} żaden holenderski sklep ani sklep wysyłający do Holandii nie ma teraz na stanie."
 msgstr ""
 
-#: lib/tcg_cheap/countries/netherlands.ex:78
+#: lib/tcg_cheap/countries/netherlands.ex:79
 #, elixir-autogen, elixir-format
 msgid "Ceny Pokémon TCG w holenderskich sklepach i w sklepach wysyłających do Holandii, sprawdzane codziennie."
 msgstr ""
 
-#: lib/tcg_cheap/countries/netherlands.ex:222
+#: lib/tcg_cheap/countries/netherlands.ex:223
 #, elixir-autogen, elixir-format
 msgid "Ceny holenderskich sklepów są bez wysyłki, a sklepów z zagranicy – z wysyłką do Holandii. Do Cardmarket doliczamy %{shipping} za paczkę z Niemiec."
 msgstr ""
 
-#: lib/tcg_cheap/countries/netherlands.ex:202
+#: lib/tcg_cheap/countries/netherlands.ex:203
 #, elixir-autogen, elixir-format
 msgid "Ceny pochodzą z publicznych list produktów sklepów, pobieranych raz dziennie, i są w euro. Ceny holenderskich sklepów nie obejmują dostawy, a sklepów za granicą obejmują wysyłkę do Holandii."
 msgstr ""
 
-#: lib/tcg_cheap/countries/netherlands.ex:188
+#: lib/tcg_cheap/countries/netherlands.ex:189
 #, elixir-autogen, elixir-format
 msgid "Ceny ze sklepów z zagranicy są z wysyłką do Holandii."
 msgstr ""
 
-#: lib/tcg_cheap/countries/netherlands.ex:207
+#: lib/tcg_cheap/countries/netherlands.ex:208
 #, elixir-autogen, elixir-format
 msgid "Dobra cena to najwyżej 95% typowej, normalna najwyżej 110%, powyżej jest drogo. Dobra cena musi też być najwyżej 95% zwykłej ceny produktu z ostatnich %{window} dni i trendu Cardmarket w euro z przesyłką z Niemiec, gdy są znane."
 msgstr ""
 
-#: lib/tcg_cheap/countries/netherlands.ex:52
+#: lib/tcg_cheap/countries/netherlands.ex:53
 #, elixir-autogen, elixir-format
 msgid "Holandia"
 msgstr ""
 
-#: lib/tcg_cheap/countries/netherlands.ex:86
+#: lib/tcg_cheap/countries/netherlands.ex:87
 #, elixir-autogen, elixir-format
 msgid "Najtańsze oferty Pokémon TCG w holenderskich sklepach i w sklepach wysyłających do Holandii."
 msgstr ""
 
-#: lib/tcg_cheap/countries/netherlands.ex:70
+#: lib/tcg_cheap/countries/netherlands.ex:71
 #, elixir-autogen, elixir-format
 msgid "Porównaj ceny Pokémon TCG w holenderskich sklepach i w sklepach wysyłających do Holandii. Sprawdź oferty boosterów, ETB i boxów, historię cen i czy warto kupić teraz."
 msgstr ""
 
-#: lib/tcg_cheap/countries/netherlands.ex:58
+#: lib/tcg_cheap/countries/netherlands.ex:59
 #, elixir-autogen, elixir-format
 msgid "Przejdź do wersji holenderskiej"
 msgstr ""
 
-#: lib/tcg_cheap/countries/netherlands.ex:213
+#: lib/tcg_cheap/countries/netherlands.ex:214
 #, elixir-autogen, elixir-format
 msgid "Przy mniejszej liczbie sklepów nie ma oceny, a jako kontekst podajemy trend Cardmarket w euro."
 msgstr ""
 
-#: lib/tcg_cheap/countries/netherlands.ex:55
+#: lib/tcg_cheap/countries/netherlands.ex:56
 #, elixir-autogen, elixir-format
 msgid "Wygląda na to, że jesteś w Holandii."
 msgstr ""
 
-#: lib/tcg_cheap/countries/netherlands.ex:184
+#: lib/tcg_cheap/countries/netherlands.ex:185
 #, elixir-autogen, elixir-format
 msgid "z wysyłką z Niemiec"
 msgstr ""
 
-#: lib/tcg_cheap/countries/netherlands.ex:193
+#: lib/tcg_cheap/countries/netherlands.ex:194
 #, elixir-autogen, elixir-format
 msgid "Cena sklepu z zagranicy to ta, którą sklep podaje kupującym z Holandii. Ceny w innej walucie niż euro przeliczamy po dziennych kursach NBP. Strona sklepu może być w innym języku."
 msgstr ""
 
-#: lib/tcg_cheap/countries/netherlands.ex:62
+#: lib/tcg_cheap/countries/netherlands.ex:63
 #, elixir-autogen, elixir-format
 msgid "Ta lokalizacja jest poza Holandią. Wpisz miejscowość."
 msgstr ""
 
-#: lib/tcg_cheap/countries/netherlands.ex:65
+#: lib/tcg_cheap/countries/netherlands.ex:66
 #, elixir-autogen, elixir-format
 msgid "np. Utrecht"
 msgstr ""
 
-#: lib/tcg_cheap/countries/netherlands.ex:104
+#: lib/tcg_cheap/countries/netherlands.ex:105
 #, elixir-autogen, elixir-format
 msgid "%{card} – cena karty Pokémon w Holandii"
 msgstr ""
 
-#: lib/tcg_cheap/countries/netherlands.ex:109
+#: lib/tcg_cheap/countries/netherlands.ex:110
 #, elixir-autogen, elixir-format
 msgid "%{name} %{number}: od %{price} w holenderskich sklepach i w sklepach wysyłających do Holandii."
 msgstr ""
 
-#: lib/tcg_cheap/countries/netherlands.ex:94
+#: lib/tcg_cheap/countries/netherlands.ex:95
 #, elixir-autogen, elixir-format
 msgid "Angielskie karty Pokémon TCG w holenderskich sklepach i w sklepach wysyłających do Holandii."
 msgstr ""
 
-#: lib/tcg_cheap/countries/netherlands.ex:120
+#: lib/tcg_cheap/countries/netherlands.ex:121
 #, elixir-autogen, elixir-format
 msgid "Angielskie karty Pokémon TCG w holenderskich sklepach i w sklepach wysyłających do Holandii: %{cards} na stanie."
 msgstr ""
 
-#: lib/tcg_cheap/countries/netherlands.ex:135
+#: lib/tcg_cheap/countries/netherlands.ex:136
 #, elixir-autogen, elixir-format
 msgid "Brak na stanie w holenderskich sklepach"
 msgstr ""
 
-#: lib/tcg_cheap/countries/netherlands.ex:127
+#: lib/tcg_cheap/countries/netherlands.ex:128
 #, elixir-autogen, elixir-format
 msgid "Brak w holenderskich sklepach"
 msgstr ""
 
-#: lib/tcg_cheap/countries/netherlands.ex:100
+#: lib/tcg_cheap/countries/netherlands.ex:101
 #, elixir-autogen, elixir-format
 msgid "Ceny kart Pokémon TCG w Holandii"
 msgstr ""
 
-#: lib/tcg_cheap/countries/netherlands.ex:146
+#: lib/tcg_cheap/countries/netherlands.ex:147
 #, elixir-autogen, elixir-format
 msgid "z wysyłką do Holandii"
 msgstr ""
 
-#: lib/tcg_cheap/countries/netherlands.ex:131
+#: lib/tcg_cheap/countries/netherlands.ex:132
 #, elixir-autogen, elixir-format
 msgid "Brak w sklepach wysyłających do Holandii"
 msgstr ""
 
-#: lib/tcg_cheap/countries/netherlands.ex:151
+#: lib/tcg_cheap/countries/netherlands.ex:152
 #, elixir-autogen, elixir-format
 msgid "Ceny bez dostawy, poza oznaczonymi „z wysyłką”."
 msgstr ""
 
-#: lib/tcg_cheap/countries/netherlands.ex:140
+#: lib/tcg_cheap/countries/netherlands.ex:141
 #, elixir-autogen, elixir-format
 msgid "Porównujemy najtańszą ofertę z ceną na Cardmarket z wysyłką: według niej sklepy wyceniają karty. Dobra cena jest co najmniej 5% niższa od niej i od samej ceny na Cardmarket bez wysyłki, normalna – najwyżej 10% wyższa od ceny z wysyłką, wyższa – drogo. Ceny holenderskich sklepów są bez dostawy, zagranicznych – z wysyłką do Holandii."
 msgstr ""
 
-#: lib/tcg_cheap/countries/netherlands.ex:271
+#: lib/tcg_cheap/countries/netherlands.ex:272
 #, elixir-autogen, elixir-format
 msgid "Dziś żaden sklep w Holandii nie ma nic na stanie."
 msgstr ""
 
-#: lib/tcg_cheap/countries/netherlands.ex:263
+#: lib/tcg_cheap/countries/netherlands.ex:264
 #, elixir-autogen, elixir-format
 msgid "Dziś żaden sklep w Holandii nie ma sealed produktu na stanie."
 msgstr ""
 
-#: lib/tcg_cheap/countries/netherlands.ex:259
+#: lib/tcg_cheap/countries/netherlands.ex:260
 #, elixir-autogen, elixir-format
 msgid "Nie znamy jeszcze sklepów w Holandii."
 msgstr ""
 
-#: lib/tcg_cheap/countries/netherlands.ex:229
+#: lib/tcg_cheap/countries/netherlands.ex:230
 #, elixir-autogen, elixir-format
 msgid "Sklepy i dostawa w Holandii"
 msgstr ""
 
-#: lib/tcg_cheap/countries/netherlands.ex:236
+#: lib/tcg_cheap/countries/netherlands.ex:237
 #, elixir-autogen, elixir-format
 msgid "Sklepy w Holandii"
 msgstr ""
 
-#: lib/tcg_cheap/countries/netherlands.ex:233
+#: lib/tcg_cheap/countries/netherlands.ex:234
 #, elixir-autogen, elixir-format
 msgid "Sklepy z Pokémon TCG i ceny dostawy w Holandii"
 msgstr ""
 
-#: lib/tcg_cheap/countries/netherlands.ex:243
+#: lib/tcg_cheap/countries/netherlands.ex:244
 #, elixir-autogen, elixir-format
 msgid "Sklepy z zagranicy z dostawą do Holandii"
 msgstr ""
 
-#: lib/tcg_cheap/countries/netherlands.ex:248
+#: lib/tcg_cheap/countries/netherlands.ex:249
 #, elixir-autogen, elixir-format
 msgid "Sklepy z zagranicy z dostawą do Holandii: %{count}."
 msgstr ""
 
-#: lib/tcg_cheap/countries/netherlands.ex:240
+#: lib/tcg_cheap/countries/netherlands.ex:241
 #, elixir-autogen, elixir-format
 msgid "W sklepie w Holandii (cena bez dostawy, sklep)"
 msgstr ""
 
-#: lib/tcg_cheap/countries/netherlands.ex:267
+#: lib/tcg_cheap/countries/netherlands.ex:268
 #, elixir-autogen, elixir-format
 msgid "Żaden znany nam sklep z zagranicy nie dostarcza do Holandii."
 msgstr ""
 
-#: lib/tcg_cheap/countries/netherlands.ex:274
+#: lib/tcg_cheap/countries/netherlands.ex:275
 #, elixir-autogen, elixir-format
 msgid "W Holandii"
 msgstr ""
 
-#: lib/tcg_cheap/countries/netherlands.ex:253
+#: lib/tcg_cheap/countries/netherlands.ex:254
 #, elixir-autogen, elixir-format
 msgid "Liczby to produkty z ostatniego sprawdzenia sklepu; nie wszystkie muszą być dostępne z dostawą do Holandii."
 msgstr ""
