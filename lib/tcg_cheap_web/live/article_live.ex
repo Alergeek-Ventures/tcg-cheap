@@ -21,8 +21,6 @@ defmodule TcgCheapWeb.ArticleLive do
   alias Plug.Conn.Status
   alias TcgCheapWeb.{Article, Format, Locale, SEO, SiteSearch, VisitorLocation}
 
-  require Logger
-
   defmodule NotFound do
     @moduledoc false
     defexception message: "article not found", plug_status: 404
@@ -30,7 +28,7 @@ defmodule TcgCheapWeb.ArticleLive do
 
   # An article whose own read fails: the request is answered with a 503, the
   # status the failure is, instead of the repeated drops of a crashing mount.
-  defmodule Unavailable do
+  defmodule NotAvailable do
     @moduledoc false
     defexception message: "article unavailable", plug_status: 503
   end
@@ -52,7 +50,7 @@ defmodule TcgCheapWeb.ArticleLive do
       :unavailable ->
         if connected?(socket),
           do: {:ok, error_page(socket, slug, 503)},
-          else: raise(Unavailable)
+          else: raise(NotAvailable)
     end
   end
 
@@ -82,34 +80,41 @@ defmodule TcgCheapWeb.ArticleLive do
 
   defp read(socket, module, slug) do
     region = socket.assigns.region
-    article = Article.read(module, region)
 
-    seo =
-      Gettext.with_locale(TcgCheapWeb.Gettext, region.language, fn ->
-        Article.seo(module, region, article.data)
-      end)
+    # Only the article's own read is rescued: its data, blocks, title and
+    # answer. A bug in the page around it (search metadata, the notice, the
+    # assigns) is a plain 500, not a quiet "unavailable" that hides it.
+    case read_article(module, region) do
+      {:ok, article} ->
+        seo =
+          Gettext.with_locale(TcgCheapWeb.Gettext, region.language, fn ->
+            Article.seo(module, region, article.data)
+          end)
 
-    {:ok,
-     socket
-     |> assign(
-       slug: slug,
-       topic: module.topic(),
-       article: article,
-       seo: seo,
-       page_title: seo.page_title,
-       error_status: nil,
-       notice: Article.notice(region, module.topic(), socket.assigns.locale)
-     )
-     |> Locale.put_article_language()
-     |> VisitorLocation.assign_location()}
+        {:ok,
+         socket
+         |> assign(
+           slug: slug,
+           topic: module.topic(),
+           article: article,
+           seo: seo,
+           page_title: seo.page_title,
+           error_status: nil,
+           notice: Article.notice(region, module.topic(), socket.assigns.locale)
+         )
+         |> Locale.put_article_language()
+         |> VisitorLocation.assign_location()}
+
+      {:error, error, stacktrace} ->
+        TcgCheapWeb.ArticleFailure.report(:read, module, region, error, stacktrace)
+        :unavailable
+    end
+  end
+
+  defp read_article(module, region) do
+    {:ok, Article.read(module, region)}
   rescue
-    error ->
-      Logger.error(
-        "Article #{inspect(module)} in #{socket.assigns.region.code} could not be read: " <>
-          Exception.message(error)
-      )
-
-      :unavailable
+    error -> {:error, error, __STACKTRACE__}
   end
 
   # A slug no article has, or an article whose read failed, reached by a live
