@@ -119,7 +119,8 @@ defmodule TcgCheapWeb.CrawlController do
 
     # Every topic the region has a page on: the three Poland already had (they
     # read today's prices, so they change every day), and its own articles,
-    # which change on the day their facts were checked.
+    # which date themselves: today for a page that prices today, the day its
+    # facts were checked for one that does not.
     guides =
       for topic <- Article.topics(),
           path = Paths.page_path(region, topic),
@@ -156,19 +157,27 @@ defmodule TcgCheapWeb.CrawlController do
   end
 
   defp region_titles(region, modules) do
-    titles =
-      Enum.map(
-        modules,
-        &PageMarkdown.link(&1.title(nil), PageMarkdown.url_for(Article.path(region, &1.topic())))
-      )
+    # Both the titles and the links are the region's: a title may format a
+    # date, and the URL is absolute like every other line of llms.txt.
+    Gettext.with_locale(TcgCheapWeb.Gettext, region.language, fn ->
+      Enum.map_join(modules, " · ", &title_line(region, &1))
+    end)
+  end
 
-    Gettext.with_locale(TcgCheapWeb.Gettext, region.language, fn -> Enum.join(titles, " · ") end)
+  defp title_line(region, module) do
+    url =
+      region
+      |> Article.path(module.topic())
+      |> Paths.url()
+      |> PageMarkdown.url_for()
+
+    PageMarkdown.link(module.title(nil), url)
   end
 
   defp guide_lastmod(region, topic, today) do
     case Article.for_topic(region, topic) do
       nil -> today
-      module -> module.updated_on() || today
+      module -> module.updated_on(nil) || today
     end
   end
 

@@ -50,7 +50,7 @@ defmodule TcgCheapWeb.Articles.Czechia.BoosterPrices do
   # Prices change every day the shops are read, so the article is as fresh as
   # today's data; a day without a fetch keeps the last prices it has.
   @impl true
-  def updated_on, do: Date.utc_today()
+  def updated_on(_data), do: Date.utc_today()
 
   @impl true
   def data(region, now) do

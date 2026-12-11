@@ -31,16 +31,38 @@ defmodule TcgCheapWeb.ArticleText do
     end
   end
 
+  # A segment that starts like a link but is not one is plain text: text such
+  # as "[PSA 10] cards" must render, not raise.
   defp segment("[" <> rest) do
-    with [label, url] <- Regex.run(~r/^\[([^\]]+)\]\(([^)\s]+)\)$/, "[" <> rest) |> tl(),
-         true <- safe_url?(url) do
-      [{:link, label, url}]
-    else
-      _not_a_safe_link -> [{:text, "[" <> rest}]
+    case Regex.run(~r/^\[([^\]]+)\]\(([^)\s]+)\)$/, "[" <> rest) do
+      [_, label, url] ->
+        if safe_url?(url), do: [{:link, label, url}], else: [{:text, "[" <> rest}]
+
+      _not_a_link ->
+        [{:text, "[" <> rest}]
     end
   end
 
   defp segment(text), do: [{:text, text}]
+
+  @doc """
+  A link for a block's text, safe whatever the label holds: a label's brackets
+  are dropped and a URL that would end the markup (whitespace or `)`) or is
+  not safe is not linked at all, leaving the label as text.
+
+  Write links with this rather than `"[\#{label}](\#{path})"`: a shop or product
+  name from the data can hold the characters that break the markup.
+  """
+  @spec link(String.t(), String.t()) :: String.t()
+  def link(label, url) do
+    label = String.replace(label, ["[", "]"], "")
+
+    if safe_url?(url) and not String.match?(url, ~r/[)\s]/) do
+      "[" <> label <> "](" <> url <> ")"
+    else
+      label
+    end
+  end
 
   @doc "Whether a link may be rendered: a local path or an `https` source."
   @spec safe_url?(String.t()) :: boolean()

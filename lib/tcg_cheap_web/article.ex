@@ -25,6 +25,7 @@ defmodule TcgCheapWeb.Article do
   use Gettext, backend: TcgCheapWeb.Gettext
 
   alias TcgCheap.ModuleDir
+  alias TcgCheap.Sealed.Cache
   alias TcgCheapWeb.{Languages, Paths, Region, SEO}
 
   @typedoc """
@@ -57,7 +58,6 @@ defmodule TcgCheapWeb.Article do
           description: String.t(),
           updated_on: Date.t() | nil,
           data: map(),
-          blocks: [block()],
           intro: [block()],
           sections: [{String.t(), [block()]}]
         }
@@ -86,8 +86,18 @@ defmodule TcgCheapWeb.Article do
   @doc "The article's blocks, built from `data/2`."
   @callback blocks(map()) :: [block()]
 
-  @doc "The day the article's facts were last checked, or `nil` when no data says."
-  @callback updated_on() :: Date.t() | nil
+  @doc """
+  The day the page shows, given the data it read (or `nil` where no data is
+  read, as in the sitemap): the day of the numbers for a page that renders
+  today's prices (`data.today`), and the day its prose was checked for a
+  hand-written article. It is the kicker, the JSON-LD `dateModified`, the
+  sitemap `lastmod` and the Markdown "as of" line.
+
+  A page with both today's numbers and hand-checked facts names the day those
+  facts were checked in a `:note` block, dated from `data`; this date is the
+  page's, which is what search engines read.
+  """
+  @callback updated_on(map() | nil) :: Date.t() | nil
 
   @doc "Makes a module an article of the guide."
   defmacro __using__(_opts) do
@@ -99,6 +109,12 @@ defmodule TcgCheapWeb.Article do
   # The topics Poland already had as LiveViews; their pages keep their URLs and
   # their routes, and are listed with the articles.
   @built_in [:booster_prices, :expensive_cards, :card_value]
+
+  @doc "The title of one of Poland's three pages, in the current language."
+  @spec built_in_title(atom()) :: String.t()
+  def built_in_title(:booster_prices), do: gettext("Ile kosztuje booster Pokémon?")
+  def built_in_title(:expensive_cards), do: gettext("Najdroższe karty Pokémon")
+  def built_in_title(:card_value), do: gettext("Ile jest warta twoja karta?")
 
   @dir Path.expand("articles", __DIR__)
 
@@ -130,7 +146,9 @@ defmodule TcgCheapWeb.Article do
     files =
       case File.ls(@dir) do
         {:ok, entries} ->
-          for country <- entries,
+          # Sorted as the compile-time list is: the filesystem's order is not,
+          # and an unsorted comparison recompiled every article on every compile.
+          for country <- Enum.sort(entries),
               File.dir?(Path.join(@dir, country)),
               file <- ModuleDir.files(Path.join(@dir, country)),
               do: {country, file}
@@ -159,6 +177,10 @@ defmodule TcgCheapWeb.Article do
     country = ModuleDir.name(region.country)
     for {dir, module} <- @modules, dir == country, do: module
   end
+
+  @doc "The slugs of the region's articles, as the page links and analytics name them."
+  @spec slugs(Region.t()) :: [String.t()]
+  def slugs(%Region{} = region), do: Enum.map(modules(region), & &1.slug())
 
   @doc "The region's article on a topic, if it has one."
   @spec for_topic(Region.t(), atom()) :: module() | nil
@@ -212,8 +234,9 @@ defmodule TcgCheapWeb.Article do
   The notice to show when the chosen language is not the page's and a region in
   that language has a page on the same topic: nil otherwise.
 
-  The strings are in the chosen language, the chrome's; the link is named in
-  the target language and carries its `lang` and `hreflang`.
+  The sentence is in the chosen language, the chrome's, and names the language
+  the page is written in; the link is the target page's own title, in that
+  language, and carries its `lang` and `hreflang`.
   """
   @spec notice(Region.t(), atom(), String.t()) ::
           %{
@@ -221,6 +244,8 @@ defmodule TcgCheapWeb.Article do
             hreflang: String.t(),
             path: String.t(),
             text: String.t(),
+            article_language: String.t(),
+            article_language_name: String.t(),
             label: String.t()
           }
           | nil
@@ -233,7 +258,9 @@ defmodule TcgCheapWeb.Article do
           hreflang: target.hreflang,
           path: path,
           text: gettext("Ten artykuł jest w innym języku."),
-          label: Languages.get(target.language).name()
+          article_language: region.language,
+          article_language_name: Languages.get(region.language).name(),
+          label: page_title(target, topic)
         }
       end)
     else
@@ -241,29 +268,58 @@ defmodule TcgCheapWeb.Article do
     end
   end
 
+  # The target page's title in its own language: its article's title or one of
+  # Poland's three pages' (which have no article module).
+  defp page_title(%Region{pages: pages} = region, topic) do
+    if Map.has_key?(pages, topic) do
+      built_in_title(topic)
+    else
+      case for_topic(region, topic) do
+        nil -> ""
+        module -> module.title(nil)
+      end
+    end
+  end
+
   @doc """
   The article as a page reads it: its data, then its blocks, title and answer,
   all under the region's language, which formats its prices, numbers and dates.
+
+  Shared for the cache's lifetime like the guide's other whole-site reads: a
+  page reads it twice (the dead render and the connected mount) and the
+  Markdown version once more, and crawlers ask for both. The read takes the
+  time itself, so a cache run after a fetch prices at the new stock.
   """
   @spec read(module(), Region.t()) :: read()
   def read(module, %Region{} = region) do
+    Cache.fetch({:article, module, region.code}, fn -> read_in_region(module, region) end)
+  end
+
+  # The cache hands the read task to another process, which is not in the
+  # article's region, and formats with the region (its currency) as well as its
+  # language: both are set here rather than inherited.
+  defp read_in_region(module, region) do
     now = DateTime.utc_now()
 
-    Gettext.with_locale(TcgCheapWeb.Gettext, region.language, fn ->
-      data = module.data(region, now)
-      blocks = module.blocks(data)
-      {intro, sections} = TcgCheapWeb.ArticleText.sections(blocks)
-
-      %{
-        data: data,
-        title: module.title(data),
-        description: module.description(data),
-        updated_on: module.updated_on(),
-        blocks: blocks,
-        intro: intro,
-        sections: sections
-      }
+    Region.with(region, fn ->
+      Gettext.with_locale(TcgCheapWeb.Gettext, region.language, fn ->
+        build(module, region, now)
+      end)
     end)
+  end
+
+  defp build(module, region, now) do
+    data = module.data(region, now)
+    {intro, sections} = TcgCheapWeb.ArticleText.sections(module.blocks(data))
+
+    %{
+      data: data,
+      title: module.title(data),
+      description: module.description(data),
+      updated_on: module.updated_on(data),
+      intro: intro,
+      sections: sections
+    }
   end
 
   @doc """
@@ -283,7 +339,7 @@ defmodule TcgCheapWeb.Article do
       social_image_alt: SEO.home_image_alt(),
       structured_data:
         SEO.json_ld([
-          SEO.article(title, module.updated_on(), canonical),
+          SEO.article(title, module.updated_on(data), canonical),
           SEO.breadcrumbs([SEO.all_products_crumb(), {title, canonical}])
         ])
     )
