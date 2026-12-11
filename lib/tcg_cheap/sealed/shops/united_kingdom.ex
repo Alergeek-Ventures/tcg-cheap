@@ -27,7 +27,7 @@ defmodule TcgCheap.Sealed.Shops.UnitedKingdom do
       country: "GB",
       max_pages: 40,
       shipping_from: nil,
-      free_shipping_from: nil,
+      free_shipping_from: Decimal.new("20"),
       pickup_city: nil
     },
     # Read from its WooCommerce Store API (checked 2026-12-11). Its Pokémon
