@@ -11,11 +11,76 @@ defmodule TcgCheapWeb.Article.Check do
   bad article stops the build with the region and the offending value named.
 
   This is a module of its own because the articles `use TcgCheapWeb.Article`,
-  so they do not exist yet while it compiles.
+  so they do not exist yet while it compiles. The callbacks are called through
+  a nested module: a module body cannot call a local function defined in it.
   """
 
   alias TcgCheap.ModuleDir
   alias TcgCheapWeb.{Article, Region}
+
+  # The link callbacks are also read with `nil` by the home page, every page's
+  # footer and the sitemap. A clause that raises there takes down a page every
+  # visitor of the region sees, so their shape is checked here where the build
+  # can name the article.
+  defmodule LinkText do
+    @moduledoc false
+
+    def check!(region, module) do
+      title = call_nil!(region, module, :title)
+
+      unless is_binary(title) and title != "" do
+        raise ArgumentError,
+              "#{region.code}: #{inspect(module)}.title(nil) must return a non-empty string, " <>
+                "got #{inspect(title)}"
+      end
+
+      description = call_nil!(region, module, :description)
+
+      unless is_binary(description) and description != "" do
+        raise ArgumentError,
+              "#{region.code}: #{inspect(module)}.description(nil) must return a non-empty " <>
+                "string, got #{inspect(description)}"
+      end
+
+      if String.length(description) > 160 do
+        raise ArgumentError,
+              "#{region.code}: #{inspect(module)}.description(nil) is " <>
+                "#{String.length(description)} characters, over the 160 a meta description " <>
+                "keeps: #{inspect(description)}"
+      end
+
+      case call_nil!(region, module, :updated_on) do
+        %Date{} ->
+          :ok
+
+        other ->
+          raise ArgumentError,
+                "#{region.code}: #{inspect(module)}.updated_on(nil) must return a Date, " <>
+                  "got #{inspect(other)}"
+      end
+    end
+
+    defp call_nil!(region, module, function) do
+      case nil_call(module, function) do
+        {:ok, value} ->
+          value
+
+        {:error, error} ->
+          raise ArgumentError,
+                "#{region.code}: #{inspect(module)}.#{function}(nil) raised " <>
+                  "#{inspect(error.__struct__)}: #{Exception.message(error)}; " <>
+                  "the home page and the footer call it with nil"
+      end
+    end
+
+    # Raising is left to the caller: an article's exception is wrapped in one
+    # that names the article, not re-raised as it is.
+    defp nil_call(module, function) do
+      {:ok, apply(module, function, [nil])}
+    rescue
+      error -> {:error, error}
+    end
+  end
 
   # Wait for every article module the parallel compiler is still building: a
   # module named by a variable is no compile-time dependency of its own.
@@ -67,6 +132,10 @@ defmodule TcgCheapWeb.Article.Check do
     for topic <- topics, Map.has_key?(region.pages, topic) do
       raise ArgumentError,
             "#{region.code}: topic #{inspect(topic)} is also a page of the region"
+    end
+
+    for module <- modules do
+      LinkText.check!(region, module)
     end
   end
 end

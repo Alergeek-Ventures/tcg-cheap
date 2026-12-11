@@ -21,14 +21,14 @@ defmodule TcgCheapWeb.SiteComponents do
     end
   end
 
+  defp footer_guide_title(%{pages: pages}, topic) when is_map_key(pages, topic),
+    do: built_in_title(topic)
+
   defp footer_guide_title(region, topic) do
-    if Map.has_key?(region.pages, topic) do
-      built_in_title(topic)
-    else
-      Gettext.with_locale(TcgCheapWeb.Gettext, region.language, fn ->
-        (Article.for_topic(region, topic) || raise("no article #{topic}")).title(nil)
-      end)
-    end
+    Gettext.with_locale(TcgCheapWeb.Gettext, region.language, fn ->
+      module = Article.for_topic(region, topic) || raise "no article #{topic}"
+      Article.link_title(module, region)
+    end)
   end
 
   defp built_in_title(:booster_prices), do: gettext("Ile kosztuje booster Pokémon?")

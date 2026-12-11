@@ -171,7 +171,7 @@ defmodule TcgCheapWeb.CrawlController do
       |> Paths.url()
       |> PageMarkdown.url_for()
 
-    PageMarkdown.link(module.title(nil), url)
+    PageMarkdown.link(Article.link_title(module, region), url)
   end
 
   defp guide_lastmod(region, topic, today) do

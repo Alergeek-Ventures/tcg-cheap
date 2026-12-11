@@ -208,6 +208,30 @@ defmodule TcgCheapWeb.Article do
   @spec for_topic(Region.t(), atom()) :: module() | nil
   def for_topic(%Region{} = region, topic), do: Enum.find(modules(region), &(&1.topic() == topic))
 
+  @doc false
+  # The link title the home page and the footer read, tolerant of an article
+  # whose title/1 raises on nil: one bad article must not answer every page of
+  # its region with a 500. `Article.Check` rejects such an article at compile
+  # time; this is the runtime net under it.
+  @spec link_title(module(), Region.t()) :: String.t()
+  def link_title(module, %Region{} = region) do
+    module.title(nil)
+  rescue
+    error ->
+      TcgCheapWeb.ArticleFailure.report(:title, module, region, error, __STACKTRACE__)
+      module.topic() |> Atom.to_string() |> String.replace("_", " ") |> String.capitalize()
+  end
+
+  @doc false
+  @spec link_description(module(), Region.t()) :: String.t()
+  def link_description(module, %Region{} = region) do
+    module.description(nil)
+  rescue
+    error ->
+      TcgCheapWeb.ArticleFailure.report(:description, module, region, error, __STACKTRACE__)
+      ""
+  end
+
   @doc "The region's article under a slug, if it has one."
   @spec fetch(Region.t(), String.t()) :: module() | nil
   def fetch(%Region{} = region, slug), do: Enum.find(modules(region), &(&1.slug() == slug))
@@ -301,7 +325,7 @@ defmodule TcgCheapWeb.Article do
     else
       case for_topic(region, topic) do
         nil -> ""
-        module -> module.title(nil)
+        module -> link_title(module, region)
       end
     end
   end
