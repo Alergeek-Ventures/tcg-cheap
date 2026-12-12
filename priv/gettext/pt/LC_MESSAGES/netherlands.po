@@ -164,3 +164,63 @@ msgstr "Preços sem portes, exceto os marcados «com envio»."
 #, elixir-autogen, elixir-format
 msgid "Porównujemy najtańszą ofertę z ceną na Cardmarket z wysyłką: według niej sklepy wyceniają karty. Dobra cena jest co najmniej 5% niższa od niej i od samej ceny na Cardmarket bez wysyłki, normalna – najwyżej 10% wyższa od ceny z wysyłką, wyższa – drogo. Ceny holenderskich sklepów są bez dostawy, zagranicznych – z wysyłką do Holandii."
 msgstr "Comparamos a oferta mais barata com o preço no Cardmarket com portes: é por ele que as lojas fixam o preço das cartas. Um bom preço fica pelo menos 5 % abaixo dele e do preço no Cardmarket sem portes, um preço normal até 10 % acima do preço com portes, acima disso é caro. Os preços das lojas neerlandesas não incluem portes; os das lojas estrangeiras incluem envio para os Países Baixos."
+
+#: lib/tcg_cheap/countries/netherlands.ex:271
+#, elixir-autogen, elixir-format
+msgid "Dziś żaden sklep w Holandii nie ma nic na stanie."
+msgstr "Hoje nenhuma loja nos Países Baixos tem nada em stock."
+
+#: lib/tcg_cheap/countries/netherlands.ex:263
+#, elixir-autogen, elixir-format
+msgid "Dziś żaden sklep w Holandii nie ma sealed produktu na stanie."
+msgstr "Hoje nenhuma loja nos Países Baixos tem um produto sealed em stock."
+
+#: lib/tcg_cheap/countries/netherlands.ex:259
+#, elixir-autogen, elixir-format
+msgid "Nie znamy jeszcze sklepów w Holandii."
+msgstr "Ainda não conhecemos lojas nos Países Baixos."
+
+#: lib/tcg_cheap/countries/netherlands.ex:229
+#, elixir-autogen, elixir-format
+msgid "Sklepy i dostawa w Holandii"
+msgstr "Lojas e entrega nos Países Baixos"
+
+#: lib/tcg_cheap/countries/netherlands.ex:236
+#, elixir-autogen, elixir-format
+msgid "Sklepy w Holandii"
+msgstr "Lojas nos Países Baixos"
+
+#: lib/tcg_cheap/countries/netherlands.ex:233
+#, elixir-autogen, elixir-format
+msgid "Sklepy z Pokémon TCG i ceny dostawy w Holandii"
+msgstr "Lojas de Pokémon TCG e preços de entrega nos Países Baixos"
+
+#: lib/tcg_cheap/countries/netherlands.ex:243
+#, elixir-autogen, elixir-format
+msgid "Sklepy z zagranicy z dostawą do Holandii"
+msgstr "Lojas estrangeiras que entregam nos Países Baixos"
+
+#: lib/tcg_cheap/countries/netherlands.ex:248
+#, elixir-autogen, elixir-format
+msgid "Sklepy z zagranicy z dostawą do Holandii: %{count}."
+msgstr "Lojas estrangeiras que entregam nos Países Baixos: %{count}."
+
+#: lib/tcg_cheap/countries/netherlands.ex:240
+#, elixir-autogen, elixir-format
+msgid "W sklepie w Holandii (cena bez dostawy, sklep)"
+msgstr "Numa loja nos Países Baixos (preço do artigo sem entrega, loja)"
+
+#: lib/tcg_cheap/countries/netherlands.ex:267
+#, elixir-autogen, elixir-format
+msgid "Żaden znany nam sklep z zagranicy nie dostarcza do Holandii."
+msgstr "Nenhuma loja estrangeira que conhecemos entrega nos Países Baixos."
+
+#: lib/tcg_cheap/countries/netherlands.ex:274
+#, elixir-autogen, elixir-format
+msgid "W Holandii"
+msgstr "Nos Países Baixos"
+
+#: lib/tcg_cheap/countries/netherlands.ex:253
+#, elixir-autogen, elixir-format
+msgid "Liczby to produkty z ostatniego sprawdzenia sklepu; nie wszystkie muszą być dostępne z dostawą do Holandii."
+msgstr "Os números são os produtos da última verificação da loja; não têm de estar todos disponíveis para entrega nos Países Baixos."

@@ -165,3 +165,63 @@ msgstr "Cijene bez dostave, osim onih označenih „s dostavom”."
 #, elixir-autogen, elixir-format
 msgid "Porównujemy najtańszą ofertę z ceną na Cardmarket z wysyłką: według niej sklepy wyceniają karty. Dobra cena jest co najmniej 5% niższa od niej i od samej ceny na Cardmarket bez wysyłki, normalna – najwyżej 10% wyższa od ceny z wysyłką, wyższa – drogo. Ceny czeskich sklepów są bez dostawy, zagranicznych – z wysyłką do Czech."
 msgstr "Najjeftiniju ponudu uspoređujemo s cijenom na Cardmarketu s dostavom: prema njoj trgovine određuju cijene karata. Dobra cijena je barem 5 % niža od nje i od same cijene na Cardmarketu bez dostave, uobičajena najviše 10 % viša od cijene s dostavom, viša je skupo. Cijene čeških trgovina su bez dostave, a inozemnih s dostavom u Češku."
+
+#: lib/tcg_cheap/countries/czechia.ex:262
+#, elixir-autogen, elixir-format
+msgid "Dziś żaden sklep w Czechach nie ma nic na stanie."
+msgstr "Danas nijedna trgovina u Češkoj nema ništa na stanju."
+
+#: lib/tcg_cheap/countries/czechia.ex:254
+#, elixir-autogen, elixir-format
+msgid "Dziś żaden sklep w Czechach nie ma sealed produktu na stanie."
+msgstr "Danas nijedna trgovina u Češkoj nema sealed proizvod na stanju."
+
+#: lib/tcg_cheap/countries/czechia.ex:250
+#, elixir-autogen, elixir-format
+msgid "Nie znamy jeszcze sklepów w Czechach."
+msgstr "Još ne poznajemo trgovine u Češkoj."
+
+#: lib/tcg_cheap/countries/czechia.ex:222
+#, elixir-autogen, elixir-format
+msgid "Sklepy i dostawa w Czechach"
+msgstr "Trgovine i dostava u Češkoj"
+
+#: lib/tcg_cheap/countries/czechia.ex:228
+#, elixir-autogen, elixir-format
+msgid "Sklepy w Czechach"
+msgstr "Trgovine u Češkoj"
+
+#: lib/tcg_cheap/countries/czechia.ex:225
+#, elixir-autogen, elixir-format
+msgid "Sklepy z Pokémon TCG i ceny dostawy w Czechach"
+msgstr "Trgovine Pokémon TCG i cijene dostave u Češkoj"
+
+#: lib/tcg_cheap/countries/czechia.ex:235
+#, elixir-autogen, elixir-format
+msgid "Sklepy z zagranicy z dostawą do Czech"
+msgstr "Inozemne trgovine koje dostavljaju u Češku"
+
+#: lib/tcg_cheap/countries/czechia.ex:239
+#, elixir-autogen, elixir-format
+msgid "Sklepy z zagranicy z dostawą do Czech: %{count}."
+msgstr "Inozemne trgovine koje dostavljaju u Češku: %{count}."
+
+#: lib/tcg_cheap/countries/czechia.ex:232
+#, elixir-autogen, elixir-format
+msgid "W sklepie w Czechach (cena bez dostawy, sklep)"
+msgstr "U trgovini u Češkoj (cijena bez dostave, trgovina)"
+
+#: lib/tcg_cheap/countries/czechia.ex:258
+#, elixir-autogen, elixir-format
+msgid "Żaden znany nam sklep z zagranicy nie dostarcza do Czech."
+msgstr "Nijedna nama poznata inozemna trgovina ne dostavlja u Češku."
+
+#: lib/tcg_cheap/countries/czechia.ex:265
+#, elixir-autogen, elixir-format
+msgid "W Czechach"
+msgstr "U Češkoj"
+
+#: lib/tcg_cheap/countries/czechia.ex:244
+#, elixir-autogen, elixir-format
+msgid "Liczby to produkty z ostatniego sprawdzenia sklepu; nie wszystkie muszą być dostępne z dostawą do Czech."
+msgstr "Brojke su proizvodi iz posljednje provjere trgovine; ne moraju svi biti dostupni za dostavu u Češku."

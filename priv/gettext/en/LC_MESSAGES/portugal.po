@@ -165,3 +165,63 @@ msgstr "Not in shops delivering to Portugal"
 #, elixir-autogen, elixir-format
 msgid "Porównujemy najtańszą ofertę z ceną na Cardmarket z wysyłką: według niej sklepy wyceniają karty. Dobra cena jest co najmniej 5% niższa od niej i od samej ceny na Cardmarket bez wysyłki, normalna – najwyżej 10% wyższa od ceny z wysyłką, wyższa – drogo. Ceny portugalskich sklepów są bez dostawy, zagranicznych – z wysyłką do Portugalii."
 msgstr "We compare the cheapest offer with the Cardmarket price including shipping: shops price cards by it. A good price is at least 5% below it and below the Cardmarket price without shipping, normal at most 10% above the price with shipping, higher is expensive. Portuguese shops' prices exclude delivery; prices of shops abroad include delivery to Portugal."
+
+#: lib/tcg_cheap/countries/portugal.ex:265
+#, elixir-autogen, elixir-format
+msgid "Dziś żaden sklep w Portugalii nie ma nic na stanie."
+msgstr "Today no shop in Portugal has anything in stock."
+
+#: lib/tcg_cheap/countries/portugal.ex:257
+#, elixir-autogen, elixir-format
+msgid "Dziś żaden sklep w Portugalii nie ma sealed produktu na stanie."
+msgstr "Today no shop in Portugal has a sealed product in stock."
+
+#: lib/tcg_cheap/countries/portugal.ex:253
+#, elixir-autogen, elixir-format
+msgid "Nie znamy jeszcze sklepów w Portugalii."
+msgstr "We do not know any shops in Portugal yet."
+
+#: lib/tcg_cheap/countries/portugal.ex:223
+#, elixir-autogen, elixir-format
+msgid "Sklepy i dostawa w Portugalii"
+msgstr "Shops and delivery in Portugal"
+
+#: lib/tcg_cheap/countries/portugal.ex:230
+#, elixir-autogen, elixir-format
+msgid "Sklepy w Portugalii"
+msgstr "Shops in Portugal"
+
+#: lib/tcg_cheap/countries/portugal.ex:227
+#, elixir-autogen, elixir-format
+msgid "Sklepy z Pokémon TCG i ceny dostawy w Portugalii"
+msgstr "Pokémon TCG shops and delivery prices in Portugal"
+
+#: lib/tcg_cheap/countries/portugal.ex:237
+#, elixir-autogen, elixir-format
+msgid "Sklepy z zagranicy z dostawą do Portugalii"
+msgstr "Foreign shops that deliver to Portugal"
+
+#: lib/tcg_cheap/countries/portugal.ex:242
+#, elixir-autogen, elixir-format
+msgid "Sklepy z zagranicy z dostawą do Portugalii: %{count}."
+msgstr "Foreign shops that deliver to Portugal: %{count}."
+
+#: lib/tcg_cheap/countries/portugal.ex:234
+#, elixir-autogen, elixir-format
+msgid "W sklepie w Portugalii (cena bez dostawy, sklep)"
+msgstr "At a shop in Portugal (item price without delivery, shop)"
+
+#: lib/tcg_cheap/countries/portugal.ex:261
+#, elixir-autogen, elixir-format
+msgid "Żaden znany nam sklep z zagranicy nie dostarcza do Portugalii."
+msgstr "No shop we know of abroad delivers to Portugal."
+
+#: lib/tcg_cheap/countries/portugal.ex:268
+#, elixir-autogen, elixir-format
+msgid "W Portugalii"
+msgstr "In Portugal"
+
+#: lib/tcg_cheap/countries/portugal.ex:247
+#, elixir-autogen, elixir-format
+msgid "Liczby to produkty z ostatniego sprawdzenia sklepu; nie wszystkie muszą być dostępne z dostawą do Portugalii."
+msgstr "The figures are the products of the shop's latest check; not all of them need be available for delivery to Portugal."

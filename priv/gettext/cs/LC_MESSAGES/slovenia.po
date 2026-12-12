@@ -165,3 +165,63 @@ msgstr "Není v obchodech s dopravou do Slovinska"
 #, elixir-autogen, elixir-format
 msgid "Porównujemy najtańszą ofertę z ceną na Cardmarket z wysyłką: według niej sklepy wyceniają karty. Dobra cena jest co najmniej 5% niższa od niej i od samej ceny na Cardmarket bez wysyłki, normalna – najwyżej 10% wyższa od ceny z wysyłką, wyższa – drogo. Ceny słoweńskich sklepów są bez dostawy, zagranicznych – z wysyłką do Słowenii."
 msgstr "Nejlevnější nabídku porovnáváme s cenou na Cardmarketu včetně dopravy: podle ní obchody karty oceňují. Dobrá cena je alespoň o 5 % nižší než ona i než samotná cena na Cardmarketu bez dopravy, běžná nejvýš o 10 % vyšší než cena s dopravou, vyšší je draho. Ceny slovinských obchodů jsou bez dopravy, zahraničních – s dopravou do Slovinska."
+
+#: lib/tcg_cheap/countries/slovenia.ex:261
+#, elixir-autogen, elixir-format
+msgid "Dziś żaden sklep w Słowenii nie ma nic na stanie."
+msgstr "Dnes nemá žádný obchod ve Slovinsku nic skladem."
+
+#: lib/tcg_cheap/countries/slovenia.ex:253
+#, elixir-autogen, elixir-format
+msgid "Dziś żaden sklep w Słowenii nie ma sealed produktu na stanie."
+msgstr "Dnes nemá žádný obchod ve Slovinsku sealed produkt skladem."
+
+#: lib/tcg_cheap/countries/slovenia.ex:249
+#, elixir-autogen, elixir-format
+msgid "Nie znamy jeszcze sklepów w Słowenii."
+msgstr "Obchody ve Slovinsku ještě neznáme."
+
+#: lib/tcg_cheap/countries/slovenia.ex:221
+#, elixir-autogen, elixir-format
+msgid "Sklepy i dostawa w Słowenii"
+msgstr "Obchody a doprava ve Slovinsku"
+
+#: lib/tcg_cheap/countries/slovenia.ex:227
+#, elixir-autogen, elixir-format
+msgid "Sklepy w Słowenii"
+msgstr "Obchody ve Slovinsku"
+
+#: lib/tcg_cheap/countries/slovenia.ex:224
+#, elixir-autogen, elixir-format
+msgid "Sklepy z Pokémon TCG i ceny dostawy w Słowenii"
+msgstr "Obchody s Pokémon TCG a ceny dopravy ve Slovinsku"
+
+#: lib/tcg_cheap/countries/slovenia.ex:234
+#, elixir-autogen, elixir-format
+msgid "Sklepy z zagranicy z dostawą do Słowenii"
+msgstr "Zahraniční obchody, které dodávají do Slovinska"
+
+#: lib/tcg_cheap/countries/slovenia.ex:238
+#, elixir-autogen, elixir-format
+msgid "Sklepy z zagranicy z dostawą do Słowenii: %{count}."
+msgstr "Zahraniční obchody, které dodávají do Slovinska: %{count}."
+
+#: lib/tcg_cheap/countries/slovenia.ex:231
+#, elixir-autogen, elixir-format
+msgid "W sklepie w Słowenii (cena bez dostawy, sklep)"
+msgstr "V obchodě ve Slovinsku (cena bez dopravy, obchod)"
+
+#: lib/tcg_cheap/countries/slovenia.ex:257
+#, elixir-autogen, elixir-format
+msgid "Żaden znany nam sklep z zagranicy nie dostarcza do Słowenii."
+msgstr "Žádný nám známý zahraniční obchod nedodává do Slovinska."
+
+#: lib/tcg_cheap/countries/slovenia.ex:264
+#, elixir-autogen, elixir-format
+msgid "W Słowenii"
+msgstr "Ve Slovinsku"
+
+#: lib/tcg_cheap/countries/slovenia.ex:243
+#, elixir-autogen, elixir-format
+msgid "Liczby to produkty z ostatniego sprawdzenia sklepu; nie wszystkie muszą być dostępne z dostawą do Słowenii."
+msgstr "Čísla jsou produkty z poslední kontroly obchodu; ne všechny musí být dostupné při dodání do Slovinska."
