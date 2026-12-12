@@ -49,7 +49,7 @@ msgstr "Prices come from the shops' public product feeds, fetched once a day, an
 #: lib/tcg_cheap/countries/portugal.ex:217
 #, elixir-autogen, elixir-format
 msgid "Ceny portugalskich sklepów są bez wysyłki, a sklepów z zagranicy – z wysyłką do Portugalii. Do Cardmarket doliczamy %{shipping} za paczkę z Niemiec."
-msgstr "Portuguese shops' prices exclude shipping; shops abroad include shipping to Portugal. For Cardmarket we add %{shipping} for a parcel from Germany."
+msgstr "Portuguese shops' prices exclude delivery; shops abroad include delivery to Portugal. For Cardmarket we add %{shipping} for a parcel from Germany."
 
 #: lib/tcg_cheap/countries/portugal.ex:183
 #, elixir-autogen, elixir-format
@@ -164,7 +164,7 @@ msgstr "Not in shops delivering to Portugal"
 #: lib/tcg_cheap/countries/portugal.ex:139
 #, elixir-autogen, elixir-format
 msgid "Porównujemy najtańszą ofertę z ceną na Cardmarket z wysyłką: według niej sklepy wyceniają karty. Dobra cena jest co najmniej 5% niższa od niej i od samej ceny na Cardmarket bez wysyłki, normalna – najwyżej 10% wyższa od ceny z wysyłką, wyższa – drogo. Ceny portugalskich sklepów są bez dostawy, zagranicznych – z wysyłką do Portugalii."
-msgstr "We compare the cheapest offer with the Cardmarket price including shipping: shops price cards by it. A good price is at least 5% below it and below the Cardmarket price without shipping, normal at most 10% above the price with shipping, higher is expensive. Portuguese shops' prices exclude delivery; prices of shops abroad include delivery to Portugal."
+msgstr "We compare the cheapest offer with the Cardmarket price including delivery: shops price cards by it. A good price is at least 5% below it and below the Cardmarket price without delivery, normal at most 10% above the price with delivery, higher is expensive. Portuguese shops' prices exclude delivery; prices of shops abroad include delivery to Portugal."
 
 #: lib/tcg_cheap/countries/portugal.ex:266
 #, elixir-autogen, elixir-format

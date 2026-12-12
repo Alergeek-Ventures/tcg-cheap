@@ -34,7 +34,7 @@ msgstr "Pokémon TCG prices from shops delivering to Croatia, checked daily."
 #: lib/tcg_cheap/countries/croatia.ex:216
 #, elixir-autogen, elixir-format
 msgid "Ceny chorwackich sklepów są bez wysyłki, a sklepów z zagranicy – z wysyłką do Chorwacji. Do Cardmarket doliczamy %{shipping} za paczkę z Niemiec."
-msgstr "Croatian shops' prices exclude shipping; shops abroad include shipping to Croatia. For Cardmarket we add %{shipping} for a parcel from Germany."
+msgstr "Croatian shops' prices exclude delivery; shops abroad include delivery to Croatia. For Cardmarket we add %{shipping} for a parcel from Germany."
 
 #: lib/tcg_cheap/countries/croatia.ex:182
 #, elixir-autogen, elixir-format
@@ -164,7 +164,7 @@ msgstr "Not in shops delivering to Croatia"
 #: lib/tcg_cheap/countries/croatia.ex:138
 #, elixir-autogen, elixir-format
 msgid "Porównujemy najtańszą ofertę z ceną na Cardmarket z wysyłką: według niej sklepy wyceniają karty. Dobra cena jest co najmniej 5% niższa od niej i od samej ceny na Cardmarket bez wysyłki, normalna – najwyżej 10% wyższa od ceny z wysyłką, wyższa – drogo. Ceny chorwackich sklepów są bez dostawy, zagranicznych – z wysyłką do Chorwacji."
-msgstr "We compare the cheapest offer with the Cardmarket price including shipping: shops price cards by it. A good price is at least 5% below it and below the Cardmarket price without shipping, normal at most 10% above the price with shipping, higher is expensive. Croatian shops' prices exclude delivery; prices of shops abroad include delivery to Croatia."
+msgstr "We compare the cheapest offer with the Cardmarket price including delivery: shops price cards by it. A good price is at least 5% below it and below the Cardmarket price without delivery, normal at most 10% above the price with delivery, higher is expensive. Croatian shops' prices exclude delivery; prices of shops abroad include delivery to Croatia."
 
 #: lib/tcg_cheap/countries/croatia.ex:263
 #, elixir-autogen, elixir-format

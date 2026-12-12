@@ -49,7 +49,7 @@ msgstr "Pokémon TCG card prices in Poland"
 #: lib/tcg_cheap/countries/poland.ex:204
 #, elixir-autogen
 msgid "Ceny polskich sklepów są bez wysyłki, a sklepów z zagranicy – z wysyłką do Polski. Do Cardmarket doliczamy %{shipping} za paczkę z Niemiec."
-msgstr "Polish shops' prices exclude shipping; shops abroad include shipping to Poland. For Cardmarket we add %{shipping} for a parcel from Germany."
+msgstr "Polish shops' prices exclude delivery; shops abroad include delivery to Poland. For Cardmarket we add %{shipping} for a parcel from Germany."
 
 #: lib/tcg_cheap/countries/poland.ex:100
 #, elixir-autogen
@@ -130,7 +130,7 @@ msgstr "Prices without delivery, except those marked “with delivery”."
 #: lib/tcg_cheap/countries/poland.ex:140
 #, elixir-autogen
 msgid "Porównujemy najtańszą ofertę z ceną na Cardmarket z wysyłką: według niej sklepy wyceniają karty. Dobra cena jest co najmniej 5% niższa od niej i od samej ceny na Cardmarket bez wysyłki, normalna – najwyżej 10% wyższa od ceny z wysyłką, wyższa – drogo. Ceny polskich sklepów są bez dostawy, zagranicznych z wysyłką."
-msgstr "We compare the cheapest offer with the Cardmarket price including shipping: shops price cards by it. A good price is at least 5% below it and below the Cardmarket price without shipping, normal at most 10% above the price with shipping, higher is expensive. Polish shop prices exclude delivery; shops abroad include it."
+msgstr "We compare the cheapest offer with the Cardmarket price including delivery: shops price cards by it. A good price is at least 5% below it and below the Cardmarket price without delivery, normal at most 10% above the price with delivery, higher is expensive. Polish shop prices exclude delivery; shops abroad include it."
 
 #: lib/tcg_cheap/countries/poland.ex:251
 #, elixir-autogen, elixir-format
