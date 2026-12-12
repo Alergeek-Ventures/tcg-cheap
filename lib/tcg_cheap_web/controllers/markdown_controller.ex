@@ -302,13 +302,21 @@ defmodule TcgCheapWeb.MarkdownController do
         seo = SEO.Expansion.metadata(%{}, %{id: id, name: name}, set_page)
         set_page = %{set_page | set: search_set(set_page.set, id, query)}
 
-        {summaries, _more?, count} =
-          ProductList.browse(list_filters(conn.params, id), 0, now, market)
+        filters = Map.put(list_filters(conn.params, id), :expansion_name, name)
+        {summaries, _more?, count} = ProductList.browse(filters, 0, now, market)
 
         send_markdown(
           conn,
           seo,
-          PageMarkdown.expansion(seo, DateTime.to_date(now), set_page, summaries, query, count)
+          PageMarkdown.expansion(
+            seo,
+            DateTime.to_date(now),
+            set_page,
+            summaries,
+            query,
+            count,
+            other_editions(filters)
+          )
         )
       else
         moved(conn, SEO.Expansion.path(id, name))

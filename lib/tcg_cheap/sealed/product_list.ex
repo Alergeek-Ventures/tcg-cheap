@@ -13,11 +13,14 @@ defmodule TcgCheap.Sealed.ProductList do
   # so its pull rates and cards follow right after.
   @expansion_page_size 60
 
+  # The chosen set's current name is not read here, but a link built from the
+  # same filters needs it to point back at the set's page.
   @type filters :: %{
           required(:query) => String.t(),
           required(:kind) => atom() | nil,
           required(:edition) => atom() | nil,
           required(:expansion) => integer() | nil,
+          optional(:expansion_name) => String.t() | nil,
           optional(:sort) => :asc | :desc | nil
         }
 

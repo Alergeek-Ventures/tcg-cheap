@@ -706,14 +706,32 @@ defmodule TcgCheapWeb.PageMarkdown do
     ])
   end
 
-  def expansion(seo, today, %{set: set}, summaries, query \\ "", product_count \\ nil) do
+  def expansion(
+        seo,
+        today,
+        %{set: set},
+        summaries,
+        query \\ "",
+        product_count \\ nil,
+        other_editions \\ nil
+      ) do
+    products = product_count || length(summaries)
+
     page(seo, today, [
-      search_results(query != "", product_count || length(summaries), set),
-      section(gettext("Produkty"), products_table(summaries)),
+      search_results(query != "", products, set),
+      section(
+        gettext("Produkty"),
+        [other_editions_note(other_editions), products_table(summaries)]
+      ),
       set && pull_rates(set),
       set && set.rarities != [] && cards(set, query)
     ])
   end
+
+  # A set page offers the products the chosen edition leaves out whenever it
+  # has some, as its empty state does when nothing else matches.
+  defp other_editions_note(nil), do: nil
+  defp other_editions_note(other_editions), do: other_editions_line(other_editions)
 
   # A search says what it found in both lists, and that it found nothing only
   # when neither holds a match.
