@@ -169,7 +169,7 @@ msgstr "I dag har ingen butik i Sverige något i lager."
 #: lib/tcg_cheap/countries/sweden.ex:266
 #, elixir-autogen, elixir-format
 msgid "Dziś żaden sklep w Szwecji nie ma sealed produktu na stanie."
-msgstr "I dag har ingen butik i Sverige ett sealed-produkt i lager."
+msgstr "I dag har ingen butik i Sverige en förseglad produkt i lager."
 
 #: lib/tcg_cheap/countries/sweden.ex:262
 #, elixir-autogen, elixir-format

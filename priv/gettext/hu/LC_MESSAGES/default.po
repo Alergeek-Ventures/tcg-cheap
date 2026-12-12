@@ -5069,7 +5069,7 @@ msgstr "Személyes átvétel: %{city}."
 #: lib/tcg_cheap_web/shops_text.ex:38
 #, elixir-autogen, elixir-format
 msgid "Sealed produkty kupisz dziś w %{shops}."
-msgstr "Sealed terméket ma %{shops} kapsz."
+msgstr "Bontatlan terméket ma %{shops} kapsz."
 
 #: lib/tcg_cheap_web/components/site_components.ex:281
 #: lib/tcg_cheap_web/seo/shops.ex:36
@@ -5163,27 +5163,27 @@ msgstr "Legolcsóbbtól"
 #: lib/tcg_cheap_web/shops_text.ex:138
 #, elixir-autogen, elixir-format
 msgid "Sealed: nie mamy świeżego sprawdzenia (ostatnie %{date})."
-msgstr "Sealed: nincs friss ellenőrzés (legutóbbi: %{date})."
+msgstr "Bontatlan: nincs friss ellenőrzés (legutóbbi: %{date})."
 
 #: lib/tcg_cheap_web/shops_text.ex:135
 #, elixir-autogen, elixir-format
 msgid "Sealed: nie sprawdzaliśmy jeszcze tego sklepu."
-msgstr "Sealed: ezt a boltot még nem ellenőriztük."
+msgstr "Bontatlan: ezt a boltot még nem ellenőriztük."
 
 #: lib/tcg_cheap_web/shops_text.ex:141
 #, elixir-autogen, elixir-format
 msgid "Sealed: sprawdzone %{date}, brak dopasowanych ofert."
-msgstr "Sealed: ellenőrizve %{date}, nincs párosított ajánlat."
+msgstr "Bontatlan: ellenőrizve %{date}, nincs párosított ajánlat."
 
 #: lib/tcg_cheap_web/shops_text.ex:154
 #, elixir-autogen, elixir-format
 msgid "Sealed: sprawdzone %{date}, na stanie %{products}."
-msgstr "Sealed: ellenőrizve %{date}, raktáron %{products}."
+msgstr "Bontatlan: ellenőrizve %{date}, raktáron %{products}."
 
 #: lib/tcg_cheap_web/shops_text.ex:145
 #, elixir-autogen, elixir-format
 msgid "Sealed: sprawdzone %{date}, oferty są, ale nic nie jest na stanie."
-msgstr "Sealed: ellenőrizve %{date}, vannak ajánlatok, de egyik sincs raktáron."
+msgstr "Bontatlan: ellenőrizve %{date}, vannak ajánlatok, de egyik sincs raktáron."
 
 #: lib/tcg_cheap_web/live/shops_live.ex:144
 #, elixir-autogen, elixir-format
@@ -5312,7 +5312,7 @@ msgstr "Megjelenés: %{date}; még nincs a boltokban."
 #: lib/tcg_cheap_web/shops_text.ex:150
 #, elixir-autogen, elixir-format
 msgid "Sealed: na stanie %{products}."
-msgstr "Sealed: raktáron %{products}."
+msgstr "Bontatlan: raktáron %{products}."
 
 #: lib/tcg_cheap_web/shops_text.ex:62
 #, elixir-autogen, elixir-format
@@ -5502,3 +5502,8 @@ msgstr "Cardmarket-trend, szállítás nélkül"
 #, elixir-autogen, elixir-format
 msgid "trend na Cardmarket, bez dostawy · wersja: %{print} · wszystkie języki i stany kart"
 msgstr "Cardmarket-trend, szállítási díj nélkül · változat: %{print} · minden nyelv és állapot"
+
+#: lib/tcg_cheap_web/live/shops_live.ex:288
+#, elixir-autogen, elixir-format
+msgid "Sealed"
+msgstr "Bontatlan"

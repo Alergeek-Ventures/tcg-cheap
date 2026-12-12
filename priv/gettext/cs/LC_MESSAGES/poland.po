@@ -133,7 +133,7 @@ msgstr "Dnes nemá žádný obchod v Polsku nic skladem."
 #: lib/tcg_cheap/countries/poland.ex:243
 #, elixir-autogen, elixir-format
 msgid "Dziś żaden sklep w Polsce nie ma sealed produktu na stanie."
-msgstr "Dnes nemá žádný obchod v Polsku sealed produkt skladem."
+msgstr "Dnes nemá žádný obchod v Polsku zapečetěný produkt skladem."
 
 #: lib/tcg_cheap/countries/poland.ex:239
 #, elixir-autogen, elixir-format

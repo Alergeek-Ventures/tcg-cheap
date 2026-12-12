@@ -174,7 +174,7 @@ msgstr "Vandaag heeft geen winkel in Tsjechië iets op voorraad."
 #: lib/tcg_cheap/countries/czechia.ex:255
 #, elixir-autogen, elixir-format
 msgid "Dziś żaden sklep w Czechach nie ma sealed produktu na stanie."
-msgstr "Vandaag heeft geen winkel in Tsjechië een sealed product op voorraad."
+msgstr "Vandaag heeft geen winkel in Tsjechië een verzegeld product op voorraad."
 
 #: lib/tcg_cheap/countries/czechia.ex:251
 #, elixir-autogen, elixir-format

@@ -141,7 +141,7 @@ msgstr "Danes nobena trgovina na Poljskem nima ničesar na zalogi."
 #: lib/tcg_cheap/countries/poland.ex:243
 #, elixir-autogen, elixir-format
 msgid "Dziś żaden sklep w Polsce nie ma sealed produktu na stanie."
-msgstr "Danes nobena trgovina na Poljskem nima sealed izdelka na zalogi."
+msgstr "Danes nobena trgovina na Poljskem nima zapečatenega izdelka na zalogi."
 
 #: lib/tcg_cheap/countries/poland.ex:239
 #, elixir-autogen, elixir-format

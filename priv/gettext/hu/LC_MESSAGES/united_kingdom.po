@@ -174,7 +174,7 @@ msgstr "Ma egyetlen üzlet az Egyesült Királyságban sem tart semmit készlete
 #: lib/tcg_cheap/countries/united_kingdom.ex:289
 #, elixir-autogen, elixir-format
 msgid "Dziś żaden sklep w Wielkiej Brytanii nie ma sealed produktu na stanie."
-msgstr "Ma egyetlen üzlet az Egyesült Királyságban sem tart készleten sealed terméket."
+msgstr "Ma egyetlen üzlet az Egyesült Királyságban sem tart készleten bontatlan terméket."
 
 #: lib/tcg_cheap/countries/united_kingdom.ex:277
 #, elixir-autogen, elixir-format

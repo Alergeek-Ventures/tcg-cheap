@@ -5137,7 +5137,7 @@ msgstr "Osebni prevzem: %{city}."
 #: lib/tcg_cheap_web/shops_text.ex:38
 #, elixir-autogen, elixir-format
 msgid "Sealed produkty kupisz dziś w %{shops}."
-msgstr "Sealed izdelke danes kupiš v %{shops}."
+msgstr "Zapečateno robo danes kupiš v %{shops}."
 
 #: lib/tcg_cheap_web/components/site_components.ex:281
 #: lib/tcg_cheap_web/seo/shops.ex:36
@@ -5231,27 +5231,27 @@ msgstr "Od najcenejše"
 #: lib/tcg_cheap_web/shops_text.ex:138
 #, elixir-autogen, elixir-format
 msgid "Sealed: nie mamy świeżego sprawdzenia (ostatnie %{date})."
-msgstr "Sealed: nimamo svežega preverjanja (zadnje %{date})."
+msgstr "Zapečatena: nimamo svežega preverjanja (zadnje %{date})."
 
 #: lib/tcg_cheap_web/shops_text.ex:135
 #, elixir-autogen, elixir-format
 msgid "Sealed: nie sprawdzaliśmy jeszcze tego sklepu."
-msgstr "Sealed: te trgovine še nismo preverili."
+msgstr "Zapečatena: te trgovine še nismo preverili."
 
 #: lib/tcg_cheap_web/shops_text.ex:141
 #, elixir-autogen, elixir-format
 msgid "Sealed: sprawdzone %{date}, brak dopasowanych ofert."
-msgstr "Sealed: preverjeno %{date}, ni povezanih ponudb."
+msgstr "Zapečatena: preverjeno %{date}, ni povezanih ponudb."
 
 #: lib/tcg_cheap_web/shops_text.ex:154
 #, elixir-autogen, elixir-format
 msgid "Sealed: sprawdzone %{date}, na stanie %{products}."
-msgstr "Sealed: preverjeno %{date}, na zalogi %{products}."
+msgstr "Zapečatena: preverjeno %{date}, na zalogi %{products}."
 
 #: lib/tcg_cheap_web/shops_text.ex:145
 #, elixir-autogen, elixir-format
 msgid "Sealed: sprawdzone %{date}, oferty są, ale nic nie jest na stanie."
-msgstr "Sealed: preverjeno %{date}, ponudbe so, a nič ni na zalogi."
+msgstr "Zapečatena: preverjeno %{date}, ponudbe so, a nič ni na zalogi."
 
 #: lib/tcg_cheap_web/live/shops_live.ex:144
 #, elixir-autogen, elixir-format
@@ -5380,7 +5380,7 @@ msgstr "Izide %{date}; še ni v trgovinah."
 #: lib/tcg_cheap_web/shops_text.ex:150
 #, elixir-autogen, elixir-format
 msgid "Sealed: na stanie %{products}."
-msgstr "Sealed: na zalogi %{products}."
+msgstr "Zapečatena: na zalogi %{products}."
 
 #: lib/tcg_cheap_web/shops_text.ex:62
 #, elixir-autogen, elixir-format
@@ -5572,3 +5572,8 @@ msgstr "Trend Cardmarket, brez dostave"
 #, elixir-autogen, elixir-format
 msgid "trend na Cardmarket, bez dostawy · wersja: %{print} · wszystkie języki i stany kart"
 msgstr "trend na Cardmarketu, brez dostave · različica: %{print} · vsi jeziki in stanja kart"
+
+#: lib/tcg_cheap_web/live/shops_live.ex:288
+#, elixir-autogen, elixir-format
+msgid "Sealed"
+msgstr "Zapečatena"

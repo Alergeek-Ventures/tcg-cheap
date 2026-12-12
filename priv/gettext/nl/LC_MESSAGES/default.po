@@ -5077,7 +5077,7 @@ msgstr "Afhalen in de winkel: %{city}."
 #: lib/tcg_cheap_web/shops_text.ex:38
 #, elixir-autogen, elixir-format
 msgid "Sealed produkty kupisz dziś w %{shops}."
-msgstr "Sealed producten koop je vandaag bij %{shops}."
+msgstr "Verzegelde producten koop je vandaag bij %{shops}."
 
 #: lib/tcg_cheap_web/components/site_components.ex:281
 #: lib/tcg_cheap_web/seo/shops.ex:36
@@ -5171,27 +5171,27 @@ msgstr "Goedkoopste eerst"
 #: lib/tcg_cheap_web/shops_text.ex:138
 #, elixir-autogen, elixir-format
 msgid "Sealed: nie mamy świeżego sprawdzenia (ostatnie %{date})."
-msgstr "Sealed: geen verse controle (laatste %{date})."
+msgstr "Verzegeld: geen verse controle (laatste %{date})."
 
 #: lib/tcg_cheap_web/shops_text.ex:135
 #, elixir-autogen, elixir-format
 msgid "Sealed: nie sprawdzaliśmy jeszcze tego sklepu."
-msgstr "Sealed: we hebben deze winkel nog niet gecontroleerd."
+msgstr "Verzegeld: we hebben deze winkel nog niet gecontroleerd."
 
 #: lib/tcg_cheap_web/shops_text.ex:141
 #, elixir-autogen, elixir-format
 msgid "Sealed: sprawdzone %{date}, brak dopasowanych ofert."
-msgstr "Sealed: gecontroleerd %{date}, geen gematchte aanbiedingen."
+msgstr "Verzegeld: gecontroleerd %{date}, geen gematchte aanbiedingen."
 
 #: lib/tcg_cheap_web/shops_text.ex:154
 #, elixir-autogen, elixir-format
 msgid "Sealed: sprawdzone %{date}, na stanie %{products}."
-msgstr "Sealed: gecontroleerd %{date}, %{products} op voorraad."
+msgstr "Verzegeld: gecontroleerd %{date}, %{products} op voorraad."
 
 #: lib/tcg_cheap_web/shops_text.ex:145
 #, elixir-autogen, elixir-format
 msgid "Sealed: sprawdzone %{date}, oferty są, ale nic nie jest na stanie."
-msgstr "Sealed: gecontroleerd %{date}, er zijn aanbiedingen, maar niets is op voorraad."
+msgstr "Verzegeld: gecontroleerd %{date}, er zijn aanbiedingen, maar niets is op voorraad."
 
 #: lib/tcg_cheap_web/live/shops_live.ex:144
 #, elixir-autogen, elixir-format
@@ -5320,7 +5320,7 @@ msgstr "Verschijnt %{date}; nog niet in winkels."
 #: lib/tcg_cheap_web/shops_text.ex:150
 #, elixir-autogen, elixir-format
 msgid "Sealed: na stanie %{products}."
-msgstr "Sealed: %{products} op voorraad."
+msgstr "Verzegeld: %{products} op voorraad."
 
 #: lib/tcg_cheap_web/shops_text.ex:62
 #, elixir-autogen, elixir-format
@@ -5510,3 +5510,8 @@ msgstr "Cardmarket-trend, zonder verzending"
 #, elixir-autogen, elixir-format
 msgid "trend na Cardmarket, bez dostawy · wersja: %{print} · wszystkie języki i stany kart"
 msgstr "Cardmarket-trend, zonder verzending · versie: %{print} · alle talen en kaartstaten"
+
+#: lib/tcg_cheap_web/live/shops_live.ex:288
+#, elixir-autogen, elixir-format
+msgid "Sealed"
+msgstr "Verzegeld"
