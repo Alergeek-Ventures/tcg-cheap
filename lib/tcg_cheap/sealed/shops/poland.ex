@@ -1724,9 +1724,9 @@ defmodule TcgCheap.Sealed.Shops.Poland do
   @doc """
   Deliveries to Poland of shops abroad, by shop key (`TcgCheap.Sealed.Shops`):
   in PLN, as the Polish pages show them in złoty: what the shop's cart asks
-  in złoty where it quotes buyers in Poland in them, else converted at the
-  NBP rates of 6 November 2026 (EUR 4.39, GBP 5.26, SEK 0.40, CZK 0.18, DKK
-  0.59).
+  in złoty where it quotes buyers in Poland in them, else converted at the NBP
+  rate of the day its entry names (defaults, 6 November 2026: EUR 4.39, GBP
+  5.26, SEK 0.40, CZK 0.18, DKK 0.59).
   """
   def deliveries do
     %{
@@ -1886,6 +1886,34 @@ defmodule TcgCheap.Sealed.Shops.Poland do
       # states no free delivery for Poland.
       "zycards" => %{
         shipping_from: Decimal.new("66.48"),
+        free_shipping_from: nil,
+        currency: "PLN"
+      },
+      # https://www.fyft.cz/cena-evropskeho-doruceni/ (2026-12-12): GLS courier
+      # to an address, prices include VAT, by destination and weight; the
+      # "do 5 kg" column, "Polsko 6,90 € …", the row a 1 kg parcel falls in. It
+      # names no free delivery for Poland. Converted at the NBP rate of
+      # 2026-12-11 (EUR 4.4788) and rounded up.
+      "fyft" => %{
+        shipping_from: Decimal.new("30.91"),
+        free_shipping_from: nil,
+        currency: "PLN"
+      },
+      # https://www.planetaher.cz/vse-o-nakupu/ (2026-12-12): one row for
+      # "Polsko, Německo, Rakousko, Maďarsko, Slovinsko … GLS kurýr 260 Kč",
+      # cash on delivery not possible; it names no free delivery for them.
+      # Converted at the NBP rate of 2026-12-11 (CZK 0.1829) and rounded up.
+      "planetaher" => %{
+        shipping_from: Decimal.new("47.56"),
+        free_shipping_from: nil,
+        currency: "PLN"
+      },
+      # https://www.tcgpark.com/delivery-information (2026-12-12): a flat rate
+      # per country, taxes included; "Poland 3-6 15.06 € —", and the 99 €
+      # free-delivery threshold it states for Slovenia and Croatia only.
+      # Converted at the NBP rate of 2026-12-11 (EUR 4.4788) and rounded up.
+      "tcgpark" => %{
+        shipping_from: Decimal.new("67.46"),
         free_shipping_from: nil,
         currency: "PLN"
       }
