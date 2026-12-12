@@ -4113,6 +4113,11 @@ msgstr "Zůstat zde"
 msgid "ok. %{amount} mln %{currency}"
 msgstr "přibližně %{amount} mil. %{currency}"
 
+#: lib/tcg_cheap_web/format.ex:237
+#, elixir-autogen
+msgid "ok. %{amount} mln"
+msgstr "přibližně %{amount} mil."
+
 #: lib/tcg_cheap_web/format.ex:239
 #, elixir-autogen
 msgid "ok. %{amount} tys. %{currency}"

@@ -4113,6 +4113,11 @@ msgstr "Ostani ovdje"
 msgid "ok. %{amount} mln %{currency}"
 msgstr "oko %{amount} mil. %{currency}"
 
+#: lib/tcg_cheap_web/format.ex:237
+#, elixir-autogen
+msgid "ok. %{amount} mln"
+msgstr "oko %{amount} mil."
+
 #: lib/tcg_cheap_web/format.ex:239
 #, elixir-autogen
 msgid "ok. %{amount} tys. %{currency}"

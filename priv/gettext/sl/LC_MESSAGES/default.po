@@ -4150,6 +4150,11 @@ msgstr "Ostani tukaj"
 msgid "ok. %{amount} mln %{currency}"
 msgstr "pribl. %{amount} mio. %{currency}"
 
+#: lib/tcg_cheap_web/format.ex:237
+#, elixir-autogen
+msgid "ok. %{amount} mln"
+msgstr "pribl. %{amount} mio."
+
 #: lib/tcg_cheap_web/format.ex:239
 #, elixir-autogen
 msgid "ok. %{amount} tys. %{currency}"

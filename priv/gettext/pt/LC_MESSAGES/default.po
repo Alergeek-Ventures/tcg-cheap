@@ -4090,6 +4090,11 @@ msgstr "Ficar aqui"
 msgid "ok. %{amount} mln %{currency}"
 msgstr "cerca de %{amount} milhões de %{currency}"
 
+#: lib/tcg_cheap_web/format.ex:237
+#, elixir-autogen
+msgid "ok. %{amount} mln"
+msgstr "cerca de %{amount} milhões"
+
 #: lib/tcg_cheap_web/format.ex:239
 #, elixir-autogen
 msgid "ok. %{amount} tys. %{currency}"
