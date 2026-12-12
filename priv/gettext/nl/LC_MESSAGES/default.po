@@ -422,6 +422,11 @@ msgstr "Sluiten"
 msgid "Zestaw kart"
 msgstr "Set kaarten"
 
+#: lib/tcg_cheap/sealed/kinds.ex:75
+#, elixir-autogen, elixir-format
+msgid "Zestawy kart"
+msgstr "Sets kaarten"
+
 #: lib/tcg_cheap_web/visitor_location.ex:276
 #, elixir-autogen, elixir-format
 msgid "albo wpisz miejscowość"

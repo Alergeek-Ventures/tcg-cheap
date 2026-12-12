@@ -85,24 +85,22 @@ defmodule TcgCheapWeb.BrowseLive.Filters do
   attr :filters, :map, required: true
   attr :facets, :map, required: true
 
-  # The products tab is also the kind menu: shelves, the chosen shelf's exact
-  # kinds and the language edition. A badge counts the chosen kind and edition.
+  # The products tab is also the kind menu: the shelves, the chosen shelf's
+  # exact kinds one step further, and the language edition. A badge counts the
+  # chosen kind and edition. Every shelf is always listed, so the menu does not
+  # change with the address and its counts add up to the "all" count; a shelf's
+  # exact kinds add up to that shelf's count.
   def kind_menu(assigns) do
     counts = Map.new(assigns.facets.kinds)
     shelf = assigns.filters.kind && (Kinds.shelf(assigns.filters.kind) || assigns.filters.kind)
 
     assigns =
       assign(assigns,
-        shelves:
-          for(shelf <- Kinds.shelves(), count = shelf_count(counts, shelf), do: {shelf, count}),
+        shelves: for(shelf <- Kinds.shelves(), do: {shelf, shelf_count(counts, shelf)}),
+        shelf: shelf,
         exact:
           if(shelf,
-            do:
-              for(
-                kind <- Kinds.members(shelf),
-                Map.has_key?(counts, kind),
-                do: {kind, counts[kind]}
-              ),
+            do: for(kind <- Kinds.members(shelf), do: {kind, counts[kind] || 0}),
             else: []
           ),
         total: counts |> Map.values() |> Enum.sum(),
@@ -147,7 +145,7 @@ defmodule TcgCheapWeb.BrowseLive.Filters do
                 id={"kind-#{shelf}"}
                 patch={list_path(@filters, kind: shelf)}
                 phx-click={close_menus()}
-                aria-current={if(@filters.kind == shelf, do: "true")}
+                aria-current={if(@shelf == shelf, do: "true")}
               >
                 {Kinds.label(shelf)}<span class="guide-filter-count">{Format.number(count)}</span>
               </.link>
@@ -195,10 +193,7 @@ defmodule TcgCheapWeb.BrowseLive.Filters do
   end
 
   defp shelf_count(counts, shelf) do
-    case shelf |> Kinds.members() |> Enum.map(&counts[&1]) |> Enum.reject(&is_nil/1) do
-      [] -> nil
-      found -> Enum.sum(found)
-    end
+    shelf |> Kinds.members() |> Enum.map(&(counts[&1] || 0)) |> Enum.sum()
   end
 
   attr :filters, :map, required: true
