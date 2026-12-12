@@ -414,6 +414,11 @@ msgstr "Bezárás"
 msgid "Zestaw kart"
 msgstr "Kártyakészlet"
 
+#: lib/tcg_cheap/sealed/kinds.ex:75
+#, elixir-autogen, elixir-format
+msgid "Zestawy kart"
+msgstr "Kártyakészletek"
+
 #: lib/tcg_cheap_web/visitor_location.ex:276
 #, elixir-autogen, elixir-format
 msgid "albo wpisz miejscowość"

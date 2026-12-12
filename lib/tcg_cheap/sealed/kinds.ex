@@ -29,7 +29,8 @@ defmodule TcgCheap.Sealed.Kinds do
     boxes: [:booster_box, :case],
     elite_trainer_box: [:elite_trainer_box],
     collections: [:collection, :tin],
-    decks: [:deck, :card_set]
+    decks: [:deck],
+    card_sets: [:card_set]
   ]
 
   @booster 52
@@ -71,6 +72,7 @@ defmodule TcgCheap.Sealed.Kinds do
   def label(:boxes), do: gettext("Booster Boxy")
   def label(:collections), do: gettext("Kolekcje i puszki")
   def label(:decks), do: gettext("Talie")
+  def label(:card_sets), do: gettext("Zestawy kart")
   def label(kind), do: translate_label(Keyword.fetch!(@kinds, kind))
 
   @spec labels() :: keyword(String.t())
