@@ -963,7 +963,7 @@ msgstr "Odeslání se nezdařilo. Zkus to znovu."
 #: lib/tcg_cheap_web/components/set_components.ex:29
 #, elixir-autogen, elixir-format
 msgid "Nie znamy jeszcze szans na drop w tym secie."
-msgstr "Pull rates tohoto setu zatím neznáme."
+msgstr "Šance na vytažení karet v tomto setu zatím neznáme."
 
 #: lib/tcg_cheap_web/components/site_components.ex:321
 #, elixir-autogen, elixir-format
@@ -991,7 +991,7 @@ msgstr "Neznámá vzácnost"
 #: lib/tcg_cheap_web/live/product_live.ex:207
 #, elixir-autogen, elixir-format
 msgid "Szansa na drop"
-msgstr "Pull rates"
+msgstr "Šance na vytažení"
 
 #: lib/tcg_cheap_web/components/set_components.ex:56
 #: lib/tcg_cheap_web/page_markdown.ex:1141
@@ -1389,7 +1389,7 @@ msgstr "%{name} – cena, pull rates a seznam karet"
 #: lib/tcg_cheap_web/seo/expansion.ex:163
 #, elixir-autogen, elixir-format
 msgid "Szansa na drop (pull rates): %{odds}."
-msgstr "Pull rates: %{odds}."
+msgstr "Šance na vytažení: %{odds}."
 
 #: lib/tcg_cheap_web/seo/product.ex:172
 #, elixir-autogen, elixir-format
