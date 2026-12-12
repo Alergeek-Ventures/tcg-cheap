@@ -322,8 +322,9 @@ defmodule TcgCheap.Sealed.Shops.Hungary do
 
   @doc """
   Deliveries to Hungary of shops abroad, by shop key (`TcgCheap.Sealed.Shops`),
-  in the shops' own currencies, or in forints where a shop's cart quotes
-  buyers in Hungary in them.
+  each in the currency the shop quotes the delivery in: its own, forints where
+  its cart quotes buyers in Hungary in them, or the currency of a delivery
+  table it publishes, which need not be the shop's item currency.
   """
   def deliveries do
     %{
@@ -471,6 +472,50 @@ defmodule TcgCheap.Sealed.Shops.Hungary do
         shipping_from: Decimal.new("1490"),
         free_shipping_from: Decimal.new("74900"),
         currency: "HUF"
+      },
+      # https://bangerpack.com/sidor/terms-and-conditions (2026-12-12): the
+      # shipping conditions its product pages' JSON-LD carries, by destination
+      # and weight, as its shop in Helsingborg sells in euros. Hungary: €12.49
+      # up to 0.5 kg and €13.49 up to 4.7 kg, the row a 1 kg parcel falls in;
+      # neither comes with free delivery.
+      "bangerpack" => %{
+        shipping_from: Decimal.new("13.49"),
+        free_shipping_from: nil,
+        currency: "EUR"
+      },
+      # https://www.empik.com/pomoc/cennik-dostaw (2026-12-12): its table for
+      # destinations outside Poland, "Przesyłka kurierska Kraj docelowy:
+      # kontynentalne kraje UE … 65,00 zł 0,00 zł" – the first figure for the
+      # first product, the second for each next; no free delivery is named.
+      "empik" => %{
+        shipping_from: Decimal.new("65"),
+        free_shipping_from: nil,
+        currency: "PLN"
+      },
+      # https://www.fyft.cz/cena-evropskeho-doruceni/ (2026-12-12): GLS courier
+      # to an address, prices include VAT, by destination and weight; the
+      # "do 5 kg" column, "Maďarsko 7,90 € …", the row a 1 kg parcel falls in.
+      # It names no free delivery for Hungary.
+      "fyft" => %{
+        shipping_from: Decimal.new("7.90"),
+        free_shipping_from: nil,
+        currency: "EUR"
+      },
+      # https://www.planetaher.cz/vse-o-nakupu/ (2026-12-12): one row for
+      # "Polsko, Německo, Rakousko, Maďarsko, Slovinsko … GLS kurýr 260 Kč",
+      # cash on delivery not possible; it names no free delivery for them.
+      "planetaher" => %{
+        shipping_from: Decimal.new("260"),
+        free_shipping_from: nil,
+        currency: "CZK"
+      },
+      # https://www.tcgpark.com/delivery-information (2026-12-12): a flat rate
+      # per country, taxes included; "Hungary 3-5 15.06 € —", and the 99 €
+      # free-delivery threshold it states for Slovenia and Croatia only.
+      "tcgpark" => %{
+        shipping_from: Decimal.new("15.06"),
+        free_shipping_from: nil,
+        currency: "EUR"
       }
     }
   end
