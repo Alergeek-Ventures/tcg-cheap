@@ -181,7 +181,7 @@ msgstr "Location cleared."
 #: lib/tcg_cheap_web/visitor_location.ex:224
 #, elixir-autogen, elixir-format
 msgid "Lokalizacja: %{town}. Pokazujemy odległości do odbioru osobistego."
-msgstr "Location: %{town}. Showing distances to in-store pickup."
+msgstr "Location: %{town}. Showing distances to shops where you can collect in store."
 
 #: lib/tcg_cheap_web/visitor_location.ex:300
 #, elixir-autogen, elixir-format
@@ -207,7 +207,7 @@ msgstr "Listed on Cardmarket since %{date}."
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:68
 #, elixir-autogen, elixir-format
 msgid "Najtaniej z odbiorem osobistym do %{radius} km"
-msgstr "Cheapest with in-store pickup within %{radius} km"
+msgstr "Cheapest to collect in store within %{radius} km"
 
 #: lib/tcg_cheap_web/components/price_chart.ex:42
 #, elixir-autogen, elixir-format
@@ -227,7 +227,7 @@ msgstr "We couldn't find that town."
 #: lib/tcg_cheap_web/components/verdict_components.ex:102
 #, elixir-autogen, elixir-format
 msgid "Normalna cena"
-msgstr "Regular price"
+msgstr "Normal price"
 
 #: lib/tcg_cheap_web/components/verdict_components.ex:167
 #, elixir-autogen, elixir-format
@@ -237,7 +237,7 @@ msgstr "Price verdict"
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:98
 #, elixir-autogen, elixir-format
 msgid "Odbiór osobisty"
-msgstr "In-store pickup"
+msgstr "Collect in store"
 
 #: lib/tcg_cheap_web/components/offer_components.ex:183
 #, elixir-autogen
@@ -277,7 +277,7 @@ msgstr "Show all products"
 #: lib/tcg_cheap_web/visitor_location.ex:253
 #, elixir-autogen, elixir-format
 msgid "Pokażemy, jak daleko masz do sklepów z odbiorem osobistym."
-msgstr "We'll show how far you are from shops offering in-store pickup."
+msgstr "We'll show how far you are from shops where you can collect in store."
 
 #: lib/tcg_cheap_web/visitor_location.ex:228
 #, elixir-autogen, elixir-format
@@ -427,12 +427,12 @@ msgstr "OpenStreetMap contributors"
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:100
 #, elixir-autogen, elixir-format
 msgid "brak do %{radius} km – potrzebna dostawa"
-msgstr "none within %{radius} km – shipping needed"
+msgstr "none within %{radius} km – delivery needed"
 
 #: lib/tcg_cheap_web/components/offer_components.ex:563
 #, elixir-autogen
 msgid "darmowa dostawa od %{amount}"
-msgstr "free shipping over %{amount}"
+msgstr "free delivery over %{amount}"
 
 #: lib/tcg_cheap_web/components/offer_components.ex:443
 #: lib/tcg_cheap_web/components/offer_components.ex:553
@@ -444,13 +444,13 @@ msgstr "free over %{amount}"
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:115
 #, elixir-autogen, elixir-format
 msgid "dostawa gratis"
-msgstr "free shipping"
+msgstr "free delivery"
 
 #: lib/tcg_cheap_web/components/offer_components.ex:564
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:113
 #, elixir-autogen, elixir-format
 msgid "dostawa od %{amount}"
-msgstr "shipping from %{amount}"
+msgstr "delivery from %{amount}"
 
 #: lib/tcg_cheap_web/format.ex:319
 #: lib/tcg_cheap_web/format.ex:327
@@ -462,7 +462,7 @@ msgstr "today"
 #: lib/tcg_cheap_web/components/offer_components.ex:565
 #, elixir-autogen
 msgid "koszt dostawy w koszyku"
-msgstr "shipping cost shown at checkout"
+msgstr "delivery cost shown at checkout"
 
 #: lib/tcg_cheap_web/components/verdict_components.ex:208
 #, elixir-autogen, elixir-format
@@ -472,17 +472,17 @@ msgstr "currently cheapest at"
 #: lib/tcg_cheap_web/components/offer_components.ex:592
 #, elixir-autogen
 msgid "odbiór osobisty: %{city}"
-msgstr "in-store pickup: %{city}"
+msgstr "collect in store: %{city}"
 
 #: lib/tcg_cheap_web/components/offer_components.ex:596
 #, elixir-autogen
 msgid "odbiór osobisty: %{city} (%{distance})"
-msgstr "in-store pickup: %{city} (%{distance})"
+msgstr "collect in store: %{city} (%{distance})"
 
 #: lib/tcg_cheap_web/components/offer_components.ex:336
 #, elixir-autogen
 msgid "odbiór: %{city}, %{distance}"
-msgstr "pickup: %{city}, %{distance}"
+msgstr "collection: %{city}, %{distance}"
 
 #: lib/tcg_cheap_web/visitor_location.ex:309
 #, elixir-autogen, elixir-format
@@ -512,12 +512,12 @@ msgstr "– cheapest"
 #: lib/tcg_cheap_web/live/product_live.ex:414
 #, elixir-autogen, elixir-format
 msgid "Cena sugerowana"
-msgstr "Suggested price"
+msgstr "RRP"
 
 #: lib/tcg_cheap_web/live/product_live.ex:183
 #, elixir-autogen, elixir-format
 msgid "Cena sugerowana (REBEL): %{price}"
-msgstr "Suggested price (REBEL): %{price}"
+msgstr "RRP (REBEL): %{price}"
 
 #: lib/tcg_cheap_web/live/product_live.ex:420
 #, elixir-autogen, elixir-format
@@ -819,7 +819,7 @@ msgstr "About the same as in the last %{days} days"
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:433
 #, elixir-autogen, elixir-format
 msgid "Na Cardmarket %{price} (bez wysyłki)."
-msgstr "On Cardmarket %{price} (without shipping)."
+msgstr "On Cardmarket %{price} (without delivery)."
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:203
 #, elixir-autogen, elixir-format
@@ -865,12 +865,12 @@ msgstr "Too few shops"
 #: lib/tcg_cheap_web/live/graded_cards_live.ex:184
 #, elixir-autogen, elixir-format
 msgid "Cena na Cardmarket (bez wysyłki)"
-msgstr "Cardmarket price (without shipping)"
+msgstr "Cardmarket price (without delivery)"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:182
 #, elixir-autogen, elixir-format
 msgid "na Cardmarket, bez wysyłki"
-msgstr "on Cardmarket, without shipping"
+msgstr "on Cardmarket, without delivery"
 
 #: lib/tcg_cheap_web/components/verdict_components.ex:344
 #, elixir-autogen, elixir-format
@@ -1150,7 +1150,7 @@ msgstr "deck card list"
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:395
 #, elixir-autogen, elixir-format
 msgid "Dobra cena: do %{price}, bo na Cardmarket z wysyłką wychodzi ok. %{cardmarket}."
-msgstr "Good price: up to %{price}, because Cardmarket with shipping comes to about %{cardmarket}."
+msgstr "Good price: up to %{price}, because Cardmarket with delivery comes to about %{cardmarket}."
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:388
 #, elixir-autogen, elixir-format
@@ -1160,7 +1160,7 @@ msgstr "Good price: up to %{price}, clearly below the usual price of the last %{
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:248
 #, elixir-autogen, elixir-format
 msgid "Dobra cena jest co najmniej 5% niższa od typowej, od zwykłej z ostatnich %{window} dni i od Cardmarket z wysyłką. Normalna – najwyżej 10% wyższa od typowej. Wyższa – drogo."
-msgstr "A good price is at least 5% below the typical one, the usual one from the last %{window} days and Cardmarket with shipping. Normal is at most 10% above typical. Higher is expensive."
+msgstr "A good price is at least 5% below the typical one, the usual one from the last %{window} days and Cardmarket with delivery. Normal is at most 10% above typical. Higher is expensive."
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:420
 #, elixir-autogen, elixir-format
@@ -1670,7 +1670,7 @@ msgstr "odds are unknown"
 #: lib/tcg_cheap_web/live/single_live.ex:158
 #, elixir-autogen, elixir-format
 msgid "trend Cardmarket %{trend} + wysyłka %{shipping} (%{source})"
-msgstr "Cardmarket trend %{trend} + shipping %{shipping} (%{source})"
+msgstr "Cardmarket trend %{trend} + delivery %{shipping} (%{source})"
 
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:261
 #, elixir-autogen, elixir-format
@@ -2784,7 +2784,7 @@ msgstr ", Europe's largest marketplace of its kind. The most expensive of them c
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:458
 #, elixir-autogen, elixir-format
 msgid "Część ludzi kupuje karty jak akcje – licząc, że za kilka lat sprzedadzą je drożej. Przy najrzadszych kartach to się czasem udaje, co widać po rekordach z początku tego artykułu: Pikachu Illustrator w niecałe pięć lat podrożał ponad trzykrotnie. Ale ceny potrafią też spaść – po dodruku, gdy moda przemija albo gdy na rynek trafi więcej egzemplarzy – a przy sprzedaży część pieniędzy zabierają prowizje i wysyłka. Dlatego tego nie polecamy: kupuj karty, które chcesz mieć, a nie takie, na których chcesz zarobić."
-msgstr "Some people buy cards like shares, hoping to sell them for more in a few years. With the rarest cards it sometimes works, as the records at the start of this article show: Pikachu Illustrator more than tripled in price in under five years. But prices can also fall – after a reprint, when a trend fades or when more copies reach the market – and when you sell, fees and shipping take part of the money. That is why we don't recommend it: buy cards you want to have, not ones you want to make money on."
+msgstr "Some people buy cards like shares, hoping to sell them for more in a few years. With the rarest cards it sometimes works, as the records at the start of this article show: Pikachu Illustrator more than tripled in price in under five years. But prices can also fall – after a reprint, when a trend fades or when more copies reach the market – and when you sell, fees and postage take part of the money. That is why we don't recommend it: buy cards you want to have, not ones you want to make money on."
 
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:1051
 #, elixir-autogen, elixir-format
@@ -2889,7 +2889,7 @@ msgstr "%{percent} of all"
 #: lib/tcg_cheap_web/live/card_value_live.ex:474
 #, elixir-autogen, elixir-format
 msgid "(cennik z listopada 2026). Do tego wysyłka w obie strony i miesiące czekania: na najtańszą ocenę CGC podaje około 150 dni roboczych."
-msgstr "(price list from November 2026). Add shipping both ways and months of waiting: for its cheapest grading CGC quotes about 150 working days."
+msgstr "(price list from November 2026). Add postage both ways and months of waiting: for its cheapest grading CGC quotes about 150 working days."
 
 #: lib/tcg_cheap_web/social_image/card_value.ex:66
 #, elixir-autogen, elixir-format
@@ -3074,7 +3074,7 @@ msgstr "When it pays off"
 #: lib/tcg_cheap_web/live/card_value_live.ex:522
 #, elixir-autogen, elixir-format
 msgid "Liczymy angielskie karty bez oceny, które co najmniej jeden polski sklep ma dziś na stanie. Każda karta liczy się raz, z ceną najtańszej oferty w polskim sklepie. Sklepy z zagranicy pomijamy, bo ich ceny zawierają wysyłkę."
-msgstr "We count ungraded English cards that at least one Polish shop has in stock today. Each card counts once, at its cheapest offer in a Polish shop. We leave out shops abroad, as their prices include shipping."
+msgstr "We count ungraded English cards that at least one Polish shop has in stock today. Each card counts once, at its cheapest offer in a Polish shop. We leave out shops abroad, as their prices include delivery."
 
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:600
 #, elixir-autogen, elixir-format
@@ -3441,7 +3441,7 @@ msgstr "Today's prices and contents are on the cream cards: from %{set}, and whe
 #: lib/tcg_cheap_web/live/booster_price_live.ex:307
 #, elixir-autogen, elixir-format
 msgid "Ceny to ceny na stanie w sklepach internetowych, bez dostawy; sklepy z zagranicy z wysyłką do Polski. Aktualizujemy je codziennie."
-msgstr "Prices are in-stock prices in online shops, without delivery; shops abroad with shipping to Poland. We update them every day."
+msgstr "Prices are in-stock prices in online shops, without delivery; shops abroad with delivery to Poland. We update them every day."
 
 #: lib/tcg_cheap_web/live/booster_price_live.ex:846
 #, elixir-autogen, elixir-format
@@ -4213,7 +4213,7 @@ msgstr "Verdict"
 #: lib/tcg_cheap_web/page_markdown.ex:56
 #, elixir-autogen, elixir-format
 msgid "Ocena nigdy nie opiera się na cenie sugerowanej producenta. Brakujące dane pokazujemy jako brakujące."
-msgstr "The verdict is never based on the manufacturer's suggested price. Missing data is shown as missing."
+msgstr "The verdict is never based on the manufacturer's RRP. Missing data is shown as missing."
 
 #: lib/tcg_cheap_web/page_markdown.ex:879
 #, elixir-autogen
@@ -4963,7 +4963,7 @@ msgstr "We got your report, but not the photo."
 #: lib/tcg_cheap_web/live/single_live.ex:140
 #, elixir-autogen, elixir-format
 msgid "Cena sklepu to cena karty bez dostawy, którą sklep podaje kupującym z tego kraju. Dostawę podajemy przy każdej ofercie, bo kupuje się zwykle wiele kart w jednej paczce. Porównujemy ją z ceną na Cardmarket bez wysyłki: dobra cena jest co najmniej 5% niższa, normalna – najwyżej 10% wyższa, wyższa – drogo."
-msgstr "A shop's price is the card's price without delivery, as the shop charges buyers from this country. We state the delivery with each offer, because people usually buy many cards in one parcel. We compare it with the Cardmarket price without shipping: a good price is at least 5% lower, normal at most 10% higher, higher is expensive."
+msgstr "A shop's price is the card's price without delivery, as the shop charges buyers from this country. We state the delivery with each offer, because people usually buy many cards in one parcel. We compare it with the Cardmarket price without delivery: a good price is at least 5% lower, normal at most 10% higher, higher is expensive."
 
 #: lib/tcg_cheap_web/components/set_components.ex:296
 #, elixir-autogen, elixir-format
