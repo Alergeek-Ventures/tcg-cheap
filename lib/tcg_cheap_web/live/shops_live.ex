@@ -285,7 +285,7 @@ defmodule TcgCheapWeb.ShopsLive do
           <tr>
             <th scope="col">{gettext("Sklep")}</th>
             <th :if={@abroad} scope="col">{gettext("Skąd")}</th>
-            <th scope="col">Sealed</th>
+            <th scope="col">{gettext("Sealed")}</th>
             <th scope="col">{gettext("Karty")}</th>
             <th scope="col">{gettext("Dostawa")}</th>
           </tr>

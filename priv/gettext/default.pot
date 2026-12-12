@@ -5509,3 +5509,8 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "trend na Cardmarket, bez dostawy · wersja: %{print} · wszystkie języki i stany kart"
 msgstr ""
+
+#: lib/tcg_cheap_web/live/shops_live.ex:288
+#, elixir-autogen, elixir-format
+msgid "Sealed"
+msgstr ""

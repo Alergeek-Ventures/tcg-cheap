@@ -169,7 +169,7 @@ msgstr "Ma egyetlen üzlet Svédországban sem tart semmit készleten."
 #: lib/tcg_cheap/countries/sweden.ex:266
 #, elixir-autogen, elixir-format
 msgid "Dziś żaden sklep w Szwecji nie ma sealed produktu na stanie."
-msgstr "Ma egyetlen üzlet Svédországban sem tart készleten sealed terméket."
+msgstr "Ma egyetlen üzlet Svédországban sem tart készleten bontatlan terméket."
 
 #: lib/tcg_cheap/countries/sweden.ex:262
 #, elixir-autogen, elixir-format

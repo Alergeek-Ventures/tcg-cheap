@@ -5099,7 +5099,7 @@ msgstr "Osobní odběr: %{city}."
 #: lib/tcg_cheap_web/shops_text.ex:38
 #, elixir-autogen, elixir-format
 msgid "Sealed produkty kupisz dziś w %{shops}."
-msgstr "Sealed produkty dnes koupíš v %{shops}."
+msgstr "Zapečetěné produkty dnes koupíš v %{shops}."
 
 #: lib/tcg_cheap_web/components/site_components.ex:281
 #: lib/tcg_cheap_web/seo/shops.ex:36
@@ -5193,27 +5193,27 @@ msgstr "Od nejlevnější"
 #: lib/tcg_cheap_web/shops_text.ex:138
 #, elixir-autogen, elixir-format
 msgid "Sealed: nie mamy świeżego sprawdzenia (ostatnie %{date})."
-msgstr "Sealed: nemáme čerstvou kontrolu (poslední %{date})."
+msgstr "Zapečetěné: nemáme čerstvou kontrolu (poslední %{date})."
 
 #: lib/tcg_cheap_web/shops_text.ex:135
 #, elixir-autogen, elixir-format
 msgid "Sealed: nie sprawdzaliśmy jeszcze tego sklepu."
-msgstr "Sealed: tento obchod jsme ještě nekontrolovali."
+msgstr "Zapečetěné: tento obchod jsme ještě nekontrolovali."
 
 #: lib/tcg_cheap_web/shops_text.ex:141
 #, elixir-autogen, elixir-format
 msgid "Sealed: sprawdzone %{date}, brak dopasowanych ofert."
-msgstr "Sealed: zkontrolováno %{date}, žádné spárované nabídky."
+msgstr "Zapečetěné: zkontrolováno %{date}, žádné spárované nabídky."
 
 #: lib/tcg_cheap_web/shops_text.ex:154
 #, elixir-autogen, elixir-format
 msgid "Sealed: sprawdzone %{date}, na stanie %{products}."
-msgstr "Sealed: zkontrolováno %{date}, skladem %{products}."
+msgstr "Zapečetěné: zkontrolováno %{date}, skladem %{products}."
 
 #: lib/tcg_cheap_web/shops_text.ex:145
 #, elixir-autogen, elixir-format
 msgid "Sealed: sprawdzone %{date}, oferty są, ale nic nie jest na stanie."
-msgstr "Sealed: zkontrolováno %{date}, nabídky jsou, ale nic není skladem."
+msgstr "Zapečetěné: zkontrolováno %{date}, nabídky jsou, ale nic není skladem."
 
 #: lib/tcg_cheap_web/live/shops_live.ex:144
 #, elixir-autogen, elixir-format
@@ -5342,7 +5342,7 @@ msgstr "Vychází %{date}; zatím ne v obchodech."
 #: lib/tcg_cheap_web/shops_text.ex:150
 #, elixir-autogen, elixir-format
 msgid "Sealed: na stanie %{products}."
-msgstr "Sealed: skladem %{products}."
+msgstr "Zapečetěné: skladem %{products}."
 
 #: lib/tcg_cheap_web/shops_text.ex:62
 #, elixir-autogen, elixir-format
@@ -5533,3 +5533,8 @@ msgstr "Trend Cardmarket, bez dopravy"
 #, elixir-autogen, elixir-format
 msgid "trend na Cardmarket, bez dostawy · wersja: %{print} · wszystkie języki i stany kart"
 msgstr "trend na Cardmarketu, bez dopravy · verze: %{print} · všechny jazyky a stavy karet"
+
+#: lib/tcg_cheap_web/live/shops_live.ex:288
+#, elixir-autogen, elixir-format
+msgid "Sealed"
+msgstr "Zapečetěné"

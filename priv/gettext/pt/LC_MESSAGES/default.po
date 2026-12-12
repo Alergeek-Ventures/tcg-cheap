@@ -5075,7 +5075,7 @@ msgstr "Recolha na loja: %{city}."
 #: lib/tcg_cheap_web/shops_text.ex:38
 #, elixir-autogen, elixir-format
 msgid "Sealed produkty kupisz dziś w %{shops}."
-msgstr "Hoje compras produtos sealed em %{shops}."
+msgstr "Hoje compras produtos selados em %{shops}."
 
 #: lib/tcg_cheap_web/components/site_components.ex:281
 #: lib/tcg_cheap_web/seo/shops.ex:36
@@ -5169,27 +5169,27 @@ msgstr "Mais baratas primeiro"
 #: lib/tcg_cheap_web/shops_text.ex:138
 #, elixir-autogen, elixir-format
 msgid "Sealed: nie mamy świeżego sprawdzenia (ostatnie %{date})."
-msgstr "Sealed: sem verificação recente (última %{date})."
+msgstr "Selada: sem verificação recente (última %{date})."
 
 #: lib/tcg_cheap_web/shops_text.ex:135
 #, elixir-autogen, elixir-format
 msgid "Sealed: nie sprawdzaliśmy jeszcze tego sklepu."
-msgstr "Sealed: ainda não verificámos esta loja."
+msgstr "Selada: ainda não verificámos esta loja."
 
 #: lib/tcg_cheap_web/shops_text.ex:141
 #, elixir-autogen, elixir-format
 msgid "Sealed: sprawdzone %{date}, brak dopasowanych ofert."
-msgstr "Sealed: verificada %{date}, sem ofertas associadas."
+msgstr "Selada: verificada %{date}, sem ofertas associadas."
 
 #: lib/tcg_cheap_web/shops_text.ex:154
 #, elixir-autogen, elixir-format
 msgid "Sealed: sprawdzone %{date}, na stanie %{products}."
-msgstr "Sealed: verificada %{date}, %{products} em stock."
+msgstr "Selada: verificada %{date}, %{products} em stock."
 
 #: lib/tcg_cheap_web/shops_text.ex:145
 #, elixir-autogen, elixir-format
 msgid "Sealed: sprawdzone %{date}, oferty są, ale nic nie jest na stanie."
-msgstr "Sealed: verificada %{date}, há ofertas, mas nada está em stock."
+msgstr "Selada: verificada %{date}, há ofertas, mas nada está em stock."
 
 #: lib/tcg_cheap_web/live/shops_live.ex:144
 #, elixir-autogen, elixir-format
@@ -5318,7 +5318,7 @@ msgstr "Lançamento em %{date}; ainda não nas lojas."
 #: lib/tcg_cheap_web/shops_text.ex:150
 #, elixir-autogen, elixir-format
 msgid "Sealed: na stanie %{products}."
-msgstr "Sealed: %{products} em stock."
+msgstr "Selada: %{products} em stock."
 
 #: lib/tcg_cheap_web/shops_text.ex:62
 #, elixir-autogen, elixir-format
@@ -5508,3 +5508,8 @@ msgstr "Tendência do Cardmarket, sem portes"
 #, elixir-autogen, elixir-format
 msgid "trend na Cardmarket, bez dostawy · wersja: %{print} · wszystkie języki i stany kart"
 msgstr "tendência no Cardmarket, sem portes · versão: %{print} · todas as línguas e estados"
+
+#: lib/tcg_cheap_web/live/shops_live.ex:288
+#, elixir-autogen, elixir-format
+msgid "Sealed"
+msgstr "Selados"
