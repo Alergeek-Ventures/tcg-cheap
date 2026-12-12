@@ -161,11 +161,13 @@ defmodule TcgCheap.Sealed.Shops.Croatia do
 
   @doc """
   Deliveries to Croatia of shops abroad, by shop key: the cheapest rate each
-  shop's own anonymous cart quoted for one sealed product to Zagreb on
-  2026-11-14, VAT included. Bescards quoted in złoty.
+  shop publishes for one sealed product to Croatia, VAT included, either a
+  quote of its own anonymous cart for Zagreb or a rate from the delivery table
+  its page publishes, as each entry's comment names its source and date.
+  Bescards quoted in złoty.
   Shops whose carts offer no delivery to Croatia (TCGbolt, CobraCard, Geek
-  Empire, Holo Zone, Myth Games) or quote no price (Bangerpack, Card
-  Empire, RJ Mods) are not here.
+  Empire, Holo Zone, Myth Games), or whose price for it is unknown (Card
+  Empire, RJ Mods), are not here.
   """
   def deliveries do
     %{
@@ -301,6 +303,41 @@ defmodule TcgCheap.Sealed.Shops.Croatia do
         shipping_from: Decimal.new("5.90"),
         free_shipping_from: Decimal.new("100"),
         currency: "GBP"
+      },
+      # https://bangerpack.com/sidor/terms-and-conditions (2026-12-12): the
+      # shipping conditions its product pages' JSON-LD carries, by destination
+      # and weight, as its shop in Helsingborg sells in euros. Croatia: €12.49
+      # up to 0.5 kg, €13.49 up to 2.7 kg, the row a 1 kg parcel falls in, and
+      # €14.49 up to 4.7 kg; none comes with free delivery.
+      "bangerpack" => %{
+        shipping_from: Decimal.new("13.49"),
+        free_shipping_from: nil,
+        currency: "EUR"
+      },
+      # https://www.empik.com/pomoc/cennik-dostaw (2026-12-12): its table for
+      # destinations outside Poland, "Przesyłka kurierska Kraj docelowy:
+      # kontynentalne kraje UE … 65,00 zł 0,00 zł" – the first figure for the
+      # first product, the second for each next; no free delivery is named.
+      "empik" => %{
+        shipping_from: Decimal.new("65"),
+        free_shipping_from: nil,
+        currency: "PLN"
+      },
+      # https://www.fyft.cz/cena-evropskeho-doruceni/ (2026-12-12): GLS courier
+      # to an address, prices include VAT, by destination and weight; the
+      # "do 5 kg" column, "Chorvatsko 8,90 € …", the row a 1 kg parcel falls
+      # in. It names no free delivery for Croatia.
+      "fyft" => %{
+        shipping_from: Decimal.new("8.90"),
+        free_shipping_from: nil,
+        currency: "EUR"
+      },
+      # https://www.tcgpark.com/delivery-information (2026-12-12): a flat rate
+      # per country, taxes included; "Croatia 1-3 2.38 € 99€", free from 99 €.
+      "tcgpark" => %{
+        shipping_from: Decimal.new("2.38"),
+        free_shipping_from: Decimal.new("99"),
+        currency: "EUR"
       }
     }
   end
