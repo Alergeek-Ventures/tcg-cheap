@@ -79,8 +79,17 @@ defmodule TcgCheap.Sealed.ShopFeed.MagicMadhouse do
   # The shop answers a category with no products with the category's own
   # shell, whose breadcrumbs name the path asked for. Anything else is not a
   # legitimate empty listing.
-  defp empty_category(%{category_path: path}, path), do: {:ok, []}
+  defp empty_category(%{category_path: page_path}, path) when is_binary(page_path) do
+    if comparable_path(page_path) == comparable_path(path),
+      do: {:ok, []},
+      else: {:error, :empty_listing}
+  end
+
   defp empty_category(_page, _path), do: {:error, :empty_listing}
+
+  # A breadcrumb may add a trailing slash or differ in case for the same
+  # category; a byte comparison would fail the shop's whole fetch every night.
+  defp comparable_path(path), do: path |> String.trim_trailing("/") |> String.downcase()
 
   defp page(shop, path, number, req_options) do
     with {:ok, response} <-
