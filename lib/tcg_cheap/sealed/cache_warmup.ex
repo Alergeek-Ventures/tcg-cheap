@@ -18,6 +18,7 @@ defmodule TcgCheap.Sealed.CacheWarmup do
   use Task, restart: :temporary
 
   alias TcgCheap.Cards
+  alias TcgCheap.Countries
 
   alias TcgCheap.Sealed.{
     BoosterGuide,
@@ -157,7 +158,15 @@ defmodule TcgCheap.Sealed.CacheWarmup do
           ShopDirectory.available?(market),
           do: [fn -> ShopDirectory.directory(market) end, fn -> SetStock.stock(market) end]
 
-    shared ++ banners ++ stock ++ List.flatten(guides)
+    # Every region with a graded cards page links to it from its footer, and
+    # that link asks whether the market has a slab.
+    graded =
+      for region <- Countries.regions(),
+          region.pages[:graded_cards],
+          {:ok, market} <- [Market.fetch(region.code)],
+          do: fn -> Cards.Graded.graded(market) end
+
+    shared ++ banners ++ stock ++ List.flatten(guides) ++ graded
   end
 
   defp read(fun) do

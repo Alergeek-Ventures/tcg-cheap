@@ -5507,3 +5507,8 @@ msgstr "Cardmarket-trend, szállítási díj nélkül · változat: %{print} · 
 #, elixir-autogen, elixir-format
 msgid "Sealed"
 msgstr "Bontatlan"
+
+#: lib/tcg_cheap_web/components/site_components.ex:286
+#, elixir-autogen, elixir-format
+msgid "Gradowane karty"
+msgstr "Gradelt kártyák"

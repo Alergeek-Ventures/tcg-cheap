@@ -5515,3 +5515,8 @@ msgstr "Cardmarket-trend, utan frakt · version: %{print} · alla språk och ski
 #, elixir-autogen, elixir-format
 msgid "Sealed"
 msgstr "Förseglade"
+
+#: lib/tcg_cheap_web/components/site_components.ex:286
+#, elixir-autogen, elixir-format
+msgid "Gradowane karty"
+msgstr "Graderade kort"

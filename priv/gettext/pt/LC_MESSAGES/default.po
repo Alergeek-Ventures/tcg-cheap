@@ -5513,3 +5513,8 @@ msgstr "tendência no Cardmarket, sem portes · versão: %{print} · todas as l�
 #, elixir-autogen, elixir-format
 msgid "Sealed"
 msgstr "Selados"
+
+#: lib/tcg_cheap_web/components/site_components.ex:286
+#, elixir-autogen, elixir-format
+msgid "Gradowane karty"
+msgstr "Cartas graduadas"

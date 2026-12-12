@@ -5,6 +5,7 @@ defmodule TcgCheapWeb.SiteComponents do
 
   use Gettext, backend: TcgCheapWeb.Gettext
 
+  alias TcgCheap.Cards.Graded
   alias TcgCheap.Sealed.ShopDirectory
   alias TcgCheapWeb.{Article, Format, Languages, Paths, Region, SEO}
 
@@ -259,9 +260,21 @@ defmodule TcgCheapWeb.SiteComponents do
   leads to them, then who built it.
   """
   def site_footer(assigns) do
-    # A region without a shop has no shops page to link to.
-    shops? = ShopDirectory.available?(Region.current().market)
-    assigns = assign(assigns, guides: footer_guides(), shops?: shops?)
+    region = Region.current()
+    # A region without a shop has no shops page to link to, and one whose shops
+    # offer no slab has no graded page to open. The path is the cheap check and
+    # comes first: reading the ranking is a database read on the first request.
+    shops? = ShopDirectory.available?(region.market)
+    graded_path = Paths.page_path(region, :graded_cards)
+    graded? = graded_path && Graded.any?(region.market)
+
+    assigns =
+      assign(assigns,
+        guides: footer_guides(),
+        shops?: shops?,
+        graded?: graded?,
+        graded_path: graded_path
+      )
 
     ~H"""
     <footer id="site-footer" class="site-footer">
@@ -282,6 +295,9 @@ defmodule TcgCheapWeb.SiteComponents do
             </li>
             <li><.link navigate={Paths.products()}>{gettext("Ceny produktów")}</.link></li>
             <li><.link navigate={Paths.cards()}>{gettext("Ceny kart")}</.link></li>
+            <li :if={@graded?}>
+              <.link navigate={@graded_path}>{gettext("Gradowane karty")}</.link>
+            </li>
             <%!-- The articles and the bot page are Polish only. --%>
             <li :for={guide <- @guides}>
               <.link navigate={guide.path} lang={guide.lang}>{guide.title}</.link>
