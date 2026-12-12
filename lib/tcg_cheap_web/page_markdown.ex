@@ -395,19 +395,48 @@ defmodule TcgCheapWeb.PageMarkdown do
   defp abroad_list(shops), do: list(Enum.map(shops, &shop_line(&1, true)))
 
   defp shop_line(shop, origin?) do
-    facts =
+    # The badge and the origin sit in their own table columns in the HTML, and
+    # the facts are separate cells; flattened into one line the columns keep a
+    # separator and every fact becomes a sentence.
+    badge =
       [
         origin? && shop[:country] && ShopsText.origin(shop),
-        ShopsText.label(shop),
+        ShopsText.label(shop)
+      ]
+      |> Enum.filter(&is_binary/1)
+      |> Enum.join(" · ")
+      |> uppercase_first()
+
+    facts =
+      [
         ShopsText.stock(shop),
         shop[:singles?] && ShopsText.singles(shop),
         ShopsText.delivery(shop),
         shop[:pickup_city] && ShopsText.pickup(shop)
       ]
       |> Enum.filter(&is_binary/1)
-      |> Enum.join(" ")
+      |> sentences()
 
-    "#{link(shop.name, shop.url)} – #{facts}"
+    "#{link(shop.name, shop.url)} – #{Enum.join(Enum.reject([badge, facts], &(&1 == "")), " · ")}"
+  end
+
+  # A fact reads as a sentence wherever it stands, though the HTML shows it
+  # beside others as a cell: a capital at its start and one full stop at its
+  # end, so a row never runs "£20.00 Collect in store" together.
+  defp sentences(facts) do
+    facts
+    |> Enum.map_join(" ", fn fact ->
+      fact = String.trim(fact)
+      fact = if String.ends_with?(fact, [".", "!", "?"]), do: fact, else: fact <> "."
+      uppercase_first(fact)
+    end)
+  end
+
+  defp uppercase_first(text) do
+    case String.next_grapheme(text) do
+      {first, rest} -> String.upcase(first) <> rest
+      nil -> text
+    end
   end
 
   defp sets_table([]), do: nil
