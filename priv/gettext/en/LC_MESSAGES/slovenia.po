@@ -164,7 +164,7 @@ msgstr "Not in shops delivering to Slovenia"
 #: lib/tcg_cheap/countries/slovenia.ex:137
 #, elixir-autogen, elixir-format
 msgid "Porównujemy najtańszą ofertę z ceną na Cardmarket z wysyłką: według niej sklepy wyceniają karty. Dobra cena jest co najmniej 5% niższa od niej i od samej ceny na Cardmarket bez wysyłki, normalna – najwyżej 10% wyższa od ceny z wysyłką, wyższa – drogo. Ceny słoweńskich sklepów są bez dostawy, zagranicznych – z wysyłką do Słowenii."
-msgstr "We compare the cheapest offer with the Cardmarket price including shipping: shops price cards by it. A good price is at least 5% below it and below the Cardmarket price without shipping, normal at most 10% above the price with shipping, higher is expensive. Slovenian shops' prices exclude delivery; prices of shops abroad include delivery to Slovenia."
+msgstr "We compare the cheapest offer with the Cardmarket price including delivery: shops price cards by it. A good price is at least 5% below it and below the Cardmarket price without delivery, normal at most 10% above the price with delivery, higher is expensive. Slovenian shops' prices exclude delivery; prices of shops abroad include delivery to Slovenia."
 
 #: lib/tcg_cheap/countries/slovenia.ex:262
 #, elixir-autogen, elixir-format
