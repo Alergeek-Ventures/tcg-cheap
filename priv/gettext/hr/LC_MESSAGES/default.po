@@ -5538,3 +5538,8 @@ msgstr "trend na Cardmarketu, bez dostave · inačica: %{print} · svi jezici i 
 #, elixir-autogen, elixir-format
 msgid "Sealed"
 msgstr "Sealed"
+
+#: lib/tcg_cheap_web/components/site_components.ex:286
+#, elixir-autogen, elixir-format
+msgid "Gradowane karty"
+msgstr "Ocijenjene karte"
