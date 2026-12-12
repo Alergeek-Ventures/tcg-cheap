@@ -74,7 +74,7 @@ msgstr "Nema u trgovinama koje dostavljaju u Veliku Britaniju"
 #: lib/tcg_cheap/countries/united_kingdom.ex:205
 #, elixir-autogen, elixir-format
 msgid "Cena sklepu z zagranicy to ta, którą sklep podaje kupującym z Wielkiej Brytanii. Ceny w innej walucie niż funt przeliczamy po dziennych kursach NBP. Paczka spoza Wielkiej Brytanii może dojść z cłem, VAT-em i opłatą przewoźnika. Strona sklepu może być w innym języku."
-msgstr "Cijena trgovine iz inozemstva ona je koju trgovina navodi kupcima iz Velike Britanije. Cijene u valuti koja nije funta preračunavamo po dnevnom tečaju Poljske narodne banke (NBP). Paket iz inozemstva može doći s carinom, PDV-om i naknadom prijevoznika. Stranica trgovine može biti na drugom jeziku."
+msgstr "Cijena trgovine iz inozemstva je ona koju trgovina navodi kupcima iz Velike Britanije. Cijene u valuti koja nije funta preračunavamo po dnevnom tečaju Poljske narodne banke (NBP). Paket iz inozemstva može doći s carinom, PDV-om i naknadom prijevoznika. Stranica trgovine može biti na drugom jeziku."
 
 #: lib/tcg_cheap/countries/united_kingdom.ex:87
 #, elixir-autogen, elixir-format
@@ -99,7 +99,7 @@ msgstr "Cijene trgovina iz inozemstva uključuju dostavu u Veliku Britaniju."
 #: lib/tcg_cheap/countries/united_kingdom.ex:219
 #, elixir-autogen, elixir-format
 msgid "Dobra cena to najwyżej 95% typowej, normalna najwyżej 110%, powyżej jest drogo. Dobra cena musi też być najwyżej 95% zwykłej ceny produktu z ostatnich %{window} dni i trendu Cardmarket w funtach z przesyłką z Niemiec, gdy są znane."
-msgstr "Dobra cijena je barem 5 % niža od tipične, od one koja je u zadnjih %{window} dana obično najjeftinija te od Cardmarket trenda u funtama s dostavom iz Njemačke, ako su ti podaci poznati. Uobičajena cijena je najviše 10 % viša od tipične. Sve više od toga je skupo."
+msgstr "Dobra cijena je barem 5 % niža od tipične, od uobičajene cijene proizvoda u zadnjih %{window} dana te od Cardmarket trenda u funtama s dostavom iz Njemačke, ako su ti podaci poznati. Normalna cijena je najviše 10 % viša od tipične. Sve više od toga je skupo."
 
 #: lib/tcg_cheap/countries/united_kingdom.ex:95
 #, elixir-autogen, elixir-format
