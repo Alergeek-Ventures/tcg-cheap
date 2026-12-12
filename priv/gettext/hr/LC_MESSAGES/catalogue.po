@@ -500,6 +500,10 @@ msgid "karta z ilustracją z puszki (Magikarp)"
 msgstr "ilustracijska karta iz tina (Magikarp)"
 
 #. contents item
+msgid "karta z ilustracją z puszki Maushold"
+msgstr "ilustracijska karta iz tina Maushold"
+
+#. contents item
 msgid "karta z ilustracją z puszki (Meganium i samica Meowstic)"
 msgstr "ilustracijska karta iz tina (Meganium i Meowstic (ženka))"
 
@@ -1574,6 +1578,10 @@ msgstr "nasumična (1 od 4: Cinderace, Inteleon, Cresselia, Passimian – SWSH 1
 #. promo card
 msgid "losowa (1 z 4: Delphox, Ampharos, Crobat, Goodra – MEP 074–077)"
 msgstr "nasumična (1 od 4: Delphox, Ampharos, Crobat, Goodra – MEP 074–077)"
+
+#. promo card
+msgid "losowa (1 z 4: Finneon, Gengar, Comfey, Machamp – SWSH 240–243)"
+msgstr "nasumična (1 od 4: Finneon, Gengar, Comfey, Machamp – SWSH 240–243)"
 
 #. promo card
 msgid "losowa (1 z 4: Hisuian Basculegion, Wyrdeer, Hisuian Samurott, Magnezone – SWSH205–208)"

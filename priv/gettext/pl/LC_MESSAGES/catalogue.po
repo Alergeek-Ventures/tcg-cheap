@@ -500,6 +500,10 @@ msgid "karta z ilustracją z puszki (Magikarp)"
 msgstr ""
 
 #. contents item
+msgid "karta z ilustracją z puszki Maushold"
+msgstr ""
+
+#. contents item
 msgid "karta z ilustracją z puszki (Meganium i samica Meowstic)"
 msgstr ""
 
@@ -1573,6 +1577,10 @@ msgstr ""
 
 #. promo card
 msgid "losowa (1 z 4: Delphox, Ampharos, Crobat, Goodra – MEP 074–077)"
+msgstr ""
+
+#. promo card
+msgid "losowa (1 z 4: Finneon, Gengar, Comfey, Machamp – SWSH 240–243)"
 msgstr ""
 
 #. promo card
