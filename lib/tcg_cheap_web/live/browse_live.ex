@@ -571,11 +571,6 @@ defmodule TcgCheapWeb.BrowseLive do
   defp order_default?(%{mode: :cards, sort: :desc, query: ""}), do: true
   defp order_default?(_filters), do: false
 
-  defp order_chosen(%{sort: :asc}), do: 1
-  defp order_chosen(%{sort: :desc, mode: :products}), do: 1
-  defp order_chosen(%{sort: :desc, query: query}) when query != "", do: 1
-  defp order_chosen(_filters), do: 0
-
   attr :id, :string, required: true
   attr :label, :string, required: true
   attr :chosen, :integer, default: 0
@@ -624,9 +619,6 @@ defmodule TcgCheapWeb.BrowseLive do
         <.fluent_icon name={:sort} class="guide-order-icon" />
         {order_choice(@filters)}
         <.fluent_icon name={:chevron_down} class="guide-pop-chevron" />
-        <span :if={order_chosen(@filters) > 0} class="guide-chosen">
-          1<span class="sr-only">{gettext(" filtr")}</span>
-        </span>
       </summary>
       <div class="guide-panel guide-filter">
         <nav id="guide-order" aria-labelledby="guide-order-title">
