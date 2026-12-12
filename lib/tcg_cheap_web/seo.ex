@@ -152,6 +152,10 @@ defmodule TcgCheapWeb.SEO do
   @spec all_products_crumb() :: {String.t(), String.t()}
   def all_products_crumb, do: {gettext("Wszystkie produkty"), Paths.url(Paths.products())}
 
+  @doc "The trail's top: the region's home page."
+  @spec home_crumb() :: {String.t(), String.t()}
+  def home_crumb, do: {gettext("Strona główna"), Paths.url(Paths.page(:home))}
+
   @doc "The breadcrumb for the card list."
   @spec cards_crumb() :: {String.t(), String.t()}
   def cards_crumb, do: {gettext("Karty"), Paths.url(Paths.cards())}

@@ -1255,6 +1255,58 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
 .guide-world .expensive-shop-price strong { font-family: "Barlow Condensed", sans-serif; font-size: 1.625rem; line-height: 1; white-space: nowrap; }
 .guide-world .expensive-shop-price span { color: var(--muted); }
 .guide-world .expensive-shop-row:active { background: var(--bench-light); }
+/* The shops page: one row a shop or a set, on the same paper as a product row.
+   The table keeps its columns and scrolls sideways in its own box where the
+   reading column is narrower than they are. */
+.guide-world .shops-table { background: var(--paper); border-collapse: collapse; inline-size: 100%; min-inline-size: 34rem; }
+.guide-world .shops-table :is(th, td) { border-block-end: 1px solid var(--rule); padding: .55rem .75rem; text-align: start; vertical-align: top; }
+.guide-world .shops-table thead th { color: var(--muted); font-size: .75rem; font-weight: 700; }
+.guide-world .shops-table tbody th { font-weight: 400; }
+/* Where a shop table is wider than the reading column, the fade at the edge
+   says the rest scrolls: the name column stays, the other columns wait behind
+   it. The sets table becomes a block on a phone, so it has no such box. */
+@media (max-width: 33.99rem) {
+  .guide-world .article-table.shops-scroll { mask-image: linear-gradient(to right, #000 calc(100% - 2rem), rgb(0 0 0 / 30%)); }
+}
+/* Where the table is wider than its box, the shop's name stays in view while
+   the row scrolls sideways. */
+@media (max-width: 40rem) {
+  .guide-world .shops-table :is(thead th, tbody th):first-child { background: var(--paper); inset-inline-start: 0; position: sticky; z-index: 1; }
+  .guide-world .shops-table tbody tr > th:first-child { box-shadow: 1px 0 0 var(--rule); }
+}
+.guide-world .shops-name { align-items: center; color: inherit; display: inline-flex; font-family: "Barlow Condensed", sans-serif; font-size: 1.25rem; font-weight: 700; line-height: 1.1; min-block-size: 3rem; text-decoration: none; }
+.guide-world .shops-name:hover { text-decoration: underline; text-underline-offset: .2rem; }
+.guide-world .shops-tag { border: 1px dotted currentColor; color: var(--muted); display: inline-block; font: 700 .75rem/1 "Barlow Condensed", sans-serif; margin-inline-start: .4rem; padding: .2rem .35rem; }
+.guide-world .shops-meta { color: var(--muted); display: block; font-size: .8125rem; margin: .15rem 0 0; overflow-wrap: anywhere; }
+.guide-world .shops-note { color: var(--muted); font-size: .875rem; margin: 0; text-align: start; text-wrap: pretty; }
+/* A set's booster at one basis: the price, the pre-order badge and the shop, the shop under them. */
+.guide-world .set-offer { align-items: baseline; display: flex; flex-wrap: wrap; gap: .1rem .4rem; }
+.guide-world .set-offer strong { font: 700 1.35rem/1.1 "Barlow Condensed", sans-serif; white-space: nowrap; }
+.guide-world .set-offer .shops-meta { flex-basis: 100%; margin: 0; }
+.guide-world .set-preorder-label { border: 1px dotted currentColor; color: var(--muted); display: inline-block; font: 700 .75rem/1 "Barlow Condensed", sans-serif; padding: .2rem .35rem; }
+.guide-world .set-none { color: var(--muted); font-size: .875rem; }
+/* The rest of the shops wait behind one summary line, itself a tap target. */
+.guide-world .shops-more { min-inline-size: 0; }
+.guide-world .shops-more > summary { align-items: center; background: var(--paper); border: 1px solid var(--rule); display: flex; gap: .5rem; justify-content: space-between; min-block-size: 3rem; padding-inline: .75rem; }
+.guide-world .shops-more > summary { cursor: pointer; list-style: none; }
+.guide-world .shops-more > summary::-webkit-details-marker { display: none; }
+.guide-world .shops-more > summary:focus-visible { outline: 3px solid var(--orange); outline-offset: -3px; }
+.guide-world .shops-more .guide-pop-chevron { block-size: 1rem; flex: none; inline-size: 1rem; transition: rotate .15s ease-out; }
+.guide-world .shops-more[open] .guide-pop-chevron { rotate: .5turn; }
+/* The shops with nothing in stock are grouped by why: each group says how many
+   shops it holds and shows its own table. */
+.guide-world .shops-rest-group + .shops-rest-group { margin-block-start: 1.25rem; }
+.guide-world .shops-rest-group h3 { color: var(--muted); font: 700 .9375rem/1.2 "Barlow Condensed", sans-serif; margin: .75rem 0 .35rem; }
+/* A phone reads a set as a block: its name, then each basis under its own
+   label, instead of three columns squeezed into 22rem. */
+@media (max-width: 40rem) {
+  .guide-world .sets-table { min-inline-size: 0; }
+  .guide-world .sets-table thead { block-size: 1px; clip-path: inset(50%); inline-size: 1px; overflow: hidden; position: absolute; white-space: nowrap; }
+  .guide-world .sets-table :is(th, td) { border: 0; padding: 0; }
+  .guide-world .sets-table tbody tr { border-block-end: 1px solid var(--rule); display: grid; gap: .5rem; padding-block: .85rem; }
+  .guide-world .sets-table tbody th { display: grid; gap: .1rem; }
+  .guide-world .sets-table tbody td::before { color: var(--muted); content: attr(data-label); display: block; font-size: .75rem; line-height: 1.25; margin-block-end: .2rem; }
+}
 @media (hover: hover) and (pointer: fine) { .guide-world .expensive-shop-row:hover { background: var(--bench-light); } .guide-world .expensive-shop-row:hover .expensive-shop-name { text-decoration: underline; } }
 @media (max-width: 40rem) { .guide-world .expensive-shop-list { grid-template-columns: 3rem auto minmax(0, 1fr); } .guide-world .expensive-shop-row { row-gap: .5rem; } .guide-world .expensive-shop-row img { grid-column: 1; grid-row: span 2; inline-size: 3rem; } .guide-world .expensive-shop-copy { grid-column: 2 / -1; } .guide-world .expensive-shop-deal .verdict-badge { grid-column: 2; grid-row: 2; } .guide-world .expensive-shop-price { grid-column: 3; grid-row: 2; justify-items: start; text-align: start; } }
 

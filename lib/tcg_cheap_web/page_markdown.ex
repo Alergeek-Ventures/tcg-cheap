@@ -10,7 +10,7 @@ defmodule TcgCheapWeb.PageMarkdown do
   use Gettext, backend: TcgCheapWeb.Gettext
 
   alias TcgCheap.Cards
-  alias TcgCheap.Sealed.{Editions, Kinds, Market, PriceGuide, RetailDeal}
+  alias TcgCheap.Sealed.{Catalogue, Editions, Kinds, Market, PriceGuide, RetailDeal}
 
   alias TcgCheapWeb.{
     CardRecords,
@@ -21,6 +21,7 @@ defmodule TcgCheapWeb.PageMarkdown do
     Region,
     RegionText,
     SEO,
+    ShopsText,
     VerdictComponents
   }
 
@@ -329,6 +330,77 @@ defmodule TcgCheapWeb.PageMarkdown do
     ])
   end
 
+  @doc """
+  The shops page: its basis, the sets, then the shops at home and those
+  abroad that deliver there, with what each has in stock and charges for
+  delivery.
+  """
+  def shops(seo, page) do
+    page(seo, nil, [
+      ShopsText.basis(),
+      section(gettext("Sety w sklepach"), [
+        ShopsText.set_stock_note(),
+        sets_stock_list(page.sets)
+      ]),
+      section(RegionText.shops_domestic_title(), shops_list(page.shops)),
+      section(RegionText.shops_abroad_title(), abroad_list(page.abroad))
+    ])
+  end
+
+  defp sets_stock_list(sets) do
+    list(
+      Enum.map(sets, fn set ->
+        link(set.name, Paths.url(Paths.expansion(Catalogue.slug(set.name, set.id)))) <>
+          " – " <> set_stock(set)
+      end)
+    )
+  end
+
+  defp set_stock(set) do
+    [set_offer(set.domestic, false), set_offer(set.abroad, true), set_nothing(set)]
+    |> Enum.filter(&is_binary/1)
+    |> Enum.join(" ")
+  end
+
+  defp set_offer(nil, _abroad), do: nil
+
+  defp set_offer(offer, abroad) do
+    parts =
+      [Format.price(offer.price), offer.shop_name] ++
+        if(abroad, do: List.wrap(ShopsText.origin(offer)), else: [])
+
+    text = Enum.join(parts, ", ")
+
+    if offer.preorder?,
+      do: ShopsText.preorder_label() <> ": " <> text <> ".",
+      else: text <> "."
+  end
+
+  defp set_nothing(set) do
+    if(set.domestic || set.abroad, do: nil, else: ShopsText.set_no_offer(set))
+  end
+
+  defp shops_list([]), do: RegionText.shops_no_shops()
+
+  defp shops_list(shops), do: list(Enum.map(shops, &shop_line(&1, false)))
+  defp abroad_list(shops), do: list(Enum.map(shops, &shop_line(&1, true)))
+
+  defp shop_line(shop, origin?) do
+    facts =
+      [
+        origin? && shop[:country] && ShopsText.origin(shop),
+        ShopsText.label(shop),
+        ShopsText.stock(shop),
+        shop[:singles?] && ShopsText.singles(shop),
+        ShopsText.delivery(shop),
+        shop[:pickup_city] && ShopsText.pickup(shop)
+      ]
+      |> Enum.filter(&is_binary/1)
+      |> Enum.join(" ")
+
+    "#{link(shop.name, shop.url)} – #{facts}"
+  end
+
   defp sets_table([]), do: nil
 
   defp sets_table(sets) do
@@ -620,18 +692,29 @@ defmodule TcgCheapWeb.PageMarkdown do
     """
   end
 
-  @doc "A page's Markdown: its title, its answer, its URL and date, then its sections."
+  @doc """
+  A page's Markdown: its title, its answer, its URL and, where the page has
+  one day behind its figures, that date, then its sections.
+  """
   def page(seo, today, sections) do
     [
       "# #{seo.title}",
       "> #{seo.description}",
-      gettext("Strona: %{url}", url: seo.canonical) <>
-        "\n" <> gettext("Stan na: %{date}", date: Date.to_iso8601(today))
+      source(seo, today)
       | Enum.filter(sections, &is_binary/1)
     ]
     |> Enum.join("\n\n")
     |> Kernel.<>("\n")
   end
+
+  # The shops page has no single day: its counts are each shop's own last read
+  # and its delivery terms are hand-kept, so it prints the URL alone.
+  defp source(seo, nil), do: gettext("Strona: %{url}", url: seo.canonical)
+
+  defp source(seo, today),
+    do:
+      gettext("Strona: %{url}", url: seo.canonical) <>
+        "\n" <> gettext("Stan na: %{date}", date: Date.to_iso8601(today))
 
   @doc "A section: its title over its paragraphs, lists and tables."
   def section(title, body),

@@ -118,6 +118,46 @@ defmodule TcgCheapWeb.RegionText do
               few_shops: String.t()
             }
 
+  @doc ~S(The shops page's title: "Sklepy i dostawa w Polsce".)
+  @callback shops_title() :: String.t()
+
+  @doc ~S(The shops page's search title: "Sklepy z Pokémon TCG i ceny dostawy w Polsce".)
+  @callback shops_seo_title() :: String.t()
+
+  @doc ~S(The heading over the region's shops: "Sklepy w Polsce".)
+  @callback shops_domestic_title() :: String.t()
+
+  @doc ~S|The first column of the sets table: "W sklepie w Polsce (cena bez dostawy, sklep)".|
+  @callback shops_domestic_column() :: String.t()
+
+  @doc ~S(The same column on a phone, where it repeats above every price: "W Polsce".)
+  @callback shops_domestic_short() :: String.t()
+
+  @doc ~S(The heading over the shops abroad: "Sklepy z zagranicy z dostawą do Polski".)
+  @callback shops_abroad_title() :: String.t()
+
+  @doc """
+  Under the shops abroad's table: its counts are the shop's own products, not
+  all of them deliverable there ("… nie wszystkie muszą być dostępne z
+  dostawą do Polski").
+  """
+  @callback shops_abroad_note() :: String.t()
+
+  @doc "The same heading with how many shops abroad deliver there."
+  @callback shops_abroad_count(count :: String.t()) :: String.t()
+
+  @doc "The lead's first sentence where the guide knows no shop in the country."
+  @callback shops_no_shops() :: String.t()
+
+  @doc "The lead's first sentence where no shop in the country has a sealed product in stock."
+  @callback shops_no_stock() :: String.t()
+
+  @doc "The lead's second sentence where no shop abroad delivers to the country."
+  @callback shops_no_abroad() :: String.t()
+
+  @doc "Said over an empty stock table where no shop in the country has anything in stock."
+  @callback shops_none_in_stock() :: String.t()
+
   @optional_callbacks card_unavailable_delivering: 0
 
   defp country, do: Region.current().country
@@ -184,4 +224,17 @@ defmodule TcgCheapWeb.RegionText do
   def foreign_shops_note, do: country().foreign_shops_note()
   def shop_prices_note(shipping), do: country().shop_prices_note(shipping)
   def markdown_method(window), do: country().markdown_method(window)
+
+  def shops_title, do: country().shops_title()
+  def shops_seo_title, do: country().shops_seo_title()
+  def shops_domestic_title, do: country().shops_domestic_title()
+  def shops_domestic_column, do: country().shops_domestic_column()
+  def shops_domestic_short, do: country().shops_domestic_short()
+  def shops_abroad_title, do: country().shops_abroad_title()
+  def shops_abroad_note, do: country().shops_abroad_note()
+  def shops_abroad_count(count), do: country().shops_abroad_count(count)
+  def shops_no_shops, do: country().shops_no_shops()
+  def shops_no_stock, do: country().shops_no_stock()
+  def shops_no_abroad, do: country().shops_no_abroad()
+  def shops_none_in_stock, do: country().shops_none_in_stock()
 end

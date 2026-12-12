@@ -18,7 +18,18 @@ defmodule TcgCheap.Sealed.CacheWarmup do
   use Task, restart: :temporary
 
   alias TcgCheap.Cards
-  alias TcgCheap.Sealed.{BoosterGuide, Cache, Deals, Expansions, Market, Shops, Stock}
+
+  alias TcgCheap.Sealed.{
+    BoosterGuide,
+    Cache,
+    Deals,
+    Expansions,
+    Market,
+    SetStock,
+    ShopDirectory,
+    Shops,
+    Stock
+  }
 
   require Logger
 
@@ -123,7 +134,9 @@ defmodule TcgCheap.Sealed.CacheWarmup do
       &Deals.market/0,
       &BoosterGuide.guide/0,
       &Cards.Expensive.overview/0,
-      &Cards.Value.guide/0
+      &Cards.Value.guide/0,
+      # Shared by every market's shops page.
+      &ShopDirectory.counts/0
     ]
 
     banners =
@@ -131,13 +144,20 @@ defmodule TcgCheap.Sealed.CacheWarmup do
           Shops.singles?(market),
           do: fn -> Cards.SinglesBanner.market(market) end
 
-    # Every product page reads each region's stock for its alternates.
+    # Every product page reads each region's stock for its alternates, and the
+    # products list's price order reads Poland's too (its own list needs only
+    # the stored availability).
     stock =
       for market <- Market.all(),
-          market != Market.poland(),
           do: fn -> Stock.in_stock_ids(market, DateTime.utc_now()) end
 
-    shared ++ banners ++ stock
+    # Each region's shops page and the sets it lists.
+    guides =
+      for market <- Market.all(),
+          ShopDirectory.available?(market),
+          do: [fn -> ShopDirectory.directory(market) end, fn -> SetStock.stock(market) end]
+
+    shared ++ banners ++ stock ++ List.flatten(guides)
   end
 
   defp read(fun) do
