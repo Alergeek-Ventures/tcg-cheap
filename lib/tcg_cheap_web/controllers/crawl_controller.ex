@@ -326,9 +326,11 @@ defmodule TcgCheapWeb.CrawlController do
     Disallow: /health
     Disallow: /lang/
     Disallow: /region/
+    Disallow: /*?*sort=
 
     Sitemap: #{url(~p"/sitemap.xml")}
     # A map of the guide for AI agents: #{url(~p"/llms.txt")}
+
     """
 
     conn

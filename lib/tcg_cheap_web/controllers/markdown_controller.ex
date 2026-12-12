@@ -310,9 +310,14 @@ defmodule TcgCheapWeb.MarkdownController do
   defp search_set(set, _id, ""), do: set
   defp search_set(set, id, query), do: SetPage.search(set, id, query)
 
+  # The Markdown list is the plain list's alternate, so a `sort` in its URL is
+  # ignored: the sorted HTML variants are noindex and kept out of robots.txt,
+  # and a text alternate of their order would be one more address for the same
+  # thing.
   defp list_filters(params, expansion) do
     %{
       query: query_param(params),
+
       kind: Filters.kind_param(params["rodzaj"]),
       edition: Filters.edition_param(params["wersja"], expansion),
       expansion: expansion

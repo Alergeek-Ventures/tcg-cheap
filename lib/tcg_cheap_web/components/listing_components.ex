@@ -212,6 +212,10 @@ defmodule TcgCheapWeb.ListingComponents do
     doc:
       "a note above the list says which prices include delivery (`RegionText.list_prices_note/0`), so the row names only the shop"
 
+  attr :cardmarket?, :boolean,
+    default: false,
+    doc: "the list is ordered by the shown price, so the row also prints Cardmarket's reference"
+
   # The whole row leads to the product through its name's link, stretched over
   # the row (CSS), so the "Za mało sklepów" note can open inside the row
   # without nesting a control in a link.
@@ -274,6 +278,15 @@ defmodule TcgCheapWeb.ListingComponents do
             <.verdict_icon status={:preorder} />{preorder_tag(@summary.premiere_in)}
           </span>
           <strong>{Format.price(@summary.verdict.cheapest.price)}</strong>
+          <span
+            :if={@cardmarket? && @summary.cardmarket_price}
+            id={"cardmarket-#{@summary.product.slug}"}
+            class="guide-product-reference"
+          >
+            {gettext("Cardmarket (bez wysyłki): %{price}",
+              price: Format.price(@summary.cardmarket_price)
+            )}
+          </span>
         </p>
       </div>
     </div>

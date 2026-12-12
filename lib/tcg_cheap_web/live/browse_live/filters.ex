@@ -54,7 +54,8 @@ defmodule TcgCheapWeb.BrowseLive.Filters do
         q: filters.query,
         rodzaj: filters.kind,
         wersja: edition_value(filters),
-        rozszerzenie: if(filters.mode == :cards, do: filters.expansion)
+        rozszerzenie: if(filters.mode == :cards, do: filters.expansion),
+        sort: if(filters.mode == :products, do: filters[:sort])
       ]
       |> Enum.reject(fn {_key, value} -> value in [nil, ""] end)
       |> Enum.map(fn {key, value} -> {key, to_string(value)} end)
@@ -275,7 +276,8 @@ defmodule TcgCheapWeb.BrowseLive.Filters do
     """
   end
 
-  defp close_menus, do: JS.remove_attribute("open", to: ".guide-pop")
+  @doc "Closes every open menu."
+  def close_menus, do: JS.remove_attribute("open", to: ".guide-pop")
 
   attr :expansion, :map, required: true
   attr :filters, :map, required: true

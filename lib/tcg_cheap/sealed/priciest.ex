@@ -6,6 +6,12 @@ defmodule TcgCheap.Sealed.Priciest do
   history's signal and its Cardmarket reference in the market's currency. Only
   English-edition products in stock now are listed; a pre-order is not one, and
   a case, a deck or a loose card set is not one product to compare by price.
+
+  The price basis is the compared one: a shop at home counts at its item price,
+  so without delivery, and a shop abroad at its price with the delivery there.
+  A row therefore carries `price` for the ranking and the row's own
+  `item_price`, `domestic_price` and `abroad_price`, so a page quoting it can
+  state the basis beside the figure rather than assume one.
   """
 
   alias TcgCheap.Sealed

@@ -25,7 +25,7 @@ defmodule TcgCheapWeb.SEO.Products do
       social_image_alt: SEO.home_image_alt(),
       alternates: SEO.alternates(:products),
       robots:
-        if(Enum.any?(~w(q rodzaj wersja), &Map.has_key?(params, &1)),
+        if(Enum.any?(~w(q rodzaj wersja sort), &Map.has_key?(params, &1)),
           do: "noindex, follow",
           else: "index, follow"
         ),

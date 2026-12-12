@@ -3,7 +3,9 @@ defmodule TcgCheapWeb.BrowseLive do
   The buying guide: the Cardmarket sealed catalogue with the cheapest Polish
   price and a verdict, searchable (`?q=`), filterable in a side panel by kind
   (`?rodzaj=`), language edition (`?wersja=`, English unless `wszystkie`
-  or an expansion is chosen) and expansion, and paged with "Pokaż więcej".
+  or an expansion is chosen) and expansion, orderable by the price it shows
+  (`?sort=asc|desc`, a noindex variant of the plain list) and paged with
+  "Pokaż więcej".
 
   A chosen expansion's list is its set page (`/rozszerzenia/<name>-<id>`, the
   Cardmarket expansion id; `?rozszerzenie=<id>` leads there): the answer for
@@ -144,9 +146,14 @@ defmodule TcgCheapWeb.BrowseLive do
       query: params |> query_param() |> String.trim() |> String.slice(0, @max_query_length),
       kind: if(mode == :products, do: kind_param(params["rodzaj"])),
       expansion: expansion,
-      edition: if(mode == :products, do: edition_param(params["wersja"], expansion))
+      edition: if(mode == :products, do: edition_param(params["wersja"], expansion)),
+      sort: if(mode == :products, do: sort_param(params["sort"]))
     }
   end
+
+  defp sort_param("asc"), do: :asc
+  defp sort_param("desc"), do: :desc
+  defp sort_param(_param), do: nil
 
   defp chosen_expansion(%{filters: %{expansion: id}, facets: facets}),
     do: id && (Enum.find(facets.expansions, &(&1.id == id)) || catalogue_expansion(id))
@@ -208,7 +215,8 @@ defmodule TcgCheapWeb.BrowseLive do
   defp ok_or_nil({:ok, id}), do: id
   defp ok_or_nil(:error), do: nil
 
-  defp sealed_filters(filters), do: Map.take(filters, [:query, :kind, :edition, :expansion])
+  defp sealed_filters(filters),
+    do: Map.take(filters, [:query, :kind, :edition, :expansion, :sort])
 
   # The cards the same words find when products find none, often a Pokémon's
   # name typed into the products list. A chosen kind means a product was meant.
@@ -513,6 +521,73 @@ defmodule TcgCheapWeb.BrowseLive do
   defp result_label(count, :products),
     do: Format.products(count)
 
+  # The order menu's closed label: the default order, or the chosen price order.
+  defp order_choice(%{sort: :asc}), do: gettext("Od najtańszej")
+  defp order_choice(%{sort: :desc}), do: gettext("Od najdroższej")
+  defp order_choice(_filters), do: gettext("Domyślnie")
+
+  defp order_chosen(%{sort: sort}) when sort in [:asc, :desc], do: 1
+  defp order_chosen(_filters), do: 0
+
+  attr :filters, :map, required: true
+
+  # The products' order as one of the site's menus (`guide-pop`), its summary
+  # naming the order and a badge counting a choice off the default. The links
+  # are noindex variants of the plain list, so they are nofollowed too.
+  defp order_menu(assigns) do
+    ~H"""
+    <details
+      id="guide-order-menu"
+      class="guide-pop guide-order-menu"
+      name="guide-pop"
+      phx-mounted={JS.ignore_attributes(["open"])}
+    >
+      <summary id="guide-order-summary">
+        <.fluent_icon name={:sort} class="guide-order-icon" />
+        {order_choice(@filters)}
+        <.fluent_icon name={:chevron_down} class="guide-pop-chevron" />
+        <span :if={order_chosen(@filters) > 0} class="guide-chosen">
+          1<span class="sr-only">{gettext(" filtr")}</span>
+        </span>
+      </summary>
+      <div class="guide-panel guide-filter">
+        <nav id="guide-order" aria-labelledby="guide-order-title">
+          <h2 id="guide-order-title">{gettext("Kolejność")}</h2>
+          <ul>
+            <li>
+              <.link
+                id="order-default"
+                patch={list_path(@filters, sort: nil)}
+                rel="nofollow"
+                phx-click={close_menus()}
+                aria-current={if(is_nil(@filters.sort), do: "true")}
+              >{gettext("Domyślnie")}</.link>
+            </li>
+            <li>
+              <.link
+                id="order-asc"
+                patch={list_path(@filters, sort: :asc)}
+                rel="nofollow"
+                phx-click={close_menus()}
+                aria-current={if(@filters.sort == :asc, do: "true")}
+              >{gettext("Od najtańszej")}</.link>
+            </li>
+            <li>
+              <.link
+                id="order-desc"
+                patch={list_path(@filters, sort: :desc)}
+                rel="nofollow"
+                phx-click={close_menus()}
+                aria-current={if(@filters.sort == :desc, do: "true")}
+              >{gettext("Od najdroższej")}</.link>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </details>
+    """
+  end
+
   @impl true
   def render(assigns) do
     ~H"""
@@ -612,6 +687,12 @@ defmodule TcgCheapWeb.BrowseLive do
                 name="wersja"
                 value={edition_value(@filters)}
               />
+              <input
+                :if={@filters.mode == :products && @filters.sort}
+                type="hidden"
+                name="sort"
+                value={Atom.to_string(@filters.sort)}
+              />
             </.form>
             <nav id="guide-mode" class="guide-mode" aria-label={gettext("Szukaj w katalogu")}>
               <%!-- The home page's search across both, as its search bar's first choice. --%>
@@ -648,6 +729,7 @@ defmodule TcgCheapWeb.BrowseLive do
                 <h2 id="guide-results-title" tabindex="-1">
                   {gettext("Wyniki")}
                 </h2>
+                <.order_menu :if={@filters.mode == :products} filters={@filters} />
                 <p id="guide-result-count" aria-live="polite">
                   {cond do
                     @filters.mode == :cards ->
@@ -681,6 +763,13 @@ defmodule TcgCheapWeb.BrowseLive do
                 class="guide-note guide-prices-note"
               >
                 {RegionText.list_prices_note()}
+              </p>
+              <p
+                :if={@filters.mode == :products && @filters.sort}
+                id="guide-sort-note"
+                class="guide-note guide-sort-note"
+              >
+                {gettext("Kolejność według ceny z ofert sklepów, które sprawdza ten poradnik.")}
               </p>
               <h3
                 :if={@filters.mode == :cards && @cards_stock == :out}
@@ -749,6 +838,7 @@ defmodule TcgCheapWeb.BrowseLive do
                     summary={summary}
                     priority={summary.product.id == @priority_product_id}
                     delivery_noted?={RegionText.list_prices_note() != nil}
+                    cardmarket?={@filters.sort != nil}
                   />
                 </li>
                 <.card_row
