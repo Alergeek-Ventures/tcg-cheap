@@ -25,6 +25,7 @@ defmodule TcgCheap.Countries.UnitedKingdom do
       currency: "GBP",
       currency_symbol: "£",
       decimals: 2,
+      bands: [0, "0.25", "0.5", 1, 2, 5, 10, 20, 50, 100, 200, 500],
       language: "en",
       hreflang: "en-GB",
       # Polish is the most spoken language in the UK after English.
@@ -52,7 +53,7 @@ defmodule TcgCheap.Countries.UnitedKingdom do
       # no 2 kg parcel to the United Kingdom.
       cardmarket_shipping_eur: Decimal.new("27.99"),
       slugs: %{products: "products", expansions: "sets", cards: "cards"},
-      pages: %{scanner: "scanner"}
+      pages: %{scanner: "scanner", graded_cards: "graded-cards", shops: "shops"}
     }
   end
 
@@ -235,4 +236,70 @@ defmodule TcgCheap.Countries.UnitedKingdom do
         "Ceny brytyjskich sklepów są bez wysyłki, a sklepów z zagranicy – z wysyłką do Wielkiej Brytanii. Do Cardmarket doliczamy %{shipping} za paczkę z Niemiec. Cena Cardmarket jest bez brytyjskich opłat importowych.",
         shipping: shipping
       )
+
+  @impl TcgCheapWeb.RegionText
+  def shops_title, do: dgettext("united_kingdom", "Sklepy i dostawa w Wielkiej Brytanii")
+
+  @impl TcgCheapWeb.RegionText
+  def shops_seo_title,
+    do: dgettext("united_kingdom", "Sklepy z Pokémon TCG i ceny dostawy w Wielkiej Brytanii")
+
+  @impl TcgCheapWeb.RegionText
+  def shops_domestic_title, do: dgettext("united_kingdom", "Sklepy w Wielkiej Brytanii")
+
+  @impl TcgCheapWeb.RegionText
+  def shops_domestic_column,
+    do:
+      dgettext(
+        "united_kingdom",
+        "W sklepie w Wielkiej Brytanii (cena bez dostawy, sklep)"
+      )
+
+  @impl TcgCheapWeb.RegionText
+  def shops_domestic_short, do: dgettext("united_kingdom", "W Wielkiej Brytanii")
+
+  @impl TcgCheapWeb.RegionText
+  def shops_abroad_title,
+    do: dgettext("united_kingdom", "Sklepy z zagranicy z dostawą do Wielkiej Brytanii")
+
+  @impl TcgCheapWeb.RegionText
+  def shops_abroad_count(count),
+    do:
+      dgettext(
+        "united_kingdom",
+        "Sklepy z zagranicy z dostawą do Wielkiej Brytanii: %{count}.",
+        count: count
+      )
+
+  @impl TcgCheapWeb.RegionText
+  def shops_abroad_note,
+    do:
+      dgettext(
+        "united_kingdom",
+        "Liczby to produkty z ostatniego sprawdzenia sklepu; nie wszystkie muszą być dostępne z dostawą do Wielkiej Brytanii."
+      )
+
+  @impl TcgCheapWeb.RegionText
+  def shops_no_shops,
+    do: dgettext("united_kingdom", "Nie znamy jeszcze sklepów w Wielkiej Brytanii.")
+
+  @impl TcgCheapWeb.RegionText
+  def shops_no_stock,
+    do:
+      dgettext(
+        "united_kingdom",
+        "Dziś żaden sklep w Wielkiej Brytanii nie ma sealed produktu na stanie."
+      )
+
+  @impl TcgCheapWeb.RegionText
+  def shops_no_abroad,
+    do:
+      dgettext(
+        "united_kingdom",
+        "Żaden znany nam sklep z zagranicy nie dostarcza do Wielkiej Brytanii."
+      )
+
+  @impl TcgCheapWeb.RegionText
+  def shops_none_in_stock,
+    do: dgettext("united_kingdom", "Dziś żaden sklep w Wielkiej Brytanii nie ma nic na stanie.")
 end

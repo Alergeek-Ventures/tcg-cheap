@@ -12,7 +12,7 @@ msgstr ""
 "Language: sl\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
-#: lib/tcg_cheap_web/format.ex:351
+#: lib/tcg_cheap_web/format.ex:359
 #, elixir-autogen
 msgid "%{number} dnia"
 msgid_plural "%{number} dni"
@@ -21,7 +21,7 @@ msgstr[1] "%{number} dan"
 msgstr[2] "%{number} dneva"
 msgstr[3] "%{number} dni"
 
-#: lib/tcg_cheap_web/format.ex:321
+#: lib/tcg_cheap_web/format.ex:329
 #, elixir-autogen
 msgid "%{count} dzień temu"
 msgid_plural "%{count} dni temu"
@@ -30,7 +30,7 @@ msgstr[1] "pred %{count} dnem"
 msgstr[2] "pred %{count} dnevoma"
 msgstr[3] "pred %{count} dnevi"
 
-#: lib/tcg_cheap_web/format.ex:341
+#: lib/tcg_cheap_web/format.ex:349
 #, elixir-autogen
 msgid "%{number} oferta"
 msgid_plural "%{number} oferty"
@@ -39,7 +39,7 @@ msgstr[1] "%{number} ponudba"
 msgstr[2] "%{number} ponudbi"
 msgstr[3] "%{number} ponudbe"
 
-#: lib/tcg_cheap_web/format.ex:336
+#: lib/tcg_cheap_web/format.ex:344
 #, elixir-autogen
 msgid "%{number} produkt"
 msgid_plural "%{number} produkty"
@@ -48,7 +48,7 @@ msgstr[1] "%{number} izdelek"
 msgstr[2] "%{number} izdelka"
 msgstr[3] "%{number} izdelki"
 
-#: lib/tcg_cheap_web/format.ex:357
+#: lib/tcg_cheap_web/format.ex:365
 #, elixir-autogen
 msgid "%{number} produkt w innych wersjach językowych"
 msgid_plural "%{number} produkty w innych wersjach językowych"
@@ -470,8 +470,8 @@ msgstr "brezplačna dostava"
 msgid "dostawa od %{amount}"
 msgstr "dostava od %{amount}"
 
-#: lib/tcg_cheap_web/format.ex:319
 #: lib/tcg_cheap_web/format.ex:327
+#: lib/tcg_cheap_web/format.ex:335
 #, elixir-autogen
 msgid "dziś"
 msgstr "danes"
@@ -512,7 +512,7 @@ msgstr "lokacije trgovin: ©"
 msgid "sprawdzono %{when}"
 msgstr "preverjeno %{when}"
 
-#: lib/tcg_cheap_web/format.ex:320
+#: lib/tcg_cheap_web/format.ex:328
 #, elixir-autogen
 msgid "wczoraj"
 msgstr "včeraj"
@@ -759,7 +759,7 @@ msgstr "Vsebine tega izdelka še ne poznamo."
 msgid "brak zdjęcia"
 msgstr "ni slike"
 
-#: lib/tcg_cheap_web/format.ex:382
+#: lib/tcg_cheap_web/format.ex:390
 #, elixir-autogen
 msgid "%{number} sklepie"
 msgid_plural "%{number} sklepach"
@@ -915,17 +915,17 @@ msgstr[1] "%{number} odprt paketek"
 msgstr[2] "%{number} odprta paketka"
 msgstr[3] "%{number} odprti paketki"
 
-#: lib/tcg_cheap_web/format.ex:416
+#: lib/tcg_cheap_web/format.ex:424
 #, elixir-autogen
 msgid "%{count} w każdej paczce"
 msgstr "%{count} v vsakem paketku"
 
-#: lib/tcg_cheap_web/format.ex:419
+#: lib/tcg_cheap_web/format.ex:427
 #, elixir-autogen
 msgid "%{hits} z %{packs} paczek"
 msgstr "%{hits} od %{packs} paketkov"
 
-#: lib/tcg_cheap_web/format.ex:430
+#: lib/tcg_cheap_web/format.ex:438
 #, elixir-autogen
 msgid "1 na %{number} paczkę"
 msgid_plural "1 na %{number} paczki"
@@ -934,7 +934,7 @@ msgstr[1] "1 na %{number} paketek"
 msgstr[2] "1 na %{number} paketka"
 msgstr[3] "1 na %{number} paketke"
 
-#: lib/tcg_cheap_web/format.ex:432
+#: lib/tcg_cheap_web/format.ex:440
 #, elixir-autogen
 msgid "1 na %{packs} paczki"
 msgstr "1 na %{packs} paketkov"
@@ -1116,7 +1116,7 @@ msgstr "Te verjetnosti veljajo za običajen paketek (%{count} kart). V tem paket
 msgid "Te szanse dotyczą zwykłej paczki. W tej paczce jest mniej kart, więc szanse są niższe – o ile, nie wiadomo."
 msgstr "Te verjetnosti veljajo za običajen paketek. V tem paketku je manj kart, zato so verjetnosti nižje – za koliko, ni znano."
 
-#: lib/tcg_cheap_web/format.ex:367
+#: lib/tcg_cheap_web/format.ex:375
 #, elixir-autogen
 msgid "%{number} karta"
 msgid_plural "%{number} karty"
@@ -1125,7 +1125,7 @@ msgstr[1] "%{number} karta"
 msgstr[2] "%{number} karti"
 msgstr[3] "%{number} karte"
 
-#: lib/tcg_cheap_web/format.ex:372
+#: lib/tcg_cheap_web/format.ex:380
 #, elixir-autogen
 msgid "%{number} kartę"
 msgid_plural "%{number} karty"
@@ -1134,7 +1134,7 @@ msgstr[1] "%{number} karto"
 msgstr[2] "%{number} karti"
 msgstr[3] "%{number} karte"
 
-#: lib/tcg_cheap_web/format.ex:377
+#: lib/tcg_cheap_web/format.ex:385
 #, elixir-autogen
 msgid "%{number} karty"
 msgid_plural "%{number} kart"
@@ -1257,7 +1257,7 @@ msgstr "Prednaročilo: izid %{when} (%{date}), takrat bodo trgovine odposlale na
 msgid "To przedsprzedaż: sklep wyśle produkt po premierze."
 msgstr "To je prednaročilo: trgovina bo izdelek odposlala po izidu."
 
-#: lib/tcg_cheap_web/format.ex:328
+#: lib/tcg_cheap_web/format.ex:336
 #, elixir-autogen
 msgid "jutro"
 msgstr "jutri"
@@ -1267,7 +1267,7 @@ msgstr "jutri"
 msgid "przedsprzedaż · %{when}"
 msgstr "prednaročilo · %{when}"
 
-#: lib/tcg_cheap_web/format.ex:329
+#: lib/tcg_cheap_web/format.ex:337
 #, elixir-autogen
 msgid "za %{count} dzień"
 msgid_plural "za %{count} dni"
@@ -1679,17 +1679,17 @@ msgstr "na Cardmarketu z dostavo · vsi jeziki in stanja kart"
 msgid "nr %{number} · %{rarity}"
 msgstr "št. %{number} · %{rarity}"
 
-#: lib/tcg_cheap_web/format.ex:270
+#: lib/tcg_cheap_web/format.ex:278
 #, elixir-autogen
 msgid "ok. %{amount}"
 msgstr "pribl. %{amount}"
 
-#: lib/tcg_cheap_web/format.ex:253
+#: lib/tcg_cheap_web/format.ex:250
 #, elixir-autogen
 msgid "ok. %{amount} mln zł"
 msgstr "pribl. %{amount} mio. PLN"
 
-#: lib/tcg_cheap_web/format.ex:258
+#: lib/tcg_cheap_web/format.ex:255
 #, elixir-autogen
 msgid "ok. %{amount} tys. zł"
 msgstr "pribl. %{amount} tis. PLN"
@@ -1720,7 +1720,7 @@ msgstr "v povprečju jo dobiš: "
 msgid "wylosujesz: "
 msgstr "iz paketkov: "
 
-#: lib/tcg_cheap_web/format.ex:275
+#: lib/tcg_cheap_web/format.ex:283
 #, elixir-autogen
 msgid "%{packs} paczka"
 msgid_plural "%{packs} paczki"
@@ -1913,7 +1913,7 @@ msgstr "Trenutno nobena poljska trgovina nima angleškega boosterja na zalogi."
 msgid "W sieciówkach"
 msgstr "V trgovskih verigah"
 
-#: lib/tcg_cheap_web/format.ex:301
+#: lib/tcg_cheap_web/format.ex:309
 #, elixir-autogen
 msgid "od %{day}"
 msgstr "od %{day}"
@@ -4018,7 +4018,7 @@ msgstr "pride dražje. Takrat vzemi posamezne."
 msgid "wychodzi taniej niż sześć boosterów osobno."
 msgstr "pride ceneje kot šest boosterjev posebej."
 
-#: lib/tcg_cheap_web/format.ex:396
+#: lib/tcg_cheap_web/format.ex:404
 #, elixir-autogen
 msgid "%{number} booster"
 msgid_plural "%{number} boostery"
@@ -4027,7 +4027,7 @@ msgstr[1] "%{number} booster"
 msgstr[2] "%{number} boosterja"
 msgstr[3] "%{number} boosterji"
 
-#: lib/tcg_cheap_web/format.ex:406
+#: lib/tcg_cheap_web/format.ex:414
 #, elixir-autogen
 msgid "%{number} kolekcję"
 msgid_plural "%{number} kolekcje"
@@ -4036,7 +4036,7 @@ msgstr[1] "%{number} kolekcijo"
 msgstr[2] "%{number} kolekciji"
 msgstr[3] "%{number} kolekcije"
 
-#: lib/tcg_cheap_web/format.ex:401
+#: lib/tcg_cheap_web/format.ex:409
 #, elixir-autogen
 msgid "%{number} puszkę"
 msgid_plural "%{number} puszki"
@@ -4099,7 +4099,7 @@ msgstr[1] "%{number} cena iz letaka"
 msgstr[2] "%{number} ceni iz letakov"
 msgstr[3] "%{number} cene iz letakov"
 
-#: lib/tcg_cheap_web/controllers/crawl_controller.ex:341
+#: lib/tcg_cheap_web/controllers/crawl_controller.ex:344
 #: lib/tcg_cheap_web/live/home_live.ex:501
 #, elixir-autogen, elixir-format
 msgid "%{number} karta na stanie"
@@ -4109,7 +4109,7 @@ msgstr[1] "%{number} karta na zalogi"
 msgstr[2] "%{number} karti na zalogi"
 msgstr[3] "%{number} karte na zalogi"
 
-#: lib/tcg_cheap_web/controllers/crawl_controller.ex:335
+#: lib/tcg_cheap_web/controllers/crawl_controller.ex:338
 #: lib/tcg_cheap_web/live/home_live.ex:480
 #, elixir-autogen, elixir-format
 msgid "%{number} produkt na stanie"
@@ -4129,7 +4129,8 @@ msgstr "Država"
 msgid "Kraj i język: %{region}, %{language}"
 msgstr "Država in jezik: %{region}, %{language}"
 
-#: lib/tcg_cheap_web/components/verdict_components.ex:379
+#: lib/tcg_cheap_web/components/verdict_components.ex:380
+#: lib/tcg_cheap_web/components/verdict_components.ex:389
 #, elixir-autogen, elixir-format
 msgid "Kurs %{rate} %{currency} za euro z kursów NBP z %{date}."
 msgstr "Tečaj %{rate} %{currency} za evro po tečajih Narodne banke Poljske (NBP) z dne %{date}."
@@ -4144,12 +4145,12 @@ msgstr "Trgovine, cene in dostava"
 msgid "Zostań tutaj"
 msgstr "Ostani tukaj"
 
-#: lib/tcg_cheap_web/format.ex:234
+#: lib/tcg_cheap_web/format.ex:233
 #, elixir-autogen
 msgid "ok. %{amount} mln %{currency}"
 msgstr "pribl. %{amount} mio. %{currency}"
 
-#: lib/tcg_cheap_web/format.ex:240
+#: lib/tcg_cheap_web/format.ex:239
 #, elixir-autogen
 msgid "ok. %{amount} tys. %{currency}"
 msgstr "pribl. %{amount} tis. %{currency}"
@@ -4646,7 +4647,7 @@ msgstr "od %{price} v trgovini %{shop}"
 msgid "Żaden sklep nie ma teraz tej karty."
 msgstr "Nobena trgovina te karte trenutno nima."
 
-#: lib/tcg_cheap_web/format.ex:391
+#: lib/tcg_cheap_web/format.ex:399
 #, elixir-autogen
 msgid "%{number} sklepu"
 msgid_plural "%{number} sklepów"
@@ -4741,7 +4742,7 @@ msgstr "Angleške karte na zalogi v trgovinah: najnižja cena brez dostave, raze
 msgid "trend na Cardmarket, bez dostawy · wszystkie języki i stany kart"
 msgstr "trend na Cardmarketu, brez dostave · vsi jeziki in stanja kart"
 
-#: lib/tcg_cheap_web/format.ex:45
+#: lib/tcg_cheap_web/format.ex:42
 #, elixir-autogen, elixir-format
 msgid "wysyłka"
 msgstr "–"
@@ -5381,7 +5382,7 @@ msgstr "Sealed: na zalogi %{products}."
 msgid "Tabela obejmuje najnowsze sety, których booster nasze sklepy miały lub mają: na stanie, w przedsprzedaży albo w zapisanej historii cen. Set bez boostera w katalogu wypada. Cena to najtańsza oferta boostera: w kraju bez dostawy, z zagranicy z dostawą. Stan z ostatniego sprawdzenia tych sklepów, nie z całego rynku."
 msgstr "Tabela zajema najnovejše sete, katerih booster so naše trgovine imele ali ga imajo: na zalogi, v prednaročilu ali v shranjeni zgodovini cen. Set brez boosterja v katalogu izpade. Cena je najcenejša ponudba boosterja: doma brez dostave, iz tujine z dostavo. Zaloga je iz zadnjega preverjanja teh trgovin, ne s celotnega trga."
 
-#: lib/tcg_cheap_web/format.ex:346
+#: lib/tcg_cheap_web/format.ex:354
 #, elixir-autogen, elixir-format
 msgid "%{number} oferty"
 msgid_plural "%{number} ofert"
