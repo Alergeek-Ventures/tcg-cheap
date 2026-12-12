@@ -643,6 +643,32 @@ defmodule TcgCheap.Sealed.Shops.Sweden do
         shipping_from: Decimal.new("15"),
         free_shipping_from: nil,
         currency: "EUR"
+      },
+      # https://www.empik.com/pomoc/cennik-dostaw (2026-12-12): its table for
+      # destinations outside Poland, "Przesyłka kurierska Kraj docelowy:
+      # kontynentalne kraje UE … 65,00 zł 0,00 zł" – the first figure for the
+      # first product, the second for each next; no free delivery is named.
+      "empik" => %{
+        shipping_from: Decimal.new("65"),
+        free_shipping_from: nil,
+        currency: "PLN"
+      },
+      # https://www.fyft.cz/cena-evropskeho-doruceni/ (2026-12-12): GLS courier
+      # to an address, prices include VAT, by destination and weight; the
+      # "do 5 kg" column, "Švédsko 11,90 € …", the row a 1 kg parcel falls in.
+      # It names no free delivery for Sweden.
+      "fyft" => %{
+        shipping_from: Decimal.new("11.90"),
+        free_shipping_from: nil,
+        currency: "EUR"
+      },
+      # https://www.tcgpark.com/delivery-information (2026-12-12): a flat rate
+      # per country, taxes included; "Sweden 3-6 19.35 € —", and the 99 €
+      # free-delivery threshold it states for Slovenia and Croatia only.
+      "tcgpark" => %{
+        shipping_from: Decimal.new("19.35"),
+        free_shipping_from: nil,
+        currency: "EUR"
       }
     }
   end
