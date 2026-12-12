@@ -282,10 +282,11 @@ defmodule TcgCheap.Sealed.Shops.Sweden do
       currency: "SEK",
       country: "SE",
       max_pages: 3,
-      # Its shipping policy (updated 2026-09-25) delivers within Sweden only,
-      # with PostNord, and shows the price at checkout: none is published.
-      shipping_from: nil,
-      free_shipping_from: nil,
+      # Its shipping policy (updated 2026-09-25) delivers within Sweden only
+      # and gives free delivery over 2 500 kr. Its storefront's cart prices
+      # tracked PostNord at 55,20 kr before VAT, so 69 kr with the 25% rate.
+      shipping_from: Decimal.new("69"),
+      free_shipping_from: Decimal.new("2500"),
       pickup_city: nil
     },
     %Shop{
