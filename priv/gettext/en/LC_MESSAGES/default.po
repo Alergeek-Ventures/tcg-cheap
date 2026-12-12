@@ -5512,3 +5512,8 @@ msgstr "Sealed"
 #, elixir-autogen, elixir-format
 msgid "Gradowane karty"
 msgstr "Graded cards"
+
+#: lib/tcg_cheap_web/controllers/error_html.ex:40
+#, elixir-autogen, elixir-format
+msgid "Tej strony nie ma w TCG Cheap. Sprawdź adres albo poszukaj produktu lub karty."
+msgstr "TCG Cheap has no such page. Check the address or search for a product or a card."

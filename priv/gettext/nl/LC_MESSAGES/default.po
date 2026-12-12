@@ -5520,3 +5520,8 @@ msgstr "Verzegeld"
 #, elixir-autogen, elixir-format
 msgid "Gradowane karty"
 msgstr "Gegradeerde kaarten"
+
+#: lib/tcg_cheap_web/controllers/error_html.ex:40
+#, elixir-autogen, elixir-format
+msgid "Tej strony nie ma w TCG Cheap. Sprawdź adres albo poszukaj produktu lub karty."
+msgstr "Deze pagina bestaat niet op TCG Cheap. Controleer het adres of zoek een product of een kaart."

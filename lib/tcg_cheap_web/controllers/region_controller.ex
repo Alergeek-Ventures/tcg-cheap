@@ -39,8 +39,13 @@ defmodule TcgCheapWeb.RegionController do
         |> put_resp_header("cache-control", "private, no-store")
         |> redirect(to: Paths.switch(path || "/", region))
 
+      # The same page a no-route 404 renders, with the visitor's region header.
       :error ->
-        conn |> put_status(:not_found) |> text("")
+        conn
+        |> put_root_layout(false)
+        |> put_view(html: TcgCheapWeb.ErrorHTML)
+        |> put_status(:not_found)
+        |> render("404.html", %{__changed__: nil})
     end
   end
 
