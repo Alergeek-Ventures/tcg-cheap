@@ -237,7 +237,8 @@ defmodule TcgCheapWeb.ListingComponents do
 
   attr :cardmarket?, :boolean,
     default: false,
-    doc: "the list is ordered by the shown price, so the row also prints Cardmarket's reference"
+    doc:
+      "the row prints the compared Cardmarket price beside its own, as the products list does; other lists price the card alone"
 
   # The whole row leads to the product through its name's link, stretched over
   # the row (CSS), so the "Za mało sklepów" note can open inside the row
@@ -302,7 +303,10 @@ defmodule TcgCheapWeb.ListingComponents do
           </span>
           <strong>{Format.price(@summary.verdict.cheapest.price)}</strong>
           <span
-            :if={@cardmarket? && @summary.cardmarket_price}
+            :if={
+              @cardmarket? && @summary.verdict.status in [:cardmarket, :insufficient_data] &&
+                @summary.cardmarket_price
+            }
             id={"cardmarket-#{@summary.product.slug}"}
             class="guide-product-reference"
           >

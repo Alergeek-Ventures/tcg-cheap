@@ -962,7 +962,7 @@ defmodule TcgCheapWeb.BrowseLive do
                     summary={summary}
                     priority={summary.product.id == @priority_product_id}
                     delivery_noted?={RegionText.list_prices_note() != nil}
-                    cardmarket?={@filters.sort != nil}
+                    cardmarket?
                   />
                 </li>
                 <.card_row
