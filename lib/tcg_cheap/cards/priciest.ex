@@ -20,7 +20,7 @@ defmodule TcgCheap.Cards.Priciest do
 
   alias TcgCheap.Cards.{Card, Expensive, Guide, Price, Set}
   alias TcgCheap.Repo
-  alias TcgCheap.Sealed.{Cache, Market, Shops}
+  alias TcgCheap.Sealed.{Cache, Expansions, Market, Shops}
 
   @limit 25
   @max_limit 100
@@ -66,8 +66,38 @@ defmodule TcgCheap.Cards.Priciest do
 
     market
     |> ranking()
-    |> Map.update!(:cards, &Enum.take(&1, limit))
+    |> Map.update!(:cards, fn
+      [] ->
+        []
+
+      cards ->
+        cards = Enum.take(cards, limit)
+
+        names =
+          cards
+          |> Enum.flat_map(fn
+            %{set: %{cardmarket_expansion_id: id}} when is_integer(id) -> [id]
+            _ -> []
+          end)
+          |> Enum.uniq()
+          |> Expansions.names()
+
+        Enum.map(cards, &canonical_set(&1, names))
+    end)
   end
+
+  # Two TCGdex sets can share one Cardmarket expansion, and then the card's own
+  # set name is not the expansion's: the catalogue's name is, and it is the one
+  # the set page answers under. The row's name and link follow it.
+  defp canonical_set(%{set: %{cardmarket_expansion_id: id} = set} = row, names)
+       when is_integer(id) do
+    case Map.get(names, id) do
+      nil -> row
+      name -> %{row | set: %{set | name: name}}
+    end
+  end
+
+  defp canonical_set(row, _names), do: row
 
   defp ranking(%Market{} = market) do
     Cache.fetch({:priciest_cards, market.code}, fn -> read(market, DateTime.utc_now()) end)
