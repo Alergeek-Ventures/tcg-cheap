@@ -727,11 +727,13 @@ defmodule TcgCheap.Sealed.Shops.Czechia do
 
   @doc """
   Deliveries to Czechia of shops abroad, by shop key: the cheapest rate each
-  shop's own anonymous cart quoted for one sealed product to a Prague address
-  on 2026-11-16 with Czechia chosen in the shop's country selector, in the
-  currency the cart quoted, VAT included. A shop with a `price_currency` charges
-  Czech buyers prices of its own in koruna. A shop whose cart quoted no
-  delivery to Czechia is not here.
+  shop publishes for one sealed product to Czechia, VAT included, in the
+  currency it quotes it in: its own anonymous cart's quote for a Prague address
+  with Czechia chosen in the country selector, a delivery table its page
+  publishes, or its structured shipping data, as each entry's comment names its
+  source and date. A shop with a `price_currency` charges Czech buyers prices of
+  its own in koruna. A shop whose cart quoted no delivery to Czechia is not
+  here.
   """
   def deliveries do
     %{
@@ -908,6 +910,33 @@ defmodule TcgCheap.Sealed.Shops.Czechia do
       # for them. Hungary, Croatia and Portugal are not named.
       "zycards" => %{
         shipping_from: Decimal.new("15"),
+        free_shipping_from: nil,
+        currency: "EUR"
+      },
+      # https://bangerpack.com/sidor/terms-and-conditions (2026-12-12): the
+      # shipping conditions its product pages' JSON-LD carries, by destination
+      # and weight, as its shop in Helsingborg sells in euros. Czechia: €12.49
+      # up to 0.5 kg, €12.99 up to 2.7 kg, the row a 1 kg parcel falls in, and
+      # €13.49 up to 4.7 kg; none comes with free delivery.
+      "bangerpack" => %{
+        shipping_from: Decimal.new("12.99"),
+        free_shipping_from: nil,
+        currency: "EUR"
+      },
+      # https://www.empik.com/pomoc/cennik-dostaw (2026-12-12): its table for
+      # destinations outside Poland, "Przesyłka kurierska Kraj docelowy:
+      # kontynentalne kraje UE … 65,00 zł 0,00 zł" – the first figure for the
+      # first product, the second for each next; no free delivery is named.
+      "empik" => %{
+        shipping_from: Decimal.new("65"),
+        free_shipping_from: nil,
+        currency: "PLN"
+      },
+      # https://www.tcgpark.com/delivery-information (2026-12-12): a flat rate
+      # per country, taxes included; "Czech Republic 3-5 15.06 € —", and the
+      # 99 € free-delivery threshold it states for Slovenia and Croatia only.
+      "tcgpark" => %{
+        shipping_from: Decimal.new("15.06"),
         free_shipping_from: nil,
         currency: "EUR"
       }
