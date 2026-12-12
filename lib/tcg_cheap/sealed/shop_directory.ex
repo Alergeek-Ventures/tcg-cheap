@@ -56,7 +56,12 @@ defmodule TcgCheap.Sealed.ShopDirectory do
           shipping_from: Decimal.t() | nil,
           free_shipping_from: Decimal.t() | nil,
           pickup_city: String.t() | nil,
-          delivery: %{shipping_from: Decimal.t(), free_shipping_from: Decimal.t() | nil} | nil,
+          delivery:
+            %{
+              shipping_from: Decimal.t() | nil,
+              free_shipping_from: Decimal.t() | nil
+            }
+            | nil,
           delivery_reason: delivery_reason(),
           sealed: counts(),
           sealed_read: read_state(),
@@ -169,7 +174,12 @@ defmodule TcgCheap.Sealed.ShopDirectory do
     {delivery, reason} =
       case shop.shipping_from do
         nil ->
-          {nil, :unknown}
+          # A shop that publishes only the order value its delivery becomes
+          # free from still tells the reader something.
+          case Market.free_delivery_from(delivery_terms(shop, nil), market, today) do
+            nil -> {nil, :unknown}
+            free -> {%{shipping_from: nil, free_shipping_from: free}, :stated}
+          end
 
         shipping ->
           case Market.delivery_cost(delivery_terms(shop, shipping), market, today) do
