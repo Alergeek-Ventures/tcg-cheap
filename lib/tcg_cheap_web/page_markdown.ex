@@ -89,13 +89,13 @@ defmodule TcgCheapWeb.PageMarkdown do
     ])
   end
 
-  # "Delta Reign ETB: 699,00 zł w Gralnia, zwykle 899,90 zł (−22%)", a chain's
+  # "Delta Reign ETB: 699,00 zł – Gralnia, zwykle 899,90 zł (−22%)", a chain's
   # deal with its days.
   defp deal_line(deal) do
     where =
       case deal.source do
         {:shop, shop} ->
-          gettext("w %{shop}", shop: OfferComponents.shop_name(%{shop: shop}))
+          gettext("– %{shop}", shop: OfferComponents.shop_name(%{shop: shop}))
 
         {:retail, retail} ->
           "#{RetailDeal.chain_name(retail.chain)}, #{Format.days(retail.starts_on, retail.ends_on)}"
@@ -939,8 +939,8 @@ defmodule TcgCheapWeb.PageMarkdown do
     ]
 
     if preorder?,
-      do: gettext("Najtańsza oferta (przedsprzedaż): %{price} w %{shop}", values),
-      else: gettext("Najtańsza oferta: %{price} w %{shop}", values)
+      do: gettext("Najtańsza oferta (przedsprzedaż): %{price} – %{shop}", values),
+      else: gettext("Najtańsza oferta: %{price} – %{shop}", values)
   end
 
   defp cardmarket_trend_fact(%{cardmarket_delivered_price: nil} = page),
@@ -1143,7 +1143,7 @@ defmodule TcgCheapWeb.PageMarkdown do
   end
 
   defp price_in_shop(price, shop),
-    do: gettext("%{price} w %{shop}", price: Format.price(price), shop: shop)
+    do: gettext("%{price} – %{shop}", price: Format.price(price), shop: shop)
 
   # With the caveats the HTML table states: a rate for one card of the
   # rarity, another set's rates standing in, a smaller pack than they count.
@@ -1239,7 +1239,7 @@ defmodule TcgCheapWeb.PageMarkdown do
       price =
         if answer.cheapest,
           do:
-            gettext("od %{price} w %{shop}",
+            gettext("od %{price} – %{shop}",
               price: Format.price(answer.cheapest.price),
               shop: OfferComponents.card_shop_name(answer.cheapest)
             ),

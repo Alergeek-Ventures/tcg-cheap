@@ -474,7 +474,7 @@ msgstr "verzendkosten zie je in de winkelwagen"
 
 #: lib/tcg_cheap_web/components/verdict_components.ex:208
 #, elixir-autogen, elixir-format
-msgid "najtaniej teraz w"
+msgid "najtaniej teraz:"
 msgstr "nu het goedkoopst bij"
 
 #: lib/tcg_cheap_web/components/offer_components.ex:592
@@ -700,7 +700,7 @@ msgstr "%{name} – Pokémon TCG-prijzen en aanbod"
 
 #: lib/tcg_cheap_web/seo/product.ex:200
 #, elixir-autogen, elixir-format
-msgid "%{verdict}: najtaniej teraz %{price} w %{shop}."
+msgid "%{verdict}: najtaniej teraz %{price} – %{shop}."
 msgstr "%{verdict}: nu het goedkoopst voor %{price} bij %{shop}."
 
 #: lib/tcg_cheap_web/social_image/home.ex:65
@@ -716,7 +716,7 @@ msgstr "tot 95% van de gebruikelijke prijs"
 #: lib/tcg_cheap_web/social_image/product.ex:94
 #: lib/tcg_cheap_web/social_image/single.ex:99
 #, elixir-autogen, elixir-format
-msgid "najtaniej teraz w %{shop}"
+msgid "najtaniej teraz: %{shop}"
 msgstr "nu het goedkoopst bij %{shop}"
 
 #: lib/tcg_cheap_web/social_image/product.ex:98
@@ -1203,7 +1203,7 @@ msgstr "Pre-order: %{offers}"
 
 #: lib/tcg_cheap_web/components/verdict_components.ex:207
 #, elixir-autogen, elixir-format
-msgid "najtaniej w przedsprzedaży w"
+msgid "najtaniej w przedsprzedaży:"
 msgstr "nu het goedkoopst als pre-order bij"
 
 #: lib/tcg_cheap_web/components/listing_components.ex:337
@@ -1351,12 +1351,12 @@ msgstr "%{expansion} – prijzen van Pokémon TCG-boosters, ETB's en boxen"
 
 #: lib/tcg_cheap_web/seo/product.ex:131
 #, elixir-autogen, elixir-format
-msgid "%{name}: najtaniej teraz %{price} w %{shop}."
+msgid "%{name}: najtaniej teraz %{price} – %{shop}."
 msgstr "%{name}: nu het goedkoopst voor %{price} bij %{shop}."
 
 #: lib/tcg_cheap_web/seo/product.ex:124
 #, elixir-autogen, elixir-format
-msgid "%{name}: przedsprzedaż od %{price} w %{shop}."
+msgid "%{name}: przedsprzedaż od %{price} – %{shop}."
 msgstr "%{name}: pre-order vanaf %{price} bij %{shop}."
 
 #: lib/tcg_cheap_web/seo/product.ex:188
@@ -1406,12 +1406,12 @@ msgstr "De set telt %{cards}."
 
 #: lib/tcg_cheap_web/seo/expansion.ex:147
 #, elixir-autogen, elixir-format
-msgid "Booster %{expansion}: najtaniej teraz %{price} w %{shop}."
+msgid "Booster %{expansion}: najtaniej teraz %{price} – %{shop}."
 msgstr "%{expansion} booster: nu het goedkoopst voor %{price} bij %{shop}."
 
 #: lib/tcg_cheap_web/seo/expansion.ex:139
 #, elixir-autogen, elixir-format
-msgid "Booster %{expansion}: przedsprzedaż od %{price} w %{shop}."
+msgid "Booster %{expansion}: przedsprzedaż od %{price} – %{shop}."
 msgstr "%{expansion} booster: pre-order vanaf %{price} bij %{shop}."
 
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:57
@@ -1426,10 +1426,14 @@ msgstr "Losse booster"
 
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:94
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:369
-#: lib/tcg_cheap_web/page_markdown.ex:98
 #, elixir-autogen, elixir-format
 msgid "w %{shop}"
 msgstr "bij %{shop}"
+
+#: lib/tcg_cheap_web/page_markdown.ex:98
+#, elixir-autogen, elixir-format
+msgid "– %{shop}"
+msgstr "– %{shop}"
 
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:331
 #, elixir-autogen, elixir-format
@@ -4119,8 +4123,8 @@ msgstr "%{offer} (pre-order, release %{date})"
 
 #: lib/tcg_cheap_web/page_markdown.ex:1108
 #, elixir-autogen
-msgid "%{price} w %{shop}"
-msgstr "%{price} bij %{shop}"
+msgid "%{price} – %{shop}"
+msgstr "%{price} – %{shop}"
 
 #: lib/tcg_cheap_web/page_markdown.ex:1010
 #, elixir-autogen
@@ -4199,12 +4203,12 @@ msgstr "Eerst producten die bij winkels op voorraad zijn, dan de nieuwste; Engel
 
 #: lib/tcg_cheap_web/page_markdown.ex:904
 #, elixir-autogen
-msgid "Najtańsza oferta (przedsprzedaż): %{price} w %{shop}"
+msgid "Najtańsza oferta (przedsprzedaż): %{price} – %{shop}"
 msgstr "Goedkoopste aanbieding (pre-order): %{price} bij %{shop}"
 
 #: lib/tcg_cheap_web/page_markdown.ex:905
 #, elixir-autogen
-msgid "Najtańsza oferta: %{price} w %{shop}"
+msgid "Najtańsza oferta: %{price} – %{shop}"
 msgstr "Goedkoopste aanbieding: %{price} bij %{shop}"
 
 #: lib/tcg_cheap_web/page_markdown.ex:805
@@ -4586,8 +4590,8 @@ msgstr "geen ongegradede aanbiedingen op voorraad"
 
 #: lib/tcg_cheap_web/page_markdown.ex:1204
 #, elixir-autogen
-msgid "od %{price} w %{shop}"
-msgstr "vanaf %{price} bij %{shop}"
+msgid "od %{price} – %{shop}"
+msgstr "vanaf %{price} – %{shop}"
 
 #: lib/tcg_cheap_web/page_markdown.ex:1223
 #, elixir-autogen

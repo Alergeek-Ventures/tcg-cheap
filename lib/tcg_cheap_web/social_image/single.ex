@@ -96,7 +96,7 @@ defmodule TcgCheapWeb.SocialImage.Single do
       case {cheapest, cardmarket_answer(page)} do
         {%{price: price}, _cardmarket} ->
           {{Format.price(price), 104, :ink},
-           gettext("najtaniej teraz w %{shop}", shop: OfferComponents.card_shop_name(cheapest))}
+           gettext("najtaniej teraz: %{shop}", shop: OfferComponents.card_shop_name(cheapest))}
 
         {nil, {value, label}} ->
           {{value, 68, :muted}, label}

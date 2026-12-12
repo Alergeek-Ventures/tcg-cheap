@@ -121,14 +121,14 @@ defmodule TcgCheapWeb.SEO.Product do
           RegionText.product_out_of_stock(product.name)
 
         {cheapest, true} ->
-          gettext("%{name}: przedsprzedaż od %{price} w %{shop}.",
+          gettext("%{name}: przedsprzedaż od %{price} – %{shop}.",
             name: product.name,
             price: Format.price(cheapest.price),
             shop: OfferComponents.priced_shop_name(cheapest)
           )
 
         {cheapest, false} ->
-          gettext("%{name}: najtaniej teraz %{price} w %{shop}.",
+          gettext("%{name}: najtaniej teraz %{price} – %{shop}.",
             name: product.name,
             price: Format.price(cheapest.price),
             shop: OfferComponents.priced_shop_name(cheapest)
@@ -197,7 +197,7 @@ defmodule TcgCheapWeb.SEO.Product do
   # The answer the product's card shows, for its alt text.
   defp answer(%{cheapest: %{price: price} = cheapest} = verdict),
     do:
-      gettext("%{verdict}: najtaniej teraz %{price} w %{shop}.",
+      gettext("%{verdict}: najtaniej teraz %{price} – %{shop}.",
         verdict: VerdictComponents.verdict_label(verdict),
         price: Format.price(price),
         shop: OfferComponents.priced_shop_name(cheapest)

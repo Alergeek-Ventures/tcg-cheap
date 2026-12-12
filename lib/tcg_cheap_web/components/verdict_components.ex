@@ -204,8 +204,8 @@ defmodule TcgCheapWeb.VerdictComponents do
         <p id={"#{@prefix}-price"} class="verdict-price">{Format.price(@offer.price)}</p>
         <p id={"#{@prefix}-shop"} class="verdict-shop">
           {if(@preorder?,
-            do: gettext("najtaniej w przedsprzedaży w"),
-            else: gettext("najtaniej teraz w")
+            do: gettext("najtaniej w przedsprzedaży:"),
+            else: gettext("najtaniej teraz:")
           )}&nbsp;<strong>{shop_name(@offer)}</strong><span :if={shop_note(@offer, @card?)}>, {shop_note(
             @offer,
             @card?
