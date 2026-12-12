@@ -280,6 +280,42 @@ defmodule TcgCheap.Sealed.Shops.Slovenia do
         shipping_from: Decimal.new("15"),
         free_shipping_from: nil,
         currency: "EUR"
+      },
+      # https://bangerpack.com/sidor/terms-and-conditions (2026-12-12): the
+      # shipping conditions its product pages' JSON-LD carries, by destination
+      # and weight, as its shop in Helsingborg sells in euros. Slovenia: €14.49
+      # up to 0.5 kg, €14.99 up to 2.7 kg, the row a 1 kg parcel falls in, and
+      # €15.49 up to 4.7 kg; none comes with free delivery.
+      "bangerpack" => %{
+        shipping_from: Decimal.new("14.99"),
+        free_shipping_from: nil,
+        currency: "EUR"
+      },
+      # https://www.empik.com/pomoc/cennik-dostaw (2026-12-12): its table for
+      # destinations outside Poland, "Przesyłka kurierska Kraj docelowy:
+      # kontynentalne kraje UE … 65,00 zł 0,00 zł" – the first figure for the
+      # first product, the second for each next; no free delivery is named.
+      "empik" => %{
+        shipping_from: Decimal.new("65"),
+        free_shipping_from: nil,
+        currency: "PLN"
+      },
+      # https://www.fyft.cz/cena-evropskeho-doruceni/ (2026-12-12): GLS courier
+      # to an address, prices include VAT, by destination and weight; the
+      # "do 5 kg" column, "Slovinsko 8,90 € …", the row a 1 kg parcel falls in.
+      # It names no free delivery for Slovenia.
+      "fyft" => %{
+        shipping_from: Decimal.new("8.90"),
+        free_shipping_from: nil,
+        currency: "EUR"
+      },
+      # https://www.planetaher.cz/vse-o-nakupu/ (2026-12-12): one row for
+      # "Polsko, Německo, Rakousko, Maďarsko, Slovinsko … GLS kurýr 260 Kč",
+      # cash on delivery not possible; it names no free delivery for them.
+      "planetaher" => %{
+        shipping_from: Decimal.new("260"),
+        free_shipping_from: nil,
+        currency: "CZK"
       }
     }
   end
