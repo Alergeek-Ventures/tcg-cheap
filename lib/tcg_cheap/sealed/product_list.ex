@@ -14,16 +14,18 @@ defmodule TcgCheap.Sealed.ProductList do
   @expansion_page_size 60
 
   @type filters :: %{
-          query: String.t(),
-          kind: atom() | nil,
-          edition: atom() | nil,
-          expansion: integer() | nil
+          required(:query) => String.t(),
+          required(:kind) => atom() | nil,
+          required(:edition) => atom() | nil,
+          required(:expansion) => integer() | nil,
+          optional(:sort) => :asc | :desc | nil
         }
 
   @doc """
   One page of the public list: products matching the filters, in stock in
-  the market first, then newest. Returns the summaries, whether more pages
-  follow and the total count.
+  the market first, then newest; with a `sort` `:asc` or `:desc`, cheapest
+  or dearest first at the price each row shows. Returns the summaries, whether
+  more pages follow and the total count.
   """
   @spec browse(filters(), non_neg_integer(), DateTime.t(), Market.t()) ::
           {[Summary.t()], boolean(), non_neg_integer()}
@@ -34,7 +36,7 @@ defmodule TcgCheap.Sealed.ProductList do
         filters.kind,
         filters.edition,
         filters.expansion,
-        Stock.list_order(market, now),
+        Stock.list_order(market, now, filters[:sort]),
         page: [limit: page_size(filters), offset: offset, count: true],
         query: [select: Summary.fields()],
         load: [

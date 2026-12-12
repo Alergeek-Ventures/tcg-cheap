@@ -290,8 +290,12 @@
 .guide-world .guide-product-copy { flex: 1 1 14rem; min-width: 0; }
 .guide-world .guide-product-name { font-size: 1.35rem; line-height: 1.05; overflow-wrap: anywhere; }
 .guide-world .guide-product-meta { color: var(--muted); font-size: .875rem; margin: .25rem 0 0; overflow-wrap: anywhere; }
-.guide-world .guide-product-price { align-items: baseline; display: flex; flex-wrap: wrap; font-size: .875rem; gap: .2rem .5rem; justify-content: flex-end; margin: 0; }
+.guide-world .guide-product-price { align-items: baseline; display: flex; flex-wrap: wrap; font-size: .875rem; gap: .2rem .5rem; justify-content: flex-end; margin: 0; max-inline-size: 100%; min-inline-size: 0; }
 .guide-world .guide-product-price strong { font: 700 1.5rem/1 "Barlow Condensed", sans-serif; }
+/* The Cardmarket reference under the row's price: its own line, small and
+   muted, wrapping at 12rem so it does not push the price off a phone's screen,
+   and on a phone inside the price's column. */
+.guide-world .guide-product-reference { color: var(--muted); flex-basis: 100%; font-size: .8125rem; max-inline-size: 12rem; overflow-wrap: anywhere; text-align: end; white-space: normal; }
 /* a card's Cardmarket price: the logo marks whose price it is */
 .guide-world .guide-product-cardmarket { align-items: center; display: inline-flex; gap: .35rem; }
 .guide-world .guide-product-cardmarket img { block-size: .8em; inline-size: .8em; }
@@ -518,6 +522,23 @@ html:has(.guide-pop[open]) .guide-world .guide-main::after { opacity: 1; pointer
 .guide-world .guide-search { transition: box-shadow .2s ease-out; }
 html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: color-mix(in srgb, var(--ink) 30%, var(--bench)); }
 
+/* The products' order menu: a chip like the card list's, its summary naming the
+   order and a badge counting a choice off the default. */
+.guide-world .guide-order-menu { position: relative; }
+.guide-world .guide-order-menu > summary { align-items: center; background: var(--paper); border: 1px solid var(--rule); color: var(--ink); cursor: pointer; display: inline-flex; font: 700 .95rem/1 "Barlow Condensed", sans-serif; gap: .35rem; min-block-size: 3rem; padding-inline: .6rem; position: relative; }
+.guide-world .guide-order-menu:has(.guide-chosen) > summary { padding-inline-end: 2.4rem; }
+.guide-world .guide-order-menu > summary:active { background: var(--orange); color: var(--paper); }
+.guide-world .guide-order-menu .guide-panel { border-block-start: 1px solid var(--ink); box-shadow: .375rem .375rem 0 var(--ink); inline-size: min(18rem, calc(100vw - 2rem)); inset-block-start: calc(100% + .35rem); inset-inline: 0 auto; max-block-size: min(70dvh, 30rem); padding: .9rem 1rem 1rem; }
+@media (hover: hover) and (pointer: fine) {
+  .guide-world .guide-order-menu > summary:not(:active):hover { border-color: var(--ink); }
+}
+/* A phone has no room for the panel under the chip, so it opens under the whole
+   heading, as wide as it. The badge still takes its place on the chip. */
+@media (max-width: 47.99rem) {
+  .guide-world .guide-results-heading { position: relative; }
+  .guide-world .guide-order-menu { position: static; }
+  .guide-world .guide-order-menu .guide-panel { box-shadow: none; inline-size: auto; inset-block-start: calc(100% + .35rem); inset-inline: 0; }
+}
 /* The products tab is also the kind menu, named after the chosen kind. */
 .guide-world .guide-kind-menu { display: grid; grid-template-rows: 1fr auto; min-inline-size: 0; }
 .guide-world .guide-kind-menu > summary { align-items: center; block-size: 100%; background: var(--ink); color: var(--paper); display: flex; font: 700 clamp(1rem, .9rem + .5vw, 1.2rem)/1.05 "Barlow Condensed", sans-serif; gap: .35rem; justify-content: center; padding-inline: var(--guide-tab-pad); position: relative; }

@@ -5,7 +5,10 @@ defmodule TcgCheap.Sealed.Preparations.Browse do
   language edition and Cardmarket expansion, and orders them: available in
   the market first (a Polish shop, unless the `stock` argument gives another
   market's products), then those available as a pre-order, then the best
-  matches of a search, then the newest Cardmarket additions.
+  matches of a search, then the newest Cardmarket additions. A `stock`
+  argument asking for a price order (`sort`) replaces the availability order:
+  the products the market prices come first, cheapest or dearest, at the
+  position `TcgCheap.Sealed.Stock` hands them.
   """
 
   use Ash.Resource.Preparation
@@ -98,6 +101,20 @@ defmodule TcgCheap.Sealed.Preparations.Browse do
 
   defp typo_candidate?(word),
     do: String.length(word) >= @min_typo_length and Regex.match?(~r/\A[a-z]+\z/, word)
+
+  # A price order: the products the market prices, cheapest or dearest first,
+  # the rest after them. Their positions come in the cached whole-market read
+  # (TcgCheap.Sealed.Stock), so no extra query orders the page.
+  defp stock_order(%{sort: sort, priced: priced}) when sort in [:asc, :desc] do
+    direction = if sort == :asc, do: :asc_nils_last, else: :desc_nils_last
+
+    [
+      {Ash.Sort.expr_sort(
+         fragment("array_position(?::uuid[], ?)", ^priced, id),
+         :integer
+       ), direction}
+    ]
+  end
 
   # Poland's availability is stored on each product; another market's comes
   # as the ids of its products in stock and on pre-order.

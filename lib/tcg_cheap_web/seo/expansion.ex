@@ -44,7 +44,7 @@ defmodule TcgCheapWeb.SEO.Expansion do
         ),
       alternates: SEO.alternates({:expansion, Catalogue.slug(name, id)}),
       robots:
-        if(Enum.any?(~w(q rodzaj wersja), &Map.has_key?(params, &1)),
+        if(Enum.any?(~w(q rodzaj wersja sort), &Map.has_key?(params, &1)),
           do: "noindex, follow",
           else: "index, follow"
         ),
