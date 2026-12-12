@@ -159,3 +159,63 @@ msgstr "Preços sem portes, exceto os marcados «com envio»."
 #, elixir-autogen, elixir-format
 msgid "Porównujemy najtańszą ofertę z ceną na Cardmarket z wysyłką: według niej sklepy wyceniają karty. Dobra cena jest co najmniej 5% niższa od niej i od samej ceny na Cardmarket bez wysyłki, normalna – najwyżej 10% wyższa od ceny z wysyłką, wyższa – drogo. Ceny szwedzkich sklepów są bez dostawy, zagranicznych – z wysyłką do Szwecji."
 msgstr "Comparamos a oferta mais barata com o preço no Cardmarket com portes: é por ele que as lojas fixam o preço das cartas. Um bom preço fica pelo menos 5 % abaixo dele e do preço no Cardmarket sem portes, um preço normal até 10 % acima do preço com portes, acima disso é caro. Os preços das lojas suecas não incluem portes; os das lojas estrangeiras incluem envio para a Suécia."
+
+#: lib/tcg_cheap/countries/sweden.ex:273
+#, elixir-autogen, elixir-format
+msgid "Dziś żaden sklep w Szwecji nie ma nic na stanie."
+msgstr "Hoje nenhuma loja na Suécia tem nada em stock."
+
+#: lib/tcg_cheap/countries/sweden.ex:265
+#, elixir-autogen, elixir-format
+msgid "Dziś żaden sklep w Szwecji nie ma sealed produktu na stanie."
+msgstr "Hoje nenhuma loja na Suécia tem um produto sealed em stock."
+
+#: lib/tcg_cheap/countries/sweden.ex:261
+#, elixir-autogen, elixir-format
+msgid "Nie znamy jeszcze sklepów w Szwecji."
+msgstr "Ainda não conhecemos lojas na Suécia."
+
+#: lib/tcg_cheap/countries/sweden.ex:233
+#, elixir-autogen, elixir-format
+msgid "Sklepy i dostawa w Szwecji"
+msgstr "Lojas e entrega na Suécia"
+
+#: lib/tcg_cheap/countries/sweden.ex:239
+#, elixir-autogen, elixir-format
+msgid "Sklepy w Szwecji"
+msgstr "Lojas na Suécia"
+
+#: lib/tcg_cheap/countries/sweden.ex:236
+#, elixir-autogen, elixir-format
+msgid "Sklepy z Pokémon TCG i ceny dostawy w Szwecji"
+msgstr "Lojas de Pokémon TCG e preços de entrega na Suécia"
+
+#: lib/tcg_cheap/countries/sweden.ex:246
+#, elixir-autogen, elixir-format
+msgid "Sklepy z zagranicy z dostawą do Szwecji"
+msgstr "Lojas estrangeiras que entregam na Suécia"
+
+#: lib/tcg_cheap/countries/sweden.ex:250
+#, elixir-autogen, elixir-format
+msgid "Sklepy z zagranicy z dostawą do Szwecji: %{count}."
+msgstr "Lojas estrangeiras que entregam na Suécia: %{count}."
+
+#: lib/tcg_cheap/countries/sweden.ex:243
+#, elixir-autogen, elixir-format
+msgid "W sklepie w Szwecji (cena bez dostawy, sklep)"
+msgstr "Numa loja na Suécia (preço do artigo sem entrega, loja)"
+
+#: lib/tcg_cheap/countries/sweden.ex:269
+#, elixir-autogen, elixir-format
+msgid "Żaden znany nam sklep z zagranicy nie dostarcza do Szwecji."
+msgstr "Nenhuma loja estrangeira que conhecemos entrega na Suécia."
+
+#: lib/tcg_cheap/countries/sweden.ex:276
+#, elixir-autogen, elixir-format
+msgid "W Szwecji"
+msgstr "Na Suécia"
+
+#: lib/tcg_cheap/countries/sweden.ex:255
+#, elixir-autogen, elixir-format
+msgid "Liczby to produkty z ostatniego sprawdzenia sklepu; nie wszystkie muszą być dostępne z dostawą do Szwecji."
+msgstr "Os números são os produtos da última verificação da loja; não têm de estar todos disponíveis para entrega na Suécia."

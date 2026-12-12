@@ -158,3 +158,63 @@ msgstr "Není v obchodech s dopravou do Portugalska"
 #, elixir-autogen, elixir-format
 msgid "Porównujemy najtańszą ofertę z ceną na Cardmarket z wysyłką: według niej sklepy wyceniają karty. Dobra cena jest co najmniej 5% niższa od niej i od samej ceny na Cardmarket bez wysyłki, normalna – najwyżej 10% wyższa od ceny z wysyłką, wyższa – drogo. Ceny portugalskich sklepów są bez dostawy, zagranicznych – z wysyłką do Portugalii."
 msgstr "Nejlevnější nabídku porovnáváme s cenou na Cardmarketu včetně dopravy: podle ní obchody karty oceňují. Dobrá cena je alespoň o 5 % nižší než ona i než samotná cena na Cardmarketu bez dopravy, běžná nejvýš o 10 % vyšší než cena s dopravou, vyšší je draho. Ceny portugalských obchodů jsou bez dopravy, zahraničních – s dopravou do Portugalska."
+
+#: lib/tcg_cheap/countries/portugal.ex:265
+#, elixir-autogen, elixir-format
+msgid "Dziś żaden sklep w Portugalii nie ma nic na stanie."
+msgstr "Dnes nemá žádný obchod v Portugalsku nic skladem."
+
+#: lib/tcg_cheap/countries/portugal.ex:257
+#, elixir-autogen, elixir-format
+msgid "Dziś żaden sklep w Portugalii nie ma sealed produktu na stanie."
+msgstr "Dnes nemá žádný obchod v Portugalsku sealed produkt skladem."
+
+#: lib/tcg_cheap/countries/portugal.ex:253
+#, elixir-autogen, elixir-format
+msgid "Nie znamy jeszcze sklepów w Portugalii."
+msgstr "Obchody v Portugalsku ještě neznáme."
+
+#: lib/tcg_cheap/countries/portugal.ex:223
+#, elixir-autogen, elixir-format
+msgid "Sklepy i dostawa w Portugalii"
+msgstr "Obchody a doprava v Portugalsku"
+
+#: lib/tcg_cheap/countries/portugal.ex:230
+#, elixir-autogen, elixir-format
+msgid "Sklepy w Portugalii"
+msgstr "Obchody v Portugalsku"
+
+#: lib/tcg_cheap/countries/portugal.ex:227
+#, elixir-autogen, elixir-format
+msgid "Sklepy z Pokémon TCG i ceny dostawy w Portugalii"
+msgstr "Obchody s Pokémon TCG a ceny dopravy v Portugalsku"
+
+#: lib/tcg_cheap/countries/portugal.ex:237
+#, elixir-autogen, elixir-format
+msgid "Sklepy z zagranicy z dostawą do Portugalii"
+msgstr "Zahraniční obchody, které dodávají do Portugalska"
+
+#: lib/tcg_cheap/countries/portugal.ex:242
+#, elixir-autogen, elixir-format
+msgid "Sklepy z zagranicy z dostawą do Portugalii: %{count}."
+msgstr "Zahraniční obchody, které dodávají do Portugalska: %{count}."
+
+#: lib/tcg_cheap/countries/portugal.ex:234
+#, elixir-autogen, elixir-format
+msgid "W sklepie w Portugalii (cena bez dostawy, sklep)"
+msgstr "V obchodě v Portugalsku (cena bez dopravy, obchod)"
+
+#: lib/tcg_cheap/countries/portugal.ex:261
+#, elixir-autogen, elixir-format
+msgid "Żaden znany nam sklep z zagranicy nie dostarcza do Portugalii."
+msgstr "Žádný nám známý zahraniční obchod nedodává do Portugalska."
+
+#: lib/tcg_cheap/countries/portugal.ex:268
+#, elixir-autogen, elixir-format
+msgid "W Portugalii"
+msgstr "V Portugalsku"
+
+#: lib/tcg_cheap/countries/portugal.ex:247
+#, elixir-autogen, elixir-format
+msgid "Liczby to produkty z ostatniego sprawdzenia sklepu; nie wszystkie muszą być dostępne z dostawą do Portugalii."
+msgstr "Čísla jsou produkty z poslední kontroly obchodu; ne všechny musí být dostupné při dodání do Portugalska."

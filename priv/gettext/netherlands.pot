@@ -165,3 +165,63 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "Porównujemy najtańszą ofertę z ceną na Cardmarket z wysyłką: według niej sklepy wyceniają karty. Dobra cena jest co najmniej 5% niższa od niej i od samej ceny na Cardmarket bez wysyłki, normalna – najwyżej 10% wyższa od ceny z wysyłką, wyższa – drogo. Ceny holenderskich sklepów są bez dostawy, zagranicznych – z wysyłką do Holandii."
 msgstr ""
+
+#: lib/tcg_cheap/countries/netherlands.ex:271
+#, elixir-autogen, elixir-format
+msgid "Dziś żaden sklep w Holandii nie ma nic na stanie."
+msgstr ""
+
+#: lib/tcg_cheap/countries/netherlands.ex:263
+#, elixir-autogen, elixir-format
+msgid "Dziś żaden sklep w Holandii nie ma sealed produktu na stanie."
+msgstr ""
+
+#: lib/tcg_cheap/countries/netherlands.ex:259
+#, elixir-autogen, elixir-format
+msgid "Nie znamy jeszcze sklepów w Holandii."
+msgstr ""
+
+#: lib/tcg_cheap/countries/netherlands.ex:229
+#, elixir-autogen, elixir-format
+msgid "Sklepy i dostawa w Holandii"
+msgstr ""
+
+#: lib/tcg_cheap/countries/netherlands.ex:236
+#, elixir-autogen, elixir-format
+msgid "Sklepy w Holandii"
+msgstr ""
+
+#: lib/tcg_cheap/countries/netherlands.ex:233
+#, elixir-autogen, elixir-format
+msgid "Sklepy z Pokémon TCG i ceny dostawy w Holandii"
+msgstr ""
+
+#: lib/tcg_cheap/countries/netherlands.ex:243
+#, elixir-autogen, elixir-format
+msgid "Sklepy z zagranicy z dostawą do Holandii"
+msgstr ""
+
+#: lib/tcg_cheap/countries/netherlands.ex:248
+#, elixir-autogen, elixir-format
+msgid "Sklepy z zagranicy z dostawą do Holandii: %{count}."
+msgstr ""
+
+#: lib/tcg_cheap/countries/netherlands.ex:240
+#, elixir-autogen, elixir-format
+msgid "W sklepie w Holandii (cena bez dostawy, sklep)"
+msgstr ""
+
+#: lib/tcg_cheap/countries/netherlands.ex:267
+#, elixir-autogen, elixir-format
+msgid "Żaden znany nam sklep z zagranicy nie dostarcza do Holandii."
+msgstr ""
+
+#: lib/tcg_cheap/countries/netherlands.ex:274
+#, elixir-autogen, elixir-format
+msgid "W Holandii"
+msgstr ""
+
+#: lib/tcg_cheap/countries/netherlands.ex:253
+#, elixir-autogen, elixir-format
+msgid "Liczby to produkty z ostatniego sprawdzenia sklepu; nie wszystkie muszą być dostępne z dostawą do Holandii."
+msgstr ""

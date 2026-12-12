@@ -165,3 +165,63 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "Porównujemy najtańszą ofertę z ceną na Cardmarket z wysyłką: według niej sklepy wyceniają karty. Dobra cena jest co najmniej 5% niższa od niej i od samej ceny na Cardmarket bez wysyłki, normalna – najwyżej 10% wyższa od ceny z wysyłką, wyższa – drogo. Ceny słoweńskich sklepów są bez dostawy, zagranicznych – z wysyłką do Słowenii."
 msgstr ""
+
+#: lib/tcg_cheap/countries/slovenia.ex:261
+#, elixir-autogen, elixir-format
+msgid "Dziś żaden sklep w Słowenii nie ma nic na stanie."
+msgstr ""
+
+#: lib/tcg_cheap/countries/slovenia.ex:253
+#, elixir-autogen, elixir-format
+msgid "Dziś żaden sklep w Słowenii nie ma sealed produktu na stanie."
+msgstr ""
+
+#: lib/tcg_cheap/countries/slovenia.ex:249
+#, elixir-autogen, elixir-format
+msgid "Nie znamy jeszcze sklepów w Słowenii."
+msgstr ""
+
+#: lib/tcg_cheap/countries/slovenia.ex:221
+#, elixir-autogen, elixir-format
+msgid "Sklepy i dostawa w Słowenii"
+msgstr ""
+
+#: lib/tcg_cheap/countries/slovenia.ex:227
+#, elixir-autogen, elixir-format
+msgid "Sklepy w Słowenii"
+msgstr ""
+
+#: lib/tcg_cheap/countries/slovenia.ex:224
+#, elixir-autogen, elixir-format
+msgid "Sklepy z Pokémon TCG i ceny dostawy w Słowenii"
+msgstr ""
+
+#: lib/tcg_cheap/countries/slovenia.ex:234
+#, elixir-autogen, elixir-format
+msgid "Sklepy z zagranicy z dostawą do Słowenii"
+msgstr ""
+
+#: lib/tcg_cheap/countries/slovenia.ex:238
+#, elixir-autogen, elixir-format
+msgid "Sklepy z zagranicy z dostawą do Słowenii: %{count}."
+msgstr ""
+
+#: lib/tcg_cheap/countries/slovenia.ex:231
+#, elixir-autogen, elixir-format
+msgid "W sklepie w Słowenii (cena bez dostawy, sklep)"
+msgstr ""
+
+#: lib/tcg_cheap/countries/slovenia.ex:257
+#, elixir-autogen, elixir-format
+msgid "Żaden znany nam sklep z zagranicy nie dostarcza do Słowenii."
+msgstr ""
+
+#: lib/tcg_cheap/countries/slovenia.ex:264
+#, elixir-autogen, elixir-format
+msgid "W Słowenii"
+msgstr ""
+
+#: lib/tcg_cheap/countries/slovenia.ex:243
+#, elixir-autogen, elixir-format
+msgid "Liczby to produkty z ostatniego sprawdzenia sklepu; nie wszystkie muszą być dostępne z dostawą do Słowenii."
+msgstr ""

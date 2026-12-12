@@ -166,3 +166,63 @@ msgstr "Ni v trgovinah z dostavo na Hrvaško"
 #, elixir-autogen, elixir-format
 msgid "Porównujemy najtańszą ofertę z ceną na Cardmarket z wysyłką: według niej sklepy wyceniają karty. Dobra cena jest co najmniej 5% niższa od niej i od samej ceny na Cardmarket bez wysyłki, normalna – najwyżej 10% wyższa od ceny z wysyłką, wyższa – drogo. Ceny chorwackich sklepów są bez dostawy, zagranicznych – z wysyłką do Chorwacji."
 msgstr "Najcenejšo ponudbo primerjamo s ceno na Cardmarketu z dostavo: po njej trgovine določajo cene kart. Dobra cena je vsaj 5 % nižja od nje in od same cene na Cardmarketu brez dostave, običajna največ 10 % višja od cene z dostavo, višja je draga. Cene hrvaških trgovin so brez dostave, tujih trgovin pa z dostavo na Hrvaško."
+
+#: lib/tcg_cheap/countries/croatia.ex:262
+#, elixir-autogen, elixir-format
+msgid "Dziś żaden sklep w Chorwacji nie ma nic na stanie."
+msgstr "Danes nobena trgovina na Hrvaškem nima ničesar na zalogi."
+
+#: lib/tcg_cheap/countries/croatia.ex:254
+#, elixir-autogen, elixir-format
+msgid "Dziś żaden sklep w Chorwacji nie ma sealed produktu na stanie."
+msgstr "Danes nobena trgovina na Hrvaškem nima sealed izdelka na zalogi."
+
+#: lib/tcg_cheap/countries/croatia.ex:250
+#, elixir-autogen, elixir-format
+msgid "Nie znamy jeszcze sklepów w Chorwacji."
+msgstr "Trgovin na Hrvaškem še ne poznamo."
+
+#: lib/tcg_cheap/countries/croatia.ex:222
+#, elixir-autogen, elixir-format
+msgid "Sklepy i dostawa w Chorwacji"
+msgstr "Trgovine in dostava na Hrvaškem"
+
+#: lib/tcg_cheap/countries/croatia.ex:228
+#, elixir-autogen, elixir-format
+msgid "Sklepy w Chorwacji"
+msgstr "Trgovine na Hrvaškem"
+
+#: lib/tcg_cheap/countries/croatia.ex:225
+#, elixir-autogen, elixir-format
+msgid "Sklepy z Pokémon TCG i ceny dostawy w Chorwacji"
+msgstr "Trgovine s Pokémon TCG in cene dostave na Hrvaškem"
+
+#: lib/tcg_cheap/countries/croatia.ex:235
+#, elixir-autogen, elixir-format
+msgid "Sklepy z zagranicy z dostawą do Chorwacji"
+msgstr "Tuje trgovine, ki dostavljajo na Hrvaško"
+
+#: lib/tcg_cheap/countries/croatia.ex:239
+#, elixir-autogen, elixir-format
+msgid "Sklepy z zagranicy z dostawą do Chorwacji: %{count}."
+msgstr "Tuje trgovine, ki dostavljajo na Hrvaško: %{count}."
+
+#: lib/tcg_cheap/countries/croatia.ex:232
+#, elixir-autogen, elixir-format
+msgid "W sklepie w Chorwacji (cena bez dostawy, sklep)"
+msgstr "V trgovini na Hrvaškem (cena brez dostave, trgovina)"
+
+#: lib/tcg_cheap/countries/croatia.ex:258
+#, elixir-autogen, elixir-format
+msgid "Żaden znany nam sklep z zagranicy nie dostarcza do Chorwacji."
+msgstr "Nobena nam znana tuja trgovina ne dostavlja na Hrvaško."
+
+#: lib/tcg_cheap/countries/croatia.ex:265
+#, elixir-autogen, elixir-format
+msgid "W Chorwacji"
+msgstr "Na Hrvaškem"
+
+#: lib/tcg_cheap/countries/croatia.ex:244
+#, elixir-autogen, elixir-format
+msgid "Liczby to produkty z ostatniego sprawdzenia sklepu; nie wszystkie muszą być dostępne z dostawą do Chorwacji."
+msgstr "Številke so izdelki iz zadnjega preverjanja trgovine; vsi morda niso na voljo za dostavo na Hrvaško."
