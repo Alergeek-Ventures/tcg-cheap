@@ -4084,6 +4084,11 @@ msgstr "Itt maradok"
 msgid "ok. %{amount} mln %{currency}"
 msgstr "kb. %{amount} millió %{currency}"
 
+#: lib/tcg_cheap_web/format.ex:237
+#, elixir-autogen
+msgid "ok. %{amount} mln"
+msgstr "kb. %{amount} millió"
+
 #: lib/tcg_cheap_web/format.ex:239
 #, elixir-autogen
 msgid "ok. %{amount} tys. %{currency}"

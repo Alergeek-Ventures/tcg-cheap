@@ -230,8 +230,12 @@ defmodule TcgCheapWeb.Format do
       Decimal.gte?(value, 1_000_000) ->
         {amount, sign} = about_parts(value, currency, 1_000_000, 1)
 
-        gettext("ok. %{amount} mln %{currency}", amount: amount, currency: sign)
-        |> String.trim_trailing()
+        # The currencies whose symbol leads the amount leave the placeholder
+        # empty; a language may then need a different sentence without it.
+        case sign do
+          "" -> gettext("ok. %{amount} mln", amount: amount)
+          sign -> gettext("ok. %{amount} mln %{currency}", amount: amount, currency: sign)
+        end
 
       Decimal.gte?(value, 10_000) ->
         {amount, sign} = about_parts(value, currency, 1_000, 0)

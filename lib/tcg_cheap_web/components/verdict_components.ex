@@ -378,7 +378,7 @@ defmodule TcgCheapWeb.VerdictComponents do
         # the empty currency placeholder leaves the one space it stood in.
         "£" ->
           gettext("Kurs %{rate} %{currency} za euro z kursów NBP z %{date}.",
-            rate: Format.price(rate.rate),
+            rate: "£" <> Format.rate(rate.rate, 4),
             currency: "",
             date: Format.date(rate.date)
           )
