@@ -1956,3 +1956,12 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
 @media (hover: hover) and (pointer: fine) { .guide-world .scanner-camera:hover { color: var(--orange); } }
 /* Inside the field the button keeps its width and the query takes the rest. */
 .guide-world .guide-search-field:has(.scanner-camera) .guide-search-input { flex: 1 1 auto; inline-size: auto; min-inline-size: 0; }
+
+/* A 404 is a page of the site: the search above it, then the way back to the two lists. */
+.guide-world .not-found-main { display: grid; gap: 1rem; justify-items: start; max-inline-size: 48rem; }
+.guide-world .not-found-title { font-size: clamp(2.25rem, 1.6rem + 3vw, 3.5rem); line-height: 1; margin: 0; }
+.guide-world .not-found-lead { font-size: clamp(1.0625rem, 2vw, 1.1875rem); line-height: 1.6; margin: 0; text-wrap: pretty; }
+.guide-world .not-found-links { display: flex; flex-wrap: wrap; gap: .75rem; list-style: none; margin: .5rem 0 0; padding: 0; }
+.guide-world .not-found-links a { align-items: center; background: var(--paper); border: 1px solid var(--ink); box-shadow: .25rem .25rem 0 var(--ink); color: var(--ink); display: inline-flex; font-weight: 700; min-block-size: 3rem; padding-inline: 1rem; text-decoration: none; }
+.guide-world .not-found-links a:active { color: var(--orange); }
+@media (hover: hover) and (pointer: fine) { .guide-world .not-found-links a:hover { color: var(--orange); } }

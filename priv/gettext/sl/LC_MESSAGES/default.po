@@ -5582,3 +5582,8 @@ msgstr "Zapečatena"
 #, elixir-autogen, elixir-format
 msgid "Gradowane karty"
 msgstr "Ocenjene karte"
+
+#: lib/tcg_cheap_web/controllers/error_html.ex:40
+#, elixir-autogen, elixir-format
+msgid "Tej strony nie ma w TCG Cheap. Sprawdź adres albo poszukaj produktu lub karty."
+msgstr "Te strani v TCG Cheap ni. Preveri naslov ali poišči izdelek ali karto."

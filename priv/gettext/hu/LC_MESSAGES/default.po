@@ -5512,3 +5512,8 @@ msgstr "Bontatlan"
 #, elixir-autogen, elixir-format
 msgid "Gradowane karty"
 msgstr "Gradelt kártyák"
+
+#: lib/tcg_cheap_web/controllers/error_html.ex:40
+#, elixir-autogen, elixir-format
+msgid "Tej strony nie ma w TCG Cheap. Sprawdź adres albo poszukaj produktu lub karty."
+msgstr "Ilyen oldal nincs a TCG Cheapen. Ellenőrizd a címet, vagy keress terméket vagy kártyát."

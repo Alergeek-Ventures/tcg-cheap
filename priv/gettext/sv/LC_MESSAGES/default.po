@@ -5520,3 +5520,8 @@ msgstr "Förseglade"
 #, elixir-autogen, elixir-format
 msgid "Gradowane karty"
 msgstr "Graderade kort"
+
+#: lib/tcg_cheap_web/controllers/error_html.ex:40
+#, elixir-autogen, elixir-format
+msgid "Tej strony nie ma w TCG Cheap. Sprawdź adres albo poszukaj produktu lub karty."
+msgstr "Den här sidan finns inte på TCG Cheap. Kontrollera adressen eller sök efter en produkt eller ett kort."

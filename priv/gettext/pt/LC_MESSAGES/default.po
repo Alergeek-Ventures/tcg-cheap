@@ -5518,3 +5518,8 @@ msgstr "Selados"
 #, elixir-autogen, elixir-format
 msgid "Gradowane karty"
 msgstr "Cartas graduadas"
+
+#: lib/tcg_cheap_web/controllers/error_html.ex:40
+#, elixir-autogen, elixir-format
+msgid "Tej strony nie ma w TCG Cheap. Sprawdź adres albo poszukaj produktu lub karty."
+msgstr "Esta página não existe no TCG Cheap. Verifica o endereço ou procura um produto ou uma carta."

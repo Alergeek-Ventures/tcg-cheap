@@ -46,7 +46,7 @@ defmodule TcgCheapWeb.Locale do
   def call(conn, region_code) do
     region = Region.fetch!(region_code)
     conn = fetch_cookies(conn)
-    {language, conn} = language(conn, region)
+    {language, conn} = request_language(conn, region)
     put(region, language)
 
     conn
@@ -55,10 +55,25 @@ defmodule TcgCheapWeb.Locale do
     |> Plug.Conn.assign(:region_hint, region_hint(conn, region))
   end
 
+  @doc """
+  The language a request is shown in: the visitor's cookie choice, or a
+  language still kept in the session, else the region's own. Reads the
+  request the same way the plug above does.
+  """
+  @spec language(Plug.Conn.t(), Region.t()) :: String.t()
+  def language(conn, region) do
+    conn = fetch_cookies(conn)
+    conn = if conn.private[:plug_session_fetch], do: fetch_session(conn), else: conn
+    {language, _conn} = request_language(conn, region)
+    language
+  end
+
   # Without a language cookie, a language kept in the session (`:locale`)
   # becomes the cookie and leaves the session.
-  defp language(conn, region) do
-    case {Region.language(conn.cookies[@language_cookie]), get_session(conn, :locale)} do
+  defp request_language(conn, region) do
+    kept = if conn.private[:plug_session], do: get_session(conn, :locale)
+
+    case {Region.language(conn.cookies[@language_cookie]), kept} do
       {nil, kept} when kept in ["pl", "en"] ->
         {kept, conn |> delete_session(:locale) |> put_language_cookie(kept)}
 
