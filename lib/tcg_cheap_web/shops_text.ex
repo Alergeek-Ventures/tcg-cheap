@@ -66,7 +66,8 @@ defmodule TcgCheapWeb.ShopsText do
 
   @doc "A set's premiere day, said under its name while the set is still to come."
   @spec set_release(map()) :: String.t()
-  def set_release(%{released_on: date}), do: gettext("Premiera %{date}.", date: Format.date(date))
+  def set_release(%{released_on: date}),
+    do: Format.sentence(gettext("Premiera %{date}.", date: Format.date(date)))
 
   @doc "The sets table's second column, beside the country's own column."
   @spec set_abroad_column() :: String.t()
@@ -111,9 +112,11 @@ defmodule TcgCheapWeb.ShopsText do
 
   def set_no_offer(%{last_stocked_on: date}),
     do:
-      gettext(
-        "Dziś nie ma go w żadnym sklepie, który sprawdzamy. Ostatnio widziany %{date}.",
-        date: Format.date(date)
+      Format.sentence(
+        gettext(
+          "Dziś nie ma go w żadnym sklepie, który sprawdzamy. Ostatnio widziany %{date}.",
+          date: Format.date(date)
+        )
       )
 
   @doc "What a shop publishes: a singles-only shop says so and has no sealed line."
