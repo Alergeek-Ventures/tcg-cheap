@@ -913,13 +913,14 @@ defmodule TcgCheap.Sealed.Shops.Netherlands do
   @doc """
   Deliveries to the Netherlands of shops abroad, by shop key: the cheapest
   delivery of a small parcel to an Amsterdam address, in the currency the shop
-  quoted it, read from the shops' carts or delivery pages on 2026-11-16 (a
-  rate by weight is the one a single boxed product reaches). Only
-  Collecthors publishes a free-delivery threshold for the Netherlands. Shops abroad
-  without a known price for the Netherlands are left out. The Shopify shops
-  whose cart answered Dutch buyers in euro charge them prices of their own
-  (`price_currency`): the German and Portuguese ones as for Croatia, the
-  Swedish and Polish ones in euro instead of their kronor or złoty.
+  quoted it, read from the shops' carts or delivery pages, as each entry's
+  comment names its source and date (a rate by weight is the one a single
+  boxed product reaches). Only Collecthors publishes a free-delivery threshold
+  for the Netherlands. Shops abroad without a known price for the Netherlands
+  are left out. The Shopify shops whose cart answered Dutch buyers in euro
+  charge them prices of their own (`price_currency`): the German and
+  Portuguese ones as for Croatia, the Swedish and Polish ones in euro instead of
+  their kronor or złoty.
   """
   def deliveries do
     %{
@@ -1080,6 +1081,42 @@ defmodule TcgCheap.Sealed.Shops.Netherlands do
         shipping_from: Decimal.new("5.90"),
         free_shipping_from: Decimal.new("100"),
         currency: "GBP"
+      },
+      # https://bangerpack.com/sidor/terms-and-conditions (2026-12-12): the
+      # shipping conditions its product pages' JSON-LD carries, by destination
+      # and weight, as its shop in Helsingborg sells in euros. The Netherlands:
+      # €11.49 up to 0.5 kg, €11.99 up to 2.7 kg, the row a 1 kg parcel falls
+      # in, and €12.49 up to 4.7 kg; none comes with free delivery.
+      "bangerpack" => %{
+        shipping_from: Decimal.new("11.99"),
+        free_shipping_from: nil,
+        currency: "EUR"
+      },
+      # https://www.empik.com/pomoc/cennik-dostaw (2026-12-12): its table for
+      # destinations outside Poland, "Przesyłka kurierska Kraj docelowy:
+      # kontynentalne kraje UE … 65,00 zł 0,00 zł" – the first figure for the
+      # first product, the second for each next; no free delivery is named.
+      "empik" => %{
+        shipping_from: Decimal.new("65"),
+        free_shipping_from: nil,
+        currency: "PLN"
+      },
+      # https://www.fyft.cz/cena-evropskeho-doruceni/ (2026-12-12): GLS courier
+      # to an address, prices include VAT, by destination and weight; the
+      # "do 5 kg" column, "Nizozemsko 7,90 € …", the row a 1 kg parcel falls
+      # in. It names no free delivery for the Netherlands.
+      "fyft" => %{
+        shipping_from: Decimal.new("7.90"),
+        free_shipping_from: nil,
+        currency: "EUR"
+      },
+      # https://www.tcgpark.com/delivery-information (2026-12-12): a flat rate
+      # per country, taxes included; "Netherlands 3-6 11.01 € —", and the 99 €
+      # free-delivery threshold it states for Slovenia and Croatia only.
+      "tcgpark" => %{
+        shipping_from: Decimal.new("11.01"),
+        free_shipping_from: nil,
+        currency: "EUR"
       }
     }
   end
