@@ -336,16 +336,25 @@ defmodule TcgCheapWeb.PageMarkdown do
   delivery.
   """
   def shops(seo, page) do
-    page(seo, nil, [
-      ShopsText.basis(),
-      section(gettext("Sety w sklepach"), [
-        ShopsText.set_stock_note(),
-        sets_stock_list(page.sets)
-      ]),
-      section(RegionText.shops_domestic_title(), shops_list(page.shops)),
-      section(RegionText.shops_abroad_title(), abroad_list(page.abroad))
-    ])
+    page(
+      seo,
+      nil,
+      [
+        ShopsText.basis(),
+        section(gettext("Sety w sklepach"), [
+          ShopsText.set_stock_note(),
+          sets_stock_list(page.sets)
+        ]),
+        section(RegionText.shops_domestic_title(), shops_list(page.shops))
+      ] ++ abroad_section(page.abroad)
+    )
   end
+
+  # A region no shop abroad delivers to has no section for them.
+  defp abroad_section([]), do: []
+
+  defp abroad_section(abroad),
+    do: [section(RegionText.shops_abroad_title(), abroad_list(abroad))]
 
   defp sets_stock_list(sets) do
     list(

@@ -24,6 +24,8 @@ defmodule TcgCheapWeb.ShopsText do
   region's own (`TcgCheapWeb.RegionText`), in its grammatical form.
   """
   @spec answer(map()) :: String.t()
+  def answer(%{shops: shops, abroad: []}), do: domestic_answer(shops)
+
   def answer(%{shops: shops, abroad: abroad}),
     do: domestic_answer(shops) <> " " <> abroad_answer(abroad)
 
@@ -38,8 +40,6 @@ defmodule TcgCheapWeb.ShopsText do
         gettext("Sealed produkty kupisz dziś w %{shops}.", shops: Format.in_shops(count))
     end
   end
-
-  defp abroad_answer([]), do: RegionText.shops_no_abroad()
 
   defp abroad_answer(abroad),
     do: RegionText.shops_abroad_count(Format.number(length(abroad)))

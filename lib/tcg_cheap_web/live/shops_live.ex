@@ -143,7 +143,9 @@ defmodule TcgCheapWeb.ShopsLive do
                       <tr>
                         <th scope="col">{gettext("Set")}</th>
                         <th scope="col">{RegionText.shops_domestic_column()}</th>
-                        <th scope="col">{ShopsText.set_abroad_column()}</th>
+                        <th :if={@directory.abroad != []} scope="col">
+                          {ShopsText.set_abroad_column()}
+                        </th>
                       </tr>
                     </thead>
                     <tbody>
@@ -170,7 +172,7 @@ defmodule TcgCheapWeb.ShopsLive do
                           </span>
                         </td>
                         <td
-                          :if={set.domestic || set.abroad}
+                          :if={@directory.abroad != [] && (set.domestic || set.abroad)}
                           data-label={ShopsText.set_abroad_short()}
                         >
                           <.set_offer :if={set.abroad} offer={set.abroad} abroad />
@@ -180,7 +182,7 @@ defmodule TcgCheapWeb.ShopsLive do
                         </td>
                         <td
                           :if={!set.domestic and !set.abroad}
-                          colspan="2"
+                          colspan={if @directory.abroad == [], do: "1", else: "2"}
                           class="set-none"
                         >
                           {ShopsText.set_no_offer(set)}
@@ -229,14 +231,12 @@ defmodule TcgCheapWeb.ShopsLive do
               </section>
 
               <section
+                :if={@directory.abroad != []}
                 id="sklepy-z-zagranicy"
                 class="expensive-section expensive-column"
                 aria-labelledby="sklepy-z-zagranicy-title"
               >
                 <h2 id="sklepy-z-zagranicy-title">{RegionText.shops_abroad_title()}</h2>
-                <p :if={@directory.abroad == []} class="shops-note">
-                  {RegionText.shops_no_abroad()}
-                </p>
                 <p :if={@abroad != []} class="shops-note">
                   {RegionText.shops_abroad_note()}
                 </p>
