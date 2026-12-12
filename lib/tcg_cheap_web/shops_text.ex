@@ -223,6 +223,9 @@ defmodule TcgCheapWeb.ShopsText do
 
   def delivery(%{delivery: nil}), do: gettext("Nie znamy ceny dostawy.")
 
+  def delivery(%{delivery: %{shipping_from: nil, free_shipping_from: free}}),
+    do: gettext("darmowa dostawa od %{amount}", amount: Format.price(free))
+
   def delivery(%{delivery: %{shipping_from: shipping, free_shipping_from: nil}}),
     do: gettext("Dostawa od %{price}.", price: Format.price(shipping))
 
@@ -238,6 +241,9 @@ defmodule TcgCheapWeb.ShopsText do
   def delivery_cell(%{delivery_reason: :no_rate}), do: gettext("brak kursu waluty")
   def delivery_cell(%{delivery_reason: :listed}), do: gettext("nieznana")
   def delivery_cell(%{delivery: nil}), do: gettext("nieznana")
+
+  def delivery_cell(%{delivery: %{shipping_from: nil, free_shipping_from: free}}),
+    do: gettext("darmowa od %{amount}", amount: Format.price(free))
 
   def delivery_cell(%{delivery: %{shipping_from: shipping, free_shipping_from: nil}}),
     do: gettext("od %{price}", price: Format.price(shipping))
