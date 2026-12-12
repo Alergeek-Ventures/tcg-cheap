@@ -19,14 +19,12 @@ defmodule TcgCheapWeb.ShopsLive do
 
   use Gettext, backend: TcgCheapWeb.Gettext
 
-  import TcgCheapWeb.ArticleComponents
   import TcgCheapWeb.SiteComponents
 
   alias TcgCheap.Sealed.{Catalogue, SetStock, ShopDirectory}
 
   alias TcgCheapWeb.{
     Format,
-    Locale,
     Paths,
     RegionText,
     SEO,
@@ -43,12 +41,9 @@ defmodule TcgCheapWeb.ShopsLive do
   @impl true
   def mount(_params, _session, socket) do
     if ShopDirectory.available?(socket.assigns.region.market) do
-      {directory, stock, seo} =
-        article_locale(socket.assigns.region, fn ->
-          directory = ShopDirectory.directory(socket.assigns.region.market)
-
-          {directory, SetStock.stock(socket.assigns.region.market), SEO.Shops.metadata(directory)}
-        end)
+      directory = ShopDirectory.directory(socket.assigns.region.market)
+      stock = SetStock.stock(socket.assigns.region.market)
+      seo = SEO.Shops.metadata(directory)
 
       {with_stock, rest} = Enum.split_with(directory.shops, &ShopsText.has_stock?/1)
       rest_groups = rest_groups(rest)
@@ -67,7 +62,6 @@ defmodule TcgCheapWeb.ShopsLive do
          abroad: abroad,
          abroad_unknown: abroad_unknown
        )
-       |> Locale.put_article_language()
        |> VisitorLocation.assign_location()}
     else
       raise NotFound
@@ -115,163 +109,161 @@ defmodule TcgCheapWeb.ShopsLive do
         </.site_header>
         <main id="shops" class="guide-main expensive-cards">
           <SiteSearch.search_bar form={@site_search} />
-          <.article_language region={@region}>
-            <article class="expensive-article" lang={@region.language}>
-              <header class="expensive-intro expensive-column">
-                <h1 id="shops-title">{RegionText.shops_title()}</h1>
-                <p id="shops-answer" class="expensive-lead">
-                  {ShopsText.answer(@directory)}
-                </p>
-                <p id="shops-basis" class="shops-note">{ShopsText.basis()}</p>
-                <p id="shops-products" class="shops-note">
-                  {gettext("Ceny wszystkich produktów z tych sklepów są w jednej liście:")}
-                  <.link navigate={Paths.products()}>{gettext("Ceny produktów")}</.link>.
-                </p>
-              </header>
+          <article class="expensive-article">
+            <header class="expensive-intro expensive-column">
+              <h1 id="shops-title">{RegionText.shops_title()}</h1>
+              <p id="shops-answer" class="expensive-lead">
+                {ShopsText.answer(@directory)}
+              </p>
+              <p id="shops-basis" class="shops-note">{ShopsText.basis()}</p>
+              <p id="shops-products" class="shops-note">
+                {gettext("Ceny wszystkich produktów z tych sklepów są w jednej liście:")}
+                <.link navigate={Paths.products()}>{gettext("Ceny produktów")}</.link>.
+              </p>
+            </header>
 
-              <section
-                id="sety"
-                class="expensive-section expensive-column"
-                aria-labelledby="sety-title"
+            <section
+              id="sety"
+              class="expensive-section expensive-column"
+              aria-labelledby="sety-title"
+            >
+              <h2 id="sety-title">{gettext("Sety w sklepach")}</h2>
+              <p class="shops-note">{ShopsText.set_stock_note()}</p>
+              <div class="article-table">
+                <table id="sets-stock" class="shops-table sets-table">
+                  <caption class="sr-only">{gettext("Sety w sklepach")}</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">{gettext("Set")}</th>
+                      <th scope="col">{RegionText.shops_domestic_column()}</th>
+                      <th :if={@directory.abroad != []} scope="col">
+                        {ShopsText.set_abroad_column()}
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr :for={set <- @stock.sets} id={"set-#{set.id}"}>
+                      <th scope="row">
+                        <.link
+                          class="shops-name"
+                          navigate={Paths.expansion(Catalogue.slug(set.name, set.id))}
+                        >{set.name}</.link>
+                        <span
+                          :if={set.unreleased? && (set.domestic || set.abroad)}
+                          class="shops-meta"
+                        >
+                          {ShopsText.set_release(set)}
+                        </span>
+                      </th>
+                      <td
+                        :if={set.domestic || set.abroad}
+                        data-label={RegionText.shops_domestic_short()}
+                      >
+                        <.set_offer :if={set.domestic} offer={set.domestic} />
+                        <span :if={!set.domestic} class="shops-meta">
+                          {ShopsText.set_domestic_absent()}
+                        </span>
+                      </td>
+                      <td
+                        :if={@directory.abroad != [] && (set.domestic || set.abroad)}
+                        data-label={ShopsText.set_abroad_short()}
+                      >
+                        <.set_offer :if={set.abroad} offer={set.abroad} abroad />
+                        <span :if={!set.abroad} class="shops-meta">
+                          {ShopsText.set_abroad_absent()}
+                        </span>
+                      </td>
+                      <td
+                        :if={!set.domestic and !set.abroad}
+                        colspan={if @directory.abroad == [], do: "1", else: "2"}
+                        class="set-none"
+                      >
+                        {ShopsText.set_no_offer(set)}
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section
+              id="sklepy-w-kraju"
+              class="expensive-section expensive-column"
+              aria-labelledby="sklepy-w-kraju-title"
+            >
+              <h2 id="sklepy-w-kraju-title">{RegionText.shops_domestic_title()}</h2>
+              <p :if={@with_stock == []} class="shops-note">
+                {RegionText.shops_none_in_stock()}
+              </p>
+              <.shops_table
+                :if={@with_stock != []}
+                id="shops-domestic"
+                caption={RegionText.shops_domestic_title()}
+                shops={@with_stock}
+              />
+              <details
+                :if={@rest_groups != []}
+                id="sklepy-bez-towaru"
+                class="shops-more"
               >
-                <h2 id="sety-title">{gettext("Sety w sklepach")}</h2>
-                <p class="shops-note">{ShopsText.set_stock_note()}</p>
-                <div class="article-table">
-                  <table id="sets-stock" class="shops-table sets-table">
-                    <caption class="sr-only">{gettext("Sety w sklepach")}</caption>
-                    <thead>
-                      <tr>
-                        <th scope="col">{gettext("Set")}</th>
-                        <th scope="col">{RegionText.shops_domestic_column()}</th>
-                        <th :if={@directory.abroad != []} scope="col">
-                          {ShopsText.set_abroad_column()}
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr :for={set <- @stock.sets} id={"set-#{set.id}"}>
-                        <th scope="row">
-                          <.link
-                            class="shops-name"
-                            navigate={Paths.expansion(Catalogue.slug(set.name, set.id))}
-                          >{set.name}</.link>
-                          <span
-                            :if={set.unreleased? && (set.domestic || set.abroad)}
-                            class="shops-meta"
-                          >
-                            {ShopsText.set_release(set)}
-                          </span>
-                        </th>
-                        <td
-                          :if={set.domestic || set.abroad}
-                          data-label={RegionText.shops_domestic_short()}
-                        >
-                          <.set_offer :if={set.domestic} offer={set.domestic} />
-                          <span :if={!set.domestic} class="shops-meta">
-                            {ShopsText.set_domestic_absent()}
-                          </span>
-                        </td>
-                        <td
-                          :if={@directory.abroad != [] && (set.domestic || set.abroad)}
-                          data-label={ShopsText.set_abroad_short()}
-                        >
-                          <.set_offer :if={set.abroad} offer={set.abroad} abroad />
-                          <span :if={!set.abroad} class="shops-meta">
-                            {ShopsText.set_abroad_absent()}
-                          </span>
-                        </td>
-                        <td
-                          :if={!set.domestic and !set.abroad}
-                          colspan={if @directory.abroad == [], do: "1", else: "2"}
-                          class="set-none"
-                        >
-                          {ShopsText.set_no_offer(set)}
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
+                <summary id="sklepy-bez-towaru-summary">
+                  <span>{ShopsText.rest_title(@rest_count)}</span>
+                  <.fluent_icon name={:chevron_down} class="guide-pop-chevron" />
+                </summary>
+                <div :for={{state, shops} <- @rest_groups} class="shops-rest-group">
+                  <h3 id={"sklepy-rest-#{state}-title"}>
+                    {ShopsText.rest_group(state, length(shops))}
+                  </h3>
+                  <.shops_table
+                    id={"shops-rest-#{state}"}
+                    caption={ShopsText.rest_group(state, length(shops))}
+                    shops={shops}
+                  />
                 </div>
-              </section>
+              </details>
+            </section>
 
-              <section
-                id="sklepy-w-kraju"
-                class="expensive-section expensive-column"
-                aria-labelledby="sklepy-w-kraju-title"
+            <section
+              :if={@directory.abroad != []}
+              id="sklepy-z-zagranicy"
+              class="expensive-section expensive-column"
+              aria-labelledby="sklepy-z-zagranicy-title"
+            >
+              <h2 id="sklepy-z-zagranicy-title">{RegionText.shops_abroad_title()}</h2>
+              <p :if={@abroad != []} class="shops-note">
+                {RegionText.shops_abroad_note()}
+              </p>
+              <.shops_table
+                :if={@abroad != []}
+                id="shops-abroad"
+                caption={RegionText.shops_abroad_title()}
+                shops={@abroad}
+                abroad
+              />
+              <details
+                :if={@abroad_unknown != []}
+                id="sklepy-bez-ceny-dostawy"
+                class="shops-more"
               >
-                <h2 id="sklepy-w-kraju-title">{RegionText.shops_domestic_title()}</h2>
-                <p :if={@with_stock == []} class="shops-note">
-                  {RegionText.shops_none_in_stock()}
-                </p>
+                <summary id="sklepy-bez-ceny-dostawy-summary">
+                  <span>{gettext("Dostawa nieznana (%{count})",
+                    count: Format.number(length(@abroad_unknown))
+                  )}</span>
+                  <.fluent_icon name={:chevron_down} class="guide-pop-chevron" />
+                </summary>
                 <.shops_table
-                  :if={@with_stock != []}
-                  id="shops-domestic"
-                  caption={RegionText.shops_domestic_title()}
-                  shops={@with_stock}
-                />
-                <details
-                  :if={@rest_groups != []}
-                  id="sklepy-bez-towaru"
-                  class="shops-more"
-                >
-                  <summary id="sklepy-bez-towaru-summary">
-                    <span>{ShopsText.rest_title(@rest_count)}</span>
-                    <.fluent_icon name={:chevron_down} class="guide-pop-chevron" />
-                  </summary>
-                  <div :for={{state, shops} <- @rest_groups} class="shops-rest-group">
-                    <h3 id={"sklepy-rest-#{state}-title"}>
-                      {ShopsText.rest_group(state, length(shops))}
-                    </h3>
-                    <.shops_table
-                      id={"shops-rest-#{state}"}
-                      caption={ShopsText.rest_group(state, length(shops))}
-                      shops={shops}
-                    />
-                  </div>
-                </details>
-              </section>
-
-              <section
-                :if={@directory.abroad != []}
-                id="sklepy-z-zagranicy"
-                class="expensive-section expensive-column"
-                aria-labelledby="sklepy-z-zagranicy-title"
-              >
-                <h2 id="sklepy-z-zagranicy-title">{RegionText.shops_abroad_title()}</h2>
-                <p :if={@abroad != []} class="shops-note">
-                  {RegionText.shops_abroad_note()}
-                </p>
-                <.shops_table
-                  :if={@abroad != []}
-                  id="shops-abroad"
-                  caption={RegionText.shops_abroad_title()}
-                  shops={@abroad}
+                  id="shops-abroad-unknown"
+                  caption={
+                    gettext("Dostawa nieznana (%{count})",
+                      count: Format.number(length(@abroad_unknown))
+                    )
+                  }
+                  shops={@abroad_unknown}
                   abroad
                 />
-                <details
-                  :if={@abroad_unknown != []}
-                  id="sklepy-bez-ceny-dostawy"
-                  class="shops-more"
-                >
-                  <summary id="sklepy-bez-ceny-dostawy-summary">
-                    <span>{gettext("Dostawa nieznana (%{count})",
-                      count: Format.number(length(@abroad_unknown))
-                    )}</span>
-                    <.fluent_icon name={:chevron_down} class="guide-pop-chevron" />
-                  </summary>
-                  <.shops_table
-                    id="shops-abroad-unknown"
-                    caption={
-                      gettext("Dostawa nieznana (%{count})",
-                        count: Format.number(length(@abroad_unknown))
-                      )
-                    }
-                    shops={@abroad_unknown}
-                    abroad
-                  />
-                </details>
-              </section>
-            </article>
-          </.article_language>
+              </details>
+            </section>
+          </article>
         </main>
         <.site_footer sets={@footer_sets} />
       </div>
