@@ -5437,7 +5437,7 @@ msgstr "Ocijenjene karte danas"
 #: lib/tcg_cheap_web/page_markdown.ex:749
 #, elixir-autogen, elixir-format
 msgid "Historia ceny Cardmarket"
-msgstr "Povijest cijene na Cardmarku"
+msgstr "Povijest cijene na Cardmarketu"
 
 #: lib/tcg_cheap_web/page_markdown.ex:745
 #, elixir-autogen, elixir-format
