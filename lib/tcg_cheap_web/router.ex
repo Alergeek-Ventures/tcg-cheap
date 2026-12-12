@@ -172,7 +172,7 @@ defmodule TcgCheapWeb.Router do
       get "/", SocialImageController, :home
       get "/#{products}/:slug", SocialImageController, :product
 
-      for {page, slug} <- region.pages, page not in [:bot, :scanner] do
+      for {page, slug} <- region.pages, page not in [:bot, :scanner, :shops] do
         get "/#{slug}",
             SocialImageController,
             if(page == :booster_prices, do: :boosters, else: page)
@@ -318,7 +318,8 @@ defmodule TcgCheapWeb.Router do
                    booster_prices: BoosterPriceLive,
                    expensive_cards: ExpensiveCardsLive,
                    card_value: CardValueLive,
-                   bot: BotLive
+                   bot: BotLive,
+                   shops: ShopsLive
                  },
                  page
                )

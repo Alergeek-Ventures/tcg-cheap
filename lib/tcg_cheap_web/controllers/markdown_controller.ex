@@ -20,7 +20,9 @@ defmodule TcgCheapWeb.MarkdownController do
     ProductFacets,
     ProductList,
     ProductPage,
-    SetPage
+    SetPage,
+    SetStock,
+    ShopDirectory
   }
 
   alias TcgCheapWeb.BrowseLive.Filters
@@ -194,6 +196,21 @@ defmodule TcgCheapWeb.MarkdownController do
     send_markdown(conn, seo, PageMarkdown.booster_prices(seo, page))
   end
 
+  # The shops page: the market's shops and their stock, as the HTML page reads
+  # them; a region without a shop has none.
+  def shops(conn, _params) do
+    market = conn.assigns.region.market
+
+    if ShopDirectory.available?(market) do
+      page = ShopDirectory.directory(market) |> Map.put(:sets, SetStock.stock(market).sets)
+      seo = SEO.Shops.metadata(page)
+
+      send_markdown(conn, seo, PageMarkdown.shops(seo, page))
+    else
+      send_resp(conn, 404, "")
+    end
+  end
+
   # The article as its HTML opens: the records, then the unfiltered ranking's
   # first page.
   def expensive_cards(conn, _params) do
@@ -317,7 +334,6 @@ defmodule TcgCheapWeb.MarkdownController do
   defp list_filters(params, expansion) do
     %{
       query: query_param(params),
-
       kind: Filters.kind_param(params["rodzaj"]),
       edition: Filters.edition_param(params["wersja"], expansion),
       expansion: expansion

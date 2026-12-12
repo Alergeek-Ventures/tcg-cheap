@@ -14,6 +14,10 @@ defmodule TcgCheap.Sealed do
 
   @current_for_seconds 3 * 86_400
 
+  @doc "How long after its fetch a shop's offers stay current (`current_offers/3`)."
+  @spec current_for_seconds() :: pos_integer()
+  def current_for_seconds, do: @current_for_seconds
+
   tools do
     tool(:shop_status, AgentTools, :shop_status, annotations: [read_only_hint: true])
 

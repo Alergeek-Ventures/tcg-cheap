@@ -34,6 +34,7 @@ defmodule TcgCheapWeb.Paths do
           | {:article, atom()}
           | :bot
           | :scanner
+          | :shops
 
   @doc "A page's path in a region, nil when the region does not have it."
   @spec page_path(Region.t(), page()) :: String.t() | nil

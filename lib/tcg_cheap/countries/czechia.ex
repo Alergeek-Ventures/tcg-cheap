@@ -48,7 +48,7 @@ defmodule TcgCheap.Countries.Czechia do
       # Cheapest tracked parcel from Germany up to 2 kg: DHL Paket Online.
       cardmarket_shipping_eur: Decimal.new("15.49"),
       slugs: %{products: "produkty", expansions: "sety", cards: "karty"},
-      pages: %{scanner: "skener"}
+      pages: %{scanner: "skener", shops: "obchody"}
     }
   end
 
@@ -217,4 +217,50 @@ defmodule TcgCheap.Countries.Czechia do
         "Ceny czeskich sklepów są bez wysyłki, a sklepów z zagranicy – z wysyłką do Czech. Do Cardmarket doliczamy %{shipping} za paczkę z Niemiec.",
         shipping: shipping
       )
+
+  @impl TcgCheapWeb.RegionText
+  def shops_title, do: dgettext("czechia", "Sklepy i dostawa w Czechach")
+
+  @impl TcgCheapWeb.RegionText
+  def shops_seo_title, do: dgettext("czechia", "Sklepy z Pokémon TCG i ceny dostawy w Czechach")
+
+  @impl TcgCheapWeb.RegionText
+  def shops_domestic_title, do: dgettext("czechia", "Sklepy w Czechach")
+
+  @impl TcgCheapWeb.RegionText
+  def shops_domestic_column,
+    do: dgettext("czechia", "W sklepie w Czechach (cena bez dostawy, sklep)")
+
+  @impl TcgCheapWeb.RegionText
+  def shops_abroad_title, do: dgettext("czechia", "Sklepy z zagranicy z dostawą do Czech")
+
+  @impl TcgCheapWeb.RegionText
+  def shops_abroad_count(count),
+    do: dgettext("czechia", "Sklepy z zagranicy z dostawą do Czech: %{count}.", count: count)
+
+  @impl TcgCheapWeb.RegionText
+  def shops_abroad_note,
+    do:
+      dgettext(
+        "czechia",
+        "Liczby to produkty z ostatniego sprawdzenia sklepu; nie wszystkie muszą być dostępne z dostawą do Czech."
+      )
+
+  @impl TcgCheapWeb.RegionText
+  def shops_no_shops, do: dgettext("czechia", "Nie znamy jeszcze sklepów w Czechach.")
+
+  @impl TcgCheapWeb.RegionText
+  def shops_no_stock,
+    do: dgettext("czechia", "Dziś żaden sklep w Czechach nie ma sealed produktu na stanie.")
+
+  @impl TcgCheapWeb.RegionText
+  def shops_no_abroad,
+    do: dgettext("czechia", "Żaden znany nam sklep z zagranicy nie dostarcza do Czech.")
+
+  @impl TcgCheapWeb.RegionText
+  def shops_none_in_stock,
+    do: dgettext("czechia", "Dziś żaden sklep w Czechach nie ma nic na stanie.")
+
+  @impl TcgCheapWeb.RegionText
+  def shops_domestic_short, do: dgettext("czechia", "W Czechach")
 end

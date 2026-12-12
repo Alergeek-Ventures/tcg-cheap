@@ -5,6 +5,7 @@ defmodule TcgCheapWeb.SiteComponents do
 
   use Gettext, backend: TcgCheapWeb.Gettext
 
+  alias TcgCheap.Sealed.ShopDirectory
   alias TcgCheapWeb.{Article, Format, Languages, Paths, Region, SEO}
 
   # The footer's guides: every topic the region has a page on. Poland's three
@@ -258,7 +259,9 @@ defmodule TcgCheapWeb.SiteComponents do
   leads to them, then who built it.
   """
   def site_footer(assigns) do
-    assigns = assign(assigns, guides: footer_guides())
+    # A region without a shop has no shops page to link to.
+    shops? = ShopDirectory.available?(Region.current().market)
+    assigns = assign(assigns, guides: footer_guides(), shops?: shops?)
 
     ~H"""
     <footer id="site-footer" class="site-footer">
@@ -274,6 +277,9 @@ defmodule TcgCheapWeb.SiteComponents do
         <nav id="site-footer-pages" aria-labelledby="site-footer-pages-title">
           <h2 id="site-footer-pages-title">{gettext("Ważne linki")}</h2>
           <ul class="site-footer-links">
+            <li :if={@shops?}>
+              <.link navigate={Paths.page(:shops)}>{gettext("Sklepy i dostawa")}</.link>
+            </li>
             <li><.link navigate={Paths.products()}>{gettext("Ceny produktów")}</.link></li>
             <li><.link navigate={Paths.cards()}>{gettext("Ceny kart")}</.link></li>
             <%!-- The articles and the bot page are Polish only. --%>

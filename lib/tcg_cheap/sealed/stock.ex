@@ -11,7 +11,10 @@ defmodule TcgCheap.Sealed.Stock do
   @doc """
   The products some shop of the market has in stock now at a compared price
   (one that counts in its verdicts), as the market's lists order them. A
-  pre-order is not in stock.
+  pre-order is not in stock. `priced` lists the products the market can
+  price, cheapest first, each at the price its row shows: its in-stock offers'
+  when it has any, else its pre-orders' (as `TcgCheap.Sealed.Summary` rates
+  them).
 
   This is the one rule behind where a product is indexed outside Poland: its
   page's robots meta and alternates (`TcgCheapWeb.SEO.Product`) and the
@@ -33,13 +36,28 @@ defmodule TcgCheap.Sealed.Stock do
   end
 
   @doc """
-  The arguments that order the product list by stock: nil for Poland, which
-  orders by the availability stored on each product; for another market, its
-  products in stock and on pre-order now.
+  The arguments that order the product list: nil for Poland, which orders by
+  the availability stored on each product; otherwise its products in stock and
+  on pre-order now. `sort` `:asc` or `:desc` orders every list, Poland's
+  too, by the price its rows show, those the market cannot price last.
   """
-  @spec list_order(Market.t(), DateTime.t()) ::
-          %{in_stock: [Ecto.UUID.t()], preorder: [Ecto.UUID.t()]} | nil
-  def list_order(market, %DateTime{}) do
+  @spec list_order(Market.t(), DateTime.t(), :asc | :desc | nil) ::
+          %{
+            optional(:in_stock) => [Ecto.UUID.t()],
+            optional(:preorder) => [Ecto.UUID.t()],
+            optional(:priced) => [Ecto.UUID.t()],
+            optional(:sort) => :asc | :desc
+          }
+          | nil
+  def list_order(market, now, sort \\ nil)
+
+  # `priced` binds every product the market can price (a few thousand ids)
+  # into each page's query; cheap enough as an id array, a ranks table would be
+  # the next step if the catalogue grows much larger.
+  def list_order(%Market{} = market, %DateTime{}, sort) when sort in [:asc, :desc],
+    do: %{priced: market_stock(market).priced, sort: sort}
+
+  def list_order(market, %DateTime{}, nil) do
     if market == Market.poland() do
       nil
     else
@@ -79,8 +97,24 @@ defmodule TcgCheap.Sealed.Stock do
 
       %{
         in_stock: MapSet.new(in_stock, & &1.product_id),
-        preorder: MapSet.new(preorders, & &1.product_id)
+        preorder: MapSet.new(preorders, & &1.product_id),
+        priced: priced(offers)
       }
     end)
+  end
+
+  # Each product's price as its row shows it, cheapest product first. With
+  # nothing in stock its pre-orders are rated (Summary.build/5 makes the same
+  # choice), so the order follows the figure on the row.
+  defp priced(offers) do
+    offers
+    |> Enum.group_by(& &1.product_id)
+    |> Enum.map(fn {product_id, offers} ->
+      in_stock = for offer <- offers, offer.in_stock, do: offer.price
+      prices = if in_stock == [], do: Enum.map(offers, & &1.price), else: in_stock
+      {product_id, Enum.min(prices, Decimal)}
+    end)
+    |> Enum.sort_by(&elem(&1, 1), Decimal)
+    |> Enum.map(&elem(&1, 0))
   end
 end

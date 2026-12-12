@@ -5,7 +5,18 @@ defmodule TcgCheapWeb.CrawlController do
 
   alias TcgCheap.Cards
   alias TcgCheap.Sealed
-  alias TcgCheap.Sealed.{Cache, Catalogue, Market, ProductFacets, Shops, Sitemap, Stock}
+
+  alias TcgCheap.Sealed.{
+    Cache,
+    Catalogue,
+    Market,
+    ProductFacets,
+    ShopDirectory,
+    Shops,
+    Sitemap,
+    Stock
+  }
+
   alias TcgCheap.WebBotAuth
 
   alias TcgCheapWeb.{
@@ -128,6 +139,13 @@ defmodule TcgCheapWeb.CrawlController do
 
     [{at.(:home), nil}, {at.(:products), nil}, {at.(:cards), nil}] ++
       guides ++
+      for(
+        page <- [:shops],
+        ShopDirectory.available?(region.market),
+        path = Paths.page_path(region, page),
+        is_binary(path),
+        do: {Paths.url(path), today}
+      ) ++
       Enum.map(expansions, fn {id, name} -> {at.({:expansion, Catalogue.slug(name, id)}), nil} end) ++
       Enum.map(products, fn {product, lastmod} -> {at.({:product, product.slug}), lastmod} end) ++
       Enum.map(cards, fn {_id, _name, path} ->
@@ -330,7 +348,6 @@ defmodule TcgCheapWeb.CrawlController do
 
     Sitemap: #{url(~p"/sitemap.xml")}
     # A map of the guide for AI agents: #{url(~p"/llms.txt")}
-
     """
 
     conn
