@@ -5360,7 +5360,7 @@ msgstr "Shop prices exclude delivery unless the shop is marked “with delivery�
 #: lib/tcg_cheap_web/live/single_live.ex:577
 #, elixir-autogen, elixir-format
 msgid "Ceny z %{days} (od %{first} do %{last}): najniżej %{low}, najwyżej %{high}."
-msgstr "Prices from %{days} (%{first} to %{last}): lowest %{low}, highest %{high}."
+msgstr "Prices recorded on %{days} (%{first} to %{last}): lowest %{low}, highest %{high}."
 
 #: lib/tcg_cheap_web/live/graded_cards_live.ex:150
 #, elixir-autogen, elixir-format
