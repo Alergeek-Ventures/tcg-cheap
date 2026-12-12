@@ -91,7 +91,7 @@ defmodule TcgCheapWeb.SocialImage.Product do
       case {verdict, past} do
         {%{cheapest: %{price: price} = cheapest}, _past} ->
           {{Format.price(price), 104, :ink},
-           gettext("najtaniej teraz w %{shop}", shop: OfferComponents.priced_shop_name(cheapest))}
+           gettext("najtaniej teraz: %{shop}", shop: OfferComponents.priced_shop_name(cheapest))}
 
         {_verdict, %{last_known: %{price: price, date: date}}} ->
           {{Format.price(price), 68, :muted},

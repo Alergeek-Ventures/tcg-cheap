@@ -16,8 +16,9 @@ defmodule TcgCheapWeb.SocialImage do
   rendered cards in storage.
   """
 
-  # Bump when the layout changes, so stored and cached cards are replaced.
-  @design 8
+  # Bump when the card's drawing or its text changes, so stored and cached
+  # cards are replaced.
+  @design 9
 
   @width 1200
   @height 630
