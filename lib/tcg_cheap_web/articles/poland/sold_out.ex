@@ -1,25 +1,32 @@
 defmodule TcgCheapWeb.Articles.Poland.SoldOut do
   @moduledoc """
   Poland's "Które boostery Pokémon są dostępne dziś?": the sets whose English
-  booster some shop sells today, at what price and where, the newest set's
-  products with a stored photo, the Polish shops that have stock, and the
-  release dates of the newest and oldest set still in offer.
+  booster some shop sells today, at what price and where, the tracked sets
+  whose booster no Polish shop has today (each with the shop abroad that has
+  it, or the last day a shop we read had it), the newest set's products with a
+  stored photo, the Polish shops that have stock, and the release dates of the
+  newest and oldest set still in offer.
 
   Every figure is today's, read at render time from
   `TcgCheap.Sealed.BoosterGuide.guide/1`,
+  `TcgCheap.Sealed.SetStock.stock/1`,
   `TcgCheapWeb.Article.Rows.where_to_buy/2` and
-  `TcgCheapWeb.Article.Rows.booster_prices/1` for the region's market. The
-  guide lists only the sets with an in-stock booster somewhere, so the page
-  shows which sets are in today's offer and at what price, never which sets are
-  sold out nor when they left the shelves: the lead says the page sees only
-  today's stock. The bars carry Polish item prices only, so one bar is never a
-  delivered abroad price next to a home one. The tiles are the newest set's
-  products with a stored photo.
+  `TcgCheapWeb.Article.Rows.booster_prices/1` for the region's market. "Wyprzedane"
+  is defined by the page: no booster of the set in any of the Polish shops read
+  today, which is not the end of the print run. Why a shop has none is not
+  something this site knows - the shop chooses its assortment - so the page says
+  what the read shows (how many tracked sets, how many without a Polish booster,
+  how many still sold abroad) and claims no cause.
+
+  What the reader can do is the same page's advice, each step linked to the page
+  of ours that shows it, and only to released pages. The bars carry Polish item
+  prices only, so one bar is never a delivered abroad price next to a home one.
+  The tiles are the newest set's products with a stored photo.
   """
 
   use TcgCheapWeb.Article
 
-  alias TcgCheap.Sealed.{BoosterGuide, Shops}
+  alias TcgCheap.Sealed.{BoosterGuide, Catalogue, ExpansionLogo, SetStock, Shops}
   alias TcgCheapWeb.Article.{Layouts, Rows}
   alias TcgCheapWeb.{ArticleText, Format, Paths}
 
@@ -29,6 +36,11 @@ defmodule TcgCheapWeb.Articles.Poland.SoldOut do
   # The page lists every Polish shop with stock, so its shop chip and its rows
   # count the same shops.
   @shop_rows 50
+
+  # The publisher's statement, not a rule with a number in it; the page dates
+  # it apart from the prices it reads every day. The date is the notice's own
+  # "updated" day from the support page's API, not our reading day.
+  @notice_updated_on ~D[2026-05-26]
 
   # The same two wordings the buying guide passes to the shared layout, so a
   # shop's blank delivery column reads the same on both pages.
@@ -55,12 +67,9 @@ defmodule TcgCheapWeb.Articles.Poland.SoldOut do
       "i sklepy, gdy towar wróci."
   end
 
-  def description(%{domestic_count: 0} = data) do
-    "Dziś żaden polski sklep nie ma boostera; " <>
-      sets(data.abroad_only) <>
-      " " <>
-      have(data.abroad_only) <>
-      " go tylko za granicą, w cenie z dostawą do Polski."
+  def description(%{domestic_count: 0}) do
+    "Dziś żaden polski sklep nie ma boostera; strona pokazuje zestawy, których " <>
+      "szukamy, i sklepy za granicą z dostawą do Polski."
   end
 
   def description(data) do
@@ -80,21 +89,28 @@ defmodule TcgCheapWeb.Articles.Poland.SoldOut do
     page = BoosterGuide.guide(region.market)
     buy = Rows.where_to_buy(region, shops: @shop_rows)
     booster = Rows.booster_prices(region)
+    stock = SetStock.stock(region.market)
 
+    tracked = Enum.reject(stock.sets, & &1.unreleased?)
+    sold_out = Enum.reject(tracked, &in_stock?(&1.domestic))
     domestic = Enum.filter(page.boosters, & &1.domestic)
     dates = release_dates(page.sets)
 
     %{
       today: page.today,
       count: length(page.boosters),
-      domestic_count: length(domestic),
-      abroad_only: Enum.count(page.boosters, &(is_nil(&1.domestic) and &1.abroad)),
+      domestic_count: length(tracked) - length(sold_out),
+      tracked: length(tracked),
+      sold_out_count: length(sold_out),
+      sold_out_abroad: Enum.count(sold_out, &in_stock?(&1.abroad)),
+      sold_out: sold_out_rows(sold_out, region),
       chips: chips(length(page.boosters), booster.cheapest, buy.stocked, dates),
       bars: bars(domestic, region),
       shops: shop_rows(buy.shops),
       tiles: tiles(booster.products),
       newest: booster.newest,
       dates: dates,
+      domestic_shops: buy.domestic,
       booster_path: Paths.page_path(region, {:article, :booster_prices}),
       shops_path: Paths.page_path(region, {:article, :where_to_buy})
     }
@@ -114,22 +130,37 @@ defmodule TcgCheapWeb.Articles.Poland.SoldOut do
   def blocks(%{count: 0} = data) do
     [
       {:lead,
-       "Dziś w sklepach, które czytamy, nie ma w ofercie żadnego boostera, więc nie ma " <>
-         "czego pokazać. Gdy towar wróci, strona pokaże ceny i sklepy, które go mają."},
-      {:p, links(data)}
+       "Dziś w sklepach, które czytamy, nie ma w ofercie żadnego boostera. " <>
+         "Poniżej zestawy, których szukaliśmy, i co możesz zrobić."},
+      what_sold_out_means(data),
+      sold_out_section(data),
+      why_section(data),
+      what_to_do(data),
+      {:p, links(data)},
+      {:note, method()},
+      {:h2, "Źródła"},
+      {:sources, sources()}
     ]
+    |> List.flatten()
+    |> Enum.reject(&is_nil/1)
   end
 
   def blocks(data) do
     [
       {:lead, lead(data)},
       {:chips, data.chips},
+      what_sold_out_means(data),
+      sold_out_section(data),
+      why_section(data),
+      what_to_do(data),
       products_section(data),
       bars_section(data),
       shops_section(data),
       dates_section(data),
       {:p, links(data)},
-      {:note, method()}
+      {:note, method()},
+      {:h2, "Źródła"},
+      {:sources, sources()}
     ]
     |> List.flatten()
     |> Enum.reject(&is_nil/1)
@@ -141,29 +172,53 @@ defmodule TcgCheapWeb.Articles.Poland.SoldOut do
   defp lead(data) do
     first =
       cond do
+        data.tracked == 0 ->
+          "Dziś żaden czytany przez nas sklep nie ma boostera zestawu po premierze."
+
         data.domestic_count == 0 ->
-          "Dziś żaden polski sklep nie ma boostera; " <>
-            sets(data.abroad_only) <>
-            " " <> have(data.abroad_only) <> " go tylko za granicą, w cenie z dostawą do Polski."
+          "Dziś żaden polski sklep nie ma boostera. " <> without_abroad(data)
 
-        data.domestic_count == data.count ->
-          sets(data.count) <>
-            " " <> have(data.count) <> " dziś booster w polskim sklepie."
-
-        data.abroad_only > 0 ->
-          sets(data.domestic_count) <>
-            " " <>
-            have(data.domestic_count) <>
-            " dziś booster w polskim sklepie; " <>
-            sets(data.abroad_only) <>
-            " " <> have(data.abroad_only) <> " go tylko za granicą, w cenie z dostawą do Polski."
+        data.domestic_count == data.tracked ->
+          sets(data.tracked) <>
+            " " <> have(data.tracked) <> " dziś booster w polskim sklepie."
 
         true ->
           sets(data.domestic_count) <>
-            " " <> have(data.domestic_count) <> " dziś booster w polskim sklepie."
+            " " <>
+            have(data.domestic_count) <>
+            " dziś booster w polskim sklepie. " <> without_abroad(data)
       end
 
     first <> " " <> promise(data) <> " Widzimy tylko dzisiejszy stan sklepów."
+  end
+
+  # The other tracked sets, counted from the same list the page shows under the
+  # lead: how many are nowhere at home, and where the rest still is.
+  defp without_abroad(%{sold_out_count: 0, tracked: tracked}),
+    do:
+      "Każdy z " <> Format.number(tracked) <> " śledzonych zestawów ma booster w polskim sklepie."
+
+  defp without_abroad(%{sold_out_abroad: 0} = data),
+    do:
+      sets(data.sold_out_count) <>
+        " " <> lack(data.sold_out_count) <> " go też za granicą."
+
+  defp without_abroad(%{sold_out_abroad: abroad, sold_out_count: abroad} = data),
+    do:
+      sets(data.sold_out_count) <>
+        " " <>
+        lack(data.sold_out_count) <>
+        " dziś boostera w polskim sklepie, ale kupisz go za granicą, " <>
+        "w cenie z dostawą do Polski."
+
+  defp without_abroad(data) do
+    sets(data.sold_out_count) <>
+      " " <>
+      lack(data.sold_out_count) <>
+      " dziś boostera w polskim sklepie: " <>
+      Format.number(data.sold_out_abroad) <>
+      " z nich kupisz za granicą, w cenie z dostawą do Polski, a pozostałego nie ma " <>
+      "dziś w żadnym sklepie, który czytamy."
   end
 
   defp promise(%{domestic_count: 0, tiles: []}) do
@@ -180,6 +235,131 @@ defmodule TcgCheapWeb.Articles.Poland.SoldOut do
 
   defp promise(_data) do
     "Poniżej ceny w tych sklepach, sklepy z towarem i produkty najnowszego zestawu."
+  end
+
+  # What the word the page's slug carries actually means here: no booster of
+  # the set in any Polish shop read today, which is not the end of the print
+  # run.
+  defp what_sold_out_means(data) do
+    [
+      {:h2, "Co znaczy „wyprzedane”"},
+      {:p,
+       "Na tej stronie „wyprzedany” znaczy jedno: dziś nie ma boostera tego zestawu " <>
+         "w żadnym z " <>
+         Format.number(data.domestic_shops) <>
+         " polskich sklepów, których oferty czytamy. To nie to samo co koniec druku – " <>
+         "booster może wrócić, a inne produkty zestawu mogą zostać w sklepach. " <>
+         "Stan sklepów i ceny sprawdziliśmy " <> Format.date(data.today) <> "."}
+    ]
+  end
+
+  # The sets the read finds without a Polish booster: each linked to its set
+  # page, with the shop abroad's delivered price or the last day a Polish shop
+  # had it. The tile's price is empty when no shop abroad has it today.
+  defp sold_out_section(%{sold_out: []} = data) do
+    [
+      {:h2, "Zestawy bez boostera w polskim sklepie"},
+      {:p,
+       "Sprawdziliśmy " <>
+         Format.number(data.tracked) <>
+         " " <>
+         plural(data.tracked, ["śledzony zestaw", "śledzone zestawy", "śledzonych zestawów"]) <>
+         " – każdy ma dziś booster w polskim sklepie."}
+    ]
+  end
+
+  defp sold_out_section(data) do
+    [
+      {:h2, "Zestawy bez boostera w polskim sklepie"},
+      {:p,
+       "Tych zestawów brakuje dziś w polskich sklepach, choć je śledzimy. Przy cenie " <>
+         "z zagranicy dostawa jest wliczona; data mówi, kiedy booster ostatnio był " <>
+         "w polskim sklepie."},
+      {:products, data.sold_out}
+    ]
+  end
+
+  # Why the publisher says supply fell short, dated and in the past tense, then
+  # what our own read shows. No cause is claimed beyond that: a shop chooses its
+  # assortment, and we have no source for how long a set stays in print.
+  defp why_section(data) do
+    [
+      {:h2, "Dlaczego boostera nie ma w sklepie"},
+      {:p,
+       "Wydawca pisał, że dodrukowuje brakujące produkty tak szybko, jak może " <>
+         "i z maksymalną wydajnością, a dodruki mają trafiać do sklepów, które je " <>
+         "sprzedają. Komunikat zaktualizowano " <>
+         Format.date(@notice_updated_on) <> "."},
+      {:p, data_read(data)},
+      {:note, source_note(data)}
+    ]
+  end
+
+  defp data_read(%{tracked: 0}) do
+    "Nasze odczyty nie objęły dziś żadnego zestawu po premierze, więc nie mamy czego " <>
+      "porównać."
+  end
+
+  defp data_read(data) do
+    "Z " <>
+      Format.number(data.tracked) <>
+      " śledzonych zestawów " <>
+      Format.number(data.sold_out_count) <>
+      " nie ma dziś boostera w polskim sklepie. " <>
+      abroad_sentence(data)
+  end
+
+  defp abroad_sentence(%{sold_out_count: 0, tracked: tracked}) do
+    "Każdy z tych " <> Format.number(tracked) <> " zestawów ma booster w polskim sklepie."
+  end
+
+  defp abroad_sentence(%{sold_out_abroad: 0}) do
+    "Żadnego z nich nie ma dziś sklep za granicą."
+  end
+
+  defp abroad_sentence(%{sold_out_abroad: abroad, sold_out_count: abroad}) do
+    "W każdym z nich booster kupisz za granicą, w cenie z dostawą do Polski."
+  end
+
+  defp abroad_sentence(%{sold_out_abroad: abroad}) do
+    Format.number(abroad) <>
+      " z nich kupisz za granicą, w cenie z dostawą do Polski."
+  end
+
+  # Each way out linked to the page of ours that shows it. Only released pages
+  # and the site's own product, set and shops pages are linked.
+  defp what_to_do(data) do
+    [
+      {:h2, "Co możesz zrobić"},
+      {:list,
+       [
+         "Poczekaj na dodruk: strona zestawu pokazuje, czy polski sklep ma booster, " <>
+           "a strona produktu – oferty przedsprzedaży. " <> set_example(data),
+         "Kup inny produkt tego samego zestawu: " <>
+           ArticleText.link("przegląd cen boosterów", data.booster_path) <>
+           " pokazuje po zestawach ceny pudełek boosterów, Elite Trainer Boxów " <>
+           "i pojedynczych boosterów.",
+         "Zamów z zagranicy: " <>
+           ArticleText.link("przegląd sklepów", data.shops_path) <>
+           " podaje sklepy z dostawą do Polski i jej cenę."
+       ]}
+    ]
+  end
+
+  defp set_example(%{sold_out: [%{name: name, path: path} | _]}),
+    do: "Na przykład " <> ArticleText.link(name, path) <> "."
+
+  defp set_example(_no_sold_out), do: ""
+
+  defp source_note(data) do
+    Format.sentence("Komunikat wydawcy czytaliśmy " <> Format.date(data.today) <> ".")
+  end
+
+  defp sources do
+    [
+      {"Pokémon Support: dostępność produktów Pokémon TCG",
+       "https://support.pokemon.com/hc/en-us/articles/360056644571-Update-on-Pok%C3%A9mon-Trading-Card-Game-Product-Availability"}
+    ]
   end
 
   # Every chip a different fact: how many sets have a booster, the cheapest
@@ -202,9 +382,9 @@ defmodule TcgCheapWeb.Articles.Poland.SoldOut do
       value: Format.number(count),
       caption:
         plural(count, [
-          "zestaw ma dziś booster w ofercie",
-          "zestawy mają dziś booster w ofercie",
-          "zestawów ma dziś booster w ofercie"
+          "zestaw ma dziś booster w którymś z czytanych sklepów",
+          "zestawy mają dziś booster w którymś z czytanych sklepów",
+          "zestawów ma dziś booster w którymś z czytanych sklepów"
         ]),
       detail: nil
     }
@@ -371,10 +551,44 @@ defmodule TcgCheapWeb.Articles.Poland.SoldOut do
     end)
   end
 
+  # A set's row from the read: its logo, the shop abroad's delivered price or
+  # the last day a Polish shop had it, and its set page as the link.
+  defp sold_out_rows(rows, region) do
+    logos = ExpansionLogo.mirrored_urls()
+
+    Enum.map(rows, fn row ->
+      %{
+        image: Map.get(logos, row.id),
+        placeholder: nil,
+        kind: nil,
+        name: row.name,
+        price: abroad_price(row),
+        note: sold_out_note(row),
+        path: Paths.page_path(region, {:expansion, Catalogue.slug(row.name, row.id)})
+      }
+    end)
+  end
+
+  defp abroad_price(%{abroad: %{price: price}}), do: Format.price(price)
+  defp abroad_price(_row), do: ""
+
+  defp sold_out_note(%{abroad: %{preorder?: false}}), do: "za granicą, z dostawą do Polski"
+  defp sold_out_note(%{abroad: %{preorder?: true}}), do: "za granicą tylko przedsprzedaż"
+  defp sold_out_note(%{domestic: %{preorder?: true}}), do: "w polskim sklepie tylko przedsprzedaż"
+
+  defp sold_out_note(%{last_stocked_on: %Date{} = day}),
+    do: "ostatnio w polskim sklepie " <> Format.date(day)
+
+  defp sold_out_note(_row), do: "brak także za granicą"
+
+  defp in_stock?(%{preorder?: false}), do: true
+  defp in_stock?(_offer), do: false
+
   defp method do
-    "Lista obejmuje zestawy, których booster jest dziś w ofercie w sklepach, które " <>
-      "czytamy; ceny i stany są z tego samego dnia. Zestawów, których dziś nie ma " <>
-      "w żadnym z nich, strona nie pokaże."
+    "Lista obejmuje zestawy, które śledzimy po premierze, także te bez boostera " <>
+      "w polskim sklepie; ceny i stany są z tego samego dnia. Cena polskiego sklepu " <>
+      "jest bez dostawy, a cena z zagranicy – z dostawą do Polski. Daty przy " <>
+      "zestawach to ostatni dzień, w którym booster był w polskim sklepie."
   end
 
   defp dates_section(%{dates: []}), do: nil
@@ -432,4 +646,10 @@ defmodule TcgCheapWeb.Articles.Poland.SoldOut do
   defp sets(count), do: Format.number(count) <> " zestawów"
 
   defp have(count), do: plural(count, ["ma", "mają", "ma"])
+
+  defp lack(1), do: "nie ma"
+  defp lack(2), do: "nie mają"
+  defp lack(3), do: "nie mają"
+  defp lack(4), do: "nie mają"
+  defp lack(_count), do: "nie ma"
 end
