@@ -171,7 +171,7 @@ defmodule TcgCheapWeb.SingleLive do
 
       source = shipping_source(Cards.Reference.shipping_method(trend, market))
 
-      gettext("trend Cardmarket %{trend} + wysyłka %{shipping} (%{source})",
+      gettext("Trend Cardmarket %{trend} + wysyłka %{shipping} (%{source})",
         trend: Format.eur(trend),
         shipping: Format.eur(shipping),
         source: source
