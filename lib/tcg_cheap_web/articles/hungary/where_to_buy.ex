@@ -1,23 +1,21 @@
 defmodule TcgCheapWeb.Articles.Hungary.WhereToBuy do
   @moduledoc """
-  Hungary's "Hol vegyél Pokémon kártyát?": which tracked Hungarian and foreign
-  shops have stock today, what delivery costs, and what each kind of seller
-  guarantees.
+  Hungary's "Hol vegyél Pokémon kártyát?": the shops the guide reads for the
+  Hungarian market, which of them have Pokémon products in stock today, what
+  they charge for delivery, and where single cards come from.
 
-  Every shop, stock count and delivery figure is today's, from
-  `TcgCheap.Sealed.ShopDirectory.directory/1` and
-  `TcgCheap.Sealed.BoosterGuide.guide/1` for the region's market. The
-  hand-checked consumer rules and customs facts carry the day they were
-  checked, in a note of their own.
+  Every row is today's, from the guide's own reads for the region's market, in
+  `TcgCheapWeb.Article.Rows.where_to_buy/2`: `TcgCheap.Sealed.BoosterGuide`
+  and `TcgCheap.Sealed.ShopDirectory`; nothing from a marketing page or price
+  list. The customs rules and the counterfeit checks have pages of their own
+  (the buying-abroad and fakes articles), so this page keeps to the shops.
   """
 
   use TcgCheapWeb.Article
 
-  alias TcgCheap.Countries
-  alias TcgCheap.Sealed.{BoosterGuide, Market, ShopDirectory, Shops}
-  alias TcgCheapWeb.{ArticleText, Format, Paths}
-
-  @facts_checked_on ~D[2026-12-11]
+  alias TcgCheap.Sealed.Shops
+  alias TcgCheapWeb.Article.{Layouts, Rows}
+  alias TcgCheapWeb.Format
 
   @impl true
   def topic, do: :where_to_buy
@@ -28,22 +26,40 @@ defmodule TcgCheapWeb.Articles.Hungary.WhereToBuy do
   @impl true
   def title(_data), do: "Hol vegyél Pokémon kártyát?"
 
+  @description "Mely magyar és külföldi boltokban van ma raktáron Pokémon termék, mennyi " <>
+                 "a szállítási díj, és hol kaphatók single kártyák."
+
+  # The rule every description must keep.
+  @description_limit 160
+
   @impl true
-  def description(nil) do
-    "Mely magyar és külföldi boltokban van ma raktáron Pokémon termék, mennyi " <>
-      "a szállítás, és mit garantál a webáruház, a piactér vagy a bolhapiac."
+  def description(nil), do: @description
+
+  def description(%{
+        rows: %{cheapest: %{product: product, price: price, shop: shop, basis: basis}}
+      }) do
+    clip(
+      "#{price_lead(basis)} ma #{product}: #{Format.price(price)}, " <>
+        "#{Shops.name(shop)} kínálatában. Boltok, árak és szállítási díj.",
+      "#{price_lead(basis)} ma #{product}: #{Format.price(price)}."
+    )
   end
 
-  def description(%{cheapest: %{verdict: verdict} = cheapest} = data) do
-    "A legolcsóbb raktáron lévő booster ma " <>
-      Format.price(verdict.cheapest.price) <>
-      " (" <> cheapest.price_label <> ")" <> shipping_description(data) <> "."
+  def description(_no_offers), do: @description
+
+  # The answer keeps the product and its price; the shop gives way.
+  defp clip(full, shorter) do
+    cond do
+      String.length(full) <= @description_limit -> full
+      String.length(shorter) <= @description_limit -> shorter
+      true -> @description
+    end
   end
 
-  def description(_no_offers) do
-    "Mely magyar és külföldi boltokban van ma raktáron Pokémon termék, mennyi " <>
-      "a szállítás, és mit garantál a webáruház, a piactér vagy a bolhapiac."
-  end
+  # The page prints the lowest Hungarian offer whenever a Hungarian shop has
+  # one; an offer abroad is the lowest with delivery to Hungary.
+  defp price_lead(:abroad), do: "A legolcsóbb ajánlat külföldről"
+  defp price_lead(_domestic), do: "A legolcsóbb magyar ajánlat"
 
   @impl true
   def updated_on(%{today: today}), do: today
@@ -52,289 +68,130 @@ defmodule TcgCheapWeb.Articles.Hungary.WhereToBuy do
 
   @impl true
   def data(region, _now) do
-    page = BoosterGuide.guide(region.market)
-    directory = ShopDirectory.directory(region.market)
+    rows = Rows.where_to_buy(region)
 
-    hu =
-      directory.shops
-      |> Enum.filter(&(&1.sealed.in_stock > 0))
-      |> Enum.sort_by(& &1.sealed.in_stock, :desc)
-
-    abroad =
-      directory.abroad
-      |> Enum.filter(&(&1.sealed.in_stock > 0))
-      |> Enum.sort_by(& &1.sealed.in_stock, :desc)
-
-    %{
-      today: directory.on,
-      cheapest: labelled(page.cheapest, region.market),
-      tracked_hu: length(directory.shops),
-      live_hu: length(hu),
-      hu: Enum.map(hu, &hu_row/1),
-      abroad: Enum.map(abroad, &abroad_row/1),
-      singles: singles_rows(directory.abroad),
-      shipping_from: min_shipping(hu),
-      fakes_path: Paths.page_path(region, {:article, :fakes}),
-      boosters_path: Paths.page_path(region, {:article, :booster_prices}),
-      buying_path: Paths.page_path(region, {:article, :buying_abroad}),
-      cardmarket_path: Paths.page_path(region, {:article, :cardmarket_guarantee}),
-      facts_checked_on: @facts_checked_on
-    }
-  end
-
-  defp hu_row(shop) do
-    %{
-      name: shop.name,
-      offers: shop.sealed.in_stock,
-      shipping: shop.shipping_from,
-      free: shop.free_shipping_from,
-      pickup: shop.pickup_city
-    }
-  end
-
-  defp abroad_row(shop) do
-    %{
-      name: shop.name,
-      country: country_name(shop.country),
-      offers: shop.sealed.in_stock,
-      delivery: shop.delivery && shop.delivery.shipping_from
-    }
-  end
-
-  defp singles_rows(shops) do
-    shops
-    |> Enum.filter(&(&1.singles.in_stock > 0))
-    |> Enum.sort_by(& &1.singles.in_stock, :desc)
-    |> Enum.map(fn shop -> %{name: shop.name, count: shop.singles.in_stock} end)
-  end
-
-  defp min_shipping([]), do: nil
-
-  defp min_shipping(shops) do
-    shops
-    |> Enum.map(& &1.shipping_from)
-    |> Enum.reject(&is_nil/1)
-    |> Enum.min(fn -> nil end)
-  end
-
-  defp country_name("CZ"), do: "Csehország"
-  defp country_name("PL"), do: "Lengyelország"
-  defp country_name("DE"), do: "Németország"
-  defp country_name("NL"), do: "Hollandia"
-  defp country_name("PT"), do: "Portugália"
-  defp country_name("HR"), do: "Horvátország"
-  defp country_name("SE"), do: "Svédország"
-  defp country_name("DK"), do: "Dánia"
-  defp country_name("GB"), do: "Egyesült Királyság"
-  defp country_name(other), do: other
-
-  defp labelled(nil, _market), do: nil
-
-  defp labelled(%{verdict: %{cheapest: %{shop: shop}}} = cheapest, market) do
-    Map.put(cheapest, :price_label, price_label(shop, market))
-  end
-
-  defp labelled(cheapest, _market), do: cheapest
-
-  defp price_label(shop, market) do
-    if Market.domestic?(shop, market), do: "szállítási díj nélkül", else: delivered_label(shop)
-  end
-
-  defp delivered_label(shop) do
-    case Shops.fetch(shop) do
-      {:ok, %{country: country}} -> Countries.fetch!(country).delivered_from()
-      :error -> "szállítással együtt"
-    end
+    %{today: rows.today, rows: rows}
   end
 
   @impl true
   def blocks(data) do
-    [{:lead, lead(data)}] ++
-      intro(data) ++
-      shop_section(data) ++
-      abroad_section(data) ++
-      [
-        {:h2, "Mit garantál a csatorna"},
-        {:list, guarantee_points(data)},
-        {:h2, "Hol találsz még"},
-        {:p, unchecked_shops_note()},
-        {:h2, "Külföldről rendelés"},
-        {:p, customs_paragraph(data)},
-        {:note, facts_note(data)},
-        {:h2, "Források"},
-        {:sources, sources()}
-      ]
+    Layouts.where_to_buy(data.rows, text(data.rows))
   end
 
-  defp lead(%{cheapest: nil}) do
-    "Ma egyik figyelt boltban sincs raktáron angol booster; a boltok és a " <>
-      "szállítási díjak listája ettől még érvényes."
+  # The page's words: the layout writes the counts, the prices, the shop names
+  # and the links into them. Hungarian keeps a counted noun singular for every
+  # number, so the lead only needs a sentence of its own for a single shop,
+  # where a numeral beside the article reads wrong.
+  defp text(rows) do
+    %{
+      lead: lead(rows),
+      lead_none: lead_none(rows.domestic),
+      stocked: "Raktáron",
+      stocked_value: "%{stocked} / %{domestic}",
+      stocked_caption: "magyar bolt, bármilyen Pokémon termékkel",
+      largest: "legtöbb termék: %{names}",
+      names_separator: ", ",
+      cheapest_label: cheapest_label(rows.cheapest),
+      delivery_label: "Szállítási díj",
+      delivery_caption: "a raktáron lévő magyar boltoknál",
+      free_label: "Ingyenes szállítás",
+      free_caption: "a raktáron lévő boltok legkisebb összeghatára",
+      shops_heading: "Magyar boltok, ahol van raktáron",
+      shops_empty_heading: "Magyar boltok",
+      shops_empty: "Ma egyik figyelt magyar boltban sincs raktáron Pokémon termék.",
+      shops_basis:
+        "%{shops} a raktáron lévő termékek száma szerint; az összeg a bolt legkisebb " <>
+          "szállítási díja.",
+      singles_heading: "Single kártyák",
+      singles_none:
+        "Single kártyát egyik magyar bolt sem tart raktáron; ha külföldi bolt " <>
+          "árulja a kártyát, az oldalán az ára és a szállítási díja szerepel.",
+      singles_one:
+        "Single kártyát egyetlen magyar bolt tart raktáron, %{name}; az árat a " <>
+          "kártya oldalán látod.",
+      singles_many:
+        "Single kártyát több magyar bolt is tart raktáron: %{names}; az árat a " <>
+          "kártya oldalán látod.",
+      abroad_heading: "Külföldi boltok",
+      abroad_none: abroad_none(rows.abroad_total),
+      abroad_basis: "%{count} külföldi bolt szállítási díját ismerjük; alább a legolcsóbbak.",
+      abroad_unpriced: abroad_unpriced(rows.unpriced_abroad),
+      abroad_note: "szállít Magyarországra",
+      basis_domestic: "szállítási díj nélkül",
+      in_stock: "%{count} termék raktáron",
+      free_from: " · ingyenes szállítás %{price} felett",
+      delivery_from: "%{price}",
+      shops_more: "További %{count} bolt megjelenítése",
+      delivery_unknown: "a szállítási díjat nem ismerjük"
+    }
   end
 
-  defp lead(%{cheapest: %{product: product, verdict: verdict} = cheapest} = data) do
-    shop = Shops.name(verdict.cheapest.shop)
+  # The first sentence always quotes the offer; the second states the home
+  # shops' stock from both numbers, so one shop without stock is never said to
+  # hold the product, and no shop count is printed when none has stock.
+  defp lead(%{domestic: 1, stocked: 0} = rows),
+    do:
+      offer_sentence(rows.cheapest) <>
+        " Az egyetlen figyelt magyar boltban ma nincs raktáron Pokémon termék."
 
-    "A legolcsóbb raktáron lévő booster ma " <>
-      Format.price(verdict.cheapest.price) <>
-      " (" <>
-      cheapest.price_label <>
-      "), " <>
-      product.set_name <> " szettből, " <> shop <> " kínálatában." <> shipping_sentence(data)
-  end
+  defp lead(%{stocked: 0} = rows),
+    do:
+      offer_sentence(rows.cheapest) <>
+        " A figyelt magyar boltokban ma nincs raktáron Pokémon termék."
 
-  defp shipping_sentence(%{shipping_from: %Decimal{} = from}) do
-    " A raktáron lévő magyar boltoknál a szállítás " <> Format.price(from) <> "-tól indul."
-  end
+  defp lead(%{domestic: 1} = rows),
+    do:
+      offer_sentence(rows.cheapest) <>
+        " Az egyetlen figyelt magyar boltban van raktáron Pokémon termék."
 
-  defp shipping_sentence(_no_shipping), do: ""
+  defp lead(rows),
+    do:
+      offer_sentence(rows.cheapest) <>
+        " A %{domestic} figyelt magyar bolt közül %{stocked} boltban van raktáron Pokémon termék."
 
-  defp shipping_description(%{shipping_from: %Decimal{} = from}) do
-    "; a raktáron lévő magyar boltoknál a szállítás " <> Format.price(from) <> "-tól indul"
-  end
+  defp offer_sentence(%{basis: :abroad}),
+    do: "A legolcsóbb ajánlat külföldről ma: %{product} (angol kiadás), %{price} (%{basis})."
 
-  defp shipping_description(_no_shipping), do: ""
+  defp offer_sentence(_domestic),
+    do: "A legolcsóbb magyar ajánlat ma: %{product} (angol kiadás), %{price} (%{basis})."
 
-  defp intro(%{hu: [], abroad: []}), do: []
+  defp cheapest_label(%{basis: :abroad}), do: "Legolcsóbb ajánlat külföldről"
+  defp cheapest_label(_offer), do: "Legolcsóbb magyar ajánlat"
 
-  defp intro(data) do
-    [
-      {:p,
-       "A " <>
-         Format.number(data.tracked_hu) <>
-         " figyelt magyar bolt közül ma " <>
-         Format.number(data.live_hu) <>
-         " boltban van raktáron Pokémon termék. Ahol nincs friss ajánlatunk, az nem " <>
-         "jelenti azt, hogy a bolt nem árul kártyát. A szállítás díja minden boltnál külön " <>
-         "oszlopban szerepel, a raktáron lévő ajánlatok száma mellett. A " <>
-         link_if(data.boosters_path, "boosterárakról szóló cikkünk") <>
-         " szettenként mutatja az árakat."}
-    ]
-  end
+  defp lead_none(0),
+    do:
+      "Ma még egyetlen figyelt magyar boltban sincs raktáron angol booster. " <>
+        "Az árak naponta frissülnek."
 
-  defp shop_section(%{hu: []}), do: []
+  defp lead_none(1),
+    do:
+      "Az egyetlen figyelt magyar boltban nincs ma raktáron angol booster. " <>
+        "Az árak naponta frissülnek."
 
-  defp shop_section(data) do
-    [
-      {:h2, "Magyar boltok, ahol ma van raktáron"},
-      {:table,
-       ["Bolt", "Raktáron lévő ajánlat", "Szállítás ettől", "Ingyenes szállítás", "Átvétel"],
-       shop_rows(data)}
-    ]
-  end
+  defp lead_none(_domestic),
+    do:
+      "A %{shops} figyelt magyar bolt egyikében sincs ma raktáron angol booster. " <>
+        "Az árak naponta frissülnek."
 
-  defp abroad_section(%{abroad: []}), do: []
+  defp abroad_unpriced(1),
+    do:
+      "Egy további boltnál a szállítási díjat nem ismerjük, vagy nem tudjuk " <>
+        "forintra váltani."
 
-  defp abroad_section(data) do
-    [
-      {:h2, "Külföldi boltok, ahonnan rendelhetsz"},
-      {:table, ["Bolt", "Ország", "Raktáron lévő ajánlat", "Szállítás ettől"], abroad_rows(data)},
-      {:p, abroad_note(data)}
-    ]
-  end
+  defp abroad_unpriced(_count),
+    do:
+      "További %{count} boltnál a szállítási díjat nem ismerjük, vagy nem tudjuk " <>
+        "forintra váltani."
 
-  defp shop_rows(%{hu: rows}) do
-    Enum.map(rows, fn row ->
-      [
-        row.name,
-        Format.offers(row.offers),
-        price_cell(row.shipping),
-        free_cell(row.free),
-        row.pickup || "–"
-      ]
-    end)
-  end
+  defp abroad_none(1),
+    do:
+      "%{count} külföldi bolt is szállít Magyarországra; a szállítási díját nem " <>
+        "ismerjük, vagy nem tudjuk forintra váltani, ezért az árát nem vesszük " <>
+        "figyelembe."
 
-  defp free_cell(nil), do: "–"
-  defp free_cell(%Decimal{} = free), do: Format.price(free) <> " felett"
-
-  defp price_cell(nil), do: "–"
-  defp price_cell(%Decimal{} = price), do: Format.price(price)
-
-  defp abroad_rows(%{abroad: rows}) do
-    Enum.map(rows, fn row ->
-      [row.name, row.country, Format.offers(row.offers), price_cell(row.delivery)]
-    end)
-  end
-
-  defp abroad_note(%{singles: []}) do
-    "A figyelt külföldi boltoknál ma nincs raktáron single kártya. A szállítási díj " <>
-      "a táblázatban a Magyarországra szállítás alsó határa, a termék árát nem tartalmazza."
-  end
-
-  defp abroad_note(%{singles: rows}) do
-    names =
-      Enum.map(rows, fn row -> row.name <> ": " <> Format.number(row.count) <> " ajánlat" end)
-
-    "Single kártya is van a figyelt külföldi boltok kínálatában: " <>
-      Enum.join(names, "; ") <>
-      ". A szállítási díj a táblázatban a Magyarországra szállítás alsó határa, a " <>
-      "termék árát nem tartalmazza."
-  end
-
-  defp guarantee_points(data) do
-    [
-      "Webáruház: ha kereskedőtől rendelsz, a kézhezvételtől számított 14 napon belül " <>
-        "indoklás nélkül elállhatsz. A visszaküldés költsége a tiéd, hacsak a kereskedő " <>
-        "nem vállalja magára. Ez a jog a távollévők között kötött szerződésre vonatkozik: " <>
-        "a boltban, a pulton vásárolt termékre nem jár.",
-      "Piactér: az eladó lehet magánszemély, és akkor nem jár a 14 napos elállás. " <>
-        "A platformnak fel kell tüntetnie, hogy kereskedő vagy magánszemély az eladó. " <>
-        "A Cardmarket vásárlóvédelméről a " <>
-        link_if(data.cardmarket_path, "Cardmarket-garancia cikkünk") <> " szól.",
-      "A magyar nyelvű oldal és a .hu domain nem bizonyít magyar kereskedőt: a " <>
-        "Nemzeti Kereskedelmi és Fogyasztóvédelmi Hivatal szerint a magyar nyelvű " <>
-        "reklám is lehet külföldi eladóé.",
-      "Bolhapiac: a Pokémon saját támogatási oldala szerint a hamis kártyákat " <>
-        "leggyakrabban bolhapiacokon jelentik. A " <>
-        link_if(data.fakes_path, "hamis kártyákról szóló cikkünk") <>
-        " megmutatja, mire figyelj."
-    ]
-  end
-
-  # Two shops the guide does not track, checked once and dated: a fact about
-  # those pages, not a recommendation and not compared with the tracked shops.
-  defp unchecked_shops_note do
-    "A szupermarketek és a játékboltláncok nem szerepelnek a figyelt boltok között, " <>
-      "ezért az áraikat nem hasonlítjuk össze. 2026. december 11-én a Rossmann webáruházának keresője " <>
-      "nem adott találatot Pokémon termékre, a Regio Játék saját oldalán viszont volt " <>
-      "booster, Elite Trainer Box és Booster Bundle."
-  end
-
-  defp customs_paragraph(data) do
-    "Az EU-n kívülről rendelt csomagra 2026. július 1. óta tételenként 3 euró " <>
-      "átalányvám, november 1. óta pedig tételenként 2 euró uniós kezelési díj is jön. " <>
-      "A vám mellett áfa is jár, ha a webshop nem szedte be a rendeléskor. A " <>
-      "tételek értelmezését és a 2028-as határidőt a " <>
-      link_if(data.buying_path, "külföldi rendelésről szóló cikkünk") <> " mutatja."
-  end
-
-  defp facts_note(data) do
-    Format.sentence(
-      "A fogyasztói jogra és a vámra vonatkozó adatok ellenőrzése: " <>
-        Format.date(data.facts_checked_on)
-    )
-  end
-
-  defp link_if(nil, label), do: label
-  defp link_if(path, label), do: ArticleText.link(label, path)
-
-  defp sources do
-    [
-      {"Európa: elállás és visszaküldés",
-       "https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_hu.htm"},
-      {"Európa: fogyasztói jogok vásárlásnál",
-       "https://europa.eu/youreurope/citizens/consumers/shopping/shopping-consumer-rights/index_hu.htm"},
-      {"NKFH: ha a netről vásárolunk",
-       "https://nkfh.gov.hu/hirek/ha-a-netrol-vasarolunk-tippek-es-tanacsok"},
-      {"Rossmann: Pokémon keresés", "https://shop.rossmann.hu/talalatok?q=pokemon"},
-      {"Regio Játék: Pokémon termékek", "https://www.regiojatek.hu/mesehos-1481-pokemon.html"},
-      {"Pokémon támogatás: hamis kártyák",
-       "https://support.pokemon.com/hc/en-us/articles/360002068953-Did-I-purchase-fake-or-counterfeit-cards-"},
-      {"A Tanács (EU) 2026/382 rendelete: 3 eurós átalányvám",
-       "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R0382"},
-      {"A Bizottság (EU) 2026/2152 felhatalmazáson alapuló rendelete: 2 eurós kezelési díj",
-       "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R2152"},
-      {"Áfa tv. 82. §: a 27%-os áfa", "https://njt.jog.gov.hu/jogszabaly/2007-127-00-00"}
-    ]
-  end
+  defp abroad_none(_count),
+    do:
+      "%{count} külföldi bolt is szállít Magyarországra; a szállítási díjukat nem " <>
+        "ismerjük, vagy nem tudjuk forintra váltani, ezért az áraikat nem vesszük " <>
+        "figyelembe."
 end

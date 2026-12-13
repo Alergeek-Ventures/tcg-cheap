@@ -1,26 +1,32 @@
 defmodule TcgCheapWeb.Articles.Hungary.CardLanguages do
   @moduledoc """
-  Hungary's "Angol vagy japán Pokémon kártya?": which edition to buy, answered
-  from the tracked shops' stock and the editions' own facts: which official
-  editions exist, what a tournament organizer accepts, and what changes
-  between two editions of the same card.
+  Hungary's "Angol vagy japán Pokémon kártya?": which edition to buy for play
+  and which for collecting, with one English and one Japanese booster side by
+  side at today's price.
 
-  The shops and the stock are today's, from
-  `TcgCheap.Sealed.ShopDirectory.directory/1` for the region's market. The
-  guide ranks English editions only, so the page says plainly that it cannot
-  compare a Japanese price with an English one. The hand-checked facts (an
-  official edition is not a fake, a tournament's rule, the shops' own language
-  list) carry the day they were checked in a note.
+  The pair is `TcgCheapWeb.Article.Rows.edition_pair/1`: the cheapest booster
+  of each edition the market prices, in stock with a stored photo first, a
+  photo out of stock next, a name alone last. Each tile names its edition, its
+  shop and the price's basis; a booster no shop offers says so where the price
+  is. The page draws the pair only when both carry a photo.
+
+  The tournament rule is one organiser's written rule, checked by hand on
+  @facts_checked_on and linked in "Források"; that the Japanese edition is an
+  official product, not a counterfeit, is linked there too.
   """
 
   use TcgCheapWeb.Article
 
-  alias TcgCheap.Sealed.ShopDirectory
+  alias TcgCheap.Sealed.Shops
+  alias TcgCheapWeb.Article.Rows
   alias TcgCheapWeb.{ArticleText, Format, Paths}
 
-  # The tournament's rule and the shops' language list were checked here and
-  # are not read from the database; the page dates them separately.
+  # The tournament rule and the Japanese edition's status were checked by hand,
+  # not read from the database; the page dates them separately.
   @facts_checked_on ~D[2026-12-11]
+
+  @description "Angol kártya játékra, japán gyűjtésre: mindkettő eredeti kiadás. " <>
+                 "Megnézzük, mit árazunk, és mit kér a magyar versenykiírás."
 
   @impl true
   def topic, do: :card_languages
@@ -32,65 +38,41 @@ defmodule TcgCheapWeb.Articles.Hungary.CardLanguages do
   def title(_data), do: "Angol vagy japán Pokémon kártya?"
 
   @impl true
-  def description(nil), do: fallback_description()
-
-  def description(_data), do: fallback_description()
-
-  defp fallback_description do
-    "Angol vagy japán Pokémon kártya: melyik kiadás eredeti, melyik használható " <>
-      "versenyen, és mit érdemes tudni a nyelvi kiadásokról."
-  end
+  def description(_data), do: @description
 
   @impl true
-  def updated_on(%{today: nil}), do: @facts_checked_on
-
-  # The sitemap reads no data; the page reads today's price, so it changes daily.
-  def updated_on(%{today: today}), do: today
-  def updated_on(_no_data), do: Date.utc_today()
+  def updated_on(%{today: %Date{} = today}), do: today
+  def updated_on(_no_data), do: @facts_checked_on
 
   @impl true
   def data(region, _now) do
-    directory = ShopDirectory.directory(region.market)
-
     %{
-      today: directory.on,
-      tracked: length(directory.shops),
-      live: Enum.count(directory.shops, &(&1.sealed.in_stock > 0)),
-      busiest: busiest(directory.shops),
+      today: Date.utc_today(),
+      pair: Rows.edition_pair(region),
       fakes_path: Paths.page_path(region, {:article, :fakes}),
-      values_path: Paths.page_path(region, {:article, :card_value}),
-      customs_path: Paths.page_path(region, {:article, :buying_abroad}),
       facts_checked_on: @facts_checked_on
     }
   end
 
-  defp busiest(shops) do
-    shops
-    |> Enum.filter(&(&1.sealed.in_stock > 0))
-    |> Enum.max_by(& &1.sealed.in_stock, fn -> nil end)
-    |> case do
+  # The Japanese pack first: the English booster is what the where-to-buy page
+  # beside this one shows, and this page's point is that the Japanese edition is
+  # a separate product.
+  @impl true
+  def cover(%{pair: pair}) do
+    case Enum.find_value([pair[:ja], pair[:en]], &(&1 && &1.image)) do
       nil -> nil
-      shop -> %{name: shop.name, offers: shop.sealed.in_stock}
+      image -> %{picture: image}
     end
   end
 
+  def cover(_no_data), do: nil
+
   @impl true
-  def blocks(data), do: [{:lead, lead(data)} | rest(data)]
-
-  defp lead(_data) do
-    "Játékhoz az angol kártya a biztos: egy magyar szervező, a Cardverse 2026. " <>
-      "június 27-i versenyének kiírása szerint csak hivatalos, angol nyelvű kártya " <>
-      "játszható. Gyűjteni a japán és a kínai kiadás is ugyanolyan eredeti. A guide " <>
-      "angol kiadású termékeket áraz, ezért egy japán és egy angol lap árát nem tudja " <>
-      "összevetni."
-  end
-
-  defp rest(data) do
-    editions_section() ++
-      player_section() ++
-      collector_section() ++
-      stock_section(data) ++
-      myths_section(data) ++
+  def blocks(data) do
+    [{:lead, lead()}] ++
+      pair_section(data.pair) ++
+      choice_section() ++
+      myth_section(data.fakes_path) ++
       [
         {:note, facts_note(data.facts_checked_on)},
         {:h2, "Források"},
@@ -98,125 +80,128 @@ defmodule TcgCheapWeb.Articles.Hungary.CardLanguages do
       ]
   end
 
-  defp editions_section do
+  defp lead do
+    "Játékra az angol kiadás a biztos: a magyar versenykiírás csak hivatalos, angol " <>
+      "kártyát enged. A japán kiadás ugyanolyan eredeti, de külön termék: saját " <>
+      "sorszám, ritkaságjel és szettnév."
+  end
+
+  defp pair_section(pair) do
+    rows = [pair[:en], pair[:ja]] |> Enum.reject(&is_nil/1)
+
+    if rows == [] do
+      [
+        {:h2, "Angol és japán booster egymás mellett"},
+        {:p, "A katalógusban ma nincs booster egyik kiadásból sem."}
+      ]
+    else
+      [
+        {:h2, "Angol és japán booster egymás mellett"},
+        {:p, "A legolcsóbb angol és a legolcsóbb japán booster a mai készletből."}
+      ] ++ pair_tiles(rows)
+    end
+  end
+
+  # Two boosters, one of each edition, from the catalogue itself: the picture
+  # the product really carries, its name, its edition and today's price on the
+  # row's basis. Without a picture for either, one line names them instead of
+  # tiles that would all fall back to the same placeholder.
+  defp pair_tiles(rows) do
+    if Enum.any?(rows, &is_nil(&1.image)) do
+      [{:p, "A képeket nem tároljuk, ezért a neveket adjuk meg: " <> pair_names(rows) <> "."}]
+    else
+      [{:products, Enum.map(rows, &pair_tile/1)}]
+    end
+  end
+
+  defp pair_names(rows) do
+    Enum.map_join(rows, "; ", &(&1.name <> " (" <> edition_label(&1.edition) <> ")"))
+  end
+
+  defp pair_tile(row) do
+    %{
+      image: row.image,
+      placeholder: row.placeholder,
+      kind: :booster,
+      name: row.name,
+      price: pair_price(row),
+      note: pair_note(row),
+      path: row.path
+    }
+  end
+
+  defp pair_price(%{price: nil}), do: "nincs bolti ajánlat"
+  defp pair_price(%{price: price}), do: Format.price(price)
+
+  # The tile's second line carries the edition and, when a shop sells it, that
+  # shop's price basis; a booster no shop offers says so where the price is.
+  defp pair_note(%{price: nil} = row), do: edition_label(row.edition)
+
+  defp pair_note(row) do
+    note = edition_label(row.edition) <> " · " <> Shops.name(row.shop) <> pair_basis(row.basis)
+
+    if row.stocked, do: note, else: note <> " · átmenetileg nem kapható"
+  end
+
+  defp pair_basis(:abroad), do: " · szállítással"
+  defp pair_basis(_domestic), do: " · szállítási díj nélkül"
+
+  defp edition_label(:en), do: "angol kiadás"
+  defp edition_label(:ja), do: "japán kiadás"
+
+  defp choice_section do
     [
-      {:h2, "Hivatalos kiadások: a nyelv nem hamisítványjel"},
-      {:p,
-       "A Pokémon TCG nem csak angolul létezik. A KaijuBolt útmutatója szerint a " <>
-         "kártyajáték több hivatalos nyelvi és regionális kiadásban jelenik meg, és " <>
-         "egy japán vagy egyszerűsített kínai kártya attól még teljesen eredeti lehet, " <>
-         "hogy ritkán látni magyar üzletben. A Card Empire a saját kínálatát angol, " <>
-         "japán, koreai és kínai kiadásban árulja."},
-      {:p,
-       "Ugyanaz a Pokémon az egyes kiadásokban más sorszámot, ritkaságjelölést vagy " <>
-         "szettnevet kaphat, ezért a japán lap nem az angol lap tükörképe, hanem külön " <>
-         "termék a gyűjtői listán."}
+      {:h2, "Melyiket válaszd"},
+      {:compare,
+       %{
+         columns: ["Angol", "Japán"],
+         rows: [
+           [
+             "Játékra",
+             "Csak hivatalos, angol kártya a versenykiírás szerint.",
+             "Nevezés előtt kérdezd meg a szervezőt."
+           ],
+           [
+             "Gyűjtésre",
+             "Angol szettlista, számok és ritkaságjelek.",
+             "Saját sorszám, ritkaságjel és szettnév; ugyanolyan eredeti."
+           ],
+           [
+             "Hol kapod",
+             "Magyar boltok, amelyeket naponta olvasunk.",
+             "A figyelt boltok japán készlete, a bolt saját árán."
+           ]
+         ]
+       }}
     ]
   end
 
-  defp player_section do
+  defp myth_section(fakes_path) do
     [
-      {:h2, "Játékosként: mit kér egy magyar szervező"},
+      {:h2, "Amit ne higgy el"},
       {:p,
-       "A Cardverse 2026. június 27-i Standard versenyének kiírása ezt írja: „Csak " <>
-         "hivatalos, angol nyelvű kártyák használhatók.” Ugyanott az is szerepel, hogy " <>
-         "csak a „H” szabályjelzéssel vagy annál újabbal rendelkező kártya játszható, " <>
-         "tehát a régi angol lap sem elég."},
-      {:p,
-       "Ez egy szervező kiírása, nem az összes magyar verseny szabálya: más " <>
-         "szervezőkét nem ellenőriztük, ezért ha versenyre készülsz, nevezés előtt " <>
-         "kérdezd meg a szervezőt, elfogad-e japán kártyát."}
+       "A japán felirat nem hamisítványjel: a japán kiadás hivatalos, mint az angol. " <>
+         "A hamis kártya jeleit a " <>
+         link_if(fakes_path, "hamis kártyákról szóló cikkünk") <> " mutatja."}
     ]
   end
 
-  defp collector_section do
-    [
-      {:h2, "Gyűjtőként: melyik kiadást válaszd"},
-      {:p,
-       "Ha a gyűjteményed egy angol szettlistát követ, a japán kiadás nem ugyanaz a " <>
-         "sorozat: eltérhet a sorszámozás, a ritkaságjelölés és a szettnév, ezért a két " <>
-         "verzió nem helyettesíti egymást a listán. A guide árai is angol kiadásra " <>
-         "vonatkoznak, így egy japán példány árát ezekből nem tudod leolvasni."},
-      {:p,
-       "Ha a japán szettlistát gyűjtöd, vagy csak a kártya művészete érdekel, a japán " <>
-         "kiadás ugyanolyan hivatalos termék."}
-    ]
-  end
-
-  defp stock_section(data) do
-    [
-      {:h2, "Mi van ma a magyar boltokban"},
-      {:p,
-       "A guide " <>
-         Format.number(data.tracked) <>
-         " magyar boltot követ, és közülük ma " <>
-         Format.number(data.live) <>
-         " kínál raktáron lezárt terméket" <>
-         busiest_sentence(data.busiest) <> "."},
-      {:p,
-       "A guide árazási köre az angol kiadás, ezért a magyar boltok japán " <>
-         "kínálatának árát ez a cikk nem tudja megmutatni. A " <>
-         "Japánból rendelt csomagok vámjáról és az uniós " <>
-         "rendelés szabályáról a " <>
-         link_if(
-           data.customs_path,
-           "külföldi rendelés cikkünk",
-           "külföldi rendelésről szóló cikkünk"
-         ) <>
-         " szól."}
-    ]
-  end
-
-  defp busiest_sentence(nil), do: ""
-
-  defp busiest_sentence(%{name: name, offers: offers}) do
-    "; a legtöbb ilyen ajánlatot " <> name <> " kínálja: " <> Format.offers(offers)
-  end
-
-  defp myths_section(data) do
-    [
-      {:h2, "Amit ne hidd el"},
-      {:list,
-       [
-         "A japán vagy a kínai nyelv önmagában nem hamisítványjel: ezek hivatalos " <>
-           "kiadások, a hamisítványt nem a nyelv alapján ismered fel.",
-         "Attól, hogy egy lap eredeti, versenyen még nem biztos, hogy játszható: a " <>
-           "Cardverse 2026. június 27-i kiírása angol kártyát kér.",
-         "Az angol kiadás sem garantál értéket: a guide ára egy mai ajánlat, nem " <>
-           "ígéret arra, hogy a kártya később többet ér."
-       ]},
-      {:p,
-       "A hamis kártyák felismerését a " <>
-         link_if(
-           data.fakes_path,
-           "hamis kártyákról szóló cikkünk",
-           "a hamis kártyákról szóló cikkünk"
-         ) <>
-         " mutatja be, a kártya értékét pedig a " <>
-         link_if(
-           data.values_path,
-           "kártyaértékről szóló cikkünk",
-           "a kártyaértékről szóló cikkünk"
-         ) <>
-         "."}
-    ]
-  end
-
-  defp link_if(nil, _label, fallback), do: fallback
-  defp link_if(path, label, _fallback), do: ArticleText.link(label, path)
+  defp link_if(nil, label), do: label
+  defp link_if(path, label), do: ArticleText.link(label, path)
 
   defp facts_note(checked_on) do
-    "A nyelvi kiadásokra, a versenyszabályra és a boltok saját kínálatára vonatkozó " <>
-      "adatok ellenőrzése: " <> Format.date(checked_on)
+    Format.sentence(
+      "A versenyszabályra és a japán kiadásra vonatkozó adatok ellenőrzése: " <>
+        Format.date(checked_on)
+    )
   end
 
   defp sources do
     [
-      {"KaijuBolt: Hamis vagy eredeti Pokémon kártya?",
-       "https://www.kaijubolt.hu/hamis-vagy-eredeti-pokemon-kartya"},
       {"Cardverse: Pokémon TCG Standard verseny",
        "https://www.cardverse.hu/versenyek/pokemon-tcg-standard-verseny-3/"},
-      {"Card Empire: Pokémon kártyák", "https://www.cardempire.hu/pokemon/"}
+      {"KaijuBolt: Hamis vagy eredeti Pokémon kártya?",
+       "https://www.kaijubolt.hu/hamis-vagy-eredeti-pokemon-kartya"}
     ]
   end
 end
