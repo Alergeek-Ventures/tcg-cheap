@@ -5275,7 +5275,7 @@ msgstr "Sealed: %{products} in stock."
 #: lib/tcg_cheap_web/shops_text.ex:62
 #, elixir-autogen, elixir-format
 msgid "Tabela obejmuje najnowsze sety, których booster nasze sklepy miały lub mają: na stanie, w przedsprzedaży albo w zapisanej historii cen. Set bez boostera w katalogu wypada. Cena to najtańsza oferta boostera: w kraju bez dostawy, z zagranicy z dostawą. Stan z ostatniego sprawdzenia tych sklepów, nie z całego rynku."
-msgstr "The table covers the newest sets whose booster our shops had or have: in stock, on pre-order or in the stored price history. A set without a booster in the catalogue is left out. The price is the cheapest booster offer: at home without delivery, from abroad with delivery. Stock comes from the last check of those shops, not from the whole market."
+msgstr "The table covers the newest sets whose booster our shops had or have: in stock, on pre-order or in the stored price history. A set without a booster in the catalogue is left out. The price is the cheapest booster offer: in this country's shops without delivery, from abroad with delivery. Stock comes from the last check of those shops, not from the whole market."
 
 #: lib/tcg_cheap_web/format.ex:374
 #, elixir-autogen, elixir-format
@@ -5517,7 +5517,7 @@ msgstr "A shrink-wrapped box of one set's boosters. It comes out for main sets o
 #: lib/tcg_cheap_web/shops_text.ex:67
 #, elixir-autogen, elixir-format
 msgid "Tabela obejmuje najnowsze sety, których booster nasze sklepy miały lub mają: na stanie, w przedsprzedaży albo w zapisanej historii cen. Set bez boostera w katalogu wypada. Cena to najtańsza oferta boostera: w kraju bez dostawy. Stan z ostatniego sprawdzenia tych sklepów, nie z całego rynku."
-msgstr "The table covers the newest sets whose booster our shops had or have: in stock, on pre-order or in the stored price history. A set without a booster in the catalogue is left out. The price is the cheapest booster offer: at home without delivery. Stock comes from the last check of those shops, not from the whole market."
+msgstr "The table covers the newest sets whose booster our shops had or have: in stock, on pre-order or in the stored price history. A set without a booster in the catalogue is left out. The price is the cheapest booster offer: in this country's shops without delivery. Stock comes from the last check of those shops, not from the whole market."
 
 #: lib/tcg_cheap_web/shops_text.ex:88
 #, elixir-autogen, elixir-format
