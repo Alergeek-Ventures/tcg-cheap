@@ -1376,11 +1376,6 @@ msgstr "%{name}: trenutačno najjeftinije %{price} u trgovini %{shop}."
 msgid "%{name}: przedsprzedaż od %{price} – %{shop}."
 msgstr "%{name}: prednarudžba od %{price} u trgovini %{shop}."
 
-#: lib/tcg_cheap_web/seo/product.ex:188
-#, elixir-autogen, elixir-format
-msgid "%{verdict} – typowa cena w %{shops} sklepach to %{typical}."
-msgstr "%{verdict} – tipična cijena je %{typical} (broj trgovina: %{shops})."
-
 #: lib/tcg_cheap_web/seo/product.ex:186
 #, elixir-autogen, elixir-format
 msgid "%{verdict} – typowa cena z dostawą: %{typical}."
@@ -5591,6 +5586,11 @@ msgstr "Iz inozemstva"
 #, elixir-autogen, elixir-format
 msgid "Z zagranicy (cena, sklep, kraj)"
 msgstr "Iz inozemstva (cijena, trgovina, zemlja)"
+
+#: lib/tcg_cheap_web/seo/product.ex:188
+#, elixir-autogen, elixir-format
+msgid "%{verdict} – typowa cena w %{shops} to %{typical}."
+msgstr "%{verdict} – tipična cijena %{typical} u %{shops}."
 
 #: lib/tcg_cheap_web/card_text.ex:36
 #, elixir-autogen, elixir-format
