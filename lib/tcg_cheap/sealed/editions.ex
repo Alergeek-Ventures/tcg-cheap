@@ -46,14 +46,28 @@ defmodule TcgCheap.Sealed.Editions do
   # ("exclusively released in Japanese") and against the product lists of Pokémon
   # Korea (pokemoncard.co.kr) and the Traditional Chinese publisher
   # (asia.pokemon-card.com), which hold no counterpart; most predate those lists.
+  #
+  # Reviewed on 2026-12-13: Cardmarket also files four Japanese main sets in
+  # English, Shocking Volt Tackle (S4), Matchless Fighters (S5a), Explosive Flame
+  # Walker (S2a) and the Pokémon GO Enhanced Expansion Pack (S10b); TCGdex lists
+  # each of the four under its Japanese name and has no English set of that name.
+  # The 25th Anniversary Collection (S8a) joins them: its booster, booster box,
+  # Special Set and Special Set Bundle Box are the Japanese products of
+  # pokemon-card.com/ex/25th/products (released 2021-10-22), while the six
+  # Premium Collection Boxes and three promo blisters Cardmarket files in the
+  # same expansion are Traditional Chinese, Hong Kong and Taiwan (PokéBeach,
+  # 2021-10-26), and are excepted per product in `@known_products`.
   @japanese_sets [
+    3219,
     3274,
     3279,
     3284,
     3289,
     3294,
     3384,
+    3479,
     3580,
+    3751,
     3781,
     3826,
     3984,
@@ -117,6 +131,7 @@ defmodule TcgCheap.Sealed.Editions do
     4317,
     4318,
     4330,
+    4345,
     4357,
     4463,
     4464,
@@ -127,6 +142,7 @@ defmodule TcgCheap.Sealed.Editions do
     4507,
     4508,
     4509,
+    4786,
     4973,
     5021,
     5022,
@@ -161,6 +177,18 @@ defmodule TcgCheap.Sealed.Editions do
   # (asia.pokemon-card.com): neither has a counterpart (older products predate
   # those lists). Products also released in Korean or Traditional Chinese stay
   # out: the edition of those is not known.
+  #
+  # Reviewed on 2026-12-13: the decks, boxes, sheets and promo packs Cardmarket
+  # files in English under ids 4196, 4217, 4248, 4251 and 4276 were looked for
+  # in the product lists of Pokémon Korea (pokemoncard.co.kr/card/category/info1,
+  # info2 and info3) and of the Traditional Chinese publisher
+  # (asia.pokemon-card.com/tw/products/), which list no counterpart. The same
+  # lists were read for every other English-named product line Cardmarket files
+  # as an expansion of its own, and they name the Korean or Traditional Chinese
+  # release of it (the VMAX and V Starter Decks, the GX Tag Team and Family
+  # sets, the Mega Battle and Half Decks, the Beginning Sets, the High-Class
+  # Decks, the Start Decks, the VSTAR and ex products, the Deck Build Boxes and
+  # Special Sets), so those expansions stay English.
   @japanese_sealed_only [
     3389,
     3605,
@@ -183,6 +211,7 @@ defmodule TcgCheap.Sealed.Editions do
     4190,
     4191,
     4192,
+    4196,
     4197,
     4198,
     4199,
@@ -190,8 +219,11 @@ defmodule TcgCheap.Sealed.Editions do
     4206,
     4207,
     4211,
+    4217,
     4238,
+    4248,
     4249,
+    4251,
     4253,
     4254,
     4255,
@@ -203,6 +235,7 @@ defmodule TcgCheap.Sealed.Editions do
     4269,
     4270,
     4271,
+    4276,
     4278,
     4279,
     4303,
@@ -347,13 +380,25 @@ defmodule TcgCheap.Sealed.Editions do
     # Pokémon Center Yokohama Special Box (2018), sold only at Pokémon Center
     # Yokohama and Pokémon Center Online (pokemon.co.jp), checked on 2026-11-09
     575_116 => :ja,
-    # 25th Anniversary Collection (s8a) Booster and Booster Box, released in Japan
-    # on 2021-10-22 (Bulbapedia's list of Japanese expansions, checked on
-    # 2026-12-02); the English counterpart is Celebrations. The expansion's
-    # Premium Collection Boxes, blisters and Special Sets stay English until
-    # their editions are known.
+    # 25th Anniversary Collection (S8a): the Booster, Booster Box, Special Set and
+    # Special Set Bundle Box are the Japanese products released on 2021-10-22
+    # (pokemon-card.com/ex/25th/products, checked on 2026-12-13). The six Premium
+    # Collection Boxes and three promo blisters in the same Cardmarket expansion
+    # are Traditional Chinese, released in Hong Kong and Taiwan on 2021-10-20,
+    # 2021-11-11 and 2021-12-17 (PokéBeach, 2021-10-26).
     570_886 => :ja,
-    579_346 => :ja
+    579_346 => :ja,
+    580_608 => :ja,
+    586_051 => :ja,
+    586_191 => :zh,
+    586_192 => :zh,
+    586_193 => :zh,
+    586_194 => :zh,
+    586_195 => :zh,
+    586_196 => :zh,
+    586_197 => :zh,
+    586_198 => :zh,
+    586_199 => :zh
   }
 
   @words [
