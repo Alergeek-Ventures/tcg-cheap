@@ -5,19 +5,26 @@ defmodule TcgCheapWeb.Articles.Czechia.WhereToSell do
   refuse.
 
   The rates, the conditions and the process are the shops' own published
-  policy, read on \`@facts_checked_on\` and attributed to the shop that states
-  them. The article prints no shop price: a Cardmarket trend is the reference
-  a buy-back is computed from, not a payout, and the page says so where the
-  guide's own numbers could be mistaken for one.
+  policy, read on `@facts_checked_on` and attributed to the shop that states
+  them. The page's one card shelf is today's read of the guide's dearest-card
+  ranking: each tile heads with the Cardmarket trend, the card's one price, and
+  prints the cheapest in-stock shop offer under it through
+  `TcgCheapWeb.Article.Layouts.offer_line/2`. A buy-back is computed from the
+  Cardmarket low, so it is neither of those two figures, and the page says so
+  where the guide's own numbers could be mistaken for a payout.
   """
 
   use TcgCheapWeb.Article
 
+  alias TcgCheapWeb.Article.{Layouts, Rows}
   alias TcgCheapWeb.{ArticleText, Format}
 
   # Both buy-back pages were opened and read on this day; a shop's rate is a
   # policy, not a price that moves with today's market.
   @facts_checked_on ~D[2026-12-11]
+
+  # The card tiles: the dearest cards of the ranking, four to a phone row.
+  @tiles 4
 
   @impl true
   def topic, do: :where_to_sell
@@ -38,108 +45,186 @@ defmodule TcgCheapWeb.Articles.Czechia.WhereToSell do
   # shops' pages were read, not the day a reader happens to open it.
   @impl true
   def updated_on(_data), do: @facts_checked_on
+
   @impl true
   def data(region, _now) do
     %{
       card_value_path: TcgCheapWeb.Article.path(region, :card_value),
-      facts_checked_on: @facts_checked_on
+      facts_checked_on: @facts_checked_on,
+      cards: region |> Rows.expensive_cards(limit: @tiles) |> Map.fetch!(:cards),
+      shops: [
+        %{
+          key: "kartano",
+          name: "Kartano",
+          url: "https://www.kartano.cz/vykup",
+          note: "75–90 % ceny Cardmarket low · platba do 24 h",
+          delivery: nil
+        },
+        %{
+          key: "alola",
+          name: "Alola",
+          url: "https://vykup.alola.cz/",
+          note: "cena u karty · výkup od 200 Kč · kredit +25 %",
+          delivery: nil
+        }
+      ]
     }
   end
+
+  # The home page's picture: the dearest card the page's own tile row draws.
+  @impl true
+  def cover(%{cards: cards}) do
+    case Enum.find_value(cards, & &1.image) do
+      nil -> nil
+      image -> %{picture: image}
+    end
+  end
+
+  def cover(_no_cards), do: nil
 
   @impl true
   def blocks(data) do
     [
       {:lead, lead()},
-      {:p,
-       "Uvádíme dva výkupy, jejichž podmínky jsou zveřejněné; není to úplný " <>
-         "seznam ani doporučení."}
+      {:chips, chips()},
+      {:h2, "Dva výkupy"},
+      {:p, "Dva výkupy se zveřejněnými podmínkami; není to úplný seznam."},
+      {:shops, data.shops}
     ] ++
-      karta_process_section() ++
+      process_section() ++
       accepted_section() ++
-      alola_section() ++
-      check_section(data) ++
+      cards_section(data) ++
       [
         {:h2, "Zdroje"},
         {:sources,
          [
-           {"Kartano: výkup karet", "https://www.kartano.cz/vykup"},
-           {"Alola: výkup Pokémonů", "https://vykup.alola.cz/"},
-           {"Alola: podmínky výkupu", "https://vykup.alola.cz/vykup-podminky-2/"},
+           {"Kartano: výkup", "https://www.kartano.cz/vykup"},
+           {"Alola: výkup", "https://vykup.alola.cz/"},
+           {"Alola: podmínky", "https://vykup.alola.cz/vykup-podminky-2/"},
            {"Alola: kamenná prodejna", "https://vykup.alola.cz/kamenna-prodejna"}
          ]}
       ]
   end
 
-  # The rate belongs to the shop that publishes it, in the same sentence: two
-  # desks with different terms are not "the" buy-back price.
+  # The rates of both desks in one sentence: the two shops pay differently, so
+  # each figure names the shop that publishes it.
   defp lead do
-    "Kartano uvádí, že za karty platí 75–90 % ceny Cardmarket low podle stavu " <>
-      "a vzácnosti, a peníze posílá do 24 hodin od kontroly zásilky. Jiný výkup " <>
-      "může platit jinak."
+    "Kartano platí 75–90 % ceny Cardmarket low a peníze posílá do 24 hodin od " <>
+      "kontroly zásilky; Alola ukazuje cenu u karty a vykupuje od 200 Kč."
   end
 
-  defp karta_process_section do
+  defp chips do
+    [
+      %{
+        label: "Kartano platí",
+        value: "75–90 %",
+        caption: "Cardmarket low",
+        detail: "stav a vzácnost"
+      },
+      %{
+        label: "Platba",
+        value: "do 24 h",
+        caption: "od kontroly zásilky",
+        detail: "Kartano"
+      },
+      %{
+        label: "Alola vykupuje od",
+        value: "200 Kč",
+        caption: "minimum výkupu",
+        detail: nil
+      },
+      %{
+        label: "Kredit v obchodě",
+        value: "+25 %",
+        caption: "místo peněz",
+        detail: "Alola"
+      }
+    ]
+  end
+
+  defp process_section do
     [
       {:h2, "Jak výkup probíhá"},
       {:p,
-       "Kartano chce fotky karet zepředu i zezadu, maximálně devět karet na jednu " <>
-         "fotku, poslané e-mailem. Odpoví potvrzením, že jde o pravé karty, a " <>
-         "odhadem výkupní ceny; karty pak pošleš na uvedenou adresu. Po kontrole " <>
-         "platbu odešle do 24 hodin. Když stav neodpovídá fotkám, přijde nová " <>
-         "nabídka, a když ji nepřijmeš, karty se vrátí na tvoji adresu. Kartano si " <>
-         "také vyhrazuje právo od výkupu odstoupit."},
-      {:note,
-       "Postup a sazbu uvádí ve svém návodu Kartano; údaj ověřen " <>
-         Format.date(@facts_checked_on) <> ". Výkupní ceny v našich datech nevedeme."}
+       "Pošli fotky karet e-mailem, nejvýš devět na jednu fotku; Kartano potvrdí " <>
+         "pravost, odhadne cenu a po kontrole pošle peníze do 24 hodin. Když stav " <>
+         "nesedí, nabídne novou cenu, nebo karty vrátí."},
+      {:note, "Postup uvádí Kartano; ověřeno " <> Format.date(@facts_checked_on) <> "."}
     ]
   end
 
   defp accepted_section do
     [
-      {:h2, "Co bere Kartano"},
+      {:h2, "Co berou"},
       {:p,
-       "Kartano nevykupuje běžné karty vzácnosti Common a Uncommon. Zajímají ho holo " <>
-         "a promo karty a karty z limitovaných edic, nejvíc v perfektním stavu. " <>
-         "Sazba 75–90 % ceny Cardmarket low proto není sazba na každou kartu: čím " <>
-         "horší stav a nižší vzácnost, tím níž se nabídka posune."}
+       "Kartano nevykupuje Common a Uncommon, Alola bere i bulk; Alola vykupuje " <>
+         "od 200 Kč, platí převodem nebo osobně a nevhodné karty vrátí za 30 Kč " <>
+         "(na Slovensko 50 Kč)."},
+      {:note, "Podmínky uvádí Alola; ověřeno " <> Format.date(@facts_checked_on) <> "."}
     ]
   end
 
-  defp alola_section do
+  defp cards_section(%{cards: []}) do
     [
-      {:h2, "Druhá cesta: cena u karty"},
+      {:h2, "Karty, které se vyplatí prodat"},
       {:p,
-       "Alola vede výkup jako e-shop: u karty na svém webu rovnou ukazuje, za kolik " <>
-         "ji vykoupí, a běžné karty uvádí zvlášť jako bulk. Cenu vidíš dřív, než " <>
-         "něco pošleš, a nemusíš čekat na odhad."},
-      {:p,
-       "Podmínky má na svém webu: víc než pět karet musíš nejdřív zadat online a " <>
-         "karty odeslat do tří pracovních dnů. Vykupuje od 200 Kč. Peníze pošle " <>
-         "převodem na účet nebo na adresu, případně si je vyzvedneš osobně; kredit " <>
-         "v obchodě má 25% bonus. Když některé karty nevyhovují podmínkám, účtuje " <>
-         "30 Kč za jejich vrácení (na Slovensko 50 Kč). Ceny u karet platí pro " <>
-         "anglické karty ve stavu NM a bez fólie, pokud u karty není jinak, a výkup " <>
-         "může odmítnout, když se cena výrazně změní."},
-      {:note,
-       "Podmínky uvádí Alola na svém webu; údaj ověřen " <>
-         Format.date(@facts_checked_on) <> ". Kamennou prodejnu má v Mladé Boleslavi."}
+       "Dnes nemá v našich datech cenu žádná karta z žebříčku, proto příklady " <>
+         "neukazujeme. Ceny se obnovují každý den."}
     ]
   end
 
-  defp check_section(data) do
+  # The shelf still shows the cards a reader might sell: the dearest of the
+  # ranking, headed by the Cardmarket trend and with the cheapest in-stock shop
+  # offer under it.
+  defp cards_section(%{cards: cards} = data) do
     [
-      {:h2, "Než pošleš karty"},
-      {:p,
-       "Kartano počítá výkup z ceny, kterou na svém webu označuje „CM low“ " <>
-         "(Cardmarket low), ne z ceny na našem webu; trend Cardmarketu na stránce " <>
-         "karty je jiné číslo." <> value_link(data)}
+      {:h2, "Karty, které se vyplatí prodat"},
+      {:p, cards_basis() <> value_link(data)},
+      {:cards, card_tiles(cards, tile_text())}
     ]
+  end
+
+  # The tile row the guide's card lists draw: the Cardmarket trend as the one
+  # price, the shop's offer beneath it from the shared line, and the trend's
+  # own gap named where it is missing.
+  defp card_tiles(cards, text) do
+    Enum.map(cards, fn row ->
+      %{
+        name: row.name,
+        price: card_price(row, text),
+        meta: row.meta |> Enum.reject(&is_nil/1) |> Enum.join(" · "),
+        note: Layouts.offer_line(row, text) || text.no_offer,
+        path: row.path,
+        image: row.image
+      }
+    end)
+  end
+
+  defp card_price(%{price: nil}, text), do: text.market_unknown
+  defp card_price(%{price: price}, _text), do: Format.price(price)
+
+  # The words the shared offer line writes: the shop, the offer's price and its
+  # basis. A Czech shop prices the card without delivery; a shop abroad says
+  # whether its delivery to Czechia is in the price.
+  defp tile_text do
+    %{
+      market_unknown: "bez trendu Cardmarket",
+      no_offer: "žádná nabídka obchodu",
+      delivery_included: "s dopravou",
+      delivery_separate: "+ doprava",
+      basis_domestic: "bez dopravy"
+    }
+  end
+
+  defp cards_basis do
+    "Cena karty je trend Cardmarket bez dopravy; pod ní je nejlevnější nabídka " <>
+      "skladu se jménem obchodu a údajem o dopravě, pokud ji obchod má. Výkup se " <>
+      "počítá z ceny Cardmarket low, takže nabídnutá částka je jiná."
   end
 
   defp value_link(%{card_value_path: nil}), do: ""
 
   defp value_link(%{card_value_path: path}) do
-    " Co která čísla na stránce znamenají, popisuje " <>
-      ArticleText.link("článek o zjištění ceny", path) <> "."
+    " Jak cenu číst, popisuje " <> ArticleText.link("článek", path) <> "."
   end
 end

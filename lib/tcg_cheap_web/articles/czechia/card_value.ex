@@ -6,15 +6,16 @@ defmodule TcgCheapWeb.Articles.Czechia.CardValue do
   costs today.
 
   Every figure comes from the guide's market-aware read,
-  \`TcgCheap.Cards.Value.guide/1\`, for the region's market. A Cardmarket trend
-  appears only as the reference it is, never as a shop price; the list's prices
-  are the trend, which the article says.
+  `TcgCheap.Cards.Value.guide/1`, for the region's market, in the rows
+  `TcgCheapWeb.Article.Rows.card_value/1` builds; the layout writes them. The
+  price bands count the lowest in-stock shop price of each card, and each
+  example tile heads with the card's Cardmarket trend and prints the cheapest
+  shop offer under it, in the shared layout's order.
   """
 
   use TcgCheapWeb.Article
 
-  alias TcgCheap.Cards.Value
-  alias TcgCheapWeb.{ArticleText, Format, Paths}
+  alias TcgCheapWeb.Article.{Layouts, Rows}
 
   @impl true
   def topic, do: :card_value
@@ -38,193 +39,87 @@ defmodule TcgCheapWeb.Articles.Czechia.CardValue do
 
   @impl true
   def data(region, _now) do
-    value = Value.guide(region.market)
+    rows = region |> Rows.card_value(examples: :rule) |> with_examples(region)
 
-    %{
-      today: (value.spread && value.spread.on) || Date.utc_today(),
-      basis: value.basis,
-      spread: value.spread,
-      cards_path: Paths.page_path(region, :cards),
-      scanner_path: Paths.scanner(),
-      expensive_path: TcgCheapWeb.Article.path(region, :expensive_cards),
-      where_to_buy_path: Paths.page_path(region, {:article, :where_to_buy})
-    }
+    %{today: rows.today, rows: rows}
   end
 
-  # No shop in the market sells singles: there is no offer to compare with, so
-  # the page, like the list, has only the Cardmarket trend. This clause comes
-  # before the empty spread, which is also nil for this basis.
+  # The value read names an example only for a card a shop offers; a market
+  # where none fits still shows the dearest cards its ranking knows, so the
+  # page carries pictures of the cards it is about.
+  @example_cards 3
+
+  defp with_examples(%{cards: []} = rows, region) do
+    cards = region |> Rows.expensive_cards() |> Map.fetch!(:cards) |> Enum.take(@example_cards)
+
+    %{rows | cards: cards}
+  end
+
+  defp with_examples(rows, _region), do: rows
+
   @impl true
-  def blocks(%{basis: :cardmarket} = data) do
-    [
-      {:lead,
-       "České obchody kusové karty neprodávají, takže stránka karty ukáže jen " <>
-         "trend Cardmarketu v korunách. Stejný trend má i seznam karet."},
-      {:p, "Seznam karet s trendy " <> cards_link(data) <> "."}
-    ] ++ where_section(data)
-  end
+  def blocks(%{rows: rows}), do: Layouts.card_value(rows, text())
 
-  def blocks(%{spread: nil} = data) do
-    [
-      {:lead,
-       "V našich datech dnes nemá cenu žádná karta z českých obchodů. Ceny se " <>
-         "obnovují každý den."},
-      {:p, "Seznam karet s cenami " <> cards_link(data) <> "."}
-    ] ++ where_section(data)
-  end
-
-  def blocks(data) do
-    [{:lead, lead(data)}] ++
-      find_section(data) ++
-      page_section(data) ++
-      trend_section(data) ++
-      prices_section(data) ++
-      expensive_link(data) ++
-      where_section(data)
-  end
-
-  defp lead(_data) do
-    "Cenu karty zjistíš na její stránce: ukáže nejnižší nabídku obchodu skladem, " <>
-      "k ní hodnocení ceny a vedle cenu z Cardmarketu včetně dopravy. Když kartu nikdo " <>
-      "nemá, zůstane jen trend Cardmarketu v korunách."
-  end
-
-  defp find_section(data) do
-    [
-      {:h2, "Jak kartu najít"},
-      {:p,
-       "Napiš do hledání jméno karty nebo číslo, které má vytištěné. Stejné jméno " <>
-         "má víc karet, proto vybírej podle edice a čísla na kartě." <>
-         scanner_sentence(data)},
-      {:p,
-       "Jazyk a stav karty mění cenu. Stav i variantu nabídky stránka ukazuje, jazyk " <>
-         "karty ne, proto si ho ověř v obchodě."}
-    ]
-  end
-
-  defp scanner_sentence(%{scanner_path: nil}), do: ""
-
-  defp scanner_sentence(%{scanner_path: path}) do
-    " Na telefonu kartu pozná i " <>
-      ArticleText.link("skener kamerou", path) <> "."
-  end
-
-  # What the card page prints, which differs by where its prices come from.
-  defp page_section(%{basis: :shops}) do
-    [
-      {:h2, "Co stránka karty ukazuje"},
-      {:p,
-       "Nahoře ukazuje nejnižší nabídku českého obchodu skladem a hodnocení, jestli " <>
-         "je cena dobrá, třeba „Dobrá cena“. Vedle ní je cena z Cardmarketu včetně " <>
-         "dopravy: jedna cena pro všechny jazyky a stavy, proto se od nabídky obchodu liší. " <>
-         "Cena českého obchodu je bez dopravy, u zahraničního obchodu vidíš cenu karty " <>
-         "a dopravu vedle ní."},
-      {:note,
-       "Hodnocení porovnává nabídku s cenou na Cardmarketu včetně dopravy i bez ní: " <>
-         "dobrá cena je alespoň o 5 % nižší než obě, běžná nejvýš o 10 % vyšší než cena " <>
-         "s dopravou, vyšší je drahá. Porovnáváme negradované karty; u anglické karty ve " <>
-         "stavu NM může být cena na Cardmarketu vyšší. Variantu a stav si ověř v obchodě."}
-    ]
-  end
-
-  defp page_section(%{basis: :abroad}) do
-    [
-      {:h2, "Co stránka karty ukazuje"},
-      {:p,
-       "Nahoře ukazuje nejnižší nabídku zahraničního obchodu skladem a hodnocení, " <>
-         "jestli je cena dobrá. Cena je za kartu bez dopravy a dopravu do Česka vidíš " <>
-         "vedle ní; vedle ní je i cena z Cardmarketu včetně dopravy, jedna cena pro " <>
-         "všechny jazyky a stavy."}
-    ]
-  end
-
-  defp trend_section(_data) do
-    [
-      {:h2, "Když kartu nikdo nemá skladem"},
-      {:p,
-       "Stránka ji ocení jen trendem Cardmarketu v korunách: je to cena trhu, ne " <>
-         "nabídka, kterou si hned koupíš. Seznam karet ukazuje trend u každé karty, " <>
-         "takže cena v seznamu a nabídka na stránce karty se mohou lišit."}
-    ]
-  end
-
-  defp prices_section(%{spread: %{over_count: 1} = spread} = data) do
-    [
-      {:h2, "Kolik karty v Česku stojí"},
-      {:p, scope_sentence(spread, data) <> over_one(spread)},
-      {:p, stock_note(data)}
-    ]
-  end
-
-  defp prices_section(%{spread: %{over_count: _} = spread} = data) do
-    [
-      {:h2, "Kolik karty v Česku stojí"},
-      {:p, scope_sentence(spread, data) <> over_many(spread)},
-      {:p, stock_note(data)}
-    ]
-  end
-
-  defp scope_sentence(spread, data) do
-    "Z " <>
-      Format.number(spread.count) <>
-      " anglických karet " <>
-      shops_phrase(data) <>
-      " stojí polovina " <>
-      Format.price(spread.median) <>
-      " nebo méně a devět z deseti stojí " <>
-      Format.price(spread.ninetieth) <>
-      " nebo méně."
-  end
-
-  defp shops_phrase(%{basis: :shops}), do: "skladem v českých obchodech"
-  defp shops_phrase(%{basis: :abroad}), do: "nabízených zahraničními obchody"
-
-  defp over_one(spread) do
-    " Víc než " <>
-      Format.whole_price(spread.over) <>
-      " stojí jedna karta, a to " <> Format.price(spread.max) <> "."
-  end
-
-  defp over_many(%{over_count: 0, max: max}),
-    do: " Nejdražší karta stojí " <> Format.price(max) <> "."
-
-  defp over_many(spread) do
-    " Víc než " <>
-      Format.whole_price(spread.over) <>
-      " stojí " <>
-      Format.cards(spread.over_count) <>
-      "; nejdražší z nich stojí " <> Format.price(spread.max) <> "."
-  end
-
-  # The figures are one stock's, not an estimate of the reader's card.
-  defp stock_note(%{basis: :shops}),
-    do:
-      "Je to cena skladu českých obchodů, ne odhad hodnoty tvojí karty: rozhoduje stav, jazyk a varianta."
-
-  defp stock_note(_data),
-    do:
-      "Je to cena skladu obchodů, ne odhad hodnoty tvojí karty: rozhoduje stav, jazyk a varianta."
-
-  defp expensive_link(%{expensive_path: nil}), do: []
-
-  defp expensive_link(%{expensive_path: path}) do
-    [
-      {:p,
-       "Nejdražší karty v našich datech vypisuje " <>
-         ArticleText.link("samostatný článek", path) <> "."}
-    ]
-  end
-
-  defp cards_link(%{cards_path: nil}), do: "na stránce karet"
-  defp cards_link(%{cards_path: path}), do: ArticleText.link("na stránce karet", path)
-
-  defp where_section(%{where_to_buy_path: nil}), do: []
-
-  defp where_section(%{where_to_buy_path: path}) do
-    [
-      {:p,
-       "Kde karty koupit, včetně dopravy a kusových karet, shrnuje " <>
-         ArticleText.link("článek o nákupech", path) <> "."}
-    ]
+  # The page's words: the layout writes the prices, the counts and the links
+  # into them.
+  defp text do
+    %{
+      lead:
+        "Cenu karty určuje trend Cardmarketu v korunách, bez dopravy. Na stránce karty " <>
+          "je nahoře nejnižší nabídka skladem s hodnocením, které ji s cenou z " <>
+          "Cardmarketu porovnává; v seznamu karet je cena trend, vždy bez dopravy. " <>
+          "Když kartu nikdo nemá skladem, zůstane jen trend.",
+      lead_empty:
+        "V našich datech dnes nemá cenu žádná anglická karta. Ceny se obnovují " <>
+          "každý den.",
+      lead_cardmarket:
+        "Kusové karty neprodává žádný obchod, který pro Česko čteme, takže stránka " <>
+          "karty ukáže jen trend Cardmarketu v korunách. Stejný trend má i seznam karet.",
+      cards_link: "na stránce karet",
+      cards_trends: "Seznam karet s trendy %{cards}.",
+      cards_prices: "Seznam karet s cenami %{cards}.",
+      median: "Medián",
+      median_caption: "polovina z %{cards}",
+      ninetieth: "Devět z deseti",
+      ninetieth_caption: "stojí tolik nebo méně",
+      dearest_max: "Nejdražší",
+      max_caption: "jedna karta",
+      over_detail: "%{cards} nad %{price}",
+      count: "Karet v datech",
+      count_caption: "anglických karet",
+      where_shops: "v českých obchodech",
+      where_abroad: "nabízených zahraničními obchody",
+      prices_heading: "Kolik karty v Česku stojí",
+      prices_basis:
+        "Nejnižší ceny skladem u %{count} anglických karet %{where}; cena skladu, " <>
+          "ne odhad hodnoty tvojí karty.",
+      market_unknown: "bez trendu Cardmarket",
+      no_offer: "žádná nabídka obchodu",
+      band_from: "od %{price}",
+      band_to: "do %{price}",
+      examples_heading: "Příklady karet",
+      read_heading: "Jak cenu na stránce číst",
+      read_shops:
+        "Nahoře je nejnižší nabídka skladem a hodnocení ceny; cena obchodu je bez " <>
+          "dopravy u českého obchodu, u nabídky ze zahraničí s dopravou do Česka, " <>
+          "když kartu prodává i český obchod, jinak bez dopravy. Cena z Cardmarketu " <>
+          "je s dopravou, když kartu prodává i český obchod; když ji nabízejí jen " <>
+          "zahraniční obchody, je bez dopravy. V seznamu karet je cena trend, vždy bez " <>
+          "dopravy.",
+      read_abroad:
+        "Nahoře je nejnižší nabídka zahraničního obchodu skladem a hodnocení ceny; " <>
+          "dopravu do Česka vidíš vedle ceny karty. Cena z Cardmarketu je bez dopravy, " <>
+          "když kartu nabízejí jen zahraniční obchody; když ji prodává i český obchod, " <>
+          "je s dopravou.",
+      good_price:
+        "Dobrá cena je aspoň o 5 % nižší než cena Cardmarketu; u karty, kterou prodává " <>
+          "i český obchod, navíc aspoň o 5 % nižší než její cena bez dopravy. U levných " <>
+          "karet, speciálních vzorů, prvních edicí a bez ceny Cardmarketu se cena " <>
+          "nehodnotí.",
+      scanner: "Kartu pozná i %{link}.",
+      scanner_link: "skener kamerou",
+      where: "Kde karty koupit, včetně dopravy a kusových karet, shrnuje %{link}.",
+      where_link: "článek o nákupech"
+    }
   end
 end
