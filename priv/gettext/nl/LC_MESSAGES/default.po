@@ -1781,6 +1781,11 @@ msgstr "bijv. Pikachu"
 msgid "Booster Boxy"
 msgstr "Booster Boxes"
 
+#: lib/tcg_cheap/sealed/kinds.ex:72
+#, elixir-autogen, elixir-format
+msgid "Elite Trainer Boxy"
+msgstr "Elite Trainer Boxes"
+
 #: lib/tcg_cheap/sealed/kinds.ex:71
 #, elixir-autogen, elixir-format
 msgid "Boostery"

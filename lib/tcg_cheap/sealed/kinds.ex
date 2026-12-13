@@ -67,6 +67,11 @@ defmodule TcgCheap.Sealed.Kinds do
   @spec shelf(atom()) :: atom()
   def shelf(kind), do: Enum.find_value(@shelves, fn {shelf, kinds} -> kind in kinds && shelf end)
 
+  @doc "A shelf's label in the plural, as the count printed beside it reads."
+  @spec shelf_label(atom()) :: String.t()
+  def shelf_label(:elite_trainer_box), do: gettext("Elite Trainer Boxy")
+  def shelf_label(shelf), do: label(shelf)
+
   @spec label(atom()) :: String.t()
   def label(:boosters), do: gettext("Boostery")
   def label(:boxes), do: gettext("Booster Boxy")

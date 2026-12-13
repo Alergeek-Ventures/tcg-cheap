@@ -147,7 +147,7 @@ defmodule TcgCheapWeb.BrowseLive.Filters do
                 phx-click={close_menus()}
                 aria-current={if(@shelf == shelf, do: "true")}
               >
-                {Kinds.label(shelf)}<span class="guide-filter-count">{Format.number(count)}</span>
+                {Kinds.shelf_label(shelf)}<span class="guide-filter-count">{Format.number(count)}</span>
               </.link>
             </li>
           </ul>
