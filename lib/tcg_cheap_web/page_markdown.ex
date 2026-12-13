@@ -176,8 +176,10 @@ defmodule TcgCheapWeb.PageMarkdown do
   cards in shops and `:out_count` of the cards no shop has, the first
   `:out_cards`, and whether either group continues (`:more?`, `:out_more?`);
   `:set?` for a chosen expansion's list, whose page states the delivery itself,
-  `:set_banner` for its banner, and `:filtered?` when a search or a chosen
-  expansion narrows the list.
+  `:set_banner` for its banner, `:filtered?` when a search or a chosen
+  expansion narrows the list, `:band` for the chosen price band and `:counts`
+  for how many cards each band and the cards without a Cardmarket price hold
+  (`TcgCheap.Cards.Guide.band_counts/2`).
   """
   def cards(seo, cards, today, search \\ []) do
     groups =
@@ -234,7 +236,11 @@ defmodule TcgCheapWeb.PageMarkdown do
   # list's own heading, as the page's results do, then the cards under theirs.
   defp cards_groups(cards, out_cards, %{stock: :out} = groups, search, set?) do
     [
-      section(gettext("Karty"), [card_counter(groups), delivery_note(cards, set?)]),
+      section(gettext("Karty"), [
+        card_counter(groups),
+        card_prices(search),
+        delivery_note(cards, set?)
+      ]),
       cards_out(out_cards, groups, search)
     ]
   end
@@ -244,6 +250,7 @@ defmodule TcgCheapWeb.PageMarkdown do
       section(gettext("Karty"), [
         card_counter(groups),
         cards_intro(),
+        card_prices(search),
         delivery_note(cards, set?),
         cards_table(cards),
         cut_note(Keyword.get(search, :more?, false), length(cards), groups.count)
@@ -252,8 +259,50 @@ defmodule TcgCheapWeb.PageMarkdown do
     ]
   end
 
-  # The page states the delivery above the list of the shops whose cards
-  # these are; a set page states it in its own copy.
+  # The chosen price band, and how many of the listed cards no band holds:
+  # the bands and that remainder add up to the counter above them. That
+  # remainder is the list's own, so a band's list, whose cards all have a
+  # price, never states it.
+  defp card_prices(search) do
+    band = Keyword.get(search, :band)
+
+    [
+      band_note(band),
+      missing_note(Keyword.get(search, :counts), band == :missing),
+      if(Keyword.get(search, :rate_missing?, false),
+        do:
+          gettext(
+            "Nie mamy teraz kursu NBP, więc nie zawęzimy listy do tego przedziału cenowego."
+          )
+      )
+    ]
+    |> Enum.reject(&is_nil/1)
+    |> Enum.join(" ")
+    |> case do
+      "" -> nil
+      sentence -> sentence
+    end
+  end
+
+  defp band_note(nil), do: nil
+  # The cards without a price are the whole list here, and `missing_note/2`
+  # names their count, an explicit zero included.
+  defp band_note(:missing), do: nil
+
+  defp band_note(band),
+    do: gettext("Przedział cen: %{band}.", band: Format.band_label(band))
+
+  defp missing_note(%{missing: missing}, true) when is_integer(missing),
+    do: gettext("Karty bez ceny Cardmarket: %{missing}.", missing: Format.number(missing))
+
+  defp missing_note(%{missing: missing}, false) when missing > 0,
+    do: gettext("Karty bez ceny Cardmarket: %{missing}.", missing: Format.number(missing))
+
+  defp missing_note(_counts, _chosen?), do: nil
+
+  # The page states the delivery above the list of the region's shops, as the
+  # HTML page does, not of a page of its rows; a set page states it in its own
+  # copy.
   defp delivery_note(_cards, true), do: nil
 
   defp delivery_note(cards, false),

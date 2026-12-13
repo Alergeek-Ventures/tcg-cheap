@@ -35,7 +35,8 @@ defmodule TcgCheapWeb.BrowseLive do
     Market,
     ProductFacets,
     ProductList,
-    SetPage
+    SetPage,
+    Shops
   }
 
   alias TcgCheapWeb.{
@@ -96,7 +97,11 @@ defmodule TcgCheapWeb.BrowseLive do
     case {socket.assigns.live_action, expansion, at_set_page?} do
       {:cards, expansion, _at_set_page?} ->
         market = singles_market(socket.assigns.region, expansion)
-        seo = SEO.Cards.metadata(params, market)
+
+        seo =
+          params
+          |> SEO.Cards.metadata(market)
+          |> filtered_cards_seo(socket.assigns)
 
         # A chosen expansion's cards open with the same banner as its set page.
         {:noreply,
@@ -165,6 +170,21 @@ defmodule TcgCheapWeb.BrowseLive do
   defp catalogue_expansion(id) do
     if name = Map.get(Expansions.names([id]), id),
       do: %{id: id, name: name, count: 0, logo_url: nil}
+  end
+
+  # A filtered list states its own count where the page counts the cards in
+  # shops, as its Markdown twin does; a region without singles shops keeps
+  # the page's own description.
+  defp filtered_cards_seo(seo, assigns) do
+    %{filters: filters, region: region} = assigns
+
+    if Region.singles?(region) and
+         (filters.query != "" or filters.band != nil or filters.expansion != nil) do
+      in_stock = if(assigns.cards_stock == :in, do: assigns.cards_main_count, else: 0)
+      %{seo | description: SEO.Cards.filtered_description(in_stock)}
+    else
+      seo
+    end
   end
 
   # Without a chosen expansion, the card list's search metadata and link
@@ -252,11 +272,36 @@ defmodule TcgCheapWeb.BrowseLive do
   @few_results 10
   defp few_results?(%{query: query}, count), do: query != "" and count <= @few_results
 
+  # The missing-price filter's empty state speaks for every card the search
+  # found; a search that finds nothing makes its claim false.
+  defp cards_found?(%{band: :missing} = filters, groups, market),
+    do:
+      groups.total > 0 or
+        found_cards(filters, market) > 0
+
+  defp cards_found?(_filters, _groups, _market), do: true
+
+  # How many cards the search found, in stock or not. Without one, every card
+  # of the market's list is found, which the cached discovery already counts.
+  defp found_cards(%{query: "", expansion: nil}, market),
+    do: Cards.Guide.discovery(market).bands.total || 0
+
+  defp found_cards(filters, market),
+    do: Cards.Guide.count(filters.query, filters.expansion, market)
+
+  # The bands state the cards in stock for the market, not for the chosen band
+  # or order: a list narrowed only by those states the discovered counts, as the
+  # default list does, rather than counting the same cards again.
+  defp band_counts(%{query: "", expansion: nil}, market),
+    do: Cards.Guide.discovery(market).bands
+
+  defp band_counts(filters, market), do: Cards.Guide.band_counts(filters, market)
+
   defp list(socket, %{mode: :cards} = filters) do
     market = socket.assigns.region.market
 
     %{available: {available, more?, count}, expansions: expansions} =
-      card_list(filters, market)
+      list = card_list(filters, market)
 
     {unavailable, out_more?, out_count} =
       Cards.Guide.browse(Map.put(filters, :stock, :out), 0, market)
@@ -264,11 +309,17 @@ defmodule TcgCheapWeb.BrowseLive do
     groups = card_groups(count, out_count)
     rows = if groups.stock == :out, do: unavailable, else: available
 
+    # The bands and the cards without a Cardmarket price add up to the counter,
+    # which counts the cards in stock whatever the list leads with (the
+    # default list's counts are cached).
+    bands = Map.get(list, :bands) || band_counts(filters, market)
+
     socket
     |> assign(
       filters: filters,
       facets: %{expansions: expansions, editions: [], kinds: []},
       card_bands: Bands.all(market),
+      card_band_counts: bands,
       graded_any: Cards.Graded.any?(market),
       rate_missing?: rate_missing?(filters, market),
       card_matches: 0,
@@ -278,12 +329,21 @@ defmodule TcgCheapWeb.BrowseLive do
       cards_stock: groups.stock,
       cards_main_count: groups.main_count,
       cards_out_count: groups.out_count,
+      cards_found?: cards_found?(filters, groups, market),
       cards_out_loaded: length(unavailable),
       cards_out_more?: out_more?,
       cards_out_open?: false,
       loaded: length(rows),
       more?: if(groups.stock == :out, do: out_more?, else: more?),
-      priority_product_id: nil
+      priority_product_id: nil,
+      # The line above the rows, as the markdown page states it: where no
+      # singles shop is at home, the delivery the shops abroad charge. The
+      # market's shops, not the rows', as more pages change no delivery.
+      cards_delivery_note:
+        if(groups.stock == :out,
+          do: nil,
+          else: cards_delivery_note(Enum.map(Shops.singles_shops(market), & &1.key))
+        )
     )
     |> stream(:products, [], reset: true)
     |> stream(:cards, rows, reset: true)
@@ -307,6 +367,7 @@ defmodule TcgCheapWeb.BrowseLive do
     |> assign(:facets, facets)
     |> assign(:form, to_form(%{"q" => filters.query}))
     |> assign(:cards_out_count, 0)
+    |> assign(:cards_delivery_note, nil)
     |> assign(:graded_any, false)
     |> assign(:rate_missing?, false)
     |> assign(:set_cards, nil)
@@ -409,7 +470,7 @@ defmodule TcgCheapWeb.BrowseLive do
         properties =
           Map.merge(list_properties(socket), %{
             filter: event_filter(filter),
-            value: filters[filter]
+            value: analytics_value(filter, filters[filter])
           })
 
         Analytics.track(socket, "filter_changed", properties)
@@ -418,6 +479,12 @@ defmodule TcgCheapWeb.BrowseLive do
       Analytics.track(socket, "filters_cleared", list_properties(socket))
     end
   end
+
+  # Events carry the band as the address does ("1-2", "brak"), never a
+  # Decimal tuple the JSON encoder cannot write.
+  defp analytics_value(:band, nil), do: nil
+  defp analytics_value(:band, band), do: Bands.value(band)
+  defp analytics_value(_filter, value), do: value
 
   # Events name the edition filter `region`.
   defp event_filter(:edition), do: :region
@@ -543,17 +610,22 @@ defmodule TcgCheapWeb.BrowseLive do
   defp result_label(count, :products),
     do: Format.products(count)
 
-  defp band_label({from, to}) do
-    cond do
-      Decimal.eq?(from, 0) -> gettext("poniżej %{price}", price: Format.band_price(to))
-      is_nil(to) -> gettext("od %{price}", price: Format.band_price(from))
-      true -> Format.band_range(from, to)
-    end
+  # The line above a card list, in the page's words: its prices are the
+  # Cardmarket trend, and where no singles shop is at home, the delivery the
+  # shops abroad charge (the markdown page and the set page's banner state it
+  # too).
+  defp cards_prices_note(delivery_note, set_page?) do
+    [
+      gettext("Cena to trend na Cardmarket, bez wysyłki, w walucie tego kraju."),
+      if(!set_page?, do: delivery_note)
+    ]
+    |> Enum.reject(&is_nil/1)
+    |> Enum.join(" ")
   end
 
   # A card filter menu's closed label: the chosen band, or every price.
   defp band_choice(%{band: nil}), do: gettext("Wszystkie ceny")
-  defp band_choice(%{band: band}), do: band_label(band)
+  defp band_choice(%{band: band}), do: Format.band_label(band)
 
   # The order menu's closed label: the chosen price order, or the list's own.
   defp order_choice(%{sort: :asc}), do: gettext("Od najtańszej")
@@ -842,25 +914,58 @@ defmodule TcgCheapWeb.BrowseLive do
                           rel="nofollow"
                           phx-click={close_menus()}
                           aria-current={if(is_nil(@filters.band), do: "true")}
-                        >{gettext("Wszystkie ceny")}</.link>
+                        >
+                          {gettext("Wszystkie ceny")}<span
+                            :if={!is_nil(@card_band_counts.total)}
+                            class="guide-filter-count"
+                          >{Format.number(@card_band_counts.total)}</span>
+                        </.link>
                       </li>
-                      <li :for={band <- @card_bands}>
+                      <li :for={{band, count} <- @card_band_counts.bands}>
                         <.link
                           id={"band-#{Bands.value(band)}"}
                           patch={list_path(@filters, band: band)}
                           rel="nofollow"
                           phx-click={close_menus()}
                           aria-current={if(@filters.band == band, do: "true")}
-                        >{band_label(band)}</.link>
+                        >
+                          {Format.band_label(band)}<span
+                            :if={!is_nil(count)}
+                            class="guide-filter-count"
+                          >{Format.number(count)}</span>
+                        </.link>
+                      </li>
+                      <li>
+                        <.link
+                          id="band-brak"
+                          patch={list_path(@filters, band: :missing)}
+                          rel="nofollow"
+                          phx-click={close_menus()}
+                          aria-current={if(@filters.band == :missing, do: "true")}
+                        >
+                          {Format.band_label(:missing)}<span
+                            :if={!is_nil(@card_band_counts.missing)}
+                            class="guide-filter-count"
+                          >{Format.number(@card_band_counts.missing)}</span>
+                        </.link>
                       </li>
                     </ul>
                   </nav>
                   <p class="guide-note">
-                    {gettext("Cena to trend na Cardmarket, bez wysyłki, w walucie tego kraju.")}
+                    {gettext(
+                      "Przedziały liczą karty na stanie w sklepach. Karty bez ceny Cardmarket są poza przedziałami."
+                    )}
                   </p>
                 </.card_menu>
                 <.order_menu filters={@filters} />
               </div>
+              <p
+                :if={@filters.mode == :cards && @cards_main_count > 0}
+                id="guide-cards-prices-note"
+                class="guide-note guide-prices-note"
+              >
+                {cards_prices_note(@cards_delivery_note, @set_page)}
+              </p>
               <p
                 :if={
                   @filters.mode == :products && @other_edition_count > 0 &&
@@ -914,7 +1019,9 @@ defmodule TcgCheapWeb.BrowseLive do
                       {gettext(
                         "Nie mamy teraz kursu NBP, więc nie zawęzimy listy do tego przedziału cenowego."
                       )}
-                    <% @filters.mode == :cards && @filters.band -> %>
+                    <% @filters.mode == :cards && @filters.band == :missing && @cards_found? -> %>
+                      {gettext("Wszystkie karty na tej liście mają cenę Cardmarket.")}
+                    <% @filters.mode == :cards && @filters.band && @filters.band != :missing -> %>
                       {gettext("Nie mamy w tym przedziale cenowym karty w sklepach.")}
                     <% @filters.mode == :cards -> %>
                       {gettext("Nie znaleźliśmy takiej karty. Wpisz angielską nazwę, np. Pikachu.")}

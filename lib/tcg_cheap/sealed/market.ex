@@ -38,7 +38,7 @@ defmodule TcgCheap.Sealed.Market do
     :cardmarket_letter_tiers,
     :cardmarket_shipping_eur
   ]
-  defstruct @enforce_keys ++ [bands: []]
+  defstruct @enforce_keys ++ [bands: [], whole_prices_from: nil]
 
   @type t :: %__MODULE__{
           code: String.t(),
@@ -46,6 +46,9 @@ defmodule TcgCheap.Sealed.Market do
           currency: String.t(),
           decimals: non_neg_integer(),
           bands: [Decimal.t()],
+          # From this amount the market writes prices in whole units, as
+          # `TcgCheapWeb.Format.price/1` does (Sweden's kronor from 10 kr).
+          whole_prices_from: Decimal.t() | nil,
           cardmarket_letter_tiers: [TcgCheap.Cards.Reference.tier()],
           cardmarket_shipping_eur: Decimal.t()
         }
@@ -61,6 +64,7 @@ defmodule TcgCheap.Sealed.Market do
       currency: region.currency,
       decimals: region.decimals,
       bands: region |> Map.get(:bands, []) |> Enum.map(&Decimal.new/1),
+      whole_prices_from: Map.get(region, :whole_prices_from),
       cardmarket_letter_tiers: region.cardmarket_letter_tiers,
       cardmarket_shipping_eur: region.cardmarket_shipping_eur
     }

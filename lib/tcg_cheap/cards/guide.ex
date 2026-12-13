@@ -2,7 +2,7 @@ defmodule TcgCheap.Cards.Guide do
   @moduledoc "Bounded, local read models for public English single-card pages."
   import Ecto.Query
   alias TcgCheap.Cards
-  alias TcgCheap.Cards.{Card, Image, Offer, Price, Reference, Set}
+  alias TcgCheap.Cards.{Bands, Card, Image, Offer, Price, Reference, Set}
   alias TcgCheap.{Repo, Storage}
 
   alias TcgCheap.Sealed.{Cache, Catalogue, ExpansionLogo, Expansions, Market, PriceGuide, Shops}
@@ -379,33 +379,166 @@ defmodule TcgCheap.Cards.Guide do
     band_filter(query, Map.get(filters, :band), market)
   end
 
+  # The amount a row shows, in SQL: the trend converted at the market's rate
+  # and rounded as the row's price is – to the market's decimals and, from the
+  # amount it writes whole prices from (Sweden's kronor from 10 kr), to whole
+  # units of that amount, not of the raw product: 12,495 kr reads "13 kr",
+  # because the hundredths round up first as `TcgCheapWeb.Format.price/1` does.
+  # Filtering and bucketing read the same expression, so a card sits in the
+  # band of the price its row shows. A market without such a threshold rounds
+  # to its decimals, as it always has.
+  @shown_amount "CASE WHEN round(? * ?, ?) >= ? THEN " <>
+                  "round(round(? * ?, 2)) ELSE round(? * ?, ?) END"
+  @shown_at_least @shown_amount <> " >= ?"
+  @shown_below @shown_amount <> " < ?"
+  @shown_bucket "width_bucket(" <> @shown_amount <> ", ?::numeric[])"
+
   # A price band is in the market's currency while the trend is in euro, so
-  # the band compares the amount the row shows: the trend converted at the
-  # market's Cardmarket rate and rounded to its decimals.
+  # the band compares that shown amount. A card Cardmarket has no price for
+  # (or no rate converts today) shows in no band: that is the remainder beside
+  # them.
   defp band_filter(query, nil, _market), do: query
+
+  defp band_filter(query, :missing, market) do
+    case Market.cardmarket_rate(market, Date.utc_today()) do
+      %{rate: _rate} -> where(query, [_, _, _, p], is_nil(p.trend))
+      # Without a rate a card's price is unknown, not missing: listing every
+      # card as unpriced would be false.
+      nil -> where(query, false)
+    end
+  end
 
   defp band_filter(query, {from, to}, market) do
     case Market.cardmarket_rate(market, Date.utc_today()) do
       %{rate: rate} ->
         query
-        |> where(
-          [_, _, _, p],
-          fragment("round(? * ?, ?) >= ?", p.trend, ^rate, ^market.decimals, ^from)
-        )
-        |> below(to, rate, market.decimals)
+        |> at_least(rate, market, from)
+        |> below(to, rate, market)
 
       nil ->
         where(query, false)
     end
   end
 
-  defp below(query, nil, _rate, _digits), do: query
-
-  defp below(query, to, rate, digits) do
+  defp at_least(query, rate, market, from) do
     where(
       query,
       [_, _, _, p],
-      fragment("round(? * ?, ?) < ?", p.trend, ^rate, ^digits, ^to)
+      fragment(
+        @shown_at_least,
+        p.trend,
+        ^rate,
+        ^market.decimals,
+        ^market.whole_prices_from,
+        p.trend,
+        ^rate,
+        p.trend,
+        ^rate,
+        ^market.decimals,
+        ^from
+      )
+    )
+  end
+
+  defp below(query, nil, _rate, _market), do: query
+
+  defp below(query, to, rate, market) do
+    where(
+      query,
+      [_, _, _, p],
+      fragment(
+        @shown_below,
+        p.trend,
+        ^rate,
+        ^market.decimals,
+        ^market.whole_prices_from,
+        p.trend,
+        ^rate,
+        p.trend,
+        ^rate,
+        ^market.decimals,
+        ^to
+      )
+    )
+  end
+
+  @doc """
+  How many cards of the list (`browse/3`'s filters) each of the market's price
+  bands holds, and how many no band holds: the cards without a Cardmarket
+  price. The bands and that remainder add up to the list's counter, counted in
+  the cards in stock (`:in`), which the counter states whatever the list
+  leads with. Without an exchange rate no amount is known, so no band states
+  a count.
+  """
+  @spec band_counts(map(), Market.t()) :: %{
+          bands: [{Bands.band(), non_neg_integer() | nil}],
+          missing: non_neg_integer() | nil,
+          total: non_neg_integer() | nil
+        }
+  def band_counts(filters, %Market{} = market) do
+    bands = Bands.all(market)
+
+    case Market.cardmarket_rate(market, Date.utc_today()) do
+      %{rate: rate} ->
+        query =
+          filters |> Map.put(:band, nil) |> Map.put_new(:stock, :in) |> browse_query(market)
+
+        # Each card's band as a column of its own first: a band expression in
+        # the GROUP BY would carry a second copy of its parameters, which
+        # PostgreSQL would not read as the selected one.
+        buckets =
+          select(
+            query,
+            [_, _, _, _],
+            ^%{bucket: band_bucket(rate, market, Bands.edges(market))}
+          )
+
+        found =
+          from(b in subquery(buckets),
+            group_by: b.bucket,
+            select: {b.bucket, count()}
+          )
+          |> Repo.all()
+          |> Map.new()
+
+        # A bucket is the position of the edge its band starts at; bucket 0
+        # lies below zero, where no card's price is.
+        counts =
+          bands
+          |> Enum.with_index(1)
+          |> Enum.map(fn {band, index} -> {band, Map.get(found, index, 0)} end)
+
+        missing = Map.get(found, nil, 0)
+
+        %{
+          bands: counts,
+          missing: missing,
+          total: missing + Enum.sum(Enum.map(counts, &elem(&1, 1)))
+        }
+
+      # No rate converts no trend, so the menu states no counts at all rather
+      # than calling every card one Cardmarket has not priced.
+      nil ->
+        %{bands: Enum.map(bands, &{&1, nil}), missing: nil, total: nil}
+    end
+  end
+
+  defp band_bucket(rate, market, edges) do
+    dynamic(
+      [_, _, _, p],
+      fragment(
+        @shown_bucket,
+        p.trend,
+        ^rate,
+        ^market.decimals,
+        ^market.whole_prices_from,
+        p.trend,
+        ^rate,
+        p.trend,
+        ^rate,
+        ^market.decimals,
+        type(^edges, {:array, :decimal})
+      )
     )
   end
 
@@ -580,17 +713,19 @@ defmodule TcgCheap.Cards.Guide do
 
   @doc """
   The market's card list without a search or an expansion: its first page
-  (the cards in stock, `browse/3`) and its expansion filter. The same for
-  every visitor of the market, so shared for a few minutes; later pages are
-  read as they are asked for.
+  (the cards in stock, `browse/3`), its expansion filter and the cards each
+  price band and the remainder hold (`band_counts/2`). The same for every
+  visitor of the market, so shared for a few minutes; later pages are read as
+  they are asked for.
   """
   def discovery(%Market{} = market) do
     Cache.fetch({:card_discovery, market.code}, fn ->
-      filters = %{query: "", expansion: nil}
+      filters = %{query: "", expansion: nil, stock: :in}
 
       %{
-        available: browse(Map.put(filters, :stock, :in), 0, market),
-        expansions: expansion_facets(filters, market)
+        available: browse(filters, 0, market),
+        expansions: expansion_facets(filters, market),
+        bands: band_counts(filters, market)
       }
     end)
   end

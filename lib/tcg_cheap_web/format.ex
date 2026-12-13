@@ -12,6 +12,7 @@ defmodule TcgCheapWeb.Format do
   """
   use Gettext, backend: TcgCheapWeb.Gettext
 
+  alias TcgCheap.Cards.Bands
   alias TcgCheap.Cards.PullRates.Rate
   alias TcgCheap.Countries
   alias TcgCheap.Sealed.{Market, Shops}
@@ -177,6 +178,21 @@ defmodule TcgCheapWeb.Format do
     if Decimal.integer?(from) and Decimal.integer?(to),
       do: whole_price_range(Decimal.to_integer(from), Decimal.to_integer(to)),
       else: band_price(from) <> "–" <> band_price(to)
+  end
+
+  @doc ~S"""
+  A price band as the card list's filter names it: "poniżej 1 zł", "1–2 zł",
+  "od 1 000 zł", and the cards no band holds ("Bez ceny Cardmarket").
+  """
+  @spec band_label(Bands.choice()) :: String.t()
+  def band_label(:missing), do: gettext("Brak ceny Cardmarket")
+
+  def band_label({from, to}) do
+    cond do
+      Decimal.eq?(from, 0) -> gettext("poniżej %{price}", price: band_price(to))
+      is_nil(to) -> gettext("od %{price}", price: band_price(from))
+      true -> band_range(from, to)
+    end
   end
 
   @doc """
