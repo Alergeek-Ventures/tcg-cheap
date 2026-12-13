@@ -8,7 +8,7 @@ defmodule TcgCheapWeb.SEO.Cards do
 
   use Gettext, backend: TcgCheapWeb.Gettext
 
-  alias TcgCheapWeb.{Format, Paths, Region, RegionText, SEO, SocialImage}
+  alias TcgCheapWeb.{Format, Paths, RegionText, SEO, SocialImage}
 
   @doc """
   `market` is the region's singles market (`TcgCheap.Cards.SinglesBanner.market/1`);
@@ -53,31 +53,24 @@ defmodule TcgCheapWeb.SEO.Cards do
   @spec filtered_description(non_neg_integer()) :: String.t()
   def filtered_description(in_stock), do: SEO.fit_description(in_stock_answer(in_stock))
 
+  # A list without a market of its own still prices each card with the
+  # Cardmarket trend, so its description says that too.
   defp answer(nil),
-    do: [RegionText.cards_answer()]
+    do:
+      [RegionText.cards_answer(), gettext("Cena: trend Cardmarket, bez wysyłki.")]
+      |> Enum.filter(&is_binary/1)
 
-  defp answer(market), do: in_stock_answer(market.in_stock, market.cheaper)
+  defp answer(market), do: in_stock_answer(market.in_stock)
 
-  # The page's count of the cards in stock, the share undercutting Cardmarket
-  # when it has one, and what the list prices each card with.
-  defp in_stock_answer(in_stock, cheaper \\ 0) do
+  # The page's count of the cards in stock and what its rows price each card
+  # with: the Cardmarket trend, as the page states it above the list. The
+  # price basis is worded shortly here, as the count alone can fill the
+  # description's length (`SEO.fit_description/1`).
+  defp in_stock_answer(in_stock) do
     [
       RegionText.cards_in_stock(Format.cards(in_stock)),
-      cheaper > 0 && cheaper_than_cardmarket(cheaper),
-      gettext("Najniższa cena i ocena każdej karty.")
+      gettext("Cena: trend Cardmarket, bez wysyłki.")
     ]
     |> Enum.filter(&is_binary/1)
-  end
-
-  # A card's price and its Cardmarket reference are both with or both without
-  # delivery (`Guide.for_card/2`), so a list may mix the two: the count says
-  # nothing of delivery where a shop is at home.
-  defp cheaper_than_cardmarket(count) do
-    if Region.own_singles?(Region.current()),
-      do: gettext("%{count} z nich taniej niż na Cardmarket.", count: Format.number(count)),
-      else:
-        gettext("%{count} z nich taniej niż na Cardmarket, bez dostawy.",
-          count: Format.number(count)
-        )
   end
 end

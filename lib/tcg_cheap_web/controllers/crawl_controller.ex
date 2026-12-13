@@ -313,7 +313,7 @@ defmodule TcgCheapWeb.CrawlController do
 
     - [Strona główna](#{PageMarkdown.url_for(Paths.url(Paths.home()))}): dzisiejsze okazje w sklepach i sieciówkach, wyszukiwarka produktów i kart, poradniki
     - [Ceny produktów](#{PageMarkdown.url_for(Paths.url(Paths.products()))}): produkty na stanie w sklepach z najniższą ceną i oceną
-    - [Ceny kart](#{PageMarkdown.url_for(Paths.url(Paths.cards()))}): angielskie karty na stanie w sklepach z najniższą ceną i oceną
+    - [Ceny kart](#{PageMarkdown.url_for(Paths.url(Paths.cards()))}): angielskie karty na stanie w sklepach z trendem Cardmarket, bez wysyłki, w przedziałach cenowych
     - [Ile kosztuje booster Pokémon](#{PageMarkdown.url_for(Paths.url(Paths.page(:booster_prices)))}): poradnik zakupowy – co jest w blistrach, Booster Bundle, Elite Trainer Boxach, Booster Boxach, puszkach i kolekcjach, ile dopłacasz za dodatki ponad cenę boosterów (na przykładzie najnowszego setu) i kiedy co kupić; najtańszy booster każdego z ostatnich setów i okazje w sieciówkach
     - [Najdroższe karty Pokémon](#{PageMarkdown.url_for(Paths.url(Paths.page(:expensive_cards)))}): rekordy aukcji ze źródłami i najdroższe angielskie karty dziś z cenami w polskich sklepach
     - [Jak sprawdzić wartość karty Pokémon](#{PageMarkdown.url_for(Paths.url(Paths.page(:card_value)))}): jak znaleźć numer, wersję i stan karty, rozkład cen kart w polskich sklepach i kiedy opłaca się grading
