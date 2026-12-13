@@ -231,10 +231,10 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
             )}
             <span :if={@verdict.typical_source == :cardmarket} id="verdict-method-cardmarket">
               {if(euro_region?(),
-                do: gettext("Tylu jeszcze nie ma, więc porównujemy z trendem Cardmarket."),
+                do: gettext("Tyle sklepów jeszcze go nie ma, więc porównujemy z trendem Cardmarket."),
                 else:
                   gettext(
-                    "Tylu jeszcze nie ma, więc porównujemy z trendem Cardmarket przeliczonym po kursie NBP."
+                    "Tyle sklepów jeszcze go nie ma, więc porównujemy z trendem Cardmarket przeliczonym po kursie NBP."
                   )
               )}
             </span>

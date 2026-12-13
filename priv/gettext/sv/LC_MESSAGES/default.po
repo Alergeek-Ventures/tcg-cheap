@@ -767,11 +767,6 @@ msgid_plural "%{number} sklepach"
 msgstr[0] "%{number} butik"
 msgstr[1] "%{number} butiker"
 
-#: lib/tcg_cheap_web/live/product_live/verdict_block.ex:236
-#, elixir-autogen, elixir-format
-msgid "Tylu jeszcze nie ma, więc porównujemy z trendem Cardmarket przeliczonym po kursie NBP."
-msgstr "Så många butiker har den inte än, så vi jämför med Cardmarkets trend, omräknad med växelkursen från polska centralbanken (NBP)."
-
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:346
 #: lib/tcg_cheap_web/social_image/product.ex:115
 #, elixir-autogen, elixir-format
@@ -4383,12 +4378,6 @@ msgstr "inget"
 msgid "Więcej języków"
 msgstr "Fler språk"
 
-#: lib/tcg_cheap_web/live/product_live/verdict_block.ex:234
-#, elixir-autogen, elixir-format
-msgid "Tylu jeszcze nie ma, więc porównujemy z trendem Cardmarket."
-msgstr "Så många butiker har den inte än, så vi jämför med Cardmarkets trend."
-
-#: lib/tcg_cheap_web/page_markdown.ex:917
 #, elixir-autogen
 msgid "Trend Cardmarket: %{price}, bez dostawy."
 msgstr "Cardmarket-trend: %{price}, utan frakt."
@@ -5578,3 +5567,13 @@ msgstr "För äldre kort blandar Cardmarket-trenden exemplar i olika skick och g
 #, elixir-autogen, elixir-format
 msgid "Trend Cardmarket %{trend} + wysyłka %{shipping} (%{source})"
 msgstr "Cardmarket-trend %{trend} + frakt %{shipping} (%{source})"
+
+#: lib/tcg_cheap_web/live/product_live/verdict_block.ex:236
+#, elixir-autogen, elixir-format
+msgid "Tyle sklepów jeszcze go nie ma, więc porównujemy z trendem Cardmarket przeliczonym po kursie NBP."
+msgstr "Så många butiker har den inte än, så vi jämför med Cardmarkets trend, omräknad med växelkursen från polska centralbanken (NBP)."
+
+#: lib/tcg_cheap_web/live/product_live/verdict_block.ex:234
+#, elixir-autogen, elixir-format
+msgid "Tyle sklepów jeszcze go nie ma, więc porównujemy z trendem Cardmarket."
+msgstr "Så många butiker har den inte än, så vi jämför med Cardmarkets trend."
