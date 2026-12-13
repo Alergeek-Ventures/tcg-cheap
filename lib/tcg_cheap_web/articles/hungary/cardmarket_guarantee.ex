@@ -1,19 +1,29 @@
 defmodule TcgCheapWeb.Articles.Hungary.CardmarketGuarantee do
   @moduledoc """
   Hungary's "Mit garantál a Cardmarket?": when the marketplace holds the
-  seller's money, what happens when a tracked shipment does not arrive, and
-  where the protection ends.
+  seller's money, what happens when a tracked parcel does not arrive, and the
+  two remedies a buyer has.
 
-  This article prints no market prices. Every rule below is Cardmarket's own,
-  from the help pages linked in the sources and checked on the day in the
-  article's note.
+  The page answers with two timelines, one for a tracked parcel and one for an
+  untracked one, then compares the two remedies side by side: a card whose
+  grade is wrong and a return without a reason. It quotes no prices and shows
+  no cards, so its date is the day the rules were read.
+
+  The rules are Cardmarket's own, from the help pages linked in "Források" and
+  read on the day in the page's note. The help is English; the Hungarian
+  address did not answer when the rules were read, so the page sends the reader
+  to the English pages.
   """
 
   use TcgCheapWeb.Article
 
-  alias TcgCheapWeb.Format
+  alias TcgCheapWeb.{ArticleText, Format}
 
   @facts_checked_on ~D[2026-12-11]
+
+  # Cardmarket's help pages, which exist in English; the Hungarian address did
+  # not answer when the rules were read, so the page sends the reader there.
+  @help_url "https://help.cardmarket.com/en/"
 
   @impl true
   def topic, do: :cardmarket_guarantee
@@ -27,91 +37,153 @@ defmodule TcgCheapWeb.Articles.Hungary.CardmarketGuarantee do
   @impl true
   def description(_data) do
     "Mikor tartja vissza a Cardmarket az eladó pénzét, mi történik, ha a csomag " <>
-      "nem érkezik meg, és meddig tart a védelem."
+      "nem érkezik meg, és mi a két visszatérítési eset."
   end
 
   @impl true
   def updated_on(_data), do: @facts_checked_on
 
   @impl true
-  def data(_region, _now), do: %{facts_checked_on: @facts_checked_on}
+  def data(_region, _now) do
+    %{facts_checked_on: @facts_checked_on}
+  end
+
+  # The home page's cover: no picture and no drawing on this page, so the two
+  # figures it opens with stand in for one.
+  @impl true
+  def cover(_data) do
+    %{
+      figures: [
+        %{value: "25 €", label: "e felett kötelező a követett szállítás"},
+        %{value: "2%", label: "az eladó elveszett küldeményeinek aránya"}
+      ]
+    }
+  end
 
   @impl true
   def blocks(data) do
     [
-      {:lead,
-       "A nyomon követett rendelésnél a Cardmarket magánál tartja az eladó pénzét, " <>
-         "amíg vissza nem igazolod, hogy a küldemény megérkezett. Ha a csomag nem " <>
-         "kerül elő, a postai vizsgálatnak három kimenetele van: megkerül és megérkezik, " <>
-         "visszakerül az eladóhoz, vagy elveszettnek nyilvánítják; az utolsó esetben a " <>
-         "vevő visszakapja az árát, és akkor is, ha az eladó nem indítja el a vizsgálatot. " <>
-         "A nem követett küldeménynél ez a védelem nincs meg: 40 nap után a rendszer " <>
-         "automatikusan igazoltnak veszi."},
-      {:h2, "Mit tesz a Trustee Service"},
-      {:p,
-       "A Trustee Service a nyomon követett küldeményekre vonatkozik, kevés kivétellel. " <>
-         "A Cardmarket a kifizetést addig tartja magánál, amíg a vevő az oldalon vissza " <>
-         "nem igazolja az érkezést, és csak ezután kapja meg a pénzt az eladó. A " <>
-         "szolgáltatás díja a rendelés értékéhez igazodik, és a Cardmarket díjtáblázatában " <>
-         "szerepel."},
-      {:h2, "Mikor kötelező a követett szállítás"},
-      {:list,
-       [
-         "25 euró felett minden küldeményre kötelező az ajánlott, követett szállítás.",
-         "Új eladónál bizonyos, 10 euró feletti küldeményekre is.",
-         "Ha az eladó küldeményeinek elvesztési aránya 2% felett van.",
-         "A szállítási díjat nem az eladó szabja meg, hanem a Cardmarket rendszere. A " <>
-           "csomagolási díj 2026 decemberében levélért 0,30 euró, vastag vagy ajánlott " <>
-           "levélért 0,50 euró, csomagért 1,00 euró."
-       ]},
+      {:lead, lead()},
+      {:chips, chips()},
       {:h2, "Ha nem érkezik meg a csomag"},
-      {:p,
-       "A követett küldeménynél a feladás visszaigazolása után 14 nappal jelenik meg a " <>
-         "rendelésnél a „Did arrive? → NO” gomb. Ezzel a Cardmarket vizsgálat alá vonja a " <>
-         "rendelést, és az eladónak 14 napja van arra, hogy megadja a tracking számot, és " <>
-         "elindítsa a postai vizsgálatot. Ha ezt elmulasztja, a Cardmarket visszatéríti " <>
-         "az összeget a vevőnek."},
-      {:p,
-       "Postai vizsgálatot a feladástól számított 30 nap után lehet indítani, és a vevő " <>
-         "is indíthat, de ha baj van, az eladó feladata. A vizsgálat akár 3 hónapig is " <>
-         "eltarthat, és a Cardmarket addig kivárja az eredményét, mielőtt bármit " <>
-         "visszaigazol vagy visszatérít."},
+      {:timeline, lost_timeline()},
       {:h2, "Ha nem igazolod az érkezést"},
-      {:list,
-       [
-         "Követett küldemény: ha a csomag megérkezett, de nem igazolod, az ügyfélszolgálat " <>
-           "7 napos határidőt ad, utána a rendszer igazoltnak veszi.",
-         "Nem követett küldemény: 40 nap után a rendszer automatikusan igazolja, a " <>
-           "küldemény pedig a feladás után két nappal már megérkezettként látszik, semleges " <>
-           "értékeléssel."
-       ]},
-      {:h2, "Ha a kártya állapota nem egyezik"},
-      {:p,
-       "Ha a kártya rosszabb állapotú, mint a hirdetésben, a Cardmarket fokozatonként 10% " <>
-         "visszatérítést javasol, de ez ajánlás, nem szabály. Ha nem születik egyezség, a " <>
-         "rendelés oldaláról lehet az ügyfélszolgálathoz fordulni."},
-      {:h2, "Elállás"},
-      {:p,
-       "A 14 napos elállás akkor jár, ha magánszemélyként kereskedőtől rendelsz, és a " <>
-         "vevő vagy az eladó címe az EU-ban van. A határidő a vásárlástól a kézhezvételt " <>
-         "követő 14. napig tart, a visszaküldés költsége a tiéd. A visszatérítés akkor " <>
-         "indul, amikor a visszaküldött csomagot postára adtad."},
-      {:h2, "Magyarul nem olvasható"},
-      {:p,
-       "A Cardmarket súgójának nincs magyar változata: 2026. december 11-én a " <>
-         "help.cardmarket.com magyar oldala 404-es hibát adott, a német, az olasz, a " <>
-         "spanyol és a francia változat elérhető volt. A fenti szabályokat ezek egyikén " <>
-         "vagy angolul kell elolvasnod."},
-      {:note, facts_note(data)},
+      {:timeline, confirm_timeline()},
+      {:h2, "Két visszatérítési eset"},
+      {:compare, remedies()},
+      {:p, help_sentence()},
+      {:note, facts_note(data.facts_checked_on)},
       {:h2, "Források"},
       {:sources, sources()}
     ]
   end
 
-  defp facts_note(data) do
-    Format.sentence(
-      "A Cardmarket szabályainak ellenőrzése: " <> Format.date(data.facts_checked_on)
-    )
+  defp lead do
+    "Követett küldeménynél a Cardmarket magánál tartja az eladó pénzét, amíg nem " <>
+      "igazolod az érkezést; ha a csomag nem kerül elő, visszakapod az árat."
+  end
+
+  # The two shipping rules a buyer can lean on; every other deadline is a step
+  # of the timeline below and is not repeated here.
+  defp chips do
+    [
+      %{
+        label: "Követett szállítás",
+        value: "25 €",
+        caption: "e felett kötelező",
+        detail: nil
+      },
+      %{
+        label: "Elveszett küldemény",
+        value: "2%",
+        caption: "az eladó elveszett küldeményeinek aránya; felette kötelező a követés",
+        detail: nil
+      }
+    ]
+  end
+
+  # The lost tracked parcel's own calendar: Cardmarket keeps the buyer's money
+  # through every step, so each step names the deadline it measures. The
+  # confirmation deadline is another situation, with a timeline of its own.
+  defp lost_timeline do
+    %{
+      title: "Követett küldemény, amely nem érkezett meg",
+      paths: [
+        %{
+          label: "Követett",
+          steps: [
+            %{when: "Indulás", text: "kifizeted a követést, az eladó igazolja a feladást"},
+            %{when: "14 nappal a feladás után", text: "megjelenik a „Did arrive? → NO” gomb"},
+            %{
+              when: "14 napja az eladónak",
+              text:
+                "követési számot adni és postai vizsgálatot indítani; különben teljes visszatérítés"
+            },
+            %{when: "30 nap", text: "a feladástól postai vizsgálat kérhető"},
+            %{when: "Akár 3 hónap", text: "tart a vizsgálat, a Cardmarket addig vár a döntéssel"}
+          ]
+        }
+      ]
+    }
+  end
+
+  # The other situation: the parcel came and the buyer stayed silent. Both
+  # parcels answer it with one deadline, so the two columns stand level.
+  defp confirm_timeline do
+    %{
+      title: "A csomag megérkezett, de nem igazoltad",
+      paths: [
+        %{
+          label: "Követett",
+          steps: [
+            %{when: "7 nap", text: "az érkezés igazolására, amikor a Cardmarket kéri"}
+          ]
+        },
+        %{
+          label: "Követés nélküli",
+          steps: [%{when: "40 nap", text: "a rendszer magától igazoltnak veszi"}]
+        }
+      ]
+    }
+  end
+
+  # The two remedies, the aspects a buyer weighs before writing to the seller:
+  # what can be asked for, by when, who pays the return, and when it applies.
+  defp remedies do
+    %{
+      columns: ["Az állapot nem egyezik", "Elállás indok nélkül"],
+      rows: [
+        [
+          "Mit kérhetsz",
+          "Fokozatonként 10% az ajánlat, nem szabály; vitánál az ügyfélszolgálat dönt.",
+          "A vételár teljes visszatérítését, ha visszaküldöd a kártyát."
+        ],
+        [
+          "Mennyi időn belül",
+          "Nincs határidő: jelezd, amint látod.",
+          "14 nap."
+        ],
+        [
+          "Ki fizeti a visszaküldést",
+          "A szabály nem rendelkezik róla; vitánál az ügyfélszolgálat dönt.",
+          "A vevő."
+        ],
+        [
+          "Mikor jár",
+          "Ha a kártya fokozata vagy állapota eltér a hirdetéstől.",
+          "Ha magánszemélyként EU-s cégtől rendelsz."
+        ]
+      ]
+    }
+  end
+
+  defp help_sentence do
+    "A teljes szabályokat a " <>
+      ArticleText.link("Cardmarket angol nyelvű súgóoldalai", @help_url) <> " írják le."
+  end
+
+  defp facts_note(checked_on) do
+    Format.sentence("A Cardmarket szabályainak ellenőrzése: " <> Format.date(checked_on))
   end
 
   defp sources do
@@ -119,6 +191,7 @@ defmodule TcgCheapWeb.Articles.Hungary.CardmarketGuarantee do
       {"Cardmarket: Trustee Service", "https://help.cardmarket.com/en/TrusteeService"},
       {"Cardmarket: szállítási díjak és határidők",
        "https://help.cardmarket.com/en/ShippingCosts"},
+      {"Cardmarket: a csomag nem érkezett meg", "https://help.cardmarket.com/en/ArrivedOrders"},
       {"Cardmarket: a vevő nem igazolta az érkezést",
        "https://help.cardmarket.com/en/buyer-hasnt-confirmed-arrival"},
       {"Cardmarket: elveszett követett küldemény",

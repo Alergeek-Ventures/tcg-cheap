@@ -1,23 +1,31 @@
 defmodule TcgCheapWeb.Articles.Hungary.Fakes do
   @moduledoc """
-  Hungary's "Hogyan ismerd fel a hamis Pokémon kártyát?": what gives a
-  counterfeit away on the card and on the packaging, where fakes turn up most,
-  and today's shop price to judge a suspicious offer by.
+  Hungary's "Hogyan ismerd fel a hamis Pokémon kártyát?": the five points a
+  buyer checks on a card, the printing faults the drawing does not carry, the
+  checks on a sealed pack, and the shops' asking price for a booster, which is
+  how a suspicious offer is judged.
 
-  The price anchor is today's, from `TcgCheap.Sealed.BoosterGuide.guide/1` for
-  the region's market. The checks and the fraud figures are the manufacturer's
-  own advice, the Dutch customs office's account of its seizure, Cardmarket's
-  spotting guide and the Hungarian media authority's test purchases, each
-  linked with the day they were checked.
+  The card and packaging checks are Cardmarket's spotting guide and Pokémon
+  Support's note, read on @facts_checked_on and linked in "Források". The
+  shops' asking price is today's, from
+  TcgCheapWeb.Article.Rows.booster_prices/1 for the region's market.
   """
 
   use TcgCheapWeb.Article
 
-  alias TcgCheap.Countries
-  alias TcgCheap.Sealed.{BoosterGuide, Market, Shops}
+  alias TcgCheap.Sealed.Shops
+  alias TcgCheapWeb.Article.Rows
   alias TcgCheapWeb.{ArticleText, Format, Paths}
 
-  @facts_checked_on ~D[2026-12-11]
+  # The checks are not in the database; the page dates them apart from the
+  # price it reads every day.
+  @facts_checked_on ~D[2026-12-12]
+
+  # Two tiles make a full row on a phone; four do on a wide screen.
+  @tiles 4
+
+  @description "A „Pokémon” felirat ékezete és a nyomtatás árulja el a hamis kártyát. " <>
+                 "A booster mai bolti árához mérd a gyanús ajánlatot."
 
   @impl true
   def topic, do: :fakes
@@ -29,209 +37,203 @@ defmodule TcgCheapWeb.Articles.Hungary.Fakes do
   def title(_data), do: "Hogyan ismerd fel a hamis Pokémon kártyát?"
 
   @impl true
-  def description(nil) do
-    "Mire figyelj a kártyán és a csomagoláson, hol bukkannak fel a hamisítványok, " <>
-      "és mennyi ma a bolti booster ára, amihez a gyanús ajánlatot mérheted."
+  def description(nil), do: @description
+
+  def description(%{cheapest: %{price: price, shop: shop, basis: basis}}) do
+    "A „Pokémon” ékezete és a nyomtatás árulja el a hamis kártyát; a legolcsóbb angol booster" <>
+      scope(basis) <> " ma " <> Format.price(price) <> " (" <> Shops.name(shop) <> ")."
   end
 
-  def description(%{cheapest: %{verdict: verdict} = cheapest}) do
-    "A hamis kártyát a nyomtatás és a fény árulja el; a Pokémon szerint a hamis " <>
-      "csomagot az ár. A legolcsóbb angol booster " <>
-      Format.price(verdict.cheapest.price) <> " (" <> cheapest.price_label <> ")."
-  end
+  def description(_no_offers), do: @description
 
-  def description(_no_offers) do
-    "Mire figyelj a kártyán és a csomagoláson, hol bukkannak fel a hamisítványok, " <>
-      "és mit tegyél, ha gyanús ajánlatot találsz."
-  end
+  # The read prefers a Hungarian shop's offer and falls back to one abroad at
+  # its delivered price, so "legolcsóbb" needs the scope it compares within.
+  defp scope(:abroad), do: " külföldről, szállítással"
+  defp scope(_domestic), do: " magyar boltban"
 
   @impl true
-  def updated_on(%{today: today}), do: today
-
-  def updated_on(_no_data), do: Date.utc_today()
+  def updated_on(%{today: %Date{} = today}), do: today
+  def updated_on(_no_data), do: @facts_checked_on
 
   @impl true
   def data(region, _now) do
-    page = BoosterGuide.guide(region.market)
+    rows = Rows.booster_prices(region)
 
     %{
-      today: page.today,
-      cheapest: labelled(page.cheapest, region.market),
-      products_path: Paths.page_path(region, :products),
+      today: rows.today,
+      cheapest: rows.cheapest,
+      tiles: tiles(rows.products),
       where_to_buy_path: Paths.page_path(region, {:article, :where_to_buy}),
       facts_checked_on: @facts_checked_on
     }
   end
 
+  # The newest set's products with a stored photo, in a full row's count: two
+  # on a phone, four when there are that many.
+  defp tiles(products) do
+    tiles = Enum.filter(products, & &1.photo.image)
+
+    tiles
+    |> Enum.take(if length(tiles) >= @tiles, do: @tiles, else: 2)
+    |> Enum.map(fn product ->
+      Map.merge(product.photo, %{
+        name: product.name,
+        price: Format.price(product.price),
+        note: note(product),
+        path: product.path
+      })
+    end)
+  end
+
+  defp note(product) do
+    Enum.join([Shops.name(product.shop), basis(product.basis)], " · ")
+  end
+
+  defp basis(:domestic), do: "szállítási díj nélkül"
+  defp basis(_abroad), do: "szállítással"
+
+  # The home page's cover: the card this page teaches a reader to look over,
+  # drawn as the page draws it. A product photo would be the same booster the
+  # where-to-buy page beside it shows.
+  @impl true
+  def cover(_data) do
+    %{schematic: %{kind: :card_checkpoints, description: card_diagram().description}}
+  end
+
   @impl true
   def blocks(data) do
     [
-      {:lead, lead(data)},
-      {:p,
-       "A holland vám 2026. november 4-én számolt be arról, hogy egy rotterdami " <>
-         "konténerben több mint 1,7 millió hamis Pokémon kártyát talált, és az összeset " <>
-         "megsemmisítette. A kártyákon nem szerepelt a védjegy tulajdonosának neve, a " <>
-         "színek, a papír és a képek pedig eltértek az eredetitől."},
-      {:h2, "A kártyán"},
-      {:list,
-       [
-         "A „Pokémon” szó ékezete. Ha a feliratról hiányzik az ékezet, az a Cardmarket " <>
-           "szerint szinte biztos hamisítvány, nyomdahiba pedig nem valószínű.",
-         "Az energia- és gyengeségjel. A hamis kártyán a kör belsejében lévő jel nagyobb " <>
-           "részt kitölt, és nem középen áll.",
-         "Az arany szegély. Ilyen szegély csak bizonyos ritka kártyákon van; ahol nem " <>
-           "kellene lennie, ott hamisítványról árulkodik.",
-         "A betűtípus és a színek. A hamisítvány halványabb, a betűi pedig eltérnek az " <>
-           "eredeti kártya betűitől.",
-         "A szöveg. A hamisítványon gyakran más Pokémon neve és szövege marad a kártyán, " <>
-           "vagy a fejlődési szint nem illik a kártyához.",
-         "A „2nd edition” felirat. A Pokémon kártyáknak első és korlátlan kiadása van, " <>
-           "második nincs: ez a felirat mindig hamisítvány."
-       ]},
-      {:h2, "A csomagoláson és az áron"},
-      {:list, packaging_points(data)},
-      {:h2, "Hol bukkan fel a csalás"},
-      {:p,
-       "A hamis kártya mellett a csaló webáruház a másik buktató. A Nemzeti Média- és " <>
-         "Hírközlési Hatóság 2026-os jelentésében szereplő, 2025-ös próbavásárlások a " <>
-         "csalási kísérleteket mérték, nem a hamis kártyákat: a Vatera, a Jófogás és a " <>
-         "Facebook Marketplace felületein 38 vásárlásból egy volt problémás, a " <>
-         "Google-hirdetések között talált webáruházakban ötből három, a " <>
-         "keresőtalálatokból nyitott webáruházakban négyből három; a jelentés szerint " <>
-         "a minta nem reprezentatív, mert a tesztelők eleve gyanús hirdetéseket választottak."},
-      {:h2, "A csaló webáruház jelei"},
-      {:list,
-       [
-         "Hiányzó ÁSZF és kapcsolattartási adat: a jelentés szerint a csaló oldalak egyik " <>
-           "legbiztosabb ismertetője.",
-         "Egy betűben eltérő domain: az eredeti oldalhoz megtévesztően hasonlító cím.",
-         "Stockfotó vagy nyilvánvalóan mesterséges intelligenciával készült kép a " <>
-           "hirdetésben.",
-         "Sürgetés, és a beszélgetés átterelése a platformon kívülre."
-       ]},
-      {:p, checkout_sentence(data)},
-      {:note, facts_note(data)},
-      {:h2, "Források"},
-      {:sources, sources()}
-    ]
+      {:lead, lead()},
+      {:diagram, card_diagram()},
+      {:diagram, pair_diagram()},
+      {:h2, "További nyomdahibák"},
+      {:list, card_checks()},
+      {:h2, "A bontatlan csomagon"},
+      {:list, packaging_checks()}
+    ] ++
+      price_section(data) ++
+      [
+        {:p, offer_text(data.where_to_buy_path)},
+        {:note, facts_note(data.facts_checked_on)},
+        {:h2, "Források"},
+        {:sources, sources()}
+      ]
   end
 
-  defp lead(%{cheapest: %{verdict: verdict} = cheapest}) do
-    "A hamis kártyát a nyomtatás és a fény árulja el: erős fény fölé tartva a hamis lap " <>
-      "átlátszik, a feliratáról pedig hiányozhat a „Pokémon” ékezete. A Pokémon " <>
-      "ügyfélszolgálata szerint a bontatlan csomagnál az ár a leggyorsabb jel: ma a " <>
-      "legolcsóbb angol booster " <>
-      Format.price(verdict.cheapest.price) <>
-      " (" <> cheapest.price_label <> ")" <> typical_sentence(verdict) <> "."
+  defp lead do
+    "É nélkül a „Pokémon” felirat szinte biztos, hogy hamisítvány. Öt pont a képen, a többi hiba alatta."
   end
 
-  defp lead(_no_offers) do
-    "A hamis kártyát a nyomtatás és a fény árulja el: erős fény fölé tartva a hamis lap " <>
-      "átlátszik, a feliratáról pedig hiányozhat a „Pokémon” ékezete. Ma nincs raktáron " <>
-      "angol booster a figyelt boltokban, ezért az árhoz a termékoldalak adják a " <>
-      "viszonyítási pontot."
+  # The five points a buyer inspects, in the drawing's own order.
+  defp card_diagram do
+    %{
+      kind: :card_checkpoints,
+      title: "Mit nézz meg a kártyán",
+      description:
+        "Kártya rajza öt ponttal: a „Pokémon” felirat, az energiajel, a nyomat, " <>
+          "a felület és a betűtípus.",
+      marks: [
+        {85, 10, 85, 42},
+        {18, 190, 72, 190},
+        {285, 90, 160, 110},
+        {285, 250, 254, 235},
+        {285, 300, 165, 202}
+      ],
+      callouts: [
+        "A „Pokémon” felirat ékezete: ha hiányzik, szinte biztos hamisítvány.",
+        "Az energia- és gyengeségjel nagyobb, és nem középen áll.",
+        "A nyomat: életlen kép, fakó színek.",
+        "Erős fényben átlátszik, a felület fényes.",
+        "A betűtípus gyakran más, mint az eredetin."
+      ]
+    }
   end
 
-  defp typical_sentence(%{typical_source: :shops, typical: %Decimal{} = typical} = verdict),
-    do:
-      ", a boltokban jellemzően " <>
-        Format.price(typical) <> " (" <> typical_label(verdict) <> ")"
+  # The three differences the first drawing numbers, drawn side by side: a
+  # name line with and without the accent over "e", a thin and a thick border,
+  # even and oversized energy symbols. Orange marks only the difference.
+  defp pair_diagram do
+    %{
+      kind: :card_pair,
+      title: "Eredeti és hamisítvány",
+      description:
+        "Két kártya egymás mellett: ékezet, vékony keret és egyforma energiajelek " <>
+          "az eredetin; ékezet nélkül, vastag kerettel és túl nagy jellel a " <>
+          "hamisítványon.",
+      callouts: [
+        "Név: ékezet csak az eredetin.",
+        "Keret: vékony az eredetin, vastag a hamisítványon.",
+        "Energiajel: egyforma az eredetin, túl nagy a hamisítványon."
+      ]
+    }
+  end
 
-  defp typical_sentence(_verdict), do: ""
-
-  defp packaging_points(%{cheapest: %{verdict: verdict, product: product} = cheapest}) do
+  # The faults the drawing does not carry.
+  defp card_checks do
     [
-      "A Pokémon saját ügyfélszolgálata szerint a bontatlan booster csomagot nehéz " <>
-        "megkülönböztetni az eredetitől, ezért az ár a legjobb jel: ha egy csomag jóval " <>
-        "az ajánlott ár alatt van, az szinte biztos figyelmeztetés.",
-      "A holland vám tanácsa az online vásárlásról: figyelj a feltűnően alacsony árra, " <>
-        "a homályos eladóra, valamint az eltérő logóra vagy csomagolásra. Ha kétséges, " <>
-        "ne rendeld meg.",
-      "A legtöbb hamisítást a Pokémon ügyfélszolgálata szerint bolhapiacokon jelentik.",
-      anchor(product, verdict, cheapest)
+      "Arany szegély: csak bizonyos ritka kártyákon van, ahol nem kellene lennie, " <>
+        "hamisítvány.",
+      "„2nd edition” felirat: második kiadás nincs, ez mindig hamisítvány."
     ]
   end
 
-  defp packaging_points(_no_offers) do
+  # A sealed pack cannot be checked like a card, so the price is what a buyer
+  # judges.
+  defp packaging_checks do
     [
-      "A Pokémon saját ügyfélszolgálata szerint a bontatlan booster csomagot nehéz " <>
-        "megkülönböztetni az eredetitől, ezért az ár a legjobb jel: ha egy csomag jóval " <>
-        "az ajánlott ár alatt van, az szinte biztos figyelmeztetés.",
-      "A holland vám tanácsa az online vásárlásról: figyelj a feltűnően alacsony árra, " <>
-        "a homályos eladóra, valamint az eltérő logóra vagy csomagolásra. Ha kétséges, " <>
-        "ne rendeld meg.",
-      "A legtöbb hamisítást a Pokémon ügyfélszolgálata szerint bolhapiacokon jelentik."
+      "A bontatlan csomagot nehéz megkülönböztetni; a Pokémon szerint a feltűnően " <>
+        "alacsony ár szinte biztos jel."
     ]
   end
 
-  # The guide's own shop reading, kept apart from the manufacturer's warning
-  # about its suggested retail price: it is an anchor, not a verdict.
-  defp anchor(product, verdict, cheapest) do
-    "Viszonyítási pont: a figyelt boltokban a legolcsóbb booster ma " <>
-      Format.price(verdict.cheapest.price) <>
-      " (" <>
-      cheapest.price_label <>
-      "), " <>
-      product.set_name <>
-      " szettből." <>
-      typical_clause(verdict)
+  defp price_section(%{cheapest: nil}) do
+    [
+      {:h2, "Az ár a boltokban"},
+      {:p, "Ma egyik követett boltban sincs raktáron booster, ezért nincs mai ár."}
+    ]
   end
 
-  defp typical_clause(%{typical_source: :shops, typical: %Decimal{} = typical} = verdict) do
-    " A boltokban jellemzően " <>
-      Format.price(typical) <> " (" <> typical_label(verdict) <> ")."
+  defp price_section(data) do
+    [
+      {:h2, "Az ár a boltokban"},
+      {:p, "A boosterek ára: magyar boltnál szállítási díj nélkül, külföldön a szállítással."},
+      {:chips, price_chip(data.cheapest)}
+    ]
   end
 
-  defp typical_clause(_verdict), do: ""
-
-  # The typical price is the shops' item price, unless only shops abroad have
-  # the product, when it carries the delivery like their compared price.
-  defp typical_label(%{typical_with_delivery: true}), do: "szállítással együtt"
-  defp typical_label(_verdict), do: "szállítási díj nélkül"
-
-  defp labelled(nil, _market), do: nil
-
-  defp labelled(%{verdict: %{cheapest: %{shop: shop}}} = cheapest, market) do
-    Map.put(cheapest, :price_label, price_label(shop, market))
+  defp offer_text(path) do
+    "A vásárlás előtti ellenőrzésről a " <>
+      link_if(path, "hol vegyél Pokémon kártyát") <> " című cikkünk szól."
   end
 
-  defp labelled(cheapest, _market), do: cheapest
-
-  defp price_label(shop, market) do
-    if Market.domestic?(shop, market), do: "szállítási díj nélkül", else: delivered_label(shop)
-  end
-
-  defp delivered_label(shop) do
-    case Shops.fetch(shop) do
-      {:ok, %{country: country}} -> Countries.fetch!(country).delivered_from()
-      :error -> "szállítással együtt"
-    end
-  end
-
-  defp checkout_sentence(data) do
-    "A vásárlás előtti ellenőrzésről, az elállásról és a magyar boltokról a " <>
-      link_if(data.where_to_buy_path, "hol vegyél Pokémon kártyát") <>
-      " című cikkünk szól."
-  end
-
-  defp facts_note(data) do
-    Format.sentence(
-      "A hamisításra vonatkozó adatok ellenőrzése: " <> Format.date(data.facts_checked_on)
-    )
+  # The chip is left out by the caller when no shop has a booster.
+  defp price_chip(%{price: price, shop: shop, basis: basis}) do
+    [
+      %{
+        label: "Legolcsóbb booster" <> scope(basis),
+        value: Format.price(price),
+        caption:
+          if(basis == :domestic,
+            do: "angol kiadás · szállítási díj nélkül",
+            else: "angol kiadás · szállítással"
+          ),
+        detail: Shops.name(shop)
+      }
+    ]
   end
 
   defp link_if(nil, label), do: label
   defp link_if(path, label), do: ArticleText.link(label, path)
 
+  defp facts_note(checked_on) do
+    Format.sentence("A tanácsok ellenőrzése: " <> Format.date(checked_on))
+  end
+
   defp sources do
     [
-      {"Douane: 1,7 millió hamis Pokémon kártya lefoglalása",
-       "https://www.douane.nl/douane-onderschept-1-7-miljoen-nep-pokemonkaarten/"},
-      {"Pokémon támogatás: hamis vagy hamisított kártyát vettem?",
-       "https://support.pokemon.com/hc/en-us/articles/360002068953-Did-I-purchase-fake-or-counterfeit-cards-"},
       {"Cardmarket: a hamisítvány felismerése", "https://help.cardmarket.com/en/Counterfeits"},
-      {"NMHH: hamis termékek és csalások az online platformokon",
-       "https://nmhh.hu/kiadvany/55/Mediapiaci_Jelentes_2026/35/Hamis_termekek_csalasok_az_online_platformokon"}
+      {"Pokémon támogatás: hamis kártyát vettem?",
+       "https://support.pokemon.com/hc/en-us/articles/360002068953-Did-I-purchase-fake-or-counterfeit-cards-"}
     ]
   end
 end

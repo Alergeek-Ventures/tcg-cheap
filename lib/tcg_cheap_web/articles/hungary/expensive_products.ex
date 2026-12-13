@@ -5,11 +5,13 @@ defmodule TcgCheapWeb.Articles.Hungary.ExpensiveProducts do
   each with its Cardmarket reference, and what the gap between the two prices
   means.
 
-  Every product, shop, price and count in the prose comes from the rows of
+  Every product, shop, price and count in the page comes from the rows of
   `TcgCheap.Sealed.Priciest.list/2` and
   `TcgCheap.Sealed.ShopDirectory.directory/1` for the region's market, read
-  again on each render. Nothing about a product, a year or a shop is typed, so
-  a change in the ranking changes the sentences with it.
+  again on each render. The ranking leaves out the multi-box cases the
+  products list also shows, so the page names that scope instead of calling
+  its rows the dearest of everything. Nothing about a product, a year or a
+  shop is typed.
   """
 
   use TcgCheapWeb.Article
@@ -22,9 +24,14 @@ defmodule TcgCheapWeb.Articles.Hungary.ExpensiveProducts do
   @shown 10
   @scanned 100
 
+  # The tiles show the dearest products of the table below: four make a full
+  # row on a phone. Only a product the shop photographed gets a tile; a
+  # photo-less one stays in the table below.
+  @tiles 4
+
   # From three times the Cardmarket reference up the gap is the reader's main
   # warning. Below it the two prices are close enough that the multiple would
-  # overstate the difference, so the lead says nothing about it.
+  # overstate the difference.
   @gap_multiple 3
 
   @impl true
@@ -40,7 +47,7 @@ defmodule TcgCheapWeb.Articles.Hungary.ExpensiveProducts do
   def description(nil), do: fallback_description()
 
   def description(%{top: %{} = top}) do
-    "A legdrágább tétel ma: " <>
+    "A legdrágább termék ma: " <>
       top.name <>
       ", " <>
       Format.price(top.price) <>
@@ -88,12 +95,8 @@ defmodule TcgCheapWeb.Articles.Hungary.ExpensiveProducts do
       above: Enum.count(rows, &above_reference?/1),
       doubled: Enum.count(rows, &double_reference?/1),
       with_reference: Enum.count(rows, &(&1.reference != nil)),
-      tracked: length(directory.shops),
-      live: Enum.count(directory.shops, &(&1.sealed.in_stock > 0)),
-      busiest: busiest(directory.shops),
       elsewhere: elsewhere(ranking.products, domestic),
-      products_path: Paths.page_path(region, :products),
-      boosters_path: Paths.page_path(region, {:article, :booster_prices})
+      tiles: photo_tiles(rows)
     }
   end
 
@@ -102,9 +105,23 @@ defmodule TcgCheapWeb.Articles.Hungary.ExpensiveProducts do
       name: product.name,
       path: Paths.page_path(region, {:product, product.slug}),
       shop: product.shop_name,
+      shop_key: product.shop,
       shops: product.shops,
       price: product.price,
-      reference: product.cardmarket_price
+      reference: product.cardmarket_price,
+      photo: photo(product.product)
+    }
+  end
+
+  # The photo fields the product tiles read, loaded for the rows the ranking
+  # keeps; the read itself selects no photos.
+  defp photo(product) do
+    product = Ash.load!(product, [:stored_photo_small_url, :photo_placeholder])
+
+    %{
+      image: product.stored_photo_small_url,
+      placeholder: product.photo_placeholder,
+      kind: product.kind
     }
   end
 
@@ -115,16 +132,6 @@ defmodule TcgCheapWeb.Articles.Hungary.ExpensiveProducts do
 
   defp double_reference?(%{price: price, reference: reference}),
     do: Decimal.gt?(price, Decimal.mult(reference, 2))
-
-  defp busiest(shops) do
-    shops
-    |> Enum.filter(&(&1.sealed.in_stock > 0))
-    |> Enum.max_by(& &1.sealed.in_stock, fn -> nil end)
-    |> case do
-      nil -> nil
-      shop -> %{name: shop.name, offers: shop.sealed.in_stock}
-    end
-  end
 
   # The dearest item at another tracked Hungarian shop, so a list that one
   # shop fills still shows what the rest of the market has at the top.
@@ -144,43 +151,92 @@ defmodule TcgCheapWeb.Articles.Hungary.ExpensiveProducts do
     end
   end
 
+  # No product photo means a drawing of sealed products, never a shop's logo.
+  @impl true
+  def cover(%{rows: rows}) do
+    case Enum.find_value(rows, & &1.photo.image) do
+      nil -> %{schematic: %{kind: :sealed, description: ""}}
+      image -> %{picture: image}
+    end
+  end
+
   @impl true
   def blocks(%{top: nil}) do
     [
       {:lead,
-       "Ma a figyelt magyar boltokban nincs raktáron angol, lezárt termék, ezért a " <>
-         "legdrágább tételről sincs mai ár. Az árak naponta frissülnek."}
+       "Ma nincs olyan angol, lezárt termék, amelyet a legolcsóbban magyar bolt " <>
+         "kínálna, ezért a legdrágább termékről sincs mai ár. Az árak naponta " <>
+         "frissülnek."}
     ]
   end
 
   def blocks(data) do
-    [{:lead, lead(data)}, {:p, scope_sentence()}] ++
-      ranking_section(data) ++
-      reference_section(data) ++
-      stock_section(data) ++
-      limits_section(data)
+    [{:lead, lead(data)}, {:chips, chips(data)}] ++
+      shelf_note(data) ++
+      products_section(data) ++
+      ranking_section(data) ++ reference_section(data)
   end
 
-  defp lead(%{top: top}) do
-    "A legdrágább raktáron lévő tétel a figyelt magyar boltokban ma: " <>
-      top.name <>
+  # Only a product the shop photographed gets a tile: a photo-less one would be
+  # the same drawing four times. The note points the reader to the compact list
+  # below, which holds every row with its price.
+  defp products_section(%{tiles: []}), do: []
+  defp products_section(%{tiles: tiles}), do: [{:products, tiles}]
+
+  defp shelf_note(%{rows: rows, tiles: tiles}) do
+    cond do
+      tiles == [] ->
+        [
+          {:p,
+           "Egyik termékhez sem közöl a bolt fotót, ezért képsor helyett a lenti " <>
+             "táblázat sorolja fel mindet."}
+        ]
+
+      Enum.any?(rows, &is_nil(&1.photo.image)) ->
+        [
+          {:p,
+           "A képsor a lenti táblázat azon termékeit mutatja, amelyekhez a bolt " <>
+             "fotót közöl; a többi a táblázatban szerepel."}
+        ]
+
+      true ->
+        []
+    end
+  end
+
+  # The first sentence frames the top row as one shop's asking price, not a
+  # market value: both figures and their multiple stand in it, and the shop
+  # concentration is read from the rows themselves.
+  defp lead(%{top: top} = data) do
+    "A magyar boltok legdrágább mai kínálati ára: " <>
+      ArticleText.link(top.name, top.path) <>
       ", " <>
       Format.price(top.price) <>
       ", " <>
       top.shop <>
       " kínálatában" <>
       top_reference(top) <>
-      single_sentence(top) <>
-      " A lista a többi mai ajánlatot mutatja."
+      ". Ez egyetlen bolt kért ára, nem a termék piaci értéke." <>
+      single_shop_sentence(data.rows)
   end
 
-  # A shop count of one means one listing in the whole market, so the row here
-  # is a single listing too.
-  defp single_sentence(%{shops: 1}), do: " A tétel egyetlen ajánlattal szerepel a listán."
-  defp single_sentence(_top), do: ""
+  defp single_shop_sentence([_, _ | _] = rows) do
+    case rows |> Enum.map(& &1.shop) |> Enum.uniq() do
+      [name] ->
+        " Mind a " <>
+          Format.number(length(rows)) <>
+          " termék ugyanannál a boltnál van: " <> name <> "."
+
+      _shops ->
+        ""
+    end
+  end
+
+  # One row is not a concentration: "all one product" says nothing.
+  defp single_shop_sentence(_rows), do: ""
 
   defp top_reference(%{reference: nil}) do
-    "; ehhez a tételhez ma nincs Cardmarket-referencia."
+    "; ehhez a termékhez ma nincs Cardmarket-referencia"
   end
 
   defp top_reference(%{price: price, reference: reference}) do
@@ -192,10 +248,10 @@ defmodule TcgCheapWeb.Articles.Hungary.ExpensiveProducts do
     case multiple(price, reference) do
       n when is_integer(n) and n >= @gap_multiple ->
         ", a bolt kínálati ára tehát a referencia mintegy " <>
-          Format.number(n) <> "-szerese."
+          Format.number(n) <> "-szerese"
 
       _close ->
-        "."
+        ""
     end
   end
 
@@ -205,56 +261,101 @@ defmodule TcgCheapWeb.Articles.Hungary.ExpensiveProducts do
     end
   end
 
-  defp scope_sentence do
-    "A rangsor a figyelt magyar boltok raktáron lévő, angol kiadású lezárt termékeit " <>
-      "hasonlítja össze: mindegyiknél a legolcsóbb bolti ajánlat szerepel, szállítás " <>
-      "nélkül. Egy termék akkor kerül a listára, ha a legolcsóbb összevetett ajánlata " <>
-      "magyar boltnál van, ezért egy magyar ajánlat eltűnhet, ha külföldön olcsóbb. A " <>
-      "Cardmarket-referencia a Cardmarket Price Trend euróban megadott értéke, a mai " <>
-      "árfolyamon forintra váltva."
+  defp chips(%{top: top, rows: rows}) do
+    [
+      %{
+        label: "Legdrágább kínálat",
+        value: Format.price(top.price),
+        caption: top.name,
+        detail: top.shop
+      },
+      %{
+        label: "Cardmarket-referencia",
+        value: top.reference && Format.price(top.reference),
+        caption: "ugyanerre a termékre",
+        detail: nil
+      },
+      %{
+        label: "A listán",
+        value: Format.number(length(rows)),
+        caption: "raktáron lévő termék",
+        detail: nil
+      }
+    ]
+    |> Enum.reject(&is_nil(&1[:value]))
+  end
+
+  # The table's photographed products as tiles, so the page opens on pictures of
+  # the same products it lists: a product without a photo stays in the compact
+  # list below, never in a row of identical drawings.
+  defp photo_tiles(rows) do
+    rows
+    |> Enum.filter(& &1.photo.image)
+    |> Enum.take(@tiles)
+    |> Enum.map(fn row ->
+      row.photo
+      |> Map.merge(%{
+        name: row.name,
+        price: Format.price(row.price),
+        note: row.shop <> " · szállítási díj nélkül",
+        path: row.path
+      })
+    end)
   end
 
   defp ranking_section(data) do
     [
-      {:h2, ranking_heading(data.rows)},
-      {:table, ["Termék", "Bolt", "Ár", "Cardmarket-referencia"], table_rows(data.rows)},
+      {:h2, "A legdrágább termékek ma"},
+      {:p, scope_sentence()},
+      {:table, ["Termék és ár", "Cardmarket-referencia"], table_rows(data.rows)},
       {:p, shops_sentence(data)}
     ]
   end
 
-  defp ranking_heading(rows) when length(rows) == @shown, do: "A tíz legdrágább tétel ma"
-  defp ranking_heading(_rows), do: "A legdrágább tételek ma"
+  # The scope the ranking leaves out, named so the list cannot be read as the
+  # products list's own order: a multi-box case is one listing whose boxes are
+  # the products a buyer compares.
+  defp scope_sentence do
+    "A rangsor csak azokat a figyelt magyar boltoknál raktáron lévő, angol " <>
+      "termékeket hasonlítja össze, amelyeknek a legolcsóbb ajánlata magyar bolti, a " <>
+      "szállítás nélküli áron; a többdozós karton (case) nem szerepel a listán."
+  end
 
   defp table_rows(rows) do
     Enum.map(rows, fn row ->
       [
-        ArticleText.link(row.name, row.path),
-        row.shop,
-        Format.price(row.price),
+        ArticleText.link(row.name, row.path) <> " · " <> Format.price(row.price),
         reference_cell(row.reference)
       ]
     end)
   end
 
+  # A product with no Cardmarket reference keeps the cell's shape with a dash,
+  # so the column does not shift.
   defp reference_cell(nil), do: "–"
   defp reference_cell(reference), do: Format.price(reference)
 
+  # One row is one product, so the sentence counts products; a single row
+  # reads wrong behind "a 1 ...", so it gets a sentence of its own.
   defp shops_sentence(data) do
     names = data.rows |> Enum.map(& &1.shop) |> Enum.uniq()
+    count = length(data.rows)
 
     case names do
+      [name] when count == 1 ->
+        "A listán egyetlen termék van, és az is " <>
+          name <> " kínálatából jön" <> elsewhere_sentence(data.elsewhere) <> "."
+
       [name] ->
         "Mind a " <>
-          Format.number(length(data.rows)) <>
-          " tétel ugyanannál a boltnál van: " <>
-          name <>
-          "." <>
-          elsewhere_sentence(data.elsewhere)
+          Format.number(count) <>
+          " termék ugyanannál a boltnál van: " <>
+          name <> elsewhere_sentence(data.elsewhere) <> "."
 
       names ->
         "A " <>
-          Format.number(length(data.rows)) <>
-          " tétel " <>
+          Format.number(count) <>
+          " termék " <>
           Format.number(length(names)) <>
           " bolt kínálatából jön: " <> Enum.join(names, ", ") <> "."
     end
@@ -263,24 +364,33 @@ defmodule TcgCheapWeb.Articles.Hungary.ExpensiveProducts do
   defp elsewhere_sentence(nil), do: ""
 
   defp elsewhere_sentence(%{name: name, shop: shop, price: price}) do
-    " A legdrágább tétel más figyelt magyar boltnál ma: " <>
-      name <> ", " <> Format.price(price) <> ", " <> shop <> " kínálatában."
+    ". A legdrágább termék más figyelt magyar boltnál ma: " <>
+      name <> ", " <> Format.price(price) <> ", " <> shop <> " kínálatában"
   end
 
   defp reference_section(data) do
     [
       {:h2, "A bolti ár és a Cardmarket-referencia"},
-      {:p, reference_sentence(data)},
-      {:p,
-       "A referencia nem bolti ár: a Cardmarket Price Trend euróban megadott értéke, a " <>
-         "mai árfolyamon forintra váltva. A bolti ár a bolt saját ára, ezért a kettő " <>
-         "különbözhet."}
+      {:p, reference_sentence(data)}
     ]
   end
 
   defp reference_sentence(%{with_reference: 0}) do
-    "A listán szereplő tételekhez ma nincs Cardmarket-referencia, ezért csak a bolti " <>
+    "A listán szereplő termékekhez ma nincs Cardmarket-referencia, ezért csak a bolti " <>
       "árat mutatjuk."
+  end
+
+  # One product gets its own sentence: Hungarian keeps the noun singular after
+  # any numeral, but "a 1 terméknek" reads wrong, so the count of one is said
+  # in words instead.
+  defp reference_sentence(%{above: 1, with_reference: 1, doubled: doubled}) do
+    "A listán egyetlen terméknek van Cardmarket-referenciája, és a bolti ára drágább " <>
+      "nála" <> double_clause(1, doubled)
+  end
+
+  defp reference_sentence(%{above: 0, with_reference: 1}) do
+    "A listán egyetlen terméknek van Cardmarket-referenciája, a bolti ára azonban nem " <>
+      "drágább nála."
   end
 
   defp reference_sentence(
@@ -290,76 +400,27 @@ defmodule TcgCheapWeb.Articles.Hungary.ExpensiveProducts do
 
     comparison =
       if above == with_reference do
-        ", és mindegyik drágább nála; " <>
+        "Mind a " <>
+          Format.number(with_reference) <>
+          " terméknek van Cardmarket-referenciája, és mindegyik drágább nála; " <>
           Format.number(doubled) <> " közülük legalább kétszer annyi."
       else
-        "; közülük " <>
+        "A " <>
+          Format.number(total) <>
+          " termékből " <>
+          Format.number(with_reference) <>
+          "-nek van Cardmarket-referenciája; " <>
+          "közülük " <>
           Format.number(above) <>
           " drágább nála, " <>
           Format.number(doubled) <> " pedig legalább kétszer annyi."
       end
 
-    referenced(with_reference, total) <> comparison <> missing_sentence(total - with_reference)
+    comparison <>
+      " A referencia a Cardmarket Price Trend euróban megadott értéke, a mai " <>
+      "árfolyamon forintra váltva; a bolti ár a bolt saját ára, szállítás nélkül."
   end
 
-  # The denominator is the rows that have a reference: a row without one is not
-  # a row that is not dearer.
-  defp referenced(with_reference, with_reference) do
-    "Mind a " <> Format.number(with_reference) <> " tételnek van Cardmarket-referenciája"
-  end
-
-  defp referenced(with_reference, total) do
-    "A " <>
-      Format.number(total) <>
-      " tételből " <> Format.number(with_reference) <> "-nek van Cardmarket-referenciája"
-  end
-
-  defp missing_sentence(0), do: ""
-
-  defp missing_sentence(missing) do
-    " A maradék " <>
-      Format.number(missing) <> " tételhez ma nincs referencia, ezért azokat nem számoltuk."
-  end
-
-  defp stock_section(data) do
-    [
-      {:h2, "Raktáron, a bolt saját jelzése szerint"},
-      {:p,
-       "A lista csak olyan tételt mutat, amit a bolt a legutóbbi beolvasáskor raktáron " <>
-         "lévőnek jelölt. A " <>
-         Format.number(data.tracked) <>
-         " figyelt magyar bolt közül ma " <>
-         Format.number(data.live) <>
-         " kínál raktáron terméket" <> busiest_sentence(data.busiest) <> "."}
-    ]
-  end
-
-  defp busiest_sentence(nil), do: ""
-
-  defp busiest_sentence(%{name: name, offers: offers}) do
-    "; a legtöbb ilyen ajánlatot " <> name <> " kínálja: " <> Format.offers(offers)
-  end
-
-  defp limits_section(data) do
-    [
-      {:h2, "Amit a lista nem mond el"},
-      {:list,
-       [
-         "A bolti ár egy ajánlat, nem piaci érték: a Cardmarket-referencia és a bolti ár " <>
-           "különbsége ezt mutatja.",
-         "A táblázat a termék árát mutatja, szállítás nélkül.",
-         "A lista a mai bolti árak rangsora, nem ritkasági sorrend: a legdrágább tétel " <>
-           "nem feltétlenül a legritkább.",
-         "A magas ár nem ígéret arra, hogy a doboz később többet ér: a lista a mai " <>
-           "kínálatot mutatja.",
-         "A készletjelzés a legutóbbi beolvasás állapota, a következő beolvasásra " <>
-           "megváltozhat."
-       ]},
-      {:p,
-       "A teljes " <>
-         ArticleText.link("termékkínálat", data.products_path) <>
-         " szettenként és boltonként is mutatja az ajánlatokat, a mostani szettek árait " <>
-         "pedig a " <> ArticleText.link("boosterárak cikk", data.boosters_path) <> " mutatja."}
-    ]
-  end
+  defp double_clause(count, doubled) when count == doubled, do: "; legalább kétszer annyi."
+  defp double_clause(_count, _doubled), do: "."
 end
