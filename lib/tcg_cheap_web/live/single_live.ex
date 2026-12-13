@@ -13,7 +13,7 @@ defmodule TcgCheapWeb.SingleLive do
   import TcgCheapWeb.VerdictComponents
 
   alias TcgCheap.Cards
-  alias TcgCheap.Cards.History
+  alias TcgCheap.Cards.{Expensive, History}
   alias TcgCheap.Sealed.{Market, Matcher, SetPage}
 
   alias TcgCheapWeb.{
@@ -79,6 +79,9 @@ defmodule TcgCheapWeb.SingleLive do
            history: History.of(card.cardmarket_id, primary.variant, euro_rate, market),
            seo: seo,
            page_title: seo.page_title,
+           # An old card's trend mixes conditions and graded copies; the page
+           # says so beside it.
+           old_card?: Expensive.old_card?(card),
            counts: Map.new(groups, fn {k, v} -> {k, length(v)} end)
          )
          |> VisitorLocation.assign_location()
@@ -133,6 +136,20 @@ defmodule TcgCheapWeb.SingleLive do
   end
 
   # Where no singles shop is at home, prices are the shops' without delivery.
+  # A card older than the Sword & Shield era: its trend mixes copies in
+  # different condition and graded ones, as the most expensive cards page says.
+  # This page shows the card's own trend, so its sentence carries the caveat
+  # alone, without the ranking's claim about which cards get today's prices.
+  defp old_card_note(assigns) do
+    ~H"""
+    <p id="single-old-card" class="guide-note">
+      {gettext(
+        "Przy starszych kartach trend Cardmarket miesza egzemplarze w różnym stanie i z oceną, więc nie mówi, ile kosztuje karta: zwykły Gengar ze Skyridge miał trend 8549 €, a najtańszy egzemplarz kosztował 325 €."
+      )}
+    </p>
+    """
+  end
+
   defp card_method(true), do: RegionText.card_method()
 
   defp card_method(false),
@@ -329,6 +346,7 @@ defmodule TcgCheapWeb.SingleLive do
               <p :if={@trend && !euro_region?()} id="single-rate" class="guide-note">
                 {euro_rate_note(@euro_rate)}
               </p>
+              <.old_card_note :if={@old_card? && @trend} />
               <p :if={!@trend} id="single-empty" class="guide-note">
                 {gettext("Brak ceny Cardmarket")}
               </p>
@@ -401,6 +419,7 @@ defmodule TcgCheapWeb.SingleLive do
                   else: gettext("trend na Cardmarket, bez dostawy · wszystkie języki i stany kart")
                 )}</span>
               </p>
+              <.old_card_note :if={@old_card? && (@primary.reference || @trend)} />
               <div class="verdict-more">
                 <.verdict_method id="single-method">
                   <p>{card_method(@with_delivery?)}</p>
