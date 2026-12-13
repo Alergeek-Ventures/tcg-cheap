@@ -47,7 +47,22 @@ defmodule TcgCheapWeb.SocialImageController do
         serve(conn, key, fn -> SocialImage.Product.draw(page) end)
 
       :error ->
+        moved_or_missing(conn, slug)
+    end
+  end
+
+  # A preview of a product renamed since the link points at the current one,
+  # with the query the visitor followed; no product at all is a 404.
+  defp moved_or_missing(conn, slug) do
+    case ProductPage.moved_slug(slug) do
+      nil ->
         conn |> put_resp_header("cache-control", "no-store") |> send_resp(404, "")
+
+      current ->
+        path = "/og" <> Paths.page_path(conn.assigns.region, {:product, current})
+        location = if conn.query_string == "", do: path, else: path <> "?" <> conn.query_string
+
+        conn |> put_status(:moved_permanently) |> redirect(to: location)
     end
   end
 

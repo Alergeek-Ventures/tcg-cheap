@@ -75,9 +75,11 @@ defmodule TcgCheap.Sealed.Product do
       upsert? true
       upsert_identity :cardmarket_id
 
-      # The slug stays stable so product URLs survive renames on Cardmarket.
+      # A rename moves the slug with the name; the old address redirects
+      # permanently to the new one (`TcgCheap.Sealed.ProductPage.moved_slug/1`).
       upsert_fields [
         :name,
+        :slug,
         :kind,
         :edition,
         :cardmarket_category_id,

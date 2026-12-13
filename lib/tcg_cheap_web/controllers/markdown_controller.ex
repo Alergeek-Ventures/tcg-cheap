@@ -326,7 +326,17 @@ defmodule TcgCheapWeb.MarkdownController do
         send_markdown(conn, seo, PageMarkdown.product(seo, page))
 
       :error ->
-        not_found(conn)
+        case ProductPage.moved_slug(slug) do
+          nil ->
+            not_found(conn)
+
+          current ->
+            moved(
+              conn,
+              Paths.page_path(conn.assigns.region, {:product, current}),
+              conn.query_string
+            )
+        end
     end
   end
 
@@ -421,11 +431,15 @@ defmodule TcgCheapWeb.MarkdownController do
     |> send_resp(200, body)
   end
 
-  # A renamed expansion or card moves to its current name's markdown version.
-  defp moved(conn, path) do
+  # A renamed expansion or card moves to its current name's markdown version;
+  # the path already carries the parameters it keeps, so only the product's
+  # own rename passes the query the visitor followed.
+  defp moved(conn, path, query \\ "") do
+    location = if query == "", do: path, else: path <> "?" <> query
+
     conn
     |> put_status(:moved_permanently)
-    |> redirect(to: PageMarkdown.url_for(path))
+    |> redirect(to: PageMarkdown.url_for(location))
   end
 
   defp not_found(conn) do

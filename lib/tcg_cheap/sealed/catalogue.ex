@@ -11,8 +11,10 @@ defmodule TcgCheap.Sealed.Catalogue do
   product confirms that boundary. A lone product uses the text before a colon
   in its name. When nothing is convincing the set name stays empty. The
   language edition comes from `TcgCheap.Sealed.Editions`. The few product and
-  set names Cardmarket's data gets wrong are corrected here; the slug keeps
-  Cardmarket's name.
+  set names Cardmarket's data gets wrong are corrected here. The slug is made
+  from the name as corrected, and a rename moves a product's address with it:
+  `TcgCheap.Sealed.ProductPage.moved_slug/1` answers the old one with a
+  permanent redirect.
   """
 
   alias TcgCheap.Pricing.CardmarketBulk.Adapter
@@ -108,7 +110,7 @@ defmodule TcgCheap.Sealed.Catalogue do
         cardmarket_expansion_id: product.id_expansion,
         set_name: set_name,
         cardmarket_added_on: added_on(product.date_added),
-        slug: slug(product.name, product.id_product),
+        slug: slug(name, product.id_product),
         search_text: search_text(name, set_name, kind),
         cardmarket_trend: price && price.trend,
         cardmarket_low: price && price.low,
