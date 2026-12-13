@@ -52,7 +52,7 @@ defmodule TcgCheap.Sealed.ShopFeed.PrestaShop do
   # "12,95 €", "€ 12,95", "1 299,00 kr"): the shop's currency sign. The amount
   # itself is read from the numeric `price_amount`.
   @not_sign ~r/[0-9\s\x{a0}.,]/u
-  @currency_signs %{"PLN" => "zł", "EUR" => "€", "SEK" => "kr"}
+  @currency_signs %{"PLN" => "zł", "EUR" => "€", "SEK" => "kr", "GBP" => "£"}
 
   @impl true
   def image_hosts(%Shop{images: false}), do: []
@@ -62,8 +62,7 @@ defmodule TcgCheap.Sealed.ShopFeed.PrestaShop do
   def fetch(%Shop{} = shop, req_options) do
     req_options = Keyword.update(req_options, :headers, @headers, &(@headers ++ &1))
 
-    with {:ok, products} <-
-           HtmlListing.read_listings(shop, &fetch_listing(shop, &1, shop.max_pages, req_options)) do
+    with {:ok, products} <- sealed_listings(shop, req_options) do
       singles = HtmlListing.read_singles(shop, &fetch_listing(shop, &1, &2, req_options))
 
       ShopFeed.with_singles(
@@ -72,6 +71,14 @@ defmodule TcgCheap.Sealed.ShopFeed.PrestaShop do
         &ShopFeed.offers(shop, &1, fn product -> normalize(shop, product) end)
       )
     end
+  end
+
+  # A shop read only for its singles has no sealed listing; its
+  # `singles_categories` hold every category this client reads.
+  defp sealed_listings(%Shop{singles_only: true}, _req_options), do: {:ok, []}
+
+  defp sealed_listings(shop, req_options) do
+    HtmlListing.read_listings(shop, &fetch_listing(shop, &1, shop.max_pages, req_options))
   end
 
   defp fetch_listing(shop, path, max_pages, req_options) do

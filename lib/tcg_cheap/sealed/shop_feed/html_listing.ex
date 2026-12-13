@@ -28,10 +28,11 @@ defmodule TcgCheap.Sealed.ShopFeed.HtmlListing do
 
   @spaces ~r/[\s\x{a0}]+/u
   @price ~r/\A([0-9]{1,7})(?:[,.]([0-9]{1,2}))?(?:zł|PLN)?\.?\z/u
-  # Per singles listing, which is far longer than a sealed one. A page takes
-  # 1–2.5 s with the pause (Arena's 32 pages of 96 singles: 78 s), so one full
-  # listing stays well within the job's 5-minute timeout; a shop with several
-  # long listings must keep their sum within it too.
+  # How many pages one singles listing may take, one request each. A singles
+  # listing is far longer than a sealed one, but a shop that needs more pages
+  # than this is not read: a listing past the cap fails its whole fetch. A
+  # shop whose listing states its own page size (Pulls & Positivity's
+  # `resultsPerPage`) is read with larger pages instead of a higher cap.
   @max_singles_pages 40
 
   @type product :: %{
