@@ -277,6 +277,12 @@ defmodule TcgCheapWeb.ShopsLive do
   attr :abroad, :boolean, default: false
 
   defp shops_table(assigns) do
+    assigns =
+      assign(assigns,
+        sealed?: ShopsText.sealed_column?(assigns.shops),
+        singles?: ShopsText.singles_column?(assigns.shops)
+      )
+
     ~H"""
     <div class="article-table shops-scroll">
       <table id={@id} class="shops-table">
@@ -285,8 +291,8 @@ defmodule TcgCheapWeb.ShopsLive do
           <tr>
             <th scope="col">{gettext("Sklep")}</th>
             <th :if={@abroad} scope="col">{gettext("Skąd")}</th>
-            <th scope="col">{gettext("Sealed")}</th>
-            <th scope="col">{gettext("Karty")}</th>
+            <th :if={@sealed?} scope="col">{gettext("Sealed")}</th>
+            <th :if={@singles?} scope="col">{gettext("Karty")}</th>
             <th scope="col">{gettext("Dostawa")}</th>
           </tr>
         </thead>
@@ -311,8 +317,8 @@ defmodule TcgCheapWeb.ShopsLive do
               <span :if={shop[:pickup_city]} class="shops-meta">{ShopsText.pickup(shop)}</span>
             </th>
             <td :if={@abroad}>{ShopsText.origin(shop)}</td>
-            <td>{ShopsText.stock_cell(shop)}</td>
-            <td>{ShopsText.singles_cell(shop)}</td>
+            <td :if={@sealed?}>{ShopsText.stock_cell(shop)}</td>
+            <td :if={@singles?}>{ShopsText.singles_cell(shop)}</td>
             <td>{ShopsText.delivery_cell(shop)}</td>
           </tr>
         </tbody>
