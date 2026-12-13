@@ -55,6 +55,7 @@ defmodule TcgCheap.Sealed.AgentTools.ExplainMatch do
       ean: subject.ean,
       result: result,
       matched_product: matched && product.(matched),
+      veto: explanation.veto,
       photo_editions: explanation.photo_editions,
       summary: summary(explanation, offer, products),
       normalized: explanation.normalized,
@@ -73,6 +74,7 @@ defmodule TcgCheap.Sealed.AgentTools.ExplainMatch do
             missing_tokens: candidate.missing,
             missing_qualifiers: candidate.missing_qualifiers,
             missing_printing: candidate.missing_printing,
+            vetoed: candidate.vetoed?,
             shadowed: candidate.shadowed?,
             shadowed_by: candidate.shadowed_by && Enum.join(candidate.shadowed_by, " "),
             unexplained_tokens: candidate.unexplained,
@@ -121,6 +123,11 @@ defmodule TcgCheap.Sealed.AgentTools.ExplainMatch do
       "Ambiguous: several equally specific products qualify, so it stays unmatched." <>
         manual_note(offer)
 
+  defp summary(%{veto: %{reason: reason, detail: detail}}, offer, _products),
+    do:
+      "Unmatched: the title vetoes its own match (#{reason}: \"#{detail}\"), so no product is chosen." <>
+        manual_note(offer)
+
   defp summary(%{result: :unmatched}, offer, _products),
     do: "Unmatched: no product name qualifies (see the candidates)." <> manual_note(offer)
 
@@ -147,6 +154,7 @@ defmodule TcgCheap.Sealed.AgentTools.ExplainMatch do
 
   defp why(candidate, explanation, _winners) do
     [
+      veto_line(explanation, candidate),
       candidate.missing != [] &&
         "name tokens missing from the title: #{Enum.join(candidate.missing, ", ")}",
       candidate.missing_qualifiers != [] &&
@@ -167,4 +175,13 @@ defmodule TcgCheap.Sealed.AgentTools.ExplainMatch do
     |> Enum.filter(& &1)
     |> Enum.join("; ")
   end
+
+  defp veto_line(%{veto: %{reason: reason, detail: detail}}, _candidate),
+    do: "the title vetoes matching (#{reason}: \"#{detail}\")"
+
+  defp veto_line(_explanation, %{vetoed?: true}),
+    do:
+      "the title names a container its name lacks (\"box\", \"case\", \"display\" or \"karton\")"
+
+  defp veto_line(_explanation, _candidate), do: nil
 end
