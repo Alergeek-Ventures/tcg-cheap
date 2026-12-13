@@ -225,6 +225,8 @@ defmodule TcgCheap.Cards.AgentTools.Review do
   end
 
   defp list_query(:matched, query, args, context) do
+    context = Map.put(context, :reverse_sets, reverse_sets())
+
     query =
       if args[:card] do
         value = args.card
@@ -241,7 +243,9 @@ defmodule TcgCheap.Cards.AgentTools.Review do
       end
 
     query =
-      if args.suspicious, do: suspicious_query(query, context.market, context.rate), else: query
+      if args.suspicious,
+        do: suspicious_query(query, context.market, context.rate, context.reverse_sets),
+        else: query
 
     {:ok,
      db_page(query, args, fn offers ->
@@ -264,7 +268,7 @@ defmodule TcgCheap.Cards.AgentTools.Review do
      end)}
   end
 
-  defp suspicious_query(query, market, rate) do
+  defp suspicious_query(query, market, rate, reverse_sets) do
     fx = if rate, do: rate.rate, else: Decimal.new(0)
 
     query =
@@ -305,11 +309,12 @@ defmodule TcgCheap.Cards.AgentTools.Review do
       )
 
     ratio = dynamic([o], fragment("round(? / NULLIF(?, 0), 3)", o.price, ^reference))
+    reverse_set_ids = MapSet.to_list(reverse_sets)
 
     suspicious =
       dynamic(
         [o, c],
-        (o.variant == :reverse and
+        (o.variant == :reverse and c.tcgdex_set_id in ^reverse_set_ids and
            fragment("cardinality(?) > 0 AND NOT ('reverse' = ANY(?))", c.variants, c.variants)) or
           (o.variant != :special and ^trend > 0 and (^ratio < 0.3 or ^ratio > 3))
       )
@@ -369,7 +374,8 @@ defmodule TcgCheap.Cards.AgentTools.Review do
     variants = card.variants || []
 
     mismatch =
-      offer.variant == :reverse and variants != [] and "reverse" not in variants
+      offer.variant == :reverse and variants != [] and
+        MapSet.member?(context.reverse_sets, card.tcgdex_set_id) and "reverse" not in variants
 
     offer
     |> Json.card_offer()
@@ -380,6 +386,28 @@ defmodule TcgCheap.Cards.AgentTools.Review do
       variant_mismatch: mismatch,
       suspicious: mismatch or outlier?(ratio)
     })
+  end
+
+  # TCGdex's variants list a reverse printing for no card of most XY and Sun &
+  # Moon sets, and for one or two cards of a few others: a gap, not a set without
+  # reverse holos. A set where no card lists one is a set that has none, and a
+  # reverse offer there is a mismatch to report; a set where some but fewer than
+  # a tenth list one has a gap, and its reverse variant cannot be checked.
+  @reverse_share 10
+
+  defp reverse_sets do
+    from(c in Card,
+      group_by: c.tcgdex_set_id,
+      select:
+        {c.tcgdex_set_id, count(c.id),
+         fragment("count(*) FILTER (WHERE 'reverse' = ANY(?))", c.variants)}
+    )
+    |> Repo.all()
+    |> Enum.filter(fn {_set, cards, reversed} ->
+      Decimal.compare(reversed, 0) != :gt or
+        Decimal.compare(Decimal.mult(reversed, @reverse_share), cards) != :lt
+    end)
+    |> MapSet.new(&elem(&1, 0))
   end
 
   defp price_ratio(price, %Decimal{} = reference),
