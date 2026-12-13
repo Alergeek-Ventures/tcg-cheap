@@ -51,6 +51,9 @@ defmodule TcgCheap.Countries.Poland do
       # Cheapest tracked parcel from Germany up to 2 kg: DHL Paket Online.
       cardmarket_shipping_eur: Decimal.new("15.49"),
       slugs: %{products: "produkty", expansions: "rozszerzenia", cards: "karty"},
+      # Polish articles are reachable by their slugs but stay out of the menus,
+      # so the home page keeps the three guides it always had.
+      articles_listed: false,
       pages: %{
         booster_prices: "ile-kosztuje-booster-pokemon",
         expensive_cards: "najdrozsze-karty-pokemon",
