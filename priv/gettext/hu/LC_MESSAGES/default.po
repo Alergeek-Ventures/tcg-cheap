@@ -5561,6 +5561,12 @@ msgstr "Külföldről (ár, üzlet, ország)"
 msgid "%{verdict} – typowa cena w %{shops} to %{typical}."
 msgstr "%{verdict}. Jellemző ár %{shops}: %{typical}."
 
+#: lib/tcg_cheap_web/live/browse_live.ex:628
+#: lib/tcg_cheap_web/page_markdown.ex:347
+#, elixir-autogen, elixir-format
+msgid "Cena to trend na Cardmarket w walucie tego kraju."
+msgstr "Az ár a Cardmarket-trend az adott ország pénznemében."
+
 #: lib/tcg_cheap_web/card_text.ex:36
 #, elixir-autogen, elixir-format
 msgid "Ceny z dziś podajemy dla kart od ery Sword & Shield (od listopada 2019). Przy starszych kartach trend Cardmarket miesza egzemplarze w różnym stanie i z oceną, więc nie mówi, ile kosztuje karta. Przykład z %{date}: zwykły Gengar ze Skyridge miał trend %{trend}, a najtańszy egzemplarz kosztował %{cheapest}."
