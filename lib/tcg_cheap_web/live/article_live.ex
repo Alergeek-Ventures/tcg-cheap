@@ -95,6 +95,7 @@ defmodule TcgCheapWeb.ArticleLive do
          socket
          |> assign(
            slug: slug,
+           article_slug: module.slug(),
            topic: module.topic(),
            article: article,
            seo: seo,
@@ -149,7 +150,11 @@ defmodule TcgCheapWeb.ArticleLive do
             error={@location_error}
           />
         </.site_header>
-        <main id={@topic && "article-#{@topic}"} class="guide-main expensive-cards">
+        <main
+          id={@topic && "article-#{@topic}"}
+          class="guide-main expensive-cards"
+          data-article-slug={assigns[:article_slug]}
+        >
           <SiteSearch.search_bar form={@site_search} />
           <%= if @article do %>
             <.language_notice :if={@notice} notice={@notice} />

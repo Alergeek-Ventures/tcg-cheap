@@ -1,0 +1,796 @@
+defmodule TcgCheapWeb.Article.Rows do
+  @moduledoc """
+  The rows the shared article layouts read, built once from the guide's own
+  reads: the booster guide's price page, the dearest-card ranking, the card
+  value spread and the shop directory.
+
+  A row is plain data - a `Date`, `Decimal` amounts, counts, shop keys and
+  names, paths and photos - never a formatted price or a composed label. The
+  layout (`TcgCheapWeb.Article.Layouts`) writes the numbers in the region's
+  currency and language, and the region's article supplies the words.
+
+  The row shapes are the layout's (`TcgCheapWeb.Article.Layouts`): a product
+  row is a newest-set product with its cheapest in-stock offer, a card row is
+  one ranking or example card, and a shop row is a directory row with its
+  stock and delivery in the market's currency. Every read here is the same
+  cached one the guide's own pages use, and the counts are today's.
+  """
+
+  alias TcgCheap.Cards.{Graded, Guide, Priciest, Value}
+  alias TcgCheap.Sealed
+  alias TcgCheap.Sealed.{BoosterGuide, Cache, Market, ShopDirectory, Shops, Summary}
+  alias TcgCheapWeb.{Article, Paths}
+
+  # The kinds the newest set is compared in, in the order a buyer reads them.
+  # The guide's kinds the newest set is compared in, in the order a buyer reads
+  # them (`BoosterGuide.type/1` names them).
+  @shown_kinds [:booster, :booster_bundle, :elite_trainer_box, :booster_box]
+
+  # The kinds a reader orders from abroad: the pack itself and the boxes a set
+  # comes in beside it, up to the Booster Box.
+  @abroad_kinds [:booster, :booster_bundle, :elite_trainer_box, :booster_box]
+
+  # The chip names the shops with the most products, not every shop with stock:
+  # a market with fourteen of them filled a phone's half cell with names the
+  # shop rows under it repeat with each shop's stock and delivery.
+  @chip_shops 3
+  @card_rows 10
+  @example_cards 3
+  # How deep the value page reads the trend ranking for its dearest example:
+  # the top card with a shop offer can sit past the first few.
+  @dear_scan 25
+
+  @doc """
+  The booster page's rows for the market: its day, the cheapest booster (a home
+  shop first), the newest set's name, that set's products in stock, the tile
+  row (the cheapest booster, then the newest set's Bundle, ETB and Booster
+  Box) and one row per set with its cheapest booster and shop count.
+  """
+  @spec booster_prices(TcgCheapWeb.Region.t()) :: TcgCheapWeb.Article.Layouts.booster_rows()
+  def booster_prices(%TcgCheapWeb.Region{} = region) do
+    page = BoosterGuide.guide(region.market)
+    newest = List.first(page.boosters)
+
+    cheapest = page.cheapest_domestic || page.cheapest_abroad
+
+    %{
+      today: page.today,
+      cheapest: cheapest_offer(cheapest, region),
+      abroad: cheapest_offer(page.cheapest_abroad, region),
+      newest: newest && newest.product.set_name,
+      products: products(page, region),
+      tiles: tiles(cheapest, page, region),
+      sets: Enum.map(page.boosters, &set_row(region, &1))
+    }
+  end
+
+  @doc """
+  One booster of each edition for the edition comparison: the cheapest booster
+  the market prices in stock and whose picture the catalogue holds, with that
+  picture as its product page shows it, the shop's price on the row's own basis
+  and the product's own page. When no booster of the edition is both, the
+  cheapest with a picture stands in, marked out of stock; without a picture
+  the cheapest booster keeps its name and price alone (`image: nil`). Shared
+  for the cache's lifetime, like every read here.
+  """
+  @spec edition_pair(TcgCheapWeb.Region.t()) :: %{en: map() | nil, ja: map() | nil}
+  def edition_pair(%TcgCheapWeb.Region{} = region) do
+    Cache.fetch({__MODULE__, :edition_pair, region.market.code}, fn ->
+      read_edition_pair(region)
+    end)
+  end
+
+  defp read_edition_pair(region) do
+    market = region.market
+    now = DateTime.utc_now()
+
+    products =
+      Sealed.list_products!(
+        query: [
+          filter: [kind: :booster, edition: [in: [:en, :ja]]],
+          select: Summary.fields()
+        ],
+        load: [:stored_photo_small_url, :photo_placeholder]
+      )
+
+    offers =
+      now
+      |> Sealed.current_offers(Enum.map(products, & &1.id),
+        select: [:product_id, :in_stock, :price, :shop_price, :currency, :market_prices]
+      )
+      |> Market.compared(market, DateTime.to_date(now))
+      |> Enum.group_by(& &1.product_id)
+      |> Map.new(fn {product_id, offers} ->
+        {product_id, Enum.min_by(offers, & &1.price, Decimal)}
+      end)
+
+    %{
+      en: edition_booster(products, offers, region, :en),
+      ja: edition_booster(products, offers, region, :ja)
+    }
+  end
+
+  # In stock with a picture first, then a picture out of stock, then a name
+  # alone: the page never drops an edition for want of a photo.
+  defp edition_booster(products, offers, region, edition) do
+    rows =
+      products
+      |> Enum.filter(&(&1.edition == edition))
+      |> Enum.map(&edition_row(&1, Map.get(offers, &1.id), region))
+
+    [
+      &(&1.stocked and &1.image),
+      & &1.image
+    ]
+    |> Enum.find_value(fn prefer -> rows |> Enum.filter(prefer) |> cheapest_row() end)
+    |> case do
+      nil -> cheapest_row(rows)
+      row -> row
+    end
+  end
+
+  defp cheapest_row([]), do: nil
+
+  defp cheapest_row(rows) do
+    priced = Enum.filter(rows, & &1.price)
+
+    case priced do
+      [] -> Enum.min_by(rows, & &1.name)
+      priced -> Enum.min_by(priced, & &1.price, Decimal)
+    end
+  end
+
+  defp edition_row(product, offer, region) do
+    %{
+      edition: product.edition,
+      name: product.name,
+      path: product_path(region, product),
+      price: offer && offer.price,
+      shop: offer && offer.shop,
+      basis: offer && basis(offer.shop, region.market),
+      stocked: offer != nil and offer.in_stock,
+      image: product.stored_photo_small_url,
+      placeholder: product.photo_placeholder
+    }
+  end
+
+  @doc """
+  The dearest-cards page's rows for the market, at most `limit` cards: the
+  ranking's day and basis, the cards ranked by Cardmarket's trend with the
+  cheapest shop offer beside each, the market's graded and raw offer counts,
+  the shops that sell singles and the two guide pages beside the note.
+  """
+  @spec expensive_cards(TcgCheapWeb.Region.t(), keyword()) ::
+          TcgCheapWeb.Article.Layouts.card_ranking_rows()
+  def expensive_cards(%TcgCheapWeb.Region{} = region, opts \\ []) do
+    limit = Keyword.get(opts, :limit, @card_rows)
+    priciest = Priciest.trend_market(region.market, limit: limit)
+    graded = Graded.graded(region.market)
+    directory = ShopDirectory.directory(region.market)
+    singles = singles(directory.shops)
+    collisions = card_collisions(priciest.cards)
+
+    %{
+      today: priciest.on,
+      basis: priciest.basis,
+      cards: Enum.map(priciest.cards, &card_row(&1, region, collisions)),
+      graded: graded.graded,
+      raw: graded.raw,
+      shops_total: length(directory.shops),
+      singles_shops: Enum.map(singles, & &1.name),
+      cards_path: Paths.page_path(region, :cards),
+      card_value_path: Article.path(region, :card_value)
+    }
+  end
+
+  @doc """
+  The card value page's rows for the market: the spread's day and basis, the
+  spread itself, a few example cards, and the guide pages the page links.
+
+  A value page asks for the one example rule with `examples: :rule`: a cheap
+  card near the spread's median, a middle one near its ninetieth percentile,
+  both from the spread's own in-stock read, and the dearest card of the trend
+  ranking with a shop offer (or its trend alone, with the no-shop wording, when
+  the ranked cards have none). The spread prints no empty band at either end of
+  its range.
+  """
+  @spec card_value(TcgCheapWeb.Region.t(), keyword()) ::
+          TcgCheapWeb.Article.Layouts.value_rows()
+  def card_value(%TcgCheapWeb.Region{} = region, opts \\ []) do
+    value = Value.guide(region.market)
+    examples = Keyword.get(opts, :examples, :typical)
+
+    %{
+      today: (value.spread && value.spread.on) || Date.utc_today(),
+      basis: value.basis,
+      spread: value.spread && trim_empty_bands(value.spread),
+      cards: shelf(card_examples(value, region, examples)),
+      cards_path: Paths.page_path(region, :cards),
+      priciest_path: Paths.page_path(region, :expensive_cards),
+      scanner_path: Paths.scanner(),
+      where_to_buy_path: Paths.page_path(region, {:article, :where_to_buy})
+    }
+  end
+
+  @doc """
+  One card from the catalogue from before the Sword & Shield era, the oldest one
+  the catalogue prices and pictures, as a card row: a page about old cards shows
+  what an old card is. `nil` when the catalogue has no such card.
+  """
+  @spec old_card_example(TcgCheapWeb.Region.t()) :: map() | nil
+  def old_card_example(%TcgCheapWeb.Region{} = region) do
+    case Priciest.oldest_card(region.market) do
+      nil ->
+        nil
+
+      row ->
+        id = row.set.cardmarket_expansion_id
+        collisions = Guide.collisions([id], [row.card.number])
+
+        %{
+          name: row.card.name,
+          set: row.set.name,
+          meta: [row.card.rarity, row.card.number, row.set.name],
+          price: row.price,
+          offer_price: nil,
+          shop_name: nil,
+          basis: nil,
+          delivery: nil,
+          cardmarket: row.cardmarket,
+          image: row.image,
+          path: Paths.localize(region, Guide.path(row.card, row.set.name, id, collisions))
+        }
+    end
+  end
+
+  @doc """
+  The where-to-buy page's rows for the market: the shops with stock, the
+  cheapest booster, Bundle and Elite Trainer Box, the delivery floors, the home
+  shops in order of stock and the shops abroad that deliver there.
+
+  Every shop with stock is listed, and every shop abroad that publishes a
+  delivery price; the layout folds the rows past the fifth. `:shops` and
+  `:abroad` are a caller's own cap.
+
+  `abroad` counts the shops abroad whose delivery price to the market is known,
+  the same count the buying-abroad page prints, and `abroad_total` every shop
+  abroad that ships here; `unpriced_abroad` is the difference between them,
+  because only a price with a delivery rate can be compared with a home shop's.
+  """
+  @spec where_to_buy(TcgCheapWeb.Region.t(), keyword()) :: TcgCheapWeb.Article.Layouts.buy_rows()
+  def where_to_buy(%TcgCheapWeb.Region{} = region, opts \\ []) do
+    page = BoosterGuide.guide(region.market)
+    directory = ShopDirectory.directory(region.market)
+
+    shops =
+      directory.shops
+      |> Enum.filter(&(&1.sealed.in_stock > 0))
+      |> Enum.sort_by(&{-&1.sealed.in_stock, &1.name})
+
+    singles = singles(directory.shops)
+    shop_limit = Keyword.get(opts, :shops)
+    abroad_limit = Keyword.get(opts, :abroad)
+    priced = priced_abroad(directory.abroad)
+
+    %{
+      today: page.today,
+      cheapest: cheapest_offer(page.cheapest_domestic || page.cheapest_abroad, region),
+      stocked: length(shops),
+      domestic: length(directory.shops),
+      largest: shops |> Enum.take(@chip_shops) |> Enum.map(& &1.name),
+      products: buy_products(page, region),
+      delivery_from: min_price(shops, & &1.shipping_from),
+      free_from: min_price(shops, & &1.free_shipping_from),
+      shops: shops |> take(shop_limit) |> Enum.map(&shop_row/1),
+      abroad: length(priced),
+      abroad_total: length(directory.abroad),
+      abroad_shops: priced |> take(abroad_limit) |> Enum.map(&abroad_row/1),
+      unpriced_abroad: length(directory.abroad) - length(priced),
+      singles_count: length(singles),
+      singles_names: Enum.map(singles, & &1.name)
+    }
+  end
+
+  @doc """
+  The buying-abroad page's rows for the market: its day, the shops abroad that
+  publish a delivery price here (the cheapest first), how many publish one and
+  how many not, the lowest free-delivery threshold and their stock, and the
+  cheapest product of each kind a reader orders from abroad, priced with its
+  delivery.
+
+  A shop abroad's price already includes its delivery to the market, so its
+  products are priced on that basis and the tiles name it.
+  """
+  @spec delivery_abroad(TcgCheapWeb.Region.t(), keyword()) ::
+          TcgCheapWeb.Article.Layouts.delivery_rows()
+  def delivery_abroad(%TcgCheapWeb.Region{} = region, opts \\ []) do
+    page = BoosterGuide.guide(region.market)
+    directory = ShopDirectory.directory(region.market)
+    priced = priced_abroad(directory.abroad)
+
+    shops =
+      priced
+      |> take(Keyword.get(opts, :shops))
+      |> Enum.map(&delivery_row/1)
+
+    %{
+      today: directory.on,
+      count: length(priced),
+      unpriced: Enum.count(directory.abroad, &is_nil(&1.delivery)),
+      cheapest: List.first(shops),
+      free_from: min_price(priced, & &1.delivery.free_shipping_from),
+      stock: Enum.sum(Enum.map(priced, &(&1.sealed.in_stock + &1.singles.in_stock))),
+      shops: shops,
+      products: shelf(abroad_products(page, region))
+    }
+  end
+
+  defp abroad_products(page, region) do
+    @abroad_kinds
+    |> Enum.map(&cheapest_abroad(page, &1))
+    |> Enum.reject(&is_nil/1)
+    |> Enum.map(&abroad_product_row(&1, region))
+  end
+
+  defp cheapest_abroad(page, kind) do
+    page.by_type
+    |> Map.get(kind, [])
+    |> whole_boxes(kind)
+    |> Enum.filter(& &1.abroad)
+    |> Enum.min_by(& &1.abroad.price, Decimal, fn -> nil end)
+  end
+
+  # The guide's raw kind holds a half box and a case too. A whole box is the
+  # one its contents confirm; a foreign product's contents are often unknown,
+  # so there the name has to say it is not a box of fewer boosters.
+  defp whole_boxes(rows, :booster_box) do
+    whole = BoosterGuide.booster_boxes(rows)
+    Enum.filter(rows, &(&1 in whole or (is_nil(&1.boosters) and not half_box?(&1.product.name))))
+  end
+
+  defp whole_boxes(rows, _kind), do: rows
+
+  defp half_box?(name), do: name =~ ~r/\(\s*\d+\s*Boosters?\s*\)/i
+
+  defp abroad_product_row(%{product: product, abroad: %{shop: shop, price: price}}, region) do
+    %{
+      kind: product.kind,
+      name: product.name,
+      path: product_path(region, product),
+      price: price,
+      shop: shop,
+      basis: basis(shop, region.market),
+      boosters: nil,
+      photo: photo(product)
+    }
+  end
+
+  defp delivery_row(shop) do
+    %{
+      key: shop.key,
+      name: shop.name,
+      url: shop.url,
+      country: shop.country,
+      delivery: shop.delivery.shipping_from,
+      free_from: shop.delivery.free_shipping_from,
+      stock: shop.sealed.in_stock + shop.singles.in_stock
+    }
+  end
+
+  # The lead's offer, then the cheapest Bundle and Elite Trainer Box: every
+  # tile shows the offer its price line names, so the first one is the very
+  # offer the page's lead and chip quote.
+  defp buy_products(page, region) do
+    [
+      page.cheapest_domestic || page.cheapest_abroad,
+      cheapest_of(page, :booster_bundle),
+      cheapest_of(page, :elite_trainer_box)
+    ]
+    |> Enum.reject(&is_nil/1)
+    |> Enum.map(&buy_row(&1, region))
+  end
+
+  # The page's lead offer is a `page_offer`; a kind's row is its summary. Both
+  # become a tile priced on the basis the tile names (`priced_offer/1`).
+  defp buy_row(%{summary: _summary, product: product, price: price, shop: shop}, region) do
+    %{
+      kind: product.kind,
+      name: product.name,
+      path: product_path(region, product),
+      price: price,
+      shop: shop,
+      basis: basis(shop, region.market),
+      boosters: BoosterGuide.pack_count(product),
+      photo: photo(product)
+    }
+  end
+
+  defp buy_row(summary, region), do: product_row(summary, region)
+
+  # The kind's cheapest offer on the basis its tile will show: a summary's own
+  # `verdict.cheapest` can be either shop, and its item price may beat the
+  # delivered one while the tile would show the latter.
+  defp cheapest_of(page, kind) do
+    page.by_type
+    |> Map.get(kind, [])
+    |> Enum.filter(& &1.verdict.cheapest)
+    |> Enum.min_by(&elem(cheaper_offer(&1), 1), Decimal, fn -> nil end)
+  end
+
+  # The newest set's own products in stock, one row a kind, in the order a
+  # buyer compares them.
+  defp products(page, region) do
+    page
+    |> latest_kinds()
+    |> Enum.map(&product_row(&1, region))
+  end
+
+  # One row per kind the guide shows: the cheapest product of a kind, except
+  # the Booster Box, which is its whole 36-booster box as
+  # `BoosterGuide.booster_box/1` defines it, never a half box or a case.
+  #
+  # The kind is the guide's own `BoosterGuide.type/1`, not the catalogue's
+  # raw kind: a sleeved booster's kind is `:booster` too, but the guide types
+  # it `:sleeved_booster` and the booster page has always counted only the
+  # set's own loose pack.
+  defp latest_kinds(%{latest: %{products: products}}) do
+    for type <- @shown_kinds,
+        row = pick_kind(products, type),
+        do: row
+  end
+
+  defp latest_kinds(_no_latest_set), do: []
+
+  # The guide's whole box first; when the catalogue cannot confirm a box's
+  # boosters, the box most shops price stands for the kind, and the kind block
+  # then prints no count rather than a made-up 36. A half box (its name says
+  # so) is no box and never stands under the "Booster Box" label.
+  defp pick_kind(products, :booster_box) do
+    boxes =
+      products
+      |> Enum.filter(&(BoosterGuide.type(&1.product) == :booster_box))
+      |> whole_boxes(:booster_box)
+
+    BoosterGuide.booster_box(boxes) ||
+      Enum.max_by(boxes, &length(&1.verdict.shop_prices), fn -> nil end)
+  end
+
+  defp pick_kind(products, type) do
+    products
+    |> Enum.filter(&(BoosterGuide.type(&1.product) == type and &1.verdict.cheapest))
+    |> Enum.min_by(& &1.verdict.cheapest.price, Decimal, fn -> nil end)
+  end
+
+  # The tile row: the cheapest booster the page's first chip shows, then the
+  # newest set's boxes, so a reader comparing the chips and the tiles meets one
+  # product, not two.
+  defp tiles(cheapest, page, region) do
+    [cheapest_tile(cheapest, region) | box_rows(page, region)]
+    |> Enum.reject(&is_nil/1)
+  end
+
+  defp cheapest_tile(nil, _region), do: nil
+
+  defp cheapest_tile(%{product: product, price: price, shop: shop}, region) do
+    %{
+      kind: product.kind,
+      name: product.name,
+      path: product_path(region, product),
+      price: price,
+      shop: shop,
+      basis: basis(shop, region.market),
+      boosters: BoosterGuide.pack_count(product),
+      photo: photo(product)
+    }
+  end
+
+  # The newest set's own boxes in stock, one row a kind, the booster left out:
+  # the tile row already opens with the page's cheapest booster.
+  defp box_rows(page, region) do
+    page
+    |> latest_kinds()
+    |> Enum.reject(&(BoosterGuide.type(&1.product) == :booster))
+    |> Enum.map(&product_row(&1, region))
+  end
+
+  defp product_row(product, region) do
+    {shop, price} = cheaper_offer(product)
+
+    %{
+      kind: product.product.kind,
+      name: product.product.name,
+      path: product_path(region, product.product),
+      price: price,
+      shop: shop,
+      basis: basis(shop, region.market),
+      boosters: Map.get(product, :boosters),
+      photo: photo(product.product)
+    }
+  end
+
+  # A product row shows the offer a buyer can act on cheapest: the home shop's
+  # item price, or the shop abroad's price with its delivery when that is
+  # lower. The row names its basis either way, so a delivered price and an item
+  # price are never read as the same figure. The set rows keep the home-first
+  # choice (`priced_offer/1`) so the chart's two groups stay apart.
+  defp cheaper_offer(%{domestic: %{price: domestic}, abroad: %{price: abroad}} = product) do
+    if Decimal.compare(abroad, domestic) == :lt do
+      priced_offer(%{product | domestic: nil})
+    else
+      priced_offer(product)
+    end
+  end
+
+  defp cheaper_offer(product), do: priced_offer(product)
+
+  # A row's price is the offer on the basis its line names: the market's own
+  # shop at its item price, delivery not counted, or a shop abroad with its
+  # delivery to the market included. `verdict.cheapest` alone can be either
+  # shop, so a row that took it would label an abroad item price as delivered.
+  defp priced_offer(%{domestic: %{shop: shop, price: price}}), do: {shop, price}
+  defp priced_offer(%{abroad: %{shop: shop, price: price}}), do: {shop, price}
+
+  defp priced_offer(%{verdict: %{cheapest: %{shop: shop, price: price}}}),
+    do: {shop, price}
+
+  # The page's cheapest booster of the set: the same test as the lead and
+  # chips, on the basis the bar names. A bar's counter may then name the shops
+  # on the bar's own basis, so the count is split by basis beside the total.
+  defp set_row(region, summary) do
+    {shop, price} = priced_offer(summary)
+    priced = summary.verdict.shop_prices
+    domestic? = &Market.domestic?(&1.shop, region.market)
+
+    %{
+      name: summary.product.name,
+      path: product_path(region, summary.product),
+      price: price,
+      shop: shop,
+      basis: basis(shop, region.market),
+      shops: length(priced),
+      stocked_domestic: Enum.count(priced, domestic?),
+      stocked_abroad: Enum.count(priced, &(not domestic?.(&1)))
+    }
+  end
+
+  # A decorative shelf - the value page's examples, the buying-abroad products -
+  # needs two items to read as a comparison: with one it would only repeat the
+  # card or product the lead already names. The where-to-buy tiles are not a
+  # shelf: each one is the page's way through to its product, even alone.
+  # A row list shorter than two is not worth a row of tiles, whatever it
+  # holds; the contract keeps each caller's element type.
+  @spec shelf([element]) :: [element] when element: var
+  defp shelf([_, _ | _] = rows), do: rows
+  defp shelf(_rows), do: []
+
+  # The page's cheapest offer as one row: the summary it prices, its product,
+  # the basis price, its shop and the product's page.
+  defp cheapest_offer(nil, _region), do: nil
+
+  defp cheapest_offer(%{product: product, price: price, shop: shop}, region) do
+    %{
+      set: product.set_name,
+      product: product.name,
+      price: price,
+      shop: shop,
+      basis: basis(shop, region.market),
+      path: product_path(region, product)
+    }
+  end
+
+  # The slug decision for the shown cards, in one catalogue query for the
+  # whole ranking rather than one per tile (Guide.path/4 takes the set).
+  defp card_collisions(cards) do
+    ids =
+      cards
+      |> Enum.map(& &1.set.cardmarket_expansion_id)
+      |> Enum.reject(&is_nil/1)
+      |> Enum.uniq()
+
+    numbers = cards |> Enum.map(& &1.card.number) |> Enum.reject(&is_nil/1) |> Enum.uniq()
+
+    if ids == [], do: nil, else: Guide.collisions(ids, numbers)
+  end
+
+  defp card_row(row, region, collisions) do
+    %{
+      name: row.card.name,
+      set: row.set.name,
+      meta: [row.card.number, row.set.name],
+      price: row.price,
+      offer_price: row.offer_price,
+      shop_name: row.shop_name,
+      basis: row.shop && basis(row.shop, region.market),
+      delivery: delivery(row, region),
+      cardmarket: row.cardmarket,
+      image: Map.get(row, :image),
+      path:
+        Paths.localize(
+          region,
+          Guide.path(row.card, row.set.name, row.set.cardmarket_expansion_id, collisions)
+        )
+    }
+  end
+
+  # A band at the edge with no cards is an empty bar on a phone that reads as a
+  # defect; the bands inside the range stay, as the gap between two prices is
+  # what the chart shows. The counts, the median and the dearest card are the
+  # whole spread's.
+  defp trim_empty_bands(%{bins: bins} = spread) do
+    bins =
+      bins
+      |> Enum.drop_while(&(&1.count == 0))
+      |> Enum.reverse()
+      |> Enum.drop_while(&(&1.count == 0))
+      |> Enum.reverse()
+
+    %{spread | bins: bins}
+  end
+
+  # The three examples of `:rule` span the chart: cheap near the median, middle
+  # near the ninetieth percentile, dear from the top of the trend ranking, so no
+  # value page shows only its dearest cards. A dear card without an offer keeps
+  # its trend and the page's no-shop wording.
+  defp card_examples(value, region, :rule) do
+    cheap_and_middle =
+      value.spread_examples
+      |> Enum.take(2)
+      |> Enum.map(&spread_row(&1, region))
+
+    case Enum.uniq_by(cheap_and_middle ++ List.wrap(dear_example(region)), & &1.path) do
+      [_, _ | _] = rows -> rows
+      _too_few -> fallback_examples(value, region)
+    end
+  end
+
+  # The examples a page that does not ask for the rule reads: the typical cards
+  # the value read names for its market, or, where it names none and the market
+  # is priced abroad, the ranking's ranks after the first, else the spread's own
+  # cards. Pages outside the rule (`examples: :typical`, the default) keep them
+  # unchanged.
+  defp card_examples(%{basis: :abroad, examples: []} = value, region, :typical) do
+    case expensive_cards(region, limit: @example_cards + 1) do
+      %{basis: :abroad, cards: cards} ->
+        cards |> Enum.drop(1) |> Enum.take(@example_cards)
+
+      _no_ranking_offers ->
+        value
+        |> Map.get(:spread_examples, [])
+        |> Enum.take(@example_cards)
+        |> Enum.map(&spread_row(&1, region))
+    end
+  end
+
+  defp card_examples(%{examples: examples}, region, :typical) do
+    examples |> Enum.take(@example_cards) |> Enum.map(&example_row(&1, region))
+  end
+
+  # The dearest card the market's ranking shows with a shop offer; when none of
+  # the ranked cards has one, its top card with the trend alone, whose tile then
+  # says that no shop has it.
+  defp dear_example(region) do
+    %{cards: cards} = expensive_cards(region, limit: @dear_scan)
+    Enum.find(cards, & &1.offer_price) || List.first(cards)
+  end
+
+  # A market whose read leaves fewer than two of the rule's cards keeps the
+  # old fallbacks rather than an empty shelf: its own examples, else the
+  # ranking's ranks after the first.
+  defp fallback_examples(%{examples: [_ | _] = examples}, region) do
+    examples |> Enum.take(@example_cards) |> Enum.map(&example_row(&1, region))
+  end
+
+  defp fallback_examples(_value, region) do
+    %{cards: cards} = expensive_cards(region, limit: @example_cards + 1)
+    cards |> Enum.drop(1) |> Enum.take(@example_cards)
+  end
+
+  defp example_row(%{row: row}, region) do
+    %{
+      name: row.card.name,
+      set: row.card.expansion_name,
+      meta: [row.card.rarity, row.card.number, row.card.expansion_name],
+      price: row.card.cardmarket_trend,
+      offer_price: row.offer.price,
+      shop_name: Shops.name(row.offer.shop),
+      basis: basis(row.offer.shop, region.market),
+      # An offer the ranking priced at home has no delivery to name; one from
+      # the spread's read says its delivery is paid on the card's page.
+      delivery: Map.get(row, :delivery),
+      cardmarket: row.card.cardmarket_trend,
+      image: row.image_large || row.image,
+      path: Paths.localize(region, row.card.public_path)
+    }
+  end
+
+  # An example of a market the dearest-cards ranking cannot price: its one
+  # price is the shop offer the value read counts, as the chips and the bars
+  # print it, and the note names the shop it is from. The trend stays off the
+  # tile: it is not that price, and this market's trends sit far below its
+  # shop offers, so printing one beside the other would read as a cheaper card.
+  defp spread_row(%{row: row} = example, region) do
+    example
+    |> example_row(region)
+    |> Map.merge(%{
+      price: row.offer.price,
+      price_from: :offer,
+      offer_price: nil,
+      cardmarket: nil
+    })
+  end
+
+  defp shop_row(shop) do
+    %{
+      key: shop.key,
+      name: shop.name,
+      url: shop.url,
+      in_stock: shop.sealed.in_stock,
+      free_from: shop.free_shipping_from,
+      delivery_from: shop.shipping_from
+    }
+  end
+
+  defp abroad_row(shop) do
+    %{
+      key: shop.key,
+      name: shop.name,
+      url: shop.url,
+      delivery: shop.delivery.shipping_from
+    }
+  end
+
+  # The shops abroad whose delivery to the market is known, the cheapest
+  # first; one whose delivery is unknown is counted, not priced.
+  defp priced_abroad(abroad) do
+    abroad
+    |> Enum.filter(&(&1.delivery && &1.delivery.shipping_from))
+    |> Enum.sort_by(& &1.delivery.shipping_from, Decimal)
+  end
+
+  defp singles(shops), do: Enum.filter(shops, &(&1.singles.in_stock > 0))
+
+  defp min_price(shops, field) do
+    shops
+    |> Enum.map(field)
+    |> Enum.reject(&is_nil/1)
+    |> Enum.min(Decimal, fn -> nil end)
+  end
+
+  # A shop abroad's price carries its delivery only when a shop at home stocks
+  # the same card; otherwise it is the item price and the card's page prints
+  # the delivery beside it (`TcgCheap.Cards.Guide.compared_query/2`).
+  defp delivery(%{shop: nil}, _region), do: nil
+
+  defp delivery(%{shop: shop, home: home}, %TcgCheapWeb.Region{} = region) do
+    cond do
+      Market.domestic?(shop, region.market) -> nil
+      home == true -> :included
+      true -> :separate
+    end
+  end
+
+  defp delivery(_row, _region), do: nil
+
+  defp basis(nil, _market), do: nil
+
+  # The same predicate the pricing uses (`Market.domestic?/2`): a shop removed
+  # from the configuration keeps its Polish offers priced as domestic ones.
+  defp basis(shop, %Market{} = market) do
+    if Market.domestic?(shop, market), do: :domestic, else: :abroad
+  end
+
+  # A shelf lists every shop the page's count names; the layout folds the rows
+  # past the fifth, so a limit is only a caller's own cap.
+  defp take(rows, nil), do: rows
+  defp take(rows, limit), do: Enum.take(rows, limit)
+
+  defp product_path(region, product), do: Paths.page_path(region, {:product, product.slug})
+
+  defp photo(product) do
+    %{
+      image: product.stored_photo_small_url,
+      placeholder: product.photo_placeholder,
+      kind: product.kind
+    }
+  end
+end

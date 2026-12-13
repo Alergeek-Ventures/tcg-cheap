@@ -16,18 +16,30 @@ defmodule TcgCheap.Cards.Value do
   and no examples. Without the rates to put the prices in the market's
   currency there is no spread either: the guide says it does not know rather
   than chart another country's amounts.
+
+  A market the shops abroad price has no dearest-cards rows whose offers the
+  ranking can use, so its examples come from the spread's own read
+  (`spread_examples`): a cheap card near its median and a middle one near its
+  ninetieth percentile, each at the cheapest shop offer the spread counts, with
+  a mirrored picture of that same card. A value page's dearest example comes
+  from the market's trend ranking instead (`TcgCheapWeb.Article.Rows`).
   """
 
   import Ecto.Query
 
-  alias TcgCheap.Cards.{Bands, Card, Expensive, Guide, Price, Set}
-  alias TcgCheap.Repo
+  alias TcgCheap.Cards.{Bands, Card, Expensive, Guide, Image, Price, Set}
+  alias TcgCheap.{Repo, Storage}
 
   alias TcgCheap.Sealed.{Cache, Market, Shops}
 
   # "Co kupisz za złotówkę, a co za tysiąc?": a card for each price, in the
   # market's currency, scaled to its size by `scale/2`.
   @example_prices [1, 10, 100, 1000]
+
+  # How many of a spread price's nearest cards a tile may look at, deepest
+  # first: the offers are dense at the low bands and sparse above, so the
+  # nearest few always hold a mirrored picture.
+  @example_candidates 12
 
   @typedoc """
   A band's edge as the guide reads it: a whole amount of the market's currency
@@ -47,7 +59,7 @@ defmodule TcgCheap.Cards.Value do
           bins: [%{from: edge(), to: edge() | nil, count: non_neg_integer()}]
         }
 
-  @type example :: %{price: integer(), row: map()}
+  @type example :: %{price: integer() | Decimal.t(), row: map()}
 
   @type basis :: :shops | :abroad | :cardmarket
 
@@ -57,7 +69,11 @@ defmodule TcgCheap.Cards.Value do
           basis: basis(),
           scale: pos_integer() | nil,
           spread: spread() | nil,
-          examples: [example()]
+          examples: [example()],
+          # The spread's own cheap and middle cards, for the value pages'
+          # example rule (`Rows.card_value/2`); their dearest comes from the
+          # trend ranking.
+          spread_examples: [example()]
         }
 
   @doc "The guide's figures for Poland, as its page reads them."
@@ -75,9 +91,11 @@ defmodule TcgCheap.Cards.Value do
   `TcgCheap.Cards.Priciest` uses for that market, whose spread and examples
   are empty. The prices' spread is charted in ranges scaled to the currency
   (`scale/2`). A few typical cards stand for a few prices, from the market's
-  own shops, so `examples` is empty for `:abroad` and `:cardmarket`. Shared
-  by every reader for the cache's lifetime: the stock is a scan of every
-  current offer, and the read takes the time itself.
+  own shops, so `examples` is empty for `:abroad` and `:cardmarket`; every
+  market's value pages read their cheap and middle cards from the same read
+  instead (`spread_examples`). Shared by every reader for the cache's lifetime:
+  the stock is a scan of every current offer, and the read takes the time
+  itself.
   """
   @spec guide(Market.t()) :: guide()
   def guide(%Market{} = market) do
@@ -90,15 +108,20 @@ defmodule TcgCheap.Cards.Value do
 
     case scale(market, today) do
       nil ->
-        Map.merge(base, %{scale: nil, spread: nil, examples: []})
+        Map.merge(base, %{scale: nil, spread: nil, examples: [], spread_examples: []})
 
       scale ->
         stock = stock(market, today)
+        spread = spread(stock, today, market, scale)
 
         Map.merge(base, %{
           scale: scale,
-          spread: spread(stock, today, market, scale),
-          examples: examples(stock, Enum.map(@example_prices, &(&1 * scale)), market, now)
+          spread: spread,
+          examples: examples(stock, Enum.map(@example_prices, &(&1 * scale)), market, now),
+          # The cheap and middle examples of the one rule every value page
+          # reads: near the median and near the ninetieth percentile, from the
+          # same stock read as the spread.
+          spread_examples: spread_examples(stock, spread, market)
         })
     end
   end
@@ -250,6 +273,97 @@ defmodule TcgCheap.Cards.Value do
 
     {examples, _used} = Enum.flat_map_reduce(nearest, MapSet.new(), &pick(&1, &2, rows))
     examples
+  end
+
+  # Two cards of the spread's own read, one cheap near its median and one in
+  # the middle near its ninetieth percentile: a rule that spans the range for
+  # every market, own shops or shops abroad. Each is a card with a mirrored
+  # picture of its own and the cheapest offer of the same read, so a tile never
+  # shows another country's picture or a price the chart does not count.
+  defp spread_examples(_stock, nil, _market), do: []
+
+  defp spread_examples(stock, spread, market) do
+    targets = [spread.median, spread.ninetieth]
+
+    nearest =
+      Enum.map(targets, fn target ->
+        stock
+        |> Enum.sort_by(&distance(&1.price, target))
+        |> Enum.take(@example_candidates)
+      end)
+
+    shown = nearest |> List.flatten() |> picturing(market)
+
+    {examples, _used} =
+      Enum.flat_map_reduce(nearest, MapSet.new(), fn near, used ->
+        case example(near, shown, used) do
+          nil -> {[], used}
+          example -> {[example], MapSet.put(used, example.row.card.tcgdex_id)}
+        end
+      end)
+
+    examples
+  end
+
+  # The nearest of a price's candidates a tile can show: a mirrored picture
+  # and a shop offer of the same read, not already another price's example.
+  # The row keeps the shape of `TcgCheap.Cards.Expensive.cards/3`'s, so the
+  # layout draws both pages' cards alike.
+  defp example(near, shown, used) do
+    Enum.find_value(near, fn candidate ->
+      row = shown[candidate.tcgdex_id]
+
+      if row && row.image && row.offer && not MapSet.member?(used, row.card.tcgdex_id),
+        do: %{price: row.offer.price, row: row}
+    end)
+  end
+
+  # The candidates as their tiles need them, in one read: the card's public
+  # identity and its pictures (`Guide.enrich/3`) and the cheapest in-stock
+  # offer of the market's shops, whose price is bare because no shop of the
+  # market's own stocks the card.
+  defp picturing(candidates, market) do
+    ids = candidates |> Enum.map(& &1.tcgdex_id) |> Enum.uniq()
+
+    rows =
+      from(c in Card,
+        join: s in Set,
+        on: c.tcgdex_set_id == s.id,
+        left_join: p in Price,
+        on: p.cardmarket_id == c.cardmarket_id,
+        where: c.tcgdex_id in ^ids,
+        select: {c, s, p}
+      )
+      |> Repo.all()
+
+    sets = rows |> Enum.map(&elem(&1, 1)) |> Enum.uniq_by(& &1.id)
+    cards = rows |> Enum.map(fn {card, _set, price} -> %{card | cardmarket_price: price} end)
+    cards = Guide.enrich(cards, sets, market)
+    thumbnails = mirrored(cards, :thumbnail)
+    details = mirrored(cards, :detail)
+
+    Map.new(cards, fn card ->
+      hash =
+        card.image_sources
+        |> Enum.map(&Image.source_hash/1)
+        |> Enum.find(&Map.has_key?(thumbnails, &1))
+
+      {card.tcgdex_id,
+       %{
+         card: card,
+         offer: card.offer_price && %{price: card.offer_price, shop: card.offer_shop},
+         delivery: :separate,
+         image: hash && thumbnails[hash],
+         image_large: hash && details[hash]
+       }}
+    end)
+  end
+
+  defp mirrored(cards, variant) do
+    cards
+    |> Enum.flat_map(& &1.image_sources)
+    |> Enum.map(&Image.source_hash/1)
+    |> Storage.mirrored_image_urls(variant)
   end
 
   # A shop price within twice its Cardmarket price either way.

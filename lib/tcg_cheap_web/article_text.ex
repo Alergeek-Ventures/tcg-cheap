@@ -17,22 +17,25 @@ defmodule TcgCheapWeb.ArticleText do
           | {:link, String.t(), String.t()}
 
   @doc """
-  The form a count takes, from the language's plural forms in Gettext order:
-  one, few (2–4), many for Polish, Czech and Croatian; one, other elsewhere.
-  Slovenian has four forms and its list starts with the class for 0 and 5+,
-  then one, two, and three–four:
-  `["trgovin", "trgovino", "trgovini", "trgovine"]`.
+  The form a count takes, indexed by the page language's Gettext plural
+  rule (`Gettext.Plural.plural/2`), never by a fixed singular-first order.
+  Polish, Czech and Croatian use one (0), few for 2–4 (1) and many (2);
+  Portuguese, Dutch, Swedish and English use one (0) and other (1).
+
+  Slovenian has four forms: other (0, also 5 and more), one (1), two (2) and
+  three–four (3), so its list starts with the plural:
+  `["trgovin", "trgovina", "trgovini", "trgovine"]` gives "trgovina" for 1,
+  "trgovini" for 2, "trgovine" for 3 and "trgovin" for 5.
 
   Hungarian is the exception the helper handles itself: a Hungarian number is
   followed by the singular noun ("3 bolt", not "3 boltok"), so it returns the
-  first form for every count. Give it the singular form first; a second form
-  is ignored.
+  first form for every count and a second form is ignored.
 
   The forms are the wording around the number, not the number itself:
-  `ArticleText.plural(3, ["obchod", "obchody", "obchodů"])` is
-  `"obchody"`, so the sentence supplies the count ("3 obchody").
-  Gettext's plural rule for the page's language picks the form; a language
-  with fewer forms than the list ignores the rest.
+  `ArticleText.plural(3, ["obchod", "obchody", "obchodů"])` is "obchody", so
+  the sentence supplies the count ("3 obchody"). A list must carry every form
+  the language uses; a shorter list falls back to its last form, which hides a
+  writing bug rather than applying a plural rule.
   """
   @spec plural(integer(), [String.t()]) :: String.t()
   def plural(count, forms) when is_integer(count) and count >= 0 and forms != [] do

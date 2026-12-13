@@ -26,6 +26,7 @@ defmodule TcgCheapWeb.Article do
 
   alias TcgCheap.ModuleDir
   alias TcgCheap.Sealed.Cache
+  alias TcgCheapWeb.Article.Layouts
   alias TcgCheapWeb.{LanguageNames, Paths, Region, SEO}
 
   @typedoc """
@@ -35,9 +36,33 @@ defmodule TcgCheapWeb.Article do
     * `:h2` - a section heading;
     * `:p` - a paragraph;
     * `:list` - bullet points;
-    * `:table` - a header row and the rows under it;
+    * `:table` - a header row and the rows under it; `:figures` marks a
+      ranking whose phone layout puts the record on one line and its two
+      figures side by side under it;
     * `:note` - a smaller aside, such as the method;
-    * `:sources` - the `{label, url}` pages a claim came from.
+    * `:caption` - a chart's own caption, ruled off from the block above;
+    * `:sources` - the `{label, url}` pages a claim came from;
+    * `:chips` - the row of big figures at the top of the Polish guides
+      (`chip()`);
+    * `:products` - packaging-photo tiles of products (`product_tile()`);
+    * `:cards` - card-photo tiles of single cards (`card_tile()`);
+    * `:bars` - one bar per row, the longest at full width (`bar()`);
+    * `:shops` - the shops with what they have and their delivery
+      (`shop_row()`);
+    * `:kind` - one product kind: its photo beside a short text
+      (`kind()`);
+    * `:diagram` - a drawn schematic with numbered callouts and a legend
+      (`diagram()`);
+    * `:timeline` - paths through dated steps, side by side on a wide
+      screen (`timeline()`);
+    * `:compare` - two options compared in one column each, stacking on a
+      phone (`compare()`);
+    * `:steps` - numbered steps in a row, stacking on a phone (`step()`).
+
+  Every block is plain data the article's `data/2` built under the region's
+  language: no function receives the page, reads the database or knows the
+  region beyond the links and formatted figures already in its maps. An empty
+  list renders nothing, so an article may name a block the market cannot fill.
   """
   @type block ::
           {:lead, String.t()}
@@ -45,8 +70,155 @@ defmodule TcgCheapWeb.Article do
           | {:p, String.t()}
           | {:list, [String.t()]}
           | {:table, [String.t()], [[String.t()]]}
+          | {:table, [String.t()], [[String.t()]], :figures}
           | {:note, String.t()}
+          | {:caption, String.t()}
           | {:sources, [{String.t(), String.t()}]}
+          | {:chips, [chip()]}
+          | {:products, [product_tile()]}
+          | {:cards, [card_tile()]}
+          | {:bars, [bar()]}
+          | {:shops, [shop_row()]}
+          | {:shops, [shop_row()], %{more: String.t() | nil}}
+          | {:kind, kind()}
+          | {:diagram, diagram()}
+          | {:timeline, timeline()}
+          | {:compare, compare()}
+          | {:steps, [step()]}
+
+  @typedoc """
+  One figure of `:chips`, the Polish guides' answer row: a small label above
+  a big value, then a caption. Inline markup is allowed in the label and the
+  caption, so a link or a bold word reads as it does in prose.
+  """
+  @type chip :: %{
+          label: String.t(),
+          value: String.t(),
+          caption: String.t() | nil,
+          detail: String.t() | nil
+        }
+
+  @typedoc """
+  A drawn schematic, never a photograph: `kind` picks the drawing (`:slab`,
+  a graded card in its case, or `:card_checkpoints`, the points a buyer
+  checks on a card), `title` and `description` are the drawing's text
+  alternative for a screen reader, and `callouts` are the legend's numbered
+  lines in the drawing's order. The drawing itself carries only the numbers,
+  never a card's artwork or a grading company's logo.
+  """
+  @type diagram :: %{
+          optional(:marks) => [{number(), number(), number(), number()}],
+          optional(:stamp) => boolean(),
+          kind: :slab | :card_checkpoints,
+          title: String.t(),
+          description: String.t(),
+          callouts: [String.t()]
+        }
+
+  @typedoc """
+  Paths through dated steps, such as the two Cardmarket protection timelines:
+  each path's label and its steps, each a `when` at the dot and one line of
+  what happens then. The paths read side by side on a wide screen and one
+  under the other on a phone.
+  """
+  @type timeline :: %{
+          title: String.t(),
+          paths: [%{label: String.t(), steps: [%{when: String.t(), text: String.t()}]}]
+        }
+
+  @typedoc """
+  Two options compared in one column each: `columns` names the options, and
+  every row starts with the aspect it compares, then one cell per option. The
+  table stacks on a phone, each cell under its option's name.
+  """
+  @type compare :: %{columns: [String.t()], rows: [[String.t()]]}
+
+  @typedoc """
+  One step of `:steps`: its name and one line of what happens in it. The
+  steps stand in a row on a wide screen and stack on a phone.
+  """
+  @type step :: %{title: String.t(), text: String.t()}
+
+  @typedoc """
+  One product of `:products`: the packaging photo (or the site's placeholder
+  when `image` is nil), the name, the price and the line under it, which says
+  the price's basis and the shop. `path` is the product page, already
+  localized; `kind` picks the placeholder's shape.
+  """
+  @type product_tile :: %{
+          name: String.t(),
+          price: String.t(),
+          note: String.t() | nil,
+          path: String.t() | nil,
+          image: String.t() | nil,
+          placeholder: String.t() | nil,
+          kind: atom() | nil
+        }
+
+  @typedoc """
+  One card of `:cards`: its picture, name and price, the line under it
+  (`meta`: set and number), the shop the price is from (`note`) and, where one
+  is known, the Cardmarket trend (`market`) beside the logo that marks it. A
+  card without a picture keeps the placeholder of the card lists.
+  """
+  @type card_tile :: %{
+          name: String.t(),
+          price: String.t(),
+          meta: String.t() | nil,
+          note: String.t() | nil,
+          market: String.t() | nil,
+          path: String.t() | nil,
+          image: String.t() | nil
+        }
+
+  @typedoc """
+  One row of `:bars`: a linked or plain `label`, the `value` at the bar's
+  end, an optional `note` under the label, and `share` from 0 to 1, the
+  longest row's being 1. A missing `share` draws the shortest bar; a nil
+  `value` draws no bar and prints no figure, so an empty band keeps only its
+  label on the axis.
+  """
+  @type bar :: %{
+          label: String.t(),
+          value: String.t() | nil,
+          share: number() | nil,
+          note: String.t() | nil,
+          path: String.t() | nil
+        }
+
+  @typedoc """
+  One shop of `:shops`: its `key` (the logo file, hidden when there is
+  none), name, `url`, the one line under the name (`note`: what it has in
+  stock and its delivery) and the delivery figure in the price column, if any.
+  `delivery_known?` is false for a row whose delivery is the region's word for
+  a rate the shop does not publish, so the figure is styled as missing; a row
+  without a delivery column omits it.
+  """
+  @type shop_row :: %{
+          required(:key) => String.t(),
+          required(:name) => String.t(),
+          required(:url) => String.t(),
+          required(:note) => String.t() | nil,
+          required(:delivery) => String.t() | nil,
+          optional(:delivery_known?) => boolean()
+        }
+
+  @typedoc """
+  One product kind of `:kind`: its name, the photo (or the placeholder), one
+  or more short paragraphs beside it, each rendered as inline text, and the
+  price with the product it prices (`product`, linked through `path`):
+  `price` and `path` are nil when the market has none in stock.
+  """
+  @type kind :: %{
+          name: String.t(),
+          text: [String.t()],
+          image: String.t() | nil,
+          placeholder: String.t() | nil,
+          kind: atom() | nil,
+          price: String.t() | nil,
+          product: String.t() | nil,
+          path: String.t() | nil
+        }
 
   @typedoc """
   An article read for one region: its title, answer, data and blocks, and the
@@ -113,6 +285,35 @@ defmodule TcgCheapWeb.Article do
   @callback cover(map()) :: map() | nil
 
   @optional_callbacks cover: 1
+
+  @doc """
+  The drawing of the home page's cover for one article: its own `cover/1` when
+  it has one, else the picture the article's layout draws from its own first
+  visual (`TcgCheapWeb.Article.Layouts.cover/2`), or `nil` for the plain cover.
+
+  An article converted onto a layout therefore needs no cover of its own.
+  """
+  @spec cover(module(), map()) :: map() | nil
+  def cover(module, data) do
+    if function_exported?(module, :cover, 1) do
+      module.cover(data)
+    else
+      Layouts.cover(module.topic(), data)
+    end
+  end
+
+  @doc """
+  Whether the article draws a cover at all, so the home page reads its data only
+  for the articles that can.
+
+  A loaded module is taken as loaded: the home page loads every article it
+  lists before it asks.
+  """
+  @spec draws_cover?(module()) :: boolean()
+  def draws_cover?(module) do
+    function_exported?(module, :cover, 1) or
+      Layouts.coverable?(module.topic())
+  end
 
   @doc "Makes a module an article of the guide."
   defmacro __using__(_opts) do
@@ -193,6 +394,20 @@ defmodule TcgCheapWeb.Article do
   @spec topics() :: [atom()]
   def topics, do: Enum.uniq(@built_in ++ Enum.map(all(), & &1.topic()))
 
+  @doc """
+  The topics the region's home page and footer link: every topic it has a page
+  on, except the region's own articles where it keeps them out of its menus
+  (`:articles_listed` in its definition, which defaults to `true`). Such an
+  article keeps its page and its language notice; the home page, the footer and
+  the sitemap leave it out.
+  """
+  @spec listed_topics(Region.t()) :: [atom()]
+  def listed_topics(%Region{} = region) do
+    for topic <- topics(),
+        region.articles_listed or Map.has_key?(region.pages, topic),
+        do: topic
+  end
+
   @doc "The region's articles."
   @spec modules(Region.t()) :: [module()]
   def modules(%Region{} = region) do
@@ -203,6 +418,18 @@ defmodule TcgCheapWeb.Article do
   @doc "The slugs of the region's articles, as the page links and analytics name them."
   @spec slugs(Region.t()) :: [String.t()]
   def slugs(%Region{} = region), do: Enum.map(modules(region), & &1.slug())
+
+  @doc """
+  The article slugs the root layout's `data-slugs` gives analytics: every slug
+  of a region that lists its articles, none in a region that keeps them out of
+  its menus (`listed_topics/1`). Such a region's pages therefore carry exactly
+  the slugs they carried before the article existed. The article page itself
+  names the current slug on its own `<main>`, which a live navigation swaps,
+  while the root layout's attributes are written only on a full load.
+  """
+  @spec page_slugs(Region.t()) :: [String.t()]
+  def page_slugs(%Region{articles_listed: true} = region), do: slugs(region)
+  def page_slugs(%Region{}), do: []
 
   @doc "The region's article on a topic, if it has one."
   @spec for_topic(Region.t(), atom()) :: module() | nil
@@ -398,9 +625,15 @@ defmodule TcgCheapWeb.Article do
 
   @doc """
   An article's search metadata: canonical, `hreflang` alternates to the same
-  topic in other regions, the region's home card, and Article JSON-LD whose
-  `inLanguage` is the region's language, followed by the breadcrumbs. Call it
-  under the region's language.
+  topic in other regions that index it, the region's home card, and Article
+  JSON-LD whose `inLanguage` is the region's language, followed by the
+  breadcrumbs. Call it under the region's language.
+
+  A region that keeps its articles out of its menus
+  (`:articles_listed` in its definition) also keeps this page out of search:
+  it answers `noindex, follow`, its alternates name only the regions that
+  index the topic, and its sitemap leaves it out. A region's own pages (the
+  three Poland already had) stay indexed.
   """
   @spec seo(module(), Region.t(), map()) :: SEO.t()
   def seo(module, %Region{} = region, data) do
@@ -408,7 +641,12 @@ defmodule TcgCheapWeb.Article do
     canonical = Paths.url(path(region, module.topic()))
 
     SEO.compose(title, module.description(data), canonical,
-      alternates: SEO.alternates(module.topic()),
+      robots: if(indexed?(region, module.topic()), do: "index, follow", else: "noindex, follow"),
+      alternates:
+        SEO.alternates(
+          module.topic(),
+          Enum.filter(Region.all(), &indexed?(&1, module.topic()))
+        ),
       social_image: SEO.home_image(),
       social_image_alt: SEO.home_image_alt(),
       structured_data:
@@ -417,5 +655,11 @@ defmodule TcgCheapWeb.Article do
           SEO.breadcrumbs([SEO.all_products_crumb(), {title, canonical}])
         ])
     )
+  end
+
+  # Whether the region's page on the topic is indexed: its own pages always
+  # are, and so is an article in a region that lists its articles.
+  defp indexed?(%Region{} = region, topic) do
+    region.articles_listed or Map.has_key?(region.pages, topic)
   end
 end

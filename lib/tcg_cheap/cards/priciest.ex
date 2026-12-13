@@ -18,12 +18,20 @@ defmodule TcgCheap.Cards.Priciest do
 
   import Ecto.Query
 
-  alias TcgCheap.Cards.{Card, Expensive, Guide, Price, Set}
+  alias TcgCheap.Cards.{Card, Expensive, Guide, Image, Price, Set}
   alias TcgCheap.Repo
   alias TcgCheap.Sealed.{Cache, Expansions, Market, Shops}
+  alias TcgCheap.Storage
 
   @limit 25
   @max_limit 100
+
+  # The oldest card a page about old cards can show: the Sword & Shield era
+  # starts on 15 November 2019, and the scan reads that far back until it finds
+  # one of those cards with a picture.
+  @old_before ~D[2019-11-15]
+  @old_scan 900
+  @old_chunk 100
 
   @type row :: %{
           card: map(),
@@ -31,6 +39,7 @@ defmodule TcgCheap.Cards.Priciest do
           shop: String.t() | nil,
           shop_name: String.t() | nil,
           offer_url: String.t() | nil,
+          home: boolean() | nil,
           price: Decimal.t() | nil,
           domestic_price: Decimal.t() | nil,
           abroad_price: Decimal.t() | nil,
@@ -52,6 +61,16 @@ defmodule TcgCheap.Cards.Priciest do
           shop_count: non_neg_integer(),
           cards: [row()]
         }
+
+  @doc """
+  The oldest card the catalogue both prices and pictures from before the Sword &
+  Shield era, with its Cardmarket trend in the market's currency: a page about
+  old cards shows what an old card is. `nil` when no such card has a picture.
+  """
+  @spec oldest_card(Market.t()) :: row() | nil
+  def oldest_card(%Market{} = market) do
+    Cache.fetch({:oldest_card, market.code}, fn -> read_oldest(market) end)
+  end
 
   @doc """
   The `limit` most expensive cards the market can buy today (at most
@@ -83,6 +102,179 @@ defmodule TcgCheap.Cards.Priciest do
           |> Expansions.names()
 
         Enum.map(cards, &canonical_set(&1, names))
+    end)
+  end
+
+  @doc """
+  The `limit` dearest cards by Cardmarket's trend in the market's currency,
+  without delivery, each with the cheapest in-stock offer of its first
+  printing in the market's shops as the figure beside it. A market whose
+  shops have no offer today keeps the trends and no offer; `basis` says
+  whose the offers are (see `market/2`), and is `:cardmarket` when there is
+  none. The trend is the card's one price (`PRODUCT.md`), so a list of cards
+  ranks and headlines by it and never calls a shop's asking price the price
+  of a card.
+  """
+  @spec trend_market(Market.t(), keyword()) :: result()
+  def trend_market(%Market{} = market, opts \\ []) do
+    limit = opts |> Keyword.get(:limit, @limit) |> max(1) |> min(@max_limit)
+    Cache.fetch({:trend_priciest_cards, market.code, limit}, fn -> read_trend(market, limit) end)
+  end
+
+  defp read_trend(market, limit) do
+    today = DateTime.to_date(DateTime.utc_now())
+
+    base = %{
+      market: market.code,
+      currency: market.currency,
+      on: today,
+      priced_on: priced_on()
+    }
+
+    # A card is its name here: the printings of one card would fill a shelf
+    # with the same card, and the dearest printing is the one that ranks.
+    cards =
+      market
+      |> Expensive.trend_ranking(today, min(limit * 4, @max_limit))
+      |> Enum.uniq_by(& &1.card.name)
+      |> Enum.take(limit)
+      |> with_expansion_names()
+
+    offers = market |> offers_for(Enum.map(cards, & &1.card.id)) |> Enum.group_by(& &1.card.id)
+
+    Map.merge(base, %{
+      basis: offers_basis(offers),
+      shop_count: Guide.shop_count(market),
+      cards:
+        Enum.map(cards, &trend_row(&1, Map.get(offers, &1.card.id, []), market))
+        |> with_pictures()
+    })
+  end
+
+  defp read_oldest(market) do
+    today = DateTime.to_date(DateTime.utc_now())
+
+    case Market.cardmarket_rate(market, today) do
+      nil ->
+        nil
+
+      rate ->
+        market
+        |> old_rows(rate)
+        |> Enum.chunk_every(@old_chunk)
+        |> Enum.find_value(fn chunk -> chunk |> with_pictures() |> Enum.find(& &1.image) end)
+    end
+  end
+
+  # The catalogue's cards from before the Sword & Shield era, the oldest set
+  # first, each at its trend in the market's currency. Its own pictures decide
+  # which of them a page can show, so the scan stops at the first one.
+  defp old_rows(market, rate) do
+    from(c in Card,
+      join: s in Set,
+      on: c.tcgdex_set_id == s.id,
+      join: p in Price,
+      on: p.cardmarket_id == c.cardmarket_id,
+      where: s.language == "en" and not is_nil(s.cardmarket_expansion_id),
+      where: not is_nil(s.released_on) and s.released_on < ^@old_before,
+      where: not is_nil(p.trend),
+      order_by: [asc: s.released_on, asc: c.id],
+      limit: ^@old_scan,
+      select: %{card: c, set: s, trend: p.trend}
+    )
+    |> Repo.all()
+    |> Enum.map(fn row ->
+      trend_only_row(row.card, row.set, Market.in_market(row.trend, rate, market))
+    end)
+  end
+
+  defp with_expansion_names(cards) do
+    names =
+      cards
+      |> Enum.flat_map(fn
+        %{set: %{cardmarket_expansion_id: id}} when is_integer(id) -> [id]
+        _ -> []
+      end)
+      |> Enum.uniq()
+      |> Expansions.names()
+
+    Enum.map(cards, &canonical_set(&1, names))
+  end
+
+  # Whose the offers beside the trends are: the market's own shops when one of
+  # them stocks a ranked card, else the shops abroad that sell there.
+  defp offers_basis(offers) do
+    offers
+    |> Enum.flat_map(&elem(&1, 1))
+    |> Enum.map(& &1.home)
+    |> case do
+      [] -> :cardmarket
+      homes -> if(true in homes, do: :shops, else: :abroad)
+    end
+  end
+
+  defp trend_row(%{card: card, set: set, price: trend}, offers, market) do
+    {variant, offer} = winning_offer(offers)
+    same_variant = same_variant(offers, variant)
+
+    Map.merge(
+      %{
+        card: card,
+        set: set,
+        price: trend,
+        cardmarket: trend,
+        shops: offers |> Enum.uniq_by(& &1.shop) |> length()
+      },
+      offer_fields(offer, variant, market, same_variant)
+    )
+  end
+
+  defp same_variant(_offers, nil), do: []
+  defp same_variant(offers, variant), do: Enum.filter(offers, &(&1.variant == variant))
+
+  # A ranked card with no offer in stock carries the trend alone: every offer
+  # field stays absent, so no shop is named beside a price nobody asks.
+  defp offer_fields(nil, variant, _market, _same_variant) do
+    %{
+      shop: nil,
+      shop_name: nil,
+      offer_url: nil,
+      home: nil,
+      offer_price: nil,
+      domestic_price: nil,
+      abroad_price: nil,
+      language: "en",
+      condition: nil,
+      variant: variant
+    }
+  end
+
+  defp offer_fields(offer, variant, market, same_variant) do
+    domestic = cheapest_at(same_variant, market, :domestic)
+    abroad = cheapest_at(same_variant, market, :abroad)
+
+    %{
+      shop: offer.shop,
+      shop_name: Shops.name(offer.shop),
+      offer_url: offer.url,
+      home: offer.home,
+      offer_price: offer.price,
+      domestic_price: domestic && domestic.price,
+      abroad_price: abroad && abroad.price,
+      language: offer.language || "en",
+      condition: offer.condition,
+      variant: offer.variant || variant
+    }
+  end
+
+  # The cheapest offer of the first printing in stock, normal then reverse
+  # then special, as a card page prices it.
+  defp winning_offer(offers) do
+    Enum.find_value([:normal, :reverse, :special], {nil, nil}, fn variant ->
+      case winning_offer(offers, variant) do
+        nil -> nil
+        offer -> {variant, offer}
+      end
     end)
   end
 
@@ -120,13 +312,13 @@ defmodule TcgCheap.Cards.Priciest do
       Map.merge(base, %{
         basis: shop_basis(market),
         shop_count: Guide.shop_count(market),
-        cards: shop_cards
+        cards: with_pictures(shop_cards)
       })
     else
       Map.merge(base, %{
         basis: :cardmarket,
         shop_count: 0,
-        cards: trend_rows(market, today)
+        cards: market |> trend_rows(today) |> with_pictures()
       })
     end
   end
@@ -165,6 +357,7 @@ defmodule TcgCheap.Cards.Priciest do
               shop: offer.shop,
               shop_name: Shops.name(offer.shop),
               offer_url: offer.url,
+              home: offer.home,
               price: winner.price,
               domestic_price: domestic && domestic.price,
               abroad_price: abroad && abroad.price,
@@ -227,6 +420,7 @@ defmodule TcgCheap.Cards.Priciest do
         price: o.price,
         shop: o.shop,
         url: o.url,
+        home: o.home,
         language: o.language,
         condition: o.condition,
         variant: o.variant,
@@ -265,23 +459,50 @@ defmodule TcgCheap.Cards.Priciest do
   defp trend_rows(market, today) do
     market
     |> Expensive.trend_ranking(today, @max_limit)
-    |> Enum.map(fn row ->
-      %{
-        card: row.card,
-        set: row.set,
-        shop: nil,
-        shop_name: nil,
-        offer_url: nil,
-        price: row.price,
-        domestic_price: nil,
-        abroad_price: nil,
-        cardmarket: row.price,
-        language: "en",
-        condition: nil,
-        variant: nil,
-        shops: 0
-      }
+    |> Enum.map(fn row -> trend_only_row(row.card, row.set, row.price) end)
+  end
+
+  # Each card's mirrored picture, so a caller can draw the card itself: the
+  # ranking's rows already carry the card and its set, and only the picture is
+  # missing. The full enrich path is for readers that also show prices and
+  # links; here the card is already priced by its winning offer.
+  defp with_pictures(cards) do
+    sources =
+      Map.new(cards, fn row ->
+        {row.card.id,
+         row.set |> Image.single_sources(row.card.number) |> Enum.map(&Image.source_hash/1)}
+      end)
+
+    urls =
+      cards
+      |> Enum.flat_map(&Map.fetch!(sources, &1.card.id))
+      |> Storage.mirrored_image_urls(:thumbnail)
+
+    Enum.map(cards, fn row ->
+      hash = sources |> Map.fetch!(row.card.id) |> Enum.find(&Map.has_key?(urls, &1))
+      Map.put(row, :image, hash && Map.fetch!(urls, hash))
     end)
+  end
+
+  # A row the market has no shop offer for: Cardmarket's trend alone, in the
+  # market's currency.
+  defp trend_only_row(card, set, price) do
+    %{
+      card: card,
+      set: set,
+      shop: nil,
+      shop_name: nil,
+      offer_url: nil,
+      home: nil,
+      price: price,
+      domestic_price: nil,
+      abroad_price: nil,
+      cardmarket: price,
+      language: "en",
+      condition: nil,
+      variant: nil,
+      shops: 0
+    }
   end
 
   defp priced_on do
