@@ -1,10 +1,14 @@
 defmodule TcgCheapWeb.Articles.Poland.BuyingSafely do
   @moduledoc """
   Poland's "Bezpieczne kupowanie kart Pokémon": three checks before a payment,
-  the protection Allegro and OLX publish, the withdrawal right a buyer has from
-  a shop rather than from a private person, and where the guide's own limits
-  are. Counterfeits and parcels from outside the EU are one sentence each,
-  with a link to the article that covers them.
+  the filming of a parcel's opening with the packaging kept, the protection
+  Allegro and OLX publish, the withdrawal right a buyer has from a shop rather
+  than from a private person, and where the guide's own limits are.
+  Counterfeits and parcels from outside the EU are one sentence each, with a
+  link to the article that covers them.
+
+  The filming is the guide's own advice, not a platform's rule: it says so
+  where it gives it, and no source is claimed for it.
 
   The page reads no market data: a shop's stock and its delivery floors answer
   the buying guide's question, not this one. The platform rules, Cardmarket's
@@ -51,19 +55,22 @@ defmodule TcgCheapWeb.Articles.Poland.BuyingSafely do
       {:lead, lead()},
       {:chips, chips()},
       {:h2, "Trzy sprawdzenia przed zapłatą"},
-      {:steps, steps()},
-      {:h2, "Allegro i OLX"},
-      {:compare, platforms()},
-      {:p, "Rekompensatę Allegro przyznaje po analizie sprawy i nie zawsze w pełnej kwocie."},
-      {:h2, "Sklep i osoba prywatna"},
-      {:compare, sellers()},
-      {:p, guide_text()},
-      {:p, fakes_warning(data.fakes_path)},
-      {:p, parcel_warning(data.abroad_path)},
-      {:note, facts_note(data.facts_checked_on)},
-      {:h2, "Źródła"},
-      {:sources, sources()}
-    ]
+      {:steps, steps()}
+    ] ++
+      filming_section() ++
+      [
+        {:h2, "Allegro i OLX"},
+        {:compare, platforms()},
+        {:p, "Rekompensatę Allegro przyznaje po analizie sprawy i nie zawsze w pełnej kwocie."},
+        {:h2, "Sklep i osoba prywatna"},
+        {:compare, sellers()},
+        {:p, guide_text()},
+        {:p, fakes_warning(data.fakes_path)},
+        {:p, parcel_warning(data.abroad_path)},
+        {:note, facts_note(data.facts_checked_on)},
+        {:h2, "Źródła"},
+        {:sources, sources()}
+      ]
   end
 
   defp lead do
@@ -108,6 +115,59 @@ defmodule TcgCheapWeb.Articles.Poland.BuyingSafely do
           "Zapisz zdjęcia z oferty, sfotografuj paczkę i sprawdź, jaki termin zwrotu obowiązuje."
       }
     ]
+  end
+
+  # The page's own advice, said as such: a recording of the parcel and what is
+  # inside helps a complaint over a card that arrives damaged or unlike the
+  # listing. No platform requires the recording, so no source is claimed for
+  # it; the two drawings name what the recording has to show.
+  defp filming_section do
+    [
+      {:h2, "Sfilmuj otwarcie paczki"},
+      {:p,
+       "Zanim otworzysz przesyłkę, włącz nagrywanie i nie przerywaj go: pokaż paczkę " <>
+         "ze wszystkich stron, etykietę, otwieranie i zafoliowane produkty w środku, " <>
+         "zanim je otworzysz. To nasza rada, nie reguła platformy."},
+      {:diagram, parcel_diagram()},
+      {:diagram, sealed_products_diagram()},
+      {:p,
+       "Nagranie wyślij sprzedawcy w wiadomości, dołącz do zgłoszenia szkody u " <>
+         "przewoźnika i do sporu na Allegro albo OLX. Zachowaj pudełko, wypełniacz i " <>
+         "etykietę do końca sprawy: bez opakowania trudniej pokazać, że paczka była " <>
+         "zabezpieczona. Nagranie nie rozstrzyga sporu samo, ale pomaga pokazać, że " <>
+         "uszkodzenie było od początku. Nagranie, zdjęcia z oferty i potwierdzenie " <>
+         "zamówienia trzymaj razem."}
+    ]
+  end
+
+  defp parcel_diagram do
+    %{
+      kind: :parcel,
+      title: "Co ma być widać na nagraniu: paczka",
+      description:
+        "Paczka z taśmą i etykietą: boki, etykieta i taśma, które nagranie ma pokazać " <>
+          "przed otwarciem.",
+      callouts: [
+        "Wszystkie boki: obejmij kamerą każdy bok, zanim otworzysz paczkę.",
+        "Etykieta: zostaje na paczce i pokazuje, od kogo przyszła.",
+        "Taśma: nagraj ją przed przecięciem."
+      ]
+    }
+  end
+
+  defp sealed_products_diagram do
+    %{
+      kind: :sealed,
+      title: "Co ma być widać na nagraniu: produkty w środku",
+      description:
+        "Pudełko i zafoliowany booster: produkty w środku, które nagranie ma pokazać " <>
+          "przed rozpakowaniem.",
+      callouts: [
+        "Pudełko: pokaż je w całości, zanim je otworzysz.",
+        "Etykieta produktu: pokaż nazwę i numer.",
+        "Zafoliowany produkt: pokaż folię i zamknięcie, zanim ją rozerwiesz."
+      ]
+    }
   end
 
   # The two marketplaces' own rules: what each offers, the conditions it sets
