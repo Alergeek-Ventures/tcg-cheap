@@ -20,6 +20,7 @@ defmodule TcgCheapWeb.PageMarkdown do
     ListingComponents,
     OfferComponents,
     Paths,
+    PriceChart,
     Region,
     RegionText,
     SEO,
@@ -820,7 +821,7 @@ defmodule TcgCheapWeb.PageMarkdown do
           ),
         else: section("Cardmarket", [cardmarket_trend(page), old_card_note(page)])
       ),
-      history_section(history),
+      history_section(history, Cards.Guide.primary(page).variant),
       section(
         gettext("Karta"),
         list([
@@ -838,33 +839,54 @@ defmodule TcgCheapWeb.PageMarkdown do
     ])
   end
 
-  # The card's stored Cardmarket trend, as plainly as the page states it.
-  defp history_section(%{points: []}),
-    do:
-      section(
-        gettext("Historia ceny Cardmarket"),
+  # The card's stored Cardmarket trend, in the words of its page (SingleLive):
+  # the section's subtitle, then the note counting the days until the chart has
+  # enough or, from that count, the sentence the page prints above the chart.
+  defp history_section(%{points: []}, variant) do
+    section(
+      gettext("Historia ceny Cardmarket"),
+      [
+        history_subtitle(variant),
         gettext("Nie mamy jeszcze zapisanej historii ceny tej karty.")
-      )
+      ]
+    )
+  end
 
-  defp history_section(%{points: [_one], first: first}),
-    do:
-      section(
-        gettext("Historia ceny Cardmarket"),
-        gettext("Historia ceny tej karty zaczyna się %{date}.", date: Format.date(first))
-      )
+  defp history_section(history, variant) do
+    section(
+      gettext("Historia ceny Cardmarket"),
+      [
+        history_subtitle(variant),
+        history_sentence(history)
+      ]
+    )
+  end
 
-  defp history_section(history) do
-    section(gettext("Historia ceny Cardmarket"), [
-      gettext("Trend na Cardmarket, bez dostawy: ceny z %{days} (od %{first} do %{last}).",
-        days: Format.days(length(history.points)),
+  defp history_sentence(%{points: points} = history) do
+    if length(points) < PriceChart.min_days() do
+      gettext(
+        "Mamy ceny z %{days} (od %{date}). Wykres pokażemy, gdy będzie ich co najmniej %{minimum}.",
+        days: Format.days(length(points)),
+        date: Format.date(history.first),
+        minimum: PriceChart.min_days()
+      )
+    else
+      gettext(
+        "Ceny z %{days} (od %{first} do %{last}): najniżej %{low}, najwyżej %{high}.",
+        days: Format.days(length(points)),
         first: Format.date(history.first),
-        last: Format.date(history.last)
-      ),
-      gettext("Najniżej %{low}, najwyżej %{high}.",
+        last: Format.date(history.last),
         low: Format.limit_price(history.low),
         high: Format.limit_price(history.high)
       )
-    ])
+    end
+  end
+
+  defp history_subtitle(variant) do
+    gettext(
+      "trend na Cardmarket, bez dostawy · wersja: %{print} · wszystkie języki i stany kart",
+      print: ListingComponents.card_variant_label(variant)
+    )
   end
 
   # A card older than the Sword & Shield era: its trend mixes copies in

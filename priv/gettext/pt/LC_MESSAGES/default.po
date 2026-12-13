@@ -5384,12 +5384,6 @@ msgstr "Cartas graduadas hoje"
 msgid "Historia ceny Cardmarket"
 msgstr "Histórico de preços do Cardmarket"
 
-#: lib/tcg_cheap_web/page_markdown.ex:841
-#, elixir-autogen, elixir-format
-msgid "Historia ceny tej karty zaczyna się %{date}."
-msgstr "O histórico de preços desta carta começa a %{date}."
-
-#: lib/tcg_cheap_web/page_markdown.ex:672
 #, elixir-autogen, elixir-format
 msgid "Karty w sklepach"
 msgstr "Cartas nas lojas"
@@ -5398,11 +5392,6 @@ msgstr "Cartas nas lojas"
 #, elixir-autogen, elixir-format
 msgid "Najdroższe oferty z oceną"
 msgstr "As ofertas graduadas mais caras"
-
-#: lib/tcg_cheap_web/page_markdown.ex:851
-#, elixir-autogen, elixir-format
-msgid "Najniżej %{low}, najwyżej %{high}."
-msgstr "Mínimo %{low}, máximo %{high}."
 
 #: lib/tcg_cheap_web/live/single_live.ex:567
 #: lib/tcg_cheap_web/page_markdown.ex:834
@@ -5442,11 +5431,6 @@ msgstr "Mostramos %{shown} de %{graded}."
 #, elixir-autogen, elixir-format
 msgid "Trafność"
 msgstr "Relevância"
-
-#: lib/tcg_cheap_web/page_markdown.ex:846
-#, elixir-autogen, elixir-format
-msgid "Trend na Cardmarket, bez dostawy: ceny z %{days} (od %{first} do %{last})."
-msgstr "Tendência do Cardmarket, sem portes: preços de %{days} (de %{first} a %{last})."
 
 #: lib/tcg_cheap_web/live/browse_live.ex:627
 #: lib/tcg_cheap_web/live/browse_live.ex:918
