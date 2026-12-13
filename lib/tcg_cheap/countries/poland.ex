@@ -52,8 +52,20 @@ defmodule TcgCheap.Countries.Poland do
       cardmarket_shipping_eur: Decimal.new("15.49"),
       slugs: %{products: "produkty", expansions: "rozszerzenia", cards: "karty"},
       # Polish articles are reachable by their slugs but stay out of the menus,
-      # so the home page keeps the three guides it always had.
+      # so the home page keeps the three guides it always had. The ones below
+      # are released to search and to the sitemap; the rest are still being
+      # written and stay `noindex`.
       articles_listed: false,
+      articles_indexed: [
+        :where_to_buy,
+        :where_to_sell,
+        :buying_abroad,
+        :cardmarket_guarantee,
+        :second_hand,
+        :grading,
+        :bulk,
+        :card_languages
+      ],
       pages: %{
         booster_prices: "ile-kosztuje-booster-pokemon",
         expensive_cards: "najdrozsze-karty-pokemon",

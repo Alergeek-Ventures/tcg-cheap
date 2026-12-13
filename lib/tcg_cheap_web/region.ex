@@ -7,7 +7,10 @@ defmodule TcgCheapWeb.Region do
   separate: a Polish page can render in English. Each region is defined
   in its country's file (`TcgCheap.Country.region/0`). A region can also keep
   its own articles out of its home page and footer (`articles_listed: false`)
-  while they are being written; the pages stay reachable by their slugs.
+  while they are being written; the pages stay reachable by their slugs. Such a
+  region names the articles search engines may index in `articles_indexed`
+  (every article by default), so a page can be released to the sitemap and
+  `hreflang` before the home page and the footer link it.
 
   The region a request or LiveView renders is set once with `put/1` and read
   with `current/0`, as Gettext keeps the language: formatting
@@ -32,7 +35,12 @@ defmodule TcgCheapWeb.Region do
     :country
   ]
   defstruct @enforce_keys ++
-              [visitors_from: [], whole_prices_from: nil, articles_listed: true]
+              [
+                visitors_from: [],
+                whole_prices_from: nil,
+                articles_listed: true,
+                articles_indexed: :all
+              ]
 
   @typedoc """
   A region as `TcgCheap.Country.region/0` defines it, with its market and
@@ -52,7 +60,8 @@ defmodule TcgCheapWeb.Region do
           country: module(),
           visitors_from: [String.t()],
           whole_prices_from: Decimal.t() | nil,
-          articles_listed: boolean()
+          articles_listed: boolean(),
+          articles_indexed: :all | [atom()]
         }
 
   @doc "Every region, Poland first."
@@ -75,7 +84,8 @@ defmodule TcgCheapWeb.Region do
         country: region.module,
         visitors_from: Map.get(region, :visitors_from, []),
         whole_prices_from: Map.get(region, :whole_prices_from),
-        articles_listed: Map.get(region, :articles_listed, true)
+        articles_listed: Map.get(region, :articles_listed, true),
+        articles_indexed: Map.get(region, :articles_indexed, :all)
       }
     end
   end
