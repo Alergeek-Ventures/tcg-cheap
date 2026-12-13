@@ -227,7 +227,9 @@ defmodule TcgCheap.Storage.RemoteImageMirror do
   # their first attempt, which a source outage looks like (already mirrored
   # images are never fetched again, so only new ones show it).
   defp log_summary(results) do
-    {mirrored, failures} = Enum.split_with(results, &(&1 == :mirrored))
+    {mirrored, rest} = Enum.split_with(results, &(&1 == :mirrored))
+    skipped = Enum.count(rest, &(&1 == :skipped))
+    failures = Enum.reject(rest, &(&1 == :skipped))
     first_failures = Enum.count(failures, fn {:failed, _reason, first?} -> first? end)
 
     reasons =
@@ -236,9 +238,11 @@ defmodule TcgCheap.Storage.RemoteImageMirror do
       |> Enum.sort_by(fn {reason, count} -> {reason == "other", -count, reason} end)
       |> Enum.map_join(", ", fn {reason, count} -> "#{reason}: #{count}" end)
 
+    skipped_note = if skipped > 0, do: ", #{skipped} not asked (host refused)", else: ""
+
     summary =
       "Remote images: #{length(mirrored)} mirrored, #{length(failures)} failed, " <>
-        "#{first_failures} on their first attempt"
+        "#{first_failures} on their first attempt" <> skipped_note
 
     unreadable? =
       Enum.any?(failures, fn {:failed, reason, _first?} -> unreadable_reason?(reason) end)
@@ -321,6 +325,9 @@ defmodule TcgCheap.Storage.RemoteImageMirror do
 
       :mirrored
     else
+      {:error, :host_refused} ->
+        :skipped
+
       error ->
         Storage.record_remote_image_failure!(image)
         {:failed, log_failure(error, image), is_nil(image.attempted_at)}
@@ -330,7 +337,17 @@ defmodule TcgCheap.Storage.RemoteImageMirror do
   # A missing card scan or set logo (a 404 from a scan host, or Limitless's
   # 403) is remembered by the backoff and counted per host in the run's
   # summary. Any other failure needs a look, so it is logged on its own.
-  defp log_failure({:error, {:http_status, status}} = error, image) when status in [403, 404] do
+  defp log_failure({:error, {:http_status, status}} = error, image) when status in [403, 404],
+    do: log_missing_source(error, status, image)
+
+  # A host whose robots.txt cannot be read fails all its images alike: counted
+  # per host in the run's summary (a warning), not logged per image.
+  defp log_failure({:error, {:robots_unreadable, _detail}}, image),
+    do: "#{@unreadable_reason} #{URI.parse(image.source_url).host}"
+
+  defp log_failure(error, image), do: log_unexpected_failure(error, image)
+
+  defp log_missing_source(error, status, image) do
     host = URI.parse(image.source_url).host
 
     if (status == 404 and host in @scan_hosts) or (status == 403 and host in @missing_as_403) do
@@ -340,13 +357,6 @@ defmodule TcgCheap.Storage.RemoteImageMirror do
       log_unexpected_failure(error, image)
     end
   end
-
-  # A host whose robots.txt cannot be read fails all its images alike: counted
-  # per host in the run's summary (a warning), not logged per image.
-  defp log_failure({:error, {:robots_unreadable, _detail}}, image),
-    do: "#{@unreadable_reason} #{URI.parse(image.source_url).host}"
-
-  defp log_failure(error, image), do: log_unexpected_failure(error, image)
 
   defp unreadable_reason?(reason), do: String.starts_with?(reason, @unreadable_reason)
 

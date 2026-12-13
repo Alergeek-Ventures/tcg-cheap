@@ -47,7 +47,7 @@ defmodule TcgCheap.Storage.ImageDownload do
 
   defp not_refused(host) do
     case Hosts.image_refusal(String.downcase(host)) do
-      {refusal, until} -> if Hosts.now() < until, do: {:error, {:refused, refusal}}, else: :ok
+      {_refusal, until} -> if Hosts.now() < until, do: {:error, :host_refused}, else: :ok
       nil -> :ok
     end
   end
@@ -198,10 +198,15 @@ defmodule TcgCheap.Storage.ImageDownload do
     end
   end
 
-  defp classified({:stop, {:refused, status} = reason}, response, host) do
+  defp classified({:stop, {:refused, status}}, response, host) do
     host = String.downcase(host)
-    if host_refused?(host, status, response), do: remember_refusal(host, status)
-    {:error, reason}
+
+    if host_refused?(host, status, response) do
+      remember_refusal(host, status)
+      {:error, {:refused, status}}
+    else
+      {:error, {:http_status, status}}
+    end
   end
 
   defp classified({:stop, reason}, _response, _host), do: {:error, reason}
