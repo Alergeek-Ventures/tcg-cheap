@@ -2216,6 +2216,9 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
 .guide-world .article-card-pair-energy-large { fill: var(--paper); stroke: var(--orange); stroke-width: 2; }
 .guide-world .article-back-band { fill: #1c3f8f; }
 .guide-world .article-back-band-fake { fill: #a8c0e8; }
+/* The Japanese back's band: the one visible difference between the editions. */
+.guide-world .article-back-band-japanese { fill: #e9b520; }
+.guide-world .article-diagram-card_backs_edition .article-drawing { max-inline-size: 20rem; }
 .guide-world .article-back-face { fill: var(--paper); stroke: var(--ink); stroke-width: 1; }
 .guide-world .article-wear-panel { fill: var(--bench-light); stroke: var(--rule); stroke-width: 1; }
 .guide-world .article-wear-edge { fill: none; stroke: var(--ink); stroke-linecap: round; stroke-width: 4; }
