@@ -1714,11 +1714,6 @@ msgstr "enkrat na %{packs}"
 msgid "szansy nie znamy"
 msgstr "verjetnosti ne poznamo"
 
-#: lib/tcg_cheap_web/live/single_live.ex:175
-#, elixir-autogen, elixir-format
-msgid "trend Cardmarket %{trend} + wysyłka %{shipping} (%{source})"
-msgstr "trend Cardmarket %{trend} + dostava %{shipping} (%{source})"
-
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:261
 #, elixir-autogen, elixir-format
 msgid "wylosujesz średnio: "
@@ -5650,3 +5645,8 @@ msgstr "Danes je najdražja karta na zalogi v trgovinah, ki jih spremljamo, %{ca
 #, elixir-autogen, elixir-format
 msgid "Przy starszych kartach trend Cardmarket miesza egzemplarze w różnym stanie i z oceną, więc nie mówi, ile kosztuje karta. Przykład z %{date}: zwykły Gengar ze Skyridge miał trend %{trend}, a najtańszy egzemplarz kosztował %{cheapest}."
 msgstr "Pri starejših kartah trend Cardmarket meša izvode v različnem stanju in z oceno, zato ne pove, koliko karta stane. Primer s podatki z dne %{date}: običajni Gengar iz Skyridge je imel trend %{trend}, najcenejši izvod pa je stal %{cheapest}."
+
+#: lib/tcg_cheap_web/live/single_live.ex:174
+#, elixir-autogen, elixir-format
+msgid "Trend Cardmarket %{trend} + wysyłka %{shipping} (%{source})"
+msgstr "Trend Cardmarket %{trend} + dostava %{shipping} (%{source})"
