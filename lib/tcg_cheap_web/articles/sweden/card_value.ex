@@ -1,22 +1,25 @@
 defmodule TcgCheapWeb.Articles.Sweden.CardValue do
   @moduledoc """
-  Sweden's "Vad är ditt Pokémonkort värt?": how the prices in stock today
-  spread, whose prices those are, and what decides the price of one card.
+  Sweden's "Vad är ditt Pokémonkort värt?": what a card is worth in the guide -
+  Cardmarket's trend, the card's one price without delivery, with the cheapest
+  in-stock shop offer under it - how today's shop prices spread, a few example
+  cards, and how a reader finds a card's own price.
 
-  The spread is \`TcgCheap.Cards.Value.guide/1\` for the region's market, the
-  same read as the guide's card list: every English card in stock once, at its
-  cheapest ungraded offer. The text names the basis: \`:shops\` is the market's
-  own shops, \`:abroad\` the item prices of the shops abroad that sell there.
+  The rows are `TcgCheapWeb.Article.Rows.card_value/1` - the guide's own
+  `TcgCheap.Cards.Value.guide/1` read for the region's market - and the layout
+  writes the numbers and names the basis: the market's own shops, or the item
+  prices of the shops abroad that sell there. The bars count the shops' lowest
+  in-stock prices, which the layout says; the card list filters by the trend.
 
-  What decides a card's price and what grading does to it are third-party
-  facts read from the pages linked at the bottom, attributed in the sentences
-  and dated, separate from the day the prices were read.
+  What identifies a card and what grading does to its price are third-party
+  facts, read from the page listed in the sources, attributed in the sentences
+  and dated separately from the day the prices were read.
   """
 
   use TcgCheapWeb.Article
 
-  alias TcgCheap.Cards.{Graded, Value}
-  alias TcgCheapWeb.{ArticleText, Format, Paths}
+  alias TcgCheapWeb.Article.{Layouts, Rows}
+  alias TcgCheapWeb.Format
 
   @facts_checked_on ~D[2026-12-11]
 
@@ -30,18 +33,9 @@ defmodule TcgCheapWeb.Articles.Sweden.CardValue do
   def title(_data), do: "Vad är ditt Pokémonkort värt?"
 
   @impl true
-  def description(%{spread: %{median: median}, basis: :shops}) do
-    "De flesta Pokémonkort kostar några kronor: hälften av korten i lager hos svenska " <>
-      "butiker kostar #{Format.price(median)} eller mindre i dag. Så läser du priset."
-  end
-
-  def description(%{spread: %{median: median}}) do
-    "De flesta Pokémonkort kostar några kronor: hälften av korten i lager hos butiker " <>
-      "utomlands kostar #{Format.price(median)} eller mindre i dag. Så läser du priset."
-  end
-
-  def description(_no_prices) do
-    "Så läser du värdet på ett Pokémonkort, och vad som avgör priset."
+  def description(_data) do
+    "Så hittar du värdet på ett Pokémonkort: sök kortet på namn och nummer, läs " <>
+      "Cardmarkets trend och butikernas billigaste erbjudanden."
   end
 
   @impl true
@@ -52,180 +46,114 @@ defmodule TcgCheapWeb.Articles.Sweden.CardValue do
 
   @impl true
   def data(region, _now) do
-    guide = Value.guide(region.market)
+    rows = Rows.card_value(region, examples: :rule)
 
-    %{
-      today: (guide.spread && guide.spread.on) || Date.utc_today(),
-      basis: guide.basis,
-      spread: guide.spread,
-      graded: Graded.graded(region.market, limit: 1),
-      expensive_path: Paths.page_path(region, :expensive_cards),
-      cards_path: Paths.page_path(region, :cards),
-      scanner_path: Paths.page_path(region, :scanner),
-      facts_checked_on: @facts_checked_on
-    }
+    %{today: rows.today, rows: rows, facts_checked_on: @facts_checked_on}
   end
 
   @impl true
-  def blocks(%{spread: nil} = data) do
-    [
-      {:lead,
-       "I dag kan guiden inte räkna ut några kortpriser för Sverige. Priserna läses om " <>
-         "varje dag."},
-      identification(),
-      lookup(data),
-      asking_price(),
-      grading(data),
-      expensive_link(data.expensive_path),
+  def blocks(%{rows: rows} = data) do
+    Layouts.card_value(rows, text()) ++
+      identification() ++
+      grading() ++
       closing(data)
-    ]
-    |> List.flatten()
-    |> Enum.reject(&is_nil/1)
-  end
-
-  def blocks(data) do
-    [
-      {:lead, lead(data.spread, data.basis)},
-      {:p, distribution(data.spread, data.basis)},
-      identification(),
-      lookup(data),
-      asking_price(),
-      grading(data),
-      expensive_link(data.expensive_path),
-      closing(data)
-    ]
-    |> List.flatten()
-    |> Enum.reject(&is_nil/1)
-  end
-
-  # Whose stock the spread covers; :abroad prices are item prices without the
-  # delivery of the shops that sell there.
-  defp lead(spread, :shops) do
-    "De flesta Pokémonkort kostar några kronor. Hälften av de " <>
-      "#{Format.number(spread.count)} engelska kort som finns i lager hos svenska " <>
-      "butiker i dag kostar #{Format.price(spread.median)} eller mindre, och bara " <>
-      "#{Format.number(spread.over_count)} kostar över #{Format.price(Decimal.new(spread.over))}."
-  end
-
-  defp lead(spread, _abroad) do
-    "De flesta Pokémonkort kostar några kronor. Hälften av de " <>
-      "#{Format.number(spread.count)} engelska kort som finns i lager hos butiker " <>
-      "utomlands i dag kostar #{Format.price(spread.median)} eller mindre, och bara " <>
-      "#{Format.number(spread.over_count)} kostar över #{Format.price(Decimal.new(spread.over))}. " <>
-      "Priserna är butikernas priser utan frakt."
-  end
-
-  defp distribution(spread, :shops) do
-    "Nio av tio kort hos svenska butiker kostar högst " <>
-      "#{Format.price(spread.ninetieth)}, och det dyraste kostar " <>
-      "#{Format.price(spread.max)}. Det som avgör är vilket kort du har och i vilket skick " <>
-      "det är."
-  end
-
-  defp distribution(spread, _abroad) do
-    "Nio av tio kort hos butikerna utomlands kostar högst " <>
-      "#{Format.price(spread.ninetieth)}, och det dyraste kostar " <>
-      "#{Format.price(spread.max)}. Det som avgör är vilket kort du har och i vilket skick " <>
-      "det är."
   end
 
   defp identification do
     [
       {:h2, "Vilket kort du har"},
       {:p,
-       "Enligt TCGkollen står nummer och setsymbol längst ner på kortet, och tillsammans " <>
-         "med namnet pekar de ut exakt vilket kort du har. Samma Pokémon finns i många set, " <>
-         "och priset kan skilja hundra gånger mellan två Pikachu. Guiden visar priset på " <>
-         "ograderade kort."},
-      {:p,
-       "Skicket avgör också: enligt TCGkollen drar vita kanter, repor och veck ner priset, " <>
-         "och ett felfritt exemplar kan vara värt mer."}
+       "Nummer och setsymbol längst ner pekar ut kortet, enligt TCGkollen; samma Pokémon " <>
+         "finns i många set med olika pris."},
+      {:p, "Skicket avgör också: enligt TCGkollen drar vita kanter, repor och veck ner priset."}
     ]
   end
 
-  # This site answers the question card by card, so the page hands the reader
-  # to the list and the scanner instead of stopping at the spread.
-  defp lookup(data) do
-    [
-      {:h2, "Sök upp ditt kort"},
-      {:p,
-       "Sök kortet på namn eller nummer i " <>
-         ArticleText.link("Kortpriser", data.cards_path) <>
-         ". Varje kortsida visar en prisbedömning, Cardmarkets trend och det billigaste " <>
-         "erbjudandet i butikerna. Har du kortet framför dig går det också att " <>
-         ArticleText.link("skanna det med kameran", data.scanner_path) <> "."}
-    ]
-  end
-
-  defp asking_price do
-    [
-      {:h2, "Begärt pris är inte betalt pris"},
-      {:p,
-       "Priserna på den här sidan är vad butikerna begär i dag, inte vad kort har sålts " <>
-         "för. Ett kort kan därför gå för mindre än det billigaste erbjudandet."}
-    ]
-  end
-
-  # One sourced line on grading, then what our data can and cannot show: the
-  # price list of a single grading company reads as a recommendation of it.
-  defp grading(data) do
+  defp grading do
     [
       {:h2, "Gradering"},
       {:p,
        "Enligt TCGkollen kan ett graderat kort vara värt flera gånger mer än samma kort " <>
-         "ograderat, medan låga betyg ibland är värda mindre. Enligt TopCards betyder samma " <>
-         "siffra på två etiketter inte automatiskt samma marknadsvärde."},
-      {:p, break_even(data.graded)}
+         "ograderat."}
     ]
-  end
-
-  defp break_even(%{comparison: nil, graded: 0}) do
-    "Guiden hittar inte ett enda graderat kort i lager i dag, så den kan inte jämföra ett " <>
-      "graderat kort med ett ograderat."
-  end
-
-  defp break_even(%{comparison: nil, graded: graded}) do
-    "Guiden hittar #{Format.number(graded)} graderade kort i lager i dag, men inget av dem " <>
-      "finns också ograderat, så den kan inte jämföra dem."
-  end
-
-  defp break_even(%{comparison: gap}) do
-    "Ett kort finns både graderat och ograderat i lager: #{gap.card.name}. Det billigaste " <>
-      "ograderade exemplaret begärs för #{Format.price(gap.raw)}, och det billigaste " <>
-      "graderade för #{Format.price(gap.graded)} (#{gap.grading} hos #{gap.shop_name}). " <>
-      "Det är två butikers begärda priser, inte ett mått på vad graderingen är värd."
-  end
-
-  defp expensive_link(nil), do: nil
-
-  defp expensive_link(path) do
-    {:p,
-     "Toppen av de dyraste korten i lager i dag står i " <>
-       ArticleText.link("De dyraste Pokémonkorten just nu", path) <> "."}
   end
 
   defp closing(data) do
     [
       {:h2, "Källor"},
-      {:sources, sources()},
-      {:note, note(data)}
+      {:sources,
+       [
+         {"TCGkollen: Vad är mitt Pokémonkort värt?",
+          "https://tcgkollen.se/guider/vad-ar-mitt-pokemonkort-vart"}
+       ]},
+      {:note, "Fakta är kontrollerade " <> Format.date(data.facts_checked_on) <> "."}
     ]
   end
 
-  # No prices on the page means the note must not claim to have checked any.
-  defp note(%{spread: nil} = data) do
-    "Fakta är kontrollerade " <> Format.date(data.facts_checked_on) <> "."
-  end
-
-  defp note(data) do
-    "Priserna och fakta är kontrollerade " <> Format.date(data.facts_checked_on) <> "."
-  end
-
-  defp sources do
-    [
-      {"TCGkollen: Vad är mitt Pokémonkort värt?",
-       "https://tcgkollen.se/guider/vad-ar-mitt-pokemonkort-vart"},
-      {"TopCards: guide till PSA-gradering", "https://www.topcards.se/guider/psa-grading"}
-    ]
+  # The page's words: the layout writes the prices, the counts and the links
+  # into them.
+  defp text do
+    %{
+      lead:
+        "Ett korts pris är Cardmarkets trend i kronor, utan frakt. På den här sidans " <>
+          "exempel står det billigaste erbjudandet i lager under trenden, med butik och " <>
+          "pris. En svensk butiks pris är utan frakt; erbjudandet från en butik utomlands " <>
+          "är med frakt när en svensk butik också säljer kortet, annars står frakten på " <>
+          "kortets sida. Saknar kortet erbjudanden finns bara trenden kvar.",
+      lead_empty:
+        "I dag finns inga kortpriser för Sverige att visa. Priserna läses om varje dag.",
+      lead_cardmarket:
+        "Ingen av butikerna vi följer säljer löskort, så kortets sida visar bara " <>
+          "Cardmarkets trend i kronor.",
+      cards_link: "Kortpriser",
+      cards_trends: "Listan med kort och Cardmarket-trender finns i %{cards}.",
+      cards_prices: "Listan med kort och priser finns i %{cards}.",
+      cards_line: "Korten söker du i %{cards}; de dyraste ser du på %{priciest}.",
+      priciest_link: "listan över de dyraste korten",
+      market_unknown: "utan Cardmarket-trend",
+      no_offer: "inget butikserbjudande",
+      median: "Median",
+      median_caption: "hälften av %{cards}",
+      ninetieth: "Nio av tio",
+      ninetieth_caption: "kostar högst så mycket",
+      dearest_max: "Dyraste",
+      max_caption: "ett kort",
+      over_detail: "%{cards} över %{price}",
+      count: "Kort i listan",
+      count_caption: "engelska kort i lager i dag",
+      where_shops: "hos svenska butiker",
+      where_abroad: "hos butiker utomlands",
+      prices_heading: "Vad korten kostar i dag",
+      prices_basis:
+        "Lägsta priset i lager för %{count} engelska kort %{where}; butikernas pris, " <>
+          "inte en värdering av ditt kort.",
+      band_from: "från %{price}",
+      band_to: "upp till %{price}",
+      examples_heading: "Exempel på kort",
+      read_heading: "Så läser du priset på kortets sida",
+      read_shops:
+        "Högst upp står det lägsta erbjudandet i lager och en prisbedömning; en svensk " <>
+          "butiks pris är utan frakt, och erbjudandet från en butik utomlands är med frakt " <>
+          "till Sverige när en svensk butik också säljer kortet, annars utan. " <>
+          "Prisbedömningen jämför med Cardmarket-priset: det är med frakt när en svensk " <>
+          "butik också säljer kortet, och utan frakt när bara butiker utomlands har det. " <>
+          "Kortets pris i listan är trenden, som alltid är utan frakt.",
+      read_abroad:
+        "Högst upp står det lägsta erbjudandet i lager från en butik utomlands och en " <>
+          "prisbedömning; frakten till Sverige står vid kortets pris. Kortets pris i " <>
+          "listan är Cardmarkets trend, som är utan frakt.",
+      good_price:
+        "Ett bra pris är minst 5 % lägre än Cardmarket-priset; när en svensk butik också " <>
+          "säljer kortet är priset med frakt, och butikens pris ska dessutom vara minst " <>
+          "5 % lägre än trenden utan frakt. Billiga kort, specialmönster, " <>
+          "första upplagor och kort utan trend får ingen prisbedömning. Butikens pris är " <>
+          "ett begärt pris, inte ett slutpris.",
+      delivery_included: "med frakt till Sverige",
+      delivery_separate: "frakt på kortets sida",
+      scanner: "Kortet kan du också %{link}.",
+      scanner_link: "skanna med kameran",
+      where: "Kortets sida visar också %{link}.",
+      where_link: "butikerna som har det"
+    }
   end
 end
