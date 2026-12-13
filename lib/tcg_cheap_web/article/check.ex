@@ -134,6 +134,16 @@ defmodule TcgCheapWeb.Article.Check do
             "#{region.code}: topic #{inspect(topic)} is also a page of the region"
     end
 
+    # A topic released to search must have an article: a typo in
+    # `:articles_indexed` would otherwise leave the article unindexed, or a
+    # deleted article would keep a sitemap entry that answers 404.
+    for topic <- if(region.articles_indexed == :all, do: [], else: region.articles_indexed),
+        topic not in topics do
+      raise ArgumentError,
+            "#{region.code}: :articles_indexed names #{inspect(topic)}, " <>
+              "which no article of the region has"
+    end
+
     for module <- modules do
       LinkText.check!(region, module)
     end

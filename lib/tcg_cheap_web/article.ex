@@ -398,14 +398,27 @@ defmodule TcgCheapWeb.Article do
   The topics the region's home page and footer link: every topic it has a page
   on, except the region's own articles where it keeps them out of its menus
   (`:articles_listed` in its definition, which defaults to `true`). Such an
-  article keeps its page and its language notice; the home page, the footer and
-  the sitemap leave it out.
+  article keeps its page and its language notice; the home page and the footer
+  leave it out, while the sitemap follows `indexed_topics/1`, so a released
+  article is indexed even though no menu links it.
   """
   @spec listed_topics(Region.t()) :: [atom()]
   def listed_topics(%Region{} = region) do
     for topic <- topics(),
         region.articles_listed or Map.has_key?(region.pages, topic),
         do: topic
+  end
+
+  @doc """
+  The topics whose pages search engines may index: every topic a region lists,
+  and an article a region keeps out of its menus only when it names the topic
+  in `:articles_indexed` (every article by default). The sitemap and the
+  `hreflang` alternates follow this list, never the menus, so an article can be
+  released to search while the home page and the footer still leave it out.
+  """
+  @spec indexed_topics(Region.t()) :: [atom()]
+  def indexed_topics(%Region{} = region) do
+    for topic <- topics(), indexed?(region, topic), do: topic
   end
 
   @doc "The region's articles."
@@ -630,10 +643,11 @@ defmodule TcgCheapWeb.Article do
   breadcrumbs. Call it under the region's language.
 
   A region that keeps its articles out of its menus
-  (`:articles_listed` in its definition) also keeps this page out of search:
-  it answers `noindex, follow`, its alternates name only the regions that
-  index the topic, and its sitemap leaves it out. A region's own pages (the
-  three Poland already had) stay indexed.
+  (`:articles_listed` in its definition) keeps them out of search too, unless
+  it names the topic in `:articles_indexed`: an unreleased article answers
+  `noindex, follow`, its alternates name only the regions that index the
+  topic, and its sitemap leaves it out. A region's own pages (the three Poland
+  already had) stay indexed.
   """
   @spec seo(module(), Region.t(), map()) :: SEO.t()
   def seo(module, %Region{} = region, data) do
@@ -658,8 +672,15 @@ defmodule TcgCheapWeb.Article do
   end
 
   # Whether the region's page on the topic is indexed: its own pages always
-  # are, and so is an article in a region that lists its articles.
+  # are, and so is an article it has on the topic when it lists its articles or
+  # names the topic in `:articles_indexed`.
   defp indexed?(%Region{} = region, topic) do
-    region.articles_listed or Map.has_key?(region.pages, topic)
+    Map.has_key?(region.pages, topic) or
+      (for_topic(region, topic) != nil and indexed_article?(region, topic))
   end
+
+  defp indexed_article?(%Region{articles_indexed: :all} = region, _topic),
+    do: region.articles_listed
+
+  defp indexed_article?(%Region{articles_indexed: topics}, topic), do: topic in topics
 end

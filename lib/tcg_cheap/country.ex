@@ -44,12 +44,17 @@ defmodule TcgCheap.Country do
     * `articles_listed` (optional, `true` by default) – `false` while its
       articles stay out of its home page and footer, as
       `TcgCheapWeb.Region` reads it; their pages still answer at their
-      slugs.
+      slugs;
+    * `articles_indexed` (optional, `:all` by default) – the topics search
+      engines may index while the articles stay out of the menus. A list
+      releases only those to the sitemap and the `hreflang` alternates and
+      keeps the rest `noindex`; each listed topic must have an article.
   """
   @type region :: %{
           optional(:visitors_from) => [String.t()],
           optional(:whole_prices_from) => Decimal.t(),
           optional(:articles_listed) => boolean(),
+          optional(:articles_indexed) => :all | [atom()],
           code: String.t(),
           currency: String.t(),
           currency_symbol: String.t(),
