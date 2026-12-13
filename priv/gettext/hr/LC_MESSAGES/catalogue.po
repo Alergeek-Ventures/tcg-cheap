@@ -2010,3 +2010,31 @@ msgstr "Journey Together Booster Box"
 #. contents item
 msgid "Booster Box z dodatku Lost Origin"
 msgstr "Lost Origin Booster Box"
+
+#. contents item
+msgid "losowa karta z dodatku McDonald's Collection 2021"
+msgstr "nasumična karta iz seta McDonald's Collection 2021"
+
+#. contents item
+msgid "losowa karta holo z dodatku McDonald's Collection 2021"
+msgstr "nasumična holo karta iz seta McDonald's Collection 2021"
+
+#. contents item
+msgid "Booster Box z dodatku Mega Evolution"
+msgstr "Mega Evolution Booster Box"
+
+#. promo card
+msgid "Mewtwo V-UNION (4 łączące się karty)"
+msgstr "Mewtwo V-UNION (4 karte koje se spajaju)"
+
+#. contents item
+msgid "album na karty z Mewtwem (4 kieszenie, 128 kart)"
+msgstr "album za karte s motivom Mewtwoa (4 džepa, 128 karata)"
+
+#. contents item
+msgid "losowa karta z dodatku Night Unison"
+msgstr "nasumična karta iz seta Night Unison"
+
+#. contents item
+msgid "Elite Trainer Box z dodatku Phantasmal Flames"
+msgstr "Phantasmal Flames Elite Trainer Box"
