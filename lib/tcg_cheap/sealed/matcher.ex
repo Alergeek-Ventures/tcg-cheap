@@ -354,8 +354,10 @@ defmodule TcgCheap.Sealed.Matcher do
   # A negation right before a printing or packaging phrase
   # (`without_negated_phrases/1`) says the product is the other one: "Booster (No
   # Cardboard Packaging)" sells the plain booster, so the phrase is no synonym
-  # and states no printing.
-  @negations ~w(no not without non)
+  # and states no printing. The words are Dutch too, since a Dutch shop writes a
+  # Dutch negation before the English packaging phrase ("geen cardboard
+  # packaging").
+  @negations ~w(no not without non geen zonder)
 
   @series [
     "mega evolution",
@@ -828,8 +830,16 @@ defmodule TcgCheap.Sealed.Matcher do
   defp match_title(offer, title, index) do
     packs? = Regex.match?(packs_regex(), title)
     offer_tokens = offer_tokens(title, index.sets, packs?)
+
+    # The sets the title names are read before a leading series is dropped
+    # (`strip_series/2`): "Scarlet & Violet 151" names that set, not only the
+    # shorter "151". A known EAN of a set those longer sets hold is no EAN at
+    # all, so it cannot bring back the product the title refused.
+    shadow = shadow_sets(tokens(title), index.set_phrases)
     ean_id = Map.get(index.eans, Map.get(offer, :ean) || "")
-    by_title = best_by_title(title, offer_tokens, index, packs?)
+    ean_id = if shadowed_ean?(ean_id, index, shadow), do: nil, else: ean_id
+
+    by_title = best_by_title(title, offer_tokens, index, packs?, shadow)
 
     ean_id
     |> ean_or_title(by_title, offer_tokens, index, packs?)
@@ -1105,7 +1115,9 @@ defmodule TcgCheap.Sealed.Matcher do
       collection product), `:edition_named?` (false when such a product's title says
       neither "Chinese" nor its set code), `:missing_printing` (the US-version or
       sleeved words an explicit "American Version" or "Cardboard Packaging" title
-      states and the name lacks) and `:qualifies?`.
+      states and the name lacks), `:shadowed?` (the title names a set whose name
+      holds the product's, "Prismatic Evolutions" over "Evolutions"),
+      `:shadowed_by` (that longer set's words, or nil) and `:qualifies?`.
 
   Products whose names reduce to fewer than two tokens are not indexed and
   never match.
@@ -1118,6 +1130,7 @@ defmodule TcgCheap.Sealed.Matcher do
     offer_set = MapSet.new(offer_tokens)
     qualifiers = MapSet.intersection(offer_set, @qualifiers)
     forms = offer_forms(offer_tokens, qualifiers, packs?, index)
+    shadow = shadow_sets(tokens(title), index.set_phrases)
     stated = stated_printing(title)
 
     candidates =
@@ -1125,7 +1138,7 @@ defmodule TcgCheap.Sealed.Matcher do
           shared = MapSet.size(MapSet.intersection(entry.tokens, offer_set)),
           shared > 0 do
         {candidate?(entry, offer_set, qualifiers, packs?) and form_fits?(entry, forms) and
-           printing_fits?(entry, stated), shared, entry}
+           printing_fits?(entry, stated) and not shadowed?(entry, shadow), shared, entry}
       end
       |> Enum.sort_by(fn {qualifies?, shared, entry} ->
         {not qualifies?, -shared, entry.size - shared}
@@ -1153,6 +1166,8 @@ defmodule TcgCheap.Sealed.Matcher do
             for({form, word} <- forms, word in entry.tokens, form not in entry.tokens, do: form)
             |> Enum.sort(),
           missing_printing: stated |> MapSet.difference(entry.tokens) |> Enum.sort(),
+          shadowed?: shadowed?(entry, shadow),
+          shadowed_by: shadowing_set(entry, shadow),
           qualifies?: qualifies?
         }
       end)
@@ -1177,11 +1192,11 @@ defmodule TcgCheap.Sealed.Matcher do
   # series kept when the title matched nothing without it. Only a product the
   # title names in full takes it: "Scarlet & Violet Shrouded Fable Booster
   # Bundle" is not the series' own Booster Bundle.
-  defp best_by_title(title, offer_tokens, index, packs?) do
-    case best_or_without_usa(title, offer_tokens, index, packs?) do
+  defp best_by_title(title, offer_tokens, index, packs?, shadow) do
+    case best_or_without_usa(title, offer_tokens, index, packs?, shadow) do
       :unmatched ->
         with kept when kept != offer_tokens <- offer_tokens(title, [], packs?),
-             {:matched, id} = result <- best_or_without_usa(title, kept, index, packs?),
+             {:matched, id} = result <- best_or_without_usa(title, kept, index, packs?, shadow),
              true <- named_in_full?(Map.fetch!(index.by_id, id), kept) do
           result
         else
@@ -1202,11 +1217,15 @@ defmodule TcgCheap.Sealed.Matcher do
 
   # A "USA" title is the "(US Version)" product (`tokens/1`). Where the
   # catalogue has none ("Zacian USA Tin"), the title is the product without it.
-  defp best_or_without_usa(title, offer_tokens, index, packs?) do
-    case best(offer_tokens, index, packs?) do
+  defp best_or_without_usa(title, offer_tokens, index, packs?, shadow) do
+    case best(offer_tokens, index, packs?, shadow) do
       :unmatched ->
         if Regex.match?(usa_regex(), title),
-          do: without_eu_version(best(offer_tokens -- ["us", "version"], index, packs?), index),
+          do:
+            without_eu_version(
+              best(offer_tokens -- ["us", "version"], index, packs?, shadow),
+              index
+            ),
           else: :unmatched
 
       result ->
@@ -1220,7 +1239,7 @@ defmodule TcgCheap.Sealed.Matcher do
 
   defp without_eu_version(result, _index), do: result
 
-  defp best(offer_tokens, index, packs?) do
+  defp best(offer_tokens, index, packs?, shadow) do
     offer_set = MapSet.new(offer_tokens)
     qualifiers = MapSet.intersection(offer_set, @qualifiers)
     forms = offer_forms(offer_tokens, qualifiers, packs?, index)
@@ -1229,14 +1248,17 @@ defmodule TcgCheap.Sealed.Matcher do
       offer_set
       |> Enum.flat_map(&Map.get(index.by_rare_token, &1, []))
       |> Enum.uniq()
-      |> Enum.filter(&(candidate?(&1, offer_set, qualifiers, packs?) and form_fits?(&1, forms)))
+      |> Enum.filter(
+        &(candidate?(&1, offer_set, qualifiers, packs?) and form_fits?(&1, forms) and
+            not shadowed?(&1, shadow))
+      )
 
     # A product counts the name tokens the title names, so one whose set's "ex"
     # the title leaves out (`set_ex/2`) yields to a product named in full.
     named = &MapSet.size(MapSet.intersection(&1.tokens, offer_set))
 
     case Enum.group_by(candidates, named) |> Enum.max_by(&elem(&1, 0), fn -> nil end) do
-      nil -> unique_variant(offer_set, forms, qualifiers, index, packs?)
+      nil -> unique_variant(offer_set, forms, qualifiers, index, packs?, shadow)
       {_size, [entry]} -> {:matched, entry.id}
       {_size, tie} -> fewest_unexplained(tie, offer_set)
     end
@@ -1266,13 +1288,13 @@ defmodule TcgCheap.Sealed.Matcher do
   # none of the variant ("Obsidian Flames Checklane Blister") fits as well a
   # product whose variant takes several words or a number ("Paldean Wooper",
   # "Porygon2"), which leaves it ambiguous.
-  defp unique_variant(offer_set, forms, qualifiers, index, packs?) do
+  defp unique_variant(offer_set, forms, qualifiers, index, packs?, shadow) do
     offer_set
     |> Enum.flat_map(&Map.get(index.by_rare_pair, &1, []))
     |> Enum.uniq()
     |> Enum.filter(
       &(fits?(&1, offer_set, qualifiers, index.known_tokens, packs?, :variant) and
-          form_fits?(&1, forms))
+          form_fits?(&1, forms) and not shadowed?(&1, shadow))
     )
     |> case do
       [entry] ->
@@ -1364,6 +1386,54 @@ defmodule TcgCheap.Sealed.Matcher do
       MapSet.size(unexplained(offer_set, entry)) <= max_unexplained(entry, qualifiers) and
       checklane_fits?(entry, offer_set, unexplained(offer_set, entry)) and
       edition_named?(entry, offer_set) and not us_for_eu?(entry, offer_set)
+  end
+
+  # A set whose name holds another's with words added ("Prismatic Evolutions"
+  # over "Evolutions", "Base Set 2" over "Base Set", "Team Rocket Returns" over
+  # "Team Rocket"), named in the title in that order, is the set the offer is
+  # from: the shorter set's product no longer qualifies, however it spells the
+  # shared words. The phrase must appear whole and in order, so "Evolutions
+  # Booster Box – Prismatic art sleeve" stays the Evolutions one, and a title
+  # naming both sets as items is excluded before matching.
+  defp shadow_sets(offer_tokens, set_phrases) do
+    for phrase <- set_phrases,
+        phrase_in?(offer_tokens, phrase),
+        do: phrase
+  end
+
+  defp phrase_in?(tokens, phrase) do
+    tokens
+    |> Enum.chunk_every(length(phrase), 1, :discard)
+    |> Enum.any?(&(&1 == phrase))
+  end
+
+  # The longer set whose name holds the product's ("Prismatic Evolutions" over
+  # "Evolutions"), or nil: the product is of that set, not the one the title
+  # names. `explain/3` reports it for the candidate.
+  defp shadowing_set(entry, shadow) do
+    if MapSet.size(entry.set_tokens) == 0 do
+      nil
+    else
+      Enum.find(shadow, fn set ->
+        set = MapSet.new(set)
+
+        MapSet.size(set) > MapSet.size(entry.set_tokens) and
+          MapSet.subset?(entry.set_tokens, set)
+      end)
+    end
+  end
+
+  defp shadowed?(entry, shadow), do: shadowing_set(entry, shadow) != nil
+
+  # A known EAN of a product the title's longer set shadows is no EAN: the
+  # title names another set, and the EAN must not bring the shorter one back.
+  defp shadowed_ean?(nil, _index, _shadow), do: false
+
+  defp shadowed_ean?(ean_id, index, shadow) do
+    case Map.fetch(index.by_id, ean_id) do
+      {:ok, entry} -> shadowed?(entry, shadow)
+      :error -> false
+    end
   end
 
   # A product that answers for the title's "box" or "collection" without
