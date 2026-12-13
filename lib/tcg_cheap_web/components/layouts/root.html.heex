@@ -7,7 +7,10 @@
       Jason.encode!(
         @region.slugs
         |> Map.put(:booster_prices, @region.pages[:booster_prices])
-        |> Map.put(:article_slugs, TcgCheapWeb.Article.slugs(@region))
+        |> Map.put(
+          :article_slugs,
+          TcgCheapWeb.Article.page_slugs(@region)
+        )
       )
   }
 >

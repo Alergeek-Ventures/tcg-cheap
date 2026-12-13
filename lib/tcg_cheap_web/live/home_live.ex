@@ -23,6 +23,9 @@ defmodule TcgCheapWeb.HomeLive do
   alias TcgCheap.Cards
   alias TcgCheap.Sealed.{BoosterGuide, Deals, Expansions, ProductList, RetailDeal, Shops}
 
+  alias TcgCheapWeb.Article.Layouts, as: ArticleLayouts
+  alias TcgCheapWeb.ArticleComponents
+
   alias TcgCheapWeb.{
     Analytics,
     Article,
@@ -168,10 +171,11 @@ defmodule TcgCheapWeb.HomeLive do
   # a region's own article is named and teased in its language, and draws a
   # cover only when it implements the optional `cover/1`, which is what keeps
   # its topic from deciding the drawing. An article without it, or whose data
-  # cannot be read, stays plain: the home page lists every article even when
-  # one of them is broken.
+  # cannot be read, stays plain: the home page lists every listed article even
+  # when one of them is broken. A region that keeps its articles out of its
+  # menus (`TcgCheapWeb.Article.listed_topics/1`) shows only its own pages.
   defp articles(region) do
-    for topic <- Article.topics(),
+    for topic <- Article.listed_topics(region),
         path = Paths.page_path(region, topic) do
       own? = not Map.has_key?(region.pages, topic)
       Map.merge(%{id: topic, path: path, lang: own? && region.language}, article(region, topic))
@@ -198,7 +202,7 @@ defmodule TcgCheapWeb.HomeLive do
   # given the data it read (the article's cached read, the same the page uses),
   # or nothing to draw.
   defp article_cover(region, module) do
-    if Code.ensure_loaded?(module) and function_exported?(module, :cover, 1) do
+    if Code.ensure_loaded?(module) and Article.draws_cover?(module) do
       case read_data(module, region) do
         {:ok, data} -> drawn_cover(module, region, data)
         :error -> %{}
@@ -214,7 +218,7 @@ defmodule TcgCheapWeb.HomeLive do
   # drawing reads keys this render cannot check for: a `%{spread: …}` without
   # `bars`, or a `cheapest` without a price, would otherwise raise in render.
   defp drawn_cover(module, region, data) do
-    case module.cover(data) do
+    case Article.cover(module, data) do
       nil ->
         %{}
 
@@ -234,19 +238,23 @@ defmodule TcgCheapWeb.HomeLive do
   defp invalid_cover(module, region, cover) do
     error = %ArgumentError{
       message:
-        "cover/1 returned #{inspect(cover)}; expected %{cheapest: summary | nil} " <>
-          "or no cover/1 at all"
+        "the article's cover returned #{inspect(cover)}; expected %{cheapest: priced offer | nil}, " <>
+          "%{picture: url}, %{schematic: %{kind: atom, description: text}}, " <>
+          "%{figures: [%{value: text, label: text}]}, %{spread: spread, bars: bars} with " <>
+          "optional axis_from/axis_to edges and axis_to_open?, or no cover at all"
     }
 
     TcgCheapWeb.ArticleFailure.report(:cover, module, region, error, [])
     %{}
   end
 
-  # The keys each drawing reads in render (:583-630): the leaflet a summary or
-  # nil, the showcase a record with its dollar amount, an image and today's
-  # card sources, the spread its max and HomeLive's own bars.
-  defp valid_cover?(%{cheapest: cheapest} = cover) when map_size(cover) == 1,
-    do: is_nil(cheapest) or match?(%{verdict: %{cheapest: %{price: %Decimal{}}}}, cheapest)
+  # The keys each drawing reads in render (:583-630): the leaflet a priced
+  # offer or nil, the showcase a record with its dollar amount, an image and
+  # today's card sources, the spread its max and HomeLive's own bars.
+  defp valid_cover?(%{cheapest: cheapest} = cover) when map_size(cover) <= 2 do
+    (is_nil(cheapest) or leaflet_price(cheapest) != nil) and
+      (map_size(cover) == 1 or is_binary(Map.get(cover, :edition)))
+  end
 
   defp valid_cover?(%{record: record, record_image: image, today: today} = cover)
        when map_size(cover) == 3 do
@@ -255,8 +263,38 @@ defmodule TcgCheapWeb.HomeLive do
       Enum.all?(today, &is_binary/1)
   end
 
-  defp valid_cover?(%{spread: spread, bars: bars} = cover) when map_size(cover) == 2 do
-    match?(%{max: %Decimal{}}, spread) and is_list(bars) and
+  defp valid_cover?(%{picture: picture} = cover) when map_size(cover) == 1,
+    do: is_binary(picture)
+
+  defp valid_cover?(%{schematic: schematic} = cover) when map_size(cover) == 1 do
+    match?(
+      %{kind: kind, description: description} when is_atom(kind) and is_binary(description),
+      schematic
+    )
+  end
+
+  defp valid_cover?(%{figures: figures} = cover) when map_size(cover) == 1 do
+    is_list(figures) and figures != [] and
+      Enum.all?(
+        figures,
+        &match?(%{value: value, label: label} when is_binary(value) and is_binary(label), &1)
+      )
+  end
+
+  defp valid_cover?(%{spread: spread, bars: bars} = cover) do
+    cover_keys?(cover) and match?(%{max: %Decimal{}}, spread) and bars?(bars) and
+      edges?(cover) and open_edge?(cover)
+  end
+
+  defp valid_cover?(_cover), do: false
+
+  defp cover_keys?(cover) do
+    keys = [:spread, :bars, :axis_from, :axis_to, :axis_to_open?]
+    Map.keys(cover) == Map.keys(Map.take(cover, keys))
+  end
+
+  defp bars?(bars) do
+    is_list(bars) and
       Enum.all?(
         bars,
         &(is_map(&1) and is_number(Map.get(&1, :height)) and
@@ -264,7 +302,13 @@ defmodule TcgCheapWeb.HomeLive do
       )
   end
 
-  defp valid_cover?(_cover), do: false
+  defp edges?(cover) do
+    Enum.all?(Map.take(cover, [:axis_from, :axis_to]), fn {_key, edge} ->
+      is_number(edge) or match?(%Decimal{}, edge)
+    end)
+  end
+
+  defp open_edge?(cover), do: is_nil(cover[:axis_to_open?]) or is_boolean(cover[:axis_to_open?])
 
   # A `data/2` that raises costs the article its cover, not the home page: the
   # reader gets the article's title and answer, read without data, and the
@@ -312,22 +356,8 @@ defmodule TcgCheapWeb.HomeLive do
     %{
       title: gettext("Ile jest warta twoja karta?"),
       text: gettext("Jak w kilka minut sprawdzić cenę karty, którą masz."),
-      cover: %{spread: spread, bars: spread && bars(spread)}
+      cover: %{spread: spread, bars: spread && ArticleLayouts.spread_bars(spread)}
     }
-  end
-
-  # The spread's price ranges as bars. Counts run from thousands to a few, so
-  # a bar's height is the square root of its share: the dear tail stays
-  # visible. The range of the dearest card is the one lit.
-  defp bars(%{bins: bins, max: max}) do
-    top = bins |> Enum.map(& &1.count) |> Enum.max(fn -> 0 end)
-
-    for bin <- bins do
-      %{
-        height: if(top > 0, do: round(:math.sqrt(bin.count / top) * 100), else: 0),
-        dearest?: not Decimal.lt?(max, bin.from) and (is_nil(bin.to) or Decimal.lt?(max, bin.to))
-      }
-    end
   end
 
   @impl true
@@ -606,6 +636,13 @@ defmodule TcgCheapWeb.HomeLive do
   # Each cover is drawn from what its map carries, not from the article's
   # topic: two regions' articles on one topic can draw different pictures, and
   # a region's own article that draws none stays plain.
+  #
+  # The leaflet's price: an article's own offer row carries it under `price`,
+  # a booster summary under `verdict.cheapest`, as the Polish cover does.
+  defp leaflet_price(%{verdict: %{cheapest: %{price: %Decimal{} = price}}}), do: price
+  defp leaflet_price(%{price: %Decimal{} = price}), do: price
+  defp leaflet_price(_offer), do: nil
+
   defp article_cover(%{article: %{cover: %{cheapest: _} = cover}} = assigns) do
     assigns = assign(assigns, cover: cover)
 
@@ -613,7 +650,8 @@ defmodule TcgCheapWeb.HomeLive do
     <div class="home-article-cover home-cover-leaflet" aria-hidden="true">
       <p :if={@cover.cheapest} class="home-cover-price">
         <span>{gettext("od")}</span>
-        <strong>{Format.price(@cover.cheapest.verdict.cheapest.price)}</strong>
+        <strong>{Format.price(leaflet_price(@cover.cheapest))}</strong>
+        <span :if={@cover[:edition]} class="home-cover-edition">{@cover.edition}</span>
       </p>
       <%!-- Drawn foil packs: shop photos of packs vary too much to stand side by side. --%>
       <div class="home-cover-packs">
@@ -643,6 +681,19 @@ defmodule TcgCheapWeb.HomeLive do
     """
   end
 
+  # A converted article's cover: the first picture its own layout shows, on the
+  # bench, so a card article and a shop article carry their subject even where
+  # the region wrote no cover.
+  defp article_cover(%{article: %{cover: %{picture: _} = cover}} = assigns) do
+    assigns = assign(assigns, cover: cover)
+
+    ~H"""
+    <div class="home-article-cover home-cover-picture" aria-hidden="true">
+      <img src={@cover.picture} alt="" loading="lazy" class="home-cover-picture-img" />
+    </div>
+    """
+  end
+
   defp article_cover(%{article: %{cover: %{spread: _} = cover}} = assigns) do
     assigns = assign(assigns, cover: cover)
 
@@ -661,10 +712,40 @@ defmodule TcgCheapWeb.HomeLive do
         </li>
       </ol>
       <p :if={@cover.spread} class="home-cover-axis">
-        <span>{Format.whole_price(0)}</span><span>{Format.whole_price(1000)}+</span>
+        <span>{Format.band_price(Map.get(@cover, :axis_from, 0))}</span><span>{axis_to_text(@cover)}</span>
       </p>
       <%!-- Your card: somewhere on this spread. --%>
       <span class="home-cover-mystery">?</span>
+    </div>
+    """
+  end
+
+  # An article whose own first visual is a schematic: the home page draws the
+  # same drawing, without the callouts its legend carries on the page.
+  defp article_cover(%{article: %{cover: %{schematic: _} = cover}} = assigns) do
+    assigns = assign(assigns, cover: cover)
+
+    ~H"""
+    <div class="home-article-cover home-cover-schematic" aria-hidden="true">
+      <ArticleComponents.drawing
+        kind={@cover.schematic.kind}
+        description={@cover.schematic.description}
+      />
+    </div>
+    """
+  end
+
+  # A page of rules, fees and deadlines with no picture and no schematic: the
+  # cover prints the two figures it opens with, as the leaflet prints a price.
+  defp article_cover(%{article: %{cover: %{figures: _} = cover}} = assigns) do
+    assigns = assign(assigns, cover: cover)
+
+    ~H"""
+    <div class="home-article-cover home-cover-figures" aria-hidden="true">
+      <p :for={figure <- @cover.figures} class="home-cover-figure">
+        <strong>{figure.value}</strong>
+        <span>{figure.label}</span>
+      </p>
     </div>
     """
   end
@@ -677,6 +758,13 @@ defmodule TcgCheapWeb.HomeLive do
       <span class="home-cover-mystery">TCG</span>
     </div>
     """
+  end
+
+  # The axis' upper edge: a closed last band ends where it ends, an open one is
+  # printed with a plus as the Polish cover always was.
+  defp axis_to_text(cover) do
+    price = Format.band_price(Map.get(cover, :axis_to, 1000))
+    if Map.get(cover, :axis_to_open?, true), do: price <> "+", else: price
   end
 
   attr :hue, :integer, required: true
