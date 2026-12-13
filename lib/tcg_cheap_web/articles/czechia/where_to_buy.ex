@@ -4,11 +4,11 @@ defmodule TcgCheapWeb.Articles.Czechia.WhereToBuy do
   Czech market, which of them have Pokémon products in stock today, what they
   charge for delivery, and where single cards come from.
 
-  Every number is today's, from the guide's own reads for the region's market:
-  `TcgCheap.Sealed.BoosterGuide.guide/1` (the cheapest booster),
+  Every row is today's, from the guide's own reads for the region's market, in
+  `TcgCheapWeb.Article.Rows.where_to_buy/2`: `TcgCheap.Sealed.BoosterGuide.guide/1`
+  (the cheapest booster and the boxes) and
   `TcgCheap.Sealed.ShopDirectory.directory/1` (the shops at home and abroad,
-  their delivery and their in-stock offers) and `TcgCheap.Cards.Value.guide/1`
-  (whether the market's own shops sell singles). Nothing comes from a shop's
+  their delivery and their in-stock offers). Nothing comes from a shop's
   marketing page or a price list.
 
   The one hand-checked fact, the counterfeit warning, is a shop's own guide; it
@@ -17,16 +17,16 @@ defmodule TcgCheapWeb.Articles.Czechia.WhereToBuy do
 
   use TcgCheapWeb.Article
 
-  alias TcgCheap.Cards.Value
-  alias TcgCheap.Sealed.{BoosterGuide, ShopDirectory, Shops}
-  alias TcgCheapWeb.{ArticleText, Format, Paths}
+  alias TcgCheap.Sealed.Shops
+  alias TcgCheapWeb.Article.{Layouts, Rows}
+  alias TcgCheapWeb.{ArticleText, Format}
 
   # The counterfeit guide was opened and read on this day; the advice in it does
   # not change with today's prices.
   @facts_checked_on ~D[2026-12-11]
 
-  @shop_rows 10
-  @abroad_rows 3
+  # The rule every description must keep.
+  @description_limit 160
 
   @impl true
   def topic, do: :where_to_buy
@@ -43,9 +43,14 @@ defmodule TcgCheapWeb.Articles.Czechia.WhereToBuy do
       "doprava, kusové karty a padělky."
   end
 
-  def description(%{cheapest: %{product: product, verdict: %{cheapest: cheapest}}}) do
-    "Nejlevnější booster, #{product.name}, stojí dnes #{Format.price(cheapest.price)} " <>
-      "v obchodě #{Shops.name(cheapest.shop)}. Kde karty koupit, doprava a kusové karty."
+  def description(%{
+        rows: %{cheapest: %{product: product, price: price, shop: shop, basis: basis}}
+      }) do
+    clip(
+      "Nejnižší cena#{price_place(basis)}: #{product} za #{Format.price(price)} " <>
+        "(#{Shops.name(shop)}). Kde karty koupit, doprava a kusové karty.",
+      "Nejnižší cena#{price_place(basis)}: #{product} za #{Format.price(price)}."
+    )
   end
 
   def description(_no_offers) do
@@ -53,284 +58,167 @@ defmodule TcgCheapWeb.Articles.Czechia.WhereToBuy do
       "doprava, kusové karty a padělky."
   end
 
+  # The answer keeps the product and its price; the shop gives way.
+  defp clip(full, shorter) do
+    cond do
+      String.length(full) <= @description_limit -> full
+      String.length(shorter) <= @description_limit -> shorter
+      true -> description(nil)
+    end
+  end
+
+  # The offer the page prints is the lowest Czech one whenever a Czech shop has
+  # it; an offer abroad is the lowest with delivery to Czechia.
+  defp price_place(:abroad), do: " s dopravou do Česka"
+  defp price_place(_domestic), do: " v českých obchodech"
+
   @impl true
   def updated_on(%{today: today}), do: today
   def updated_on(_no_data), do: Date.utc_today()
 
   @impl true
   def data(region, _now) do
-    page = BoosterGuide.guide(region.market)
-    directory = ShopDirectory.directory(region.market)
-    value = Value.guide(region.market)
+    rows = Rows.where_to_buy(region)
 
-    shops = Enum.filter(directory.shops, &(&1.sealed.in_stock > 0))
-    singles = Enum.filter(directory.shops, &(&1.singles.in_stock > 0))
-
-    %{
-      today: page.today,
-      cheapest: page.cheapest,
-      domestic: length(directory.shops),
-      stocked: length(shops),
-      largest: largest(shops),
-      abroad: length(directory.abroad),
-      abroad_cheapest: cheapest_abroad(directory.abroad),
-      unpriced_abroad: Enum.count(directory.abroad, &is_nil(&1.delivery)),
-      delivery_from: min_price(directory.shops, & &1.shipping_from),
-      free_from: min_price(directory.shops, & &1.free_shipping_from),
-      shops: shop_rows(shops),
-      singles_count: length(singles),
-      singles_basis: value.basis,
-      singles_names: Enum.map(singles, & &1.name),
-      products_path: Paths.page_path(region, :products),
-      cards_path: Paths.page_path(region, :cards),
-      card_value_path: TcgCheapWeb.Article.path(region, :card_value),
-      facts_checked_on: @facts_checked_on
-    }
-  end
-
-  defp min_price(shops, field) do
-    shops
-    |> Enum.map(field)
-    |> Enum.reject(&is_nil/1)
-    |> Enum.min(Decimal, fn -> nil end)
-  end
-
-  # The shops with the most of their offers in stock, the guide's own count:
-  # it says what the shop has, not what the guide can price.
-  defp shop_rows(shops) do
-    shops
-    |> Enum.sort_by(&{-&1.sealed.in_stock, &1.name})
-    |> Enum.take(@shop_rows)
-    |> Enum.map(fn shop ->
-      %{
-        name: shop.name,
-        delivery: shop.shipping_from,
-        free_from: shop.free_shipping_from
-      }
-    end)
-  end
-
-  defp largest(shops) do
-    shops
-    |> Enum.sort_by(&{-&1.sealed.in_stock, &1.name})
-    |> Enum.take(2)
-    |> Enum.map(& &1.name)
-  end
-
-  # The cheapest deliveries the shops abroad publish for Czechia. A shop whose
-  # delivery price the guide does not know is listed, not priced.
-  defp cheapest_abroad(abroad) do
-    abroad
-    |> Enum.filter(&(&1.delivery && &1.delivery.shipping_from))
-    |> Enum.sort_by(& &1.delivery.shipping_from, Decimal)
-    |> Enum.take(@abroad_rows)
-    |> Enum.map(&{&1.name, &1.delivery.shipping_from})
+    %{today: rows.today, rows: rows, facts_checked_on: @facts_checked_on}
   end
 
   @impl true
   def blocks(data) do
-    [{:lead, lead(data)}] ++
-      shops_section(data) ++
-      singles_section(data) ++
-      abroad_section(data) ++
-      [
-        {:h2, "Padělky"},
-        {:p,
-         "Padělané boostery se podle obchodu Bubuobchod prodávají hlavně ve " <>
-           "večerkách a vietnamských prodejnách a většinou nejsou v angličtině. " <>
-           "Jazyk ale sám o padělku nerozhoduje: podle stejného návodu může být " <>
-           "originální i booster v jiném jazyce. Originální booster se podle něj " <>
-           "nesežene pod 50 Kč, nemá na okrajích zoubky a grafiku má přesně uprostřed."},
-        {:note,
-         "Tvrzení o padělcích pochází z návodu obchodu Bubuobchod, ověřeného " <>
-           Format.date(data.facts_checked_on) <> "."},
-        {:h2, "Zdroje"},
-        {:sources,
-         [
-           {"Bubuobchod: jak poznat falešné Pokémon produkty",
-            "https://www.bubuobchod.cz/jak-poznat-falesne-pokemon-produkty"}
-         ]}
-      ]
+    Layouts.where_to_buy(data.rows, text(data.rows)) ++ counterfeit_section(data)
   end
 
-  defp lead(%{cheapest: nil} = data) do
-    "V našich datech dnes nemá žádný z #{Format.number(data.domestic)} českých obchodů " <>
-      "anglický booster skladem. Ceny se obnovují každý den."
+  # The page's words: the layout writes the counts, the prices, the shop names
+  # and the links into them; the counted nouns are chosen by their number, so
+  # one shop reads "1 z 1 českého obchodu" and one shop abroad "posílá i 1
+  # zahraniční obchod".
+  defp text(rows) do
+    %{
+      lead:
+        "Produkty skladem dnes: %{stocked} z %{domestic} " <>
+          domestic_shops(rows.domestic) <> "; " <> offer_sentence(rows.cheapest),
+      lead_none: lead_none(rows.domestic),
+      stocked: "Obchody skladem",
+      stocked_value: "%{stocked} z %{domestic}",
+      stocked_caption: domestic_shops(rows.domestic),
+      largest: "nejvíc produktů: %{names}",
+      names_separator: ", ",
+      cheapest_label: cheapest_label(rows.cheapest),
+      delivery_label: "Doprava od",
+      delivery_caption: "u českých obchodů se zbožím skladem",
+      free_label: "Zdarma od",
+      free_caption: "nejnižší limit obchodů se zbožím skladem",
+      shops_heading: "České obchody se skladem",
+      shops_empty_heading: "České obchody",
+      shops_empty: "Dnes nemá v našich datech skladem žádný český obchod.",
+      shops_basis:
+        "%{shops} v pořadí podle produktů skladem; cena je nejnižší doprava, kterou " <>
+          "obchod uvádí.",
+      singles_heading: "Kusové karty",
+      singles_none:
+        "Kusové karty nemá skladem žádný český obchod; u karty, kterou prodává " <>
+          "obchod v zahraničí, ukáže její stránka jeho cenu a dopravu.",
+      singles_one:
+        "Kusové karty má skladem jediný český obchod, %{name}; cenu a hodnocení " <>
+          "vidíš na stránce karty.",
+      singles_many:
+        "Kusové karty mají skladem %{names}; cenu a hodnocení vidíš na stránce " <>
+          "karty.",
+      abroad_heading: "Zahraniční obchody",
+      abroad_none: abroad_none(rows.abroad_total),
+      abroad_basis:
+        "Do Česka cenu dopravy " <>
+          abroad_uvadi(rows.abroad) <>
+          " %{count} " <>
+          abroad_shops(rows.abroad) <> "; níže ty s nejnižší cenou dopravy.",
+      abroad_unpriced: abroad_unpriced(rows.unpriced_abroad),
+      abroad_note: "posílá do Česka",
+      basis_domestic: "bez dopravy",
+      basis_abroad: "s dopravou do Česka",
+      in_stock: "%{count} skladem",
+      free_from: " · zdarma od %{price}",
+      delivery_from: "od %{price}",
+      shops_more: "Zobrazit další obchody (%{count})",
+      delivery_unknown: "cenu dopravy neznáme"
+    }
   end
 
-  defp lead(%{cheapest: %{product: product, verdict: verdict}} = data) do
-    "Pokémon produkty skladem #{count_verb(data.stocked)} dnes v našich datech " <>
-      "#{Format.number(data.stocked)} z #{Format.number(data.domestic)} českých obchodů." <>
-      largest_sentence(data) <>
-      singles_lead(data) <>
-      " Nejlevnější booster, #{product.name}, stojí " <>
-      "#{Format.price(verdict.cheapest.price)} v obchodě " <>
-      "#{Shops.name(verdict.cheapest.shop)}."
-  end
+  # A counted noun takes the form its number governs: one shop is a genitive
+  # singular, two to four the plural, five and more the genitive plural after
+  # the numeral, and the verb agrees with the counted subject.
+  defp domestic_shops(1), do: "českého obchodu"
+  defp domestic_shops(_count), do: "českých obchodů"
 
-  # 2–4 take the plural verb, 1 and 5+ the singular.
-  defp count_verb(count) when count in 2..4, do: "mají"
-  defp count_verb(_count), do: "má"
+  # The page prints the lowest Czech offer whenever a Czech shop has one, so
+  # the sentence names that comparison; an offer abroad is the lowest with
+  # delivery to Czechia.
+  defp offer_sentence(%{basis: :abroad}),
+    do: "nejnižší cena s dopravou do Česka: %{product} za %{price} (%{basis})."
 
-  defp largest_sentence(%{largest: [one]}), do: " Nejvíc nabídek má #{one}."
+  defp offer_sentence(_domestic),
+    do: "nejnižší cena v českých obchodech: %{product} za %{price} (%{basis})."
 
-  defp largest_sentence(%{largest: [first, second]}),
-    do: " Nejvíc nabídek mají #{first} a #{second}."
+  defp cheapest_label(%{basis: :abroad}), do: "Nejnižší cena s dopravou do Česka"
+  defp cheapest_label(_offer), do: "Nejnižší cena v českých obchodech"
 
-  defp largest_sentence(_none), do: ""
+  defp abroad_shops(1), do: "zahraniční obchod"
+  defp abroad_shops(count) when count in 2..4, do: "zahraniční obchody"
+  defp abroad_shops(_count), do: "zahraničních obchodů"
 
-  defp singles_lead(%{singles_count: 0}), do: " Kusové karty nemá skladem žádný z nich."
+  defp abroad_posila(count) when count in 2..4, do: "posílají"
+  defp abroad_posila(_count), do: "posílá"
 
-  defp singles_lead(%{singles_count: 1}), do: " Kusové karty má skladem jeden český obchod."
+  # "Uvádí" is the verb for one shop and for five and more; two to four take
+  # the plural.
+  defp abroad_uvadi(count) when count in 2..4, do: "uvádějí"
+  defp abroad_uvadi(_count), do: "uvádí"
 
-  defp singles_lead(%{singles_count: count}),
-    do: " Kusové karty #{count_verb(count)} skladem #{Format.number(count)} z nich."
+  defp abroad_possessive(1), do: "jeho"
+  defp abroad_possessive(_count), do: "jejich"
 
-  defp shops_section(%{shops: []}) do
-    [
-      {:h2, "České obchody"},
-      {:p, "Dnes nemá v našich datech skladem žádný český obchod."}
-    ]
-  end
-
-  defp shops_section(data) do
-    [
-      {:h2, "České obchody se skladem"},
-      {:p, "Tabulka ukazuje deset českých obchodů, které mají skladem nejvíc nabídek."},
-      {:table, ["Obchod", "Doprava od", "Zdarma od"], rows(data)},
-      {:p,
-       "Pomlčka znamená, že ten údaj nemáme." <>
-         delivery_sentence(data) <> products_link(data)},
-      {:p, chains_sentence()}
-    ]
-  end
-
-  defp rows(data) do
-    Enum.map(data.shops, fn shop ->
-      [
-        shop.name,
-        price_or_dash(shop.delivery),
-        price_or_dash(shop.free_from)
-      ]
-    end)
-  end
-
-  defp singles_section(%{singles_count: 0, singles_basis: :cardmarket} = data) do
-    [
-      {:h2, "Kusové karty"},
-      {:p,
-       "Kusové karty nemá skladem žádný český obchod, takže na stránce karty vidíš " <>
-         "jen trend Cardmarketu v korunách, ne nabídku obchodu." <> cards_link(data)}
-    ]
-  end
-
-  defp singles_section(%{singles_count: 0} = data) do
-    [
-      {:h2, "Kusové karty"},
-      {:p,
-       "Kusové karty nemá skladem žádný český obchod. Na stránce karty proto vidíš " <>
-         "cenu zahraničního obchodu bez dopravy a vedle ní jeho dopravu." <>
-         cards_link(data)}
-    ]
-  end
-
-  defp singles_section(%{singles_count: 1, singles_names: [name]} = data) do
-    [
-      {:h2, "Kusové karty"},
-      {:p,
-       "Kusové karty má skladem jediný obchod, #{name}. Na stránce karty vidíš jeho " <>
-         "cenu, hodnocení a vedle ní cenu Cardmarketu s dopravou; když kartu nemá nikdo, " <>
-         "zůstane jen trend Cardmarketu v korunách." <>
-         cards_link(data) <> value_link(data)}
-    ]
-  end
-
-  defp singles_section(%{singles_count: count, singles_names: names} = data) do
-    [
-      {:h2, "Kusové karty"},
-      {:p,
-       "Kusové karty #{count_verb(count)} skladem #{Format.shops(count)} " <>
-         "(#{Enum.join(names, ", ")}). Na stránce karty vidíš cenu obchodu skladem, " <>
-         "hodnocení a vedle ní cenu Cardmarketu s dopravou; když kartu nemá nikdo, " <>
-         "zůstane jen trend Cardmarketu v korunách." <>
-         cards_link(data) <> value_link(data)}
-    ]
-  end
-
-  defp cards_link(%{cards_path: nil}), do: ""
-
-  defp cards_link(%{cards_path: path}) do
-    " Všechny karty najdeš " <> ArticleText.link("v seznamu karet", path) <> "."
-  end
-
-  defp value_link(%{card_value_path: nil}), do: ""
-
-  defp value_link(%{card_value_path: path}),
+  # "žádný z 0 obchodů" and "z 1 obchodů" both read wrong, so the sentence
+  # names no count until there are shops to count in the plural.
+  defp lead_none(domestic) when domestic < 2,
     do:
-      " Jak cenu karty zjistit, " <>
-        ArticleText.link("popisujeme v samostatném článku", path) <> "."
+      "V našich datech dnes nemá anglický booster skladem žádný český obchod. " <>
+        "Ceny se obnovují každý den."
 
-  defp products_link(%{products_path: nil}), do: ""
-
-  defp products_link(%{products_path: path}),
+  defp lead_none(_domestic),
     do:
-      " Ceny všech produktů a jejich sklad najdeš " <>
-        ArticleText.link("v seznamu produktů", path) <> "."
+      "V našich datech dnes nemá anglický booster skladem žádný z %{shops} " <>
+        "českých obchodů. Ceny se obnovují každý den."
 
-  defp abroad_section(%{abroad: 0}), do: []
+  defp abroad_none(count) do
+    "Do Česka " <>
+      abroad_posila(count) <>
+      " i %{count} " <>
+      abroad_shops(count) <>
+      "; " <>
+      abroad_possessive(count) <>
+      " dopravu neznáme, nebo ji neumíme přepočítat na koruny, proto " <>
+      abroad_possessive(count) <>
+      " ceny nepočítáme."
+  end
 
-  defp abroad_section(data) do
+  defp abroad_unpriced(1),
+    do: "U dalšího obchodu dopravu neznáme, nebo ji neumíme přepočítat na koruny."
+
+  defp abroad_unpriced(_count),
+    do: "U %{count} dalších obchodů dopravu neznáme, nebo ji neumíme přepočítat na koruny."
+
+  defp counterfeit_section(data) do
     [
-      {:h2, "Zahraniční obchody"},
+      {:h2, "Padělky"},
       {:p,
-       "Do Česka posílají i zahraniční obchody; v našich datech jich je " <>
-         "#{Format.number(data.abroad)}. Ceny produktů od nich počítáme i s dopravou " <>
-         "do Česka, u karty vidíš cenu obchodu a dopravu vedle ní." <>
-         abroad_delivery(data.abroad_cheapest) <> unpriced(data)}
+       "Padělek se podle " <>
+         ArticleText.link(
+           "návodu Bubuobchod",
+           "https://www.bubuobchod.cz/jak-poznat-falesne-pokemon-produkty"
+         ) <>
+         " pozná z obalu a QR kódu: originální booster je naplněný až po okraj, " <>
+         "falešný je volný, a po rozbalení má originál nahoře QR kód pro Pokémon " <>
+         "TCG Online."},
+      {:note, "Ověřeno " <> Format.date(data.facts_checked_on) <> "."}
     ]
   end
-
-  defp abroad_delivery([]), do: ""
-
-  defp abroad_delivery(rows) do
-    " Nejlevnější doprava do Česka je u obchodů " <>
-      (rows
-       |> Enum.map(fn {name, price} -> "#{name} (#{Format.price(price)})" end)
-       |> join_cs()) <> "."
-  end
-
-  defp join_cs([one]), do: one
-
-  defp join_cs(items) do
-    {init, [last]} = Enum.split(items, -1)
-    Enum.join(init, ", ") <> " a " <> last
-  end
-
-  defp unpriced(%{unpriced_abroad: 0}), do: ""
-
-  defp unpriced(%{unpriced_abroad: count}),
-    do: " U #{Format.number(count)} z nich cenu dopravy neznáme, proto jejich ceny nepočítáme."
-
-  defp delivery_sentence(%{delivery_from: nil}), do: ""
-
-  defp delivery_sentence(%{delivery_from: delivery} = data) do
-    " Nejnižší doprava ze všech českých obchodů je " <>
-      Format.price(delivery) <> "." <> free_sentence(data)
-  end
-
-  defp free_sentence(%{free_from: nil}), do: ""
-
-  defp free_sentence(%{free_from: free}),
-    do: " Nejnižší zveřejněný práh dopravy zdarma je " <> Format.price(free) <> "."
-
-  # The readers also ask about chains; Lidl and Alza are not among the shops
-  # the guide reads, while a shop with a pickup store shows its city on the
-  # product page's offer row.
-  defp chains_sentence do
-    "Řetězce jako Lidl nebo Alza nesledujeme. U obchodů s osobním odběrem " <>
-      "ukazuje stránka produktu město."
-  end
-
-  defp price_or_dash(nil), do: "—"
-  defp price_or_dash(%Decimal{} = price), do: Format.price(price)
 end
