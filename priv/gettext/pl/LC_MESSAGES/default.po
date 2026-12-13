@@ -1376,11 +1376,6 @@ msgstr ""
 msgid "%{name}: przedsprzedaż od %{price} – %{shop}."
 msgstr ""
 
-#: lib/tcg_cheap_web/seo/product.ex:188
-#, elixir-autogen, elixir-format
-msgid "%{verdict} – typowa cena w %{shops} sklepach to %{typical}."
-msgstr ""
-
 #: lib/tcg_cheap_web/seo/product.ex:186
 #, elixir-autogen, elixir-format
 msgid "%{verdict} – typowa cena z dostawą: %{typical}."
@@ -5590,6 +5585,11 @@ msgstr ""
 #: lib/tcg_cheap_web/shops_text.ex:84
 #, elixir-autogen, elixir-format
 msgid "Z zagranicy (cena, sklep, kraj)"
+msgstr ""
+
+#: lib/tcg_cheap_web/seo/product.ex:188
+#, elixir-autogen, elixir-format
+msgid "%{verdict} – typowa cena w %{shops} to %{typical}."
 msgstr ""
 
 #: lib/tcg_cheap_web/card_text.ex:36

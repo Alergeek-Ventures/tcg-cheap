@@ -1361,11 +1361,6 @@ msgstr "%{name}: a legalacsonyabb ár most %{price} (%{shop})."
 msgid "%{name}: przedsprzedaż od %{price} – %{shop}."
 msgstr "%{name}: előrendelés %{price}-tól (%{shop})."
 
-#: lib/tcg_cheap_web/seo/product.ex:188
-#, elixir-autogen, elixir-format
-msgid "%{verdict} – typowa cena w %{shops} sklepach to %{typical}."
-msgstr "%{verdict}. Jellemző ár %{shops} boltban: %{typical}."
-
 #: lib/tcg_cheap_web/seo/product.ex:186
 #, elixir-autogen, elixir-format
 msgid "%{verdict} – typowa cena z dostawą: %{typical}."
@@ -5560,6 +5555,11 @@ msgstr "Külföldről"
 #, elixir-autogen, elixir-format
 msgid "Z zagranicy (cena, sklep, kraj)"
 msgstr "Külföldről (ár, üzlet, ország)"
+
+#: lib/tcg_cheap_web/seo/product.ex:188
+#, elixir-autogen, elixir-format
+msgid "%{verdict} – typowa cena w %{shops} to %{typical}."
+msgstr "%{verdict}. Jellemző ár %{shops}: %{typical}."
 
 #: lib/tcg_cheap_web/card_text.ex:36
 #, elixir-autogen, elixir-format
