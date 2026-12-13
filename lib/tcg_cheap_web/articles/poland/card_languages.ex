@@ -16,9 +16,14 @@ defmodule TcgCheapWeb.Articles.Poland.CardLanguages do
   The pack counts are the Japanese publisher's own product pages
   (pokemon-card.com), read on @facts_checked_on and linked in "Źródła"; the
   tile section is titled for them. No English pack count is recorded, so the
-  page sends the reader to the packaging for it. It says tournaments follow
-  the Play! Pokémon rules and links those rules, without claiming which
-  languages they accept.
+  page sends the reader to the packaging for it. The tournament rule is the
+  Play! Pokémon TCG Tournament Handbook's (revision of 1 September 2026, read
+  on @rules_checked_on and linked in "Źródła"): Japanese cards are `marked`
+  for it because their backs differ, no marked card may be played at a Play!
+  Pokémon tournament, and Championship Series events in Europe accept English,
+  French, German, Italian, Portuguese and Spanish cards. The drawing beside the
+  rule shows only the band both backs differ in, from the Japanese publisher's
+  own how-to-play page, read the same day.
   """
 
   use TcgCheapWeb.Article
@@ -30,13 +35,19 @@ defmodule TcgCheapWeb.Articles.Poland.CardLanguages do
   # The publisher's Japanese pages state these counts; no English count is
   # recorded, so the page writes none.
   @facts_checked_on ~D[2026-12-12]
+  @rules_checked_on ~D[2026-12-13]
   @japanese_booster 5
   @japanese_high_class 10
 
   # Two tiles make a full row on a phone; four do on a wide screen.
   @tiles 4
 
-  @rules_url "https://play.pokemon.com/en-us/resources/rules/"
+  # Section 2.1 (a Japanese card's back is a marking) and 2.3/2.3.1 (the
+  # languages each rating zone accepts).
+  @handbook_url "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/play-pokemon/rules/play-pokemon-tcg-tournament-handbook-en.pdf"
+
+  # The publisher's own picture of both backs: the Japanese band is yellow.
+  @backs_url "https://www.pokemon-card.com/howtoplay/"
 
   @description "Angielska karta to pewny wybór do gry w Polsce, japońska – do kolekcji. " <>
                  "Sprawdź, ile kart ma booster i czym różnią się wydania."
@@ -148,9 +159,11 @@ defmodule TcgCheapWeb.Articles.Poland.CardLanguages do
   end
 
   defp lead do
-    "Do gry w Polsce kupuj angielskie karty: sprzedają je sklepy, które sprawdzamy. " <>
-      "Japońskie karty są równie oryginalne, ale to osobny produkt z własnym " <>
-      "opakowaniem i rynkiem – dlatego wybiera je kolekcjoner, nie gracz."
+    "Do gry w Polsce kupuj angielskie karty: sprzedają je sklepy, które sprawdzamy, " <>
+      "a na turnieju Play! Pokémon japońskimi kartami nie zagrasz, bo regulamin " <>
+      "uznaje je za oznaczone. Japońskie karty są równie oryginalne, ale to osobny " <>
+      "produkt z własnym opakowaniem i rynkiem – dlatego wybiera je kolekcjoner, " <>
+      "nie gracz."
   end
 
   # Today's English products in stock; only a photo they really carry is shown.
@@ -204,16 +217,57 @@ defmodule TcgCheapWeb.Articles.Poland.CardLanguages do
                "Cenę japońskiego boostera pokazujemy tylko w parze powyżej, nie w zestawieniach."
              ],
              [
-               "Co to znaczy dla talii",
-               "Brakującą kartę porównasz u nas z ofertami sklepów.",
-               "Talie turniejowe rozgrywa się według " <>
-                 ArticleText.link("regulaminu Play! Pokémon", @rules_url) <>
-                 " – sprawdź go przed zakupem."
+               "Język na turnieju",
+               "Język dozwolony w Europie; karty z polskich sklepów są po angielsku.",
+               "Regulamin uznaje je za oznaczone, bo mają inny rewers: nie da się nimi " <>
+                 "grać na żadnym turnieju Play! Pokémon."
              ]
            ]
          }},
-        {:p, "Nie oceniamy, czy karta pasuje do twojej talii: to zależy od regulaminu turnieju."}
+        {:p, marked_rule()},
+        {:diagram, backs_diagram()},
+        {:p, languages_rule()},
+        {:p,
+         "Regulamin: „TCG Tournament Handbook”, wersja z 1 września 2026, czytana " <>
+           "13 grudnia 2026 – " <> ArticleText.link("PDF", @handbook_url) <> "."}
       ]
+  end
+
+  # "Oznaczone" is the handbook's own word, so it is explained before the rule:
+  # a marked card can be told apart without seeing its face, and Japanese backs
+  # differ from every other Pokémon card's back.
+  defp marked_rule do
+    "Regulamin (rozdział 2.1) traktuje japońskie karty jak **oznaczone**, czyli " <>
+      "takie, które da się rozpoznać, nie widząc obrazka: japoński rewers różni się " <>
+      "od rewersu wszystkich pozostałych kart Pokémon. Oznaczonych kart nie wolno " <>
+      "grać na żadnym turnieju Play! Pokémon. Karta musi też pasować do formatu " <>
+      "turnieju – w formacie Standard to karty z zestawów, które wydawca wtedy " <>
+      "dopuszcza."
+  end
+
+  # The whole rule for languages: the rating zone decides at Championship
+  # Series events, the organizer everywhere else.
+  defp languages_rule do
+    "Na turniejach Championship Series języki zależą od strefy (rozdział 2.3); " <>
+      "w Europie wolno grać kartami angielskimi, francuskimi, niemieckimi, " <>
+      "włoskimi, portugalskimi i hiszpańskimi (2.3.1). O językach na pozostałych " <>
+      "turniejach i w ligach decyduje organizator."
+  end
+
+  # The two backs side by side: the band is the whole visible difference, and it
+  # is only a band, so the drawing never copies a logo or the artwork.
+  defp backs_diagram do
+    %{
+      kind: :card_backs_edition,
+      title: "Rewers: wydanie angielskie i japońskie",
+      description:
+        "Dwa rewersy obok siebie: po lewej angielski z niebieską ramką, po prawej " <>
+          "japoński z żółtą; układ w środku jest ten sam.",
+      callouts: [
+        "Angielski: niebieska ramka wokół rewersu.",
+        "Japoński: żółta ramka; reszta układu jest taka sama."
+      ]
+    }
   end
 
   # Two boosters, one of each edition, from the catalogue itself: the picture
@@ -316,7 +370,9 @@ defmodule TcgCheapWeb.Articles.Poland.CardLanguages do
 
   defp facts_note(checked_on) do
     Format.sentence(
-      "Liczby kart w japońskich opakowaniach sprawdzone " <> Format.date(checked_on) <> "."
+      "Liczby kart w japońskich opakowaniach sprawdzone " <>
+        Format.date(checked_on) <>
+        ", a regulamin turniejowy " <> Format.date(@rules_checked_on) <> "."
     )
   end
 
@@ -326,7 +382,9 @@ defmodule TcgCheapWeb.Articles.Poland.CardLanguages do
        "https://www.pokemon-card.com/products/sv/sv5.html"},
       {"Pokémon Card Game (Japonia): High Class Pack „Terastal Fest ex” – 10 kart w paczce",
        "https://www.pokemon-card.com/products/sv/sv8a.html"},
-      {"Play! Pokémon: materiały i regulaminy turniejowe", @rules_url}
+      {"Pokémon Card Game (Japonia): jak wygląda karta i jej rewers", @backs_url},
+      {"Play! Pokémon: TCG Tournament Handbook, wersja z 1 września 2026 " <>
+         "(języki legalne, karty oznaczone)", @handbook_url}
     ]
   end
 end

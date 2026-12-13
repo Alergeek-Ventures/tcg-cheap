@@ -583,6 +583,19 @@ defmodule TcgCheapWeb.ArticleComponents do
               rx="8"
             />
             <rect class="article-back-face" x="164" y="24" width="60" height="92" rx="4" />
+          <% @kind == :card_backs_edition -> %>
+            <%!-- The same back in both editions: the band is what changes. --%>
+            <rect class="article-back-band" x="68" y="16" width="76" height="108" rx="8" />
+            <rect class="article-back-face" x="76" y="24" width="60" height="92" rx="4" />
+            <rect
+              class="article-back-band article-back-band-japanese"
+              x="156"
+              y="16"
+              width="76"
+              height="108"
+              rx="8"
+            />
+            <rect class="article-back-face" x="164" y="24" width="60" height="92" rx="4" />
           <% @kind == :card_wear -> %>
             <rect class="article-wear-panel" x="8" y="34" width="88" height="120" rx="6" />
             <rect class="article-wear-panel" x="106" y="34" width="88" height="120" rx="6" />
@@ -637,6 +650,7 @@ defmodule TcgCheapWeb.ArticleComponents do
   defp drawing_view(:card_pair), do: "0 0 300 264"
   defp drawing_view(:card_wear), do: "0 0 300 166"
   defp drawing_view(:card_backs), do: "0 0 300 140"
+  defp drawing_view(:card_backs_edition), do: "0 0 300 140"
   defp drawing_view(:parcel), do: "0 0 300 220"
   defp drawing_view(:sealed), do: "0 0 300 220"
 
@@ -665,6 +679,12 @@ defmodule TcgCheapWeb.ArticleComponents do
   # The back's border, official left and counterfeit right: the two colours the
   # drawing shows side by side.
   defp drawing_marks(:card_backs, count) do
+    [{40, 70, 68, 70}, {240, 70, 232, 70}]
+    |> Enum.take(count)
+  end
+
+  # The same band in both editions, official left and Japanese right.
+  defp drawing_marks(:card_backs_edition, count) do
     [{40, 70, 68, 70}, {240, 70, 232, 70}]
     |> Enum.take(count)
   end
