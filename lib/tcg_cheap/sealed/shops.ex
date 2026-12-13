@@ -192,6 +192,25 @@ defmodule TcgCheap.Sealed.Shops do
     do: match?({:ok, %Shop{country: ^country, home_market: true}}, fetch(key))
 
   @doc """
+  Whether a shop abroad delivers to the market at a price the guide knows
+  (`Market.terms/2`), so a price from abroad there includes its delivery. A
+  market without one prices only its own shops' items and says nothing about
+  delivery from abroad. `kind` picks the offers a sentence is about:
+  `:sealed` for a shop that sells sealed products, `:singles` for one that
+  reads single cards. Needs no data read.
+  """
+  @spec abroad?(Market.t(), :sealed | :singles) :: boolean()
+  def abroad?(%Market{} = market, kind \\ :sealed) do
+    shops =
+      case kind do
+        :sealed -> Enum.reject(all(), & &1.singles_only)
+        :singles -> singles_shops(market)
+      end
+
+    Enum.any?(shops, &match?({:delivered, _delivery}, Market.terms({:ok, &1}, market)))
+  end
+
+  @doc """
   Whether the market has single cards from shops: a shop reading singles
   (`singles_categories` or `singles_markers`) is at home there or has a
   delivery with a known price to its country, so its offers count there

@@ -62,6 +62,8 @@ defmodule TcgCheapWeb.BrowseLive do
 
   @impl true
   def mount(_params, _session, socket) do
+    list_prices_note = RegionText.list_prices_note()
+
     {:ok,
      socket
      |> VisitorLocation.assign_location()
@@ -72,7 +74,12 @@ defmodule TcgCheapWeb.BrowseLive do
        set_card_count: nil,
        # A reconnect mounts the page again; its view was already counted.
        remount?: connected?(socket) and get_connect_params(socket)["_mounts"] != 0,
-       list_restore: if(connected?(socket), do: get_connect_params(socket)["_guide_list"])
+       list_restore: if(connected?(socket), do: get_connect_params(socket)["_guide_list"]),
+       # The note names a shop abroad's delivery only where the market has
+       # such a shop, so elsewhere a row keeps its own "with delivery"
+       # qualifier. The note and the flag are read once here, not per row.
+       list_prices_note: list_prices_note,
+       delivery_noted?: list_prices_note != nil and Region.abroad?(socket.assigns.region, :sealed)
      )
      |> stream_configure(:products, dom_id: &"product-#{&1.product.slug}")
      |> stream_configure(:cards, dom_id: &"card-#{&1.card.id}")
@@ -978,11 +985,11 @@ defmodule TcgCheapWeb.BrowseLive do
                 <.link patch={list_path(@filters, edition: nil)}>{gettext("pokaż")}</.link>
               </p>
               <p
-                :if={@filters.mode == :products && RegionText.list_prices_note()}
+                :if={@filters.mode == :products && @list_prices_note}
                 id="guide-prices-note"
                 class="guide-note guide-prices-note"
               >
-                {RegionText.list_prices_note()}
+                {@list_prices_note}
               </p>
               <p
                 :if={@filters.mode == :products && @filters.sort}
@@ -1068,7 +1075,7 @@ defmodule TcgCheapWeb.BrowseLive do
                   <.product_row
                     summary={summary}
                     priority={summary.product.id == @priority_product_id}
-                    delivery_noted?={RegionText.list_prices_note() != nil}
+                    delivery_noted?={@delivery_noted?}
                     cardmarket?
                   />
                 </li>

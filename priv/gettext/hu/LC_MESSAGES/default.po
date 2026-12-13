@@ -5537,3 +5537,8 @@ msgstr "A régebbi kártyáknál a Cardmarket-trend különböző állapotú és
 #, elixir-autogen, elixir-format
 msgid "Wszystkie karty na tej liście mają cenę Cardmarket."
 msgstr "Ezen a listán minden kártyának van Cardmarket-ára."
+
+#: lib/tcg_cheap_web/shops_text.ex:67
+#, elixir-autogen, elixir-format
+msgid "Tabela obejmuje najnowsze sety, których booster nasze sklepy miały lub mają: na stanie, w przedsprzedaży albo w zapisanej historii cen. Set bez boostera w katalogu wypada. Cena to najtańsza oferta boostera: w kraju bez dostawy. Stan z ostatniego sprawdzenia tych sklepów, nie z całego rynku."
+msgstr "A táblázat azokat a legújabb seteket tartalmazza, amelyek boosterje a boltjainkban volt vagy van: raktáron, előrendelésben vagy a tárolt ártörténetben. A katalógusban booster nélküli set kimarad. Az ár a booster legolcsóbb ajánlata: belföldön szállítás nélkül. A készlet e boltok legutóbbi ellenőrzéséből származik, nem az egész piacéból."

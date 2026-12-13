@@ -131,6 +131,16 @@ defmodule TcgCheapWeb.Region do
   @spec own_singles?(t()) :: boolean()
   def own_singles?(%__MODULE__{market: market}), do: Shops.own_singles?(market)
 
+  @doc """
+  Whether a shop abroad delivers to the region's market at a price the guide
+  knows (`TcgCheap.Sealed.Shops.abroad?/2`), so a price from abroad there
+  includes its delivery. `:sealed` (the default) asks about sealed products,
+  `:singles` about single cards. Without one its pages say nothing about
+  delivery from abroad.
+  """
+  @spec abroad?(t(), :sealed | :singles) :: boolean()
+  def abroad?(%__MODULE__{market: market}, kind \\ :sealed), do: Shops.abroad?(market, kind)
+
   @doc "Sets the region this process renders."
   @spec put(t()) :: t()
   def put(%__MODULE__{} = region) do
