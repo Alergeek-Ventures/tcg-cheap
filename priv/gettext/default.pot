@@ -1780,6 +1780,11 @@ msgstr ""
 msgid "Booster Boxy"
 msgstr ""
 
+#: lib/tcg_cheap/sealed/kinds.ex:72
+#, elixir-autogen, elixir-format
+msgid "Elite Trainer Boxy"
+msgstr ""
+
 #: lib/tcg_cheap/sealed/kinds.ex:71
 #, elixir-autogen, elixir-format
 msgid "Boostery"
