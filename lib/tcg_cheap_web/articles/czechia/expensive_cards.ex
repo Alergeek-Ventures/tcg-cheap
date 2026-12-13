@@ -26,7 +26,7 @@ defmodule TcgCheapWeb.Articles.Czechia.ExpensiveCards do
 
   # The other Czech shops that sell singles were opened and read on this day;
   # the ranking's prices carry their own, daily date.
-  @facts_checked_on ~D[2026-12-11]
+  @facts_checked_on ~D[2026-12-12]
 
   @impl true
   def topic, do: :expensive_cards
@@ -199,7 +199,7 @@ defmodule TcgCheapWeb.Articles.Czechia.ExpensiveCards do
          "obchody. Kusové karty " <>
          singles_sentence(data) <>
          " Další čeští prodejci kusové karty prodávají, například Gengar.cz, " <>
-         "Cardstore.cz a Zardo Cards, ale v žebříčku nejsou: počítáme jen obchody, " <>
+         "Zardo Cards a ShadowBall, ale v žebříčku nejsou: počítáme jen obchody, " <>
          "které sledujeme."},
       {:note,
        "Údaj o dalších obchodech jsme ověřili " <>

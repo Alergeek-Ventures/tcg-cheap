@@ -8,7 +8,10 @@ defmodule TcgCheap.Sealed.Shops.Czechia do
   pages). Delivery
   within Czechia is each shop's cheapest standard parcel and its free-delivery
   threshold as the shop states them in November 2026; nil where it states none.
-  Singles have no market here yet.
+  Bulbazard's single cards and Cardstore's English ones (its Japanese cards are
+  another category) are read from a category of their own. Other Czech shops
+  selling singles (Gengar, Zardo Cards, Kartamanie, Pokémoní máma, ShadowBall)
+  are not read.
   """
 
   alias TcgCheap.Sealed.Shop
@@ -135,12 +138,15 @@ defmodule TcgCheap.Sealed.Shops.Czechia do
       free_shipping_from: nil,
       pickup_city: "Praha"
     },
+    # Its English single cards are a category of their own (35 pages in
+    # December 2026); the Japanese ones are another category and stay unread.
     %Shop{
       key: "cardstore",
       name: "Cardstore",
       host: "www.cardstore.cz",
       source: Shoptet,
       listing_paths: ["/pokemon-produkty/"],
+      singles_categories: ["/anglicke-karty/"],
       currency: "CZK",
       country: "CZ",
       max_pages: 40,
