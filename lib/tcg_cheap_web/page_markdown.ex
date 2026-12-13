@@ -15,6 +15,7 @@ defmodule TcgCheapWeb.PageMarkdown do
 
   alias TcgCheapWeb.{
     CardRecords,
+    CardText,
     Format,
     ListingComponents,
     OfferComponents,
@@ -866,9 +867,7 @@ defmodule TcgCheapWeb.PageMarkdown do
   # leaves out.
   defp old_card_note(%{card: card} = page) do
     if Expensive.old_card?(card) and cardmarket_shown?(page) do
-      gettext(
-        "Przy starszych kartach trend Cardmarket miesza egzemplarze w różnym stanie i z oceną, więc nie mówi, ile kosztuje karta: zwykły Gengar ze Skyridge miał trend 8549 €, a najtańszy egzemplarz kosztował 325 €."
-      )
+      CardText.old_card_note()
     end
   end
 

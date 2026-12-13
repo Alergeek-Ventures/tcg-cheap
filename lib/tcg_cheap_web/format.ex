@@ -118,9 +118,14 @@ defmodule TcgCheapWeb.Format do
     end
   end
 
-  @doc ~S'Formats a Cardmarket price in euro: "1 299,99 €".'
-  @spec eur(Decimal.t()) :: String.t()
-  def eur(%Decimal{} = value) do
+  @doc ~S'Formats a Cardmarket price in euro: "1 299,99 €", or whole euros with `places: 0`: "8 549 €".'
+  @spec eur(Decimal.t(), non_neg_integer()) :: String.t()
+  def eur(value, places \\ 2)
+
+  def eur(%Decimal{} = value, 0),
+    do: value |> Decimal.round(0) |> Decimal.to_integer() |> number() |> with_currency("€")
+
+  def eur(%Decimal{} = value, _places) do
     [whole, fraction] =
       value |> Decimal.round(2) |> Decimal.to_string(:normal) |> String.split(".")
 

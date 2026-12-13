@@ -2799,11 +2799,6 @@ msgstr "Gids"
 msgid "500 najdroższych angielskich kart od ery Sword & Shield, od najdroższej. Wybierz rozszerzenie albo pokaż tylko te, które kupisz teraz w polskim sklepie."
 msgstr "De 500 duurste Engelse kaarten vanaf het Sword & Shield-tijdperk, de duurste eerst. Kies een set of toon alleen de kaarten die je nu bij een Poolse winkel kunt kopen."
 
-#: lib/tcg_cheap_web/live/expensive_cards_live.ex:670
-#, elixir-autogen, elixir-format
-msgid "Ceny z dziś podajemy dla kart od ery Sword & Shield (od listopada 2019). Przy starszych kartach trend Cardmarket miesza egzemplarze w różnym stanie i z oceną, więc nie mówi, ile kosztuje karta: zwykły Gengar ze Skyridge miał trend 8549 €, a najtańszy egzemplarz kosztował 325 €."
-msgstr "De prijzen van vandaag geven we voor kaarten vanaf het Sword & Shield-tijdperk (sinds november 2019). Bij oudere kaarten mengt de Cardmarket-trend exemplaren in allerlei staat en gegradeerde exemplaren, dus hij zegt niet wat de kaart kost: de gewone Gengar uit Skyridge had een trend van 8549 €, terwijl het goedkoopste exemplaar 325 € kostte."
-
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:442
 #, elixir-autogen, elixir-format
 msgid ", największym takim serwisie w Europie. Najdroższe z nich kosztują dziś nie miliony dolarów, tylko tysiące złotych."
@@ -5545,12 +5540,6 @@ msgstr "Prijsband: %{band}."
 msgid "Przedziały liczą karty na stanie w sklepach. Karty bez ceny Cardmarket są poza przedziałami."
 msgstr "De banden tellen de kaarten die in de winkels op voorraad zijn. Kaarten zonder Cardmarket-prijs vallen buiten de prijsbanden."
 
-#: lib/tcg_cheap_web/live/single_live.ex:146
-#: lib/tcg_cheap_web/page_markdown.ex:864
-#, elixir-autogen, elixir-format
-msgid "Przy starszych kartach trend Cardmarket miesza egzemplarze w różnym stanie i z oceną, więc nie mówi, ile kosztuje karta: zwykły Gengar ze Skyridge miał trend 8549 €, a najtańszy egzemplarz kosztował 325 €."
-msgstr "Bij oudere kaarten mengt de Cardmarket-trend exemplaren in allerlei staat en gegradeerde exemplaren, dus hij zegt niet wat de kaart kost: de gewone Gengar uit Skyridge had een trend van 8549 €, terwijl het goedkoopste exemplaar 325 € kostte."
-
 #: lib/tcg_cheap_web/live/browse_live.ex:1023
 #, elixir-autogen, elixir-format
 msgid "Wszystkie karty na tej liście mają cenę Cardmarket."
@@ -5595,3 +5584,13 @@ msgstr "Uit het buitenland"
 #, elixir-autogen, elixir-format
 msgid "Z zagranicy (cena, sklep, kraj)"
 msgstr "Uit het buitenland (prijs, winkel, land)"
+
+#: lib/tcg_cheap_web/card_text.ex:36
+#, elixir-autogen, elixir-format
+msgid "Ceny z dziś podajemy dla kart od ery Sword & Shield (od listopada 2019). Przy starszych kartach trend Cardmarket miesza egzemplarze w różnym stanie i z oceną, więc nie mówi, ile kosztuje karta. Przykład z %{date}: zwykły Gengar ze Skyridge miał trend %{trend}, a najtańszy egzemplarz kosztował %{cheapest}."
+msgstr "De prijzen van vandaag geven we voor kaarten vanaf het Sword & Shield-tijdperk (sinds november 2019). Bij oudere kaarten mengt de Cardmarket-trend exemplaren in allerlei staat en gegradeerde exemplaren, dus hij zegt niet wat de kaart kost. Een voorbeeld met de cijfers van %{date}: de gewone Gengar uit Skyridge had een trend van %{trend}, terwijl het goedkoopste exemplaar %{cheapest} kostte."
+
+#: lib/tcg_cheap_web/card_text.ex:24
+#, elixir-autogen, elixir-format
+msgid "Przy starszych kartach trend Cardmarket miesza egzemplarze w różnym stanie i z oceną, więc nie mówi, ile kosztuje karta. Przykład z %{date}: zwykły Gengar ze Skyridge miał trend %{trend}, a najtańszy egzemplarz kosztował %{cheapest}."
+msgstr "Bij oudere kaarten mengt de Cardmarket-trend exemplaren in allerlei staat en gegradeerde exemplaren, dus hij zegt niet wat de kaart kost. Een voorbeeld met de cijfers van %{date}: de gewone Gengar uit Skyridge had een trend van %{trend}, terwijl het goedkoopste exemplaar %{cheapest} kostte."

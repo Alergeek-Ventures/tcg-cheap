@@ -22,6 +22,7 @@ defmodule TcgCheapWeb.ExpensiveCardsLive do
   alias TcgCheapWeb.{
     Article,
     CardRecords,
+    CardText,
     Format,
     Locale,
     Paths,
@@ -667,9 +668,7 @@ defmodule TcgCheapWeb.ExpensiveCardsLive do
                     )}
                   </li>
                   <li>
-                    {gettext(
-                      "Ceny z dziś podajemy dla kart od ery Sword & Shield (od listopada 2019). Przy starszych kartach trend Cardmarket miesza egzemplarze w różnym stanie i z oceną, więc nie mówi, ile kosztuje karta: zwykły Gengar ze Skyridge miał trend 8549 €, a najtańszy egzemplarz kosztował 325 €."
-                    )}
+                    {CardText.ranking_old_card_note()}
                   </li>
                   <li>
                     {gettext(
