@@ -11,7 +11,7 @@ defmodule TcgCheapWeb.PageMarkdown do
 
   alias TcgCheap.Cards
   alias TcgCheap.Cards.Expensive
-  alias TcgCheap.Sealed.{Catalogue, Editions, Kinds, Market, PriceGuide, RetailDeal}
+  alias TcgCheap.Sealed.{Catalogue, Editions, Kinds, Market, PriceGuide, RetailDeal, Shops}
 
   alias TcgCheapWeb.{
     CardRecords,
@@ -235,13 +235,11 @@ defmodule TcgCheapWeb.PageMarkdown do
 
   # A search whose every card lacks a shop leads with its counter under the
   # list's own heading, as the page's results do, then the cards under theirs.
-  defp cards_groups(cards, out_cards, %{stock: :out} = groups, search, set?) do
+  # The page states what its prices are there too, and no delivery: no shop
+  # has the card, so there is none to charge.
+  defp cards_groups(_cards, out_cards, %{stock: :out} = groups, search, _set?) do
     [
-      section(gettext("Karty"), [
-        card_counter(groups),
-        card_prices(search),
-        delivery_note(cards, set?)
-      ]),
+      section(gettext("Karty"), [card_counter(groups), cards_intro(), card_prices(search)]),
       cards_out(out_cards, groups, search)
     ]
   end
@@ -306,8 +304,11 @@ defmodule TcgCheapWeb.PageMarkdown do
   # copy.
   defp delivery_note(_cards, true), do: nil
 
-  defp delivery_note(cards, false),
-    do: OfferComponents.cards_delivery_note(card_shops(cards))
+  defp delivery_note(_cards, false),
+    do:
+      OfferComponents.cards_delivery_note(
+        Enum.map(Shops.singles_shops(Region.current().market), & &1.key)
+      )
 
   defp card_counter(groups),
     do: ListingComponents.card_count_label(groups.total, groups.stock, groups.main_count)
@@ -332,8 +333,6 @@ defmodule TcgCheapWeb.PageMarkdown do
       )
 
   defp cut_note(_more?, _loaded, _count), do: nil
-
-  defp card_shops(cards), do: for(%{offer: %{shop: shop}} <- cards, uniq: true, do: shop)
 
   # The list's price basis, in the page's words above it, with where the whole
   # catalogue is.
