@@ -11,9 +11,11 @@ defmodule TcgCheap.Sealed.Shops.Netherlands do
   whose robots.txt names its published product feed and asks automated
   clients to use it instead. Delivery within the Netherlands is each shop's
   cheapest standard parcel and its free-delivery threshold as the shop states
-  them in November 2026; nil where it states none. Singles have no market
-  here yet: RareCards, TCG King and PokeMagic are read for the Polish singles
-  prices.
+  them in November 2026; nil where it states none. Single cards are read
+  from RareCards, whose loose-card collection is a listing of its own, and
+  from Retro Gaming Shop, whose loose-card category is one; from PokeMagic
+  through its per-series categories, its language attribute keeping Japanese
+  cards out; and from TCG King by product type, the "Single Card" one.
   """
 
   alias TcgCheap.Sealed.Shop
@@ -899,6 +901,32 @@ defmodule TcgCheap.Sealed.Shops.Netherlands do
       max_pages: 2,
       shipping_from: Decimal.new("5.95"),
       free_shipping_from: nil,
+      pickup_city: nil
+    },
+    # Its single cards through the WooCommerce Store API, allowed in its
+    # robots.txt (checked 2026-12-12). The shop sells no sealed Pokémon: its
+    # "Pokémon Cards" category holds its loose cards alone, one category per
+    # set ("Scarlet & Violet 151 - Losse Kaarten"). The Store API publishes no
+    # product attributes (none of 100 products had any, checked 2026-12-12),
+    # so there is no language attribute to filter on; the language is stated
+    # in each product's description ("Taal: Engels" in every one sampled).
+    # https://www.retro-gamingshop.nl/levertijd-verzendkosten/ (2026-12-12):
+    # "Voor bestellingen onder €75,- rekenen we een vast verzendtarief van
+    # €3,95"; free from €75 to the Netherlands, Belgium and Germany. It has no
+    # visit address and takes no pickup.
+    %Shop{
+      key: "retrogamingshop",
+      name: "Retro Gaming Shop",
+      host: "www.retro-gamingshop.nl",
+      source: WooCommerce,
+      singles_categories: ["597"],
+      product_path: @root_product,
+      currency: "EUR",
+      singles_only: true,
+      country: "NL",
+      max_pages: 1,
+      shipping_from: Decimal.new("3.95"),
+      free_shipping_from: Decimal.new("75"),
       pickup_city: nil
     }
   ]
