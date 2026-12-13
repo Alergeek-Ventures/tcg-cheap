@@ -5378,12 +5378,6 @@ msgstr "Gradelt kártyák ma"
 msgid "Historia ceny Cardmarket"
 msgstr "Cardmarket ártörténet"
 
-#: lib/tcg_cheap_web/page_markdown.ex:841
-#, elixir-autogen, elixir-format
-msgid "Historia ceny tej karty zaczyna się %{date}."
-msgstr "Ennek a kártyának az ártörténete %{date} dátummal kezdődik."
-
-#: lib/tcg_cheap_web/page_markdown.ex:672
 #, elixir-autogen, elixir-format
 msgid "Karty w sklepach"
 msgstr "Kártyák a boltokban"
@@ -5392,11 +5386,6 @@ msgstr "Kártyák a boltokban"
 #, elixir-autogen, elixir-format
 msgid "Najdroższe oferty z oceną"
 msgstr "A legdrágább gradelt ajánlatok"
-
-#: lib/tcg_cheap_web/page_markdown.ex:851
-#, elixir-autogen, elixir-format
-msgid "Najniżej %{low}, najwyżej %{high}."
-msgstr "Legalacsonyabb %{low}, legmagasabb %{high}."
 
 #: lib/tcg_cheap_web/live/single_live.ex:567
 #: lib/tcg_cheap_web/page_markdown.ex:834
@@ -5436,11 +5425,6 @@ msgstr "Mutatva: %{shown} / %{graded}."
 #, elixir-autogen, elixir-format
 msgid "Trafność"
 msgstr "Relevancia"
-
-#: lib/tcg_cheap_web/page_markdown.ex:846
-#, elixir-autogen, elixir-format
-msgid "Trend na Cardmarket, bez dostawy: ceny z %{days} (od %{first} do %{last})."
-msgstr "Cardmarket-trend, szállítás nélkül: árak %{days} alapján (%{first}–%{last})."
 
 #: lib/tcg_cheap_web/live/browse_live.ex:627
 #: lib/tcg_cheap_web/live/browse_live.ex:918

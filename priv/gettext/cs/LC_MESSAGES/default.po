@@ -5409,12 +5409,6 @@ msgstr "Gradované karty dnes"
 msgid "Historia ceny Cardmarket"
 msgstr "Historie ceny na Cardmarketu"
 
-#: lib/tcg_cheap_web/page_markdown.ex:841
-#, elixir-autogen, elixir-format
-msgid "Historia ceny tej karty zaczyna się %{date}."
-msgstr "Historie ceny této karty začíná %{date}."
-
-#: lib/tcg_cheap_web/page_markdown.ex:672
 #, elixir-autogen, elixir-format
 msgid "Karty w sklepach"
 msgstr "Karty v obchodech"
@@ -5423,11 +5417,6 @@ msgstr "Karty v obchodech"
 #, elixir-autogen, elixir-format
 msgid "Najdroższe oferty z oceną"
 msgstr "Nejdražší nabídky s gradingem"
-
-#: lib/tcg_cheap_web/page_markdown.ex:851
-#, elixir-autogen, elixir-format
-msgid "Najniżej %{low}, najwyżej %{high}."
-msgstr "Nejníže %{low}, nejvýše %{high}."
 
 #: lib/tcg_cheap_web/live/single_live.ex:567
 #: lib/tcg_cheap_web/page_markdown.ex:834
@@ -5467,11 +5456,6 @@ msgstr "Ukazujeme %{shown} z %{graded}."
 #, elixir-autogen, elixir-format
 msgid "Trafność"
 msgstr "Relevance"
-
-#: lib/tcg_cheap_web/page_markdown.ex:846
-#, elixir-autogen, elixir-format
-msgid "Trend na Cardmarket, bez dostawy: ceny z %{days} (od %{first} do %{last})."
-msgstr "Trend Cardmarket, bez dopravy: ceny z %{days} (od %{first} do %{last})."
 
 #: lib/tcg_cheap_web/live/browse_live.ex:627
 #: lib/tcg_cheap_web/live/browse_live.ex:918
