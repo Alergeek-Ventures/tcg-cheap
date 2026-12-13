@@ -1433,12 +1433,6 @@ msgstr ""
 msgid "Pojedynczy booster"
 msgstr ""
 
-#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:94
-#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:369
-#, elixir-autogen, elixir-format
-msgid "w %{shop}"
-msgstr ""
-
 #: lib/tcg_cheap_web/page_markdown.ex:99
 #, elixir-autogen, elixir-format
 msgid "– %{shop}"
@@ -2327,11 +2321,6 @@ msgstr ""
 #: lib/tcg_cheap_web/live/card_value_live.ex:500
 #, elixir-autogen, elixir-format
 msgid "Czy stare karty Pokémon są coś warte?"
-msgstr ""
-
-#: lib/tcg_cheap_web/live/expensive_cards_live.ex:635
-#, elixir-autogen, elixir-format
-msgid "Dziś najdroższa karta na stanie w sklepach, które śledzimy, to %{card} (%{number}, %{set}): od %{price} w %{shop}."
 msgstr ""
 
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:904
@@ -5585,6 +5574,11 @@ msgstr ""
 #: lib/tcg_cheap_web/card_text.ex:36
 #, elixir-autogen, elixir-format
 msgid "Ceny z dziś podajemy dla kart od ery Sword & Shield (od listopada 2019). Przy starszych kartach trend Cardmarket miesza egzemplarze w różnym stanie i z oceną, więc nie mówi, ile kosztuje karta. Przykład z %{date}: zwykły Gengar ze Skyridge miał trend %{trend}, a najtańszy egzemplarz kosztował %{cheapest}."
+msgstr ""
+
+#: lib/tcg_cheap_web/live/expensive_cards_live.ex:636
+#, elixir-autogen, elixir-format
+msgid "Dziś najdroższa karta na stanie w sklepach, które śledzimy, to %{card} (%{number}, %{set}): od %{price} – %{shop}."
 msgstr ""
 
 #: lib/tcg_cheap_web/card_text.ex:24

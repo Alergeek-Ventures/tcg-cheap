@@ -91,7 +91,7 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
           <%= if @cheapest do %>
             <span class="set-chase-label">{gettext("Kupisz za")}</span>
             <strong>{Format.price(@cheapest.price)}</strong>
-            <span class="set-chase-detail">{gettext("w %{shop}", shop: priced_shop_name(@cheapest))
+            <span class="set-chase-detail">{gettext("– %{shop}", shop: priced_shop_name(@cheapest))
             |> glue_short_words()}</span>
           <% else %>
             <span class="set-chase-label">{gettext("Kupisz za")}</span>
@@ -366,7 +366,7 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
 
   @doc false
   def chase_source({:shop, offer}),
-    do: glue_short_words(gettext("w %{shop}", shop: card_shop_name(offer)))
+    do: glue_short_words(gettext("– %{shop}", shop: card_shop_name(offer)))
 
   def chase_source(:cardmarket), do: gettext("na Cardmarket")
 

@@ -1432,12 +1432,6 @@ msgstr "Booster em pré-venda"
 msgid "Pojedynczy booster"
 msgstr "Booster"
 
-#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:94
-#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:369
-#, elixir-autogen, elixir-format
-msgid "w %{shop}"
-msgstr "em %{shop}"
-
 #: lib/tcg_cheap_web/page_markdown.ex:99
 #, elixir-autogen, elixir-format
 msgid "– %{shop}"
@@ -2327,11 +2321,6 @@ msgstr "Todos os dias verificamos as ofertas de várias dezenas de lojas de cart
 #, elixir-autogen, elixir-format
 msgid "Czy stare karty Pokémon są coś warte?"
 msgstr "As cartas Pokémon antigas valem alguma coisa?"
-
-#: lib/tcg_cheap_web/live/expensive_cards_live.ex:635
-#, elixir-autogen, elixir-format
-msgid "Dziś najdroższa karta na stanie w sklepach, które śledzimy, to %{card} (%{number}, %{set}): od %{price} w %{shop}."
-msgstr "Hoje, a carta mais cara em stock nas lojas que acompanhamos é %{card} (%{number}, %{set}): a partir de %{price} em %{shop}."
 
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:904
 #, elixir-autogen, elixir-format
@@ -5587,6 +5576,11 @@ msgstr "Do estrangeiro (preço, loja, país)"
 #, elixir-autogen, elixir-format
 msgid "Ceny z dziś podajemy dla kart od ery Sword & Shield (od listopada 2019). Przy starszych kartach trend Cardmarket miesza egzemplarze w różnym stanie i z oceną, więc nie mówi, ile kosztuje karta. Przykład z %{date}: zwykły Gengar ze Skyridge miał trend %{trend}, a najtańszy egzemplarz kosztował %{cheapest}."
 msgstr "Só indicamos os preços de hoje para cartas a partir da era Sword & Shield (novembro de 2019). Nas cartas mais antigas, a tendência do Cardmarket mistura exemplares em estados diferentes e com classificação, por isso não diz quanto custa a carta. Um exemplo com os dados de %{date}: um Gengar normal da Skyridge tinha uma tendência de %{trend} e o exemplar mais barato custava %{cheapest}."
+
+#: lib/tcg_cheap_web/live/expensive_cards_live.ex:636
+#, elixir-autogen, elixir-format
+msgid "Dziś najdroższa karta na stanie w sklepach, które śledzimy, to %{card} (%{number}, %{set}): od %{price} – %{shop}."
+msgstr "Hoje, a carta mais cara em stock nas lojas que acompanhamos é %{card} (%{number}, %{set}): a partir de %{price} – %{shop}."
 
 #: lib/tcg_cheap_web/card_text.ex:24
 #, elixir-autogen, elixir-format
