@@ -2085,8 +2085,8 @@ msgstr "Cardmarket poka탑e eno ceno za vse jezike in stanja kart, zato je angle�
 #: lib/tcg_cheap_web/components/offer_components.ex:499
 #: lib/tcg_cheap_web/components/offer_components.ex:534
 #, elixir-autogen
-msgid "w tym darmowa dostawa"
-msgstr "vklju훾no z brezpla훾no dostavo"
+msgid "darmowa dostawa"
+msgstr "brezpla훾na dostava"
 
 #: lib/tcg_cheap_web/shops_text.ex:99
 #, elixir-autogen

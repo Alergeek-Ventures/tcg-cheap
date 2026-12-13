@@ -2055,8 +2055,8 @@ msgstr "Cardmarket uvádí jednu cenu pro všechny jazyky a stavy, takže anglic
 #: lib/tcg_cheap_web/components/offer_components.ex:499
 #: lib/tcg_cheap_web/components/offer_components.ex:534
 #, elixir-autogen
-msgid "w tym darmowa dostawa"
-msgstr "doprava zdarma započtena"
+msgid "darmowa dostawa"
+msgstr "doprava zdarma"
 
 #: lib/tcg_cheap_web/shops_text.ex:99
 #, elixir-autogen

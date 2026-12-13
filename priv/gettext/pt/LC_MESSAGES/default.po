@@ -2039,8 +2039,8 @@ msgstr "O Cardmarket dá um único preço para todas as línguas e estados, por 
 #: lib/tcg_cheap_web/components/offer_components.ex:499
 #: lib/tcg_cheap_web/components/offer_components.ex:534
 #, elixir-autogen
-msgid "w tym darmowa dostawa"
-msgstr "incl. portes grátis"
+msgid "darmowa dostawa"
+msgstr "portes grátis"
 
 #: lib/tcg_cheap_web/shops_text.ex:99
 #, elixir-autogen

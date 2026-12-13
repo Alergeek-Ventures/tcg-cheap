@@ -2055,7 +2055,7 @@ msgstr ""
 #: lib/tcg_cheap_web/components/offer_components.ex:499
 #: lib/tcg_cheap_web/components/offer_components.ex:534
 #, elixir-autogen
-msgid "w tym darmowa dostawa"
+msgid "darmowa dostawa"
 msgstr ""
 
 #: lib/tcg_cheap_web/shops_text.ex:99
