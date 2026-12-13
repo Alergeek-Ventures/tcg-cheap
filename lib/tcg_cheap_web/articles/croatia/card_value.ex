@@ -1,24 +1,26 @@
 defmodule TcgCheapWeb.Articles.Croatia.CardValue do
   @moduledoc """
-  Croatia's "Kako provjeriti vrijednost Pokémon karte?": the short answer a
-  reader holding a card needs: find it by name and number, or with the card
-  scanner, then read its page. The page shows the Cardmarket trend, the
-  cheapest shop offer with delivery stated as the Croatian card page states
-  it, and the price verdict.
+  Croatia's "Kako provjeriti vrijednost Pokémon karte?": what a card's page
+  prints - the Cardmarket trend, the card's price, the cheapest shop offer
+  under it and the price verdict - and what the cards in the guide's shops
+  cost today.
 
-  The spread of the prices we read comes after that answer, as context. It is
-  `TcgCheap.Cards.Value.guide/1` for the region's market, read at render time.
-  In Croatia no shop at home sells singles, so the basis is `:abroad`: each
-  card counts once at its cheapest in-stock offer in a shop abroad, at that
-  shop's item price, without delivery. The prose says so instead of calling
-  those prices what a Croatian shop charges.
+  Every figure comes from the guide's market-aware read,
+  `TcgCheap.Cards.Value.guide/1`, for the region's market, in the rows
+  `TcgCheapWeb.Article.Rows.card_value/1` builds; the layout writes them. The
+  read's basis says whose shops the prices are: the market's own singles shops,
+  or, when it has none, the shops abroad that sell there, at their item price.
+  The page words both cases. The example tiles head with the trend, the card's
+  one price, and print the cheapest shop offer beneath it.
+
+  An abroad basis has no domestic example cards, so the rows take the
+  ranking's ranks 2-4 from the same shops; the layout writes them like the
+  guide's own.
   """
 
   use TcgCheapWeb.Article
 
-  alias TcgCheap.Cards.{Guide, Priciest, Value}
-  alias TcgCheapWeb.Article
-  alias TcgCheapWeb.{ArticleText, Format, Paths}
+  alias TcgCheapWeb.Article.{Layouts, Rows}
 
   @impl true
   def topic, do: :card_value
@@ -29,169 +31,127 @@ defmodule TcgCheapWeb.Articles.Croatia.CardValue do
   @impl true
   def title(_data), do: "Kako provjeriti vrijednost Pokémon karte?"
 
-  @doc """
-  The answer to the title, the same in every data state: the spread is context,
-  not the method.
-  """
   @impl true
   def description(_data) do
     "Kako provjeriti vrijednost Pokémon karte: pronađi je po imenu i broju na popisu " <>
-      "karata, pogledaj Cardmarketov trend, najnižu ponudu trgovine i ocjenu cijene."
+      "karata, pogledaj trend Cardmarketa, najnižu ponudu trgovine i ocjenu cijene."
   end
 
-  # The page prints today's prices; the day they were read is its date.
+  # The spread's own day; the page reads today's prices, so it changes daily.
   @impl true
-  def updated_on(%{spread: %{on: %Date{} = today}}), do: today
+  def updated_on(%{today: today}), do: today
 
   # The sitemap reads no data; the page prices today's cards, so it changes daily.
-  def updated_on(_no_spread), do: Date.utc_today()
+  def updated_on(_no_data), do: Date.utc_today()
 
   @impl true
-  def data(%TcgCheapWeb.Region{} = region, _now) do
-    guide = Value.guide(region.market)
-    spread = guide.spread
-    example = example(region)
+  def data(region, _now) do
+    rows = Rows.card_value(region, examples: :rule)
 
+    %{today: rows.today, rows: rows}
+  end
+
+  @impl true
+  def blocks(%{rows: rows}), do: Layouts.card_value(rows, text(rows))
+
+  # The page's words: the layout writes the prices, the counts and the links
+  # into them.
+  defp text(rows) do
     %{
-      today: spread && spread.on,
-      basis: guide.basis,
-      spread: spread,
-      example: example,
-      cards_path: Paths.page_path(region, :cards),
-      scanner_path: Paths.page_path(region, :scanner),
-      priciest_path: Article.path(region, :expensive_cards)
+      lead: lead(rows.basis),
+      lead_empty: "Danas nijedna karta u podacima nema cijenu. Cijene se obnavljaju svaki dan.",
+      lead_cardmarket:
+        "Nijedna trgovina u našim podacima ne prodaje pojedinačne karte, pa stranica " <>
+          "karte pokazuje samo trend Cardmarketa. Isti trend ima i popis karata.",
+      market_unknown: "bez trenda Cardmarketa",
+      no_offer: "nema ponude trgovine",
+      cards_link: "na popisu karata",
+      cards_trends: "Karte s trendovima vidiš %{cards}.",
+      cards_prices: "Karte s cijenama vidiš %{cards}.",
+      cards_line: "Karte tražiš %{cards}, a najskuplje po trendu na %{priciest}.",
+      priciest_link: "popisu najskupljih karata",
+      median: "Medijan",
+      median_caption: "polovica od %{cards}",
+      ninetieth: "Devet od deset",
+      ninetieth_caption: "stoji toliko ili manje",
+      dearest_max: "Najskuplja",
+      max_caption: "jedna karta",
+      over_detail: "%{cards} iznad %{price}",
+      count: "Karata u podacima",
+      count_caption: "engleskih karata",
+      where_shops: "u hrvatskim trgovinama",
+      where_abroad: "u trgovinama iz inozemstva",
+      prices_heading: "Koliko karte danas stoje",
+      prices_basis: prices_basis(rows.spread),
+      examples_heading: "Primjeri karata",
+      band_from: "od %{price}",
+      band_to: "do %{price}",
+      read_heading: "Kako čitati cijenu na stranici karte",
+      read_shops:
+        "Uz ponudu je i ocjena cijene: cijena hrvatske trgovine je bez dostave, a " <>
+          "ponuda iz inozemstva s dostavom kad kartu prodaje i hrvatska trgovina, inače " <>
+          "bez dostave. Cardmarketova cijena uz ponudu je s dostavom kad kartu prodaje " <>
+          "i hrvatska trgovina, inače bez dostave.",
+      read_abroad:
+        "Uz ponudu je i ocjena cijene: kartu u našim podacima prodaju samo trgovine " <>
+          "iz inozemstva, pa su cijena ponude i Cardmarketova cijena uz nju bez dostave; " <>
+          "dostava se plaća uz cijenu.",
+      delivery_included: "s dostavom u Hrvatsku",
+      delivery_separate: "dostava na stranici karte",
+      basis_domestic: "bez dostave",
+      good_price: good_price(rows.basis),
+      scanner: "Kartu možeš prepoznati i %{link}.",
+      scanner_link: "skenerom kamere",
+      where: "Gdje kupiti karte, s dostavom i pojedinačnim kartama, sažima %{link}.",
+      where_link: "tekst o kupnji"
     }
   end
 
-  # One real card page for the reader to open, read from the same ranking the
-  # most-expensive list prints: never a slug typed into the prose.
-  defp example(region) do
-    with %{cards: [offer | _]} <- Priciest.market(region.market, limit: 1),
-         name when is_binary(name) <- offer.set.name,
-         id when is_integer(id) <- offer.set.cardmarket_expansion_id do
-      %{
-        name: "#{offer.card.name} #{offer.card.number}",
-        path: Paths.localize(region, Guide.path(offer.card, name, id))
-      }
-    else
-      _no_card -> nil
-    end
+  # A market with a singles shop of its own can still meet a card only the shops
+  # abroad sell: its offer then carries no delivery, and the Cardmarket
+  # reference follows the card's own offers. A market without one reads prices
+  # from abroad only, so the offer and the reference are both bare.
+  defp lead(:shops) do
+    "Vrijednost karte vidiš na njezinoj stranici: gore je najniža ponuda na stanju s " <>
+      "ocjenom cijene, a trend Cardmarketa stoji uz nju kao referenca. Na popisu karata " <>
+      "cijena je trend. Ako karte nema nijedna trgovina, ostaje samo trend."
   end
 
-  @impl true
-  def blocks(%{spread: nil} = data) do
-    [
-      {:lead, lead(data)},
-      {:h2, "Kako provjeriti kartu koju imaš"},
-      {:list, steps(data)},
-      example_block(data),
-      {:p, no_spread_sentence(data)}
-    ]
-    |> Enum.reject(&(&1 in [nil, false]))
+  defp lead(_abroad) do
+    "Vrijednost karte vidiš na njezinoj stranici: gore je najniža ponuda na stanju s " <>
+      "ocjenom cijene, a trend Cardmarketa stoji uz nju kao referenca. Pojedinačne " <>
+      "karte u našim podacima prodaju samo trgovine iz inozemstva. Ako karte nema " <>
+      "nijedna trgovina, ostaje samo trend."
   end
 
-  def blocks(data) do
-    [
-      {:lead, lead(data)},
-      {:h2, "Kako provjeriti kartu koju imaš"},
-      {:list, steps(data)},
-      example_block(data),
-      {:h2, "Koliko karte stoje danas"},
-      {:p, spread_sentence(data)},
-      {:p, basis_sentence(data)},
-      {:h2, "Što cijena ne pokazuje"},
-      {:p,
-       "Cijena ne govori je li karta vrijedna baš toliko: ovisi o stanju, jezičnoj " <>
-         "verziji i tome koliko je ljudi traži."},
-      {:p,
-       ArticleText.link("Popis karata", data.cards_path) <>
-         " prikazuje Cardmarketov trend; ponude trgovina vidiš na stranici karte."},
-      link_block(data)
-    ]
-    |> Enum.reject(&(&1 in [nil, false]))
+  # The verdict's good limit is 95% of the bare trend, whatever the page shows
+  # with delivery beside the offer.
+  defp good_price(:shops) do
+    "Dobra cijena je najmanje 5 % niža od trenda Cardmarketa bez dostave, i kad " <>
+      "stranica karte uz ponudu pokazuje cijenu s dostavom. Jeftine karte, posebni " <>
+      "uzorci, prva izdanja i karte bez trenda ne dobivaju ocjenu cijene."
   end
 
-  defp lead(data) do
-    "Vrijednost karte provjeri tako da je na " <>
-      ArticleText.link("popisu karata", data.cards_path) <>
-      " pronađeš po imenu i broju, ili je skeniraš kamerom u " <>
-      ArticleText.link("skeneru karata", data.scanner_path) <>
-      ". Stranica karte pokazuje Cardmarketov trend i najnižu ponudu trgovine s ocjenom " <>
-      "cijene."
+  defp good_price(_abroad) do
+    "Dobra cijena je najmanje 5 % niža od trenda Cardmarketa, koji je bez dostave, " <>
+      "kao i cijena ponude. Jeftine karte, posebni uzorci, prva izdanja i karte bez " <>
+      "trenda ne dobivaju ocjenu cijene."
   end
 
-  defp steps(data) do
-    [
-      "Na karti su broj i simbol seta. Po njima je potraži na " <>
-        ArticleText.link("popisu karata", data.cards_path) <>
-        ", ili je skeniraj kamerom u " <>
-        ArticleText.link("skeneru karata", data.scanner_path) <> ".",
-      "Stranica karte pokazuje Cardmarketov trend, bez dostave: jednu cijenu za sve " <>
-        "jezike i stanja.",
-      "Uz trend pokazuje najnižu ponudu trgovine. Kad je trgovina izvan Hrvatske, cijena " <>
-        "je bez dostave; dostava je navedena uz ponudu.",
-      "Ocjena uz ponudu kaže je li cijena dobra, uobičajena ili skupa u odnosu na " <>
-        "Cardmarketov trend bez dostave.",
-      "Kad nijedna trgovina nema karte na stanju, stranica pokazuje sam Cardmarketov " <>
-        "trend, bez ponude trgovine."
-    ]
+  # The count's noun agrees with the number: one card, two to four cards, five
+  # and more cards; the price sentence follows the same number.
+  defp prices_basis(%{count: 1}) do
+    "Cijena na stanju za jednu englesku kartu %{where}; cijena trgovine bez dostave, " <>
+      "ne procjena tvoje karte."
   end
 
-  defp spread_sentence(%{spread: spread}) do
-    over = Decimal.new(spread.over)
-    over_count = spread.over_count
-
-    "Polovica engleskih karata u ponudama koje danas pratimo stoji " <>
-      "#{Format.price(spread.median)} ili manje, a devet od deset karata " <>
-      "#{Format.price(spread.ninetieth)} ili manje. Najskuplja stoji " <>
-      "#{Format.price(spread.max)}." <> over_sentence(over, over_count)
+  defp prices_basis(%{count: count}) when count in 2..4 do
+    "Cijene na stanju za %{count} engleske karte %{where}; cijena trgovine bez " <>
+      "dostave, ne procjena tvoje karte."
   end
 
-  # A count of zero is not news; a count needs the verb to agree with it.
-  defp over_sentence(_over, 0), do: ""
-
-  defp over_sentence(over, count) do
-    " Preko #{Format.price(over)} #{verb(count)} #{Format.number(count)} " <>
-      ArticleText.plural(count, ["karta", "karte", "karata"]) <> "."
+  defp prices_basis(_spread) do
+    "Cijene na stanju za %{count} engleskih karata %{where}; cijena trgovine bez " <>
+      "dostave, ne procjena tvoje karte."
   end
-
-  defp verb(1), do: "stoji"
-  defp verb(count) when count in 2..4, do: "stoje"
-  defp verb(_many), do: "stoji"
-
-  # The guide's basis says whose prices these are; a sentence written for one
-  # basis is false on another, so each case is worded, not assumed.
-  defp basis_sentence(%{basis: :abroad}),
-    do:
-      "Cijene su iz trgovina izvan Hrvatske i ne uključuju dostavu. Trošak dostave " <>
-        "dodaje se na cijenu karte."
-
-  defp basis_sentence(%{basis: :shops}),
-    do: "Cijene su iz hrvatskih trgovina i ne uključuju dostavu."
-
-  defp no_spread_sentence(%{basis: :cardmarket}),
-    do:
-      "Nijedna trgovina iz popisa ne prodaje pojedinačne karte, pa raspon cijena ne " <>
-        "pokazujemo. Cardmarketov trend na stranici karte ostaje referenca, ne cijena trgovine."
-
-  defp no_spread_sentence(_other_basis),
-    do:
-      "Danas nemamo nijednu cijenu karte iz trgovina, pa ne možemo pokazati ni raspon " <>
-        "cijena. Cardmarketov trend na stranici karte ostaje referenca, ne cijena trgovine."
-
-  defp example_block(%{example: %{name: name, path: path}}) do
-    {:p,
-     "Primjer stranice karte s trendom i ocjenom ponude: " <>
-       ArticleText.link(name, path) <> "."}
-  end
-
-  defp example_block(_no_example), do: nil
-
-  defp link_block(%{priciest_path: path}) when is_binary(path) do
-    {:p,
-     "Koliko stoje najskuplje karte u ponudama, vidiš u " <>
-       ArticleText.link("popisu najskupljih karata", path) <> "."}
-  end
-
-  defp link_block(_no_article), do: nil
 end
