@@ -700,6 +700,12 @@ defmodule TcgCheapWeb.ArticleComponents do
     |> Enum.take(count)
   end
 
+  # A booster box and a pack: the box, its label and the pack the box holds.
+  defp drawing_marks(:sealed, count) do
+    [{20, 58, 100, 92}, {20, 150, 95, 148}, {280, 44, 212, 70}]
+    |> Enum.take(count)
+  end
+
   # A parcel's side, label and tape: the three things the opening recording
   # shows before the box is cut open.
   defp drawing_marks(:parcel, count) do
