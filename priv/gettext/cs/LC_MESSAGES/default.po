@@ -1441,12 +1441,6 @@ msgstr "Booster v předobjednávce"
 msgid "Pojedynczy booster"
 msgstr "Samostatný booster"
 
-#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:94
-#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:369
-#, elixir-autogen, elixir-format
-msgid "w %{shop}"
-msgstr "v obchodě %{shop}"
-
 #: lib/tcg_cheap_web/page_markdown.ex:99
 #, elixir-autogen, elixir-format
 msgid "– %{shop}"
@@ -2344,11 +2338,6 @@ msgstr "Každý den kontrolujeme nabídky desítek obchodů s kartami. %{in_stoc
 #, elixir-autogen, elixir-format
 msgid "Czy stare karty Pokémon są coś warte?"
 msgstr "Mají staré karty Pokémon nějakou hodnotu?"
-
-#: lib/tcg_cheap_web/live/expensive_cards_live.ex:635
-#, elixir-autogen, elixir-format
-msgid "Dziś najdroższa karta na stanie w sklepach, które śledzimy, to %{card} (%{number}, %{set}): od %{price} w %{shop}."
-msgstr "Dnes je nejdražší kartou skladem ve sledovaných obchodech %{card} (%{number}, %{set}): od %{price} v obchodě %{shop}."
 
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:904
 #, elixir-autogen, elixir-format
@@ -5612,6 +5601,11 @@ msgstr "Ze zahraničí (cena, obchod, země)"
 #, elixir-autogen, elixir-format
 msgid "Ceny z dziś podajemy dla kart od ery Sword & Shield (od listopada 2019). Przy starszych kartach trend Cardmarket miesza egzemplarze w różnym stanie i z oceną, więc nie mówi, ile kosztuje karta. Przykład z %{date}: zwykły Gengar ze Skyridge miał trend %{trend}, a najtańszy egzemplarz kosztował %{cheapest}."
 msgstr "Dnešní ceny se týkají karet od éry Sword & Shield (od listopadu 2019). U starších karet trend Cardmarket míchá kusy v různém stavu i gradované karty, takže neříká, kolik karta stojí. Příklad z %{date}: běžný Gengar ze Skyridge měl trend %{trend}, zatímco nejlevnější kus stál %{cheapest}."
+
+#: lib/tcg_cheap_web/live/expensive_cards_live.ex:636
+#, elixir-autogen, elixir-format
+msgid "Dziś najdroższa karta na stanie w sklepach, które śledzimy, to %{card} (%{number}, %{set}): od %{price} – %{shop}."
+msgstr "Dnes je nejdražší kartou skladem ve sledovaných obchodech %{card} (%{number}, %{set}): od %{price} – %{shop}."
 
 #: lib/tcg_cheap_web/card_text.ex:24
 #, elixir-autogen, elixir-format

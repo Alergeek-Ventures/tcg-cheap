@@ -1426,16 +1426,10 @@ msgstr "Előrendelhető booster"
 msgid "Pojedynczy booster"
 msgstr "Egy booster"
 
-#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:94
-#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:369
-#, elixir-autogen, elixir-format
-msgid "w %{shop}"
-msgstr "%{shop}"
-
 #: lib/tcg_cheap_web/page_markdown.ex:99
 #, elixir-autogen, elixir-format
 msgid "– %{shop}"
-msgstr "%{shop}"
+msgstr "– %{shop}"
 
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:331
 #, elixir-autogen, elixir-format
@@ -2321,11 +2315,6 @@ msgstr "Naponta átnézzük több tucat kártyabolt ajánlatait. A legdrágább 
 #, elixir-autogen, elixir-format
 msgid "Czy stare karty Pokémon są coś warte?"
 msgstr "Érnek valamit a régi Pokémon-kártyák?"
-
-#: lib/tcg_cheap_web/live/expensive_cards_live.ex:635
-#, elixir-autogen, elixir-format
-msgid "Dziś najdroższa karta na stanie w sklepach, które śledzimy, to %{card} (%{number}, %{set}): od %{price} w %{shop}."
-msgstr "Azokban a boltokban, amelyeket figyelünk, ma ez a legdrágább raktáron lévő kártya: %{card} (%{number}, %{set}). Ára %{price}-tól (%{shop})."
 
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:904
 #, elixir-autogen, elixir-format
@@ -5581,6 +5570,11 @@ msgstr "Külföldről (ár, üzlet, ország)"
 #, elixir-autogen, elixir-format
 msgid "Ceny z dziś podajemy dla kart od ery Sword & Shield (od listopada 2019). Przy starszych kartach trend Cardmarket miesza egzemplarze w różnym stanie i z oceną, więc nie mówi, ile kosztuje karta. Przykład z %{date}: zwykły Gengar ze Skyridge miał trend %{trend}, a najtańszy egzemplarz kosztował %{cheapest}."
 msgstr "A mai árakat a Sword & Shield korszaktól (2019 novemberétől) megjelent kártyáknál mutatjuk. A régebbi kártyáknál a Cardmarket-trend különböző állapotú és gradelt példányokat kever, így nem mutatja meg, mennyibe kerül a kártya. Példa a %{date} adatokkal: a Skyridge sima Gengarjának trendje %{trend} volt, a legolcsóbb példány pedig %{cheapest}-ba került."
+
+#: lib/tcg_cheap_web/live/expensive_cards_live.ex:636
+#, elixir-autogen, elixir-format
+msgid "Dziś najdroższa karta na stanie w sklepach, które śledzimy, to %{card} (%{number}, %{set}): od %{price} – %{shop}."
+msgstr "Azokban a boltokban, amelyeket figyelünk, ma ez a legdrágább raktáron lévő kártya: %{card} (%{number}, %{set}). Ára %{price}-tól – %{shop}."
 
 #: lib/tcg_cheap_web/card_text.ex:24
 #, elixir-autogen, elixir-format

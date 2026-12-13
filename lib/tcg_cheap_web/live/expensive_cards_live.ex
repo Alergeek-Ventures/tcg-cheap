@@ -634,7 +634,7 @@ defmodule TcgCheapWeb.ExpensiveCardsLive do
                   </dt>
                   <dd :if={@top_in_stock}>
                     {gettext(
-                      "Dziś najdroższa karta na stanie w sklepach, które śledzimy, to %{card} (%{number}, %{set}): od %{price} w %{shop}.",
+                      "Dziś najdroższa karta na stanie w sklepach, które śledzimy, to %{card} (%{number}, %{set}): od %{price} – %{shop}.",
                       card: @top_in_stock.card.name,
                       number: @top_in_stock.card.number,
                       set: @top_in_stock.card.expansion_name,
