@@ -1,21 +1,37 @@
 defmodule TcgCheapWeb.Articles.Netherlands.BoosterPrices do
   @moduledoc """
-  Nederland: "Wat is een eerlijke prijs voor een Pokémon-booster?" — de losse
-  boosters per set, met de prijs bij een Nederlandse winkel zonder verzending
-  en de prijs uit het buitenland met verzending naar Nederland, plus de
-  verpakkingen van de nieuwste set.
+  The Netherlands' "Wat is een eerlijke prijs voor een Pokémon-booster?": the
+  cheapest loose booster today, the newest set's boxes, one bar per set and
+  what each kind of box holds.
 
-  Elke prijs, winkel en telling komt bij elke render uit
-  `TcgCheap.Sealed.BoosterGuide.guide/1`. Een Nederlandse winkelprijs is de
-  artikelprijs zonder verzending; een prijs uit het buitenland is met
-  verzending naar Nederland. De twee bases staan in aparte kolommen en aparte
-  tabellen, zodat geen enkele per-booster-vergelijking ze mengt.
+  Every number is today's, from `TcgCheap.Sealed.BoosterGuide.guide/1` for the
+  region's market, in the rows `TcgCheapWeb.Article.Rows.booster_prices/1`
+  builds; the layout writes them. A Dutch shop's price is the item price
+  without delivery, a price from abroad includes delivery to the Netherlands,
+  and the lead names both on their own bases. Nothing is quoted from a price
+  list or a publisher's recommendation.
+
+  The one hand-checked third-party fact, Intertoys' shelf price for the newest
+  Elite Trainer Box, is a dated section after the layout, not a tile.
   """
 
   use TcgCheapWeb.Article
+  use Gettext, backend: TcgCheapWeb.Gettext
 
   alias TcgCheap.Sealed.{BoosterGuide, Shops}
-  alias TcgCheapWeb.{ArticleText, Format, Paths}
+  alias TcgCheapWeb.Article.{Layouts, Rows}
+  alias TcgCheapWeb.Format
+  alias TcgCheapWeb.VerdictComponents
+
+  # Read on this day; the shelf price does not follow today's online offers.
+  @facts_checked_on ~D[2026-12-12]
+  @intertoys_etb Decimal.new("79.99")
+  # The rule every description must keep.
+  @description_limit 160
+
+  @description "Wat een Pokémon-booster vandaag kost: de laagste prijs per set bij " <>
+                 "Nederlandse winkels en uit het buitenland, en de verpakkingen van de " <>
+                 "nieuwste set."
 
   @impl true
   def topic, do: :booster_prices
@@ -27,294 +43,170 @@ defmodule TcgCheapWeb.Articles.Netherlands.BoosterPrices do
   def title(_data), do: "Wat is een eerlijke prijs voor een Pokémon-booster?"
 
   @impl true
-  def description(%{cheapest_domestic: %{price: price, shop: shop}}) do
-    "De goedkoopste losse booster kost vandaag #{Format.price(price)} bij " <>
-      "#{Shops.name(shop)}, zonder verzending. Bekijk de prijs per set en per verpakking."
+  def description(nil), do: @description
+
+  def description(%{
+        rows: %{cheapest: %{basis: :domestic, product: product, price: price, shop: shop}}
+      }) do
+    clip(
+      "De goedkoopste losse booster van de nieuwste sets is vandaag bij een " <>
+        "Nederlandse winkel de #{product}: #{Format.price(price)} bij " <>
+        "#{Shops.name(shop)}, zonder verzending.",
+      "De goedkoopste losse booster van de nieuwste sets is vandaag de " <>
+        "#{product}: #{Format.price(price)}."
+    )
   end
 
-  def description(%{cheapest_abroad: %{price: price, shop: shop}}) do
-    "Alleen buitenlandse winkels hebben vandaag losse boosters; met verzending " <>
-      "vanaf #{Format.price(price)} (#{Shops.name(shop)}). Bekijk de prijs per set."
+  def description(%{rows: %{cheapest: %{basis: :abroad, price: price, shop: shop}}}) do
+    clip(
+      "Alleen buitenlandse winkels hebben vandaag losse boosters van de nieuwste " <>
+        "sets: met verzending naar Nederland vanaf #{Format.price(price)} bij " <>
+        "#{Shops.name(shop)}.",
+      "Alleen buitenlandse winkels hebben vandaag losse boosters van de nieuwste " <>
+        "sets: met verzending naar Nederland vanaf #{Format.price(price)}."
+    )
   end
 
-  def description(_no_offers) do
-    "Vandaag heeft geen winkel die we volgen een losse booster op voorraad. " <>
-      "Bekijk de prijs per set en per verpakking."
+  def description(_no_offers), do: @description
+
+  # The product and the price stay; a longer answer drops the shop.
+  defp clip(full, shorter) do
+    cond do
+      String.length(full) <= @description_limit -> full
+      String.length(shorter) <= @description_limit -> shorter
+      true -> @description
+    end
   end
 
   @impl true
   def updated_on(%{today: %Date{} = today}), do: today
+
   def updated_on(_no_data), do: Date.utc_today()
 
   @impl true
   def data(region, _now) do
     page = BoosterGuide.guide(region.market)
+    rows = Rows.booster_prices(region)
+    shown = page.cheapest_domestic || page.cheapest_abroad
 
-    %{
-      today: page.today,
-      cheapest_domestic: page.cheapest_domestic,
-      cheapest_abroad: page.cheapest_abroad,
-      rows: rows(region, page.boosters),
-      packaging: packaging(region, page.latest),
-      products_path: Paths.page_path(region, :products),
-      sets_path: sets_path(region)
-    }
+    %{today: rows.today, rows: rows, cheapest: page.cheapest, verdict: shown_verdict(shown)}
   end
 
-  # One loose booster per set, with both bases kept apart.
-  defp rows(region, summaries) do
-    summaries
-    |> Enum.map(fn summary ->
-      %{
-        name: summary.product.name,
-        path: Paths.page_path(region, {:product, summary.product.slug}),
-        domestic: summary.domestic,
-        abroad: summary.abroad
-      }
-    end)
-    |> Enum.filter(&(&1.domestic || &1.abroad))
-  end
+  defp shown_verdict(nil), do: nil
+  defp shown_verdict(%{summary: %{verdict: verdict}}), do: verdict
 
-  defp sets_path(region) do
-    case Paths.page_path(region, :shops) do
-      nil -> nil
-      path -> path <> "#sety"
-    end
-  end
-
-  # The newest set's packaging, split by the basis of its price.
-  defp packaging(region, %{set: set, products: products}) do
-    rows =
-      products
-      |> Enum.map(&pack_row(region, &1))
-      |> Enum.filter(&(&1.domestic || &1.abroad))
-
-    %{
-      set: set,
-      domestic: Enum.filter(rows, & &1.domestic),
-      abroad: Enum.filter(rows, & &1.abroad)
-    }
-  end
-
-  defp packaging(_region, _no_latest), do: %{set: nil, domestic: [], abroad: []}
-
-  defp pack_row(region, product) do
-    %{
-      name: product.product.name,
-      path: Paths.page_path(region, {:product, product.product.slug}),
-      domestic: product.domestic,
-      abroad: product.abroad,
-      per_pack: per_pack(product)
-    }
-  end
-
-  # A per-booster figure is printed only when the offer that produced it is the
-  # domestic one, so every figure in the domestic table is on the same basis.
-  defp per_pack(%{
-         domestic: %{shop: shop},
-         cheapest: %{shop: shop},
-         cheapest_per_pack: %Decimal{} = value
-       }),
-       do: value
-
-  defp per_pack(_product), do: nil
+  # The home page's leaflet: the cheapest booster of the same cached read the
+  # page makes.
+  @impl true
+  def cover(data), do: %{cheapest: Map.get(data, :cheapest)}
 
   @impl true
   def blocks(data) do
+    [lead | rest] = Layouts.booster_prices(data.rows, text(data.rows), intertoys_section())
+
+    [lead | verdict_blocks(data.rows, data.verdict)] ++ rest
+  end
+
+  # The answer to the title: the verdict the product page gives the booster the
+  # lead names, in the same words, so the two pages cannot disagree. A product
+  # with too few shops, or no price at all, has no verdict to print.
+  defp verdict_blocks(%{cheapest: %{product: product}}, %{status: status} = verdict)
+       when status in [:good, :normal, :expensive] do
+    [{:p, "Beoordeling van de #{product}: " <> verdict_sentence(verdict)}]
+  end
+
+  defp verdict_blocks(_rows, _verdict), do: []
+
+  defp verdict_sentence(verdict) do
+    VerdictComponents.verdict_label(verdict) <>
+      ". " <> typical_sentence(verdict) <> "." <> delivery_note(verdict)
+  end
+
+  # The median on the basis its shops' prices have, exactly as the product page
+  # prints it.
+  defp typical_sentence(verdict) do
+    count = length(verdict.shop_prices)
+    typical = Format.limit_price(verdict.typical)
+
+    if verdict.typical_with_delivery,
+      do:
+        gettext("Typowa cena w sklepach: %{typical} (mediana z %{count} sklepów, z dostawą)",
+          typical: typical,
+          count: count
+        ),
+      else:
+        gettext(
+          "Typowa cena w sklepach: %{typical} (mediana cen produktu bez dostawy z %{count} sklepów)",
+          typical: typical,
+          count: count
+        )
+  end
+
+  # A delivered price below the good limit is still not rated good when the
+  # delivery costs more than the product; the product page says so in the same
+  # sentence.
+  defp delivery_note(%{delivery_over_item: true}),
+    do: " " <> VerdictComponents.delivery_over_item_note()
+
+  defp delivery_note(_verdict), do: ""
+
+  # Intertoys' shelf price, dated: the box was in the shop but not for sale
+  # online, so the figure sits beside the online offers, never among them.
+  defp intertoys_section do
     [
-      {:lead, lead(data)},
-      rows_section(data),
-      packaging_section(data),
-      prices_section(data)
-    ]
-    |> List.flatten()
-    |> Enum.reject(&(&1 in [nil, false]))
-  end
-
-  defp lead(%{
-         cheapest_domestic: %{price: price, shop: shop, product: product},
-         cheapest_abroad: abroad
-       }) do
-    "De goedkoopste losse booster bij een Nederlandse winkel is de #{product.name}: " <>
-      "#{Format.price(price)} bij #{Shops.name(shop)}, zonder verzending." <>
-      abroad_sentence(abroad)
-  end
-
-  defp lead(%{
-         cheapest_domestic: nil,
-         cheapest_abroad: %{price: price, shop: shop, product: product}
-       }) do
-    "Vandaag heeft geen Nederlandse winkel die we volgen een losse booster op " <>
-      "voorraad. Alleen winkels in het buitenland hebben ze: de #{product.name} kost " <>
-      "#{Format.price(price)} bij #{Shops.name(shop)}#{origin(shop)}, met verzending naar " <>
-      "Nederland."
-  end
-
-  defp lead(_no_offers) do
-    "Vandaag heeft geen enkele winkel die we volgen een losse booster op voorraad. " <>
-      "Zodra er weer voorraad is, staat de prijs hier."
-  end
-
-  defp abroad_sentence(nil), do: ""
-
-  defp abroad_sentence(%{price: price, shop: shop}) do
-    " Uit het buitenland met verzending naar Nederland: #{Format.price(price)} bij " <>
-      "#{Shops.name(shop)}#{origin(shop)}."
-  end
-
-  defp origin(shop) do
-    case Format.ships_from(shop) do
-      nil -> ""
-      phrase -> " " <> phrase
-    end
-  end
-
-  defp rows_section(%{rows: []}), do: []
-
-  defp rows_section(%{rows: rows}) do
-    [
-      {:h2, "Wat een losse booster per set kost"},
+      {:h2, "Elite Trainer Box bij Intertoys"},
       {:p,
-       "Per set de laagste prijs bij een Nederlandse winkel zonder verzending, en de " <>
-         "laagste prijs uit het buitenland met verzending naar Nederland."},
-      {:table, ["Set", "Nederland, zonder verzending", "Buitenland, met verzending"],
-       Enum.map(rows, &row_cells/1)},
-      {:note,
-       "Een Nederlandse prijs is de artikelprijs zonder verzending; een buitenlandse " <>
-         "prijs is met verzending naar Nederland."}
+       "Bij Intertoys stond de Delta Reign Elite Trainer Box voor " <>
+         "#{Format.price(@intertoys_etb)} in de winkel, met de melding dat het " <>
+         "product online niet beschikbaar is om te bestellen. Die winkelprijs telt " <>
+         "niet mee in de prijzen hierboven: het aanbod was niet online te koop."},
+      {:note, "Gelezen op #{Format.date(@facts_checked_on)}."}
     ]
   end
 
-  defp row_cells(row) do
-    [label(row.name, row.path), domestic_cell(row.domestic), abroad_cell(row.abroad)]
+  # The page's words: the layout writes the prices, the sets, the shop names
+  # and the counts into them.
+  defp cheapest_label(%{basis: :abroad}),
+    do: "Laagste prijs van de nieuwste sets, met verzending"
+
+  defp cheapest_label(_offer), do: "Laagste prijs van de nieuwste sets"
+
+  defp text(rows) do
+    %{
+      lead:
+        "De goedkoopste losse booster van de nieuwste sets die we volgen is vandaag " <>
+          "bij een Nederlandse winkel %{set}: %{price} zonder verzending bij %{shop}.",
+      lead_both:
+        "De goedkoopste losse booster van de nieuwste sets die we volgen is vandaag " <>
+          "bij een Nederlandse winkel %{set}: %{price} zonder verzending bij %{shop}. " <>
+          "Uit het buitenland kost de %{abroad_set} %{abroad_price} met verzending naar " <>
+          "Nederland bij %{abroad_shop}.",
+      lead_abroad:
+        "De goedkoopste losse booster van de nieuwste sets is vandaag %{set}: " <>
+          "Nederlandse winkels hebben hem niet, uit het buitenland kost hij %{price} " <>
+          "met verzending naar Nederland bij %{shop}.",
+      lead_none:
+        "Vandaag heeft geen winkel die we volgen een Engelse booster op voorraad. De " <>
+          "prijzen verversen elke dag.",
+      cheapest_label: cheapest_label(rows.cheapest),
+      sets_heading: "Prijs per set",
+      sets_basis:
+        "Prijzen van vandaag: bij een Nederlandse winkel zonder verzending; uit het " <>
+          "buitenland met verzending naar Nederland. Elke balk noemt de winkel en de " <>
+          "basis van de prijs.",
+      sets_abroad: "Alleen uit het buitenland, met verzending naar Nederland",
+      kinds_heading: "Wat zit er in de doos",
+      kind_booster: "Een pakje met kaarten uit één set.",
+      kind_bundle: "Boosters in een kartonnen doos, zonder extra's.",
+      kind_etb: "Boosters en spullen om mee te spelen; wat precies, staat op de productpagina.",
+      basis_domestic: "zonder verzending",
+      basis_abroad: "met verzending naar Nederland",
+      in_stock: "%{count} met voorraad",
+      sources_heading: "Bronnen",
+      sources: [
+        {"Intertoys: Delta Reign Elite Trainer Box",
+         "https://www.intertoys.nl/pokemon-tcg-mega-evolution-delta-reign-elite-trainer-box"}
+      ]
+    }
   end
-
-  defp domestic_cell(nil), do: "geen aanbod"
-  defp domestic_cell(%{price: price}), do: Format.price(price)
-
-  defp abroad_cell(nil), do: "geen aanbod"
-
-  defp abroad_cell(%{price: price, shop: shop}) do
-    Format.price(price) <> " (" <> Shops.name(shop) <> country_suffix(shop) <> ")"
-  end
-
-  defp country_suffix(shop) do
-    case Format.ships_from(shop) do
-      nil -> ""
-      "uit " <> country -> ", " <> country
-      other -> ", " <> other
-    end
-  end
-
-  defp packaging_section(%{packaging: %{domestic: [], abroad: []}}), do: []
-
-  defp packaging_section(%{packaging: packaging}) do
-    [
-      {:h2, "Wat de verpakkingen van de nieuwste set kosten"},
-      latest_sentence(packaging.set),
-      domestic_packaging(packaging.domestic),
-      abroad_packaging(packaging.abroad),
-      sleeved_note(packaging.domestic ++ packaging.abroad)
-    ]
-    |> List.flatten()
-    |> Enum.reject(&(&1 in [nil, false]))
-  end
-
-  defp latest_sentence(nil), do: nil
-
-  defp latest_sentence(set) do
-    {:p, "Van de nieuwste set, #{set}, staan vandaag deze verpakkingen op voorraad."}
-  end
-
-  defp domestic_packaging([]), do: []
-
-  defp domestic_packaging(rows) do
-    with_per_pack = Enum.any?(rows, &(&1.per_pack != nil))
-
-    [
-      {:p, "**Bij Nederlandse winkels, zonder verzending**"},
-      {:table, domestic_header(with_per_pack), Enum.map(rows, &domestic_row(&1, with_per_pack))},
-      pack_note(rows, with_per_pack)
-    ]
-  end
-
-  defp domestic_header(true),
-    do: ["Verpakking", "Winkel (Nederland)", "Prijs", "Per booster"]
-
-  defp domestic_header(false), do: ["Verpakking", "Winkel (Nederland)", "Prijs"]
-
-  defp domestic_row(row, with_per_pack) do
-    cells = [
-      label(row.name, row.path),
-      row.domestic.shop |> Shops.name(),
-      Format.price(row.domestic.price)
-    ]
-
-    if with_per_pack, do: cells ++ [per_pack_cell(row.per_pack)], else: cells
-  end
-
-  defp abroad_packaging([]), do: []
-
-  defp abroad_packaging(rows) do
-    [
-      {:p, "**Uit het buitenland, met verzending naar Nederland**"},
-      {:table, ["Verpakking", "Winkel en land", "Prijs"],
-       Enum.map(rows, fn row ->
-         [
-           label(row.name, row.path),
-           Shops.name(row.abroad.shop) <> country_suffix(row.abroad.shop),
-           Format.price(row.abroad.price)
-         ]
-       end)}
-    ]
-  end
-
-  # "Sleeved Booster" is the product's own name; the note says once what it is.
-  defp sleeved_note(rows) do
-    if Enum.any?(rows, &String.contains?(&1.name, "Sleeved Booster")) do
-      {:note, "Een Sleeved Booster is één booster in een kartonnen sleeve."}
-    end
-  end
-
-  defp per_pack_cell(%Decimal{} = value), do: Format.price(value)
-  defp per_pack_cell(_unknown), do: "—"
-
-  defp pack_note(_rows, false), do: nil
-
-  defp pack_note(rows, true) do
-    if Enum.any?(rows, &is_nil(&1.per_pack)) do
-      {:p,
-       "Een prijs per booster staat er alleen als het aantal boosters bekend is en " <>
-         "de aanbieding de goedkoopste van die verpakking is; anders zouden we twee " <>
-         "prijzen op een andere basis naast elkaar zetten."}
-    end
-  end
-
-  defp prices_section(data) do
-    [
-      {:h2, "Zo lezen we de prijzen"},
-      {:p,
-       "Een prijs bij een Nederlandse winkel is de artikelprijs zonder verzending. " <>
-         "Een prijs uit het buitenland is met verzending naar Nederland; de winkel en " <>
-         "het land staan ernaast."},
-      {:p,
-       "De verzendkosten per winkel en de sets die op voorraad zijn, staan op de " <>
-         link_or_text("winkelpagina met de sets", data.sets_path) <> "."},
-      products_block(data)
-    ]
-  end
-
-  defp products_block(%{products_path: path}) when is_binary(path) do
-    {:p,
-     "Alle edities en de aanbiedingen per winkel staan in de " <>
-       ArticleText.link("productenlijst", path) <> "."}
-  end
-
-  defp products_block(_no_path), do: nil
-
-  defp label(text, path) when is_binary(path), do: ArticleText.link(text, path)
-  defp label(text, _no_path), do: text
-
-  defp link_or_text(label, path) when is_binary(path), do: ArticleText.link(label, path)
-  defp link_or_text(label, _no_path), do: label
 end

@@ -1,14 +1,15 @@
 defmodule TcgCheapWeb.Articles.Netherlands.Bulk do
   @moduledoc """
-  Nederland: "Bulk Pokémon-kaarten: wat het oplevert en wat je ermee doet" —
-  de kaartenlijst als eerste check: welke kaarten in de laagste prijsbanden
-  vallen, en hoe je op de kaartpagina ziet of een kaart te veel waard is om
-  weg te geven.
+  Nederland: "Bulk Pokémon-kaarten: welke kaarten je eruit haalt" — wat een
+  stapel kaarten is die je niet per stuk verkoopt, welke kaarten van de
+  kaartenlijst zo weinig waard zijn dat ze in zo'n stapel horen, en hoe je op de
+  kaartpagina ziet of één kaart te veel waard is om weg te geven.
 
-  De banden en hun aantallen komen bij elke render uit
+  Geen winkel die de gids leest, publiceert een inkooptarief voor bulk, dus de
+  pagina noemt geen bedrag per kaart en leest geen advertenties. De banden, hun
+  labels, hun aantallen en de voorbeeldkaarten komen bij elke render uit
   TcgCheap.Cards.Guide.browse/3, op één basis: de Cardmarket-trend zonder
-  verzending. De gids noemt geen inkoopprijzen en leest geen advertenties; dat
-  zegt de pagina ook.
+  verzending, van kaarten die vandaag bij een winkel op voorraad zijn.
   """
 
   use TcgCheapWeb.Article
@@ -23,43 +24,132 @@ defmodule TcgCheapWeb.Articles.Netherlands.Bulk do
   def slug, do: "bulk-pokemon-kaarten"
 
   @impl true
-  def title(_data), do: "Bulk Pokémon-kaarten: wat het oplevert en wat je ermee doet"
+  def title(_data), do: "Bulk Pokémon-kaarten: welke kaarten je eruit haalt"
 
   @impl true
-  def description(%{lowest: %{total: total, under: under}}) when total > 0 do
-    "#{Format.number(total)} kaarten in de kaartenlijst hebben een Cardmarket-trend " <>
-      under <> ". Check een kaart op de kaartpagina voor je hem weggeeft."
+  def description(%{total: total, under: under}) when total > 0 do
+    "Geen winkel die we lezen publiceert een bulk-tarief. In de twee laagste banden " <>
+      "telt de kaartenlijst #{Format.cards(total)} met een Cardmarket-trend " <>
+      under <> "."
   end
 
   def description(_no_prices) do
-    "Wat bulk is, welke kaarten in de laagste prijsbanden vallen en hoe je op de " <>
-      "kaartpagina checkt of een kaart te veel waard is om weg te geven."
+    "Wat bulk is, wat de kaartenlijst aan kaarten in de laagste prijsbanden laat " <>
+      "zien en waarom geen winkel die we lezen een bulk-tarief publiceert."
   end
 
   @impl true
   def updated_on(_data), do: Date.utc_today()
 
+  # The two rarity classes the page contrasts: bulk is commons and uncommons,
+  # so both sides of the comparison come from these classes.
+  @bulk_rarities ["Common", "Uncommon"]
+
   @impl true
   def data(region, _now) do
-    counts =
-      region.market
-      |> Bands.all()
-      |> Enum.take(2)
+    lowest_bands = region.market |> Bands.all() |> Enum.take(2)
+
+    bands =
+      lowest_bands
       |> Enum.with_index()
-      |> Enum.map(&band_count(&1, region.market))
+      |> Enum.map(&band_row(&1, region.market))
+
+    ceiling = lowest_bands |> List.last() |> then(&(&1 && elem(&1, 1)))
+    bulk = bulk_rows(lowest_bands, region.market)
+    above = above_rows(bulk, ceiling, region.market)
+
+    bulk_tiles = Enum.map(bulk, &example_tile(&1, region, :bulk))
+    above_tiles = Enum.map(above, &example_tile(&1, region, :above))
 
     %{
-      lowest: lowest(counts),
+      bands: bands,
+      total: bands |> Enum.map(& &1.count) |> Enum.sum(),
+      under: under_label(List.last(bands)),
+      ceiling: ceiling,
+      examples: bulk_tiles ++ above_tiles,
+      above: above_tiles,
+      rarities: above |> Enum.map(& &1.card.rarity) |> Enum.uniq(),
       cards_path: Paths.page_path(region, :cards)
     }
   end
 
-  defp band_count({{_from, to} = band, index}, market) do
+  defp band_row({{_from, _to} = band, index}, market) do
     {_cards, _more, count} =
       Guide.browse(%{query: "", stock: :in, expansion: nil, band: band}, 0, market)
 
-    %{label: label(band), path: Paths.cards_in_band(index), count: count, to: to}
+    %{
+      label: label(band),
+      from: elem(band, 0),
+      to: elem(band, 1),
+      path: Paths.cards_in_band(index),
+      count: count
+    }
   end
+
+  # Two cards of the two lowest bands, with their trend as the tile's price:
+  # the page's own basis, not a shop's asking price. One common and one
+  # uncommon, the classes the page contrasts, so the bulk pair cannot be a
+  # rare card that the contrast side would also claim.
+  defp bulk_rows(bands, market) do
+    cards =
+      Enum.flat_map(bands, fn band ->
+        {cards, _more, _count} =
+          Guide.browse(%{query: "", stock: :in, expansion: nil, band: band}, 0, market)
+
+        Enum.filter(cards, &(&1.cardmarket_trend && &1.card.rarity in @bulk_rarities))
+      end)
+
+    Enum.uniq_by(cards, & &1.card.rarity)
+    |> Enum.take(2)
+  end
+
+  # The dearest in-stock card of each of those classes above the bulk ceiling:
+  # the cards a stack should not keep. Each row comes from the same in-stock
+  # read as the bands, so the two sides of the contrast share one basis.
+  defp above_rows(_bulk, nil, _market), do: []
+
+  defp above_rows(bulk, ceiling, market) do
+    bulk
+    |> Enum.map(& &1.card.rarity)
+    |> Enum.uniq()
+    |> Enum.flat_map(fn rarity ->
+      {cards, _more, _count} =
+        Guide.browse(
+          %{
+            query: "",
+            stock: :in,
+            expansion: nil,
+            band: {ceiling, nil},
+            rarity: rarity,
+            sort: :desc
+          },
+          0,
+          market
+        )
+
+      cards
+      |> Enum.filter(& &1.cardmarket_trend)
+      |> Enum.take(1)
+    end)
+    |> Enum.take(2)
+  end
+
+  defp example_tile(row, region, side) do
+    %{
+      name: row.card.name,
+      price: Format.price(row.cardmarket_trend),
+      meta:
+        [row.card.rarity, row.card.number, row.expansion_name]
+        |> Enum.reject(&is_nil/1)
+        |> Enum.join(" · "),
+      note: "Cardmarket-trend · " <> side_label(side),
+      path: Paths.localize(region, row.path),
+      image: row.image
+    }
+  end
+
+  defp side_label(:bulk), do: "bulk"
+  defp side_label(:above), do: "boven bulk"
 
   defp label({from, nil}), do: "vanaf " <> Format.band_price(from)
 
@@ -69,124 +159,136 @@ defmodule TcgCheapWeb.Articles.Netherlands.Bulk do
       else: Format.band_range(from, to)
   end
 
-  defp lowest([]), do: nil
-
-  defp lowest(counts) do
-    %{
-      counts: counts,
-      total: counts |> Enum.map(& &1.count) |> Enum.sum(),
-      under: under_label(List.last(counts))
-    }
-  end
+  defp under_label(nil), do: ""
 
   defp under_label(%{to: nil, from: from}), do: "vanaf " <> Format.band_price(from)
   defp under_label(%{to: to}), do: "onder " <> Format.band_price(to)
+
+  # The home page's cover: one of the cheapest cards the page shows, so the
+  # tile carries a picture of the band it talks about.
+  @impl true
+  def cover(%{examples: examples}) do
+    case Enum.find(examples, & &1.image) do
+      nil -> nil
+      tile -> %{picture: tile.image}
+    end
+  end
+
+  def cover(_no_data), do: nil
 
   @impl true
   def blocks(data) do
     [
       {:lead, lead(data)},
-      band_blocks(data),
-      {:h2, "Wat bulk is"},
-      {:p, what_text()},
-      {:h2, "Eerst de kaart opzoeken"},
-      {:p, check_text(data)},
-      {:h2, "Wat de gids niet heeft"},
-      {:p, not_have_text()}
+      chips_section(data),
+      example_section(data),
+      what_section(data),
+      use_section()
     ]
     |> List.flatten()
     |> Enum.reject(&(&1 in [nil, false]))
   end
 
-  defp lead(%{lowest: %{total: 0}} = data) do
-    "De " <>
+  # The answer the title asks for: which cards of a stack are worth pulling
+  # out, counted by the list. The buy-back rate for the rest is the one figure
+  # the page would need and cannot quote, so the lead says the page does not
+  # have it rather than letting the stack's worth go unmentioned.
+  defp lead(%{total: 0} = data) do
+    "Een stapel bulk verkoop je niet per kaart, en wat een winkel voor de rest " <>
+      "betaalt, publiceert geen winkel die we lezen. Welke kaarten er te weinig " <>
+      "waard zijn om apart te verkopen, zie je op de " <>
       link_or_text("kaartenlijst", data.cards_path) <>
-      " telt vandaag geen kaarten met een Cardmarket-trend in de twee laagste " <>
-      "prijsbanden. Welke kaarten wel in een band vallen, zie je op dezelfde lijst."
+      ". In de twee laagste banden staat vandaag geen kaart met een " <>
+      "Cardmarket-trend."
   end
 
-  defp lead(%{lowest: %{total: total, under: under}} = data) do
-    "De " <>
+  defp lead(%{total: total, under: under} = data) do
+    "Een stapel bulk verkoop je niet per kaart, en wat een winkel voor de rest " <>
+      "betaalt, publiceert geen winkel die we lezen. Welke kaarten er te weinig " <>
+      "waard zijn om apart te verkopen, zie je op de " <>
       link_or_text("kaartenlijst", data.cards_path) <>
-      " telt vandaag #{Format.number(total)} kaarten met een Cardmarket-trend " <>
-      under <>
-      ", in de twee laagste prijsbanden. De links in de tabel openen de " <>
-      "lijst met die band."
+      ": de twee laagste banden tellen #{Format.cards(total)} met een " <>
+      "Cardmarket-trend " <>
+      under <> "."
   end
 
-  defp lead(_no_prices) do
-    "De gids leest vandaag geen kaartprijzen, dus hoeveel kaarten er in de laagste " <>
-      "banden vallen weten we niet."
+  # The two bands' counts, each label opening the list filtered on that band.
+  defp chips_section(%{total: 0}), do: []
+
+  defp chips_section(%{bands: bands}) do
+    chips =
+      bands
+      |> Enum.reject(&(&1.count == 0))
+      |> Enum.map(fn band ->
+        %{
+          label: ArticleText.link(band.label, band.path),
+          value: Format.number(band.count),
+          caption: "kaarten met een trend",
+          detail: nil
+        }
+      end)
+
+    if chips == [], do: [], else: [{:chips, chips}]
   end
 
-  defp band_blocks(%{lowest: nil}), do: []
+  defp example_section(%{examples: []}), do: []
 
-  defp band_blocks(data) do
-    case band_section(data) do
-      [] -> []
-      section -> [{:h2, "De twee laagste banden"} | section]
-    end
+  defp example_section(%{examples: examples} = data) do
+    [
+      {:h2, "Bulk en wat je eruit haalt"},
+      {:p,
+       "De prijs op de tegel is de Cardmarket-trend zonder verzending; de link " <>
+         "opent de kaartpagina met de trend, de winkelprijzen en het oordeel."},
+      {:cards, examples}
+    ] ++ above_note(data)
   end
 
-  defp band_section(%{lowest: %{counts: counts}}) do
-    case Enum.reject(counts, &(&1.count == 0)) do
-      [] ->
-        [
-          {:p,
-           "In de twee laagste banden staat vandaag geen kaart met een " <>
-             "Cardmarket-trend."}
-        ]
+  # The one line the contrast rests on: how each side was picked, on the same
+  # in-stock read as the bands, naming the classes the two sides actually found.
+  defp above_note(%{above: []}), do: []
 
-      [only] ->
-        [
-          {:p,
-           "De laagste band met kaarten: " <>
-             ArticleText.link(only.label, only.path) <> "."},
-          {:table, ["Prijsband", "Kaarten"],
-           [[ArticleText.link(only.label, only.path), Format.number(only.count)]]},
-          band_note()
-        ]
-
-      [first, second] ->
-        [
-          {:p,
-           "De twee laagste banden samen: " <>
-             ArticleText.link(first.label, first.path) <>
-             " en " <> ArticleText.link(second.label, second.path) <> "."},
-          {:table, ["Prijsband", "Kaarten"],
-           Enum.map([first, second], fn row ->
-             [ArticleText.link(row.label, row.path), Format.number(row.count)]
-           end)},
-          band_note()
-        ]
-    end
+  defp above_note(%{ceiling: ceiling, rarities: rarities}) do
+    [
+      {:p,
+       "Uit dezelfde voorraadread als de banden: bulk zijn de duurste kaarten " <>
+         "met een trend in de twee laagste banden, boven bulk de duurste met een " <>
+         "trend per zeldzaamheid (" <>
+         Enum.join(rarities, " en ") <>
+         ") boven " <> Format.band_price(ceiling) <> "."}
+    ]
   end
 
-  defp band_section(_data), do: []
-
-  defp band_note do
-    {:p,
-     "De banden volgen de Cardmarket-trend, niet de winkelprijs. Een kaart zonder " <>
-       "trend valt in geen band, ook als een winkel hem wel heeft."}
+  # What a bulk is, and the one basis its numbers share, so a count never
+  # promises stock or a shop price it does not have.
+  defp what_section(data) do
+    [
+      {:h2, "Wat bulk is"},
+      {:p, what_text()},
+      {:p, count_text(data)}
+    ]
   end
 
   defp what_text do
-    "Bulk is de stapel kaarten die je niet per stuk verkoopt: commons, uncommons, " <>
-      "energie en duplicaten. Welke daarvan nog iets waard zijn, zie je aan de " <>
-      "Cardmarket-trend in de kaartenlijst."
+    "Bulk is de stapel commons, uncommons, energie en duplicaten die je niet " <>
+      "per stuk verkoopt."
   end
 
-  defp check_text(%{cards_path: path}) do
-    "Open de " <>
-      link_or_text("kaartenlijst", path) <>
-      " en zoek de kaart op zijn Engelse naam. De kaartpagina noemt de " <>
-      "Cardmarket-trend zonder verzending, de aanbiedingen van winkels met hun " <>
-      "verzending ernaast en een oordeel over de prijs."
+  defp count_text(data) do
+    "De aantallen komen uit de " <>
+      link_or_text("kaartenlijst", data.cards_path) <>
+      ": geteld zijn kaarten met een Cardmarket-trend die vandaag bij een van de " <>
+      "winkels op voorraad zijn. De band bepaalt de trend, niet de winkelprijs."
   end
 
-  defp not_have_text do
-    "De gids heeft geen inkoopprijzen en leest geen advertenties op marktplaatsen. Je " <>
-      "ziet alleen wat winkels voor een kaart vragen en wat Cardmarket als trend noemt."
+  # The way out of the stack: one card at a time, on its own page.
+  defp use_section do
+    [
+      {:h2, "Wat je ermee doet"},
+      {:p,
+       "Elke kaart in de lijst opent zijn kaartpagina met de Cardmarket-prijs, de " <>
+         "winkelprijzen en het oordeel. Is een kaart meer waard dan de rest van de " <>
+         "stapel, verkoop hem dan los; de rest is bulk."}
+    ]
   end
 
   defp link_or_text(label, path) when is_binary(path), do: ArticleText.link(label, path)
