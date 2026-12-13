@@ -205,6 +205,20 @@ defmodule TcgCheapWeb.ShopsText do
   def singles_cell(%{singles: %{offers: 0}}), do: gettext("brak dopasowanych ofert")
   def singles_cell(%{singles: %{in_stock: 0}}), do: gettext("oferty, nic na stanie")
 
+  @doc """
+  Whether these shops' table has a sealed column at all: a table of
+  singles-only shops would show dashes in every row of it.
+  """
+  @spec sealed_column?([map()]) :: boolean()
+  def sealed_column?(shops), do: Enum.any?(shops, &(not &1.singles_only?))
+
+  @doc """
+  Whether these shops' table has a cards column at all: only a shop selling
+  single cards fills it.
+  """
+  @spec singles_column?([map()]) :: boolean()
+  def singles_column?(shops), do: Enum.any?(shops, & &1.singles?)
+
   defp checked_cell(at),
     do: gettext("ostatnie %{date}", date: checked_on(at))
 
