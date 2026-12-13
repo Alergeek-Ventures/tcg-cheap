@@ -122,7 +122,7 @@ msgstr "Cardmarket price"
 msgid "Chińska"
 msgstr "Chinese"
 
-#: lib/tcg_cheap_web/components/article_components.ex:416
+#: lib/tcg_cheap_web/components/article_components.ex:458
 #: lib/tcg_cheap_web/components/offer_components.ex:282
 #: lib/tcg_cheap_web/components/verdict_components.ex:231
 #: lib/tcg_cheap_web/live/graded_cards_live.ex:160
@@ -1865,7 +1865,7 @@ msgstr "%{chain}: price source (opens in a new tab)"
 msgid "Ile kosztuje booster"
 msgstr "How much is a booster"
 
-#: lib/tcg_cheap_web/article.ex:331
+#: lib/tcg_cheap_web/article.ex:371
 #: lib/tcg_cheap_web/components/site_components.ex:37
 #: lib/tcg_cheap_web/live/booster_price_live.ex:118
 #: lib/tcg_cheap_web/live/home_live.ex:328
@@ -2474,7 +2474,7 @@ msgstr "The most expensive card from each new set"
 msgid "Najdroższa w polskim sklepie"
 msgstr "Most expensive in a Polish shop"
 
-#: lib/tcg_cheap_web/article.ex:332
+#: lib/tcg_cheap_web/article.ex:372
 #: lib/tcg_cheap_web/components/site_components.ex:38
 #: lib/tcg_cheap_web/live/card_value_live.ex:238
 #: lib/tcg_cheap_web/live/card_value_live.ex:425
@@ -2999,7 +2999,7 @@ msgstr "What your Pokémon card is worth: card prices in Polish shops"
 msgid "Ile jest warta twoja karta Pokémon?"
 msgstr "What is your Pokémon card worth?"
 
-#: lib/tcg_cheap_web/article.ex:333
+#: lib/tcg_cheap_web/article.ex:373
 #: lib/tcg_cheap_web/components/site_components.ex:39
 #: lib/tcg_cheap_web/live/home_live.ex:357
 #: lib/tcg_cheap_web/page_markdown.ex:87
@@ -4207,7 +4207,7 @@ msgstr "Availability"
 msgid "Jak oceniamy cenę"
 msgstr "How we rate a price"
 
-#: lib/tcg_cheap_web/article_markdown.ex:75
+#: lib/tcg_cheap_web/article_markdown.ex:100
 #: lib/tcg_cheap_web/page_markdown.ex:711
 #: lib/tcg_cheap_web/page_markdown.ex:826
 #: lib/tcg_cheap_web/page_markdown.ex:1188
@@ -4278,8 +4278,8 @@ msgid "Produkt"
 msgstr "Product"
 
 #: lib/tcg_cheap_web/article_markdown.ex:66
-#: lib/tcg_cheap_web/article_markdown.ex:173
-#: lib/tcg_cheap_web/article_markdown.ex:177
+#: lib/tcg_cheap_web/article_markdown.ex:216
+#: lib/tcg_cheap_web/article_markdown.ex:220
 #: lib/tcg_cheap_web/live/shops_live.ex:295
 #: lib/tcg_cheap_web/page_markdown.ex:715
 #: lib/tcg_cheap_web/page_markdown.ex:1139
@@ -4650,8 +4650,8 @@ msgstr "Prices without delivery."
 msgid "taniej niż na Cardmarket"
 msgstr "cheaper than Cardmarket"
 
-#: lib/tcg_cheap_web/article_markdown.ex:173
-#: lib/tcg_cheap_web/components/article_components.ex:413
+#: lib/tcg_cheap_web/article_markdown.ex:216
+#: lib/tcg_cheap_web/components/article_components.ex:455
 #: lib/tcg_cheap_web/live/shops_live.ex:299
 #: lib/tcg_cheap_web/page_markdown.ex:1369
 #, elixir-autogen
@@ -4999,7 +4999,7 @@ msgstr "whole set on Cardmarket"
 msgid "Poradnik · zaktualizowano %{date}"
 msgstr "Guide · updated %{date}"
 
-#: lib/tcg_cheap_web/components/article_components.ex:1003
+#: lib/tcg_cheap_web/components/article_components.ex:1221
 #, elixir-autogen, elixir-format
 msgid "Ten artykuł jest %{article_language}. %{link_language}:"
 msgstr "This article is %{article_language}. %{link_language}:"
@@ -5541,7 +5541,7 @@ msgstr "Every card on this list has a Cardmarket price."
 msgid "%{boosters} w zafoliowanym kartonie jednego setu. Wychodzi tylko do zwykłych setów, sety specjalne go nie mają. Do niektórych setów jest też Enhanced Booster Display z dodatkową kartą promo."
 msgstr "%{boosters} in a shrink-wrapped box of one set. It comes out for main sets only; special sets don't have one. Some sets also get an Enhanced Booster Display with an extra promo card."
 
-#: lib/tcg_cheap_web/article_markdown.ex:89
+#: lib/tcg_cheap_web/article_markdown.ex:114
 #, elixir-autogen, elixir-format
 msgid "Hodnota"
 msgstr "Value"
@@ -5551,7 +5551,7 @@ msgstr "Value"
 msgid "Liczby na wykresie to karty, każda w najniższej cenie sklepu. Filtr listy kart liczy trend Cardmarket, więc pokaże inne liczby."
 msgstr "The figures in the chart are cards, each at the shop's lowest price. The card list's filter counts the Cardmarket trend, so it shows different numbers."
 
-#: lib/tcg_cheap_web/article_markdown.ex:89
+#: lib/tcg_cheap_web/article_markdown.ex:114
 #, elixir-autogen, elixir-format
 msgid "Položka"
 msgstr "Item"
@@ -5618,7 +5618,7 @@ msgid "Tyle sklepów jeszcze go nie ma, więc porównujemy z trendem Cardmarket.
 msgstr "Not that many shops have it yet, so we compare against the Cardmarket trend."
 
 #: lib/tcg_cheap_web/article_markdown.ex:66
-#: lib/tcg_cheap_web/article_markdown.ex:75
+#: lib/tcg_cheap_web/article_markdown.ex:100
 #, elixir-autogen, elixir-format
 msgid "Cena"
 msgstr "Price"
