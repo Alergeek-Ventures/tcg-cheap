@@ -496,7 +496,7 @@ defmodule TcgCheapWeb.OfferComponents do
     included =
       case Decimal.sub(compared, price) do
         %Decimal{coef: 0} ->
-          [gettext("w tym darmowa dostawa")]
+          [gettext("darmowa dostawa")]
 
         shipping ->
           threshold =
@@ -531,7 +531,7 @@ defmodule TcgCheapWeb.OfferComponents do
     included =
       case shipping(delivery, price) do
         :free ->
-          [gettext("w tym darmowa dostawa")]
+          [gettext("darmowa dostawa")]
 
         {:from, from} ->
           [

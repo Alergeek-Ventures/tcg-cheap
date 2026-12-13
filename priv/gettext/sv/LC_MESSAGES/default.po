@@ -2041,8 +2041,8 @@ msgstr "Cardmarket anger ett enda pris för alla språk och skick, så ett engel
 #: lib/tcg_cheap_web/components/offer_components.ex:499
 #: lib/tcg_cheap_web/components/offer_components.ex:534
 #, elixir-autogen
-msgid "w tym darmowa dostawa"
-msgstr "fri frakt ingår"
+msgid "darmowa dostawa"
+msgstr "fri frakt"
 
 #: lib/tcg_cheap_web/shops_text.ex:99
 #, elixir-autogen

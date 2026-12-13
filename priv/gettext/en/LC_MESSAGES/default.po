@@ -2033,8 +2033,8 @@ msgstr "Cardmarket gives one price for all languages and conditions, so an Engli
 #: lib/tcg_cheap_web/components/offer_components.ex:499
 #: lib/tcg_cheap_web/components/offer_components.ex:534
 #, elixir-autogen
-msgid "w tym darmowa dostawa"
-msgstr "free delivery included"
+msgid "darmowa dostawa"
+msgstr "free delivery"
 
 #: lib/tcg_cheap_web/shops_text.ex:99
 #, elixir-autogen
