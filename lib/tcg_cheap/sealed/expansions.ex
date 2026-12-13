@@ -29,22 +29,36 @@ defmodule TcgCheap.Sealed.Expansions do
     )
   end
 
+  # A release day the synced source does not have, for a set it does not list:
+  # read from the publisher. It is used only where TCGdex has no day, so a set
+  # it learns to date is not kept on this one. Each entry states its source and
+  # the day it was read.
+  @release_days %{
+    # The 2025 World Championships decks, which TCGdex does not list:
+    # https://www.pokemon.com/us/pokemon-tcg/product-gallery/2025-pokemon-tcg-world-championships-decks
+    # says "Launch: June 05, 2026"; read on 2026-12-13.
+    6454 => ~D[2026-06-05]
+  }
+
   @doc """
-  The release day of each expansion's TCGdex set that has one, by Cardmarket
-  expansion id. Shared like the names.
+  The release day of each expansion's TCGdex set that has one, else the day
+  kept by hand for it, by Cardmarket expansion id. Shared like the names.
   """
   @spec released_on() :: %{integer() => Date.t()}
   def released_on do
     Cache.fetch(:expansion_release_dates, fn ->
-      Cards.list_sets!(
-        query: [
-          filter: [not: [is_nil: :cardmarket_expansion_id]],
-          select: [:cardmarket_expansion_id, :language, :name, :released_on]
-        ]
-      )
-      |> Cards.Set.by_expansion()
-      |> Map.new(fn {id, set} -> {id, set.released_on} end)
-      |> Map.reject(fn {_id, released_on} -> is_nil(released_on) end)
+      synced =
+        Cards.list_sets!(
+          query: [
+            filter: [not: [is_nil: :cardmarket_expansion_id]],
+            select: [:cardmarket_expansion_id, :language, :name, :released_on]
+          ]
+        )
+        |> Cards.Set.by_expansion()
+        |> Map.new(fn {id, set} -> {id, set.released_on} end)
+        |> Map.reject(fn {_id, released_on} -> is_nil(released_on) end)
+
+      Map.merge(@release_days, synced)
     end)
   end
 
