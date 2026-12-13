@@ -5568,3 +5568,8 @@ msgstr "U starších karet trend Cardmarket míchá kusy v různém stavu i grad
 #, elixir-autogen, elixir-format
 msgid "Wszystkie karty na tej liście mają cenę Cardmarket."
 msgstr "Všechny karty v tomto seznamu mají cenu z Cardmarketu."
+
+#: lib/tcg_cheap_web/shops_text.ex:67
+#, elixir-autogen, elixir-format
+msgid "Tabela obejmuje najnowsze sety, których booster nasze sklepy miały lub mają: na stanie, w przedsprzedaży albo w zapisanej historii cen. Set bez boostera w katalogu wypada. Cena to najtańsza oferta boostera: w kraju bez dostawy. Stan z ostatniego sprawdzenia tych sklepów, nie z całego rynku."
+msgstr "Tabulka zahrnuje nejnovější sety, jejichž booster naše obchody měly nebo mají: skladem, v předprodeji nebo v uložené historii cen. Set bez boosteru v katalogu se vynechává. Cena je nejlevnější nabídka boosteru: v zemi bez dopravy. Skladovost je z poslední kontroly těch obchodů, ne z celého trhu."

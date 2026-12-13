@@ -60,7 +60,10 @@ defmodule TcgCheapWeb.ShopsLive do
          rest_count: length(rest),
          rest_groups: rest_groups,
          abroad: abroad,
-         abroad_unknown: abroad_unknown
+         abroad_unknown: abroad_unknown,
+         # The sets table has room for an abroad price only where one can be
+         # compared; the note beside it follows the same rule.
+         abroad_prices?: RegionText.delivers_abroad?(:sealed)
        )
        |> VisitorLocation.assign_location()}
     else
@@ -136,7 +139,7 @@ defmodule TcgCheapWeb.ShopsLive do
                     <tr>
                       <th scope="col">{gettext("Set")}</th>
                       <th scope="col">{RegionText.shops_domestic_column()}</th>
-                      <th :if={@directory.abroad != []} scope="col">
+                      <th :if={@abroad_prices?} scope="col">
                         {ShopsText.set_abroad_column()}
                       </th>
                     </tr>
@@ -165,7 +168,7 @@ defmodule TcgCheapWeb.ShopsLive do
                         </span>
                       </td>
                       <td
-                        :if={@directory.abroad != [] && (set.domestic || set.abroad)}
+                        :if={@abroad_prices? && (set.domestic || set.abroad)}
                         data-label={ShopsText.set_abroad_short()}
                       >
                         <.set_offer :if={set.abroad} offer={set.abroad} abroad />
@@ -175,7 +178,7 @@ defmodule TcgCheapWeb.ShopsLive do
                       </td>
                       <td
                         :if={!set.domestic and !set.abroad}
-                        colspan={if @directory.abroad == [], do: "1", else: "2"}
+                        colspan={if @abroad_prices?, do: "2", else: "1"}
                         class="set-none"
                       >
                         {ShopsText.set_no_offer(set)}

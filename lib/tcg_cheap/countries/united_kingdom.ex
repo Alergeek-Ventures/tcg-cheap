@@ -146,9 +146,12 @@ defmodule TcgCheap.Countries.UnitedKingdom do
   @impl TcgCheapWeb.RegionText
   def card_method,
     do:
-      dgettext(
-        "united_kingdom",
-        "Porównujemy najtańszą ofertę z ceną na Cardmarket z wysyłką: według niej sklepy wyceniają karty. Do ceny na Cardmarket doliczamy tańszą z dwóch przesyłek: krajową Royal Mail albo z Niemiec. Dobra cena jest co najmniej 5% niższa od niej i od samej ceny na Cardmarket bez wysyłki, normalna – najwyżej 10% wyższa od ceny z wysyłką, wyższa – drogo. Ceny brytyjskich sklepów są bez dostawy, zagranicznych – z wysyłką do Wielkiej Brytanii. Cena Cardmarket jest bez brytyjskich opłat importowych."
+      with_abroad_note(
+        dgettext(
+          "united_kingdom",
+          "Porównujemy najtańszą ofertę z ceną na Cardmarket z wysyłką: według niej sklepy wyceniają karty. Do ceny na Cardmarket doliczamy tańszą z dwóch przesyłek: krajową Royal Mail albo z Niemiec. Dobra cena jest co najmniej 5% niższa od niej i od samej ceny na Cardmarket bez wysyłki, normalna – najwyżej 10% wyższa od ceny z wysyłką, wyższa – drogo. Ceny brytyjskich sklepów są bez dostawy. Cena Cardmarket jest bez brytyjskich opłat importowych."
+        ),
+        :singles
       )
 
   @impl TcgCheapWeb.RegionText
@@ -157,9 +160,16 @@ defmodule TcgCheap.Countries.UnitedKingdom do
       dgettext("united_kingdom", "z tańszą z dwóch przesyłek: krajową Royal Mail albo z Niemiec")
 
   @impl TcgCheapWeb.RegionText
-  def singles_prices_note,
-    do:
-      dgettext("united_kingdom", "Ceny bez dostawy. Z zagranicy: z wysyłką do Wielkiej Brytanii.")
+  def singles_prices_note do
+    # Beside the sentence about shops abroad the note must say whose prices
+    # it scopes, or "Prices exclude delivery" reads as a contradiction.
+    if TcgCheapWeb.RegionText.delivers_abroad?(:singles) do
+      dgettext("united_kingdom", "Ceny brytyjskich sklepów są bez wysyłki.") <>
+        " " <> abroad_note()
+    else
+      dgettext("united_kingdom", "Ceny bez dostawy.")
+    end
+  end
 
   @impl TcgCheapWeb.RegionText
   def expansion_fallback(expansion),
@@ -194,9 +204,11 @@ defmodule TcgCheap.Countries.UnitedKingdom do
   @impl TcgCheapWeb.RegionText
   def list_prices_note,
     do:
-      dgettext(
-        "united_kingdom",
-        "Ceny ze sklepów z zagranicy są z wysyłką do Wielkiej Brytanii."
+      with_abroad_note(
+        dgettext(
+          "united_kingdom",
+          "Ceny brytyjskich sklepów są bez wysyłki."
+        )
       )
 
   @impl TcgCheapWeb.RegionText
@@ -211,9 +223,11 @@ defmodule TcgCheap.Countries.UnitedKingdom do
   def markdown_method(window),
     do: %{
       prices:
-        dgettext(
-          "united_kingdom",
-          "Ceny pochodzą z publicznych feedów produktowych sklepów, pobieranych raz dziennie, i są w funtach, z VAT-em. Ceny brytyjskich sklepów nie obejmują dostawy, a sklepów za granicą obejmują wysyłkę do Wielkiej Brytanii. Cena Cardmarket jest bez brytyjskich opłat importowych."
+        with_abroad_note(
+          dgettext(
+            "united_kingdom",
+            "Ceny pochodzą z publicznych feedów produktowych sklepów, pobieranych raz dziennie; podajemy je w funtach tak, jak podają je sklepy. Ceny brytyjskich sklepów nie obejmują dostawy. Cena Cardmarket jest bez brytyjskich opłat importowych."
+          )
         ),
       good_price:
         dgettext(
@@ -231,10 +245,12 @@ defmodule TcgCheap.Countries.UnitedKingdom do
   @impl TcgCheapWeb.RegionText
   def shop_prices_note(shipping),
     do:
-      dgettext(
-        "united_kingdom",
-        "Ceny brytyjskich sklepów są bez wysyłki, a sklepów z zagranicy – z wysyłką do Wielkiej Brytanii. Do Cardmarket doliczamy %{shipping} za paczkę z Niemiec. Cena Cardmarket jest bez brytyjskich opłat importowych.",
-        shipping: shipping
+      with_abroad_note(
+        dgettext(
+          "united_kingdom",
+          "Ceny brytyjskich sklepów są bez wysyłki. Do Cardmarket doliczamy %{shipping} za paczkę z Niemiec. Cena Cardmarket jest bez brytyjskich opłat importowych.",
+          shipping: shipping
+        )
       )
 
   @impl TcgCheapWeb.RegionText
@@ -302,4 +318,23 @@ defmodule TcgCheap.Countries.UnitedKingdom do
   @impl TcgCheapWeb.RegionText
   def shops_none_in_stock,
     do: dgettext("united_kingdom", "Dziś żaden sklep w Wielkiej Brytanii nie ma nic na stanie.")
+
+  # Where the market has shops abroad, their prices include the delivery, as
+  # every other region with them says; without one the guide names only its
+  # own shops' prices. `kind` picks the offers the note is about: sealed
+  # products or single cards.
+  defp with_abroad_note(sentence, kind \\ :sealed) do
+    if TcgCheapWeb.RegionText.delivers_abroad?(kind) do
+      sentence <> " " <> abroad_note()
+    else
+      sentence
+    end
+  end
+
+  defp abroad_note,
+    do:
+      dgettext(
+        "united_kingdom",
+        "Ceny ze sklepów z zagranicy są z wysyłką do Wielkiej Brytanii."
+      )
 end

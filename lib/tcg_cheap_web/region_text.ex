@@ -164,6 +164,16 @@ defmodule TcgCheapWeb.RegionText do
   defp singles?, do: Region.singles?(Region.current())
   defp own_singles?, do: Region.own_singles?(Region.current())
 
+  @doc """
+  Whether a shop abroad delivers to the current region's market at a price the
+  guide knows (`TcgCheapWeb.Region.abroad?/2`), so a price from abroad there
+  includes its delivery. `:sealed` (the default) asks about sealed products,
+  `:singles` about single cards. A region without one says nothing about
+  delivery from abroad.
+  """
+  @spec delivers_abroad?(:sealed | :singles) :: boolean()
+  def delivers_abroad?(kind \\ :sealed), do: Region.abroad?(Region.current(), kind)
+
   def location_outside, do: country().location_outside()
   def town_example, do: country().town_example()
   def home_description, do: country().home_description()
