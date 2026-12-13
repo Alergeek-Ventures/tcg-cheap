@@ -1,26 +1,27 @@
 defmodule TcgCheapWeb.Articles.Netherlands.WhereToBuy do
   @moduledoc """
-  Nederland: "Waar kun je Pokémon-kaarten kopen in Nederland?" — een gids naar
-  de winkelpagina: welke Nederlandse winkels vandaag voorraad hebben, sealed
-  of losse kaarten, wat de pagina per winkel aan verzending en sets laat zien,
-  en welke winkels in het buitenland naar Nederland leveren.
+  The Netherlands' "Waar kun je Pokémon-kaarten kopen in Nederland?": which
+  Dutch shops have Pokémon products or single cards in stock today, what they
+  charge for delivery, and which shops abroad deliver to the Netherlands.
 
-  De aantallen en namen komen bij elke render uit
-  ShopDirectory.directory/1 en dragen de dag van die read. Wat Intertoys op
-  zijn eigen pagina zette en wat Your Europe over retourneren en particuliere
-  verkopers zegt, is op één dag gelezen en heeft een eigen datum in de notitie.
+  Every count, name and delivery figure is today's, from the guide's own reads
+  in `TcgCheapWeb.Article.Rows.where_to_buy/2`; the layout writes them. A shop
+  that states a free-delivery threshold and no rate under it says so in its
+  delivery column rather than leaving it blank. The EU return rule lives on the
+  second-hand article, which is where a buyer meets it, not here.
   """
 
   use TcgCheapWeb.Article
 
-  alias TcgCheap.Sealed.ShopDirectory
-  alias TcgCheapWeb.{ArticleText, Format, Paths}
+  alias TcgCheap.Sealed.Shops
+  alias TcgCheapWeb.Article.{Layouts, Rows}
+  alias TcgCheapWeb.Format
 
-  @facts_checked_on ~D[2026-12-12]
+  @description "Waar je Pokémon-kaarten koopt: de Nederlandse winkels in onze lijst, hun " <>
+                 "verzendkosten en voorraad."
 
-  # The shelf price Intertoys showed for the newest Elite Trainer Box, with
-  # the notice that it cannot be ordered online. Read on @facts_checked_on.
-  @intertoys_etb Decimal.new("79.99")
+  # The rule every description must keep.
+  @description_limit 160
 
   @impl true
   def topic, do: :where_to_buy
@@ -32,296 +33,178 @@ defmodule TcgCheapWeb.Articles.Netherlands.WhereToBuy do
   def title(_data), do: "Waar kun je Pokémon-kaarten kopen in Nederland?"
 
   @impl true
-  def description(%{shops: 0}) do
-    "De gids heeft vandaag geen Nederlandse winkel in de lijst. Bekijk de winkelpagina " <>
-      "met verzendkosten en gratis drempels."
+  def description(nil), do: @description
+
+  def description(%{
+        rows: %{cheapest: %{product: product, price: price, shop: shop, basis: basis}}
+      })
+      when is_binary(shop) do
+    clip(
+      "De laagste prijs #{price_place(basis)} is vandaag #{product}: " <>
+        "#{Format.price(price)} #{basis(basis)} bij #{Shops.name(shop)}. " <>
+        "Nederlandse winkels, hun verzendkosten en voorraad.",
+      "De laagste prijs #{price_place(basis)} is vandaag #{product}: " <>
+        "#{Format.price(price)}."
+    )
   end
 
-  def description(%{stocked_count: 0, shops: shops}) do
-    "Geen van de #{Format.number(shops)} Nederlandse winkels in onze lijst heeft vandaag " <>
-      "voorraad. Bekijk de winkelpagina met verzendkosten en gratis drempels."
+  def description(%{rows: %{stocked: 0, domestic: 0}}) do
+    "Onze lijst heeft vandaag geen Nederlandse winkel. Bekijk de winkelpagina met " <>
+      "verzendkosten en gratis drempels."
   end
 
-  def description(%{stocked_count: 1, shops: 1}) do
-    "De Nederlandse winkel in onze lijst heeft vandaag voorraad. Bekijk de winkelpagina " <>
-      "met verzendkosten en gratis drempels."
+  def description(%{rows: %{stocked: 0, domestic: 1}}) do
+    "De Nederlandse winkel in onze lijst heeft vandaag geen voorraad. Bekijk de " <>
+      "winkelpagina met verzendkosten en gratis drempels."
   end
 
-  def description(%{stocked_count: count, shops: shops}) when count == shops do
-    "Alle #{Format.number(shops)} Nederlandse winkels in onze lijst hebben vandaag " <>
-      "voorraad. Bekijk de winkelpagina met verzendkosten en gratis drempels."
+  def description(%{rows: %{stocked: 0, domestic: domestic}}) do
+    "Geen van de #{Format.number(domestic)} Nederlandse winkels in onze lijst heeft " <>
+      "vandaag voorraad. Bekijk de winkelpagina met verzendkosten en gratis drempels."
   end
 
-  def description(%{stocked_count: 1, shops: shops}) do
-    "Eén van de #{Format.number(shops)} Nederlandse winkels in onze lijst heeft vandaag " <>
-      "voorraad. Bekijk de winkelpagina met verzendkosten en gratis drempels."
+  def description(%{rows: %{stocked: 1, domestic: 1}}) do
+    "De Nederlandse winkel in onze lijst heeft vandaag voorraad. Bekijk de " <>
+      "verzendkosten en de voorraad."
   end
 
-  def description(%{stocked_count: count, shops: shops}) do
-    "#{Format.number(count)} van de #{Format.number(shops)} Nederlandse winkels in onze " <>
-      "lijst hebben vandaag voorraad. Bekijk de winkelpagina met verzendkosten en " <>
-      "gratis drempels."
+  def description(%{rows: %{stocked: 1, domestic: domestic}}) do
+    "Eén van de #{Format.number(domestic)} Nederlandse winkels in onze lijst heeft " <>
+      "vandaag voorraad. Bekijk de verzendkosten en de voorraad."
   end
 
-  def description(_no_data) do
-    "Waar je Pokémon-kaarten koopt: de Nederlandse winkels in onze lijst, hun " <>
-      "verzendkosten en de sets die ze op voorraad hebben."
+  def description(%{rows: %{stocked: stocked, domestic: domestic}}) do
+    "#{Format.number(stocked)} van de #{Format.number(domestic)} Nederlandse winkels in " <>
+      "onze lijst hebben vandaag voorraad. Bekijk hun verzendkosten en voorraad."
   end
 
-  # The counts carry the day of the read; the hand-checked facts have their
-  # own date in the note.
+  def description(_no_data), do: @description
+
   @impl true
   def updated_on(%{today: %Date{} = today}), do: today
-  def updated_on(_no_data), do: @facts_checked_on
+  def updated_on(_no_data), do: Date.utc_today()
 
   @impl true
   def data(region, _now) do
-    directory = ShopDirectory.directory(region.market)
-    shops = directory.shops
-    stocked = Enum.filter(shops, &has_stock?/1)
-    sealed = Enum.filter(stocked, &(&1.sealed.in_stock > 0))
-    singles = Enum.filter(stocked, &(&1.singles.in_stock > 0))
+    rows = Rows.where_to_buy(region)
 
-    abroad_stocked =
-      Enum.filter(directory.abroad, &(&1.sealed.in_stock > 0 or &1.singles.in_stock > 0))
-
-    %{
-      today: directory.on,
-      shops: length(shops),
-      stocked_count: length(stocked),
-      rest_count: length(shops) - length(stocked),
-      sealed: Enum.map(sealed, & &1.name),
-      singles: Enum.map(singles, & &1.name),
-      abroad: length(directory.abroad),
-      abroad_stocked: length(abroad_stocked),
-      cheapest_abroad: cheapest_abroad(abroad_stocked),
-      shops_path: Paths.page_path(region, :shops),
-      second_hand_path: Paths.page_path(region, {:article, :second_hand}),
-      facts_checked_on: @facts_checked_on
-    }
-  end
-
-  # The shops page's own split: a shop is in its stock table when it has a
-  # sealed product or a single in stock; the rest wait under "Overige winkels".
-  defp has_stock?(shop), do: shop.sealed.in_stock > 0 or shop.singles.in_stock > 0
-
-  defp cheapest_abroad([]), do: nil
-
-  defp cheapest_abroad(rows) do
-    rows
-    |> Enum.filter(&(&1.delivery != nil))
-    |> Enum.min_by(&Decimal.to_float(&1.delivery.shipping_from), fn -> nil end)
-    |> case do
-      nil ->
-        nil
-
-      shop ->
-        %{
-          name: shop.name,
-          ship: Format.ships_from(shop.key),
-          price: shop.delivery.shipping_from,
-          free: shop.delivery.free_shipping_from
-        }
-    end
+    %{today: rows.today, rows: rows}
   end
 
   @impl true
-  def blocks(data) do
-    [
-      {:lead, lead(data)},
-      shops_section(data),
-      abroad_section(data),
-      {:h2, "Intertoys"},
-      {:p, intertoys_text()},
-      second_hand_section(data),
-      {:h2, "Terugsturen"},
-      {:p, return_text()},
-      {:note, facts_note(data)},
-      {:h2, "Bronnen"},
-      sources()
-    ]
-    |> List.flatten()
-    |> Enum.reject(&(&1 in [nil, false]))
+  def blocks(data), do: Layouts.where_to_buy(data.rows, text(data.rows))
+
+  # The page's words: the layout writes the counts, the prices, the shop names
+  # and the links into them; the counted nouns and the verb follow their number,
+  # so one shop reads "1 van 1 Nederlandse winkel" and one shop abroad "levert
+  # ook 1 winkel in het buitenland".
+  defp text(rows) do
+    %{
+      lead:
+        "De laagste prijs #{price_place(rows.cheapest && rows.cheapest.basis)} is " <>
+          "vandaag %{product}: %{price} (%{basis}). Hieronder de Nederlandse winkels " <>
+          "met sealed producten of losse kaarten en hun verzendkosten.",
+      lead_none:
+        "Vandaag heeft geen Nederlandse winkel in onze lijst een Engelse booster op " <>
+          "voorraad. De prijzen verversen elke dag.",
+      stocked: "Winkels met sealed op voorraad",
+      stocked_value: "%{stocked} van %{domestic}",
+      stocked_caption: domestic_shops(rows.domestic),
+      largest: "de meeste producten: %{names}",
+      names_separator: ", ",
+      cheapest_label: cheapest_label(rows.cheapest),
+      delivery_label: "Verzending vanaf",
+      delivery_caption: "laagste bij Nederlandse winkels met voorraad",
+      free_label: "Gratis vanaf",
+      free_caption: "laagste drempel bij Nederlandse winkels met voorraad",
+      shops_heading: "Nederlandse winkels met voorraad",
+      shops_empty_heading: "Nederlandse winkels",
+      shops_empty:
+        "Vandaag heeft geen Nederlandse winkel in onze lijst Pokémon-producten op voorraad.",
+      shops_basis:
+        "%{shops} op aantal producten op voorraad; het bedrag is de laagste " <>
+          "verzendkosten die de winkel noemt.",
+      singles_heading: "Losse kaarten",
+      singles_none: "Losse kaarten verkoopt geen Nederlandse winkel in onze lijst op voorraad.",
+      singles_one:
+        "Losse kaarten heeft één Nederlandse winkel op voorraad, %{name}; prijs " <>
+          "en oordeel staan op de kaartpagina.",
+      singles_many:
+        "Losse kaarten hebben deze Nederlandse winkels op voorraad: %{names}. " <>
+          "Prijs en oordeel staan op de kaartpagina.",
+      abroad_heading: "Winkels in het buitenland",
+      abroad_none: abroad_none(rows.abroad_total),
+      abroad_basis:
+        "Naar Nederland " <>
+          abroad_ships(rows.abroad) <>
+          " ook %{count} " <>
+          abroad_shops(rows.abroad) <> " met bekende verzendkosten; hieronder staan de laagste.",
+      abroad_unpriced: abroad_unpriced(rows.unpriced_abroad),
+      abroad_note: "levert aan Nederland",
+      basis_domestic: "zonder verzending",
+      basis_abroad: "met verzending naar Nederland",
+      in_stock: "Producten op voorraad: %{count}",
+      free_from: " · gratis vanaf %{price}",
+      delivery_from: "vanaf %{price}",
+      shops_more: "Toon de overige winkels (%{count})",
+      delivery_unknown: "verzendkosten niet bekend"
+    }
   end
 
-  defp lead(%{shops: 0, shops_path: path}) do
-    "We kennen vandaag geen Nederlandse winkels in de lijst. Op de " <>
-      link_or_text("winkelpagina", path) <> " staat wat er wel is."
+  # A counted noun and its verb take the form their number governs: one Dutch
+  # shop, one shop abroad, and the verb agrees with the counted subject.
+  defp domestic_shops(1), do: "Nederlandse winkel"
+  defp domestic_shops(_count), do: "Nederlandse winkels"
+
+  defp abroad_shops(1), do: "winkel in het buitenland"
+  defp abroad_shops(_count), do: "winkels in het buitenland"
+
+  defp abroad_ships(1), do: "levert"
+  defp abroad_ships(_count), do: "leveren"
+
+  defp abroad_possessive(1), do: "zijn"
+  defp abroad_possessive(_count), do: "hun"
+
+  # A shop's delivery price is unknown not only when it publishes none but also
+  # when its currency has no rate to euro, so the sentence names both.
+  defp abroad_none(count) do
+    "Naar Nederland " <>
+      abroad_ships(count) <>
+      " ook %{count} " <>
+      abroad_shops(count) <>
+      "; " <>
+      abroad_possessive(count) <>
+      " verzendkosten kennen we niet of kunnen we niet naar euro omrekenen, dus " <>
+      abroad_possessive(count) <> " prijzen tellen niet mee."
   end
 
-  defp lead(%{stocked_count: 0} = data) do
-    "Vandaag heeft geen van de #{Format.number(data.shops)} Nederlandse winkels in onze " <>
-      "lijst voorraad, sealed of los. De " <>
-      link_or_text("winkelpagina", data.shops_path) <>
-      " zet ze onder Overige winkels, met per groep de laatste controle."
+  defp abroad_unpriced(1) do
+    "Bij één andere winkel kennen we het verzendbedrag niet of kunnen we het niet naar " <>
+      "euro omrekenen."
   end
 
-  defp lead(%{stocked_count: 1, shops: 1} = data) do
-    "Vandaag heeft de Nederlandse winkel in onze lijst voorraad: " <>
-      stocked_part(data) <> "."
+  defp abroad_unpriced(_count),
+    do:
+      "Bij %{count} andere winkels kennen we het verzendbedrag niet of kunnen we het " <>
+        "niet naar euro omrekenen."
+
+  defp basis(:abroad), do: "met verzending naar Nederland"
+  defp basis(_domestic), do: "zonder verzending"
+
+  # The page prints the lowest Dutch offer whenever a Dutch shop has one; an
+  # offer abroad is the lowest with delivery to the Netherlands.
+  defp price_place(:abroad), do: "met verzending naar Nederland"
+  defp price_place(_domestic), do: "in Nederlandse winkels"
+
+  defp cheapest_label(%{basis: :abroad}), do: "Laagste prijs met verzending"
+  defp cheapest_label(_offer), do: "Laagste prijs in Nederlandse winkels"
+
+  # The shop is a detail: the answer keeps the product and its price.
+  defp clip(full, shorter) do
+    cond do
+      String.length(full) <= @description_limit -> full
+      String.length(shorter) <= @description_limit -> shorter
+      true -> @description
+    end
   end
-
-  defp lead(%{stocked_count: count, shops: shops} = data) when count == shops do
-    "Vandaag hebben alle #{Format.number(shops)} Nederlandse winkels in onze lijst " <>
-      "voorraad: " <> stocked_part(data) <> "."
-  end
-
-  defp lead(%{stocked_count: 1} = data) do
-    "Vandaag heeft één van de #{Format.number(data.shops)} Nederlandse winkels in onze " <>
-      "lijst voorraad: " <>
-      stocked_part(data) <>
-      ". De andere " <>
-      Format.number(data.rest_count) <>
-      " staan op de " <>
-      link_or_text("winkelpagina", data.shops_path) <> " onder Overige winkels."
-  end
-
-  defp lead(data) do
-    "Vandaag hebben #{Format.number(data.stocked_count)} van de " <>
-      Format.number(data.shops) <>
-      " Nederlandse winkels in onze lijst voorraad: " <>
-      stocked_part(data) <>
-      ". De andere " <>
-      Format.number(data.rest_count) <>
-      " staan op de " <>
-      link_or_text("winkelpagina", data.shops_path) <>
-      " onder Overige winkels."
-  end
-
-  # What each stocked shop has, sealed and singles named apart, capped.
-  defp stocked_part(%{sealed: sealed, singles: singles}) do
-    [sealed_part(sealed), singles_part(singles)]
-    |> Enum.reject(&is_nil/1)
-    |> join_parts()
-  end
-
-  defp sealed_part([]), do: nil
-  defp sealed_part(names), do: names_with_cap(names) <> " met sealed producten"
-
-  defp singles_part([]), do: nil
-  defp singles_part(names), do: names_with_cap(names) <> " met losse kaarten"
-
-  defp join_parts([only]), do: only
-  defp join_parts([first, second]), do: first <> " en " <> second
-
-  defp names_with_cap(names) when length(names) <= 3, do: join_names(names)
-
-  defp names_with_cap(names) do
-    {shown, rest} = Enum.split(names, 3)
-    join_names(shown) <> " en #{Format.number(length(rest))} andere"
-  end
-
-  defp join_names([only]), do: only
-
-  defp join_names(names) do
-    [last | rest] = Enum.reverse(names)
-    rest |> Enum.reverse() |> Enum.join(", ") |> then(&(&1 <> " en " <> last))
-  end
-
-  defp shops_section(%{shops: 0}), do: []
-
-  defp shops_section(data) do
-    [
-      {:h2, "De winkelpagina"},
-      {:p,
-       "De " <>
-         link_or_text("winkelpagina", data.shops_path) <>
-         " is de volledige lijst: de Nederlandse winkels met hun voorraad, " <>
-         "verzendkosten en de drempel waarboven verzending gratis is, plus de winkels " <>
-         "in het buitenland die naar Nederland leveren."},
-      {:p,
-       "Onder Sets in de winkels staat per set de booster: bij een Nederlandse winkel " <>
-         "zonder verzending, uit het buitenland met verzending, in voorverkoop of " <>
-         "laatst gezien."},
-      {:p,
-       "Prijzen en voorraad controleren we één keer per dag op de sites van de winkels. " <>
-         "De leveringsvoorwaarden noteren we met de hand, dus ze kunnen verouderd zijn."}
-    ]
-  end
-
-  defp abroad_section(%{abroad: 0}), do: []
-
-  defp abroad_section(%{abroad: abroad, abroad_stocked: 0}) do
-    [
-      {:h2, "Buitenland"},
-      {:p,
-       "Naast de Nederlandse winkels leveren #{Format.number(abroad)} winkels uit het " <>
-         "buitenland aan Nederland. Vandaag heeft geen van hen iets op voorraad dat we " <>
-         "kunnen prijzen."}
-    ]
-  end
-
-  defp abroad_section(%{abroad: abroad, abroad_stocked: stocked, cheapest_abroad: nil}) do
-    [
-      {:h2, "Buitenland"},
-      {:p,
-       "Naast de Nederlandse winkels leveren #{Format.number(abroad)} winkels uit het " <>
-         "buitenland aan Nederland; #{Format.number(stocked)} daarvan hebben iets op " <>
-         "voorraad. Geen van hen noemt een verzendbedrag dat we kunnen tonen."}
-    ]
-  end
-
-  defp abroad_section(%{abroad: abroad, abroad_stocked: stocked, cheapest_abroad: cheapest}) do
-    [
-      {:h2, "Buitenland"},
-      {:p,
-       "Naast de Nederlandse winkels leveren #{Format.number(abroad)} winkels uit het " <>
-         "buitenland aan Nederland; #{Format.number(stocked)} daarvan hebben iets op " <>
-         "voorraad. De laagste verzendkosten naar Nederland beginnen bij " <>
-         "#{Format.price(cheapest.price)} bij #{cheapest.name}#{ship_part(cheapest)}" <>
-         free_from(cheapest) <> "."}
-    ]
-  end
-
-  defp ship_part(%{ship: nil}), do: ""
-  defp ship_part(%{ship: ship}), do: ", " <> ship
-
-  defp free_from(%{free: %Decimal{} = free}),
-    do: ", en vanaf #{Format.price(free)} is die verzending gratis"
-
-  defp free_from(_unknown), do: ""
-
-  defp intertoys_text do
-    "Op #{Format.date(@facts_checked_on)} stond de Delta Reign Elite Trainer Box bij " <>
-      "Intertoys voor #{Format.price(@intertoys_etb)}, met de melding dat het product " <>
-      "online niet beschikbaar is om te bestellen."
-  end
-
-  defp second_hand_section(data) do
-    [
-      {:h2, "Tweedehands"},
-      {:p,
-       "Your Europe zegt: goederen die van een particulier worden gekocht, vallen niet " <>
-         "onder het herroepingsrecht. Let dus op de status van de verkoper, " <>
-         "professioneel of particulier, als je op een online marktplaats koopt. Wat je " <>
-         "op de kaartpagina nakijkt voor je een tweedehands kaart koopt, staat op de " <>
-         "pagina over " <>
-         link_or_text("tweedehands kaarten", data.second_hand_path) <> "."}
-    ]
-  end
-
-  defp return_text do
-    "Koop je online bij een winkel in de EU, dan mag je de koop binnen 14 dagen na " <>
-      "levering zonder opgave van redenen ongedaan maken. De verzend- en " <>
-      "verpakkingskosten van de retour betaal je zelf, tenzij de winkel die kosten op " <>
-      "zich neemt."
-  end
-
-  defp facts_note(%{facts_checked_on: date}) do
-    "De gegevens over Intertoys en het retourrecht zijn op " <>
-      Format.date(date) <> " gelezen."
-  end
-
-  defp sources do
-    {:sources,
-     [
-       {"Intertoys: Delta Reign Elite Trainer Box",
-        "https://www.intertoys.nl/pokemon-tcg-mega-evolution-delta-reign-elite-trainer-box"},
-       {"Your Europe: retour en herroepingsrecht",
-        "https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_nl.htm"}
-     ]}
-  end
-
-  defp link_or_text(label, path) when is_binary(path), do: ArticleText.link(label, path)
-  defp link_or_text(label, _no_path), do: label
 end

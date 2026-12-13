@@ -376,8 +376,14 @@ defmodule TcgCheap.Cards.Guide do
         do: offered_cards(filters, words, expansion, market),
         else: catalogue_cards(filters, words, expansion, market)
 
-    band_filter(query, Map.get(filters, :band), market)
+    query
+    |> rarity_filter(Map.get(filters, :rarity))
+    |> band_filter(Map.get(filters, :band), market)
   end
+
+  # One rarity, for a list that contrasts cards of the same class.
+  defp rarity_filter(query, nil), do: query
+  defp rarity_filter(query, rarity), do: where(query, [c], c.rarity == ^rarity)
 
   # The amount a row shows, in SQL: the trend converted at the market's rate
   # and rounded as the row's price is – to the market's decimals and, from the
