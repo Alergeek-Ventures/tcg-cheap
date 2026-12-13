@@ -2150,6 +2150,18 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
    four-column grid leaves the right half empty at the desk's width. */
 .guide-world .article-cards-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .guide-world .article-products-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 1rem; }
+/* A budget block: its heading, then the tiles of what the money buys, each
+   labelled with the pick it is. */
+.guide-world .article-gifts { display: grid; gap: 1rem; margin-block: 1rem 1.5rem; }
+@media (min-width: 48rem) { .guide-world .article-gifts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.guide-world .article-gift { border: 1px solid var(--rule); border-radius: .5rem; display: flex; flex-direction: column; gap: .5rem; padding: 1rem; }
+.guide-world .article-gift-budget { font-size: 1.375rem; margin: 0; }
+.guide-world .article-gift-photos { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); }
+.guide-world .article-gift-photo .boosters-shelf-image { margin-block-end: 0; }
+.guide-world .article-gift p.article-gift-what { margin: 0; }
+.guide-world .article-gift p.article-gift-why { color: var(--muted); font-size: .875rem; line-height: 1.4; margin: 0; }
+.guide-world .article-gift p.article-gift-total { font: 700 1.25rem/1.1 "Barlow Condensed", sans-serif; margin: 0; margin-block-start: auto; }
+.guide-world .article-gift p.article-gift-empty { margin: 0; }
 /* The tiles of one row share the picture's box, so a two-line set name in one
    tile does not push its price below the others'. */
 .guide-world .article-products .boosters-shelf-name { min-block-size: 2.6em; }
@@ -2237,6 +2249,7 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
 .guide-world .article-card-face-edition { fill: none; stroke: var(--ink); stroke-width: 1; }
 .guide-world .article-card-face-edition-text { fill: var(--ink); font: 700 7px "Barlow", sans-serif; }
 .guide-world .article-card-pair-energy-large { fill: var(--paper); stroke: var(--orange); stroke-width: 2; }
+.guide-world .article-rarity-symbol { fill: none; stroke: var(--ink); stroke-width: 2.5; }
 .guide-world .article-back-band { fill: #1c3f8f; }
 .guide-world .article-back-band-fake { fill: #a8c0e8; }
 /* The Japanese back's band: the one visible difference between the editions. */
@@ -2339,3 +2352,7 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
 .guide-world .article-kind .article-kind-title { align-self: end; font: 700 1.75rem/1.05 "Barlow Condensed", sans-serif; grid-area: title; margin: 0 0 .75rem; }
 .guide-world .article-kind .boosters-type-body p { margin: 0 0 .625rem; }
 @media (max-width: 36rem) { .guide-world .article-kind .article-kind-title { align-self: center; font-size: 1.5rem; margin: 0; } }
+/* The kind's photo is 40 % of the column on a phone, so the product reads
+   beside its own name; the name sits under the picture at every width. */
+.guide-world .article-kind .article-kind-product { font-size: .8125rem; line-height: 1.25; margin: .375rem 0 0; text-align: center; }
+@media (max-width: 36rem) { .guide-world .article-kind .boosters-type-head { grid-template-columns: minmax(0, 40%) minmax(0, 1fr); } }

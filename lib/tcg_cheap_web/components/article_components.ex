@@ -176,6 +176,43 @@ defmodule TcgCheapWeb.ArticleComponents do
     ~H|<.shop_rows rows={@rows} more={@more} />|
   end
 
+  # The three safe gifts, one tile a budget: the photos of what it buys, the
+  # contents in a child's words, one sentence on why it cannot disappoint and
+  # the total with the shop it comes from. A budget with nothing in stock is
+  # one sentence.
+  def article_block(%{block: {:gifts, gifts}} = assigns) do
+    assigns = assign(assigns, gifts: gifts)
+
+    ~H"""
+    <div class="article-gifts">
+      <section :for={gift <- @gifts} class="article-gift">
+        <h3 class="article-gift-budget">{inline(gift.label)}</h3>
+        <%= if gift[:empty] do %>
+          <p class="article-gift-empty">{inline(gift.empty)}</p>
+        <% else %>
+          <div class="article-gift-photos">
+            <a :for={item <- gift.items} href={item.path} class="article-gift-photo">
+              <.product_image
+                small_photo={item.image}
+                photo={item[:photo] || item.image}
+                page_photo={item[:page_photo]}
+                blur={item[:placeholder]}
+                kind={item[:kind]}
+                sizes="(max-width: 47.99rem) 100vw, 14rem"
+                alt=""
+                class="boosters-shelf-image"
+              />
+            </a>
+          </div>
+          <p class="article-gift-what">{inline(gift.what)}</p>
+          <p class="article-gift-why">{inline(gift.safety)}</p>
+          <p class="article-gift-total">{gift.total}</p>
+        <% end %>
+      </section>
+    </div>
+    """
+  end
+
   def article_block(%{block: {:kind, kind}} = assigns) do
     assigns = assign(assigns, kind: kind)
     ~H|<.kind kind={@kind} />|
@@ -437,13 +474,18 @@ defmodule TcgCheapWeb.ArticleComponents do
         <div class="boosters-type-photo">
           <.product_image
             small_photo={@kind[:image]}
-            photo={@kind[:image]}
+            photo={@kind[:photo] || @kind[:image]}
+            page_photo={@kind[:page_photo]}
             blur={@kind[:placeholder]}
             kind={@kind[:kind]}
-            sizes="(max-width: 36rem) 30vw, 12rem"
+            sizes="(max-width: 36rem) 40vw, 12rem"
             alt=""
             class="boosters-type-image"
           />
+          <p :if={@kind[:product]} class="article-kind-product">
+            <a :if={@kind[:path]} href={@kind.path}>{@kind.product}</a>
+            <span :if={!@kind[:path]}>{@kind.product}</span>
+          </p>
         </div>
         <h3 class="article-kind-title">{@kind.name}</h3>
         <div class="boosters-type-body">
@@ -669,6 +711,14 @@ defmodule TcgCheapWeb.ArticleComponents do
               <.card_face id={:card_wear_crease} />
             </g>
             <path class="article-wear-defect" d="M244 54 C250 80 246 110 252 138" />
+          <% @kind == :rarity_symbols -> %>
+            <%!-- The rarity mark beside a card's number: circle, diamond, star. --%>
+            <circle class="article-rarity-symbol" cx="62" cy="52" r="22" />
+            <path class="article-rarity-symbol" d="M150 30 L172 52 L150 74 L128 52 Z" />
+            <path
+              class="article-rarity-symbol"
+              d="M238 28 L244 46 L263 46 L247.5 57 L253 74 L238 64 L223 74 L228.5 57 L213 46 L232 46 Z"
+            />
           <% @kind == :card_page -> %>
             <%!-- A card page: the shop offer as the big price, the trend under it. --%>
             <rect class="article-page-frame" x="24" y="6" width="252" height="198" rx="8" />
@@ -724,6 +774,7 @@ defmodule TcgCheapWeb.ArticleComponents do
   defp drawing_view(:card_wear), do: "0 0 300 166"
   defp drawing_view(:card_backs), do: "0 0 300 140"
   defp drawing_view(:card_backs_edition), do: "0 0 300 140"
+  defp drawing_view(:rarity_symbols), do: "0 0 300 104"
   defp drawing_view(:parcel), do: "0 0 300 220"
   defp drawing_view(:sealed), do: "0 0 300 220"
 
@@ -789,6 +840,12 @@ defmodule TcgCheapWeb.ArticleComponents do
       {282, 75, 215, 75},
       {282, 280, 250.5, 280}
     ]
+    |> Enum.take(count)
+  end
+
+  # The three rarity marks in a row, one callout each.
+  defp drawing_marks(:rarity_symbols, count) do
+    [{26, 52, 50, 52}, {112, 52, 138, 52}, {200, 52, 226, 52}]
     |> Enum.take(count)
   end
 

@@ -70,6 +70,31 @@ defmodule TcgCheapWeb.ArticleMarkdown do
     )
   end
 
+  # The three safe gifts: one tile a budget, with what it buys, why it cannot
+  # disappoint and the total with its shop. A budget with nothing in stock is
+  # its one sentence.
+  defp block({:gifts, gifts}) do
+    Enum.map_join(gifts, "
+
+", fn
+      %{label: label, empty: text} ->
+        "**" <> inline(label) <> "**
+
+" <> inline(text)
+
+      gift ->
+        [
+          "**" <> inline(gift.label) <> "**",
+          inline(gift.what),
+          inline(gift.safety),
+          inline(gift.total)
+        ]
+        |> Enum.join("
+
+")
+    end)
+  end
+
   defp block({:cards, rows}) do
     PageMarkdown.table(
       [gettext("Karta"), gettext("Cena")],
@@ -100,12 +125,17 @@ defmodule TcgCheapWeb.ArticleMarkdown do
   defp block({:shops, rows, _opts}), do: shops_table(rows)
 
   defp block({:kind, kind}) do
+    product =
+      case kind[:product] do
+        name when is_binary(name) and name != "" -> [linked(name, kind[:path])]
+        _product -> []
+      end
+
     price =
       if kind[:price] do
         line =
           [
             inline(kind.price),
-            linked(kind[:product] || "", kind[:path]),
             kind[:note] && inline(kind[:note])
           ]
           |> Enum.reject(&(&1 in [nil, ""]))
@@ -116,7 +146,7 @@ defmodule TcgCheapWeb.ArticleMarkdown do
         []
       end
 
-    ([inline("**" <> kind.name <> "**") | Enum.map(kind.text, &inline/1)] ++ price)
+    ([inline("**" <> kind.name <> "**") | product ++ Enum.map(kind.text, &inline/1)] ++ price)
     |> Enum.join("\n\n")
   end
 
