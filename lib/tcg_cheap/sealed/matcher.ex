@@ -259,6 +259,11 @@ defmodule TcgCheap.Sealed.Matcher do
     {"japans", "jp"},
     # Dutch "Booster Bundel" is the Booster Bundle; a lone "bundel" may
     # just label a Battle Deck ("Battle Deck bundel Mewtwo V vs. Melmetal V").
+    # Dutch shops also write the kind as one word ("Boosterbundel",
+    # "Boosterbox", "Halve Boosterbox"): the compound carries the kind where a
+    # lone "bundel" or "box" does not.
+    {"boosterbundel", "booster bundle"},
+    {"boosterbox", "booster box"},
     {"booster bundel", "booster bundle"},
     {"collection bundel", "collection bundle"},
     {"chinees", "chinese"},
