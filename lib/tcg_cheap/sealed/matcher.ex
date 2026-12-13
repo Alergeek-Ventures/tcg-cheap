@@ -680,6 +680,7 @@ defmodule TcgCheap.Sealed.Matcher do
               Regex.match?(CompiledRegex.get(fn -> ~r/\bEU Version\b/i end), product.name),
             code_tokens: MapSet.new(tokens(code)),
             set_tokens: MapSet.new(tokens(Map.get(product, :set_name) || "")),
+            kind: Map.get(product, :kind),
             single?: Map.get(product, :kind) == :booster or single_blister?(name_tokens),
             form_pairs: form_pairs(name_tokens)
           }
@@ -917,17 +918,40 @@ defmodule TcgCheap.Sealed.Matcher do
 
   # Nothing else fits the title, so the EAN stands, unless the title states an
   # edition or the anniversary set the EAN's product is not (`marks_conflict?/2`),
-  # or counts pieces without naming the EAN's product in full: "Booster 10 ks"
+  # counts pieces without naming the EAN's product in full: "Booster 10 ks"
   # sold under its Booster Box's barcode is the booster, which the count made
-  # miss, not the box (`counted_unnamed?/2`).
+  # miss, not the box (`counted_unnamed?/2`), or names another unit count than
+  # the EAN's: "3-Pack Blister" under its Booster Box's barcode is the blister
+  # and a plain booster under it is the booster (`names_unstated_size?/2`), a
+  # whole display ("Cały Box") under one blister's barcode is the display, not
+  # one blister (`packs_up?/2`). The same size check decides a known EAN
+  # against a title that matched another product (`contradicts?/4`); applied to
+  # a title that matched no product, an EAN learned from a manual assignment
+  # cannot overrule the unit the title states.
   defp ean_or_title(ean_id, by_title, offer_tokens, index, _packs?) do
+    offer_set = MapSet.new(offer_tokens)
+
     with {:ok, ean_entry} <- Map.fetch(index.by_id, ean_id),
          true <-
-           marks_conflict?(offer_tokens, ean_entry) or counted_unnamed?(offer_tokens, ean_entry) do
+           marks_conflict?(offer_tokens, ean_entry) or
+             counted_unnamed?(offer_tokens, ean_entry) or
+             names_unstated_size?(ean_entry, offer_set) or
+             packs_up?(ean_entry, offer_set) do
       by_title
     else
       _ -> {:matched, ean_id}
     end
+  end
+
+  # A title naming a box, case, display or bundle where the EAN's product is a
+  # single booster or blister sells a display of them, not one: "Mega
+  # Evolution – 3-Pack Blister – Cały Box" is the whole box.
+  defp packs_up?(ean_entry, offer_set) do
+    ean_entry.kind in [:booster, :blister] and
+      not MapSet.disjoint?(
+        MapSet.difference(offer_set, MapSet.union(ean_entry.tokens, ean_entry.meets)),
+        @sizes
+      )
   end
 
   # A title that names a product in full and then adds, after a colon, an item
