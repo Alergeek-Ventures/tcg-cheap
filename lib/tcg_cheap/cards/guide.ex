@@ -781,12 +781,14 @@ defmodule TcgCheap.Cards.Guide do
   @good_share Decimal.new("0.95")
 
   @doc """
-  What a market's card prices are judged with on `today`: the market, the
-  euro's rate there (`Market.cardmarket_rate/2`) and the most a card may cost
-  to be "pennies" (`card_verdict/4`), nil when a rate is unknown.
+  What a market's card prices are judged with on `today`: the market, the day
+  itself (`date`), the euro's rate there (`Market.cardmarket_rate/2`) and the
+  most a card may cost to be "pennies" (`card_verdict/4`), nil when a rate is
+  unknown.
   """
   @spec context(Market.t(), Date.t()) :: %{
           market: Market.t(),
+          date: Date.t(),
           abroad_only?: boolean(),
           rate: %{rate: Decimal.t(), date: Date.t()} | nil,
           pennies_max: Decimal.t() | nil
@@ -794,6 +796,7 @@ defmodule TcgCheap.Cards.Guide do
   def context(%Market{} = market, %Date{} = today \\ Date.utc_today()),
     do: %{
       market: market,
+      date: today,
       abroad_only?: not Shops.own_singles?(market),
       rate: Market.cardmarket_rate(market, today),
       pennies_max: pennies_max(market, today)
@@ -1150,9 +1153,9 @@ defmodule TcgCheap.Cards.Guide do
 
   # `Market.priced/3` for cards: the compared price is the item price for a
   # card without a shop at home (`for_card/2`).
-  defp priced_offers(offers, market, today) do
+  defp priced_offers(offers, market, today, context \\ nil) do
     priced = Market.priced(offers, market, today)
-    context = context(market, today)
+    context = context || context(market, today)
 
     abroad_only =
       priced
@@ -1290,13 +1293,18 @@ defmodule TcgCheap.Cards.Guide do
   print's) and the Cardmarket trend, alone and as the card's price is
   compared (`for_card/2`), in its currency.
   """
-  def enrich(cards, sets, %Market{} = market) do
-    offers = in_stock_prices(Enum.map(cards, & &1.id), market)
+  def enrich(cards, sets, %Market{} = market),
+    do: enrich(cards, sets, market, context(market))
 
-    names = Expansions.names(Enum.map(sets, & &1.cardmarket_expansion_id))
+  @doc false
+  def enrich(cards, sets, %Market{} = market, context) do
+    offers = in_stock_prices(Enum.map(cards, & &1.id), market, context)
+
+    names =
+      context[:expansion_names] || Expansions.names(Enum.map(sets, & &1.cardmarket_expansion_id))
+
     collisions = collision_ids(Enum.map(sets, & &1.cardmarket_expansion_id))
     sets = Map.new(sets, &{&1.id, &1})
-    context = context(market)
 
     Enum.map(cards, fn card ->
       set = Map.fetch!(sets, card.tcgdex_set_id)
@@ -1309,7 +1317,7 @@ defmodule TcgCheap.Cards.Guide do
     end)
   end
 
-  defp in_stock_prices(card_ids, market) do
+  defp in_stock_prices(card_ids, market, context \\ nil) do
     from(o in current_query(),
       where: o.card_id in ^card_ids and o.in_stock and is_nil(o.grading),
       select:
@@ -1327,7 +1335,7 @@ defmodule TcgCheap.Cards.Guide do
         ])
     )
     |> Repo.all()
-    |> priced_offers(market, Date.utc_today())
+    |> priced_offers(market, (context && context[:date]) || Date.utc_today(), context)
     |> Enum.flat_map(fn
       {offer, item, %Decimal{} = compared} -> [Market.compared_offer(offer, item, compared)]
       {_offer, _item, nil} -> []

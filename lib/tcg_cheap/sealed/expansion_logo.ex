@@ -69,14 +69,23 @@ defmodule TcgCheap.Sealed.ExpansionLogo do
     update_timestamp :updated_at
   end
 
+  @doc """
+  The logo sources, each expansion's id with the image it currently uses.
+  Shared like the names: a caller that will hold a database connection reads
+  them first, so a cold cache cannot make it wait for another reader while
+  holding one.
+  """
+  @spec sources() :: [{integer(), String.t()}]
+  def sources, do: Cache.fetch(:logo_sources, &read_sources/0)
+
   @doc "The expansions' mirrored logos by Cardmarket expansion id."
-  @spec mirrored_urls() :: %{integer() => String.t()}
-  def mirrored_urls do
+  @spec mirrored_urls([{integer(), String.t()}] | nil) :: %{integer() => String.t()}
+  def mirrored_urls(given_sources \\ nil) do
     # Cache sources, not object keys: replacing a mirrored image deletes the
     # previous objects, so each render resolves the currently stored variants.
     # Logos show at most ~5.5rem tall, mostly as ~2rem expansion filter tiles:
     # the thumbnail is sharp there, and half the bytes of a large logo's detail.
-    sources = Cache.fetch(:logo_sources, &read_sources/0)
+    sources = given_sources || sources()
 
     mirrored =
       sources

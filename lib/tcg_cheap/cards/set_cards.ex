@@ -17,13 +17,15 @@ defmodule TcgCheap.Cards.SetCards do
   see `odds/2`), with the cards per standard pack, its logo and the day the
   newest card price is from.
   """
-  @spec read(integer() | nil, Market.t()) :: map()
-  def read(id, %Market{} = market) do
-    {pull_rates, set} = id |> sets_with_cards() |> read_sets(market)
+  @spec read(integer() | nil, Market.t(), map()) :: map()
+  def read(id, %Market{} = market), do: read(id, market, Guide.context(market))
+
+  def read(id, %Market{} = market, context) do
+    {pull_rates, set} = id |> sets_with_cards() |> read_sets(market, context)
 
     Map.merge(set, %{
       standard_pack_size: pull_rates && pull_rates.cards_per_pack,
-      logo_url: id && Map.get(ExpansionLogo.mirrored_urls(), id)
+      logo_url: id && Map.get(ExpansionLogo.mirrored_urls(context[:expansion_logo_sources]), id)
     })
   end
 
@@ -32,9 +34,11 @@ defmodule TcgCheap.Cards.SetCards do
   with their prices, the page the cards were listed on and the day the
   newest price is from.
   """
-  @spec odds(integer() | nil, Market.t()) :: map()
-  def odds(id, %Market{} = market) do
-    {_pull_rates, set} = id |> sets_with_cards() |> read_sets(market)
+  @spec odds(integer() | nil, Market.t(), map()) :: map()
+  def odds(id, %Market{} = market), do: odds(id, market, Guide.context(market))
+
+  def odds(id, %Market{} = market, context) do
+    {_pull_rates, set} = id |> sets_with_cards() |> read_sets(market, context)
     set
   end
 
@@ -172,9 +176,9 @@ defmodule TcgCheap.Cards.SetCards do
     end
   end
 
-  defp read_sets(sets, market) do
+  defp read_sets(sets, market, context) do
     pull_rates = set_pull_rates(sets)
-    cards = sets |> Enum.flat_map(& &1.cards) |> Guide.enrich(sets, market)
+    cards = sets |> Enum.flat_map(& &1.cards) |> Guide.enrich(sets, market, context)
     rarities = by_rarity(cards)
 
     {pull_rates,
