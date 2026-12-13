@@ -6,7 +6,9 @@ defmodule TcgCheap.Sealed.Shops.Sweden do
   The Shopify shops' Pokémon collections were read from their public
   `/collections.json` on 2026-11-14; a shop without a collection that holds
   all its Pokémon products is read whole (its titles must say Pokémon).
-  Their singles are not read: singles have no market in Sweden yet.
+  Their singles are not read. Single cards come from Chasedex, which sells
+  them alone and whose own index decides what is read, and from PokeStasch,
+  whose English singles have a category of their own.
 
   Delivery within Sweden and to Sweden from abroad: the shops' delivery
   pages, or their anonymous cart's shipping estimate (Shopify), on
@@ -479,6 +481,28 @@ defmodule TcgCheap.Sealed.Shops.Sweden do
       max_pages: 6,
       shipping_from: nil,
       free_shipping_from: nil,
+      pickup_city: nil
+    },
+    # Its English singles through the WooCommerce Store API, allowed in its
+    # robots.txt (checked 2026-12-12). The shop files its cards by language,
+    # each a category of its own: "Engelska Löskort", "Japanska Löskort" and
+    # "Övriga", so the English category is read and the others are not.
+    # Delivery: its front page states "fri frakt över 1499 kr" and its terms
+    # (https://pokestasch.se/kopvillkor/, 2026-12-12) leave the rate below it
+    # to the checkout ("Frakt och rabatter beräknas i kassan").
+    %Shop{
+      key: "pokestasch",
+      name: "PokeStasch",
+      host: "pokestasch.se",
+      source: WooCommerce,
+      singles_categories: ["20"],
+      product_path: ~r|\A/product/[a-z0-9]+(?:-[a-z0-9]+)*/\z|,
+      currency: "SEK",
+      singles_only: true,
+      country: "SE",
+      max_pages: 1,
+      shipping_from: nil,
+      free_shipping_from: Decimal.new("1499"),
       pickup_city: nil
     }
   ]
