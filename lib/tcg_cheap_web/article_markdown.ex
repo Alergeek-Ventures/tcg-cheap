@@ -156,6 +156,19 @@ defmodule TcgCheapWeb.ArticleMarkdown do
     )
   end
 
+  # The photographs as the same files the page shows: one image per item, then
+  # the caption's lines and the credit the licence asks for.
+  defp block({:photos, photos}) do
+    images =
+      Enum.map(photos.items, fn item ->
+        "!" <> PageMarkdown.link(escape_label(item.alt), target(item.src))
+      end)
+
+    (images ++ Enum.map(photos.caption, &inline/1) ++ [photos[:credit] && inline(photos[:credit])])
+    |> Enum.reject(&(&1 in [nil, ""]))
+    |> Enum.join("\n\n")
+  end
+
   # The steps in order, each with its one line.
   defp block({:steps, steps}) do
     steps

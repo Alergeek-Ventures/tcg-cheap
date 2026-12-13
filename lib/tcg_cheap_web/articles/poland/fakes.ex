@@ -1,14 +1,24 @@
 defmodule TcgCheapWeb.Articles.Poland.Fakes do
   @moduledoc """
   Poland's "Jak rozpoznać podróbkę karty Pokémon?": the five points a buyer
-  checks on a card, the printing faults that give a counterfeit away beyond
-  them, the checks on the wrapper and the box, and the shops' asking price for
-  the newest set's booster.
+  checks on a card, the same differences as a table beside a genuine card and a
+  counterfeit, the light test, the printing faults that give a counterfeit away
+  beyond them, the checks on the wrapper and the box, how to check a card on
+  this site against a real one, and the shops' asking price for the newest
+  set's booster.
 
   The card and packaging checks are Cardmarket's spotting guide, read on 12
-  December 2026 and linked with that day in "Źródła". The shops' asking price is
-  today's, from TcgCheapWeb.Article.Rows.booster_prices/1 for the region's
-  market.
+  December 2026 and linked with that day in "Źródła". The card back's border,
+  the dark layer at the cut side and the light test are Bulbapedia's, and the
+  light test is Pokémon Support's, read on 13 December 2026 and linked with
+  their own day. The two photographs are Dutch Customs' (Douane), published on
+  4 November 2026 under CC0 and credited under each one and in "Źródła": the
+  card backs are the real comparison the schematic cannot give, and the seized
+  counterfeit stands beside our own picture of the genuine card with the same
+  artwork. The page never says the service endorses or works with the guide.
+  The worked example is a card of ours with the trend and the cheapest shop
+  offer this render read; the shops' asking price is today's, from
+  TcgCheapWeb.Article.Rows.booster_prices/1 for the region's market.
   """
 
   use TcgCheapWeb.Article
@@ -20,6 +30,11 @@ defmodule TcgCheapWeb.Articles.Poland.Fakes do
   # The checks are not in the database; the page dates them apart from the
   # price it reads every day.
   @facts_checked_on ~D[2026-12-12]
+  @edge_checked_on ~D[2026-12-13]
+
+  # The seizing service's own report, published on 4 November 2026: the two
+  # photographs the page shows come from it.
+  @douane_url "https://www.douane.nl/douane-onderschept-1-7-miljoen-nep-pokemonkaarten"
 
   # Two tiles make a full row on a phone; four do on a wide screen.
   @tiles 4
@@ -67,14 +82,27 @@ defmodule TcgCheapWeb.Articles.Poland.Fakes do
   @impl true
   def data(region, _now) do
     rows = Rows.booster_prices(region)
+    value = Rows.card_value(region, examples: :rule)
 
     %{
       today: rows.today,
       cheapest: rows.cheapest,
       tiles: tiles(rows.products),
+      card: example_card(value.cards),
+      cards_path: value.cards_path,
+      scanner_path: value.scanner_path,
       buying_safely_path: Paths.page_path(region, {:article, :buying_safely}),
-      facts_checked_on: @facts_checked_on
+      facts_checked_on: @facts_checked_on,
+      edge_checked_on: @edge_checked_on
     }
+  end
+
+  # The worked example: a card of ours that has both a trend and a shop offer,
+  # else one with a trend, else the read's first card.
+  defp example_card(cards) do
+    Enum.find(cards, &(&1.cardmarket && &1.offer_price)) ||
+      Enum.find(cards, & &1.cardmarket) ||
+      List.first(cards)
   end
 
   # The newest set's products with a stored photo, in a full row's count: two
@@ -117,67 +145,327 @@ defmodule TcgCheapWeb.Articles.Poland.Fakes do
       {:lead, lead()},
       {:diagram, card_diagram()},
       {:diagram, pair_diagram()},
-      {:h2, "Inne błędy druku"},
-      {:list, card_checks()},
-      {:h2, "Opakowanie"},
-      {:list, packaging_checks()}
+      {:compare, comparison()},
+      {:p,
+       "Sam akcent niczego nie dowodzi: podróbka też może mieć „Pokémon” z " <>
+         "akcentem. Obejrzyj więc ramkę, symbole energii, kolory, krój pisma i rewers."}
     ] ++
+      edge_section(data) ++
+      [
+        {:h2, "Inne błędy druku"},
+        {:list, card_checks()},
+        {:photos, seized_photo()},
+        {:h2, "Opakowanie"},
+        {:list, packaging_checks()}
+      ] ++
       price_section(data) ++
+      check_section(data) ++
       [
         {:p, offer_text(data.buying_safely_path)},
-        {:note, facts_note(data.facts_checked_on)},
+        {:note, facts_note(data)},
         {:h2, "Źródła"},
         {:sources, sources()}
       ]
   end
 
   defp lead do
-    "Brak akcentu w „Pokémon” to niemal pewna podróbka. Pięć punktów niżej."
+    "Brak akcentu w „Pokémon” to niemal pewna podróbka. Pięć rzeczy do obejrzenia niżej."
   end
 
-  # The five points a buyer inspects, in the drawing's own order.
+  # The five points a buyer inspects, in the drawing's own order. The frame and
+  # the dark middle layer are two different things and each has its own name
+  # here.
   defp card_diagram do
     %{
       kind: :card_checkpoints,
       title: "Co obejrzeć na karcie",
       description:
-        "Rysunek karty z pięcioma punktami: kolorami i ramką, krojem pisma " <>
-          "z akcentem w „Pokémon”, symbolami energii, nadrukiem i holo oraz krawędzią karty.",
+        "Rysunek karty z pięcioma punktami: ramką, nazwą z akcentem w „Pokémon”, " <>
+          "symbolami energii, kolorami i krojem pisma.",
       callouts: [
-        "Kolory: blade u podróbki.",
-        "Krój pisma: inny niż na oryginale.",
-        "Symbole energii: za duże u podróbki.",
-        "Nadruk i holo: podróbka błyszczy, bez tekstury GX.",
-        "Krawędź: gruby margines od podmienionego obrazka."
+        "Ramka: nierówna albo innej grubości niż na oryginale.",
+        "Nazwa: brak akcentu nad „é” to pewna oznaka; sam akcent niczego nie " <>
+          "dowodzi.",
+        "Symbole energii: za duże albo przesunięte.",
+        "Kolory: inne niż na oryginale, zbyt blade albo zbyt jaskrawe.",
+        "Krój pisma: inny niż na oryginale."
       ]
     }
   end
 
-  # The three differences the first drawing numbers, drawn side by side: a
-  # name line with and without the accent over "e", a thin and a thick border,
-  # even and oversized energy symbols. Orange marks only the difference.
+  # The three differences the first drawing numbers, each marked on the same
+  # spot of both cards, one card above the other so a phone shows them wide
+  # enough to read the accent and the energy symbol.
   defp pair_diagram do
     %{
-      kind: :card_pair,
+      kind: :card_pair_stacked,
       title: "Oryginał i podróbka z bliska",
       description:
-        "Dwie karty obok siebie: po lewej oryginał z akcentem w nazwie, cienką ramką " <>
-          "i równymi symbolami energii; po prawej podróbka bez akcentu, z grubą ramką " <>
-          "i za dużym symbolem energii.",
+        "Dwie karty jedna nad drugą: u góry oryginał z akcentem w nazwie, równą " <>
+          "ramką i równymi symbolami energii; pod nim podróbka bez akcentu, z nierówną " <>
+          "ramką i za dużym symbolem energii.",
+      labels: ["Oryginał", "Podróbka"],
+      marks: [
+        {1, 20, 60, 88, 62},
+        {1, 20, 312, 92, 316},
+        {2, 280, 150, 230, 150},
+        {2, 280, 400, 230, 400},
+        {3, 20, 172, 96, 172},
+        {3, 20, 428, 96, 428}
+      ],
       callouts: [
-        "Nazwa: akcent nad „é” jest tylko u oryginału.",
-        "Ramka: u oryginału cienka, u podróbki gruba.",
+        "Nazwa: brak akcentu albo inny krój pisma to pewna oznaka podróbki; sam " <>
+          "akcent niczego nie dowodzi.",
+        "Ramka: nierówna albo innej grubości niż na oryginale.",
         "Symbole energii: u oryginału równe, u podróbki jeden za duży."
       ]
     }
   end
 
-  # The faults the drawing does not carry.
+  # Each row is one difference a source states and that holds for cards in
+  # circulation today; the genuine card is the middle column, the counterfeit
+  # the last. The test below the table says what a missing accent proves and
+  # what it does not.
+  defp comparison do
+    %{
+      columns: ["Oryginał", "Podróbka"],
+      rows: [
+        ["Nazwa „Pokémon”", "Ma akcent nad „é”.", "Brak akcentu."],
+        ["Symbole energii", "Równe i wyśrodkowane.", "Za duże albo przesunięte."],
+        ["Ramka", "Równa.", "Nierówna albo innej grubości niż na oryginale."],
+        ["Kolory", "Jasne i nasycone.", "Inne niż na oryginale: zbyt blade albo zbyt jaskrawe."],
+        ["Krój pisma", "Krój pisma wydawcy.", "Inny krój pisma."],
+        ["Ciemna warstwa", "Ciemna warstwa w środku karty.", "Brak ciemnej warstwy."],
+        ["Rewers", "Granatowa obramka.", "Blada obramka."]
+      ]
+    }
+  end
+
+  # The checks the printing guide leaves out, each named by what it looks at:
+  # the dark middle layer at the card's side, the back's border colour and the
+  # light test. The first two are Bulbapedia's tests; the light test is
+  # Bulbapedia's warning that it is unreliable, so it is a preliminary check
+  # and not a verdict.
+  defp edge_section(_data) do
+    [
+      {:h2, "Bok karty, rewers i światło"},
+      {:p,
+       "Obejrzyj ciemną warstwę przy boku karty z bliska: oryginał ma ją w środku, " <>
+         "a tanie podróbki nie. To nie to samo co ramka – ramkę widać od przodu, " <>
+         "ciemną warstwę tylko z boku."},
+      {:p,
+       "Rewers oryginału ma granatową obramkę; blada obramka to podróbka. Na " <>
+         "zdjęciu niżej granat jest niebieski, a podróbka ma tło fioletowe."},
+      {:photos, back_photo()},
+      {:p,
+       "Test pod światło jest tylko wstępnym sprawdzeniem: Bulbapedia ostrzega, że " <>
+         "prześwitywanie zależy od siły światła i odległości karty od niego, więc " <>
+         "bywa zawodne. Rozstrzygaj razem z nazwą, symbolami i ramką."}
+    ]
+  end
+
+  # Dutch Customs' own photograph of the two backs, the real comparison beside
+  # the paragraph: the caption says only what the picture shows.
+  defp back_photo do
+    %{
+      items: [
+        %{
+          src: "/images/guides/douane-card-backs.webp",
+          alt:
+            "Dwa rewersy kart na stole: po lewej podróbka z czerwonym krzyżykiem, " <>
+              "po prawej oryginał z zielonym ptaszkiem."
+        }
+      ],
+      caption: [
+        "Po lewej podróbka (czerwony krzyżyk), po prawej oryginał (zielony ptaszek).",
+        "Tło podróbki jest fioletowe, oryginału niebieskie.",
+        "Ramka podróbki jest cieńsza i nierówna.",
+        "Napis „Pokémon” na podróbce jest cieńszy i bledszy.",
+        "Oryginał ma małe znaki ™ przy napisach, podróbka ich nie ma."
+      ],
+      credit: "Zdjęcie: " <> douane_link() <> ", komunikat czytany 13 grudnia 2026."
+    }
+  end
+
+  # The seized counterfeit beside our own photo of the genuine card with the
+  # same artwork, and the seizing service's own sentence about it.
+  defp seized_photo do
+    %{
+      items: [
+        %{
+          src: "/images/guides/douane-annihilape-ex.webp",
+          alt:
+            "Podróbka karty Annihilape ex na wachlarzu podrobionych kart, obok " <>
+              "podrobionego pudełka i boostera."
+        },
+        %{
+          src: "/images/guides/annihilape-ex-242.webp",
+          alt:
+            "Oryginał karty Annihilape ex 242/193 z zestawu Paldea Evolved, ta sama " <>
+              "grafika co na podróbce."
+        }
+      ],
+      caption: [
+        "Po lewej podróbka, po prawej oryginał z naszego katalogu: Annihilape ex " <>
+          "242/193 z zestawu Paldea Evolved, ta sama grafika.",
+        "Na podróbce widać rozmyty nadruk, jaskrawe kolory i nierówne brzegi; " <>
+          "pudełko i booster też są podrobione.",
+        "Holenderska służba celna podała, że na podróbkach nie było oznaczenia " <>
+          "właściciela praw, a kolory, papier i obrazki różniły się od prawdziwych " <>
+          "kart (" <>
+          ArticleText.link("komunikat Douane", @douane_url) <> ").",
+        "Zatrzymano ponad 1,7 mln takich kart – komunikat z 4 listopada 2026."
+      ],
+      credit:
+        "Zdjęcie podróbki: " <>
+          douane_link() <>
+          ", komunikat czytany 13 grudnia 2026; zdjęcie oryginału: nasz katalog."
+    }
+  end
+
+  defp douane_link, do: ArticleText.link("Douane (holenderska służba celna)", @douane_url)
+
+  # "Jak sprawdzić kartę u nas": the site's own steps, the page's two figures
+  # and their places, then one real card of ours with the figures this render
+  # read.
+  defp check_section(%{card: nil} = data) do
+    [
+      {:h2, "Jak sprawdzić kartę u nas"},
+      {:p, page_price_sentence()},
+      {:diagram, card_page_diagram()},
+      {:steps, check_steps(data)},
+      {:p, scanner_sentence()},
+      {:p, "Karty z naszej bazy mają zdjęcie i cenę, więc porównanie masz pod ręką."}
+    ]
+  end
+
+  defp check_section(data) do
+    [
+      {:h2, "Jak sprawdzić kartę u nas"},
+      {:p, page_price_sentence()},
+      {:diagram, card_page_diagram()},
+      {:steps, check_steps(data)},
+      {:p, scanner_sentence()},
+      {:cards, [card_tile(data.card)]},
+      {:p, example_text(data.card)}
+    ]
+  end
+
+  # The card page's order, told as it is: the cheapest shop offer first on the
+  # Polish page, the Cardmarket trend under it.
+  defp page_price_sentence do
+    "Strona karty pokazuje u góry najtańszą ofertę sklepu, a pod nią trend " <>
+      "Cardmarket. Cena w ofercie jest bez dostawy, a jej koszt jest przy ofercie; " <>
+      "trend też jest bez dostawy."
+  end
+
+  defp scanner_sentence do
+    "Skaner rozpoznaje kartę i jej wersję, żeby pokazać cenę; nie ocenia, czy karta " <>
+      "jest oryginalna."
+  end
+
+  # The card page's two figures and where each sits: the shop offer as the big
+  # price at the top, the Cardmarket trend as the line under it.
+  defp card_page_diagram do
+    %{
+      kind: :card_page,
+      title: "Gdzie co jest na stronie karty",
+      description:
+        "Schemat strony karty: u góry duża cena najtańszej oferty sklepu, pod nią " <>
+          "mniejsza linia z trendem Cardmarket, niżej lista ofert.",
+      callouts: [
+        "U góry: najtańsza oferta sklepu, cena bez dostawy.",
+        "Pod nią: trend Cardmarket, bez dostawy."
+      ]
+    }
+  end
+
+  defp check_steps(data) do
+    [
+      %{
+        title: "Znajdź kartę",
+        text:
+          "Wpisz nazwę albo numer na " <>
+            link_if(data.cards_path, "liście kart") <>
+            " albo zeskanuj kartę " <> link_if(data.scanner_path, "skanerem") <> "."
+      },
+      %{
+        title: "Porównaj trzy rzeczy",
+        text:
+          "Zdjęcie, symbol zestawu i numer na karcie muszą się zgadzać z tym, co " <>
+            "pokazujemy na stronie karty."
+      },
+      %{
+        title: "Sprawdź cenę",
+        text:
+          "Na stronie karty u góry jest najtańsza oferta sklepu, a pod nią trend " <>
+            "Cardmarket. Za dobrą cenę strona uznaje ofertę co najmniej 5% niższą od " <>
+            "trendu, normalną do 10% wyższą, a droższą powyżej."
+      }
+    ]
+  end
+
+  # One chosen card as a tile: its trend when it has one, else the shop's
+  # price, named as what it is rather than as a trend.
+  defp card_tile(card) do
+    %{
+      name: card.name,
+      price: Format.price(card.cardmarket || card.price),
+      meta: card.meta |> Enum.reject(&is_nil/1) |> Enum.join(" · "),
+      note: tile_note(card),
+      path: card.path,
+      image: card.image
+    }
+  end
+
+  defp tile_note(%{cardmarket: nil}), do: "najtańsza oferta sklepu, bez dostawy"
+  defp tile_note(_card), do: "trend Cardmarket, bez dostawy"
+
+  # The same card's figures in a sentence, with the shop offer when the read
+  # has one. A card without a trend keeps the tile and drops the sentence's
+  # numbers rather than print a blank.
+  defp example_text(%{cardmarket: nil} = card) do
+    "Przykład: " <>
+      card.name <>
+      ". " <>
+      link_if(card.path, "Strona karty") <>
+      " pokazuje jej zdjęcie, zestaw i numer."
+  end
+
+  defp example_text(card) do
+    "Przykład z naszej bazy: " <>
+      card.name <>
+      " (" <>
+      plain_meta(card.meta) <>
+      ") – trend Cardmarket " <>
+      Format.price(card.cardmarket) <>
+      offer_sentence(card.offer_price, card.shop_name) <>
+      ". " <>
+      link_if(card.path, "Otwórz kartę") <>
+      " i porównaj obie liczby: jeśli ktoś oferuje tę kartę za ułamek tych kwot, " <>
+      "to sygnał ostrzegawczy."
+  end
+
+  defp offer_sentence(nil, _shop), do: ", dziś bez oferty sklepu"
+
+  defp offer_sentence(price, shop),
+    do:
+      ", a najtańsza oferta sklepu " <>
+        Format.price(price) <> " (" <> shop <> ", bez dostawy)"
+
+  defp plain_meta(meta) do
+    meta |> Enum.reject(&is_nil/1) |> Enum.join(", ")
+  end
+
+  # The faults the drawing does not carry. Each is Cardmarket's sentence and is
+  # linked with that guide in "Źródła".
   defp card_checks do
     [
       "Napis „2nd edition” jest niemożliwy: są tylko pierwsze wydanie i unlimited.",
       "Złota ramka: tylko rzadkie holosy δ Delta Species i Secret Rare Gold.",
-      "Kolory napisów: zielona nazwa i czerwone HP to podróbka."
+      "Kolory napisów: zielona nazwa i czerwone HP to podróbka.",
+      "Tekstura GX: podróbki rzadko kopiują wytłoczenie; zdarzają się oryginalne " <>
+        "GX-y bez tekstury, więc rozstrzygaj z innymi punktami."
     ]
   end
 
@@ -186,8 +474,8 @@ defmodule TcgCheapWeb.Articles.Poland.Fakes do
       "Znak wodny: Poké Ball z napisem Pokémon i symbolem praw autorskich przy „N”.",
       "Zamknięcie: najwyżej jeden szew z boku.",
       "Boostery: przodem do tyłu, nie bokiem.",
-      "Nazwy „Nintendo” nie powinno być na produkcie, a „Pokémon USA inc.” nie " <>
-        "istnieje od 2009 r.: produkt z tą nazwą po tym roku to podróbka.",
+      "„Pokémon USA inc.” nie istnieje od 2009 r.: produkt z tą nazwą po tym roku " <>
+        "to podróbka.",
       "Plastik: bąble przy szwie to słabsze tworzywo.",
       "Katalog: sprawdź, czy taka puszka istnieje."
     ]
@@ -229,13 +517,24 @@ defmodule TcgCheapWeb.Articles.Poland.Fakes do
   defp link_if(nil, label), do: label
   defp link_if(path, label), do: ArticleText.link(label, path)
 
-  defp facts_note(checked_on) do
-    Format.sentence("Rady sprawdzone " <> Format.date(checked_on) <> ".")
+  # The light test's day stands beside the other checks' day: the two were
+  # read separately and the page has one note for both.
+  defp facts_note(%{facts_checked_on: facts_on, edge_checked_on: edge_on}) do
+    Format.sentence(
+      "Rady sprawdzone " <>
+        Format.date(facts_on) <> ", a bok karty, rewers i światło " <> Format.date(edge_on) <> "."
+    )
   end
 
   defp sources do
     [
-      {"Cardmarket: jak rozpoznać podróbkę", "https://help.cardmarket.com/en/Counterfeits"}
+      {"Cardmarket: jak rozpoznać podróbkę", "https://help.cardmarket.com/en/Counterfeits"},
+      {"Pokémon Support: czy kupiłem podróbkę (test pod światło)",
+       "https://support.pokemon.com/hc/en-us/articles/360002068953-Did-I-purchase-fake-or-counterfeit-cards"},
+      {"Bulbapedia: podrobiona karta (bok karty i rewers)",
+       "https://bulbapedia.bulbagarden.net/wiki/Counterfeit_card"},
+      {"Douane (holenderska służba celna): 1,7 mln podrobionych kart Pokémon, " <>
+         "komunikat z 4 listopada 2026, czytany 13 grudnia 2026", @douane_url}
     ]
   end
 end

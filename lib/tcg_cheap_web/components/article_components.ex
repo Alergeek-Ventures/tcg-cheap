@@ -201,6 +201,11 @@ defmodule TcgCheapWeb.ArticleComponents do
     ~H|<.steps steps={@steps} />|
   end
 
+  def article_block(%{block: {:photos, photos}} = assigns) do
+    assigns = assign(assigns, photos: photos)
+    ~H|<.photos photos={@photos} />|
+  end
+
   attr :rows, :list, required: true
 
   @doc """
@@ -475,6 +480,7 @@ defmodule TcgCheapWeb.ArticleComponents do
         description={@drawing.description}
         count={length(@drawing.callouts)}
         marks={Map.get(@drawing, :marks)}
+        labels={Map.get(@drawing, :labels)}
         stamp={Map.get(@drawing, :stamp, false)}
       />
       <ol class="article-legend">
@@ -488,6 +494,7 @@ defmodule TcgCheapWeb.ArticleComponents do
   attr :description, :string, required: true
   attr :count, :integer, default: 0
   attr :marks, :list, default: nil
+  attr :labels, :list, default: nil
 
   # The first-edition stamp in the picture's lower left, drawn only for a page
   # that names the edition among its checkpoints.
@@ -570,6 +577,53 @@ defmodule TcgCheapWeb.ArticleComponents do
             <rect class="article-card-face-rule" x="226" y="120" width="28" height="3" />
             <rect class="article-card-face-rule" x="178" y="136" width="60" height="3" />
             <rect class="article-card-face-rule" x="178" y="143" width="48" height="3" />
+          <% @kind == :card_pair_stacked -> %>
+            <%!-- The same pair one above the other, labelled and wide enough to
+            read the accent and the energy symbol on a phone. --%>
+            <g class="article-card-pair-stacked">
+              <g :if={@labels}>
+                <text class="article-card-pair-label" x="150" y="20">{Enum.at(@labels, 0)}</text>
+                <text class="article-card-pair-label" x="150" y="272">{Enum.at(@labels, 1)}</text>
+              </g>
+              <rect class="article-card-pair-edge" x="70" y="30" width="160" height="223" rx="8" />
+              <rect class="article-card-face-paper" x="76" y="36" width="148" height="211" rx="4" />
+              <text class="article-card-pair-letter" x="86" y="66">é</text>
+              <path class="article-card-pair-word" d="M112 58h20M138 58h14M158 58h9" />
+              <rect class="article-card-face-window" x="86" y="74" width="128" height="70" />
+              <path class="article-card-face-landscape" d="M86 136 C114 118 156 142 214 122" />
+              <rect class="article-card-face-strip" x="86" y="148" width="128" height="9" />
+              <circle class="article-card-face-energy" cx="96" cy="172" r="7" />
+              <circle class="article-card-face-energy" cx="114" cy="172" r="7" />
+              <rect class="article-card-face-rule" x="132" y="166" width="72" height="5" />
+              <rect class="article-card-face-rule" x="86" y="184" width="96" height="5" />
+              <rect class="article-card-face-rule" x="86" y="194" width="76" height="5" />
+              <rect class="article-card-face-set" x="200" y="190" width="12" height="12" />
+              <rect class="article-card-pair-edge" x="70" y="280" width="160" height="223" rx="8" />
+              <rect class="article-card-face-paper" x="78" y="288" width="144" height="207" rx="4" />
+              <%!-- Podróbka: its printed border runs thicker along one stretch and
+              thinner along the next, never one even band all round. The cream
+              face already sits under it, so the band alone changes width. --%>
+              <path
+                class="article-card-pair-edge-fake"
+                fill-rule="evenodd"
+                d="M78 280H222A8 8 0 0 1 230 288V495A8 8 0 0 1 222 503H78A8 8 0 0 1 70 495V288A8 8 0 0 1 78 280Z M80 292L150 290L220 293L218 336L223 380L219 430L221 492L160 496L96 493L82 486L85 430L79 392L83 340Z"
+              />
+              <path
+                class="article-card-pair-edge-line"
+                d="M78 280H222A8 8 0 0 1 230 288V495A8 8 0 0 1 222 503H78A8 8 0 0 1 70 495V288A8 8 0 0 1 78 280Z"
+              />
+              <text class="article-card-pair-letter" x="88" y="316">e</text>
+              <path class="article-card-pair-word" d="M114 308h20M140 308h14M160 308h9" />
+              <rect class="article-card-face-window" x="88" y="324" width="128" height="70" />
+              <path class="article-card-face-landscape" d="M88 386 C116 368 158 392 216 372" />
+              <rect class="article-card-face-strip" x="88" y="398" width="128" height="9" />
+              <circle class="article-card-pair-energy-large" cx="108" cy="428" r="16" />
+              <circle class="article-card-face-energy" cx="138" cy="428" r="7" />
+              <rect class="article-card-face-rule" x="160" y="421" width="40" height="5" />
+              <rect class="article-card-face-rule" x="88" y="436" width="96" height="5" />
+              <rect class="article-card-face-rule" x="88" y="446" width="76" height="5" />
+              <rect class="article-card-face-set" x="200" y="440" width="12" height="12" />
+            </g>
           <% @kind == :card_backs -> %>
             <%!-- Two card backs, the only place the border colour shows. --%>
             <rect class="article-back-band" x="68" y="16" width="76" height="108" rx="8" />
@@ -615,6 +669,23 @@ defmodule TcgCheapWeb.ArticleComponents do
               <.card_face id={:card_wear_crease} />
             </g>
             <path class="article-wear-defect" d="M244 54 C250 80 246 110 252 138" />
+          <% @kind == :card_page -> %>
+            <%!-- A card page: the shop offer as the big price, the trend under it. --%>
+            <rect class="article-page-frame" x="24" y="6" width="252" height="198" rx="8" />
+            <rect class="article-page-line" x="40" y="20" width="220" height="10" rx="3" />
+            <rect class="article-page-price" x="40" y="44" width="92" height="26" rx="3" />
+            <rect class="article-page-line" x="142" y="50" width="118" height="6" rx="2" />
+            <rect class="article-page-line" x="142" y="61" width="88" height="6" rx="2" />
+            <rect class="article-page-trend" x="40" y="84" width="150" height="10" rx="3" />
+            <rect class="article-page-rule" x="40" y="108" width="220" height="2" />
+            <rect class="article-page-line" x="40" y="122" width="132" height="6" rx="2" />
+            <rect class="article-page-line" x="40" y="140" width="112" height="6" rx="2" />
+            <rect class="article-page-line" x="40" y="158" width="124" height="6" rx="2" />
+            <rect class="article-page-line" x="40" y="176" width="104" height="6" rx="2" />
+            <rect class="article-page-value" x="232" y="120" width="28" height="8" rx="2" />
+            <rect class="article-page-value" x="232" y="138" width="28" height="8" rx="2" />
+            <rect class="article-page-value" x="232" y="156" width="28" height="8" rx="2" />
+            <rect class="article-page-value" x="232" y="174" width="28" height="8" rx="2" />
           <% @kind == :parcel -> %>
             <%!-- A shipped parcel: tape, a label and a stamp, the delivery page's own subject. --%>
             <rect class="article-parcel-box" x="58" y="64" width="184" height="120" rx="6" />
@@ -648,6 +719,8 @@ defmodule TcgCheapWeb.ArticleComponents do
   defp drawing_view(:slab), do: "0 0 300 360"
   defp drawing_view(:card_checkpoints), do: "0 0 300 333"
   defp drawing_view(:card_pair), do: "0 0 300 264"
+  defp drawing_view(:card_pair_stacked), do: "0 0 300 540"
+  defp drawing_view(:card_page), do: "0 0 300 210"
   defp drawing_view(:card_wear), do: "0 0 300 166"
   defp drawing_view(:card_backs), do: "0 0 300 140"
   defp drawing_view(:card_backs_edition), do: "0 0 300 140"
@@ -662,10 +735,29 @@ defmodule TcgCheapWeb.ArticleComponents do
     |> Enum.take(count)
   end
 
-  # One mark per difference: the accent on the original's name line, the
-  # counterfeit's thicker border and its oversized energy symbol.
+  # One mark per difference, twice: the name line, the border and the energy
+  # symbols, each on the same spot of the genuine card and the counterfeit.
+  defp drawing_marks(:card_pair_stacked, count) do
+    [
+      {20, 60, 88, 62},
+      {20, 312, 92, 316},
+      {280, 150, 230, 150},
+      {280, 400, 230, 400},
+      {20, 172, 96, 172},
+      {20, 428, 96, 428}
+    ]
+    |> Enum.take(count)
+  end
+
+  # The pair drawn side by side keeps a mark per difference, once.
   defp drawing_marks(:card_pair, count) do
     [{18, 42, 52, 39}, {286, 96, 266, 96}, {150, 238, 188, 124}]
+    |> Enum.take(count)
+  end
+
+  # A card page's two figures: the shop offer at the top and the trend below.
+  defp drawing_marks(:card_page, count) do
+    [{8, 57, 40, 57}, {8, 89, 40, 89}]
     |> Enum.take(count)
   end
 
@@ -721,7 +813,8 @@ defmodule TcgCheapWeb.ArticleComponents do
   defp numbered(points) do
     points
     |> Enum.with_index(1)
-    |> Enum.map(fn {{x, y, tx, ty}, n} ->
+    |> Enum.map(fn {point, index} ->
+      {n, x, y, tx, ty} = numbered_point(point, index)
       {ux, uy} = unit(x, y, tx, ty)
 
       %{
@@ -737,6 +830,11 @@ defmodule TcgCheapWeb.ArticleComponents do
       }
     end)
   end
+
+  # A mark carries its own number when one difference is marked on both of two
+  # drawings; otherwise it takes its place in the callout list.
+  defp numbered_point({n, x, y, tx, ty}, _index), do: {n, x, y, tx, ty}
+  defp numbered_point({x, y, tx, ty}, index), do: {index, x, y, tx, ty}
 
   defp unit(x, y, tx, ty) do
     dx = tx - x
@@ -895,6 +993,36 @@ defmodule TcgCheapWeb.ArticleComponents do
         <span class="article-step-text">{inline(step.text)}</span>
       </li>
     </ol>
+    """
+  end
+
+  attr :photos, :map, required: true
+
+  @doc """
+  Photographs the page shows as they are, one or two in a row and full width on
+  a phone: each item's `src`, its `alt` text, the caption's short lines and the
+  credit the licence asks for. A photograph is never a drawing: it carries the
+  picture itself, with the credit under it.
+  """
+  def photos(assigns) do
+    ~H"""
+    <figure :if={@photos.items != []} class="article-photos">
+      <div class={["article-photos-row", length(@photos.items) > 1 && "article-photos-pair"]}>
+        <img
+          :for={item <- @photos.items}
+          src={item.src}
+          alt={item.alt}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <figcaption>
+        <ul class="article-photos-caption">
+          <li :for={line <- @photos.caption}>{inline(line)}</li>
+        </ul>
+        <p :if={@photos[:credit]} class="article-photos-credit">{inline(@photos.credit)}</p>
+      </figcaption>
+    </figure>
     """
   end
 
