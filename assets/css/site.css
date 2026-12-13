@@ -2131,6 +2131,15 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
   margin: 1.5rem 0 .5rem;
   padding-block-start: .75rem;
 }
+/* Photographs: one fills the column, two share it even on a phone, and the
+   caption's short lines stay under the row with the credit below them. */
+.guide-world .article-photos { margin: 1.5rem 0; }
+.guide-world .article-photos-row { display: grid; gap: .75rem; }
+.guide-world .article-photos-pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.guide-world .article-photos img { background: var(--bench-light); block-size: auto; border: 1px solid var(--rule); display: block; inline-size: 100%; }
+.guide-world .article-photos-caption { color: var(--muted); display: grid; font-size: .875rem; gap: .15rem; line-height: 1.45; list-style: none; margin: .5rem 0 0; padding: 0; }
+.guide-world .article-photos-credit { color: var(--muted); font-size: .75rem; line-height: 1.4; margin: .35rem 0 0; }
+.guide-world .article-photos-credit a, .guide-world .article-photos-caption a { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
 .guide-world .article-bars li { grid-template-columns: minmax(0, 10rem) minmax(0, 1fr); }
 @media (max-width: 36rem) { .guide-world .article-bars li { grid-template-columns: minmax(0, 1fr) auto; } }
 /* Product tiles: two a row on a phone, and three when the row holds three -
@@ -2208,9 +2217,23 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
 .guide-world .article-slab-sheen-thin { fill: none; opacity: .55; stroke: var(--paper); stroke-width: 3; }
 .guide-world .article-card-pair-edge { fill: var(--paper); stroke: var(--ink); stroke-linejoin: round; stroke-width: 2; }
 .guide-world .article-card-pair-edge-thick { fill: var(--paper); stroke: var(--orange); stroke-linejoin: round; stroke-width: 6; }
+/* The counterfeit's border is one printed band that is wider on some sides,
+   as the photo of a seized card shows, and the card's edge stays a thin line
+   around it. */
+.guide-world .article-card-pair-edge-fake { fill: var(--orange); stroke: none; }
+.guide-world .article-card-pair-edge-line { fill: none; stroke: var(--ink); stroke-linejoin: round; stroke-width: 2; }
 .guide-world .article-card-pair-word { fill: none; stroke: var(--ink); stroke-linecap: butt; stroke-width: 7; }
 .guide-world .article-card-pair-accent { fill: none; stroke: var(--orange); stroke-linecap: round; stroke-width: 2.5; }
 .guide-world .article-card-pair-letter { fill: var(--ink); font: 700 18px "Barlow", sans-serif; }
+.guide-world .article-card-pair-stacked .article-card-pair-letter { font-size: 26px; }
+.guide-world .article-card-pair-label { fill: var(--ink); font: 700 18px "Barlow Condensed", sans-serif; text-anchor: middle; }
+.guide-world .article-diagram-card_pair .article-drawing, .guide-world .article-diagram-card_pair_stacked .article-drawing { max-inline-size: 22rem; }
+.guide-world .article-page-frame { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
+.guide-world .article-page-line { fill: var(--rule); }
+.guide-world .article-page-price { fill: var(--ink); }
+.guide-world .article-page-trend { fill: var(--bench); stroke: var(--ink); stroke-width: 1; }
+.guide-world .article-page-rule { fill: var(--rule); }
+.guide-world .article-page-value { fill: var(--muted); }
 .guide-world .article-card-face-edition { fill: none; stroke: var(--ink); stroke-width: 1; }
 .guide-world .article-card-face-edition-text { fill: var(--ink); font: 700 7px "Barlow", sans-serif; }
 .guide-world .article-card-pair-energy-large { fill: var(--paper); stroke: var(--orange); stroke-width: 2; }

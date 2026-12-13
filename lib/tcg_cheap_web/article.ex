@@ -57,7 +57,9 @@ defmodule TcgCheapWeb.Article do
       screen (`timeline()`);
     * `:compare` - two options compared in one column each, stacking on a
       phone (`compare()`);
-    * `:steps` - numbered steps in a row, stacking on a phone (`step()`).
+    * `:steps` - numbered steps in a row, stacking on a phone (`step()`);
+    * `:photos` - photographs the licence lets the page show, with their
+      caption and credit (`photos()`).
 
   Every block is plain data the article's `data/2` built under the region's
   language: no function receives the page, reads the database or knows the
@@ -85,6 +87,7 @@ defmodule TcgCheapWeb.Article do
           | {:timeline, timeline()}
           | {:compare, compare()}
           | {:steps, [step()]}
+          | {:photos, photos()}
 
   @typedoc """
   One figure of `:chips`, the Polish guides' answer row: a small label above
@@ -100,16 +103,41 @@ defmodule TcgCheapWeb.Article do
 
   @typedoc """
   A drawn schematic, never a photograph: `kind` picks the drawing (`:slab`,
-  a graded card in its case, or `:card_checkpoints`, the points a buyer
-  checks on a card), `title` and `description` are the drawing's text
-  alternative for a screen reader, and `callouts` are the legend's numbered
-  lines in the drawing's order. The drawing itself carries only the numbers,
-  never a card's artwork or a grading company's logo.
+  a graded card in its case; `:card_checkpoints`, the points a buyer checks on
+  a card; `:card_pair`, a genuine card beside a counterfeit;
+  `:card_pair_stacked`, the same pair one above the other, wide enough to read
+  on a phone; `:card_backs`, a genuine back beside a counterfeit one;
+  `:card_backs_edition`, the international back beside the Japanese one;
+  `:card_page`, the prices on a card page; `:card_wear`, the places a card
+  wears; `:rarity_symbols`, the three rarity marks; `:parcel`, a shipped
+  parcel; `:sealed`, a booster box and a pack), `title` and `description` are
+  the drawing's text alternative for a screen reader, and `callouts` are the
+  legend's numbered lines in the drawing's order. `marks` puts each number
+  beside the point it names, as `{x, y, point_x, point_y}`, or with its own
+  number first when one difference is marked in two places; a drawing that
+  names what it shows carries `labels` in the region's language. The drawing
+  itself carries only the numbers, never a card's artwork or a grading
+  company's logo.
   """
   @type diagram :: %{
-          optional(:marks) => [{number(), number(), number(), number()}],
+          optional(:marks) => [
+            {number(), number(), number(), number()}
+            | {number(), number(), number(), number(), number()}
+          ],
+          optional(:labels) => [String.t()],
           optional(:stamp) => boolean(),
-          kind: :slab | :card_checkpoints,
+          kind:
+            :slab
+            | :card_checkpoints
+            | :card_pair
+            | :card_pair_stacked
+            | :card_backs
+            | :card_backs_edition
+            | :card_page
+            | :card_wear
+            | :rarity_symbols
+            | :parcel
+            | :sealed,
           title: String.t(),
           description: String.t(),
           callouts: [String.t()]
@@ -138,6 +166,18 @@ defmodule TcgCheapWeb.Article do
   steps stand in a row on a wide screen and stack on a phone.
   """
   @type step :: %{title: String.t(), text: String.t()}
+
+  @typedoc """
+  Photographs of `:photos`, each with its file under the site's images and its
+  `alt` text for a screen reader. `caption` holds one short line per thing the
+  picture shows, and `credit` names the source the licence asks for. One
+  photograph fills the column; two stand side by side and share the caption.
+  """
+  @type photos :: %{
+          optional(:credit) => String.t(),
+          items: [%{src: String.t(), alt: String.t()}],
+          caption: [String.t()]
+        }
 
   @typedoc """
   One product of `:products`: the packaging photo (or the site's placeholder
