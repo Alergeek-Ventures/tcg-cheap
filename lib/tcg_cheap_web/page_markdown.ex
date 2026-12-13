@@ -240,18 +240,20 @@ defmodule TcgCheapWeb.PageMarkdown do
   # has the card, so there is none to charge.
   defp cards_groups(_cards, out_cards, %{stock: :out} = groups, search, _set?) do
     [
-      section(gettext("Karty"), [card_counter(groups), cards_intro(), card_prices(search)]),
+      section(gettext("Karty"), [card_counter(groups), cards_intro(nil), card_prices(search)]),
       cards_out(out_cards, groups, search)
     ]
   end
 
   defp cards_groups(cards, out_cards, groups, search, set?) do
+    delivery = delivery_note(cards, set?)
+
     [
       section(gettext("Karty"), [
         card_counter(groups),
-        cards_intro(),
+        cards_intro(delivery),
         card_prices(search),
-        delivery_note(cards, set?),
+        delivery,
         cards_table(cards),
         cut_note(Keyword.get(search, :more?, false), length(cards), groups.count)
       ]),
@@ -336,10 +338,14 @@ defmodule TcgCheapWeb.PageMarkdown do
   defp cut_note(_more?, _loaded, _count), do: nil
 
   # The list's price basis, in the page's words above it, with where the whole
-  # catalogue is.
-  defp cards_intro do
+  # catalogue is. Where a sentence on delivery follows (`delivery`), it says
+  # the prices are without delivery, so this line leaves that out.
+  defp cards_intro(delivery) do
     [
-      gettext("Cena to trend na Cardmarket, bez wysyłki, w walucie tego kraju."),
+      if(is_nil(delivery),
+        do: gettext("Cena to trend na Cardmarket, bez wysyłki, w walucie tego kraju."),
+        else: gettext("Cena to trend na Cardmarket w walucie tego kraju.")
+      ),
       gettext("Pełna lista rozszerzeń: %{url}", url: url(~p"/llms.txt"))
     ]
     |> Enum.join(" ")

@@ -623,7 +623,10 @@ defmodule TcgCheapWeb.BrowseLive do
   # too).
   defp cards_prices_note(delivery_note, set_page?) do
     [
-      gettext("Cena to trend na Cardmarket, bez wysyłki, w walucie tego kraju."),
+      if(is_nil(delivery_note) or set_page?,
+        do: gettext("Cena to trend na Cardmarket, bez wysyłki, w walucie tego kraju."),
+        else: gettext("Cena to trend na Cardmarket w walucie tego kraju.")
+      ),
       if(!set_page?, do: delivery_note)
     ]
     |> Enum.reject(&is_nil/1)
