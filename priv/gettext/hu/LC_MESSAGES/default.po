@@ -5237,7 +5237,7 @@ msgstr "%{price} ártól, %{free} felett ingyenes"
 #: lib/tcg_cheap_web/shops_text.ex:206
 #, elixir-autogen, elixir-format
 msgid "oferty, nic na stanie"
-msgstr "ajánlatok, semmi raktáron"
+msgstr "van ajánlat, de nincs raktáron"
 
 #: lib/tcg_cheap_web/shops_text.ex:209
 #, elixir-autogen, elixir-format
