@@ -308,8 +308,8 @@ msgid "Puszka"
 msgstr "Tin"
 
 #: lib/tcg_cheap_web/live/browse_live/filters.ex:131
-#: lib/tcg_cheap_web/page_markdown.ex:1028
-#: lib/tcg_cheap_web/page_markdown.ex:1177
+#: lib/tcg_cheap_web/page_markdown.ex:1018
+#: lib/tcg_cheap_web/page_markdown.ex:1145
 #, elixir-autogen
 msgid "Rodzaj"
 msgstr "Vrsta"
@@ -416,7 +416,7 @@ msgid "Wszystkie produkty"
 msgstr "Vsi izdelki"
 
 #: lib/tcg_cheap_web/live/browse_live.ex:878
-#: lib/tcg_cheap_web/page_markdown.ex:801
+#: lib/tcg_cheap_web/page_markdown.ex:792
 #, elixir-autogen
 msgid "Wyniki"
 msgstr "Rezultati"
@@ -871,8 +871,7 @@ msgstr "Brez zaloge: %{offers}"
 
 #: lib/tcg_cheap_web/components/offer_components.ex:288
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:98
-#: lib/tcg_cheap_web/page_markdown.ex:1163
-#: lib/tcg_cheap_web/page_markdown.ex:1192
+#: lib/tcg_cheap_web/page_markdown.ex:1160
 #, elixir-autogen
 msgid "brak na stanie"
 msgstr "ni na zalogi"
@@ -996,8 +995,8 @@ msgstr "Zavrni"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:490
 #: lib/tcg_cheap_web/components/set_components.ex:51
-#: lib/tcg_cheap_web/page_markdown.ex:831
-#: lib/tcg_cheap_web/page_markdown.ex:1246
+#: lib/tcg_cheap_web/page_markdown.ex:822
+#: lib/tcg_cheap_web/page_markdown.ex:1214
 #, elixir-autogen
 msgid "Rzadkość"
 msgstr "Redkost"
@@ -1018,7 +1017,7 @@ msgid "Szansa na drop"
 msgstr "Verjetnost (pull rate)"
 
 #: lib/tcg_cheap_web/components/set_components.ex:56
-#: lib/tcg_cheap_web/page_markdown.ex:1246
+#: lib/tcg_cheap_web/page_markdown.ex:1214
 #, elixir-autogen
 msgid "Szansa w paczce"
 msgstr "Verjetnost v paketku"
@@ -1068,7 +1067,7 @@ msgstr "podatki %{source}"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:505
 #: lib/tcg_cheap_web/components/set_components.ex:71
-#: lib/tcg_cheap_web/page_markdown.ex:1237
+#: lib/tcg_cheap_web/page_markdown.ex:1205
 #, elixir-autogen
 msgid "konkretna karta: %{name}"
 msgstr "določena karta: %{name}"
@@ -1112,13 +1111,13 @@ msgid "Szansa w paczce %{count} kart"
 msgstr "Verjetnost v paketku (%{count} kart)"
 
 #: lib/tcg_cheap_web/components/set_components.ex:123
-#: lib/tcg_cheap_web/page_markdown.ex:1260
+#: lib/tcg_cheap_web/page_markdown.ex:1228
 #, elixir-autogen
 msgid "Te szanse dotyczą zwykłej paczki %{count} kart. W tej paczce jest mniej kart, więc szanse są niższe – o ile, nie wiadomo."
 msgstr "Te verjetnosti veljajo za običajen paketek (%{count} kart). V tem paketku je manj kart, zato so verjetnosti nižje – za koliko, ni znano."
 
 #: lib/tcg_cheap_web/components/set_components.ex:128
-#: lib/tcg_cheap_web/page_markdown.ex:1254
+#: lib/tcg_cheap_web/page_markdown.ex:1222
 #, elixir-autogen
 msgid "Te szanse dotyczą zwykłej paczki. W tej paczce jest mniej kart, więc szanse są niższe – o ile, nie wiadomo."
 msgstr "Te verjetnosti veljajo za običajen paketek. V tem paketku je manj kart, zato so verjetnosti nižje – za koliko, ni znano."
@@ -1211,7 +1210,7 @@ msgid "Zwykle najtaniej %{price} w ostatnich %{days} dniach."
 msgstr "Običajna najnižja cena v zadnjih %{days} dneh: %{price}."
 
 #: lib/tcg_cheap_web/components/set_components.ex:107
-#: lib/tcg_cheap_web/page_markdown.ex:1222
+#: lib/tcg_cheap_web/page_markdown.ex:1190
 #, elixir-autogen
 msgid "Tego setu nikt jeszcze nie policzył: to szanse z wcześniejszego setu (%{set}), niezweryfikowane dla tego."
 msgstr "Tega seta še nihče ni preštel: to so verjetnosti iz prejšnjega seta (%{set}), za ta set nepreverjene."
@@ -1243,7 +1242,7 @@ msgstr "najceneje v prednaročilu v trgovini"
 
 #: lib/tcg_cheap_web/components/listing_components.ex:341
 #: lib/tcg_cheap_web/components/offer_components.ex:251
-#: lib/tcg_cheap_web/page_markdown.ex:1123
+#: lib/tcg_cheap_web/page_markdown.ex:1113
 #: lib/tcg_cheap_web/shops_text.ex:99
 #, elixir-autogen
 msgid "przedsprzedaż"
@@ -1491,7 +1490,7 @@ msgstr "Brez zaloge: %{cards}"
 #: lib/tcg_cheap_web/live/graded_cards_live.ex:189
 #: lib/tcg_cheap_web/live/single_live.ex:333
 #: lib/tcg_cheap_web/live/single_live.ex:383
-#: lib/tcg_cheap_web/page_markdown.ex:739
+#: lib/tcg_cheap_web/page_markdown.ex:730
 #, elixir-autogen, elixir-format
 msgid "Brak ceny Cardmarket"
 msgstr "Ni cene Cardmarket"
@@ -1506,7 +1505,7 @@ msgstr "Cardmarket ne ločuje izdaj. Za prvo izdajo ne podajamo ocene."
 msgid "Cena na Cardmarket z wysyłką"
 msgstr "Cena na Cardmarketu z dostavo"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1143
+#: lib/tcg_cheap_web/page_markdown.ex:1133
 #, elixir-autogen
 msgid "Cena nieznana"
 msgstr "Neznana cena"
@@ -1551,7 +1550,7 @@ msgstr "Najvrednejša karta v setu"
 
 #: lib/tcg_cheap_web/live/browse_live.ex:1029
 #: lib/tcg_cheap_web/live/home_live.ex:382
-#: lib/tcg_cheap_web/page_markdown.ex:794
+#: lib/tcg_cheap_web/page_markdown.ex:785
 #, elixir-autogen
 msgid "Nic nie znaleźliśmy."
 msgstr "Nič nismo našli."
@@ -1577,7 +1576,7 @@ msgstr "Primerjamo karte brez ocene. V trgovini preveri različico in stanje."
 #: lib/tcg_cheap_web/live/home_live.ex:370
 #: lib/tcg_cheap_web/live/home_live.ex:472
 #: lib/tcg_cheap_web/page_markdown.ex:132
-#: lib/tcg_cheap_web/page_markdown.ex:772
+#: lib/tcg_cheap_web/page_markdown.ex:763
 #: lib/tcg_cheap_web/site_search.ex:127
 #, elixir-autogen
 msgid "Produkty"
@@ -1919,7 +1918,7 @@ msgid "Teraz żaden polski sklep nie ma angielskiego boostera na stanie."
 msgstr "Trenutno nobena poljska trgovina nima angleškega boosterja na zalogi."
 
 #: lib/tcg_cheap_web/live/product_live.ex:331
-#: lib/tcg_cheap_web/page_markdown.ex:753
+#: lib/tcg_cheap_web/page_markdown.ex:744
 #, elixir-autogen
 msgid "W sieciówkach"
 msgstr "V trgovskih verigah"
@@ -1968,7 +1967,7 @@ msgstr "od %{price}"
 #: lib/tcg_cheap_web/components/retail_components.ex:83
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:292
 #: lib/tcg_cheap_web/live/home_live.ex:598
-#: lib/tcg_cheap_web/page_markdown.ex:1074
+#: lib/tcg_cheap_web/page_markdown.ex:1064
 #, elixir-autogen
 msgid "źródło"
 msgstr "vir"
@@ -2267,11 +2266,6 @@ msgstr "%{expansion} – cene Pokémon TCG kart in boosterjev"
 #, elixir-autogen, elixir-format
 msgid "%{expansion} – ceny kart i boosterów, drop rate"
 msgstr "%{expansion} – cene kart in boosterjev, pull rate"
-
-#: lib/tcg_cheap_web/seo/cards.ex:67
-#, elixir-autogen, elixir-format
-msgid "Najniższa cena i ocena każdej karty."
-msgstr "Najnižja cena in ocena vsake karte."
 
 #: lib/tcg_cheap_web/seo/home.ex:12
 #, elixir-autogen, elixir-format
@@ -2665,11 +2659,10 @@ msgid "Rekordy wszech czasów"
 msgstr "Rekordi vseh časov"
 
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:907
-#: lib/tcg_cheap_web/page_markdown.ex:708
-#: lib/tcg_cheap_web/page_markdown.ex:825
-#: lib/tcg_cheap_web/page_markdown.ex:1031
-#: lib/tcg_cheap_web/page_markdown.ex:1136
-#: lib/tcg_cheap_web/page_markdown.ex:1153
+#: lib/tcg_cheap_web/page_markdown.ex:699
+#: lib/tcg_cheap_web/page_markdown.ex:816
+#: lib/tcg_cheap_web/page_markdown.ex:1021
+#: lib/tcg_cheap_web/page_markdown.ex:1126
 #, elixir-autogen
 msgid "Rozszerzenie"
 msgstr "Razširitev"
@@ -4178,68 +4171,63 @@ msgstr "pribl. %{amount} tis. %{currency}"
 msgid "Niezależna porównywarka cen, nie sklep."
 msgstr "Neodvisen primerjalnik cen, ne trgovina."
 
-#: lib/tcg_cheap_web/page_markdown.ex:1205
+#: lib/tcg_cheap_web/page_markdown.ex:1173
 #, elixir-autogen
 msgid "%{offer} (przedsprzedaż)"
 msgstr "%{offer} (prednaročilo)"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1199
+#: lib/tcg_cheap_web/page_markdown.ex:1167
 #, elixir-autogen
 msgid "%{offer} (przedsprzedaż, premiera %{date})"
 msgstr "%{offer} (prednaročilo, izid %{date})"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1213
+#: lib/tcg_cheap_web/page_markdown.ex:1181
 #, elixir-autogen
 msgid "%{price} – %{shop}"
 msgstr "%{price} – %{shop}"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1115
+#: lib/tcg_cheap_web/page_markdown.ex:1105
 #, elixir-autogen
 msgid "%{stock}, sprawdzono %{when}"
 msgstr "%{stock}, preverjeno %{when}"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1291
+#: lib/tcg_cheap_web/page_markdown.ex:1259
 #, elixir-autogen
 msgid "%{title}: %{price} (trend Cardmarket, bez dostawy)"
 msgstr "%{title}: %{price} (trend Cardmarket, brez dostave)"
 
-#: lib/tcg_cheap_web/page_markdown.ex:340
-#, elixir-autogen, elixir-format
-msgid "Angielskie karty z trendem Cardmarket, bez dostawy."
-msgstr "Angleške karte s trendom Cardmarket, brez dostave."
-
-#: lib/tcg_cheap_web/page_markdown.ex:1271
+#: lib/tcg_cheap_web/page_markdown.ex:1239
 #, elixir-autogen
 msgid "Bez rzadkości"
 msgstr "Brez redkosti"
 
-#: lib/tcg_cheap_web/page_markdown.ex:892
+#: lib/tcg_cheap_web/page_markdown.ex:883
 #, elixir-autogen
 msgid "Brak ceny Cardmarket."
 msgstr "Cene na Cardmarketu ni."
 
-#: lib/tcg_cheap_web/page_markdown.ex:1126
+#: lib/tcg_cheap_web/page_markdown.ex:1116
 #, elixir-autogen
 msgid "Brak kart na stanie."
 msgstr "Ni kart na zalogi."
 
-#: lib/tcg_cheap_web/page_markdown.ex:1171
+#: lib/tcg_cheap_web/page_markdown.ex:1139
 #, elixir-autogen
 msgid "Brak produktów."
 msgstr "Ni izdelkov."
 
-#: lib/tcg_cheap_web/page_markdown.ex:1045
+#: lib/tcg_cheap_web/page_markdown.ex:1035
 #, elixir-autogen
 msgid "Ceny z gazetek sieci i zgłoszeń z konkretnych sklepów. Dostępność bywa różna, więc nie wliczamy ich do oceny."
 msgstr "Cene iz letakov trgovskih verig in prijav iz posameznih trgovin. Zaloga se razlikuje, zato jih ne vštevamo v oceno."
 
-#: lib/tcg_cheap_web/page_markdown.ex:989
+#: lib/tcg_cheap_web/page_markdown.ex:979
 #, elixir-autogen
 msgid "Dobra cena do %{good}, normalna do %{normal}"
 msgstr "Dobra cena do %{good}, običajna do %{normal}"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1087
-#: lib/tcg_cheap_web/page_markdown.ex:1342
+#: lib/tcg_cheap_web/page_markdown.ex:1077
+#: lib/tcg_cheap_web/page_markdown.ex:1310
 #, elixir-autogen
 msgid "Dostępność"
 msgstr "Zaloga"
@@ -4250,15 +4238,14 @@ msgstr "Zaloga"
 msgid "Jak oceniamy cenę"
 msgstr "Kako ocenjujemo ceno"
 
-#: lib/tcg_cheap_web/page_markdown.ex:707
-#: lib/tcg_cheap_web/page_markdown.ex:822
-#: lib/tcg_cheap_web/page_markdown.ex:1136
-#: lib/tcg_cheap_web/page_markdown.ex:1152
+#: lib/tcg_cheap_web/page_markdown.ex:698
+#: lib/tcg_cheap_web/page_markdown.ex:813
+#: lib/tcg_cheap_web/page_markdown.ex:1126
 #, elixir-autogen
 msgid "Karta"
 msgstr "Karta"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1269
+#: lib/tcg_cheap_web/page_markdown.ex:1237
 #, elixir-autogen
 msgid "Lista kart (%{cards})"
 msgstr "Seznam kart (%{cards})"
@@ -4268,31 +4255,30 @@ msgstr "Seznam kart (%{cards})"
 msgid "Najpierw produkty na stanie w sklepach, potem najnowsze; angielskie wydania. Pełna lista rozszerzeń: %{url}"
 msgstr "Najprej izdelki, ki so na zalogi v trgovinah, nato najnovejši; angleške izdaje. Celoten seznam setov: %{url}"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1009
+#: lib/tcg_cheap_web/page_markdown.ex:999
 #, elixir-autogen
 msgid "Najtańsza oferta (przedsprzedaż): %{price} – %{shop}"
 msgstr "Najcenejša ponudba (prednaročilo): %{price} v trgovini %{shop}"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1010
+#: lib/tcg_cheap_web/page_markdown.ex:1000
 #, elixir-autogen
 msgid "Najtańsza oferta: %{price} – %{shop}"
 msgstr "Najcenejša ponudba: %{price} v trgovini %{shop}"
 
 #: lib/tcg_cheap_web/controllers/error_html.ex:28
 #: lib/tcg_cheap_web/controllers/error_html.ex:38
-#: lib/tcg_cheap_web/page_markdown.ex:910
+#: lib/tcg_cheap_web/page_markdown.ex:900
 #, elixir-autogen
 msgid "Nie znaleziono"
 msgstr "Ni najdeno"
 
-#: lib/tcg_cheap_web/page_markdown.ex:824
+#: lib/tcg_cheap_web/page_markdown.ex:815
 #, elixir-autogen
 msgid "Numer: %{number}"
 msgstr "Številka: %{number}"
 
-#: lib/tcg_cheap_web/page_markdown.ex:709
-#: lib/tcg_cheap_web/page_markdown.ex:1155
-#: lib/tcg_cheap_web/page_markdown.ex:1179
+#: lib/tcg_cheap_web/page_markdown.ex:700
+#: lib/tcg_cheap_web/page_markdown.ex:1147
 #, elixir-autogen
 msgid "Ocena"
 msgstr "Ocena"
@@ -4302,69 +4288,69 @@ msgstr "Ocena"
 msgid "Ocena nigdy nie opiera się na cenie sugerowanej producenta. Brakujące dane pokazujemy jako brakujące."
 msgstr "Ocena se nikoli ne opira na priporočeno ceno proizvajalca. Manjkajoče podatke pokažemo kot manjkajoče."
 
-#: lib/tcg_cheap_web/page_markdown.ex:984
+#: lib/tcg_cheap_web/page_markdown.ex:974
 #, elixir-autogen
 msgid "Ocena: %{verdict}"
 msgstr "Ocena: %{verdict}"
 
-#: lib/tcg_cheap_web/page_markdown.ex:752
-#: lib/tcg_cheap_web/page_markdown.ex:884
+#: lib/tcg_cheap_web/page_markdown.ex:743
+#: lib/tcg_cheap_web/page_markdown.ex:875
 #, elixir-autogen
 msgid "Oferty"
 msgstr "Ponudbe"
 
-#: lib/tcg_cheap_web/page_markdown.ex:751
-#: lib/tcg_cheap_web/page_markdown.ex:1051
-#: lib/tcg_cheap_web/page_markdown.ex:1176
+#: lib/tcg_cheap_web/page_markdown.ex:742
+#: lib/tcg_cheap_web/page_markdown.ex:1041
+#: lib/tcg_cheap_web/page_markdown.ex:1144
 #, elixir-autogen
 msgid "Produkt"
 msgstr "Izdelek"
 
 #: lib/tcg_cheap_web/live/shops_live.ex:286
-#: lib/tcg_cheap_web/page_markdown.ex:711
-#: lib/tcg_cheap_web/page_markdown.ex:1087
-#: lib/tcg_cheap_web/page_markdown.ex:1337
+#: lib/tcg_cheap_web/page_markdown.ex:702
+#: lib/tcg_cheap_web/page_markdown.ex:1077
+#: lib/tcg_cheap_web/page_markdown.ex:1305
 #, elixir-autogen
 msgid "Sklep"
 msgstr "Trgovina"
 
-#: lib/tcg_cheap_web/page_markdown.ex:938
+#: lib/tcg_cheap_web/page_markdown.ex:928
 #, elixir-autogen
 msgid "Stan na: %{date}"
 msgstr "Stanje na dan: %{date}"
 
-#: lib/tcg_cheap_web/page_markdown.ex:933
-#: lib/tcg_cheap_web/page_markdown.ex:937
+#: lib/tcg_cheap_web/page_markdown.ex:923
+#: lib/tcg_cheap_web/page_markdown.ex:927
 #, elixir-autogen
 msgid "Strona: %{url}"
 msgstr "Stran: %{url}"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1244
+#: lib/tcg_cheap_web/page_markdown.ex:1212
 #, elixir-autogen
 msgid "Szanse na drop (pull rates)"
 msgstr "Verjetnost (pull rate)"
 
-#: lib/tcg_cheap_web/page_markdown.ex:912
+#: lib/tcg_cheap_web/page_markdown.ex:902
 #, elixir-autogen
 msgid "Tej strony nie ma w TCG Cheap. Spis stron: %{url}"
 msgstr "Te strani v TCG Cheap ni. Seznam strani: %{url}"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1228
+#: lib/tcg_cheap_web/page_markdown.ex:1196
 #, elixir-autogen
 msgid "To szacunki społeczności, sprawdzone %{date}. Źródła: %{sources}"
 msgstr "To so ocene skupnosti, preverjene %{date}. Viri: %{sources}"
 
-#: lib/tcg_cheap_web/page_markdown.ex:898
+#: lib/tcg_cheap_web/page_markdown.ex:889
 #, elixir-autogen
 msgid "Trend Cardmarket: %{price} (%{eur}), bez dostawy."
 msgstr "Trend Cardmarket: %{price} (%{eur}), brez dostave."
 
-#: lib/tcg_cheap_web/page_markdown.ex:1015
+#: lib/tcg_cheap_web/page_markdown.ex:1005
 #, elixir-autogen
 msgid "Trend Cardmarket: %{price} bez dostawy"
 msgstr "Trend Cardmarket: %{price} brez dostave"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1020
+#: lib/tcg_cheap_web/page_markdown.ex:1010
 #, elixir-autogen
 msgid "Trend Cardmarket: %{price} bez dostawy, %{delivered} z przesyłką z Niemiec"
 msgstr "Trend Cardmarket: %{price} brez dostave, %{delivered} z dostavo iz Nemčije"
@@ -4374,81 +4360,80 @@ msgstr "Trend Cardmarket: %{price} brez dostave, %{delivered} z dostavo iz Nemč
 msgid "Typowa cena to mediana cen samego produktu, bez dostawy, po jednej z każdego sklepu, który ma go na stanie (co najmniej %{minimum} sklepy); gdy produkt mają tylko sklepy za granicą, liczymy ceny z dostawą."
 msgstr "Tipična cena je mediana cen samega izdelka, brez dostave, po ena iz vsake trgovine, ki ga ima na zalogi (vsaj %{minimum} trgovine); kadar ga imajo samo trgovine v tujini, štejemo cene z dostavo."
 
-#: lib/tcg_cheap_web/page_markdown.ex:967
+#: lib/tcg_cheap_web/page_markdown.ex:957
 #, elixir-autogen
 msgid "Typowa cena w sklepach: %{typical} (mediana z %{count} sklepów, z dostawą)"
 msgstr "Tipična cena v trgovinah: %{typical} (mediana iz %{count} trgovin, z dostavo)"
 
-#: lib/tcg_cheap_web/page_markdown.ex:972
+#: lib/tcg_cheap_web/page_markdown.ex:962
 #, elixir-autogen
 msgid "Typowa cena w sklepach: %{typical} (mediana cen produktu bez dostawy z %{count} sklepów)"
 msgstr "Tipična cena v trgovinah: %{typical} (mediana cen izdelka brez dostave iz %{count} trgovin)"
 
-#: lib/tcg_cheap_web/page_markdown.ex:750
+#: lib/tcg_cheap_web/page_markdown.ex:741
 #, elixir-autogen
 msgid "Werdykt"
 msgstr "Ocena"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1029
+#: lib/tcg_cheap_web/page_markdown.ex:1019
 #, elixir-autogen
 msgid "Wydanie: %{edition}"
 msgstr "Izdaja: %{edition}"
 
-#: lib/tcg_cheap_web/page_markdown.ex:994
+#: lib/tcg_cheap_web/page_markdown.ex:984
 #, elixir-autogen
 msgid "Zwykła cena z ostatnich %{days} dni: %{price}"
 msgstr "Običajna cena v zadnjih %{days} dneh: %{price}"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1122
+#: lib/tcg_cheap_web/page_markdown.ex:1112
 #, elixir-autogen
 msgid "na stanie"
 msgstr "na zalogi"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1054
+#: lib/tcg_cheap_web/page_markdown.ex:1044
 #, elixir-autogen
 msgid "Źródło"
 msgstr "Vir"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1082
+#: lib/tcg_cheap_web/page_markdown.ex:1072
 #, elixir-autogen
 msgid "Żaden sklep nie ma teraz tej oferty."
 msgstr "Nobena trgovina te ponudbe zdaj nima."
 
 #: lib/tcg_cheap_web/live/single_live.ex:234
-#: lib/tcg_cheap_web/page_markdown.ex:713
-#: lib/tcg_cheap_web/page_markdown.ex:1136
+#: lib/tcg_cheap_web/page_markdown.ex:704
+#: lib/tcg_cheap_web/page_markdown.ex:1126
 #, elixir-autogen
 msgid "Trend Cardmarket"
 msgstr "Trend Cardmarket"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1052
-#: lib/tcg_cheap_web/page_markdown.ex:1087
-#: lib/tcg_cheap_web/page_markdown.ex:1338
+#: lib/tcg_cheap_web/page_markdown.ex:1042
+#: lib/tcg_cheap_web/page_markdown.ex:1077
+#: lib/tcg_cheap_web/page_markdown.ex:1306
 #, elixir-autogen
 msgctxt "markdown"
 msgid "Cena"
 msgstr "Cena"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1053
+#: lib/tcg_cheap_web/page_markdown.ex:1043
 #, elixir-autogen
 msgctxt "markdown"
 msgid "Kiedy"
 msgstr "Kdaj"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1154
-#: lib/tcg_cheap_web/page_markdown.ex:1178
+#: lib/tcg_cheap_web/page_markdown.ex:1146
 #, elixir-autogen
 msgctxt "markdown"
 msgid "Najtaniej"
 msgstr "Najceneje"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1050
+#: lib/tcg_cheap_web/page_markdown.ex:1040
 #, elixir-autogen
 msgctxt "markdown"
 msgid "Sieć"
 msgstr "Veriga"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1124
+#: lib/tcg_cheap_web/page_markdown.ex:1114
 #, elixir-autogen
 msgctxt "markdown"
 msgid "brak"
@@ -4464,7 +4449,7 @@ msgstr "Več jezikov"
 msgid "Tylu jeszcze nie ma, więc porównujemy z trendem Cardmarket."
 msgstr "Toliko jih še ni, zato primerjamo s trendom Cardmarket."
 
-#: lib/tcg_cheap_web/page_markdown.ex:896
+#: lib/tcg_cheap_web/page_markdown.ex:887
 #, elixir-autogen
 msgid "Trend Cardmarket: %{price}, bez dostawy."
 msgstr "Trend Cardmarket: %{price}, brez dostave."
@@ -4617,7 +4602,7 @@ msgstr "Angleške karte: cene na Cardmarketu."
 msgid "%{card} – cena karty Pokémon na Cardmarket"
 msgstr "%{card} – cena karte Pokémon na Cardmarketu"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1323
+#: lib/tcg_cheap_web/page_markdown.ex:1291
 #, elixir-autogen
 msgid "; Cardmarket z przesyłką: %{price}"
 msgstr "; Cardmarket z dostavo: %{price}"
@@ -4627,7 +4612,7 @@ msgstr "; Cardmarket z dostavo: %{price}"
 msgid "Angielskie karty Pokémon TCG z ceną z Cardmarket."
 msgstr "Angleške karte Pokémon TCG s ceno s Cardmarketa."
 
-#: lib/tcg_cheap_web/page_markdown.ex:812
+#: lib/tcg_cheap_web/page_markdown.ex:803
 #, elixir-autogen
 msgid "Ceny"
 msgstr "Cene"
@@ -4642,27 +4627,27 @@ msgstr "Cene kart Pokémon TCG na Cardmarketu"
 msgid "Karta kosztuje w sklepach najwyżej %{price}, a na Cardmarket wysyłka kosztuje więcej niż sama karta, więc to normalna cena."
 msgstr "Karta v trgovinah stane največ %{price}, na Cardmarketu pa dostava stane več kot karta sama, zato je to običajna cena."
 
-#: lib/tcg_cheap_web/page_markdown.ex:1341
+#: lib/tcg_cheap_web/page_markdown.ex:1309
 #, elixir-autogen
 msgid "Stan / grading"
 msgstr "Stanje / grading"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1340
+#: lib/tcg_cheap_web/page_markdown.ex:1308
 #, elixir-autogen
 msgid "Wariant"
 msgstr "Različica"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1313
+#: lib/tcg_cheap_web/page_markdown.ex:1281
 #, elixir-autogen
 msgid "brak ofert bez gradingu na stanie"
 msgstr "ni ponudb brez gradinga na zalogi"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1309
+#: lib/tcg_cheap_web/page_markdown.ex:1277
 #, elixir-autogen
 msgid "od %{price} – %{shop}"
 msgstr "od %{price} – %{shop}"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1328
+#: lib/tcg_cheap_web/page_markdown.ex:1296
 #, elixir-autogen
 msgid "Żaden sklep nie ma teraz tej karty."
 msgstr "Nobena trgovina te karte trenutno nima."
@@ -4681,7 +4666,7 @@ msgstr[3] "%{number} trgovine"
 msgid "Typowa cena to środek stawki: z każdego sklepu, który ma produkt na stanie, bierzemy cenę samego produktu, bez dostawy; gdy produkt mają tylko sklepy za granicą, bierzemy cenę z dostawą (potrzebujemy co najmniej %{shops})."
 msgstr "Tipična cena je sredina ponudb: iz vsake trgovine, ki ima izdelek na zalogi, vzamemo ceno samega izdelka, brez dostave; kadar ga imajo na zalogi samo trgovine v tujini, vzamemo ceno z dostavo (potrebujemo vsaj %{shops})."
 
-#: lib/tcg_cheap_web/page_markdown.ex:1324
+#: lib/tcg_cheap_web/page_markdown.ex:1292
 #, elixir-autogen
 msgid "; trend Cardmarket, bez dostawy: %{price}"
 msgstr "; trend Cardmarket, brez dostave: %{price}"
@@ -4702,18 +4687,8 @@ msgstr "Cene brez dostave."
 msgid "taniej niż na Cardmarket"
 msgstr "ceneje kot na Cardmarketu"
 
-#: lib/tcg_cheap_web/seo/cards.ex:79
-#, elixir-autogen, elixir-format
-msgid "%{count} z nich taniej niż na Cardmarket, bez dostawy."
-msgstr "%{count} jih je cenejših kot na Cardmarketu, brez dostave."
-
-#: lib/tcg_cheap_web/page_markdown.ex:349
-#, elixir-autogen, elixir-format
-msgid "Angielskie karty na stanie w sklepach dowożących do tego kraju: najniższa cena sklepu bez dostawy i ocena wobec trendu Cardmarket, też bez dostawy. Pełna lista rozszerzeń: %{url}"
-msgstr "Angleške karte na zalogi v trgovinah, ki dostavljajo v to državo: najnižja cena trgovine brez dostave in ocena glede na trend Cardmarket, tudi brez dostave. Celoten seznam razširitev: %{url}"
-
 #: lib/tcg_cheap_web/live/shops_live.ex:290
-#: lib/tcg_cheap_web/page_markdown.ex:1339
+#: lib/tcg_cheap_web/page_markdown.ex:1307
 #, elixir-autogen
 msgid "Dostawa"
 msgstr "Dostava"
@@ -4740,20 +4715,10 @@ msgstr "dostava"
 msgid "trend na Cardmarket, bez dostawy"
 msgstr "trend na Cardmarketu, brez dostave"
 
-#: lib/tcg_cheap_web/seo/cards.ex:77
-#, elixir-autogen, elixir-format
-msgid "%{count} z nich taniej niż na Cardmarket."
-msgstr "%{count} jih je cenejših kot na Cardmarketu."
-
 #: lib/tcg_cheap_web/seo/single.ex:97
 #, elixir-autogen, elixir-format
 msgid "%{name} %{number}: od %{price} bez dostawy."
 msgstr "%{name} %{number}: od %{price} brez dostave."
-
-#: lib/tcg_cheap_web/page_markdown.ex:343
-#, elixir-autogen, elixir-format
-msgid "Angielskie karty na stanie w sklepach: najniższa cena bez dostawy, poza oznaczonymi „z wysyłką”, i ocena wobec Cardmarket liczona tak samo. Pełna lista rozszerzeń: %{url}"
-msgstr "Angleške karte na zalogi v trgovinah: najnižja cena brez dostave, razen označenih z „z dostavo”, in ocena glede na Cardmarket, izračunana na enak način. Celoten seznam razširitev: %{url}"
 
 #: lib/tcg_cheap_web/live/single_live.ex:327
 #: lib/tcg_cheap_web/live/single_live.ex:401
@@ -4809,7 +4774,7 @@ msgid "Dostawa z zagranicy kosztuje więcej niż sam produkt, więc nie oceniamy
 msgstr "Dostava iz tujine stane več kot sam izdelek, zato te cene ne ocenjujemo kot dobre."
 
 #: lib/tcg_cheap_web/live/browse_live.ex:887
-#: lib/tcg_cheap_web/page_markdown.ex:796
+#: lib/tcg_cheap_web/page_markdown.ex:787
 #, elixir-autogen
 msgid "%{products} i %{cards}"
 msgstr "%{products} in %{cards}"
@@ -5162,7 +5127,7 @@ msgstr "Trgovine in dostava"
 
 #: lib/tcg_cheap_web/live/shops_live.ex:130
 #: lib/tcg_cheap_web/live/shops_live.ex:134
-#: lib/tcg_cheap_web/page_markdown.ex:393
+#: lib/tcg_cheap_web/page_markdown.ex:384
 #, elixir-autogen, elixir-format
 msgid "Sety w sklepach"
 msgstr "Seti v trgovinah"
@@ -5411,7 +5376,7 @@ msgstr[1] "%{number} ponudbe"
 msgstr[2] "%{number} ponudb"
 msgstr[3] "%{number} ponudb"
 
-#: lib/tcg_cheap_web/page_markdown.ex:712
+#: lib/tcg_cheap_web/page_markdown.ex:703
 #, elixir-autogen, elixir-format
 msgid "Bez gradingu"
 msgstr "Brez ocene"
@@ -5426,18 +5391,19 @@ msgstr "Brez primerjave: ni ponudbe brez ocene in ni cene na Cardmarketu."
 msgid "Brak oferty bez gradingu."
 msgstr "Ni ponudbe brez ocene."
 
-#: lib/tcg_cheap_web/page_markdown.ex:710
+#: lib/tcg_cheap_web/page_markdown.ex:701
 #, elixir-autogen, elixir-format
 msgid "Cena gradowanej"
 msgstr "Cena ocenjene"
 
 #: lib/tcg_cheap_web/live/browse_live.ex:619
+#: lib/tcg_cheap_web/page_markdown.ex:341
 #, elixir-autogen, elixir-format
 msgid "Cena to trend na Cardmarket, bez wysyłki, w walucie tego kraju."
 msgstr "Cena je trend na Cardmarketu, brez dostave, v valuti te države."
 
 #: lib/tcg_cheap_web/live/graded_cards_live.ex:82
-#: lib/tcg_cheap_web/page_markdown.ex:677
+#: lib/tcg_cheap_web/page_markdown.ex:668
 #, elixir-autogen, elixir-format
 msgid "Ceny sklepów są bez dostawy, chyba że przy sklepie jest napisane „z wysyłką”. Trend Cardmarket jest bez wysyłki."
 msgstr "Cene trgovin so brez dostave, razen če je pri trgovini označeno »z dostavo«. Trend Cardmarket je brez dostave."
@@ -5452,13 +5418,13 @@ msgstr "Cene iz %{days} (od %{first} do %{last}): najnižje %{low}, najvišje %{
 msgid "Do sklepu: %{shop}, %{card}"
 msgstr "V trgovino: %{shop}, %{card}"
 
-#: lib/tcg_cheap_web/page_markdown.ex:692
+#: lib/tcg_cheap_web/page_markdown.ex:683
 #: lib/tcg_cheap_web/seo/graded_cards.ex:51
 #, elixir-autogen, elixir-format
 msgid "Dziś %{graded} z oceną w %{graded_shops}; %{raw} bez oceny w %{raw_shops}. Liczymy tylko angielskie karty."
 msgstr "Danes %{graded} z oceno v %{graded_shops}; %{raw} brez ocene v %{raw_shops}. Štejemo samo angleške karte."
 
-#: lib/tcg_cheap_web/page_markdown.ex:689
+#: lib/tcg_cheap_web/page_markdown.ex:680
 #: lib/tcg_cheap_web/seo/graded_cards.ex:47
 #, elixir-autogen, elixir-format
 msgid "Dziś żaden sklep, który sprawdzamy, nie ma karty z oceną na stanie."
@@ -5480,25 +5446,25 @@ msgstr "Ocenjena karta je zaprta v plastični ovojnici ocenjevalnega podjetja, k
 msgid "Gradowane karty Pokémon w sklepach"
 msgstr "Ocenjene karte Pokémon v trgovinah"
 
-#: lib/tcg_cheap_web/page_markdown.ex:672
+#: lib/tcg_cheap_web/page_markdown.ex:663
 #, elixir-autogen, elixir-format
 msgid "Gradowane karty dziś"
 msgstr "Ocenjene karte danes"
 
 #: lib/tcg_cheap_web/live/single_live.ex:530
-#: lib/tcg_cheap_web/page_markdown.ex:842
-#: lib/tcg_cheap_web/page_markdown.ex:849
-#: lib/tcg_cheap_web/page_markdown.ex:854
+#: lib/tcg_cheap_web/page_markdown.ex:833
+#: lib/tcg_cheap_web/page_markdown.ex:840
+#: lib/tcg_cheap_web/page_markdown.ex:845
 #, elixir-autogen, elixir-format
 msgid "Historia ceny Cardmarket"
 msgstr "Zgodovina cene na Cardmarketu"
 
-#: lib/tcg_cheap_web/page_markdown.ex:850
+#: lib/tcg_cheap_web/page_markdown.ex:841
 #, elixir-autogen, elixir-format
 msgid "Historia ceny tej karty zaczyna się %{date}."
 msgstr "Zgodovina cene te karte se začne %{date}."
 
-#: lib/tcg_cheap_web/page_markdown.ex:681
+#: lib/tcg_cheap_web/page_markdown.ex:672
 #, elixir-autogen, elixir-format
 msgid "Karty w sklepach"
 msgstr "Karte v trgovinah"
@@ -5508,13 +5474,13 @@ msgstr "Karte v trgovinah"
 msgid "Najdroższe oferty z oceną"
 msgstr "Najdražje ponudbe z oceno"
 
-#: lib/tcg_cheap_web/page_markdown.ex:860
+#: lib/tcg_cheap_web/page_markdown.ex:851
 #, elixir-autogen, elixir-format
 msgid "Najniżej %{low}, najwyżej %{high}."
 msgstr "Najnižje %{low}, najvišje %{high}."
 
 #: lib/tcg_cheap_web/live/single_live.ex:548
-#: lib/tcg_cheap_web/page_markdown.ex:843
+#: lib/tcg_cheap_web/page_markdown.ex:834
 #, elixir-autogen, elixir-format
 msgid "Nie mamy jeszcze zapisanej historii ceny tej karty."
 msgstr "Zapisane zgodovine cene te karte še nimamo."
@@ -5535,7 +5501,7 @@ msgstr "Zdaj nimamo tečaja NBP, zato seznama ne moremo zožiti na to cenovno ob
 msgid "Nie mamy w tym przedziale cenowym karty w sklepach."
 msgstr "V tem cenovnem razredu nimamo karte v trgovinah."
 
-#: lib/tcg_cheap_web/page_markdown.ex:674
+#: lib/tcg_cheap_web/page_markdown.ex:665
 #: lib/tcg_cheap_web/seo/graded_cards.ex:58
 #, elixir-autogen, elixir-format
 msgid "Obok ceny gradowanej karty pokazujemy cenę tej samej karty bez gradingu i trend Cardmarket."
@@ -5552,7 +5518,7 @@ msgstr "Prikazujemo %{shown} od %{graded}."
 msgid "Trafność"
 msgstr "Ustreznost"
 
-#: lib/tcg_cheap_web/page_markdown.ex:855
+#: lib/tcg_cheap_web/page_markdown.ex:846
 #, elixir-autogen, elixir-format
 msgid "Trend na Cardmarket, bez dostawy: ceny z %{days} (od %{first} do %{last})."
 msgstr "Trend Cardmarket, brez dostave: cene iz %{days} (od %{first} do %{last})."
@@ -5569,7 +5535,7 @@ msgstr "Vse cene"
 msgid "bez gradingu"
 msgstr "brez ocene"
 
-#: lib/tcg_cheap_web/page_markdown.ex:735
+#: lib/tcg_cheap_web/page_markdown.ex:726
 #, elixir-autogen, elixir-format
 msgid "brak"
 msgstr "ni"
@@ -5604,11 +5570,22 @@ msgstr "Ocenjene karte"
 msgid "Tej strony nie ma w TCG Cheap. Sprawdź adres albo poszukaj produktu lub karty."
 msgstr "Te strani v TCG Cheap ni. Preveri naslov ali poišči izdelek ali karto."
 
+#: lib/tcg_cheap_web/seo/cards.ex:60
+#: lib/tcg_cheap_web/seo/cards.ex:72
+#, elixir-autogen, elixir-format
+msgid "Cena: trend Cardmarket, bez wysyłki."
+msgstr "Cena: trend Cardmarket, brez dostave."
+
 #: lib/tcg_cheap_web/page_markdown.ex:296
 #: lib/tcg_cheap_web/page_markdown.ex:299
 #, elixir-autogen, elixir-format
 msgid "Karty bez ceny Cardmarket: %{missing}."
 msgstr "Karte brez cene Cardmarket: %{missing}."
+
+#: lib/tcg_cheap_web/page_markdown.ex:342
+#, elixir-autogen, elixir-format
+msgid "Pełna lista rozszerzeń: %{url}"
+msgstr "Celoten seznam razširitev: %{url}"
 
 #: lib/tcg_cheap_web/page_markdown.ex:293
 #, elixir-autogen, elixir-format

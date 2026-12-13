@@ -78,18 +78,16 @@ defmodule TcgCheap.Cards.SetCards do
   @doc """
   The expansion's set as the expansion page shows it, with the card count,
   the most valuable cards (`top_cards`, with the packs and the booster's
-  price to pull one) and the singles banner, `nil` when we have neither pull
-  rates nor cards. `booster` is the expansion's single booster summary or nil.
+  price to pull one; empty when a card in stock has no Cardmarket trend to
+  rank by and could cost as much as the dearest trend, see `most_valuable/1`)
+  and the singles banner, `nil` when we have neither pull rates nor cards.
+  `booster` is the expansion's single booster summary or nil.
   """
   @spec with_singles(map(), map() | nil, Market.t()) :: map() | nil
   def with_singles(set, booster, %Market{} = market) do
     cards = Enum.flat_map(set.rarities, & &1.cards)
 
-    top_cards =
-      cards
-      |> Enum.filter(&Guide.price/1)
-      |> Enum.sort_by(&Guide.price/1, {:desc, Decimal})
-      |> Enum.take(4)
+    top_cards = most_valuable(cards)
 
     deal = SinglesBanner.best_deal(cards, market)
     images = Guide.images(Enum.uniq_by(List.wrap(deal) ++ top_cards, & &1.id))
@@ -117,6 +115,29 @@ defmodule TcgCheap.Cards.SetCards do
       })
 
     if set.pull_rates || cards != [], do: set
+  end
+
+  # The set's cards ranked by their Cardmarket trend, or none where the
+  # ranking would be incomplete: a card shops stock without a trend has no
+  # trend to rank by, and when it could cost as much as the leader the banner,
+  # the SEO description and the markdown name no card the most valuable.
+  defp most_valuable(cards) do
+    priced =
+      cards
+      |> Enum.filter(&Guide.price/1)
+      |> Enum.sort_by(&Guide.price/1, {:desc, Decimal})
+
+    unpriced = for card <- cards, is_nil(Guide.price(card)), card.offer_price, do: card
+
+    case priced do
+      [top | _] ->
+        if Enum.any?(unpriced, &(Decimal.compare(&1.offer_price, Guide.price(top)) != :lt)),
+          do: [],
+          else: Enum.take(priced, 4)
+
+      [] ->
+        []
+    end
   end
 
   @doc "Average packs for this printing, using only the set's own observed rates."

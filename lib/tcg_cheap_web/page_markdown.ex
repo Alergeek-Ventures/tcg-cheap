@@ -334,23 +334,14 @@ defmodule TcgCheapWeb.PageMarkdown do
 
   defp card_shops(cards), do: for(%{offer: %{shop: shop}} <- cards, uniq: true, do: shop)
 
+  # The list's price basis, in the page's words above it, with where the whole
+  # catalogue is.
   defp cards_intro do
-    cond do
-      not singles?() ->
-        gettext("Angielskie karty z trendem Cardmarket, bez dostawy.")
-
-      own_singles?() ->
-        gettext(
-          "Angielskie karty na stanie w sklepach: najniższa cena bez dostawy, poza oznaczonymi „z wysyłką”, i ocena wobec Cardmarket liczona tak samo. Pełna lista rozszerzeń: %{url}",
-          url: url(~p"/llms.txt")
-        )
-
-      true ->
-        gettext(
-          "Angielskie karty na stanie w sklepach dowożących do tego kraju: najniższa cena sklepu bez dostawy i ocena wobec trendu Cardmarket, też bez dostawy. Pełna lista rozszerzeń: %{url}",
-          url: url(~p"/llms.txt")
-        )
-    end
+    [
+      gettext("Cena to trend na Cardmarket, bez wysyłki, w walucie tego kraju."),
+      gettext("Pełna lista rozszerzeń: %{url}", url: url(~p"/llms.txt"))
+    ]
+    |> Enum.join(" ")
   end
 
   def booster_prices(seo, page) do
@@ -903,7 +894,6 @@ defmodule TcgCheapWeb.PageMarkdown do
   end
 
   defp singles?, do: Region.singles?(Region.current())
-  defp own_singles?, do: Region.own_singles?(Region.current())
 
   def not_found do
     """
@@ -1125,12 +1115,12 @@ defmodule TcgCheapWeb.PageMarkdown do
 
   defp cards_table([]), do: gettext("Brak kart na stanie.")
 
-  defp cards_table(cards) do
-    if singles?(), do: shop_cards_table(cards), else: cardmarket_cards_table(cards)
-  end
+  # The page's card row prices a card by its Cardmarket trend alone (see
+  # `ListingComponents.card_row/1`): every region's list reads the same here.
+  defp cards_table(cards), do: cardmarket_cards_table(cards)
 
-  # Without singles shops in the region, Cardmarket's trend alone: the column
-  # names it, as the page's caption on a price no shop has names it.
+  # Cardmarket's trend alone: the column names it, as the page's caption on a
+  # price no shop has names it.
   defp cardmarket_cards_table(cards) do
     table(
       [gettext("Karta"), gettext("Rozszerzenie"), gettext("Trend Cardmarket")],
@@ -1141,28 +1131,6 @@ defmodule TcgCheapWeb.PageMarkdown do
           link("#{row.card.name} #{row.card.number}", url_from_path(row.path)),
           row.expansion_name,
           if(price, do: Format.price(price), else: gettext("Cena nieznana"))
-        ]
-      end)
-    )
-  end
-
-  defp shop_cards_table(cards) do
-    table(
-      [
-        gettext("Karta"),
-        gettext("Rozszerzenie"),
-        pgettext("markdown", "Najtaniej"),
-        gettext("Ocena")
-      ],
-      Enum.map(cards, fn row ->
-        [
-          link("#{row.card.name} #{row.card.number}", url_from_path(row.path)),
-          row.expansion_name,
-          if(row.offer,
-            do: price_in_shop(row.offer.price, OfferComponents.card_row_name(row.offer)),
-            else: gettext("brak na stanie")
-          ),
-          VerdictComponents.single_verdict_label(row.verdict)
         ]
       end)
     )
