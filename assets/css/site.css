@@ -1026,14 +1026,14 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
   .guide-world .offer-link { justify-self: end; padding-inline-end: 0; }
   .guide-world .offer-checked { max-inline-size: 10rem; }
   .guide-world .shop-logo { display: none; }
-  /* The article shop rows keep the shop's logo on a phone: the name and its
-     stock beside it, then the delivery and the link on one line under both. */
+  /* The article shop rows keep the shop's logo on a phone, centred beside the
+     whole row: the name and its stock, then the delivery, then the link. */
   .guide-world .shop-logo-name { display: none; }
   /* The delivery figure and the link each get their own line: on a 360 px phone
      a long amount and "Naar de winkel" side by side ran into each other. */
-  .guide-world .article-shops .offer { grid-template-areas: "logo shop" ". price" ". link"; grid-template-columns: 3.5rem minmax(0, 1fr); padding-block: .625rem; row-gap: .375rem; }
-  .guide-world .article-shops .shop-logo { align-self: start; display: block; inline-size: 3.5rem; }
-  .guide-world .article-shops .shop-logo-name { align-self: start; display: block; font-size: .625rem; inline-size: 3.5rem; padding: .25rem; }
+  .guide-world .article-shops .offer { grid-template-areas: "logo shop" "logo price" "logo link"; grid-template-columns: 5.5rem minmax(0, 1fr); padding-block: .625rem; row-gap: .375rem; }
+  .guide-world .article-shops .shop-logo { display: block; inline-size: 5.5rem; }
+  .guide-world .article-shops .shop-logo-name { display: block; font-size: .8125rem; inline-size: 5.5rem; padding: .375rem; }
   .guide-world .article-shops .offer-price { align-items: baseline; display: flex; flex-direction: row-reverse; gap: .5rem; justify-content: flex-end; }
   .guide-world .article-shops .offer-price strong { font-size: 1.375rem; }
   .guide-world .article-shops .offer-price span { color: var(--muted); font-size: .875rem; }
