@@ -1314,6 +1314,8 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
 .guide-world .set-offer strong { font: 700 1.35rem/1.1 "Barlow Condensed", sans-serif; white-space: nowrap; }
 .guide-world .set-offer .shops-meta { flex-basis: 100%; margin: 0; }
 .guide-world .set-preorder-label { border: 1px dotted currentColor; color: var(--muted); display: inline-block; font: 700 .75rem/1 "Barlow Condensed", sans-serif; padding: .2rem .35rem; }
+/* The price abroad has delivery in it; the mark keeps it from reading as the item's price. */
+.guide-world .set-basis { color: var(--muted); font-size: .8125rem; }
 .guide-world .set-none { color: var(--muted); font-size: .875rem; }
 /* The rest of the shops wait behind one summary line, itself a tap target. */
 .guide-world .shops-more { min-inline-size: 0; }

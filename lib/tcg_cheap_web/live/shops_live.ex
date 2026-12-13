@@ -333,12 +333,14 @@ defmodule TcgCheapWeb.ShopsLive do
   attr :offer, :map, required: true
   attr :abroad, :boolean, default: false
 
-  # One set's cheapest booster offer on a basis: its price, whether it is a
-  # pre-order, the shop, and abroad where that shop ships from.
+  # One set's cheapest booster offer on a basis: its price, which abroad has
+  # delivery in it, whether it is a pre-order, the shop, and abroad where that
+  # shop ships from.
   defp set_offer(assigns) do
     ~H"""
     <span class="set-offer">
       <strong>{Format.price(@offer.price)}</strong>
+      <span :if={@abroad} class="set-basis">{ShopsText.set_delivered()}</span>
       <span :if={@offer.preorder?} class="set-preorder-label">
         {ShopsText.preorder_label()}
       </span>

@@ -2036,6 +2036,11 @@ msgstr "A Cardmarket minden nyelvre és állapotra egyetlen árat ad meg, ezért
 msgid "w tym darmowa dostawa"
 msgstr "ingyenes szállítással"
 
+#: lib/tcg_cheap_web/shops_text.ex:99
+#, elixir-autogen
+msgid "z dostawą"
+msgstr "szállítással"
+
 #: lib/tcg_cheap_web/components/offer_components.ex:506
 #: lib/tcg_cheap_web/components/offer_components.ex:538
 #, elixir-autogen
@@ -5279,16 +5284,6 @@ msgstr "Ellenőrizve, nincs egyeztetett ajánlat (%{count})"
 msgid "Sprawdzone, oferty bez towaru (%{count})"
 msgstr "Ellenőrizve, ajánlatok készlet nélkül (%{count})"
 
-#: lib/tcg_cheap_web/shops_text.ex:74
-#, elixir-autogen, elixir-format
-msgid "Z zagranicy (cena z dostawą, sklep, kraj)"
-msgstr "Külföldről (ár szállítással, üzlet, ország)"
-
-#: lib/tcg_cheap_web/shops_text.ex:78
-#, elixir-autogen, elixir-format
-msgid "Z zagranicy (z dostawą)"
-msgstr "Külföldről (szállítással)"
-
 #: lib/tcg_cheap_web/shops_text.ex:108
 #, elixir-autogen, elixir-format
 msgid "Premiera %{date}; jeszcze nie w sklepach."
@@ -5470,7 +5465,7 @@ msgstr "Minden ár"
 msgid "bez gradingu"
 msgstr "grading nélkül"
 
-#: lib/tcg_cheap_web/page_markdown.ex:727
+#: lib/tcg_cheap_web/page_markdown.ex:1145
 #, elixir-autogen, elixir-format
 msgid "brak"
 msgstr "nincs"
@@ -5547,3 +5542,13 @@ msgstr "Ezen a listán minden kártyának van Cardmarket-ára."
 #, elixir-autogen, elixir-format
 msgid "Tabela obejmuje najnowsze sety, których booster nasze sklepy miały lub mają: na stanie, w przedsprzedaży albo w zapisanej historii cen. Set bez boostera w katalogu wypada. Cena to najtańsza oferta boostera: w kraju bez dostawy. Stan z ostatniego sprawdzenia tych sklepów, nie z całego rynku."
 msgstr "A táblázat azokat a legújabb seteket tartalmazza, amelyek boosterje a boltjainkban volt vagy van: raktáron, előrendelésben vagy a tárolt ártörténetben. A katalógusban booster nélküli set kimarad. Az ár a booster legolcsóbb ajánlata: belföldön szállítás nélkül. A készlet e boltok legutóbbi ellenőrzéséből származik, nem az egész piacéból."
+
+#: lib/tcg_cheap_web/shops_text.ex:88
+#, elixir-autogen, elixir-format
+msgid "Z zagranicy"
+msgstr "Külföldről"
+
+#: lib/tcg_cheap_web/shops_text.ex:84
+#, elixir-autogen, elixir-format
+msgid "Z zagranicy (cena, sklep, kraj)"
+msgstr "Külföldről (ár, üzlet, ország)"
