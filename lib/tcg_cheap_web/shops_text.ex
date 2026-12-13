@@ -75,13 +75,17 @@ defmodule TcgCheapWeb.ShopsText do
   def set_release(%{released_on: date}),
     do: Format.sentence(gettext("Premiera %{date}.", date: Format.date(date)))
 
-  @doc "The sets table's second column, beside the country's own column."
+  @doc """
+  The sets table's second column, beside the country's own column. The price
+  there has its delivery in it, which the mark beside it says rather than the
+  heading, since every cell repeats the heading on a phone.
+  """
   @spec set_abroad_column() :: String.t()
-  def set_abroad_column, do: gettext("Z zagranicy (cena z dostawą, sklep, kraj)")
+  def set_abroad_column, do: gettext("Z zagranicy (cena, sklep, kraj)")
 
   @doc "The second column's name on a phone, where the full one repeats above every price."
   @spec set_abroad_short() :: String.t()
-  def set_abroad_short, do: gettext("Z zagranicy (z dostawą)")
+  def set_abroad_short, do: gettext("Z zagranicy")
 
   @doc "A set's cell where no shop at home has its booster today."
   @spec set_domestic_absent() :: String.t()
@@ -99,6 +103,10 @@ defmodule TcgCheapWeb.ShopsText do
       origin -> name <> ", " <> origin
     end
   end
+
+  @doc ~S'A price with delivery in it: "z dostawą", said beside the price itself.'
+  @spec set_delivered() :: String.t()
+  def set_delivered, do: gettext("z dostawą")
 
   @doc "The badge on an offer that is a pre-order rather than stock."
   @spec preorder_label() :: String.t()

@@ -414,8 +414,13 @@ defmodule TcgCheapWeb.PageMarkdown do
   defp set_offer(nil, _abroad), do: nil
 
   defp set_offer(offer, abroad) do
+    price =
+      if abroad,
+        do: Format.price(offer.price) <> " " <> ShopsText.set_delivered(),
+        else: Format.price(offer.price)
+
     parts =
-      [Format.price(offer.price), offer.shop_name] ++
+      [price, offer.shop_name] ++
         if(abroad, do: List.wrap(ShopsText.origin(offer)), else: [])
 
     text = Enum.join(parts, ", ")

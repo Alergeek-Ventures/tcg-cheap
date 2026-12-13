@@ -2088,6 +2088,11 @@ msgstr "Cardmarket pokaže eno ceno za vse jezike in stanja kart, zato je angle�
 msgid "w tym darmowa dostawa"
 msgstr "vključno z brezplačno dostavo"
 
+#: lib/tcg_cheap_web/shops_text.ex:99
+#, elixir-autogen
+msgid "z dostawą"
+msgstr "z dostavo"
+
 #: lib/tcg_cheap_web/components/offer_components.ex:506
 #: lib/tcg_cheap_web/components/offer_components.ex:538
 #, elixir-autogen
@@ -5347,16 +5352,6 @@ msgstr "Preverjeno, ni povezanih ponudb (%{count})"
 msgid "Sprawdzone, oferty bez towaru (%{count})"
 msgstr "Preverjeno, ponudbe brez zaloge (%{count})"
 
-#: lib/tcg_cheap_web/shops_text.ex:74
-#, elixir-autogen, elixir-format
-msgid "Z zagranicy (cena z dostawą, sklep, kraj)"
-msgstr "Iz tujine (cena z dostavo, trgovina, država)"
-
-#: lib/tcg_cheap_web/shops_text.ex:78
-#, elixir-autogen, elixir-format
-msgid "Z zagranicy (z dostawą)"
-msgstr "Iz tujine (z dostavo)"
-
 #: lib/tcg_cheap_web/shops_text.ex:108
 #, elixir-autogen, elixir-format
 msgid "Premiera %{date}; jeszcze nie w sklepach."
@@ -5540,7 +5535,7 @@ msgstr "Vse cene"
 msgid "bez gradingu"
 msgstr "brez ocene"
 
-#: lib/tcg_cheap_web/page_markdown.ex:727
+#: lib/tcg_cheap_web/page_markdown.ex:1145
 #, elixir-autogen, elixir-format
 msgid "brak"
 msgstr "ni"
@@ -5617,3 +5612,13 @@ msgstr "Vse karte na tem seznamu imajo ceno Cardmarket."
 #, elixir-autogen, elixir-format
 msgid "Tabela obejmuje najnowsze sety, których booster nasze sklepy miały lub mają: na stanie, w przedsprzedaży albo w zapisanej historii cen. Set bez boostera w katalogu wypada. Cena to najtańsza oferta boostera: w kraju bez dostawy. Stan z ostatniego sprawdzenia tych sklepów, nie z całego rynku."
 msgstr "Tabela zajema najnovejše sete, katerih booster so naše trgovine imele ali ga imajo: na zalogi, v prednaročilu ali v shranjeni zgodovini cen. Set brez boosterja v katalogu izpade. Cena je najcenejša ponudba boosterja: doma brez dostave. Zaloga je iz zadnjega preverjanja teh trgovin, ne s celotnega trga."
+
+#: lib/tcg_cheap_web/shops_text.ex:88
+#, elixir-autogen, elixir-format
+msgid "Z zagranicy"
+msgstr "Iz tujine"
+
+#: lib/tcg_cheap_web/shops_text.ex:84
+#, elixir-autogen, elixir-format
+msgid "Z zagranicy (cena, sklep, kraj)"
+msgstr "Iz tujine (cena, trgovina, država)"

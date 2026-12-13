@@ -2044,6 +2044,11 @@ msgstr "Cardmarket geeft één prijs voor alle talen en staten, dus een Engelse 
 msgid "w tym darmowa dostawa"
 msgstr "incl. gratis verzending"
 
+#: lib/tcg_cheap_web/shops_text.ex:99
+#, elixir-autogen
+msgid "z dostawą"
+msgstr "met verzending"
+
 #: lib/tcg_cheap_web/components/offer_components.ex:506
 #: lib/tcg_cheap_web/components/offer_components.ex:538
 #, elixir-autogen
@@ -5287,16 +5292,6 @@ msgstr "Gecontroleerd, geen gematchte aanbiedingen (%{count})"
 msgid "Sprawdzone, oferty bez towaru (%{count})"
 msgstr "Gecontroleerd, aanbiedingen maar geen voorraad (%{count})"
 
-#: lib/tcg_cheap_web/shops_text.ex:74
-#, elixir-autogen, elixir-format
-msgid "Z zagranicy (cena z dostawą, sklep, kraj)"
-msgstr "Uit het buitenland (prijs met verzending, winkel, land)"
-
-#: lib/tcg_cheap_web/shops_text.ex:78
-#, elixir-autogen, elixir-format
-msgid "Z zagranicy (z dostawą)"
-msgstr "Uit het buitenland (met verzending)"
-
 #: lib/tcg_cheap_web/shops_text.ex:108
 #, elixir-autogen, elixir-format
 msgid "Premiera %{date}; jeszcze nie w sklepach."
@@ -5478,7 +5473,7 @@ msgstr "Alle prijzen"
 msgid "bez gradingu"
 msgstr "zonder grading"
 
-#: lib/tcg_cheap_web/page_markdown.ex:727
+#: lib/tcg_cheap_web/page_markdown.ex:1145
 #, elixir-autogen, elixir-format
 msgid "brak"
 msgstr "geen"
@@ -5555,3 +5550,13 @@ msgstr "Elke kaart op deze lijst heeft een Cardmarket-prijs."
 #, elixir-autogen, elixir-format
 msgid "Tabela obejmuje najnowsze sety, których booster nasze sklepy miały lub mają: na stanie, w przedsprzedaży albo w zapisanej historii cen. Set bez boostera w katalogu wypada. Cena to najtańsza oferta boostera: w kraju bez dostawy. Stan z ostatniego sprawdzenia tych sklepów, nie z całego rynku."
 msgstr "De tabel toont de nieuwste sets waarvan onze winkels de booster hadden of hebben: op voorraad, in voorverkoop of in de opgeslagen prijshistorie. Een set zonder booster in de catalogus valt weg. De prijs is het goedkoopste booster-aanbod: in het land zonder levering. De voorraad komt uit de laatste controle van die winkels, niet van de hele markt."
+
+#: lib/tcg_cheap_web/shops_text.ex:88
+#, elixir-autogen, elixir-format
+msgid "Z zagranicy"
+msgstr "Uit het buitenland"
+
+#: lib/tcg_cheap_web/shops_text.ex:84
+#, elixir-autogen, elixir-format
+msgid "Z zagranicy (cena, sklep, kraj)"
+msgstr "Uit het buitenland (prijs, winkel, land)"
