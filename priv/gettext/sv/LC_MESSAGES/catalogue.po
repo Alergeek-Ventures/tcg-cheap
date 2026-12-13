@@ -2010,3 +2010,31 @@ msgstr "Booster Box från Journey Together"
 #. contents item
 msgid "Booster Box z dodatku Lost Origin"
 msgstr "Booster Box från Lost Origin"
+
+#. contents item
+msgid "losowa karta z dodatku McDonald's Collection 2021"
+msgstr "slumpat kort från McDonald's Collection 2021"
+
+#. contents item
+msgid "losowa karta holo z dodatku McDonald's Collection 2021"
+msgstr "slumpat holokort från McDonald's Collection 2021"
+
+#. contents item
+msgid "Booster Box z dodatku Mega Evolution"
+msgstr "Booster Box från Mega Evolution"
+
+#. promo card
+msgid "Mewtwo V-UNION (4 łączące się karty)"
+msgstr "Mewtwo V-UNION (4 sammanhängande kort)"
+
+#. contents item
+msgid "album na karty z Mewtwem (4 kieszenie, 128 kart)"
+msgstr "samlarpärm med Mewtwo (4 fickor, 128 kort)"
+
+#. contents item
+msgid "losowa karta z dodatku Night Unison"
+msgstr "slumpat kort från Night Unison"
+
+#. contents item
+msgid "Elite Trainer Box z dodatku Phantasmal Flames"
+msgstr "Elite Trainer Box från Phantasmal Flames"

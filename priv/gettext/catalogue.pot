@@ -2007,3 +2007,31 @@ msgstr ""
 #. contents item
 msgid "Booster Box z dodatku Lost Origin"
 msgstr ""
+
+#. contents item
+msgid "losowa karta z dodatku McDonald's Collection 2021"
+msgstr ""
+
+#. contents item
+msgid "losowa karta holo z dodatku McDonald's Collection 2021"
+msgstr ""
+
+#. contents item
+msgid "Booster Box z dodatku Mega Evolution"
+msgstr ""
+
+#. promo card
+msgid "Mewtwo V-UNION (4 łączące się karty)"
+msgstr ""
+
+#. contents item
+msgid "album na karty z Mewtwem (4 kieszenie, 128 kart)"
+msgstr ""
+
+#. contents item
+msgid "losowa karta z dodatku Night Unison"
+msgstr ""
+
+#. contents item
+msgid "Elite Trainer Box z dodatku Phantasmal Flames"
+msgstr ""
