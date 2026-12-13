@@ -45,7 +45,9 @@ defmodule TcgCheap.Sealed.Shops.Hungary do
       listing_paths: ["/pokemon-tcg/"],
       currency: "HUF",
       country: "HU",
-      max_pages: 5,
+      # Six pages in December 2026; the same headroom as the country's other
+      # Shoptet listing.
+      max_pages: 20,
       # Foxpost rate in the product's schema.org shippingDetails.
       shipping_from: Decimal.new("1200"),
       free_shipping_from: nil,
