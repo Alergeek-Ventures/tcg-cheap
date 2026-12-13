@@ -30,11 +30,15 @@ const pageType = path => {
   const region = root.dataset.region
   const page = region ? path.replace(new RegExp(`^/${region}(?=/|$)`), "") : path
   const [first, second, third] = page.split("/").filter(Boolean)
+  // The root layout is not patched by a live navigation, so the page's own
+  // slug comes from the article's <main>, which is swapped with the page.
+  const current = document.querySelector("[data-article-slug]")?.dataset.articleSlug
+  const articleSlugs = current ? [current] : slugs.article_slugs
   if (!first) return "home"
   if (first === slugs.cards && !second) return "cards"
   if (first === slugs.products && !second) return "products"
   if (slugs.booster_prices && first === slugs.booster_prices && !second) return "booster_prices"
-  if (Array.isArray(slugs.article_slugs) && slugs.article_slugs.includes(first) && !second) return "article"
+  if (Array.isArray(articleSlugs) && articleSlugs.includes(first) && !second) return "article"
   if (first === slugs.products && second) return "product"
   if (first === slugs.expansions && third === slugs.cards) return "card"
   if (first === slugs.expansions && second) return "set"

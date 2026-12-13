@@ -128,12 +128,14 @@ defmodule TcgCheapWeb.CrawlController do
   defp region_locations(region, expansions, products, cards, today) do
     at = &Paths.url(Paths.page_path(region, &1))
 
-    # Every topic the region has a page on: the three Poland already had (they
-    # read today's prices, so they change every day), and its own articles,
-    # which date themselves: today for a page that prices today, the day its
-    # facts were checked for one that does not.
+    # Every topic the region lists: the three Poland already had (they read
+    # today's prices, so they change every day), and its own articles, which
+    # date themselves: today for a page that prices today, the day its facts
+    # were checked for one that does not. A region that keeps its articles out
+    # of its menus keeps them out of the sitemap too, so the map lists exactly
+    # the pages it lists in its home page and footer.
     guides =
-      for topic <- Article.topics(),
+      for topic <- Article.listed_topics(region),
           path = Paths.page_path(region, topic),
           do: {Paths.url(path), guide_lastmod(region, topic, today)}
 

@@ -40,11 +40,16 @@ defmodule TcgCheap.Country do
       visitors the region hint points to this region rather than to Poland's;
     * `whole_prices_from` (optional) – the amount from which prices are
       written in whole units though smaller ones keep their `decimals`
-      (Sweden: "999 kr" and "8 kr", but a cheap card's "3,50 kr").
+      (Sweden: "999 kr" and "8 kr", but a cheap card's "3,50 kr");
+    * `articles_listed` (optional, `true` by default) – `false` while its
+      articles stay out of its home page and footer, as
+      `TcgCheapWeb.Region` reads it; their pages still answer at their
+      slugs.
   """
   @type region :: %{
           optional(:visitors_from) => [String.t()],
           optional(:whole_prices_from) => Decimal.t(),
+          optional(:articles_listed) => boolean(),
           code: String.t(),
           currency: String.t(),
           currency_symbol: String.t(),
