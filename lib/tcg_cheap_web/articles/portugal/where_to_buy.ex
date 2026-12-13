@@ -1,29 +1,35 @@
 defmodule TcgCheapWeb.Articles.Portugal.WhereToBuy do
   @moduledoc """
-  Portugal's "Onde comprar cartas Pokémon em Portugal": the shops at home and
-  the shops abroad that deliver there, how many of them have stock today,
-  each with the delivery it publishes, plus the hand-checked facts a buyer
-  needs before paying — what the chains list, what language the Portuguese
-  print is, how a fake shop looks and what a parcel from outside the EU costs.
+  Portugal's "Onde comprar cartas Pokémon em Portugal": the shops the guide
+  reads for the Portuguese market, which of them have Pokémon products in
+  stock today, what they charge for delivery, and where single cards come
+  from.
 
-  The shops, their stock counts, their delivery and the free-delivery
-  thresholds come from `TcgCheap.Sealed.ShopDirectory.directory/1` for the
-  region's market at request time; which side of the border a shop is on is
-  that directory's own split by `TcgCheap.Sealed.Shops.domestic?/2`. Delivery
-  terms are recorded by hand from what each shop publishes, so they can lag the
-  shop's page; only prices and stock are read daily.
-  Everything else was read from the linked page on `@facts_checked_on` and is
-  worded as that day's observation, not as a live figure.
+  Every row is today's, from the guide's own reads for the region's market, in
+  `TcgCheapWeb.Article.Rows.where_to_buy/2`: the products a reader came to buy,
+  the shops at home with their delivery, and the shops abroad that deliver to
+  Portugal. Nothing comes from a shop's marketing page or a price list. A shop
+  that publishes a free-delivery threshold and no rate says the rate is
+  unknown, rather than leaving the column blank (PRODUCT.md).
+
+  One hand-checked section follows the layout: what a parcel from outside the
+  EU costs, with the acts and the postal operator's page it comes from. It is
+  printed only while a shop that ships from outside the EU is listed, and it
+  is dated separately from the day's prices.
   """
 
   use TcgCheapWeb.Article
 
-  alias TcgCheap.Countries
   alias TcgCheap.Sealed.ShopDirectory
-  alias TcgCheapWeb.{ArticleText, Format}
+  alias TcgCheapWeb.Article.{Layouts, Rows}
+  alias TcgCheapWeb.Format
 
+  # The customs amounts were checked here; they do not change with today's
+  # prices, so the page dates them separately.
   @facts_checked_on ~D[2026-12-11]
-  @pcc_posted_on ~D[2026-11-08]
+
+  # A shop sending from outside these countries makes a parcel cross customs.
+  @eu_countries ~w(AT BE BG CY CZ DE DK EE ES FI FR GR HR HU IE IT LT LU LV MT NL PL PT RO SE SI SK)
 
   @impl true
   def topic, do: :where_to_buy
@@ -48,309 +54,146 @@ defmodule TcgCheapWeb.Articles.Portugal.WhereToBuy do
 
   @impl true
   def data(region, _now) do
+    rows = Rows.where_to_buy(region)
     directory = ShopDirectory.directory(region.market)
-    shops = directory.shops |> Enum.map(&home_row/1) |> by_delivery()
-    abroad = directory.abroad |> Enum.map(&abroad_row/1) |> by_delivery()
 
     %{
-      today: directory.on,
+      today: rows.today,
+      rows: rows,
       facts_checked_on: @facts_checked_on,
-      shops: shops,
-      abroad: abroad,
-      in_stock: Enum.filter(shops, &(&1.sealed_in_stock + &1.singles_in_stock > 0)),
-      singles_shops: Enum.filter(shops, &(&1.singles_in_stock > 0)),
-      abroad_with_stock: Enum.filter(abroad, &(&1.sealed_in_stock + &1.singles_in_stock > 0)),
-      abroad_singles: Enum.count(abroad, &(&1.singles_in_stock > 0)),
-      uk_shop: Enum.find(abroad, &(&1.country == "GB"))
+      non_eu_shop?: Enum.any?(directory.abroad, &(&1.country not in @eu_countries))
     }
   end
-
-  defp home_row(shop) do
-    %{
-      name: shop.name,
-      url: shop.url,
-      country: nil,
-      origin: nil,
-      shipping: shop.shipping_from,
-      free: shop.free_shipping_from,
-      city: shop.pickup_city,
-      sealed_in_stock: shop.sealed.in_stock,
-      singles_in_stock: shop.singles.in_stock
-    }
-  end
-
-  defp abroad_row(shop) do
-    delivery = shop.delivery
-
-    %{
-      name: shop.name,
-      url: shop.url,
-      country: shop.country,
-      origin: origin(shop.country),
-      shipping: delivery && delivery.shipping_from,
-      free: delivery && delivery.free_shipping_from,
-      city: nil,
-      sealed_in_stock: shop.sealed.in_stock,
-      singles_in_stock: shop.singles.in_stock
-    }
-  end
-
-  # The phrase the product page prints for where a shop ships from, e.g. "envio
-  # da Suécia"; nil when the country has no module.
-  defp origin(country) when is_binary(country) do
-    case Countries.fetch(country) do
-      {:ok, module} -> module.shipped_from()
-      :error -> nil
-    end
-  end
-
-  defp origin(_no_country), do: nil
-
-  # The cheapest delivery first; shops whose delivery we do not know last.
-  defp by_delivery(rows) do
-    Enum.sort_by(rows, fn row ->
-      {is_nil(row.shipping), amount(row.shipping), row.name}
-    end)
-  end
-
-  defp amount(nil), do: 0.0
-  defp amount(%Decimal{} = value), do: Decimal.to_float(value)
 
   @impl true
-  def blocks(%{shops: []}) do
-    [
-      {:lead, "Hoje não há lojas para mostrar para Portugal. A lista volta quando houver."}
-    ]
-  end
-
   def blocks(data) do
-    [
-      {:lead, lead(data)},
-      {:h2, "As lojas portuguesas"},
-      {:p,
-       "As lojas estão pela ordem do envio mais barato; as que não publicam um valor ficam " <>
-         "no fim. «Portes» é o valor mais baixo que a loja publica e «Grátis» é o valor a " <>
-         "partir do qual o envio não se paga; um traço quer dizer que não temos esse valor. " <>
-         "As lojas sem stock ficam na lista, com os portes " <>
-         "que publicam, para quando voltarem a ter."},
-      shops_table(data.shops),
-      cities_block(data.shops),
-      {:h2, "As lojas de fora"},
-      {:p,
-       "O valor é o envio de um produto embalado que cada loja cobra para Portugal; a " <>
-         "coluna diz a loja e o país de onde envia."},
-      abroad_table(data.abroad),
-      {:h2, "Supermercados e grandes superfícies"},
-      chains_block(),
-      {:h2, "A língua das cartas"},
-      {:p,
-       "Em 2024, a Pokémon anunciou que nos Campeonatos Regionais, Especiais, " <>
-         "Internacionais e Mundiais se podem usar cartas em inglês e na língua do país do " <>
-         "jogador; confirma as regras em vigor com o organizador. Segundo o guia de " <>
-         "línguas da TCYM, uma loja britânica, as cartas em português vêm do Brasil."},
-      {:h2, "Lojas falsas"},
-      {:p,
-       "A #{Format.date(@pcc_posted_on)}, o PCC-Grading publicou uma lista com 104 sites " <>
-         "denunciados como fraudulentos pela comunidade (PokeGourou/Pokescam, atualizada a " <>
-         "21 de setembro de 2026); a maioria dos sites visa compradores francófonos. Segundo " <>
-         "a mesma página, as lojas falsas anunciam preços 40 a 70 % abaixo do mercado e " <>
-         "pré-vendas de expansões que ainda não saíram, sem nenhuma empresa identificável " <>
-         "por trás do site."},
-      customs_blocks(data.uk_shop),
-      facts_note(data),
-      {:h2, "Fontes"},
-      {:sources, sources()}
-    ]
-    |> List.flatten()
-    |> Enum.reject(&(&1 in [nil, false]))
+    Layouts.where_to_buy(data.rows, text(data.rows)) ++ customs_section(data)
   end
 
-  # The answer is where: how many Portuguese shops we read, how many have
-  # stock, and then the delivery of the shops that have something to sell.
-  defp lead(data) do
-    [
-      "Hoje, " <> stock_sentence(data),
-      cards_sentence(data),
-      delivery_sentence(data)
-    ]
-    |> Enum.reject(&is_nil/1)
-    |> Enum.join(" ")
+  # The page's words: the layout writes the counts, the prices, the shop names
+  # and the links into them; the counted nouns are chosen by their number, so
+  # one shop reads "1 de 1 loja portuguesa" and one shop abroad "também envia
+  # para Portugal 1 loja estrangeira".
+  defp text(rows) do
+    %{
+      lead:
+        "Hoje há produtos em stock em %{stocked} de %{domestic} " <>
+          domestic_shops(rows.domestic) <>
+          "; a oferta mais barata #{price_place(rows.cheapest && rows.cheapest.basis)} " <>
+          "é %{product}, por %{price} (%{basis}).",
+      lead_none: lead_none(rows.domestic),
+      stocked: "Lojas com stock",
+      stocked_value: "%{stocked} de %{domestic}",
+      stocked_caption: domestic_shops(rows.domestic),
+      largest: "com mais produtos em stock: %{names}",
+      names_separator: ", ",
+      cheapest_label: cheapest_label(rows.cheapest),
+      delivery_label: "Portes desde",
+      delivery_caption: "nas lojas portuguesas com stock",
+      free_label: "Grátis desde",
+      free_caption: "o limite mais baixo das lojas portuguesas com stock",
+      shops_heading: "Lojas portuguesas com stock",
+      shops_empty_heading: "Lojas portuguesas",
+      shops_empty: "Hoje nenhuma loja portuguesa que acompanhamos tem produtos em stock.",
+      shops_basis:
+        "%{shops} por número de produtos em stock; o valor é o porte mais baixo que " <>
+          "a loja indica.",
+      singles_heading: "Cartas individuais",
+      singles_none:
+        "Nenhuma loja portuguesa tem cartas individuais em stock; numa carta que uma " <>
+          "loja estrangeira venda, a página da carta mostra o preço dessa loja e o envio.",
+      singles_one:
+        "As cartas individuais estão em stock numa só loja portuguesa, %{name}; " <>
+          "o preço vê-se na página da carta.",
+      singles_many:
+        "As cartas individuais estão em stock em %{names}, lojas portuguesas que " <>
+          "seguimos; o preço vê-se na página da carta.",
+      abroad_heading: "Lojas estrangeiras",
+      abroad_none: abroad_none(rows.abroad_total),
+      abroad_basis: abroad_basis(rows.abroad),
+      abroad_unpriced: abroad_unpriced(rows.unpriced_abroad),
+      abroad_note: "envia para Portugal",
+      basis_domestic: "sem portes",
+      basis_abroad: "com envio para Portugal",
+      in_stock: "produtos em stock: %{count}",
+      free_from: " · grátis desde %{price}",
+      delivery_from: "desde %{price}",
+      shops_more: "Ver as outras lojas (%{count})",
+      delivery_unknown: "não sabemos o preço do envio"
+    }
   end
 
-  defp stock_sentence(%{shops: [_only], in_stock: []}) do
-    "a única loja portuguesa da nossa lista não tem produtos em stock."
+  # The page prints the lowest Portuguese offer whenever a Portuguese shop has
+  # one; an offer abroad is the lowest with delivery to Portugal.
+  defp price_place(:abroad), do: "com envio para Portugal"
+  defp price_place(_domestic), do: "nas lojas portuguesas"
+
+  defp cheapest_label(%{basis: :abroad}), do: "Booster mais barato com envio"
+  defp cheapest_label(_offer), do: "Booster mais barato nas lojas portuguesas"
+
+  # A counted noun takes the form its number governs: one shop is a singular,
+  # two or more the plural, and the verb and the possessive follow the count.
+  defp domestic_shops(1), do: "loja portuguesa"
+  defp domestic_shops(_count), do: "lojas portuguesas"
+
+  defp abroad_shops(1), do: "loja estrangeira"
+  defp abroad_shops(_count), do: "lojas estrangeiras"
+
+  defp abroad_verb(1), do: "envia"
+  defp abroad_verb(_count), do: "enviam"
+
+  defp abroad_possessive(1), do: "dela"
+  defp abroad_possessive(_count), do: "delas"
+
+  # "nenhuma das 1 lojas portuguesas" reads wrong, so the sentence names no
+  # count until there are shops to count in the plural.
+  defp lead_none(domestic) when domestic < 2,
+    do:
+      "Hoje nenhuma loja portuguesa que acompanhamos tem boosters em inglês em " <>
+        "stock. Os preços voltam quando as lojas tiverem stock."
+
+  defp lead_none(_domestic),
+    do:
+      "Hoje nenhuma das %{shops} lojas portuguesas que acompanhamos tem boosters em " <>
+        "inglês em stock. Os preços voltam quando as lojas tiverem stock."
+
+  defp abroad_basis(count) do
+    "Também " <>
+      abroad_verb(count) <>
+      " para Portugal %{count} " <>
+      abroad_shops(count) <> " com o preço do envio; abaixo as que têm o envio mais barato."
   end
 
-  defp stock_sentence(%{shops: [_only], in_stock: [one]}) do
-    "a única loja portuguesa da nossa lista tem produtos em stock: " <> one.name <> "."
+  defp abroad_none(count) do
+    "Também " <>
+      abroad_verb(count) <>
+      " para Portugal %{count} " <>
+      abroad_shops(count) <>
+      "; não sabemos o preço do envio " <>
+      abroad_possessive(count) <>
+      ", ou não o conseguimos converter em euros, por isso não contamos com os preços " <>
+      abroad_possessive(count) <> "."
   end
 
-  defp stock_sentence(%{shops: shops, in_stock: []}) do
-    "nenhuma das #{Format.shops(length(shops))} portuguesas da nossa lista tem produtos em stock."
-  end
+  defp abroad_unpriced(1),
+    do: "Noutra loja não sabemos o preço do envio, ou não o conseguimos converter em euros."
 
-  defp stock_sentence(%{shops: shops, in_stock: [one]}) do
-    "uma das #{Format.shops(length(shops))} portuguesas da nossa lista tem produtos em stock: " <>
-      one.name <> "."
-  end
+  defp abroad_unpriced(_count),
+    do:
+      "Noutras %{count} lojas não sabemos o preço do envio, ou não o conseguimos converter em euros."
 
-  defp stock_sentence(%{shops: shops, in_stock: many}) do
-    "das #{Format.shops(length(shops))} portuguesas da nossa lista, " <>
-      Format.shops(length(many)) <> " têm produtos em stock: #{names(many)}."
-  end
+  # A parcel from outside the EU pays the duty and the handling fee; with no
+  # such shop in the list there is nothing here to explain.
+  defp customs_section(%{non_eu_shop?: false}), do: []
 
-  defp cards_sentence(%{singles_shops: [], abroad_singles: 0}) do
-    "Não há cartas individuais em stock para Portugal."
-  end
-
-  defp cards_sentence(%{singles_shops: [], abroad_singles: count}) do
-    "Nenhuma loja portuguesa da nossa lista tem cartas individuais em stock: as que há vêm de " <>
-      Format.shops(count) <> " de fora."
-  end
-
-  defp cards_sentence(%{singles_shops: shops, abroad_singles: 0}) do
-    "Com cartas individuais em stock: #{names(shops)}."
-  end
-
-  defp cards_sentence(%{singles_shops: shops, abroad_singles: count}) do
-    "Com cartas individuais em stock: #{names(shops)}; as de fora vêm de " <>
-      Format.shops(count) <> "."
-  end
-
-  # One definition per figure: a home shop's "from" rate, and a boxed
-  # product's rate from a shop abroad. Both read only shops with stock, and
-  # with nothing in stock there is no figure to give.
-  defp delivery_sentence(%{in_stock: [], abroad_with_stock: []}), do: nil
-
-  defp delivery_sentence(data) do
-    case {cheapest(data.in_stock), cheapest(data.abroad_with_stock)} do
-      {nil, nil} ->
-        "Nenhuma loja com stock publica um valor de portes."
-
-      {nil, abroad} ->
-        "Um produto embalado paga #{abroad} de envio numa loja de fora." <>
-          free_sentence(data)
-
-      {home, nil} ->
-        "Os portes que registámos começam em #{home} nas lojas portuguesas com stock." <>
-          free_sentence(data)
-
-      {home, abroad} ->
-        "Os portes que registámos começam em #{home} nas lojas portuguesas com stock, e um produto " <>
-          "embalado " <>
-          "paga #{abroad} de envio numa loja de fora." <> free_sentence(data)
-    end
-  end
-
-  defp free_sentence(data) do
-    case cheapest_free(data.in_stock) do
-      nil -> ""
-      {price, shop} -> " Os portes são grátis a partir de #{price} em #{shop}."
-    end
-  end
-
-  # At most three names, then a count: the table has the rest.
-  defp names(rows) do
-    case Enum.split(rows, 3) do
-      {first, []} ->
-        first |> Enum.map(& &1.name) |> join_and()
-
-      {first, rest} ->
-        Enum.map_join(first, ", ", & &1.name) <> " e mais " <> Format.shops(length(rest))
-    end
-  end
-
-  # The lowest published delivery with the shop that publishes it.
-  defp cheapest(rows) do
-    case rows
-         |> Enum.map(& &1.shipping)
-         |> Enum.reject(&is_nil/1)
-         |> Enum.min(Decimal, fn -> nil end) do
-      nil -> nil
-      price -> Format.shop_price(price)
-    end
-  end
-
-  defp cheapest_free(rows) do
-    rows
-    |> Enum.filter(& &1.free)
-    |> Enum.min_by(& &1.free, Decimal, fn -> nil end)
-    |> case do
-      nil -> nil
-      shop -> {Format.shop_price(shop.free), shop.name}
-    end
-  end
-
-  defp shops_table(rows) do
-    {:table, ["Loja", "Portes", "Grátis"],
-     Enum.map(rows, fn row ->
-       [ArticleText.link(row.name, row.url), money(row.shipping), money(row.free)]
-     end)}
-  end
-
-  defp abroad_table([]), do: nil
-
-  defp abroad_table(rows) do
-    {:table, ["Loja", "Envio", "Grátis"],
-     Enum.map(rows, fn row ->
-       [shop_cell(row), money(row.shipping), money(row.free)]
-     end)}
-  end
-
-  defp shop_cell(%{origin: nil} = row),
-    do: ArticleText.link(row.name, row.url) <> " (estrangeira)"
-
-  defp shop_cell(row),
-    do: ArticleText.link(row.name, row.url) <> ", " <> row.origin
-
-  defp money(%Decimal{} = value), do: Format.shop_price(value)
-  defp money(_unknown), do: "—"
-
-  # Shops that publish a pickup city: four in the Portuguese list today.
-  defp cities_block(rows) do
-    cities = for row <- rows, row.city, do: "#{row.name} (#{row.city})"
-
-    case cities do
-      [] ->
-        nil
-
-      _some ->
-        {:p,
-         "Há #{Format.shops(length(cities))} com cidade de recolha: " <>
-           join_and(cities) <> "."}
-    end
-  end
-
-  defp join_and([only]), do: only
-
-  defp join_and(items) do
-    {last, rest} = List.pop_at(items, -1)
-    Enum.join(rest, ", ") <> " e " <> last
-  end
-
-  # What the chains list, as one dated observation; neither is a shop we read,
-  # so their prices never enter the comparison.
-  defp chains_block do
-    {:p,
-     "A #{Format.date(@facts_checked_on)}, a pesquisa «pokemon» da Auchan tinha à venda " <>
-       "um booster de Delta Reign a 5,99 €, em promoção, e a do Continente mostrava a " <>
-       "Elite Trainer Box de Delta Reign a 69,99 €, a de 30 Anos a 79,99 € e o Sleeved " <>
-       "Booster de Delta Reign a 5,99 € — os três do Continente estavam «Indisponível». " <>
-       "Não são lojas que lemos: estes preços são a observação daquele dia."}
-  end
-
-  # Only a non-EU shop in the list makes a parcel cross customs; without one
-  # there is nothing here to explain.
-  defp customs_blocks(nil), do: []
-
-  defp customs_blocks(%{name: name}) do
+  defp customs_section(data) do
     [
       {:h2, "Comprar fora da União Europeia"},
-      {:p,
-       "A #{name} envia do Reino Unido, que deixou a União Europeia a 31 de janeiro de " <>
-         "2020. Uma encomenda de fora da União Europeia pode custar mais do que o preço da " <>
-         "loja."},
-      {:list, customs_items()}
+      {:p, "Uma encomenda de fora da União Europeia pode custar mais do que o preço da loja:"},
+      {:list, customs_items()},
+      {:note, "Regras verificadas a " <> Format.date(data.facts_checked_on) <> "."},
+      {:h2, "Fontes"},
+      {:sources, sources()}
     ]
   end
 
@@ -364,37 +207,17 @@ defmodule TcgCheapWeb.Articles.Portugal.WhereToBuy do
       "Acima de 150 €, os direitos são calculados à taxa normal, e o IVA junta-se em " <>
         "qualquer caso.",
       "Pelo correio, os CTT cobram pelo desalfandegamento 7 € mais IVA até 150 € e 14 € " <>
-        "de 150 € a 1 000 €. Numa compra até 150 € com o IVA já pago, dizem os CTT que " <>
+        "de 150 € a 1 000 €; numa compra até 150 € com o IVA já pago, dizem os CTT que " <>
         "«a importação está isenta de custos com o serviço de desalfandegamento CTT»."
     ]
   end
 
-  defp facts_note(%{facts_checked_on: on}) do
-    {:note,
-     "As observações sobre supermercados, lojas falsas, línguas e alfândega foram " <>
-       "verificadas a #{Format.date(on)}. Os preços e o stock das lojas são lidos a cada " <>
-       "dia; os portes e o valor a partir do qual são grátis são os que cada loja publica, " <>
-       "registados por nós à mão, e podem estar desatualizados em relação à página da loja."}
-  end
-
   defp sources do
     [
-      {"Auchan — pesquisa «pokemon», #{Format.date(@facts_checked_on)}",
-       "https://www.auchan.pt/pt/pesquisa?q=pokemon"},
-      {"Continente — pesquisa «pokemon», #{Format.date(@facts_checked_on)}",
-       "https://www.continente.pt/pesquisa?q=pokemon"},
-      {"TCYM — guia das línguas das cartas Pokémon",
-       "https://www.tcym.co.uk/blogs/news/pokemon-languages"},
-      {"Pokémon — regras atualizadas para o 4.º trimestre de 2024",
-       "https://www.pokemon.com/us/news/play-pokemon-rules-regulations-updated-for-q4-2024"},
-      {"PCC-Grading — 104 sites de burla, #{Format.date(@pcc_posted_on)}",
-       "https://pcc-grading.com/pt/blog/lista-sites-burla-pokemon-lojas-falsas/"},
       {"Regulamento (UE) 2026/382 — direito de 3 € por unidade",
        "https://eur-lex.europa.eu/legal-content/PT/TXT/?uri=CELEX:32026R0382"},
       {"Regulamento Delegado (UE) 2026/2152 — taxa de 2 € por artigo",
        "https://eur-lex.europa.eu/legal-content/PT/TXT/?uri=CELEX:32026R2152"},
-      {"Comissão Europeia — relações com o Reino Unido",
-       "https://commission.europa.eu/strategy-and-policy/relations-non-eu-countries/relations-united-kingdom_en"},
       {"CTT — taxas e serviços de desalfandegamento",
        "https://www.ctt.pt/ajuda/particulares/importacoes-e-desalfandegamento/taxas-e-servicos-cobrados/servicos-cobrados"}
     ]
