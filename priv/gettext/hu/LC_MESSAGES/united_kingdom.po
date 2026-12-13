@@ -26,7 +26,7 @@ msgstr "az Egyesült Királyságból, szállítással együtt"
 msgid "%{card} – cena karty Pokémon w Wielkiej Brytanii"
 msgstr "%{card}: Pokémon-kártya ára az Egyesült Királyságban"
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:167
+#: lib/tcg_cheap/countries/united_kingdom.ex:177
 #, elixir-autogen, elixir-format
 msgid "%{expansion}: porównaj ceny boosterów, ETB, boxów i kolekcji w sklepach wysyłających do Wielkiej Brytanii."
 msgstr "%{expansion}: hasonlítsd össze a boosterek, ETB-k, boxok és gyűjtemények árait az Egyesült Királyságba szállító boltokban."
@@ -36,7 +36,7 @@ msgstr "%{expansion}: hasonlítsd össze a boosterek, ETB-k, boxok és gyűjtem�
 msgid "%{name} %{number}: od %{price} w sklepach wysyłających do Wielkiej Brytanii."
 msgstr "%{name} %{number}: %{price}-tól az Egyesült Királyságba szállító boltokban."
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:185
+#: lib/tcg_cheap/countries/united_kingdom.ex:195
 #, elixir-autogen, elixir-format
 msgid "%{name}: teraz żaden sklep wysyłający do Wielkiej Brytanii nie ma tego produktu na stanie."
 msgstr "%{name}: most az Egyesült Királyságba szállító boltok egyikében sincs raktáron."
@@ -51,7 +51,7 @@ msgstr "Angol Pokémon TCG kártyák az Egyesült Királyságba szállító bolt
 msgid "Angielskie karty Pokémon TCG w sklepach wysyłających do Wielkiej Brytanii: %{cards} na stanie."
 msgstr "Angol Pokémon TCG kártyák az Egyesült Királyságba szállító boltokban: %{cards} raktáron."
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:176
+#: lib/tcg_cheap/countries/united_kingdom.ex:186
 #, elixir-autogen, elixir-format
 msgid "Boostera %{expansion} żaden sklep wysyłający do Wielkiej Brytanii nie ma teraz na stanie."
 msgstr "%{expansion} boostert most az Egyesült Királyságba szállító boltok egyike sem tart raktáron."
@@ -71,7 +71,7 @@ msgstr "Brit boltokban nincs"
 msgid "Brak w sklepach wysyłających do Wielkiej Brytanii"
 msgstr "Nincs az Egyesült Királyságba szállító boltokban"
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:205
+#: lib/tcg_cheap/countries/united_kingdom.ex:217
 #, elixir-autogen, elixir-format
 msgid "Cena sklepu z zagranicy to ta, którą sklep podaje kupującym z Wielkiej Brytanii. Ceny w innej walucie niż funt przeliczamy po dziennych kursach NBP. Paczka spoza Wielkiej Brytanii może dojść z cłem, VAT-em i opłatą przewoźnika. Strona sklepu może być w innym języku."
 msgstr "A külföldi bolt ára az, amelyet a bolt a brit vásárlóknak ad meg. A nem fontban megadott árakat a napi NBP-árfolyamokon számoljuk át. A külföldről érkező csomag vámmal, áfával és a szállító díjával érkezhet. A bolt oldala lehet más nyelvű is."
@@ -86,7 +86,7 @@ msgstr "Pokémon TCG árak az Egyesült Királyságba szállító boltokból, na
 msgid "Ceny kart Pokémon TCG w Wielkiej Brytanii"
 msgstr "Pokémon TCG kártyaárak az Egyesült Királyságban"
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:219
+#: lib/tcg_cheap/countries/united_kingdom.ex:233
 #, elixir-autogen, elixir-format
 msgid "Dobra cena to najwyżej 95% typowej, normalna najwyżej 110%, powyżej jest drogo. Dobra cena musi też być najwyżej 95% zwykłej ceny produktu z ostatnich %{window} dni i trendu Cardmarket w funtach z przesyłką z Niemiec, gdy są znane."
 msgstr "Jó ár: legfeljebb a jellemző ár 95%-a, átlagos ár: legfeljebb 110%-a, afölött drága. A jó árnak emellett legfeljebb a termék elmúlt %{window} napban szokásos árának 95%-a, és – ha ismert – a Cardmarket-trend fontban, Németországból szállítással számolt értékének 95%-a lehet."
@@ -106,7 +106,7 @@ msgstr "Hasonlítsd össze a Pokémon TCG árakat az Egyesült Királyságba sz�
 msgid "Przejdź do wersji brytyjskiej"
 msgstr "Váltás a brit oldalra"
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:225
+#: lib/tcg_cheap/countries/united_kingdom.ex:239
 #, elixir-autogen, elixir-format
 msgid "Przy mniejszej liczbie sklepów nie ma oceny, a jako kontekst podajemy trend Cardmarket w funtach."
 msgstr "Ha kevesebb bolt árulja, nincs értékelés; kontextusként a Cardmarket-trendet mutatjuk fontban."
@@ -131,102 +131,103 @@ msgstr "Úgy tűnik, az Egyesült Királyságban vagy."
 msgid "np. Leeds"
 msgstr "pl. Leeds"
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:192
+#: lib/tcg_cheap/countries/united_kingdom.ex:202
 #, elixir-autogen, elixir-format
 msgid "z wysyłką z Niemiec"
 msgstr "Németországból, szállítással együtt"
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:157
+#: lib/tcg_cheap/countries/united_kingdom.ex:160
 #, elixir-autogen, elixir-format
 msgid "z tańszą z dwóch przesyłek: krajową Royal Mail albo z Niemiec"
 msgstr "a két szállítás közül az olcsóbbal: brit Royal Mail vagy németországi"
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:304
+#: lib/tcg_cheap/countries/united_kingdom.ex:320
 #, elixir-autogen, elixir-format
 msgid "Dziś żaden sklep w Wielkiej Brytanii nie ma nic na stanie."
 msgstr "Ma egyetlen üzlet az Egyesült Királyságban sem tart semmit készleten."
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:289
+#: lib/tcg_cheap/countries/united_kingdom.ex:305
 #, elixir-autogen, elixir-format
 msgid "Dziś żaden sklep w Wielkiej Brytanii nie ma sealed produktu na stanie."
 msgstr "Ma egyetlen üzlet az Egyesült Királyságban sem tart készleten bontatlan terméket."
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:277
+#: lib/tcg_cheap/countries/united_kingdom.ex:293
 #, elixir-autogen, elixir-format
 msgid "Liczby to produkty z ostatniego sprawdzenia sklepu; nie wszystkie muszą być dostępne z dostawą do Wielkiej Brytanii."
 msgstr "A számok a bolt legutóbbi ellenőrzésének termékei; nem mindegyiket lehet az Egyesült Királyságba szállítani."
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:284
+#: lib/tcg_cheap/countries/united_kingdom.ex:300
 #, elixir-autogen, elixir-format
 msgid "Nie znamy jeszcze sklepów w Wielkiej Brytanii."
 msgstr "Még nem ismerünk üzleteket az Egyesült Királyságban."
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:241
+#: lib/tcg_cheap/countries/united_kingdom.ex:257
 #, elixir-autogen, elixir-format
 msgid "Sklepy i dostawa w Wielkiej Brytanii"
 msgstr "Üzletek és szállítás az Egyesült Királyságban"
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:248
+#: lib/tcg_cheap/countries/united_kingdom.ex:264
 #, elixir-autogen, elixir-format
 msgid "Sklepy w Wielkiej Brytanii"
 msgstr "Üzletek az Egyesült Királyságban"
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:245
+#: lib/tcg_cheap/countries/united_kingdom.ex:261
 #, elixir-autogen, elixir-format
 msgid "Sklepy z Pokémon TCG i ceny dostawy w Wielkiej Brytanii"
 msgstr "Pokémon TCG üzletek és szállítási árak az Egyesült Királyságban"
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:263
+#: lib/tcg_cheap/countries/united_kingdom.ex:279
 #, elixir-autogen, elixir-format
 msgid "Sklepy z zagranicy z dostawą do Wielkiej Brytanii"
 msgstr "Külföldi üzletek, amelyek az Egyesült Királyságba szállítanak"
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:268
+#: lib/tcg_cheap/countries/united_kingdom.ex:284
 #, elixir-autogen, elixir-format
 msgid "Sklepy z zagranicy z dostawą do Wielkiej Brytanii: %{count}."
 msgstr "Külföldi üzletek, amelyek az Egyesült Királyságba szállítanak: %{count}."
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:259
+#: lib/tcg_cheap/countries/united_kingdom.ex:275
 #, elixir-autogen, elixir-format
 msgid "W Wielkiej Brytanii"
 msgstr "Az Egyesült Királyságban"
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:253
+#: lib/tcg_cheap/countries/united_kingdom.ex:269
 #, elixir-autogen, elixir-format
 msgid "W sklepie w Wielkiej Brytanii (cena bez dostawy, sklep)"
 msgstr "Az Egyesült Királyságbeli üzletben (termékár szállítás nélkül, üzlet)"
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:297
+#: lib/tcg_cheap/countries/united_kingdom.ex:313
 #, elixir-autogen, elixir-format
 msgid "Żaden znany nam sklep z zagranicy nie dostarcza do Wielkiej Brytanii."
 msgstr "Általunk ismert külföldi üzlet nem szállít az Egyesült Királyságba."
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:162
+#: lib/tcg_cheap/countries/united_kingdom.ex:170
 #, elixir-autogen, elixir-format
 msgid "Ceny bez dostawy."
 msgstr "Az árak szállítási díj nélkül értendők."
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:197
+#: lib/tcg_cheap/countries/united_kingdom.ex:167
+#: lib/tcg_cheap/countries/united_kingdom.ex:208
 #, elixir-autogen, elixir-format
 msgid "Ceny brytyjskich sklepów są bez wysyłki."
 msgstr "A brit boltok árai szállítási díj nélkül értendők."
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:234
+#: lib/tcg_cheap/countries/united_kingdom.ex:249
 #, elixir-autogen, elixir-format
 msgid "Ceny brytyjskich sklepów są bez wysyłki. Do Cardmarket doliczamy %{shipping} za paczkę z Niemiec. Cena Cardmarket jest bez brytyjskich opłat importowych."
 msgstr "A brit boltok árai szállítási díj nélkül értendők. A Cardmarket-árhoz egy Németországból küldött csomag díját adjuk hozzá: %{shipping}. A Cardmarket ára nem tartalmazza a brit behozatali terheket."
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:214
+#: lib/tcg_cheap/countries/united_kingdom.ex:227
 #, elixir-autogen, elixir-format
 msgid "Ceny pochodzą z publicznych feedów produktowych sklepów, pobieranych raz dziennie; podajemy je w funtach tak, jak podają je sklepy. Ceny brytyjskich sklepów nie obejmują dostawy. Cena Cardmarket jest bez brytyjskich opłat importowych."
 msgstr "Az árak a boltok nyilvános termékfeedjeiből származnak, naponta egyszer töltjük le őket; fontban adjuk meg őket, ahogy a boltok. A brit boltok árai nem tartalmazzák a szállítást. A Cardmarket ára nem tartalmazza a brit behozatali terheket."
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:149
+#: lib/tcg_cheap/countries/united_kingdom.ex:150
 #, elixir-autogen, elixir-format
 msgid "Porównujemy najtańszą ofertę z ceną na Cardmarket z wysyłką: według niej sklepy wyceniają karty. Do ceny na Cardmarket doliczamy tańszą z dwóch przesyłek: krajową Royal Mail albo z Niemiec. Dobra cena jest co najmniej 5% niższa od niej i od samej ceny na Cardmarket bez wysyłki, normalna – najwyżej 10% wyższa od ceny z wysyłką, wyższa – drogo. Ceny brytyjskich sklepów są bez dostawy. Cena Cardmarket jest bez brytyjskich opłat importowych."
 msgstr "A legolcsóbb ajánlatot a Cardmarket szállítással számolt árához mérjük: a boltok ehhez igazítják a kártyák árát. A Cardmarket árához a két szállítás közül az olcsóbbat adjuk hozzá: a brit Royal Mailt vagy a németországit. A jó ár legalább 5%-kal alacsonyabb nála és a szállítás nélküli Cardmarket-árnál is, a normál legfeljebb 10%-kal magasabb a szállítással számolt árnál, e fölött drága. A brit boltok árai szállítási díj nélkül értendők. A Cardmarket ára nem tartalmazza a brit behozatali terheket."
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:320
+#: lib/tcg_cheap/countries/united_kingdom.ex:336
 #, elixir-autogen, elixir-format
 msgid "Ceny ze sklepów z zagranicy są z wysyłką do Wielkiej Brytanii."
 msgstr "A külföldi boltok árai az Egyesült Királyságba szállítást is tartalmazzák."
