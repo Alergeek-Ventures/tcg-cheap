@@ -765,11 +765,6 @@ msgid_plural "%{number} sklepach"
 msgstr[0] "%{number} loja"
 msgstr[1] "%{number} lojas"
 
-#: lib/tcg_cheap_web/live/product_live/verdict_block.ex:236
-#, elixir-autogen, elixir-format
-msgid "Tylu jeszcze nie ma, więc porównujemy z trendem Cardmarket przeliczonym po kursie NBP."
-msgstr "Ainda não há lojas suficientes, por isso comparamos com a tendência do Cardmarket convertida à taxa de câmbio do NBP."
-
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:346
 #: lib/tcg_cheap_web/social_image/product.ex:115
 #, elixir-autogen, elixir-format
@@ -4381,12 +4376,6 @@ msgstr "nenhuma"
 msgid "Więcej języków"
 msgstr "Mais idiomas"
 
-#: lib/tcg_cheap_web/live/product_live/verdict_block.ex:234
-#, elixir-autogen, elixir-format
-msgid "Tylu jeszcze nie ma, więc porównujemy z trendem Cardmarket."
-msgstr "Ainda não há lojas suficientes, por isso comparamos com a tendência do Cardmarket."
-
-#: lib/tcg_cheap_web/page_markdown.ex:917
 #, elixir-autogen
 msgid "Trend Cardmarket: %{price}, bez dostawy."
 msgstr "Tendência do Cardmarket: %{price}, sem portes."
@@ -5576,3 +5565,13 @@ msgstr "Nas cartas mais antigas, a tendência do Cardmarket mistura exemplares e
 #, elixir-autogen, elixir-format
 msgid "Trend Cardmarket %{trend} + wysyłka %{shipping} (%{source})"
 msgstr "Tendência do Cardmarket %{trend} + portes %{shipping} (%{source})"
+
+#: lib/tcg_cheap_web/live/product_live/verdict_block.ex:236
+#, elixir-autogen, elixir-format
+msgid "Tyle sklepów jeszcze go nie ma, więc porównujemy z trendem Cardmarket przeliczonym po kursie NBP."
+msgstr "Ainda são poucas as lojas que o têm, por isso comparamos com a tendência do Cardmarket convertida à taxa de câmbio do NBP."
+
+#: lib/tcg_cheap_web/live/product_live/verdict_block.ex:234
+#, elixir-autogen, elixir-format
+msgid "Tyle sklepów jeszcze go nie ma, więc porównujemy z trendem Cardmarket."
+msgstr "Ainda são poucas as lojas que o têm, por isso comparamos com a tendência do Cardmarket."
