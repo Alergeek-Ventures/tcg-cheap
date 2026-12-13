@@ -72,6 +72,7 @@ defmodule TcgCheap.Sealed.AgentTools.ExplainMatch do
             product_tokens: candidate.tokens,
             missing_tokens: candidate.missing,
             missing_qualifiers: candidate.missing_qualifiers,
+            missing_printing: candidate.missing_printing,
             unexplained_tokens: candidate.unexplained,
             set_code_tokens: candidate.code_tokens,
             met_qualifiers: candidate.meets
@@ -150,6 +151,9 @@ defmodule TcgCheap.Sealed.AgentTools.ExplainMatch do
         "title qualifiers missing from the name: #{Enum.join(candidate.missing_qualifiers, ", ")}",
       candidate.missing_forms != [] &&
         "the title names its Pokémon with a form the name lacks: #{Enum.join(candidate.missing_forms, ", ")}",
+      candidate.missing_printing -- candidate.missing_qualifiers != [] &&
+        "the title states a printing or packaging its name does not: " <>
+          Enum.join(candidate.missing_printing -- candidate.missing_qualifiers, ", "),
       not candidate.edition_named? &&
         "an S-Ch product, but the title says neither Chinese nor its set code",
       length(candidate.unexplained) > explanation.max_unexplained &&
