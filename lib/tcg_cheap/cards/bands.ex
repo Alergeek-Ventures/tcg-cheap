@@ -19,6 +19,12 @@ defmodule TcgCheap.Cards.Bands do
   @typedoc "A band's edges in the market's currency; the last band has no upper edge."
   @type band :: {Decimal.t(), Decimal.t() | nil}
 
+  @typedoc """
+  What the card list's price filter names: a band, or the cards Cardmarket
+  has no price for, which no band holds.
+  """
+  @type choice :: band() | :missing
+
   @doc """
   The band edges in the market's currency, lowest first, from zero; none for
   a market whose region defines none.
@@ -35,15 +41,21 @@ defmodule TcgCheap.Cards.Bands do
     end
   end
 
-  @doc ~S(The band as the card list's cena parameter: "0-1", "1-2", "1000-".)
-  @spec value(band()) :: String.t()
+  @doc ~S(The choice as the card list's cena parameter: "0-1", "1-2", "1000-", "brak".)
+  @spec value(choice()) :: String.t()
+  def value(:missing), do: "brak"
   def value({from, nil}), do: number(from) <> "-"
   def value({from, to}), do: number(from) <> "-" <> number(to)
 
   defp number(%Decimal{} = value), do: Decimal.to_string(value, :normal)
 
-  @doc "The market's band a `cena` parameter names, nil for any other value."
-  @spec parse(String.t() | nil, Market.t()) :: band() | nil
+  @doc """
+  The band a `cena` parameter names, `:missing` for the cards without a
+  Cardmarket price, nil for any other value.
+  """
+  @spec parse(String.t() | nil, Market.t()) :: choice() | nil
+  def parse("brak", %Market{}), do: :missing
+
   def parse(value, %Market{} = market) when is_binary(value),
     do: Enum.find(all(market), &(value(&1) == value))
 

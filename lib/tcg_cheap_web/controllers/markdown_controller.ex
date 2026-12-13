@@ -17,6 +17,7 @@ defmodule TcgCheapWeb.MarkdownController do
     Catalogue,
     Deals,
     Expansions,
+    Market,
     ProductFacets,
     ProductList,
     ProductPage,
@@ -120,10 +121,14 @@ defmodule TcgCheapWeb.MarkdownController do
     region = conn.assigns.region
     query = query_param(params)
     expansion = expansion_param(params)
+    band = band_param(params, region.market)
     name = expansion && Map.get(Expansions.names([expansion]), expansion)
 
-    {cards, more?, count} = cards_on_list(query, expansion, region)
-    {out_cards, out_more?, out_count} = cards_off_list(query, expansion, region)
+    {cards, more?, count} = cards_on_list(query, expansion, band, region)
+    {out_cards, out_more?, out_count} = cards_off_list(query, expansion, band, region)
+
+    rate = Market.cardmarket_rate(region.market, Date.utc_today())
+    counts = card_counts(query, expansion, band, count, rate, region.market)
 
     market = if Region.singles?(region), do: Cards.SinglesBanner.market(region.market)
     seo = SEO.Cards.metadata(%{}, market)
@@ -139,10 +144,30 @@ defmodule TcgCheapWeb.MarkdownController do
         out_more?: out_more?,
         set?: is_binary(name),
         set_banner: set_banner(name, expansion, region),
-        filtered?: Region.singles?(region) and (query != "" or expansion != nil)
+        filtered?: Region.singles?(region) and (query != "" or expansion != nil or band != nil),
+        band: band,
+        counts: counts,
+        rate_missing?: band != nil and is_nil(rate)
       )
     )
   end
+
+  # The band counts the page prints: the plain list's, already cached with its
+  # first page; the chosen band's own count for the missing-price filter; the
+  # filtered list's otherwise. A numeric band's page prints none, so none are
+  # read, and without an exchange rate no card has a band to count.
+  defp card_counts(_query, _expansion, {_from, _to}, _count, _rate, _market), do: nil
+
+  defp card_counts(_query, _expansion, _band, _count, nil, _market), do: nil
+
+  defp card_counts(_query, _expansion, :missing, count, _rate, _market),
+    do: %{bands: [], missing: count, total: count}
+
+  defp card_counts("", nil, _band, _count, _rate, market),
+    do: Cards.Guide.discovery(market).bands
+
+  defp card_counts(query, expansion, _band, _count, _rate, market),
+    do: Cards.Guide.band_counts(%{query: query, expansion: expansion}, market)
 
   # The chosen set's banner above its card list: its figures, the line on
   # delivery and its best deal, from the same set page the HTML list reads.
@@ -158,19 +183,29 @@ defmodule TcgCheapWeb.MarkdownController do
     end
   end
 
-  defp cards_on_list("", nil, region) do
+  defp cards_on_list("", nil, nil, region) do
     %{available: available} = Cards.Guide.discovery(region.market)
     available
   end
 
-  defp cards_on_list(query, expansion, region),
-    do: Cards.Guide.browse(%{query: query, expansion: expansion, stock: :in}, 0, region.market)
+  defp cards_on_list(query, expansion, band, region),
+    do:
+      Cards.Guide.browse(
+        %{query: query, expansion: expansion, band: band, stock: :in},
+        0,
+        region.market
+      )
 
   # The list without a search is the in-stock one; no extra query for it.
-  defp cards_off_list("", _expansion, _region), do: {[], false, 0}
+  defp cards_off_list("", _expansion, _band, _region), do: {[], false, 0}
 
-  defp cards_off_list(query, expansion, region),
-    do: Cards.Guide.browse(%{query: query, expansion: expansion, stock: :out}, 0, region.market)
+  defp cards_off_list(query, expansion, band, region),
+    do:
+      Cards.Guide.browse(
+        %{query: query, expansion: expansion, band: band, stock: :out},
+        0,
+        region.market
+      )
 
   # The HTML list reads a search only from a binary `q`, trims it and keeps
   # this many characters of it; `q[a]=1` and `q[]=x` read as no search.
@@ -188,6 +223,13 @@ defmodule TcgCheapWeb.MarkdownController do
   end
 
   defp expansion_param(_params), do: nil
+
+  # The card list's price band, as its HTML page reads `cena`; `:missing` for
+  # the cards without a Cardmarket price.
+  defp band_param(%{"cena" => value}, market) when is_binary(value),
+    do: Cards.Bands.parse(value, market)
+
+  defp band_param(_params, _market), do: nil
 
   def booster_prices(conn, _params) do
     page = BoosterGuide.guide()
