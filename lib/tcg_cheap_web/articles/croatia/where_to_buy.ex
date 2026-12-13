@@ -1,32 +1,26 @@
 defmodule TcgCheapWeb.Articles.Croatia.WhereToBuy do
   @moduledoc """
-  Croatia's "Gdje kupiti Pokémon karte?": the shops the guide reads for the
-  region, which of them publish a delivery price and a free-delivery
-  threshold, where a shop offers pickup, and how cheap delivery from abroad
-  starts.
+  Croatia's "Gdje kupiti Pokémon karte u Hrvatskoj?": the shops the guide reads
+  for the region, which of them have Pokémon products in stock today, what they
+  charge for delivery, where single cards come from, and which shops abroad
+  deliver to Croatia.
 
-  Everything comes from `TcgCheap.Sealed.ShopDirectory.directory/1` for the
-  region's market, read at render time. A shop whose delivery price the guide
-  does not know is named in a sentence instead of printed with a made-up
-  figure: the data has no "free" or "unknown" price. The lead says what the
-  read covers: sealed products in the domestic shops the guide follows, never
-  that a shop is the only one in the country, and a delivery minimum is taken
-  only over shops that have something in stock.
-
-  The only hand-checked facts are two chain catalogues that carry no Pokémon
-  cards; they are dated in the sentence and sourced separately from the shop
-  data.
+  Every row is today's, from the guide's own reads for the region's market, in
+  `TcgCheapWeb.Article.Rows.where_to_buy/2`: the cheapest booster and the boxes
+  of `TcgCheap.Sealed.BoosterGuide.guide/1` and the shops, delivery and stock of
+  `TcgCheap.Sealed.ShopDirectory.directory/1`. A delivery minimum is taken only
+  over shops that have something in stock. All of it is today's read, so the
+  page carries no hand-checked fact and no source list.
   """
 
   use TcgCheapWeb.Article
 
-  alias TcgCheap.Cards.Value
-  alias TcgCheap.Countries
-  alias TcgCheap.Sealed.ShopDirectory
+  alias TcgCheap.Sealed.Shops
+  alias TcgCheapWeb.Article.{Layouts, Rows}
   alias TcgCheapWeb.{ArticleText, Format, Paths}
 
-  # The chains were checked on their own pages, not read from the database.
-  @facts_checked_on ~D[2026-12-11]
+  # The rule every description must keep.
+  @description_limit 160
 
   @impl true
   def topic, do: :where_to_buy
@@ -39,19 +33,33 @@ defmodule TcgCheapWeb.Articles.Croatia.WhereToBuy do
 
   @impl true
   def description(nil) do
-    "Hrvatske trgovine koje šalju Pokémon karte: cijene dostave i pragovi besplatne " <>
-      "dostave, osobno preuzimanje i trgovine iz inozemstva."
+    "Hrvatske trgovine koje prodaju Pokémon karte: cijene dostave i pragovi besplatne " <>
+      "dostave, pojedinačne karte i trgovine iz inozemstva."
   end
 
-  def description(%{domestic: []}), do: description(nil)
+  def description(%{
+        rows: %{cheapest: %{product: product, price: price, shop: shop, basis: basis}}
+      }) do
+    clip(
+      "Najniža cijena#{price_place(basis)}: #{product} za #{Format.price(price)} " <>
+        "(#{Shops.name(shop)}). Gdje kupiti karte, dostava i pojedinačne karte.",
+      "Najniža cijena#{price_place(basis)}: #{product} za #{Format.price(price)}."
+    )
+  end
 
-  def description(%{domestic: domestic}) do
-    if Enum.any?(domestic, &(&1.in_stock > 0)) do
-      "Zapečaćeni Pokémon proizvodi u hrvatskim trgovinama iz popisa: cijene dostave, " <>
-        "osobno preuzimanje i trgovine iz inozemstva."
-    else
-      "Nijedna hrvatska trgovina iz popisa danas nema zapečaćenih Pokémon proizvoda na " <>
-        "stanju. Cijene dostave, preuzimanje i trgovine iz inozemstva."
+  def description(_no_offers), do: description(nil)
+
+  # The page prints the lowest Croatian offer whenever a Croatian shop has one;
+  # an offer abroad is the lowest with delivery to Croatia.
+  defp price_place(:abroad), do: " s dostavom u Hrvatsku"
+  defp price_place(_domestic), do: " u hrvatskim trgovinama"
+
+  # The shop is a detail: the answer keeps the product and its price.
+  defp clip(full, shorter) do
+    cond do
+      String.length(full) <= @description_limit -> full
+      String.length(shorter) <= @description_limit -> shorter
+      true -> description(nil)
     end
   end
 
@@ -63,242 +71,170 @@ defmodule TcgCheapWeb.Articles.Croatia.WhereToBuy do
 
   @impl true
   def data(region, _now) do
-    directory = ShopDirectory.directory(region.market)
+    rows = Rows.where_to_buy(region)
 
     %{
-      today: directory.on,
-      domestic: Enum.map(directory.shops, &domestic_row/1),
-      foreign: foreign_rows(directory.abroad),
-      pickup: pickup_rows(directory.shops),
-      singles_abroad?: Value.guide(region.market).basis == :abroad,
-      products_path: Paths.page_path(region, :products),
-      cards_path: Paths.page_path(region, :cards),
-      abroad_path: Paths.page_path(region, {:article, :buying_abroad}),
-      facts_checked_on: @facts_checked_on
+      today: rows.today,
+      rows: rows,
+      cards_path: Paths.page_path(region, :cards)
     }
-  end
-
-  # A domestic shop's delivery price and free-delivery threshold stay nil when
-  # the shop does not publish one; the article names those shops instead of
-  # printing a number it does not have.
-  defp domestic_row(shop) do
-    %{
-      name: shop.name,
-      shipping: shop.shipping_from,
-      free: shop.free_shipping_from,
-      pickup: Map.get(shop, :pickup_city),
-      in_stock: shop.sealed.in_stock
-    }
-  end
-
-  # Abroad, delivery is one map per shop and may be nil for a shop that is
-  # only listed or whose currency rate is missing. The table shows the shops
-  # with something in stock and a known delivery price, cheapest delivery
-  # first: a shop with nothing to sell is not a place to buy today.
-  defp foreign_rows(abroad) do
-    abroad
-    |> Enum.filter(&(&1.delivery != nil and &1.sealed.in_stock + &1.singles.in_stock > 0))
-    |> Enum.map(fn shop ->
-      %{
-        name: shop.name,
-        shipped_from: Countries.fetch!(shop.country).shipped_from(),
-        shipping: shop.delivery.shipping_from
-      }
-    end)
-    |> Enum.sort_by(& &1.shipping, Decimal)
-  end
-
-  defp pickup_rows(shops) do
-    for shop <- shops, city = Map.get(shop, :pickup_city), do: %{name: shop.name, city: city}
   end
 
   @impl true
-  def blocks(%{domestic: []}) do
-    [
-      {:lead, "Za Hrvatsku danas ne pratimo nijednu trgovinu koja šalje Pokémon karte."}
-    ]
-  end
-
   def blocks(data) do
+    data.rows
+    |> Layouts.where_to_buy(text(data.rows))
+    |> Kernel.++(cards_paragraph(data))
+  end
+
+  # Single cards are not in the shop rows: the card list is where their offers
+  # and the Cardmarket trend are. One sentence, with the layout's own words for
+  # the shops that sell them above it.
+  defp cards_paragraph(%{cards_path: path}) when is_binary(path) do
     [
-      {:lead, lead(data)},
-      stock_note(data),
-      {:h2, "Dostava iz hrvatskih trgovina"},
       {:p,
-       "Tablica pokazuje cijenu dostave koju trgovina objavljuje za narudžbu u Hrvatsku, " <>
-         "te iznos od kojeg je dostava besplatna."},
-      delivery_block(data),
-      unknown_delivery_sentence(data),
-      {:h2, "Osobno preuzimanje"},
-      {:p, pickup_sentence(data)},
-      {:h2, "Trgovine iz inozemstva"},
-      foreign_intro(data),
-      foreign_block(data),
-      foreign_note(data),
-      {:h2, "Što podaci ne pokazuju"},
-      {:p, "Podaci ne pokazuju je li proizvod na polici u fizičkoj trgovini."},
-      {:p,
-       "Sve proizvode koje trgovine danas imaju na stanju vidiš na " <>
-         ArticleText.link("popisu proizvoda", data.products_path) <> "."},
-      {:h2, "Müller i Tisak"},
-      {:p,
-       "Na dan #{Format.date(data.facts_checked_on)} u popisu kategorija Müllerova " <>
-         "internetskog kataloga nema Pokémona, a pretraga web-mjesta Tisak za „pokemon” " <>
-         "ne daje rezultata. To ne znači da karata nema na policama."},
-      {:h2, "Izvori"},
-      {:sources, sources()}
+       "Pojedinačne karte, s trendom Cardmarketa i ponudama trgovina, vidiš na " <>
+         ArticleText.link("popisu karata", path) <> "."}
     ]
-    |> Enum.reject(&(&1 in [nil, false]))
   end
 
-  # The answer: what the read covers, which domestic shops have sealed stock
-  # today, and the cheapest delivery among those shops only. No "samo": the
-  # sentence is about the shops the guide follows, not about Croatia.
-  defp lead(%{domestic: domestic} = data) do
-    stocked = for shop <- domestic, shop.in_stock > 0, do: shop.name
+  defp cards_paragraph(_no_cards_page), do: []
 
-    read_sentence(domestic) <>
-      stock_sentence(stocked) <> singles_sentence(data) <> delivery_sentence(domestic, stocked)
+  # The page's words: the layout writes the counts, the prices, the shop names
+  # and the links into them. The lead names the cheapest offer and its basis;
+  # the stock count is the chip above the shops, so it is not repeated here.
+  defp text(rows) do
+    %{
+      lead: lead(rows.cheapest),
+      lead_none:
+        "Danas nijedna hrvatska trgovina u podacima nema engleski booster na stanju. " <>
+          "Cijene se obnavljaju svaki dan.",
+      stocked: "Trgovine na stanju",
+      stocked_value: "%{stocked} od %{domestic}",
+      stocked_caption: domestic_shops(rows.domestic),
+      largest: "najviše proizvoda: %{names}",
+      names_separator: ", ",
+      cheapest_label: cheapest_label(rows.cheapest),
+      delivery_label: "Dostava od",
+      delivery_caption: "najniža dostava u hrvatskim trgovinama na stanju",
+      free_label: "Besplatno od",
+      free_caption: "najniži prag besplatne dostave u hrvatskim trgovinama na stanju",
+      shops_heading: "Hrvatske trgovine na stanju",
+      shops_empty_heading: "Hrvatske trgovine",
+      shops_empty: "Danas nijedna hrvatska trgovina u podacima nema proizvoda na stanju.",
+      shops_basis:
+        "%{shops} po broju proizvoda na stanju; cijena je najniža dostava koju " <>
+          "trgovina navodi.",
+      singles_heading: "Pojedinačne karte",
+      singles_none:
+        "Pojedinačne karte nema na stanju nijedna hrvatska trgovina, pa na " <>
+          "stranici karte gore stoji ponuda inozemne trgovine s ocjenom cijene, a " <>
+          "trend Cardmarketa samo kad ponude nema.",
+      singles_one:
+        "Pojedinačne karte ima na stanju samo jedna hrvatska trgovina, %{name}; " <>
+          "cijenu i ocjenu vidiš na stranici karte.",
+      singles_many:
+        "Pojedinačne karte imaju na stanju ove hrvatske trgovine: %{names}; " <>
+          "cijenu i ocjenu vidiš na stranici karte.",
+      abroad_heading: "Trgovine iz inozemstva",
+      abroad_none: abroad_none(rows.abroad_total),
+      abroad_basis:
+        "U Hrvatsku cijenu dostave " <>
+          abroad_send(rows.abroad) <>
+          " %{count} " <>
+          abroad_shops(rows.abroad) <> "; niže su one s najnižom dostavom.",
+      abroad_unpriced: abroad_unpriced(rows.unpriced_abroad),
+      abroad_note: "šalje u Hrvatsku",
+      basis_domestic: "bez dostave",
+      basis_abroad: "s dostavom u Hrvatsku",
+      in_stock: "%{count} na stanju",
+      free_from: " · besplatno od %{price}",
+      delivery_from: "od %{price}",
+      shops_more: "Prikaži ostale trgovine (%{count})",
+      delivery_unknown: "cijenu dostave ne znamo"
+    }
   end
 
-  # How wide the read is, so "these shops" is never read as "Croatia".
-  defp read_sentence(domestic) do
-    count = length(domestic)
+  # The lead names the comparison the page makes: the lowest Croatian offer
+  # whenever a Croatian shop has one, else the lowest with delivery to Croatia.
+  defp lead(%{basis: :abroad}),
+    do: "Najniža cijena s dostavom u Hrvatsku: %{product} za %{price}, %{shop}."
 
-    "Pratimo #{Format.number(count)} " <>
-      ArticleText.plural(count, ["hrvatsku trgovinu", "hrvatske trgovine", "hrvatskih trgovina"]) <>
-      ": čitamo cijene i uvjete dostave koje objavljuju."
-  end
+  defp lead(_domestic),
+    do: "Najniža cijena u hrvatskim trgovinama: %{product} za %{price}, %{shop}."
 
-  defp stock_sentence([]),
-    do: " Nijedna od njih danas nema zapečaćenih Pokémon proizvoda na stanju."
+  defp cheapest_label(%{basis: :abroad}), do: "Najniža cijena s dostavom u Hrvatsku"
+  defp cheapest_label(_offer), do: "Najniža cijena u hrvatskim trgovinama"
 
-  defp stock_sentence(stocked) do
-    count = length(stocked)
+  # A Croatian count's form follows its last two digits: one (and 21, 31) takes
+  # the singular, two to four (and 22, 24) the paucal, the rest the genitive
+  # plural; 11 to 14 take the genitive plural too.
+  defp count_form(count) do
+    case rem(count, 100) do
+      teen when teen in 11..14 ->
+        :many
 
-    count_phrase =
-      if count == 1,
-        do: "ima na stanju 1 trgovina: ",
-        else:
-          "imaju na stanju #{Format.number(count)} " <>
-            ArticleText.plural(count, ["trgovina", "trgovine", "trgovina"]) <> ": "
-
-    " Zapečaćene Pokémon proizvode (boostere, ETB-ove, kutije) danas " <>
-      count_phrase <> name_list(stocked) <> "."
-  end
-
-  defp singles_sentence(%{singles_abroad?: true, cards_path: path}),
-    do:
-      " Ponude pojedinačnih karata dolaze iz trgovina iz inozemstva; " <>
-        ArticleText.link("popis karata", path) <> " prikazuje Cardmarketov trend."
-
-  defp singles_sentence(_no_foreign_singles), do: ""
-
-  defp delivery_sentence(domestic, stocked) do
-    stocked = MapSet.new(stocked)
-
-    domestic
-    |> Enum.filter(&MapSet.member?(stocked, &1.name))
-    |> Enum.min_by(&(&1.shipping || Decimal.new(9999)), Decimal, fn -> nil end)
-    |> case do
-      %{shipping: %Decimal{} = shipping, name: name} = cheapest ->
-        " Među trgovinama koje imaju proizvode na stanju, najnižu dostavu ima #{name}: " <>
-          "#{Format.price(shipping)}." <> free_sentence(cheapest)
-
-      _no_delivery ->
-        ""
+      rest ->
+        case rem(rest, 10) do
+          1 -> :one
+          digit when digit in 2..4 -> :few
+          _many -> :many
+        end
     end
   end
 
-  # A shop without an offer today is still in the table for its delivery
-  # terms; say so once, so the list does not read as "these shops have it".
-  defp stock_note(%{domestic: domestic}) do
-    stocked? = Enum.any?(domestic, &(&1.in_stock > 0))
-    missing? = Enum.any?(domestic, &(&1.in_stock == 0))
-
-    stocked? && missing? &&
-      {:p, "Ostale trgovine iz popisa danas nemaju zapečaćenih proizvoda na stanju."}
+  # The counted noun after "od" agrees with the domestic shop total.
+  defp domestic_shops(count) do
+    case count_form(count) do
+      :many -> "hrvatskih trgovina"
+      _one_or_few -> "hrvatske trgovine"
+    end
   end
 
-  defp free_sentence(%{free: %Decimal{} = free}),
-    do: " Dostava je besplatna od #{Format.price(free)}."
+  # The unknown-delivery sentence names the shops abroad with the form its
+  # number governs, and the verb follows.
+  defp abroad_none(count) do
+    case count_form(count) do
+      :one ->
+        "U Hrvatsku šalje i %{count} trgovina iz inozemstva; cijenu njezine dostave " <>
+          "ne znamo, pa njezine cijene ne računamo."
 
-  defp free_sentence(_no_threshold), do: ""
+      :few ->
+        "U Hrvatsku šalju i %{count} trgovine iz inozemstva; cijenu njihove dostave " <>
+          "ne znamo, pa njihove cijene ne računamo."
 
-  defp delivery_block(%{domestic: domestic}) do
-    rows =
-      for shop <- domestic, shop.shipping != nil do
-        [shop.name, Format.price(shop.shipping), free_cell(shop.free)]
+      :many ->
+        "U Hrvatsku šalju i %{count} trgovina iz inozemstva; cijenu njihove dostave " <>
+          "ne znamo, pa njihove cijene ne računamo."
+    end
+  end
+
+  # The counted noun and verb agree with the number of shops abroad.
+  defp abroad_shops(count) do
+    case count_form(count) do
+      :few -> "trgovine iz inozemstva"
+      _one_or_many -> "trgovina iz inozemstva"
+    end
+  end
+
+  defp abroad_send(count) do
+    case count_form(count) do
+      :one -> "objavljuje"
+      _few_or_many -> "objavljuju"
+    end
+  end
+
+  # The shops whose price is unknown are the rest, so the sentence never
+  # counts the listed rows a second time.
+  defp abroad_unpriced(count) do
+    noun =
+      case count_form(count) do
+        :one -> "%{count} trgovinu"
+        :few -> "%{count} trgovine"
+        _many -> "%{count} trgovina"
       end
 
-    rows != [] && {:table, ["Trgovina", "Dostava od", "Besplatno od"], rows}
-  end
-
-  defp free_cell(%Decimal{} = free), do: Format.price(free)
-  defp free_cell(_no_threshold), do: "nije poznato"
-
-  defp unknown_delivery_sentence(%{domestic: domestic}) do
-    unknown = for shop <- domestic, shop.shipping == nil, do: shop.name
-
-    unknown != [] &&
-      {:p,
-       "Cijenu dostave ne objavljuju #{name_list(unknown)}; njihova se dostava vidi tek " <>
-         "u košarici."}
-  end
-
-  defp pickup_sentence(%{pickup: []}),
-    do: "Nijedna trgovina u popisu ne navodi osobno preuzimanje."
-
-  defp pickup_sentence(%{pickup: pickup}) do
-    places = name_list(Enum.map(pickup, &"#{&1.name} (#{&1.city})"))
-
-    "Osobno preuzimanje nude #{places}."
-  end
-
-  defp foreign_intro(%{foreign: []}) do
-    {:p, "Danas nijedna trgovina iz inozemstva nema proizvoda na stanju."}
-  end
-
-  defp foreign_intro(_foreign) do
-    {:p,
-     "Ako proizvod nije u hrvatskoj trgovini, ostaje narudžba iz inozemstva. Tablica " <>
-       "pokazuje trgovine koje danas imaju proizvode na stanju, cijenu dostave u " <>
-       "Hrvatsku, od najniže, i odakle šalju. U cijeni proizvoda iz inozemstva dostava je " <>
-       "uračunata; cijena pojedinačne karte iz inozemstva je bez dostave, a dostava stoji " <>
-       "uz ponudu."}
-  end
-
-  defp foreign_block(%{foreign: []}), do: false
-
-  # A delivery charge, not a delivered price: the header carries the fee, the
-  # first cell names the shop and where it sends from, and the narrow last cell
-  # holds only the fee, so a phone shows both.
-  defp foreign_block(%{foreign: foreign}) do
-    {:table, ["Trgovina", "Dostava od"],
-     Enum.map(foreign, fn shop ->
-       ["#{shop.name}, #{shop.shipped_from}", Format.price(shop.shipping)]
-     end)}
-  end
-
-  defp foreign_note(%{abroad_path: path}) when is_binary(path) do
-    {:p,
-     "Za pošiljke izvan Europske unije vrijede carinska pravila: " <>
-       ArticleText.link("kupnja iz inozemstva i carina", path) <> "."}
-  end
-
-  defp foreign_note(_no_article), do: false
-
-  defp name_list([]), do: ""
-  defp name_list([one]), do: one
-
-  defp name_list(names),
-    do: Enum.join(Enum.drop(names, -1), ", ") <> " i " <> List.last(names)
-
-  defp sources do
-    [
-      {"Müller: sitemap kategorija i brendova bez Pokémona",
-       "https://www.mueller.hr/sitemaps/category-sitemap-1"},
-      {"Tisak: pretraga „pokemon” bez rezultata", "https://www.tisak.hr/?s=pokemon"}
-    ]
+    "Za " <>
+      noun <> " cijenu dostave ne znamo ili je ne možemo preračunati u eure."
   end
 end
