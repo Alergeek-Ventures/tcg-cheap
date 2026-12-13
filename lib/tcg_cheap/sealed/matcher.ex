@@ -108,6 +108,12 @@ defmodule TcgCheap.Sealed.Matcher do
     {"gra karciana w puszce", ""},
     {"gra karciana", ""},
     {"dodatek", ""},
+    # Dutch shops write the kind as one word ("Boosterbox", "Boosterbundel",
+    # "Halve Boosterbox"): the compound carries the kind where a lone "bundel"
+    # or "box" does not. It expands before the display's synonyms, so
+    # "Boosterbox Display" reaches "Booster Box Display" and then the box.
+    {"boosterbundel", "booster bundle"},
+    {"boosterbox", "booster box"},
     # A display of boosters is what Cardmarket calls a booster box; other
     # displays ("Mini Tin Display", "Build & Battle Box Display") keep the word.
     {"booster box display", "booster box"},
@@ -259,11 +265,6 @@ defmodule TcgCheap.Sealed.Matcher do
     {"japans", "jp"},
     # Dutch "Booster Bundel" is the Booster Bundle; a lone "bundel" may
     # just label a Battle Deck ("Battle Deck bundel Mewtwo V vs. Melmetal V").
-    # Dutch shops also write the kind as one word ("Boosterbundel",
-    # "Boosterbox", "Halve Boosterbox"): the compound carries the kind where a
-    # lone "bundel" or "box" does not.
-    {"boosterbundel", "booster bundle"},
-    {"boosterbox", "booster box"},
     {"booster bundel", "booster bundle"},
     {"collection bundel", "collection bundle"},
     {"chinees", "chinese"},
@@ -351,13 +352,13 @@ defmodule TcgCheap.Sealed.Matcher do
     {"portugalski", "portuguese"}
   ]
 
-  # A negation right before a printing or packaging phrase
-  # (`without_negated_phrases/1`) says the product is the other one: "Booster (No
-  # Cardboard Packaging)" sells the plain booster, so the phrase is no synonym
-  # and states no printing. The words are Dutch too, since a Dutch shop writes a
-  # Dutch negation before the English packaging phrase ("geen cardboard
-  # packaging").
-  @negations ~w(no not without non geen zonder)
+  # A negation only vetoes: a title that negates the unit it names ("geen
+  # Boosterbox", "not a Booster Box Case") is no product of that family at all,
+  # however the rest reads. A printing ("no cardboard packaging") is no unit and
+  # keeps the reading it has on origin/main. The words are the shops' languages,
+  # since a Dutch or Polish shop writes its own negation before the English
+  # phrase ("geen Boosterbox", "bez Boosterbox").
+  @negations ~w(no not without non geen zonder bez nie)
 
   @series [
     "mega evolution",
@@ -396,6 +397,35 @@ defmodule TcgCheap.Sealed.Matcher do
     {"cardboard packaging", ["sleeved"]}
   ]
 
+  # Unit phrases a negation or a source word reaches ("geen Boosterbox", "not a
+  # Booster Box Case", "Booster uit Boosterbox", "Booster from a Booster Box"):
+  # the word the container product's name carries.
+  @unit_phrases [
+    {"booster box case", ["case"]},
+    {"booster box", ["box"]},
+    {"boosterbox", ["box"]},
+    {"booster bundle", ["bundle"]},
+    {"boosterbundel", ["bundle"]},
+    {"display case", ["case"]},
+    {"display", ["display"]},
+    {"displays", ["display"]},
+    {"case", ["case"]},
+    {"cases", ["case"]},
+    {"box", ["box"]},
+    {"boxen", ["box"]},
+    {"bundle", ["bundle"]},
+    {"bundel", ["bundle"]},
+    {"bundels", ["bundle"]},
+    {"karton", ["karton"]}
+  ]
+
+  # The unit phrases a negation or a source word reaches, longest first so
+  # "booster bundle" is not read as a bare "booster".
+  @unit_phrases_longest_first Enum.sort_by(
+                                @unit_phrases,
+                                fn {phrase, _tokens} -> -length(String.split(phrase, " ")) end
+                              )
+
   # Title words that state an edition or the 2026 anniversary set, which a known
   # EAN's product must have (`marks_conflict?/2`). Not "sch" and "tch": a title
   # saying "Simplified Chinese" carries "sch", which a Chinese product does not
@@ -415,6 +445,18 @@ defmodule TcgCheap.Sealed.Matcher do
   # Kind words that tell a set's products of one family apart ("Booster", "Booster
   # Box", "Booster Box Case", "Booster Bundle"): `contradicts?/4`.
   @sizes MapSet.new(~w(box case display bundle))
+
+  # Container words a title may use over a smaller sealed product ("a case of
+  # booster boxes", "a Mini Tin Display", "a Booster Box over a bundle"), with
+  # the kinds each one holds (`container_excess?/2`). A collection's "Box" or
+  # "Display Set" is its own name, not a container over it, so those kinds are
+  # no container's.
+  @containers %{
+    "case" => :any,
+    "karton" => :any,
+    "display" => [:booster, :blister, :booster_box, :booster_bundle, :tin, :elite_trainer_box],
+    "box" => [:booster, :blister, :booster_bundle]
+  }
 
   # The piece-count qualifiers of `multiple_items/2`.
   @counts MapSet.new(~w(multiple multiples))
@@ -536,6 +578,22 @@ defmodule TcgCheap.Sealed.Matcher do
     "playmat",
     "mata",
     "album",
+    # An empty box or an acrylic protector is an accessory, not the sealed
+    # product: Dutch "Lege Boosterbox", "Acryl Case", "beschermhoes", Czech
+    # "Akrylový box", English "Booster Box Protector", "Acrylic Case". "acryl"
+    # and "acrylic" stand alone, since the accessory word is what excludes
+    # ("Acryl Boosterbox"). "display case" is no exclusion: a wholesale
+    # "Booster Display Case (6 Displays)" is a sealed product of its own.
+    "leeg",
+    "lege",
+    "protector",
+    "protectors",
+    "beschermhoes",
+    "beschermhoezen",
+    "acryl",
+    "acrylic",
+    "akryl",
+    "akrylovy",
     # Other makers' products: building sets, figures.
     "lego",
     "mega bloks",
@@ -822,8 +880,14 @@ defmodule TcgCheap.Sealed.Matcher do
     title = matched_title(offer)
 
     case exclusion(title, index.set_phrases) do
-      nil -> match_title(offer, title, index)
-      reason -> {:excluded, reason}
+      nil ->
+        case title_veto(title) do
+          nil -> match_title(offer, title, index)
+          _veto -> :unmatched
+        end
+
+      reason ->
+        {:excluded, reason}
     end
   end
 
@@ -845,12 +909,13 @@ defmodule TcgCheap.Sealed.Matcher do
     |> ean_or_title(by_title, offer_tokens, index, packs?)
     |> without_extra_item(condition_stripped_title(offer), index)
     |> only_stated_printing(title, index)
+    |> without_larger_container(offer_tokens, index)
   end
 
   # A title naming the printing ("American Version") or the packaging
   # ("Cardboard Packaging") sells only a product named so, whether the match
   # came from the title or from a known EAN; with no such product, the offer
-  # stays unmatched.
+  # stays unmatched, as on origin/main.
   defp only_stated_printing({:matched, id} = result, title, index) do
     stated = stated_printing(title)
 
@@ -868,11 +933,24 @@ defmodule TcgCheap.Sealed.Matcher do
 
   defp only_stated_printing(result, _title, _index), do: result
 
+  # A title naming a container over a smaller product ("Boosterbox Case" for a
+  # box, "Mini Tin Display" over one tin) sells the container, which the
+  # catalogue may hold no product for: the box or tin its EAN or title reached
+  # is no match.
+  defp without_larger_container({:matched, id} = result, offer_tokens, index) do
+    case Map.fetch(index.by_id, id) do
+      {:ok, entry} -> if container_excess?(offer_tokens, entry), do: :unmatched, else: result
+      :error -> result
+    end
+  end
+
+  defp without_larger_container(result, _offer_tokens, _index), do: result
+
   # A product named as the printing or packaging the title states outright.
   defp printing_fits?(entry, stated), do: MapSet.subset?(stated, entry.tokens)
 
   defp stated_printing(title) do
-    normalized = without_negated_phrases(" " <> normalize(title) <> " ")
+    normalized = " " <> normalize(title) <> " "
 
     for {phrase, tokens} <- @stated_printings,
         String.contains?(normalized, " " <> phrase <> " "),
@@ -1132,13 +1210,16 @@ defmodule TcgCheap.Sealed.Matcher do
     forms = offer_forms(offer_tokens, qualifiers, packs?, index)
     shadow = shadow_sets(tokens(title), index.set_phrases)
     stated = stated_printing(title)
+    veto = title_veto(title)
 
     candidates =
       for entry <- index.entries,
           shared = MapSet.size(MapSet.intersection(entry.tokens, offer_set)),
           shared > 0 do
-        {candidate?(entry, offer_set, qualifiers, packs?) and form_fits?(entry, forms) and
-           printing_fits?(entry, stated) and not shadowed?(entry, shadow), shared, entry}
+        {veto == nil and candidate?(entry, offer_set, qualifiers, packs?) and
+           form_fits?(entry, forms) and printing_fits?(entry, stated) and
+           not shadowed?(entry, shadow) and not container_excess?(offer_tokens, entry), shared,
+         entry}
       end
       |> Enum.sort_by(fn {qualifies?, shared, entry} ->
         {not qualifies?, -shared, entry.size - shared}
@@ -1168,6 +1249,7 @@ defmodule TcgCheap.Sealed.Matcher do
           missing_printing: stated |> MapSet.difference(entry.tokens) |> Enum.sort(),
           shadowed?: shadowed?(entry, shadow),
           shadowed_by: shadowing_set(entry, shadow),
+          vetoed?: container_excess?(offer_tokens, entry),
           qualifies?: qualifies?
         }
       end)
@@ -1176,6 +1258,7 @@ defmodule TcgCheap.Sealed.Matcher do
 
     %{
       result: match(offer, index),
+      veto: veto,
       photo_editions: photo_editions(offer),
       normalized: normalized,
       exclusion: exclusion(title, index.set_phrases),
@@ -1434,6 +1517,23 @@ defmodule TcgCheap.Sealed.Matcher do
       {:ok, entry} -> shadowed?(entry, shadow)
       :error -> false
     end
+  end
+
+  # The title names a container word over the product's kind that the product's
+  # own name does not answer for ("Mini Tin Display" over one tin, "Display -
+  # Full Case" over the display alone): the container is what it sells. The
+  # product's `meets` count as named, so a collection's "Box" answers for the
+  # title's "Box", and a synonym that repeats a word ("Booster Display Box" ->
+  # "Booster Box Box") stays one container.
+  defp container_excess?(offer_tokens, entry) do
+    extra =
+      offer_tokens
+      |> MapSet.new()
+      |> MapSet.difference(MapSet.union(entry.tokens, entry.meets))
+
+    Enum.any?(@containers, fn {word, kinds} ->
+      MapSet.member?(extra, word) and (kinds == :any or entry.kind in kinds)
+    end)
   end
 
   # A product that answers for the title's "box" or "collection" without
@@ -1962,7 +2062,6 @@ defmodule TcgCheap.Sealed.Matcher do
       |> String.replace(purchase_limit_regex(), " ")
       |> String.replace(single_item_regex(), " ")
       |> String.replace(counted_paket_regex(), "\\1 booster")
-      |> without_negated_phrases()
 
     @synonyms
     |> Enum.reduce(padded, fn {from, to}, acc ->
@@ -1975,16 +2074,78 @@ defmodule TcgCheap.Sealed.Matcher do
     |> Enum.reject(&(&1 in @stopwords))
   end
 
-  # Drops the printing or packaging phrase a negation stands before ("no
-  # cardboard packaging"), leaving the negation: it says the product is the
-  # other one, so the phrase is no synonym and states no printing.
-  defp without_negated_phrases(text) do
-    Enum.reduce(@stated_printings, text, fn {phrase, _tokens}, text ->
-      Enum.reduce(@negations, text, fn negation, text ->
-        String.replace(text, " " <> negation <> " " <> phrase <> " ", " " <> negation <> " ")
+  # The veto a title carries: a negation or a source word that reaches a unit
+  # phrase says the offer is not that product (or any product) at all, so no
+  # word is removed and nothing smaller is matched.
+  defp title_veto(title) do
+    case negated_unit(title) do
+      nil ->
+        case source_container(title) do
+          nil -> nil
+          phrase -> %{reason: "source container", detail: phrase}
+        end
+
+      phrase ->
+        %{reason: "negated unit", detail: phrase}
+    end
+  end
+
+  # A negation reaches a unit phrase in its own clause ("geen Boosterbox",
+  # "not a Booster Box Case"), at most two words away: "No damage - Booster
+  # Display" negates the damage, not the display.
+  defp negated_unit(title) do
+    title
+    |> title_clauses()
+    |> Enum.find_value(fn words ->
+      Enum.find_value(Enum.with_index(words), fn {word, at} ->
+        word in @negations && phrase_after(words, at + 1, 2)
       end)
     end)
   end
+
+  # A title saying where the pack comes from ("Booster uit Boosterbox",
+  # "Booster from a Booster Box") names the container it left: it is no
+  # product, however far the phrase stands.
+  defp source_container(title) do
+    words = title |> title_clauses() |> List.flatten()
+
+    Enum.find_value(Enum.with_index(words), fn {word, at} ->
+      word in ["from", "uit"] && phrase_after(words, at + 1, length(words))
+    end)
+  end
+
+  # The first unit phrase in `words` at or after `from`, with at most
+  # `max_between` words before it: "from a Booster Box" (one word) reaches,
+  # "no damage - Booster Display" does not (a clause break).
+  defp phrase_after(words, from, max_between) do
+    rest = Enum.drop(words, from)
+
+    Enum.find_value(@unit_phrases_longest_first, fn {phrase, _tokens} ->
+      if phrase_at?(rest, String.split(phrase, " "), max_between), do: phrase
+    end)
+  end
+
+  defp phrase_at?(words, phrase_words, max_between) do
+    Enum.any?(0..max_between, fn between ->
+      Enum.take(Enum.drop(words, between), length(phrase_words)) == phrase_words
+    end)
+  end
+
+  # The title's clauses as normalized words: a dash, bracket, comma or colon
+  # ends a negation's reach.
+  defp title_clauses(title) do
+    title
+    |> String.downcase()
+    |> String.replace("ł", "l")
+    |> :unicode.characters_to_nfd_binary()
+    |> String.replace(diacritic_regex(), "")
+    |> String.replace("&", " and ")
+    |> String.split(clause_break_regex(), trim: true)
+    |> Enum.map(&(&1 |> normalize() |> String.split(" ", trim: true)))
+  end
+
+  defp clause_break_regex,
+    do: CompiledRegex.get(fn -> ~r/[-–—,;:()\[\]{}\/|!?.…]+/u end)
 
   # A Japanese set code ("sv11b", "sv2a": an English set's has no letter) names
   # a Japanese edition as well as "Japanese" does, but for the Korean and
