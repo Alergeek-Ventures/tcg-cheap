@@ -700,10 +700,10 @@ defmodule TcgCheapWeb.ArticleComponents do
     |> Enum.take(count)
   end
 
-  # A shipped parcel's tape, label and stamp: the delivery page's marks, and the
-  # three things a buyer photographs before opening it.
+  # A parcel's side, label and tape: the three things the opening recording
+  # shows before the box is cut open.
   defp drawing_marks(:parcel, count) do
-    [{22, 58, 150, 74}, {276, 96, 199, 99}, {22, 190, 100, 170}]
+    [{22, 130, 62, 130}, {276, 96, 199, 99}, {22, 58, 150, 74}]
     |> Enum.take(count)
   end
 
