@@ -10,7 +10,16 @@ defmodule TcgCheap.Sealed.ProductPage do
   alias TcgCheap.Repo
   alias TcgCheap.Sealed
 
-  alias TcgCheap.Sealed.{Market, PriceGuide, Product, Shops, Stock, Summary}
+  alias TcgCheap.Sealed.{
+    ExpansionLogo,
+    Expansions,
+    Market,
+    PriceGuide,
+    Product,
+    Shops,
+    Stock,
+    Summary
+  }
 
   @history_days 90
   # Products an out-of-stock product's page offers instead.
@@ -38,64 +47,129 @@ defmodule TcgCheap.Sealed.ProductPage do
   """
   @spec read(String.t(), DateTime.t(), Market.t()) :: {:ok, map()} | :error
   def read(slug, %DateTime{} = now, %Market{} = market \\ Market.poland()) do
-    # One connection for the whole page: the reads below share it, so the page
-    # takes one checkout of the pool instead of one per query.
-    Repo.checkout(fn -> read_page(slug, now, market) end)
+    # The product and its booster products come first: they decide whether the
+    # page shows a set's cards, and so whether it needs the shared lists at all.
+    case Repo.checkout(fn -> plan_page(slug) end) do
+      :error ->
+        :error
+
+      {:ok, plan} ->
+        shared = shared_lists(plan)
+
+        # One connection for the rest of the page: its reads share it, so the
+        # page takes one checkout of the pool instead of one per query.
+        Repo.checkout(fn -> read_page(plan, now, market, shared) end)
+    end
   end
 
-  defp read_page(slug, now, market) do
+  # What the page shows, read together: the product itself and the booster
+  # products its contents name.
+  defp plan_page(slug) do
     case Sealed.get_product_by_slug!(slug, load: [:stored_photo_page_url, :photo_placeholder]) do
       nil ->
         :error
 
       product ->
-        today = DateTime.to_date(now)
-        rate = Market.cardmarket_rate(market, today)
-
-        priced =
-          now
-          |> Sealed.current_offers([product.id])
-          |> Market.priced(market, today)
-          # By the price compared in the verdict: a shop abroad's with delivery.
-          |> Enum.sort_by(fn {offer, item, compared} ->
-            {not offer.in_stock, Decimal.to_float(compared || item), offer.shop}
-          end)
-
-        offers = for {offer, item, _compared} <- priced, do: %{offer | price: item}
-
-        compared =
-          for {offer, item, %Decimal{} = price} <- priced,
-              do: Market.compared_offer(offer, item, price)
-
-        since = Date.add(today, -(@history_days - 1))
-        history = price_history(product.id, market, since)
-
-        summary =
-          Summary.of(product, compared, PriceGuide.usual(history, today), {rate, market}, now)
-
-        past_history = with_last_stocked_day(history, product.id, since, market)
         boosters = boosters(product)
 
         {:ok,
-         Map.merge(summary, %{
-           past: PriceGuide.past(past_history, summary.verdict.cheapest, today, market),
-           offers: offers,
-           compared: Map.new(priced, fn {offer, _item, compared} -> {offer.id, compared} end),
-           history: history,
-           today: today,
-           eur_rate: rate,
-           market: market,
-           suggested_price:
-             polish_only(market, fn -> Sealed.get_suggested_price_for_product!(product.id) end),
-           retail_deals:
-             polish_only(market, [], fn ->
-               Sealed.list_current_retail_deals!(today, query: [filter: [product_id: product.id]])
-             end),
+         %{
+           product: product,
            boosters: boosters,
-           booster_odds: booster_odds(product, boosters, market),
-           booster_set: booster_set(product, market)
-         })}
+           odds_groups: booster_odds_groups(product, boosters)
+         }}
     end
+  end
+
+  # The page's shared, cache-backed lists, resolved before the lease and only
+  # when the page shows a set's cards: their loaders read the database on their
+  # own connection, and a page without a set never uses them. A cold or
+  # failing read therefore cannot delay a product page that would not show
+  # them.
+  defp shared_lists(%{product: product, boosters: boosters, odds_groups: groups} = plan) do
+    if sets_shown?(plan) do
+      %{
+        expansion_names: Expansions.names(expansion_ids(product, boosters, groups)),
+        expansion_logo_sources: ExpansionLogo.sources()
+      }
+    else
+      %{}
+    end
+  end
+
+  # The expansion ids the page's set reads will name: its own set's for a
+  # single booster, and each booster product's a box's odds cover.
+  defp expansion_ids(product, boosters, groups) do
+    ids =
+      Enum.map(groups, fn {name, _items} ->
+        Map.fetch!(boosters, name).cardmarket_expansion_id
+      end)
+
+    ids = if english_booster?(product), do: [product.cardmarket_expansion_id | ids], else: ids
+
+    Enum.reject(ids, &is_nil/1)
+  end
+
+  defp sets_shown?(%{product: product, odds_groups: groups}),
+    do: groups != [] or english_booster?(product)
+
+  defp read_page(
+         %{product: product, boosters: boosters, odds_groups: groups} = plan,
+         now,
+         market,
+         shared
+       ) do
+    today = DateTime.to_date(now)
+
+    # A page that shows a set's cards prices them with the same rates as its
+    # verdict: one context serves both. A page without a set needs only the
+    # euro's rate.
+    context =
+      if sets_shown?(plan), do: Map.merge(Cards.Guide.context(market, today), shared)
+
+    rate = if context, do: context.rate, else: Market.cardmarket_rate(market, today)
+
+    priced =
+      now
+      |> Sealed.current_offers([product.id])
+      |> Market.priced(market, today)
+      # By the price compared in the verdict: a shop abroad's with delivery.
+      |> Enum.sort_by(fn {offer, item, compared} ->
+        {not offer.in_stock, Decimal.to_float(compared || item), offer.shop}
+      end)
+
+    offers = for {offer, item, _compared} <- priced, do: %{offer | price: item}
+
+    compared =
+      for {offer, item, %Decimal{} = price} <- priced,
+          do: Market.compared_offer(offer, item, price)
+
+    since = Date.add(today, -(@history_days - 1))
+    history = price_history(product.id, market, since)
+
+    summary = Summary.of(product, compared, PriceGuide.usual(history, today), {rate, market}, now)
+
+    past_history = with_last_stocked_day(history, product.id, since, market)
+
+    {:ok,
+     Map.merge(summary, %{
+       past: PriceGuide.past(past_history, summary.verdict.cheapest, today, market),
+       offers: offers,
+       compared: Map.new(priced, fn {offer, _item, compared} -> {offer.id, compared} end),
+       history: history,
+       today: today,
+       eur_rate: rate,
+       market: market,
+       suggested_price:
+         polish_only(market, fn -> Sealed.get_suggested_price_for_product!(product.id) end),
+       retail_deals:
+         polish_only(market, [], fn ->
+           Sealed.list_current_retail_deals!(today, query: [filter: [product_id: product.id]])
+         end),
+       boosters: boosters,
+       booster_odds: set_odds(groups, boosters, market, context),
+       booster_set: booster_set(product, market, context)
+     })}
   end
 
   @doc """
@@ -211,13 +285,14 @@ defmodule TcgCheap.Sealed.ProductPage do
   # Smaller English packs share the set's card pool, but not its standard-pack odds.
   defp booster_set(
          %Product{kind: :booster, edition: :en, cardmarket_expansion_id: id} = product,
-         market
+         market,
+         context
        ) do
-    set = Cards.SetCards.read(id, market)
+    set = Cards.SetCards.read(id, market, context)
     Map.put(set, :smaller_pack?, smaller_pack?(product, set.standard_pack_size))
   end
 
-  defp booster_set(_product, _market), do: nil
+  defp booster_set(_product, _market, _context), do: nil
 
   defp smaller_pack?(product, standard) do
     size = Product.pack_size(product)
@@ -225,23 +300,26 @@ defmodule TcgCheap.Sealed.ProductPage do
   end
 
   # English odds fit English packs only.
-  defp booster_odds(%Product{edition: :en, contents: %{items: items}}, boosters, market) do
+  defp booster_odds_groups(%Product{edition: :en, contents: %{items: items}}, boosters) do
     items
     |> Enum.filter(&(&1.type == :booster and Map.has_key?(boosters, &1.name)))
     |> Enum.group_by(& &1.name)
     |> Enum.sort_by(&elem(&1, 0))
-    |> set_odds(boosters, market)
   end
 
-  defp booster_odds(_product, _boosters, _market), do: []
+  defp booster_odds_groups(_product, _boosters), do: []
+
+  # A single booster's page shows its own set's cards.
+  defp english_booster?(%Product{kind: :booster, edition: :en}), do: true
+  defp english_booster?(_product), do: false
 
   # Each set's odds across its packs and its cards, so the box's page lists
   # them without a trip to the single booster's page.
-  defp set_odds(groups, boosters, market) do
+  defp set_odds(groups, boosters, market, context) do
     Enum.map(groups, fn {name, items} ->
       booster = Map.fetch!(boosters, name)
 
-      Map.merge(Cards.SetCards.odds(booster.cardmarket_expansion_id, market), %{
+      Map.merge(Cards.SetCards.odds(booster.cardmarket_expansion_id, market, context), %{
         name: name,
         slug: booster.slug,
         count: Enum.sum(Enum.map(items, & &1.quantity))
