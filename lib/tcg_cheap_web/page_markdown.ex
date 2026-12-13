@@ -10,6 +10,7 @@ defmodule TcgCheapWeb.PageMarkdown do
   use Gettext, backend: TcgCheapWeb.Gettext
 
   alias TcgCheap.Cards
+  alias TcgCheap.Cards.Expensive
   alias TcgCheap.Sealed.{Catalogue, Editions, Kinds, Market, PriceGuide, RetailDeal}
 
   alias TcgCheapWeb.{
@@ -803,10 +804,10 @@ defmodule TcgCheapWeb.PageMarkdown do
             gettext("Ceny"),
             list(
               Enum.map(page.answers, &single_answer(&1, page.abroad_only?)) ++
-                [delivery_line(page), unoffered_trend(page)]
+                [delivery_line(page), unoffered_trend(page), old_card_note(page)]
             )
           ),
-        else: section("Cardmarket", cardmarket_trend(page))
+        else: section("Cardmarket", [cardmarket_trend(page), old_card_note(page)])
       ),
       history_section(history),
       section(
@@ -855,10 +856,40 @@ defmodule TcgCheapWeb.PageMarkdown do
     ])
   end
 
+  # A card older than the Sword & Shield era: its trend mixes copies in
+  # different condition and graded ones, as the most expensive cards page says.
+  # The warning follows the Cardmarket figure the page writes, not one it
+  # leaves out.
+  defp old_card_note(%{card: card} = page) do
+    if Expensive.old_card?(card) and cardmarket_shown?(page) do
+      gettext(
+        "Przy starszych kartach trend Cardmarket miesza egzemplarze w różnym stanie i z oceną, więc nie mówi, ile kosztuje karta: zwykły Gengar ze Skyridge miał trend 8549 €, a najtańszy egzemplarz kosztował 325 €."
+      )
+    end
+  end
+
+  # The page's Cardmarket figures: each answer's reference where the answer
+  # writes it, and the card's own trend where the page states it. A page that
+  # writes neither talks about no trend: the sentence that says Cardmarket has
+  # no price for it states no figure.
+  defp cardmarket_shown?(%{answers: answers, abroad_only?: abroad_only?} = page) do
+    trend? = not is_nil(Market.in_market(page.price && page.price.trend, page.rate, page.market))
+
+    if singles?() do
+      Enum.any?(answers, &(&1.reference && (&1.cheapest || !abroad_only?))) or
+        (unoffered_trend?(page) and trend?)
+    else
+      trend?
+    end
+  end
+
+  # Where no shop delivers the card, the page states the card's own trend.
+  defp unoffered_trend?(page),
+    do: page.abroad_only? and Enum.all?(page.answers, &is_nil(&1.cheapest))
+
   # Where no shop delivers the card, its Cardmarket trend is the answer.
   defp unoffered_trend(page) do
-    if page.abroad_only? and Enum.all?(page.answers, &is_nil(&1.cheapest)),
-      do: cardmarket_trend(page)
+    if unoffered_trend?(page), do: cardmarket_trend(page)
   end
 
   # Where the card has no shop at home, its prices have no delivery in them:

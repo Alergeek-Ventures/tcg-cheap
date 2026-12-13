@@ -39,6 +39,17 @@ defmodule TcgCheap.Cards.Expensive do
 
   @type filters :: %{set: integer() | nil, stock: :all | :in}
 
+  @doc """
+  Whether the card's set came out before the era this ranking prices
+  (`@since`), where a Cardmarket trend mixes copies in different condition
+  and graded ones, so it does not say what the card costs.
+  """
+  @spec old_card?(map()) :: boolean()
+  def old_card?(%{tcgdex_set: %{released_on: %Date{} = released_on}}),
+    do: Date.compare(released_on, @since) == :lt
+
+  def old_card?(_card), do: false
+
   @doc "The article's figures, from the whole ranking, shared by every render a while."
   @spec overview() :: map()
   def overview, do: Cache.fetch(:expensive_cards_overview, &read_overview/0)
