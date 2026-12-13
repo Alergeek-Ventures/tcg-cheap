@@ -1,21 +1,34 @@
 defmodule TcgCheapWeb.Articles.Slovenia.Fakes do
   @moduledoc """
-  Slovenia's "Ponarejene Pokémon karte": how to tell a counterfeit card from a
-  real one, why a gold or Chinese card is not a fake by itself, and what a
-  buyer can do after buying one.
+  Slovenia's "Ponarejene Pokémon karte": the five points a buyer checks on a
+  card - the border on the back, the edge, the print, the energy symbols and
+  the names - then what an official product costs in the shops, to judge a
+  suspicious offer by, and where a counterfeit bought from a shop can be
+  reported.
 
-  The article reads no prices, so it has no `basis` and no stock branch: its
-  only number is the seizure it quotes. Everything it states about
-  counterfeits, the languages the cards are printed in and where to report a
-  seller is in its "Viri" section, with the day it was checked. The page is
-  deliberately short: it is advice, not data.
+  The card checks are Bulbapedia's counterfeit guide and Cardmarket's spotting
+  guide, read on 13 December 2026 and linked with that day in "Viri" beside the
+  market inspectorate's report page; the page says nothing about how many
+  counterfeits circulate. The prices are today's, read from
+  `TcgCheapWeb.Article.Rows.booster_prices/1` for the region's market: the
+  newest set's products, each with the shop and the basis of its price.
   """
 
   use TcgCheapWeb.Article
 
+  alias TcgCheap.Sealed.Shops
+  alias TcgCheapWeb.Article.Rows
   alias TcgCheapWeb.{ArticleText, Format, Paths}
 
-  @facts_checked_on ~D[2026-12-11]
+  # The checks are not in the database; the page dates them apart from the
+  # prices it reads every day.
+  @facts_checked_on ~D[2026-12-13]
+
+  # Two tiles make a full row on a phone; four do on a wide screen.
+  @tiles 4
+
+  @description "Ponarejeno karto izdajo bledo modra obroba na hrbtu, manjkajoča črna " <>
+                 "plast ob robu in napake v tisku. Ob tem cena uradnega izdelka v trgovinah."
 
   @impl true
   def topic, do: :fakes
@@ -27,123 +40,161 @@ defmodule TcgCheapWeb.Articles.Slovenia.Fakes do
   def title(_data), do: "Ponarejene Pokémon karte: kako jih prepoznaš"
 
   @impl true
-  def description(_data) do
-    "Ponarejeno Pokémon karto izdajo bledo modra obroba, manjkajoča črna plast " <>
-      "na robu in napake v tisku. Kaj preveriš in kaj narediš, če si jo kupil."
-  end
+  def description(_data), do: @description
 
   @impl true
-  def updated_on(_data), do: @facts_checked_on
+  def updated_on(%{today: %Date{} = today}), do: today
+  def updated_on(_no_data), do: @facts_checked_on
 
   @impl true
   def data(region, _now) do
+    rows = Rows.booster_prices(region)
+
     %{
-      facts_checked_on: @facts_checked_on,
-      where_path: Paths.page_path(region, {:article, :where_to_buy})
+      today: rows.today,
+      tiles: tiles(rows.products),
+      shops_path: Paths.page_path(region, {:article, :where_to_buy}),
+      facts_checked_on: @facts_checked_on
     }
+  end
+
+  # The home page's cover: the card's back, the first thing this page shows and
+  # the one place a counterfeit's border colour stands out; a product photo
+  # would repeat the where-to-buy page's booster.
+  @impl true
+  def cover(_data) do
+    %{schematic: %{kind: :card_backs, description: back_diagram().description}}
   end
 
   @impl true
   def blocks(data) do
     [
       {:lead, lead()},
-      {:h2, "Kaj preveri na karti"},
-      {:list, checks()},
-      {:p, sealed_caveat()},
-      {:h2, "Zlata karta: kaj pravi TCG Park"},
-      {:p, gold()},
-      {:h2, "Kitajska karta ni nujno ponaredek"},
-      {:p, languages()},
-      {:h2, "Kaj so našli carinski organi"},
-      {:p, seizure()},
-      {:h2, "Če si ponaredek kupil"},
-      {:list, after_purchase(data)},
-      {:h2, "Viri"},
-      sources(),
-      {:note,
-       "Podatki o ponaredkih, jezikih in zasegu so preverjeni " <>
-         Format.date(data.facts_checked_on) <> "."}
-    ]
+      {:diagram, back_diagram()},
+      {:diagram, card_diagram()},
+      {:diagram, pair_diagram()},
+      {:h2, "Cena in prodajalec"}
+    ] ++
+      price_blocks(data) ++
+      [
+        {:p, after_purchase(data.shops_path)},
+        {:note, facts_note(data.facts_checked_on)},
+        {:h2, "Viri"},
+        {:sources, sources()}
+      ]
   end
 
-  # The answer first: the three signs a buyer can check, as Bulbapedia states
-  # them, and their limit.
+  # The answer first: the mark that gives a fake away on its own, then the page.
   defp lead do
-    "Po Bulbapediji ponaredek izdajo bledo modra obroba hrbtne strani, " <>
-      "manjkajoča črna vmesna plast na robu karte in napake v tisku; noben " <>
-      "preizkus ni stoodstoten. Pri zaprtem booster paketku karte ne moreš " <>
-      "preveriti, dokler ga ne odpreš."
+    "Ponaredek izda obroba na hrbtu: pri uradni karti je temno modra, pri " <>
+      "ponaredku bledo modra."
   end
 
-  defp gold do
-    "V pogostih vprašanjih TCG Parka je opisana uradna zlata različica karte Mew EX " <>
-      "205/165 iz kompleta Pokémon 151 Mew & Mewtwo Promo (Ultra Premium Collection)."
+  # The back, where the border colour the lead names actually shows.
+  defp back_diagram do
+    %{
+      kind: :card_backs,
+      title: "Hrbet karte",
+      description:
+        "Dve karti od zadaj: levo uradna s temno modro obrobo, desno ponaredek " <>
+          "s bledo modro.",
+      callouts: [
+        "Hrbet: pri uradni karti je obroba temno modra.",
+        "Pri ponaredku je obroba na hrbtu bledo modra."
+      ]
+    }
   end
 
-  defp checks do
+  # The four points a buyer inspects on the front, in the drawing's own order.
+  defp card_diagram do
+    %{
+      kind: :card_checkpoints,
+      title: "Kaj preveriš na sprednji strani",
+      description: "Risba karte s štirimi točkami.",
+      marks: [{18, 140, 45, 140}, {85, 10, 85, 42}, {18, 190, 66, 190}, {282, 289, 100, 289}],
+      callouts: [
+        "Rob: črna vmesna plast, ki je pri ponaredku ni.",
+        "Tisk: manjkajoči naglas, na primer é v imenu Pokémon.",
+        "Energijski simboli: napačni, premajhni ali preveliki.",
+        "Imena: napačno napisana imena kart in ilustratorjev."
+      ]
+    }
+  end
+
+  # The three differences the first drawing numbers, drawn side by side: a
+  # name line with and without the accent over "e", a thin and a thick border,
+  # even and oversized energy symbols. Orange marks only the difference.
+  defp pair_diagram do
+    %{
+      kind: :card_pair,
+      title: "Uradna karta in ponaredek od blizu",
+      description:
+        "Dve karti druga ob drugi: levo uradna karta z naglasom v imenu, tanko " <>
+          "obrobo in enakimi energijskimi simboli; desno ponaredek brez naglasa, z " <>
+          "debelo obrobo in enim prevelikim energijskim simbolom.",
+      callouts: [
+        "Ime: naglas je le pri uradni karti.",
+        "Obroba: pri uradni karti tanka, pri ponaredku debela.",
+        "Energijski simboli: pri uradni karti enaki, pri ponaredku eden prevelik."
+      ]
+    }
+  end
+
+  defp price_blocks(%{tiles: []}) do
     [
-      "Obroba na hrbtu: po Bulbapediji je obroba uradne karte temno modra; če je " <>
-        "bledo modra, karta skoraj zagotovo ni uradna.",
-      "Rob karte: po Bulbapediji ima uradna karta poleg sprednje in zadnje plasti še " <>
-        "črno vmesno plast, ki jo vidiš, če natančno pogledaš rob. Ponarejenim kartam " <>
-        "ta plast pogosto manjka.",
-      "Tisk: po Bulbapediji so pogoste napake manjkajoči naglas, na primer é v imenu " <>
-        "Pokémon, napačni ali premajhni energijski simboli ter napačno napisana imena " <>
-        "kart in ilustratorjev; barve in ostrina tiska se razlikujejo.",
-      "Svetloba: po poročanju NL Timesa so ponarejene karte pogosto bolj prosojne od " <>
-        "uradnih, a Bulbapedia opozarja, da preizkus s svetlobo sam po sebi ni " <>
-        "zanesljiv.",
-      "Cena in prodajalec: nizozemska carina med sumljive znake šteje opazno nizko " <>
-        "ceno, nejasnega prodajalca ter drugačen logotip ali embalažo."
+      {:p, "Danes v naših podatkih ni cene uradnega izdelka; cene se obnavljajo vsak dan."}
     ]
   end
 
-  defp sealed_caveat do
-    "Vsi ti preizkusi veljajo za posamezno, odprto karto. Po poročanju NL Timesa " <>
-      "Pokémon priznava, da je ponaredke v zaprtih booster paketkih včasih težko " <>
-      "ločiti od pravih."
-  end
-
-  defp languages do
-    "Po Bulbapediji uradne karte izhajajo v 13 jezikih, med njimi v tradicionalni in " <>
-      "poenostavljeni kitajščini; prej so izhajale tudi v nizozemščini, poljščini in " <>
-      "ruščini. Kitajski napis torej ni dokaz ponaredka."
-  end
-
-  defp seizure do
-    "Carinski organi na Nizozemskem so maja 2026 v pristanišču Rotterdam v enem " <>
-      "kontejnerju našli 1.719.000 ponarejenih kart in jih uničili; objavljeno je " <>
-      "bilo 4. novembra 2026. Polovica kontejnerja je bila napolnjena s kartami, ki " <>
-      "so bile na prvi pogled videti pristne; razlikovale so se po barvah, materialu, " <>
-      "slikah in kakovosti, na njih pa ni bilo sklica na lastnika blagovne znamke."
-  end
-
-  defp after_purchase(data) do
+  defp price_blocks(data) do
     [
-      "Če si karto kupil pri trgovcu v EU, lahko od nakupa na daljavo odstopiš v " <>
-        "14 dneh; postopek in izjeme opisuje " <>
-        ArticleText.link("pregled trgovin", data.where_path) <> ".",
-      "Kršitev lahko prijaviš Tržnemu inšpektoratu. Na njegovi strani piše: " <>
-        "»Pred oddajo prijave preverite pristojnosti Tržnega inšpektorata.« Obrazec " <>
-        "je na portalu eUprava."
+      {:p, price_intro()},
+      {:products, data.tiles}
     ]
+  end
+
+  # The price of the official product is the figure a suspicious offer is
+  # compared with.
+  defp price_intro do
+    "Ceno sumljive ponudbe primerjaj s ceno uradnega izdelka pri trgovcih, ki " <>
+      "jih beremo."
+  end
+
+  defp after_purchase(path) do
+    "Vračilo pri trgovcu v EU opisuje " <>
+      ArticleText.link("pregled trgovin", path) <>
+      "; kršitev prijaviš Tržnemu inšpektoratu prek eUprave."
+  end
+
+  # The newest English products in stock, with the shop and the basis of each
+  # price: the reference a suspicious sealed offer is compared with.
+  defp tiles(products) do
+    products
+    |> Enum.take(@tiles)
+    |> Enum.map(fn product ->
+      Map.merge(product.photo, %{
+        name: product.name,
+        price: Format.price(product.price),
+        note: Shops.name(product.shop) <> " · " <> basis(product.basis),
+        path: product.path
+      })
+    end)
+  end
+
+  defp basis(:domestic), do: "brez dostave"
+  defp basis(_abroad), do: "z dostavo v Slovenijo"
+
+  defp facts_note(checked_on) do
+    Format.sentence("Podatki so preverjeni " <> Format.date(checked_on) <> ".")
   end
 
   defp sources do
-    {:sources,
-     [
-       {"NL Times: 1.719.000 ponarejenih kart v kontejnerju v Rotterdamu (4. 11. 2026)",
-        "https://nltimes.nl/2026/11/04/17-million-counterfeit-pokemon-cards-found-rotterdam-shipping-container"},
-       {"Douane: 1,7 milijona ponarejenih kart zaseženih v Rotterdamu (4. 11. 2026)",
-        "https://www.douane.nl/douane-onderschept-1-7-miljoen-nep-pokemonkaarten/"},
-       {"Bulbapedia: Counterfeit card – preizkusi obrobe, roba in svetlobe",
-        "https://bulbapedia.bulbagarden.net/wiki/Counterfeit_card"},
-       {"Bulbapedia: Pokémon Trading Card Game – jeziki izdaj",
-        "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Trading_Card_Game"},
-       {"TCG Park: pogosta vprašanja – zlata karta Mew EX 205/165",
-        "https://www.tcgpark.com/si/pogosta-vprasanja"},
-       {"Tržni inšpektorat: prijava kršitve prek portala eUprava",
-        "https://www.gov.si/drzavna-uprava/organi-v-sestavi/trzni-inspektorat/"}
-     ]}
+    [
+      {"Bulbapedia: ponarejene karte – obroba, rob in tisk",
+       "https://bulbapedia.bulbagarden.net/wiki/Counterfeit_card"},
+      {"Cardmarket: kako prepoznati ponaredek", "https://help.cardmarket.com/en/Counterfeits"},
+      {"Tržni inšpektorat: prijava kršitve prek portala eUprava",
+       "https://www.gov.si/drzavna-uprava/organi-v-sestavi/trzni-inspektorat/"}
+    ]
   end
 end

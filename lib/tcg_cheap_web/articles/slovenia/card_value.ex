@@ -1,25 +1,26 @@
 defmodule TcgCheapWeb.Articles.Slovenia.CardValue do
   @moduledoc """
-  Slovenia's "Koliko je vredna Pokémon karta?": what today's stock actually
-  costs, how those prices spread, and how to check one card against them.
+  Slovenia's "Koliko je vredna Pokémon karta?": how a reader finds a card's
+  price - the Cardmarket trend, which is the card's one price, with the
+  cheapest shop offer under it - how today's stock prices spread, and how to
+  read one card's page.
 
   The figures are today's, from `TcgCheap.Cards.Value.guide/1` for the region's
-  market: every English card in stock once, at its cheapest offer, with the
-  spread of those prices. The read's `basis` says whose shops the prices are,
-  and the article words each basis separately: a market with no singles shop
-  of its own prices the cards of the shops abroad that deliver there. A nil
-  spread has three different causes (no shop selling singles, no stock, no
-  rate), and the page says which one the read reports.
+  market, in the rows `TcgCheapWeb.Article.Rows.card_value/1` builds; the
+  layout writes them. The read's basis says whose shops the prices are: a
+  market with no singles shop of its own prices the cards of the shops abroad
+  that deliver there, and the rows then take a few of the dearest-cards ranking
+  as the example cards.
 
-  The page does not explain what makes a card valuable: the read has no such
-  fact, so the section that would have promised it is gone and the prose only
-  says how the table counts and what the site does show elsewhere.
+  A shop price is stock, not a valuation: the layout's basis sentence says so.
+  The example tiles head with the trend and print the shop's offer under it,
+  and the note over them says which is the price. A card without a trend names
+  the gap instead of a price.
   """
 
   use TcgCheapWeb.Article
 
-  alias TcgCheap.Cards.Value
-  alias TcgCheapWeb.{ArticleText, Format, Paths}
+  alias TcgCheapWeb.Article.{Layouts, Rows}
 
   @impl true
   def topic, do: :card_value
@@ -31,216 +32,99 @@ defmodule TcgCheapWeb.Articles.Slovenia.CardValue do
   def title(_data), do: "Koliko je vredna Pokémon karta?"
 
   @impl true
-  def description(nil) do
-    "Koliko je vredna Pokémon karta: cene iz današnje ponudbe in kako preveriš " <>
-      "svojo karto."
-  end
-
-  def description(%{median: %Decimal{} = median}) do
-    "Mediana cene posamezne karte v ponudbi je #{Format.price(median)}. Kako " <>
-      "preveriš svojo karto."
-  end
-
-  def description(_no_prices) do
-    "Koliko je vredna Pokémon karta: cene iz današnje ponudbe in kako preveriš " <>
-      "svojo karto."
+  def description(_data) do
+    "Koliko je vredna Pokémon karta: trend Cardmarket, cene v ponudbi in razpon " <>
+      "ter kako ceno prebrati na strani karte."
   end
 
   @impl true
-  def updated_on(%{on: on}), do: on
+  def updated_on(%{today: today}), do: today
+
   def updated_on(_no_data), do: Date.utc_today()
 
   @impl true
-  def data(region, now) do
-    guide = Value.guide(region.market)
+  def data(region, _now) do
+    rows = Rows.card_value(region, examples: :rule)
 
-    guide.spread
-    |> summary(guide.scale, now)
-    |> Map.merge(%{
-      basis: guide.basis,
-      cards_path: Paths.page_path(region, :cards),
-      expensive_path: Paths.page_path(region, {:article, :expensive_cards}),
-      shops_path: Paths.page_path(region, {:article, :where_to_buy})
-    })
+    %{today: rows.today, rows: rows}
   end
 
-  # The figures the spread carries, each of them absent when the market has no
-  # single card to price.
-  defp summary(spread, scale, now) do
+  @impl true
+  def blocks(%{rows: rows}), do: Layouts.card_value(rows, text(rows))
+
+  # The page's words: the layout writes the prices, the counts and the links
+  # into them. The card's price is the trend; the cheapest shop offer is the
+  # second line.
+  defp text(rows) do
     %{
-      on: spread_on(spread, now),
-      spread: spread,
-      scale: scale,
-      count: field(spread, :count),
-      median: field(spread, :median),
-      ninetieth: field(spread, :ninetieth),
-      max: field(spread, :max),
-      over: field(spread, :over),
-      over_count: field(spread, :over_count),
-      bins: bins(spread),
-      top_bin: top_bin(spread)
+      lead:
+        "Cena karte je trend Cardmarket. Na njeni strani je zgoraj najnižja ponudba " <>
+          "trgovine na zalogi z oceno cene; na seznamu kart je cena trend. Če karte " <>
+          "nihče nima na zalogi, ostane le trend.",
+      lead_empty:
+        "V naših podatkih danes nima cene nobena angleška karta. Cene se obnovijo " <>
+          "vsak dan.",
+      lead_cardmarket:
+        "Trgovine, ki jih beremo, ne prodajajo posameznih kart, zato stran karte " <>
+          "pokaže le trend Cardmarket v evrih. Isti trend ima seznam kart.",
+      cards_link: "na seznamu kart",
+      cards_trends: "Seznam kart s trendi %{cards}.",
+      cards_prices: "Vse angleške karte so %{cards}.",
+      market_unknown: "brez trenda Cardmarket",
+      no_offer: "ni ponudbe trgovine",
+      median: "Mediana",
+      median_caption: "polovica od %{cards}",
+      ninetieth: "Devet od desetih",
+      ninetieth_caption: "stane toliko ali manj",
+      dearest_max: "Najdražja",
+      max_caption: "ena karta",
+      over_detail: "%{cards} nad %{price}",
+      count: "Karet v podatkih",
+      count_caption: "angleških kart",
+      where_shops: "v slovenskih trgovinah",
+      where_abroad: "v ponudbi trgovin v tujini",
+      prices_heading: "Koliko karte stanejo",
+      prices_basis:
+        "Najnižje cene pri %{count} angleških kartah %{where}; cena zaloge, ne " <>
+          "ocena vrednosti tvoje karte.",
+      band_from: "od %{price}",
+      band_to: "do %{price}",
+      examples_heading: "Primeri kart",
+      delivery_included: "s dostavo v Slovenijo",
+      delivery_separate: "dostava na strani karte",
+      basis_domestic: "brez dostave",
+      read_heading: "Kako brati ceno na strani karte",
+      read_shops:
+        "Zgoraj je najnižja ponudba na zalogi in ocena cene; cena slovenske trgovine " <>
+          "je brez dostave, ponudba iz tujine pa z dostavo, kadar karto prodaja tudi " <>
+          "slovenska trgovina, sicer brez dostave. Če se tuja ponudba tudi z dostavo " <>
+          "uvrsti pod slovensko ceno, stran pokaže njeno ponudbo. Cena na Cardmarketu je z " <>
+          "dostavo, kadar karto prodaja tudi slovenska trgovina; kadar jo imajo samo " <>
+          "trgovine v tujini, je brez dostave.",
+      read_abroad:
+        "Zgoraj je najnižja ponudba trgovine v tujini na zalogi in ocena cene. Karto v " <>
+          "naših podatkih prodajajo samo trgovine v tujini, zato sta cena ponudbe in " <>
+          "cena na Cardmarketu brez dostave; dostava se plača posebej.",
+      good_price: good_price(rows.basis),
+      scanner: "Karto prepozna tudi %{link}.",
+      scanner_link: "skener s kamero",
+      where: "Kje karte kupiti, z dostavo in posameznimi kartami, povzema %{link}.",
+      where_link: "pregled trgovin"
     }
   end
 
-  defp spread_on(%{on: on}, _now), do: on
-  defp spread_on(_no_spread, now), do: DateTime.to_date(now)
-
-  defp field(nil, _key), do: nil
-  defp field(spread, key), do: Map.get(spread, key)
-
-  defp bins(nil), do: []
-
-  defp bins(spread) do
-    spread.bins
-    |> Enum.reject(&(&1.count == 0))
-    |> Enum.map(&%{label: range_label(&1), count: &1.count})
+  # The good price is measured against the bare Cardmarket price, whatever the
+  # page shows with delivery.
+  defp good_price(:shops) do
+    "Dobra cena je vsaj 5 % nižja od cene na Cardmarketu; kadar karto prodaja tudi " <>
+      "slovenska trgovina, tudi vsaj 5 % nižja od cene na Cardmarketu brez dostave. Pri " <>
+      "poceni kartah, posebnih vzorcih, prvih izdajah in kartah brez cene na Cardmarketu " <>
+      "se cena ne oceni."
   end
 
-  defp top_bin(nil), do: nil
-
-  defp top_bin(spread) do
-    spread.bins
-    |> Enum.reject(&(&1.count == 0))
-    |> Enum.max_by(& &1.count, fn -> nil end)
-    |> case do
-      nil -> nil
-      bin -> %{label: range_label(bin), count: bin.count}
-    end
-  end
-
-  defp range_label(%{from: 0, to: nil}), do: "vse cene"
-
-  defp range_label(%{to: nil, from: from}),
-    do: "od #{Format.price(Decimal.new(from))}"
-
-  defp range_label(%{from: 0, to: to}),
-    do: "pod #{Format.price(Decimal.new(to))}"
-
-  defp range_label(%{from: from, to: to}),
-    do: Format.price_range(Decimal.new(from), Decimal.new(to))
-
-  @impl true
-  def blocks(%{spread: nil, basis: basis} = data) do
-    [
-      {:lead, no_prices(data, basis)},
-      {:p, what_the_site_shows()},
-      links(data)
-    ]
-    |> Enum.flat_map(&List.wrap/1)
-  end
-
-  def blocks(data) do
-    [
-      {:lead, lead(data)},
-      {:h2, "Kaj kaže današnja ponudba"},
-      {:p, stock_intro(data)},
-      {:table, ["Cenovni razred", "Kart"], bin_rows(data)},
-      {:note, "Meja razreda pripada višjemu razredu: 1,00 € je v razredu 1,00 €–2,00 €."},
-      {:p, counting()},
-      {:h2, "Kako preveriš svojo karto"},
-      {:list, checks(data)},
-      links(data)
-    ]
-    |> Enum.flat_map(&List.wrap/1)
-  end
-
-  # The answer first: the middle of today's prices and the rare dear card.
-  defp lead(data) do
-    "V današnji ponudbi " <>
-      ArticleText.plural(data.count, ["je", "je", "sta", "so"]) <>
-      " #{Format.number(data.count)} " <>
-      ArticleText.plural(data.count, ["kart", "karta", "karti", "karte"]) <>
-      ", vsaka pri svoji najcenejši ponudbi. Mediana je #{Format.price(data.median)}, " <>
-      "devet od desetih kart pa ni dražjih od #{Format.price(data.ninetieth)}. " <>
-      "Najdražja karta stane #{Format.price(data.max)}." <>
-      first_sentence(data.basis)
-  end
-
-  defp first_sentence(:cardmarket) do
-    " Cene so trend na Cardmarketu, ker v naših podatkih ni posameznih kart v " <>
-      "ponudbi trgovin, ki jih beremo."
-  end
-
-  defp first_sentence(:abroad) do
-    " V naših podatkih danes ni posameznih kart slovenskih trgovin, zato so to " <>
-      "cene trgovin v tujini, ki pošiljajo v Slovenijo; dostava ni všteta."
-  end
-
-  defp first_sentence(:shops) do
-    " To so cene ponudb slovenskih trgovin, ki prodajajo posamezne karte."
-  end
-
-  defp no_prices(%{basis: :cardmarket}, :cardmarket) do
-    "Danes v naših podatkih ni posameznih kart v ponudbi trgovin, ki jih beremo, " <>
-      "zato o vrednosti karte iz naše ponudbe ne moremo povedati ničesar."
-  end
-
-  defp no_prices(%{scale: nil}, _basis) do
-    "Danes razpona cen ne moremo pokazati, ker nimamo pretvorbenega tečaja, s " <>
-      "katerim bi cene preračunali v evre."
-  end
-
-  defp no_prices(_data, _basis) do
-    "Danes v naših podatkih ni posameznih kart v ponudbi, zato razpona cen ne " <>
-      "moremo pokazati."
-  end
-
-  # What a reader without a spread can still open: the card page and the list.
-  defp what_the_site_shows do
-    "Stran karte pokaže ponudbe trgovin s stanjem karte in dostavo ter trend na " <>
-      "Cardmarketu; seznam kart kaže le trend."
-  end
-
-  defp stock_intro(%{top_bin: %{label: label, count: count}} = data) do
-    "Tabela razdeli današnje cene v razrede. Največ kart je v razredu #{label}: " <>
-      "#{Format.number(count)}. " <> over_sentence(data)
-  end
-
-  defp over_sentence(%{over: over, over_count: 0}) do
-    "Nobena karta ni dražja od #{Format.price(Decimal.new(over))}."
-  end
-
-  defp over_sentence(%{over: over, over_count: count}) do
-    "Kart, dražjih od #{Format.price(Decimal.new(over))}, je #{Format.number(count)}."
-  end
-
-  defp bin_rows(data) do
-    Enum.map(data.bins, fn bin -> [bin.label, Format.number(bin.count)] end)
-  end
-
-  # How the table counts, and whose prices they are: two facts, one paragraph.
-  defp counting do
-    "Vsaka karta šteje enkrat, pri svoji najcenejši ponudbi; stanja karte tabela ne " <>
-      "loči. Cene so za angleške karte; cene kart v drugem jeziku niso zajete, zato " <>
-      "jih ne primerjaj s temi številkami."
-  end
-
-  defp checks(_data) do
-    [
-      "Poišči na dnu karte številko (npr. 205/165) in simbol seta.",
-      "Odpri stran karte: tam so ponudbe trgovin (dostava je ob ponudbi) in " <>
-        "trend na Cardmarketu, ki velja za vse jezike in stanja. Seznam kart kaže " <>
-        "le trend.",
-      "Preveri stanje karte pri ponudbi na strani karte; naša tabela stanja ne loči.",
-      "Če je karta ocenjena, je v ohišju in njena cena ni v tej tabeli."
-    ]
-  end
-
-  defp links(data) do
-    parts =
-      [
-        data.expensive_path &&
-          "Katerih deset kart je danes najdražjih, piše v " <>
-            ArticleText.link("seznamu najdražjih kart", data.expensive_path) <> ".",
-        data.shops_path &&
-          "Povezavo na pravila vračila pri nakupu na daljavo najdeš v " <>
-            ArticleText.link("pregledu trgovin", data.shops_path) <> "."
-      ]
-      |> Enum.reject(&is_nil/1)
-
-    case parts do
-      [] -> nil
-      parts -> {:p, Enum.join(parts, " ")}
-    end
+  defp good_price(_abroad) do
+    "Dobra cena je vsaj 5 % nižja od cene na Cardmarketu, ki je brez dostave, " <>
+      "enako kot cena ponudbe. Pri poceni kartah, posebnih vzorcih, prvih izdajah in " <>
+      "kartah brez cene na Cardmarketu se cena ne oceni."
   end
 end
