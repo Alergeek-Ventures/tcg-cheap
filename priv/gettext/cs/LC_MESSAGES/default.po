@@ -5262,7 +5262,7 @@ msgstr "Dnes není v obchodě doma."
 #: lib/tcg_cheap_web/shops_text.ex:86
 #, elixir-autogen, elixir-format
 msgid "Dziś nie ma go w sklepie za granicą."
-msgstr "Dnes není v obchodě v zahraničí."
+msgstr "Dnes ho nemá žádný obchod v zahraničí."
 
 #: lib/tcg_cheap_web/shops_text.ex:111
 #, elixir-autogen, elixir-format
