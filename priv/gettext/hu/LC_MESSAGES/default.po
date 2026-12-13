@@ -8,8 +8,8 @@ msgstr ""
 #, elixir-autogen
 msgid "%{number} dnia"
 msgid_plural "%{number} dni"
-msgstr[0] "%{number} napról"
-msgstr[1] "%{number} napról"
+msgstr[0] "%{number} nap"
+msgstr[1] "%{number} nap"
 
 #: lib/tcg_cheap_web/format.ex:349
 #, elixir-autogen
@@ -196,7 +196,7 @@ msgstr "A helyedet csak a böngésződ jegyzi meg, mi nem tároljuk. A távolsá
 #: lib/tcg_cheap_web/live/single_live.ex:577
 #, elixir-autogen, elixir-format
 msgid "Mamy ceny z %{days} (od %{date}). Wykres pokażemy, gdy będzie ich co najmniej %{minimum}."
-msgstr "%{days} vannak áradataink (%{date} óta). A grafikont akkor mutatjuk, ha legalább %{minimum} nap adatai összegyűlnek."
+msgstr "%{days}nyi adatunk van (%{date} óta). A grafikont akkor mutatjuk, ha legalább %{minimum} nap adatai összegyűlnek."
 
 #: lib/tcg_cheap_web/visitor_location.ex:305
 #, elixir-autogen, elixir-format
@@ -5351,7 +5351,7 @@ msgstr "A bolti árak szállítási díj nélkül értendők, kivéve, ha a bolt
 #: lib/tcg_cheap_web/live/single_live.ex:596
 #, elixir-autogen, elixir-format
 msgid "Ceny z %{days} (od %{first} do %{last}): najniżej %{low}, najwyżej %{high}."
-msgstr "Árak %{days} alapján (%{first}–%{last}): legalacsonyabb %{low}, legmagasabb %{high}."
+msgstr "%{days} árai alapján (%{first}–%{last}): legalacsonyabb %{low}, legmagasabb %{high}."
 
 #: lib/tcg_cheap_web/live/graded_cards_live.ex:150
 #, elixir-autogen, elixir-format
