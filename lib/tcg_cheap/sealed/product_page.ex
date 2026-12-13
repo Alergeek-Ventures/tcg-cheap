@@ -22,6 +22,8 @@ defmodule TcgCheap.Sealed.ProductPage do
   }
 
   @history_days 90
+  # A Cardmarket id fits PostgreSQL's bigint; a longer one names no product.
+  @max_cardmarket_id 9_223_372_036_854_775_807
   # Products an out-of-stock product's page offers instead.
   @in_stock_from_set 4
   # Unrated offers (too few shops, or a Cardmarket comparison) rank between
@@ -170,6 +172,30 @@ defmodule TcgCheap.Sealed.ProductPage do
        booster_odds: set_odds(groups, boosters, market, context),
        booster_set: booster_set(product, market, context)
      })}
+  end
+
+  @doc """
+  The slug `slug` should carry instead, when it was built on an older name of
+  its product: every product slug ends in its Cardmarket id
+  (`TcgCheap.Sealed.Catalogue.slug/2`), so an old address still finds its
+  product. The name part is decoration: any prefix before the id finds the
+  product and answers with its current address. Nil when the address is the
+  product's own, or no product's at all.
+  """
+  @spec moved_slug(String.t()) :: String.t() | nil
+  def moved_slug(slug) do
+    with [_, id] <- Regex.run(~r/-(\d{1,19})\z/, slug),
+         id = String.to_integer(id),
+         true <- id in 1..@max_cardmarket_id,
+         [%Product{slug: current} | _] <- products_with_cardmarket_id(id) do
+      if current == slug, do: nil, else: current
+    else
+      _no_product -> nil
+    end
+  end
+
+  defp products_with_cardmarket_id(id) do
+    Sealed.list_products!(query: [filter: [cardmarket_id: id], select: [:slug]])
   end
 
   @doc """

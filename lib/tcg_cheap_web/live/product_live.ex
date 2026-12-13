@@ -17,6 +17,8 @@ defmodule TcgCheapWeb.ProductLive do
   import TcgCheapWeb.SiteComponents
   import TcgCheapWeb.VerdictComponents
 
+  alias Plug.Conn
+  alias Plug.Conn.Query
   alias TcgCheap.Sealed.{Editions, Kinds, ProductPage, RetailDeal}
   alias TcgCheapWeb.{Analytics, Format, Languages, Paths, SEO, VisitorLocation}
 
@@ -26,7 +28,7 @@ defmodule TcgCheapWeb.ProductLive do
   end
 
   @impl true
-  def mount(%{"slug" => slug}, _session, socket) do
+  def mount(%{"slug" => slug} = params, _session, socket) do
     market = socket.assigns.region.market
 
     case ProductPage.read(slug, DateTime.utc_now(), market) do
@@ -49,8 +51,46 @@ defmodule TcgCheapWeb.ProductLive do
          |> track_view(page)}
 
       :error ->
-        raise NotFound
+        case ProductPage.moved_slug(slug) do
+          nil ->
+            raise NotFound
+
+          current ->
+            {:ok,
+             redirect(socket,
+               to: product_path(socket, current) <> request_query(socket, params),
+               status: 301
+             )}
+        end
     end
+  end
+
+  # The page's address in this region, for a product renamed since the link.
+  defp product_path(socket, slug),
+    do: Paths.page_path(socket.assigns.region, {:product, slug})
+
+  # A permanent redirect keeps the query the visitor followed. A connected
+  # mount has no connection to read it from, but the router fills the params
+  # with the query, so it comes from there, without the page's own path param.
+  defp request_query(socket, params) do
+    case socket.private[:connect_info] do
+      %Conn{query_string: ""} -> ""
+      %Conn{query_string: query} -> "?" <> query
+      _connect_info -> params_query(params)
+    end
+  end
+
+  # The query without the page's own path param and LiveView's own keys.
+  defp params_query(%{"slug" => _} = params) do
+    query =
+      for {key, value} <- params,
+          String.starts_with?(key, "_") == false,
+          key != "slug",
+          value not in [nil, ""],
+          into: %{},
+          do: {key, value}
+
+    if query == %{}, do: "", else: "?" <> Query.encode(query)
   end
 
   # A product nobody has in stock sends the visitor to what its set has

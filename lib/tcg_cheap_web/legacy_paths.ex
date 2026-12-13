@@ -1,12 +1,15 @@
 defmodule TcgCheapWeb.LegacyPaths do
   @moduledoc """
-  Permanent redirects, in one hop, from the guide's URL forms without a region
-  prefix, which search engines still hold, to the Polish region's URL:
-  `/produkty/<slug>` to `/pl/produkty/<slug>`, a set or card under a name it
-  no longer has straight to its current one, the markdown versions to theirs
-  and the link-preview cards (`/og/…`) to `/og/pl/…`. The query is kept, but
-  for the parameters a set page absorbs (`TcgCheapWeb.SetCanonical`); a
-  trailing slash is dropped.
+  Permanent redirects from the guide's URL forms without a region prefix, which
+  search engines still hold, to the Polish region's URL: `/produkty/<slug>` to
+  `/pl/produkty/<slug>` - a renamed product straight to its current address -
+  and the markdown versions to theirs, each in one hop. A set or card under a
+  name it no longer has lands on its current one, and the link-preview cards
+  (`/og/…`) move to `/og/pl/…`; a renamed product's card is then moved on by
+  the preview controller, one hop later
+  (`TcgCheapWeb.SocialImageController`). The query is kept, but for the
+  parameters a set page absorbs (`TcgCheapWeb.SetCanonical`); a trailing slash
+  is dropped.
 
   It runs before `TcgCheapWeb.MarkdownNegotiation`, which knows only the
   regions' paths. The root `/` is Poland's home page, where
@@ -17,6 +20,7 @@ defmodule TcgCheapWeb.LegacyPaths do
 
   alias Plug.Conn.Query
   alias TcgCheap.Cards
+  alias TcgCheap.Sealed.ProductPage
   alias TcgCheapWeb.{PageMarkdown, Paths, Region, SetCanonical}
 
   def init(opts), do: opts
@@ -87,6 +91,12 @@ defmodule TcgCheapWeb.LegacyPaths do
       {:ok, _card, _name, path} -> {Paths.localize(Region.poland(), path), conn.query_string}
       :error -> {Paths.page_path(Region.poland(), page), conn.query_string}
     end
+  end
+
+  # A product renamed since the address was made still answers in one hop.
+  defp current({:product, slug}, conn) do
+    {Paths.page_path(Region.poland(), {:product, ProductPage.moved_slug(slug) || slug}),
+     conn.query_string}
   end
 
   defp current(page, conn), do: {Paths.page_path(Region.poland(), page), conn.query_string}
