@@ -7,7 +7,9 @@ defmodule TcgCheap.Sealed.ProductPage do
   """
 
   alias TcgCheap.Cards
+  alias TcgCheap.Repo
   alias TcgCheap.Sealed
+
   alias TcgCheap.Sealed.{Market, PriceGuide, Product, Shops, Stock, Summary}
 
   @history_days 90
@@ -36,6 +38,12 @@ defmodule TcgCheap.Sealed.ProductPage do
   """
   @spec read(String.t(), DateTime.t(), Market.t()) :: {:ok, map()} | :error
   def read(slug, %DateTime{} = now, %Market{} = market \\ Market.poland()) do
+    # One connection for the whole page: the reads below share it, so the page
+    # takes one checkout of the pool instead of one per query.
+    Repo.checkout(fn -> read_page(slug, now, market) end)
+  end
+
+  defp read_page(slug, now, market) do
     case Sealed.get_product_by_slug!(slug, load: [:stored_photo_page_url, :photo_placeholder]) do
       nil ->
         :error
@@ -106,11 +114,19 @@ defmodule TcgCheap.Sealed.ProductPage do
         %DateTime{} = now,
         %Market{} = market
       ) do
+    # The market's in-stock filter can read the shared market stock; it is
+    # resolved before the lease so its loader never runs on this connection.
+    filter = Stock.in_stock_filter(market, now)
+
+    Repo.checkout(fn -> in_stock_from_set_page(product, id, now, market, filter) end)
+  end
+
+  defp in_stock_from_set_page(product, id, now, market, filter) do
     products =
       [
         query: [
           filter:
-            Stock.in_stock_filter(market, now) ++
+            filter ++
               [
                 cardmarket_expansion_id: id,
                 edition: product.edition,
