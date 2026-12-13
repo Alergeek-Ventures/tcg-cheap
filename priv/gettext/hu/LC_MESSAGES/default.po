@@ -2791,11 +2791,6 @@ msgstr "Útmutató"
 msgid "500 najdroższych angielskich kart od ery Sword & Shield, od najdroższej. Wybierz rozszerzenie albo pokaż tylko te, które kupisz teraz w polskim sklepie."
 msgstr "A legdrágább 500 angol kártya a Sword & Shield korszaktól, a legdrágábbtól kezdve. Válassz szettet, vagy mutasd csak azokat, amelyeket most megvehetsz egy lengyel boltban."
 
-#: lib/tcg_cheap_web/live/expensive_cards_live.ex:670
-#, elixir-autogen, elixir-format
-msgid "Ceny z dziś podajemy dla kart od ery Sword & Shield (od listopada 2019). Przy starszych kartach trend Cardmarket miesza egzemplarze w różnym stanie i z oceną, więc nie mówi, ile kosztuje karta: zwykły Gengar ze Skyridge miał trend 8549 €, a najtańszy egzemplarz kosztował 325 €."
-msgstr "A mai árakat a Sword & Shield korszaktól (2019 novemberétől) megjelent kártyáknál mutatjuk. A régebbi kártyáknál a Cardmarket-trend különböző állapotú és gradelt példányokat kever, így nem mutatja meg, mennyibe kerül a kártya: a Skyridge sima Gengarjának trendje 8549 € volt, a legolcsóbb példány pedig 325 €-ba került."
-
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:442
 #, elixir-autogen, elixir-format
 msgid ", największym takim serwisie w Europie. Najdroższe z nich kosztują dziś nie miliony dolarów, tylko tysiące złotych."
@@ -5537,12 +5532,6 @@ msgstr "Ársáv: %{band}."
 msgid "Przedziały liczą karty na stanie w sklepach. Karty bez ceny Cardmarket są poza przedziałami."
 msgstr "A sávok a boltokban raktáron lévő kártyákat számolják. A Cardmarket-ár nélküli kártyák a sávokon kívül esnek."
 
-#: lib/tcg_cheap_web/live/single_live.ex:146
-#: lib/tcg_cheap_web/page_markdown.ex:864
-#, elixir-autogen, elixir-format
-msgid "Przy starszych kartach trend Cardmarket miesza egzemplarze w różnym stanie i z oceną, więc nie mówi, ile kosztuje karta: zwykły Gengar ze Skyridge miał trend 8549 €, a najtańszy egzemplarz kosztował 325 €."
-msgstr "A régebbi kártyáknál a Cardmarket-trend különböző állapotú és gradelt példányokat kever, így nem mutatja meg, mennyibe kerül a kártya: a Skyridge sima Gengarjának trendje 8549 € volt, a legolcsóbb példány pedig 325 €-ba került."
-
 #: lib/tcg_cheap_web/live/browse_live.ex:1023
 #, elixir-autogen, elixir-format
 msgid "Wszystkie karty na tej liście mają cenę Cardmarket."
@@ -5587,3 +5576,13 @@ msgstr "Külföldről"
 #, elixir-autogen, elixir-format
 msgid "Z zagranicy (cena, sklep, kraj)"
 msgstr "Külföldről (ár, üzlet, ország)"
+
+#: lib/tcg_cheap_web/card_text.ex:36
+#, elixir-autogen, elixir-format
+msgid "Ceny z dziś podajemy dla kart od ery Sword & Shield (od listopada 2019). Przy starszych kartach trend Cardmarket miesza egzemplarze w różnym stanie i z oceną, więc nie mówi, ile kosztuje karta. Przykład z %{date}: zwykły Gengar ze Skyridge miał trend %{trend}, a najtańszy egzemplarz kosztował %{cheapest}."
+msgstr "A mai árakat a Sword & Shield korszaktól (2019 novemberétől) megjelent kártyáknál mutatjuk. A régebbi kártyáknál a Cardmarket-trend különböző állapotú és gradelt példányokat kever, így nem mutatja meg, mennyibe kerül a kártya. Példa a %{date} adatokkal: a Skyridge sima Gengarjának trendje %{trend} volt, a legolcsóbb példány pedig %{cheapest}-ba került."
+
+#: lib/tcg_cheap_web/card_text.ex:24
+#, elixir-autogen, elixir-format
+msgid "Przy starszych kartach trend Cardmarket miesza egzemplarze w różnym stanie i z oceną, więc nie mówi, ile kosztuje karta. Przykład z %{date}: zwykły Gengar ze Skyridge miał trend %{trend}, a najtańszy egzemplarz kosztował %{cheapest}."
+msgstr "A régebbi kártyáknál a Cardmarket-trend különböző állapotú és gradelt példányokat kever, így nem mutatja meg, mennyibe kerül a kártya. Példa a %{date} adatokkal: a Skyridge sima Gengarjának trendje %{trend} volt, a legolcsóbb példány pedig %{cheapest}-ba került."

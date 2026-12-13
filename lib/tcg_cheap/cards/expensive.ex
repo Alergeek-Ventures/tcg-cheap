@@ -33,9 +33,18 @@ defmodule TcgCheap.Cards.Expensive do
   @highlights 6
   @new_sets 6
   # The Sword & Shield era, from its first promos. Before it, a trend can be
-  # many times the cheapest copy on offer: Skyridge's non-holo Gengar trended
-  # at 8,549 € while one sold from 325 €; modern cards stay within 6×.
+  # many times the cheapest copy on offer; modern cards stay within 6×.
   @since ~D[2019-11-15]
+
+  # The case the pages cite beside an old card's trend, recorded by hand when
+  # the caveat was written: Skyridge's non-holo Gengar trended at 8,549 € while
+  # the cheapest copy on offer sold from 325 €, in euro. The date is the day
+  # the figures were recorded, so the example says how old it is.
+  @old_card_example %{
+    trend_eur: Decimal.new(8549),
+    cheapest_eur: Decimal.new(325),
+    recorded_on: ~D[2026-11-11]
+  }
 
   @type filters :: %{set: integer() | nil, stock: :all | :in}
 
@@ -49,6 +58,18 @@ defmodule TcgCheap.Cards.Expensive do
     do: Date.compare(released_on, @since) == :lt
 
   def old_card?(_card), do: false
+
+  @doc """
+  The example behind the caveat beside an old card's trend: its trend and the
+  cheapest copy's price, in euro, and the day they were recorded, as recorded
+  with `@since`.
+  """
+  @spec old_card_example() :: %{
+          trend_eur: Decimal.t(),
+          cheapest_eur: Decimal.t(),
+          recorded_on: Date.t()
+        }
+  def old_card_example, do: @old_card_example
 
   @doc "The article's figures, from the whole ranking, shared by every render a while."
   @spec overview() :: map()

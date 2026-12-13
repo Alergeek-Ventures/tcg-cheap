@@ -18,6 +18,7 @@ defmodule TcgCheapWeb.SingleLive do
 
   alias TcgCheapWeb.{
     Analytics,
+    CardText,
     Format,
     Paths,
     Region,
@@ -143,9 +144,7 @@ defmodule TcgCheapWeb.SingleLive do
   defp old_card_note(assigns) do
     ~H"""
     <p id="single-old-card" class="guide-note">
-      {gettext(
-        "Przy starszych kartach trend Cardmarket miesza egzemplarze w różnym stanie i z oceną, więc nie mówi, ile kosztuje karta: zwykły Gengar ze Skyridge miał trend 8549 €, a najtańszy egzemplarz kosztował 325 €."
-      )}
+      {CardText.old_card_note()}
     </p>
     """
   end
