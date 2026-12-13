@@ -223,14 +223,10 @@ defmodule TcgCheap.Sealed.Shops.UnitedKingdom do
         "/pokemon/pokemon-sealed-product/prerelease-packs",
         "/pokemon/pokemon-sealed-product/tins"
       ],
-      # Left out as well: a printing the shop names the American one (the
-      # catalogue's product of that name is the EU version), a misprinted
-      # pack (the catalogue prices the ordinary one), a booster in the shop's
-      # cardboard sleeve (the catalogue's sleeved booster, priced separately)
-      # and a large tin (the catalogue's tin of that name is the standard one).
+      # Left out as well: a misprinted pack (the catalogue prices the ordinary
+      # one) and a large tin (the catalogue's tin of that name is the standard
+      # one).
       excluded_title_phrases: [
-        "american version",
-        "cardboard packaging",
         "chinese",
         "indonesian",
         "japanese",

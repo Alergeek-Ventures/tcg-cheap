@@ -170,6 +170,18 @@ defmodule TcgCheap.Sealed.Matcher do
     {"paket", "pack"},
     # A "1 Sleeved Booster" is one sleeved booster: the number is its count.
     {"1 sleeved", "sleeved"},
+    # British shops sell one booster as a "Single Pack" or "Single Booster
+    # Pack", and one blister as a "Single Pack Blister"; a bare "Single" still
+    # names a single card (`@exclusions`).
+    {"single booster pack", "booster pack"},
+    {"single pack blister", "1 pack blister"},
+    {"single pack", "booster pack"},
+    # "Cardboard Packaging" is the cardboard sleeve of a Sleeved Booster.
+    {"cardboard packaging", "sleeved"},
+    # Magic Madhouse names a US printing "American Version".
+    {"american version", "us version"},
+    # The set is "Obsidian Flames"; a title writing it singular names it too.
+    {"obsidian flame", "obsidian flames"},
     # "Blister Pack" is the blister itself, and the Pokémon are Annihilape and
     # Hydreigon.
     {"blister pack", "blister"},
@@ -334,6 +346,12 @@ defmodule TcgCheap.Sealed.Matcher do
     {"portugalski", "portuguese"}
   ]
 
+  # A negation right before a printing or packaging phrase
+  # (`without_negated_phrases/1`) says the product is the other one: "Booster (No
+  # Cardboard Packaging)" sells the plain booster, so the phrase is no synonym
+  # and states no printing.
+  @negations ~w(no not without non)
+
   @series [
     "mega evolution",
     "scarlet violet",
@@ -361,6 +379,15 @@ defmodule TcgCheap.Sealed.Matcher do
   # puts it beside too must not match a product that names the Pokémon without
   # it (`form_fits?/2`). Not "v": "sv1V" is a set code.
   @forms MapSet.new(~w(mega ex vmax vstar gx))
+
+  # Phrases naming a printing or a packaging of one product, which only a
+  # product named so answers for (`only_stated_printing/3`): the catalogue
+  # holds no such product, so the offer stays unmatched rather than matching an
+  # ordinary or European one.
+  @stated_printings [
+    {"american version", ["us", "version"]},
+    {"cardboard packaging", ["sleeved"]}
+  ]
 
   # Title words that state an edition or the 2026 anniversary set, which a known
   # EAN's product must have (`marks_conflict?/2`). Not "sch" and "tch": a title
@@ -591,6 +618,7 @@ defmodule TcgCheap.Sealed.Matcher do
             by_token: %{},
             known_tokens: MapSet.new(),
             sets: [],
+            set_phrases: [],
             form_pairs: %{},
             eans: %{},
             by_id: %{}
@@ -677,14 +705,15 @@ defmodule TcgCheap.Sealed.Matcher do
       |> Enum.flat_map(&MapSet.to_list(MapSet.union(&1.tokens, &1.code_tokens)))
       |> MapSet.new()
 
-    sets =
+    set_phrases =
       products
       |> Enum.map(&Map.get(&1, :set_name))
       |> Enum.reject(&is_nil/1)
       |> Enum.map(&tokens/1)
       |> Enum.reject(&(&1 == [] or Enum.join(&1, " ") in @series))
-      |> Enum.map(&MapSet.new/1)
       |> Enum.uniq()
+
+    sets = Enum.map(set_phrases, &MapSet.new/1)
 
     %__MODULE__{
       entries: entries,
@@ -696,6 +725,7 @@ defmodule TcgCheap.Sealed.Matcher do
       by_token: by_token(entries),
       known_tokens: known_tokens,
       sets: sets,
+      set_phrases: set_phrases,
       eans: eans,
       by_id: Map.new(entries, &{&1.id, &1})
     }
@@ -761,9 +791,10 @@ defmodule TcgCheap.Sealed.Matcher do
     )
   end
 
-  # The title as matching reads it: with the photo's edition words.
+  # The title as matching reads it: without a trailing shop condition label
+  # ("– New"), with the photo's edition words.
   defp matched_title(offer) do
-    title = read_multiplication_signs(offer.title)
+    title = condition_stripped_title(offer)
 
     case photo_editions(offer) do
       [] -> title
@@ -771,12 +802,18 @@ defmodule TcgCheap.Sealed.Matcher do
     end
   end
 
+  # The offer's own title without a trailing condition label and without the
+  # words a photo may add: what the extra-item check reads.
+  defp condition_stripped_title(offer) do
+    offer.title |> read_multiplication_signs() |> without_condition_label()
+  end
+
   @doc "Matches an offer (`:title`, optional `:ean` and `:image_url`) against an index."
   @spec match(map(), t()) :: result()
   def match(%{title: title} = offer, %__MODULE__{} = index) when is_binary(title) do
     title = matched_title(offer)
 
-    case exclusion(normalize(title)) do
+    case exclusion(title, index.set_phrases) do
       nil -> match_title(offer, title, index)
       reason -> {:excluded, reason}
     end
@@ -790,7 +827,42 @@ defmodule TcgCheap.Sealed.Matcher do
 
     ean_id
     |> ean_or_title(by_title, offer_tokens, index, packs?)
-    |> without_extra_item(offer.title, index)
+    |> without_extra_item(condition_stripped_title(offer), index)
+    |> only_stated_printing(title, index)
+  end
+
+  # A title naming the printing ("American Version") or the packaging
+  # ("Cardboard Packaging") sells only a product named so, whether the match
+  # came from the title or from a known EAN; with no such product, the offer
+  # stays unmatched.
+  defp only_stated_printing({:matched, id} = result, title, index) do
+    stated = stated_printing(title)
+
+    if MapSet.size(stated) == 0 do
+      result
+    else
+      with {:ok, entry} <- Map.fetch(index.by_id, id),
+           true <- printing_fits?(entry, stated) do
+        result
+      else
+        _ -> :unmatched
+      end
+    end
+  end
+
+  defp only_stated_printing(result, _title, _index), do: result
+
+  # A product named as the printing or packaging the title states outright.
+  defp printing_fits?(entry, stated), do: MapSet.subset?(stated, entry.tokens)
+
+  defp stated_printing(title) do
+    normalized = without_negated_phrases(" " <> normalize(title) <> " ")
+
+    for {phrase, tokens} <- @stated_printings,
+        String.contains?(normalized, " " <> phrase <> " "),
+        token <- tokens,
+        into: MapSet.new(),
+        do: token
   end
 
   # A title whose product is followed by an extra item ("…: Herní deska") does
@@ -961,7 +1033,7 @@ defmodule TcgCheap.Sealed.Matcher do
 
   @doc "Whether a title is excluded outright (bundle of many, accessory…)."
   @spec excluded?(String.t()) :: boolean()
-  def excluded?(title), do: exclusion(normalize(title)) != nil
+  def excluded?(title), do: exclusion(title) != nil
 
   @doc """
   Whether a title names a kind of sealed product (booster, box, tin, ETB,
@@ -1002,7 +1074,9 @@ defmodule TcgCheap.Sealed.Matcher do
       for a product sold in a Jumbo version too, "sch" for one named
       "S-Ch", "half" for the 18-booster box, "box" or "collection" for a
       collection product), `:edition_named?` (false when such a product's title says
-      neither "Chinese" nor its set code) and `:qualifies?`.
+      neither "Chinese" nor its set code), `:missing_printing` (the US-version or
+      sleeved words an explicit "American Version" or "Cardboard Packaging" title
+      states and the name lacks) and `:qualifies?`.
 
   Products whose names reduce to fewer than two tokens are not indexed and
   never match.
@@ -1015,13 +1089,14 @@ defmodule TcgCheap.Sealed.Matcher do
     offer_set = MapSet.new(offer_tokens)
     qualifiers = MapSet.intersection(offer_set, @qualifiers)
     forms = offer_forms(offer_tokens, qualifiers, packs?, index)
+    stated = stated_printing(title)
 
     candidates =
       for entry <- index.entries,
           shared = MapSet.size(MapSet.intersection(entry.tokens, offer_set)),
           shared > 0 do
-        {candidate?(entry, offer_set, qualifiers, packs?) and form_fits?(entry, forms), shared,
-         entry}
+        {candidate?(entry, offer_set, qualifiers, packs?) and form_fits?(entry, forms) and
+           printing_fits?(entry, stated), shared, entry}
       end
       |> Enum.sort_by(fn {qualifies?, shared, entry} ->
         {not qualifies?, -shared, entry.size - shared}
@@ -1048,6 +1123,7 @@ defmodule TcgCheap.Sealed.Matcher do
           missing_forms:
             for({form, word} <- forms, word in entry.tokens, form not in entry.tokens, do: form)
             |> Enum.sort(),
+          missing_printing: stated |> MapSet.difference(entry.tokens) |> Enum.sort(),
           qualifies?: qualifies?
         }
       end)
@@ -1058,7 +1134,7 @@ defmodule TcgCheap.Sealed.Matcher do
       result: match(offer, index),
       photo_editions: photo_editions(offer),
       normalized: normalized,
-      exclusion: exclusion(normalized),
+      exclusion: exclusion(title, index.set_phrases),
       ean_product_id: Map.get(index.eans, Map.get(offer, :ean) || ""),
       tokens: Enum.uniq(offer_tokens),
       qualifiers: Enum.sort(qualifiers),
@@ -1787,6 +1863,7 @@ defmodule TcgCheap.Sealed.Matcher do
       |> String.replace(purchase_limit_regex(), " ")
       |> String.replace(single_item_regex(), " ")
       |> String.replace(counted_paket_regex(), "\\1 booster")
+      |> without_negated_phrases()
 
     @synonyms
     |> Enum.reduce(padded, fn {from, to}, acc ->
@@ -1797,6 +1874,17 @@ defmodule TcgCheap.Sealed.Matcher do
     |> Enum.map(&Map.get(@plurals, &1, &1))
     |> Enum.map(&if(&1 in @english_words, do: "english", else: &1))
     |> Enum.reject(&(&1 in @stopwords))
+  end
+
+  # Drops the printing or packaging phrase a negation stands before ("no
+  # cardboard packaging"), leaving the negation: it says the product is the
+  # other one, so the phrase is no synonym and states no printing.
+  defp without_negated_phrases(text) do
+    Enum.reduce(@stated_printings, text, fn {phrase, _tokens}, text ->
+      Enum.reduce(@negations, text, fn negation, text ->
+        String.replace(text, " " <> negation <> " " <> phrase <> " ", " " <> negation <> " ")
+      end)
+    end)
   end
 
   # A Japanese set code ("sv11b", "sv2a": an English set's has no letter) names
@@ -1907,17 +1995,97 @@ defmodule TcgCheap.Sealed.Matcher do
     |> String.trim()
   end
 
-  defp exclusion(normalized) do
-    padded = " " <> normalized <> " "
+  defp exclusion(title, set_phrases \\ []) do
+    normalized = normalize(title)
 
-    without_limit =
-      padded |> String.replace(purchase_limit_regex(), " ") |> String.trim()
+    cleaned =
+      title
+      |> without_single_packs(set_phrases)
+      |> normalize()
+      |> then(&(" " <> &1 <> " "))
+      |> String.replace(purchase_limit_regex(), " ")
+
+    without_limit = String.trim(cleaned)
 
     cond do
-      phrase = Enum.find(@exclusions, &String.contains?(padded, " " <> &1 <> " ")) -> phrase
+      phrase = Enum.find(@exclusions, &String.contains?(cleaned, " " <> &1 <> " ")) -> phrase
       Regex.match?(damaged_regex(), normalized) -> "damaged or used"
       Regex.match?(multiples_regex(), without_limit) -> "multiple items"
       true -> nil
     end
   end
+
+  # "Single Pack" sells one booster, not the card singles `@exclusions` refuses.
+  # Only the contiguous phrase as the shop writes it is removed, so a later
+  # "single" ("Single - Pack Fresh") still excludes, a counted title keeps all
+  # its words and stays excluded, and so does a card's condition ("Single Pack
+  # Fresh").
+  defp without_single_packs(title, set_phrases) do
+    if Regex.match?(single_pack_phrase_regex(), title) and
+         not Regex.match?(single_card_condition_regex(), title) and
+         not counted_packs?(title, set_phrases),
+       do: Regex.replace(single_pack_phrase_regex(), title, "booster pack"),
+       else: title
+  end
+
+  defp single_pack_phrase_regex,
+    do: CompiledRegex.get(fn -> ~r/\bsingle\s+(?:booster\s+)?pack\b/iu end)
+
+  # "Pack Fresh" is the condition of a card, not a booster.
+  defp single_card_condition_regex,
+    do:
+      CompiledRegex.get(fn ->
+        ~r/\bsingle\s+(?:booster\s+)?pack\s*[–—:-]?\s*(?:pack\s+)?fresh\b/iu
+      end)
+
+  # A count of packs beside a single-pack phrase: "Pack of 4", "x4", "4 x",
+  # "(4)", "4 Single Packs" and a number before a singular phrase ("3 Single
+  # Booster Pack"). A number a set is named by ("151 Single Pack", "Base Set 2
+  # Single Booster Pack") is no count, but only where it stands inside the set's
+  # name written out in order.
+  defp counted_packs?(title, set_phrases) do
+    normalized = " " <> normalize(title) <> " "
+
+    Regex.match?(packs_regex(), title) or
+      Regex.match?(counted_packs_regex(), without_set_numbers(normalized, set_phrases))
+  end
+
+  # The title without the numbers of the set names it writes out ("Base Set 2",
+  # "Pokémon 151"): each set name's own numbers are masked where the name
+  # stands, so a number beside it ("Pack of 2") stays a count.
+  defp without_set_numbers(normalized, set_phrases) do
+    Enum.reduce(set_phrases, normalized, &mask_set_numbers(&2, &1))
+  end
+
+  defp mask_set_numbers(normalized, set) do
+    numbers = Enum.filter(set, &number?/1)
+
+    if numbers == [] do
+      normalized
+    else
+      String.replace(
+        normalized,
+        " " <> Enum.join(set, " ") <> " ",
+        " " <> Enum.join(set -- numbers, " ") <> " "
+      )
+    end
+  end
+
+  defp number?(token), do: String.match?(token, CompiledRegex.get(fn -> ~r/\A\d+\z/ end))
+
+  defp counted_packs_regex,
+    do:
+      CompiledRegex.get(fn ->
+        ~r/(?<![\w])(?:[2-9]|\d{2,3})\s*(?:x\s*)?(?:single\s+)?(?:booster\s+)?packs?\b|\bpack\s+of\s+(?:[2-9]|\d{2,3})\b|\b(?:single\s+)?(?:booster\s+)?packs?\s*(?:x|×)\s*(?:[2-9]|\d{2,3})\b|\bpack\s*\(\s*(?:[2-9]|\d{2,3})\s*(?:boosters?|packs?|paket)\b/iu
+      end)
+
+  # A trailing condition label a shop puts after the item (" – New") names no
+  # product. It stands after a separator of its own and is the whole trailing
+  # segment: "Like-New" is the condition of the item, not such a label.
+  defp without_condition_label(title) do
+    String.replace(title, condition_label_regex(), "")
+  end
+
+  defp condition_label_regex,
+    do: CompiledRegex.get(fn -> ~r/\s+[–—|-]\s+new\s*[!.]?\s*\z/iu end)
 end
