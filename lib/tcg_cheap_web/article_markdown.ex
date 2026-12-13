@@ -14,6 +14,8 @@ defmodule TcgCheapWeb.ArticleMarkdown do
   which dates and names the page as its HTML does.
   """
 
+  use Gettext, backend: TcgCheapWeb.Gettext
+
   alias TcgCheapWeb.{Article, ArticleText, PageMarkdown, Paths, SEO}
 
   @doc "The article's Markdown, dated to the day its page shows."
@@ -44,10 +46,170 @@ defmodule TcgCheapWeb.ArticleMarkdown do
   defp block({:table, header, rows}),
     do: PageMarkdown.table(Enum.map(header, &inline/1), Enum.map(rows, &row/1))
 
+  defp block({:table, header, rows, :figures}), do: block({:table, header, rows})
+
   defp block({:note, text}), do: "> " <> inline(text)
+
+  defp block({:caption, text}), do: "**" <> inline(text) <> "**"
 
   defp block({:sources, sources}),
     do: PageMarkdown.list(sources |> Enum.map(&source/1) |> Enum.reject(&is_nil/1))
+
+  # The answer chips: one item a figure, its caption and its detail, so the
+  # same numbers and links as the page's row.
+  defp block({:chips, rows}), do: PageMarkdown.list(Enum.map(rows, &chip/1))
+
+  # Products, cards, bars and shops are tables: the Markdown page carries the
+  # same names, prices and links as the tiles and rows, without their pictures.
+  defp block({:products, rows}) do
+    PageMarkdown.table(
+      [gettext("Produkt"), gettext("Cena"), gettext("Sklep")],
+      Enum.map(rows, fn row ->
+        [linked(row.name, row[:path]), inline(row.price), literal(row[:note] || "")]
+      end)
+    )
+  end
+
+  defp block({:cards, rows}) do
+    PageMarkdown.table(
+      [gettext("Karta"), gettext("Cena")],
+      Enum.map(rows, fn row ->
+        meta =
+          [row[:meta], row[:note], row[:market] && "Cardmarket " <> row[:market]]
+          |> Enum.reject(&is_nil/1)
+          |> Enum.map(&literal/1)
+
+        [join([linked(row.name, row[:path]) | meta], " — "), inline(row.price)]
+      end)
+    )
+  end
+
+  defp block({:bars, rows}) do
+    PageMarkdown.table(
+      [gettext("Položka"), gettext("Hodnota")],
+      Enum.map(rows, fn row ->
+        label = join([linked(row.label, row[:path]), literal(row[:note] || "")], " — ")
+        [label, inline(row[:value] || "")]
+      end)
+    )
+  end
+
+  # The delivery column only where a row carries a delivery figure: a row about
+  # a buy-back desk states its terms in the note and prints no delivery.
+  defp block({:shops, rows}), do: shops_table(rows)
+  defp block({:shops, rows, _opts}), do: shops_table(rows)
+
+  defp block({:kind, kind}) do
+    price =
+      if kind[:price] do
+        line =
+          [
+            inline(kind.price),
+            linked(kind[:product] || "", kind[:path]),
+            kind[:note] && inline(kind[:note])
+          ]
+          |> Enum.reject(&(&1 in [nil, ""]))
+          |> Enum.join(" — ")
+
+        [line]
+      else
+        []
+      end
+
+    ([inline("**" <> kind.name <> "**") | Enum.map(kind.text, &inline/1)] ++ price)
+    |> Enum.join("\n\n")
+  end
+
+  # A drawing's statements without its shapes: the title, the text
+  # alternative and the numbered legend, as the page shows them.
+  defp block({:diagram, drawing}) do
+    legend =
+      drawing.callouts
+      |> Enum.with_index(1)
+      |> Enum.map_join("\n", fn {callout, number} -> "#{number}. " <> inline(callout) end)
+
+    ["**" <> inline(drawing.title) <> "**", inline(drawing.description), legend]
+    |> Enum.join("\n\n")
+  end
+
+  # Each path and its dated steps: the same deadlines, written as lists.
+  defp block({:timeline, timeline}) do
+    paths =
+      Enum.map_join(timeline.paths, "\n\n", fn path ->
+        steps =
+          PageMarkdown.list(
+            Enum.map(path.steps, fn step -> inline(step.when) <> " — " <> inline(step.text) end)
+          )
+
+        "**" <> inline(path.label) <> "**\n\n" <> steps
+      end)
+
+    "**" <> inline(timeline.title) <> "**\n\n" <> paths
+  end
+
+  # The comparison as its table: the first column the aspect, then one column
+  # per option.
+  defp block({:compare, compare}) do
+    PageMarkdown.table(
+      ["" | Enum.map(compare.columns, &inline/1)],
+      Enum.map(compare.rows, fn row -> Enum.map(row, &inline/1) end)
+    )
+  end
+
+  # The steps in order, each with its one line.
+  defp block({:steps, steps}) do
+    steps
+    |> Enum.with_index(1)
+    |> Enum.map_join("\n", fn {step, number} ->
+      "#{number}. **" <> inline(step.title) <> "** — " <> inline(step.text)
+    end)
+  end
+
+  defp shops_table(rows) do
+    shop = fn row -> join([linked(row.name, row[:url]), inline(row[:note] || "")], " — ") end
+
+    if Enum.any?(rows, & &1[:delivery]) do
+      PageMarkdown.table(
+        [gettext("Sklep"), gettext("Dostawa")],
+        Enum.map(rows, &[shop.(&1), inline(&1[:delivery] || "")])
+      )
+    else
+      PageMarkdown.table([gettext("Sklep")], Enum.map(rows, &[shop.(&1)]))
+    end
+  end
+
+  defp chip(row) do
+    caption =
+      [row[:caption], row[:detail]]
+      |> Enum.reject(&(&1 in [nil, ""]))
+      |> Enum.map_join(" · ", &inline/1)
+
+    String.trim(chip_label(row.label) <> " — " <> inline(row.value) <> " " <> caption)
+  end
+
+  # A chip's label is bold text, except where the label is itself a link: bold
+  # wrapped around a link would print its brackets as text, so a linked label
+  # keeps its link and stands on its own.
+  defp chip_label(label) do
+    label
+    |> ArticleText.segments()
+    |> Enum.map_join(fn
+      {:link, text, url} -> PageMarkdown.link(escape_label(text), target(url))
+      {:text, text} -> "**" <> escape(text) <> "**"
+      {:bold, text} -> "**" <> escape(text) <> "**"
+    end)
+  end
+
+  # A name linked to its page, or the name alone when there is no page.
+  defp linked(label, nil), do: escape(label)
+
+  defp linked(label, url) do
+    if ArticleText.safe_url?(url),
+      do: PageMarkdown.link(escape_label(label), target(url)),
+      else: escape(label)
+  end
+
+  defp join(parts, separator), do: parts |> Enum.reject(&(&1 == "")) |> Enum.join(separator)
 
   defp row(cells), do: Enum.map(cells, &inline/1)
 
@@ -57,7 +219,7 @@ defmodule TcgCheapWeb.ArticleMarkdown do
   # A source is a link on its label; a label alone when the URL is not one.
   defp source({label, url}) do
     cond do
-      ArticleText.safe_url?(url) -> PageMarkdown.link(escape(label), url)
+      ArticleText.safe_url?(url) -> PageMarkdown.link(escape_label(label), url)
       label == "" -> nil
       true -> escape(label)
     end
@@ -65,23 +227,49 @@ defmodule TcgCheapWeb.ArticleMarkdown do
 
   defp inline(text), do: text |> ArticleText.segments() |> Enum.map_join(&segment/1)
 
+  # A row's own data - a set's name and number, a shop's note, a price's basis -
+  # is not the writer's markup: the HTML prints it as it is, so its stars and
+  # brackets stay text here too. Only the page's words go through `inline/1`.
+  defp literal(text), do: escape(text)
+
   defp segment({:text, text}), do: escape(text)
   defp segment({:bold, text}), do: "**" <> escape(text) <> "**"
-  defp segment({:link, label, url}), do: PageMarkdown.link(escape(label), target(url))
+
+  defp segment({:link, label, url}),
+    do: PageMarkdown.link(escape_label(label), target(url))
 
   # The guide's own links are absolute in Markdown: "/cz/produkty/x" becomes
   # the page's full URL, which Markdown can carry. A source is already one.
   defp target("/" <> _ = path), do: Paths.url(path)
   defp target(url), do: url
 
-  # Markdown's own characters in a writer's text stay text: no heading, list or
-  # table starts where the writer meant a sentence, and no line of a cell ends
-  # the row. A newline becomes a space, as in HTML.
+  # A link's label: `PageMarkdown.link/2` escapes its brackets and a table's
+  # `PageMarkdown.table/2` its pipe, so escaping those here too would leave a
+  # literal backslash in front of each.
+  defp escape_label(text) do
+    text
+    |> String.replace(~r/\r?\n\s*/, " ")
+    |> String.replace(~r/([\\`*_{}<>])/, "\\\\\\1")
+    |> String.replace(~r/\A(\s*)([#>+\-])/, "\\1\\\\\\2")
+    |> String.replace(~r/\A(\s*\d+)([.)])/, "\\1\\\\\\2")
+    |> escape_entities()
+  end
+
+  # Markdown's own characters in a writer's text stay text: no heading or list
+  # starts where the writer meant a sentence. A newline becomes a space, as in
+  # HTML, and a table escapes the pipe in its own cells.
   defp escape(text) do
     text
     |> String.replace(~r/\r?\n\s*/, " ")
-    |> String.replace(~r/([\\`*_{}\[\]|<>])/, "\\\\\\1")
+    |> String.replace(~r/([\\`*_{}\[\]<>])/, "\\\\\\1")
     |> String.replace(~r/\A(\s*)([#>+\-])/, "\\1\\\\\\2")
     |> String.replace(~r/\A(\s*\d+)([.)])/, "\\1\\\\\\2")
+    |> escape_entities()
+  end
+
+  # An ampersand that starts an entity would be read as one: the HTML prints
+  # the field's text as it is, so the Markdown keeps it text too.
+  defp escape_entities(text) do
+    String.replace(text, ~r/&(?=#\d+;|#[xX][0-9A-Fa-f]+;|[A-Za-z][A-Za-z0-9]*;)/, "\\&")
   end
 end

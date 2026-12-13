@@ -34,6 +34,7 @@ defmodule TcgCheap.Sealed.GiftPicks do
           packs: non_neg_integer() | nil,
           edition: atom() | nil,
           price: Decimal.t(),
+          delivered: Decimal.t() | nil,
           item_price: Decimal.t(),
           shipping_from: Decimal.t() | nil,
           free_shipping_from: Decimal.t() | nil,
@@ -45,9 +46,12 @@ defmodule TcgCheap.Sealed.GiftPicks do
 
   @doc """
   The cheapest in-stock product of each kind within each of `budgets`, most
-  boosters first (a kind with no boosters last), dearest price first among
-  equals. Reads the market's offers once for all budgets; shared for the
-  cache's lifetime.
+  boosters first (a kind with no boosters last), dearest delivered price first
+  among equals. A budget compares delivered prices: a shop at home's item price
+  plus the delivery its terms publish, a shop abroad's price with delivery
+  already inside. A product whose delivery cannot be known is in no budget.
+  Reads the market's offers once for all budgets; shared for the cache's
+  lifetime.
   """
   @spec for_budgets([Decimal.t() | integer()], Market.t()) :: %{
           market: String.t(),
@@ -105,12 +109,12 @@ defmodule TcgCheap.Sealed.GiftPicks do
       offers
       |> Enum.filter(&Map.has_key?(products, &1.product_id))
       |> Enum.group_by(& &1.product_id)
-      |> Enum.map(fn {_product_id, offers} -> pick(offers, products, deliveries) end)
+      |> Enum.map(fn {_product_id, offers} -> pick(offers, products, deliveries, market) end)
 
     %{on: today, rows: rows}
   end
 
-  defp pick(offers, products, deliveries) do
+  defp pick(offers, products, deliveries, market) do
     offer = Enum.min_by(offers, & &1.price, Decimal)
     product = Map.fetch!(products, offer.product_id)
     {shipping_from, free_shipping_from} = Map.get(deliveries, offer.shop, {nil, nil})
@@ -121,6 +125,7 @@ defmodule TcgCheap.Sealed.GiftPicks do
       packs: BoosterGuide.pack_count(product),
       edition: product.edition,
       price: offer.price,
+      delivered: delivered(offer, shipping_from, free_shipping_from, market),
       item_price: offer.item_price,
       shipping_from: shipping_from,
       free_shipping_from: free_shipping_from,
@@ -130,16 +135,32 @@ defmodule TcgCheap.Sealed.GiftPicks do
     }
   end
 
+  # What the buyer pays: a shop abroad's compared price already includes the
+  # delivery to the market; a shop at home's adds the delivery it publishes,
+  # unless the item reaches its free-delivery threshold. Without either figure
+  # the total is unknown, and a budget cannot hold the product.
+  defp delivered(offer, shipping_from, free_shipping_from, market) do
+    cond do
+      not Market.domestic?(offer.shop, market) -> offer.price
+      free_delivery?(offer.price, free_shipping_from) -> offer.price
+      match?(%Decimal{}, shipping_from) -> Decimal.add(offer.price, shipping_from)
+      true -> nil
+    end
+  end
+
+  defp free_delivery?(price, %Decimal{} = free), do: Decimal.gte?(price, free)
+  defp free_delivery?(_price, _none), do: false
+
   defp picks(rows, %Decimal{} = budget) do
     rows
-    |> Enum.filter(&Decimal.lte?(&1.price, budget))
+    |> Enum.filter(&(&1.delivered && Decimal.lte?(&1.delivered, budget)))
     |> Enum.group_by(& &1.type)
     |> Enum.map(fn {type, group} ->
-      best = Enum.min_by(group, & &1.price, Decimal)
+      best = Enum.min_by(group, & &1.delivered, Decimal)
       options = group |> Enum.uniq_by(& &1.product.id) |> length()
       Map.merge(best, %{type: type, options: options})
     end)
-    |> Enum.sort_by(& &1.price, {:desc, Decimal})
+    |> Enum.sort_by(& &1.delivered, {:desc, Decimal})
     |> Enum.sort_by(fn pick -> if(pick.packs, do: -pick.packs, else: 0) end)
   end
 end

@@ -16,6 +16,11 @@ defmodule TcgCheap.Cards.Image do
   # Delivery Bidoof SWSH177, Pikachu with Grey Felt Hat SVP 085) and Limitless
   # TCG has no scan of them; pokemontcg.io has them.
   @pokemontcg "https://images.pokemontcg.io"
+  # Limitless TCG's file names: a set's own code and three-digit number, the
+  # Galarian Gallery's unpadded GG number, and the classic collections' CC
+  # numbers (30C_CC1-CC30, CEL_CC1-CC25).
+  @limitless_scan ~r"\Ahttps://limitlesstcg\.nyc3\.cdn\.digitaloceanspaces\.com/tpci/(?:([A-Z0-9]+)/\1_(?:\d{3,}|[A-Z])|CRZ/CRZ_GG[1-9]\d?|30C/30C_CC[1-9]\d?|CEL/CEL_CC[1-9]\d?)_R_EN_LG\.png\z"
+
   # 30th Classic Collection shares "30C" with 30th Celebration, whose 30C_001
   # is Exeggcute, not the collection's Charizard: Limitless TCG files the
   # collection as 30C_CC1–CC30, in another order than TCGdex's numbers
@@ -52,7 +57,7 @@ defmodule TcgCheap.Cards.Image do
     "029" => "CC7",
     "030" => "CC30"
   }
-  @limitless_scan ~r"\Ahttps://limitlesstcg\.nyc3\.cdn\.digitaloceanspaces\.com/tpci/(?:([A-Z0-9]+)/\1_(?:\d{3,}|[A-Z])|CRZ/CRZ_GG[1-9]\d?|30C/30C_CC[1-9]\d?)_R_EN_LG\.png\z"
+  @limitless_scan ~r"\Ahttps://limitlesstcg\.nyc3\.cdn\.digitaloceanspaces\.com/tpci/(?:([A-Z0-9]+)/\1_(?:\d{3,}|[A-Z])|CRZ/CRZ_GG[1-9]\d?|30C/30C_CC[1-9]\d?|CEL/CEL_CC[1-9]\d?)_R_EN_LG\.png\z"
   @pokemontcg_scan ~r"\Ahttps://images\.pokemontcg\.io/(?:swshp/SWSH\d{3}|svp/[1-9]\d{0,2})_hires\.png\z"
   @qualified_path ~r{/((?:high|low)\.(?:png|jpg|webp))$}
   @known_extension ~r/\.[A-Za-z0-9]+$/
@@ -89,6 +94,13 @@ defmodule TcgCheap.Cards.Image do
   defp limitless_scan(%{abbreviation: "CRZ:GG"}, "GG" <> digits) do
     if Regex.match?(~r/\A\d{2}\z/, digits),
       do: card_source_url("#{@limitless}/CRZ/CRZ_GG#{String.to_integer(digits)}_R_EN_LG.png")
+  end
+
+  # Celebrations Classic Collection has no TCGdex image directory: its
+  # CC001-CC025 are Limitless TCG's CEL_CC1-CC25, in the same order.
+  defp limitless_scan(%{tcgdex_id: "cel25cc"}, "CC" <> digits) do
+    if Regex.match?(~r/\A\d{3}\z/, digits),
+      do: card_source_url("#{@limitless}/CEL/CEL_CC#{String.to_integer(digits)}_R_EN_LG.png")
   end
 
   # Other scans use the official set code and the number padded to three

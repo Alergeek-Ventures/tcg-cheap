@@ -157,8 +157,12 @@ defmodule TcgCheapWeb.OfferComponents do
     end
   end
 
-  @doc "The shop's logo chip, when it has a logo."
+  @doc """
+  The shop's logo chip, or its name alone in the same cell when it has no logo
+  file, so the row never leaves the logo column blank.
+  """
   attr :shop, :string, required: true
+  attr :name, :string, default: nil
 
   def shop_logo(assigns) do
     ~H"""
@@ -171,6 +175,7 @@ defmodule TcgCheapWeb.OfferComponents do
       loading="lazy"
       class="shop-logo"
     />
+    <span :if={not Shops.logo?(@shop) and @name} class="shop-logo-name">{@name}</span>
     """
   end
 

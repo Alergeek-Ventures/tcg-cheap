@@ -10,6 +10,9 @@ defmodule TcgCheapWeb.ArticleComponents do
 
   use Gettext, backend: TcgCheapWeb.Gettext
 
+  import TcgCheapWeb.ListingComponents, only: [product_image: 1]
+  import TcgCheapWeb.OfferComponents, only: [shop_logo: 1]
+
   alias TcgCheapWeb.ArticleText
 
   # The language wrapper below walks the render tree LiveView keeps for change
@@ -75,7 +78,10 @@ defmodule TcgCheapWeb.ArticleComponents do
     assigns = assign(assigns, header: header, rows: rows)
 
     ~H"""
-    <div class="article-table">
+    <div class={[
+      "article-table",
+      length(@header) >= 4 && "article-table-stacked"
+    ]}>
       <table class="pull-rates">
         <thead>
           <tr>
@@ -84,7 +90,32 @@ defmodule TcgCheapWeb.ArticleComponents do
         </thead>
         <tbody>
           <tr :for={row <- @rows}>
-            <td :for={cell <- row}>{inline(cell)}</td>
+            <td :for={{cell, label} <- Enum.zip(row, @header)} data-label={label}>
+              {inline(cell)}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    """
+  end
+
+  def article_block(%{block: {:table, header, rows, :figures}} = assigns) do
+    assigns = assign(assigns, header: header, rows: rows)
+
+    ~H"""
+    <div class="article-table article-table-stacked article-table-figures">
+      <table class="pull-rates">
+        <thead>
+          <tr>
+            <th :for={cell <- @header} scope="col">{inline(cell)}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr :for={row <- @rows}>
+            <td :for={{cell, label} <- Enum.zip(row, @header)} data-label={label}>
+              {inline(cell)}
+            </td>
           </tr>
         </tbody>
       </table>
@@ -95,6 +126,11 @@ defmodule TcgCheapWeb.ArticleComponents do
   def article_block(%{block: {:note, text}} = assigns) do
     assigns = assign(assigns, text: text)
     ~H|<p class="table-note">{inline(@text)}</p>|
+  end
+
+  def article_block(%{block: {:caption, text}} = assigns) do
+    assigns = assign(assigns, text: text)
+    ~H|<p class="article-bars-caption">{inline(@text)}</p>|
   end
 
   def article_block(%{block: {:sources, sources}} = assigns) do
@@ -110,8 +146,730 @@ defmodule TcgCheapWeb.ArticleComponents do
     """
   end
 
+  def article_block(%{block: {:chips, rows}} = assigns) do
+    assigns = assign(assigns, rows: rows)
+    ~H|<.chips rows={@rows} />|
+  end
+
+  def article_block(%{block: {:products, rows}} = assigns) do
+    assigns = assign(assigns, rows: rows)
+    ~H|<.product_tiles rows={@rows} />|
+  end
+
+  def article_block(%{block: {:cards, rows}} = assigns) do
+    assigns = assign(assigns, rows: rows)
+    ~H|<.card_tiles rows={@rows} />|
+  end
+
+  def article_block(%{block: {:bars, rows}} = assigns) do
+    assigns = assign(assigns, rows: rows)
+    ~H|<.bars rows={@rows} />|
+  end
+
+  def article_block(%{block: {:shops, rows}} = assigns) do
+    assigns = assign(assigns, rows: rows, more: nil)
+    ~H|<.shop_rows rows={@rows} more={@more} />|
+  end
+
+  def article_block(%{block: {:shops, rows, opts}} = assigns) do
+    assigns = assign(assigns, rows: rows, more: opts[:more])
+    ~H|<.shop_rows rows={@rows} more={@more} />|
+  end
+
+  def article_block(%{block: {:kind, kind}} = assigns) do
+    assigns = assign(assigns, kind: kind)
+    ~H|<.kind kind={@kind} />|
+  end
+
+  def article_block(%{block: {:diagram, drawing}} = assigns) do
+    assigns = assign(assigns, drawing: drawing)
+    ~H|<.diagram drawing={@drawing} />|
+  end
+
+  def article_block(%{block: {:timeline, timeline}} = assigns) do
+    assigns = assign(assigns, timeline: timeline)
+    ~H|<.timeline timeline={@timeline} />|
+  end
+
+  def article_block(%{block: {:compare, compare}} = assigns) do
+    assigns = assign(assigns, compare: compare)
+    ~H|<.compare compare={@compare} />|
+  end
+
+  def article_block(%{block: {:steps, steps}} = assigns) do
+    assigns = assign(assigns, steps: steps)
+    ~H|<.steps steps={@steps} />|
+  end
+
+  attr :rows, :list, required: true
+
+  @doc """
+  The Polish guides' answer row (\`.expensive-stats\`) as an article block:
+  each chip a label, a big figure, and a caption that says what the figure is
+  of. Nothing renders for no chips.
+  """
+  def chips(assigns) do
+    ~H"""
+    <ul
+      :if={@rows != []}
+      class={["expensive-stats", "article-chips", "article-chips-#{min(length(@rows), 5)}"]}
+    >
+      <li :for={chip <- @rows} class="expensive-stat">
+        <p class="expensive-stat-label">{inline(chip.label)}</p>
+        <p class="expensive-stat-value">{inline(chip.value)}</p>
+        <p :if={chip[:caption] || chip[:detail]} class="expensive-stat-caption">
+          {inline(chip[:caption] || "")}<span :if={chip[:detail]}>{inline(chip.detail)}</span>
+        </p>
+      </li>
+    </ul>
+    """
+  end
+
+  attr :rows, :list, required: true
+
+  @doc """
+  Product tiles on the home page's shelf: the packaging photo (the site's
+  placeholder when a product has none), the name, the price, and the line that
+  says the price's basis and the shop. Nothing renders for no products; a
+  single one renders as one tile, as the Markdown page lists it.
+  """
+  def product_tiles(assigns) do
+    ~H"""
+    <ul
+      :if={@rows != []}
+      class={["boosters-shelf", "article-products", "article-products-#{min(length(@rows), 4)}"]}
+    >
+      <li :for={row <- @rows}>
+        <a href={row.path} class="boosters-shelf-item">
+          <.product_image
+            small_photo={row.image}
+            photo={row.image}
+            blur={row[:placeholder]}
+            kind={row[:kind]}
+            sizes="(max-width: 42rem) 40vw, 12rem"
+            alt=""
+            class="boosters-shelf-image"
+          />
+          <span class="boosters-shelf-name">{row.name}</span>
+          <strong>{row.price}</strong>
+          <span :if={row[:note]} class="shops-meta">{row.note}</span>
+        </a>
+      </li>
+    </ul>
+    """
+  end
+
+  attr :rows, :list, required: true
+
+  @doc """
+  Card tiles as the card lists draw a card: the picture (the lists' own
+  placeholder when none is mirrored), the name, the set and number, the shop's
+  price with the shop it is from, and the Cardmarket trend under its mark.
+  Nothing renders for no cards; a ranking of one card renders as one tile, as
+  the Markdown page lists it.
+  """
+  def card_tiles(assigns) do
+    ~H"""
+    <ul
+      :if={@rows != []}
+      class={[
+        "expensive-tiles",
+        "article-cards",
+        length(@rows) in 1..3 && "article-cards-#{length(@rows)}"
+      ]}
+    >
+      <li :for={row <- @rows}>
+        <a href={row.path} class="expensive-tile">
+          <img
+            :if={row[:image]}
+            src={row.image}
+            alt={row.name}
+            loading="lazy"
+            width="245"
+            height="342"
+          />
+          <span
+            :if={!row[:image]}
+            class="expensive-tile-card"
+            role={row[:photo_missing] && "img"}
+            aria-hidden={!row[:photo_missing]}
+            aria-label={row[:photo_missing]}
+          >
+            <svg class="article-card-fallback" viewBox="0 0 100 140" aria-hidden="true">
+              <rect x="10" y="5" width="80" height="130" rx="4" />
+              <rect x="20" y="22" width="60" height="50" />
+              <path d="M20 90h60M20 103h45M20 116h30" />
+            </svg>
+            <span :if={row[:photo_missing]} class="expensive-tile-card-label">
+              {row[:photo_missing]}
+            </span>
+          </span>
+          <span class="expensive-tile-name">{row.name}</span>
+          <span :if={row[:meta]} class="expensive-tile-meta">{row.meta}</span>
+          <strong class="expensive-tile-value">{row.price}</strong>
+          <span :if={row[:note]} class="expensive-stock">{row.note}</span>
+        </a>
+      </li>
+    </ul>
+    """
+  end
+
+  attr :rows, :list, required: true
+
+  @doc """
+  One bar a row, as the booster guide's per-set chart: the linked label with
+  its note, the bar in ink and the value at its end. Nothing renders for no
+  rows.
+  """
+  def bars(assigns) do
+    ~H"""
+    <ul :if={@rows != []} class="boosters-sets article-bars">
+      <li :for={row <- @rows}>
+        <span class="boosters-set-name">
+          <strong>
+            <a :if={row[:path]} href={row.path} class="article-bar-link">{row.label}</a>
+            <span :if={!row[:path]}>{row.label}</span>
+          </strong>
+          <time :if={row[:note]}>{row.note}</time>
+        </span>
+        <span class="boosters-set-price">
+          <span
+            :if={bar_drawn?(row)}
+            class="boosters-set-bar"
+            style={"--share: #{bar_share(row)}"}
+          ></span>
+          <strong :if={row[:value]}>{row.value}</strong>
+        </span>
+      </li>
+    </ul>
+    """
+  end
+
+  # A row with a figure draws its bar: a missing share is the shortest the CSS
+  # draws. An empty band keeps its label on the axis but draws nothing, even
+  # with a share: the CSS gives a bar at least 2 px, which would show a count
+  # the band does not have.
+  defp bar_drawn?(row) do
+    row[:value] != nil and (not is_number(row[:share]) or row[:share] > 0)
+  end
+
+  # A bar's share of the track, 0 to 1: a missing or unusable share is the
+  # shortest the CSS draws, never a bar past its track.
+  defp bar_share(row) do
+    case row[:share] do
+      share when is_number(share) -> share |> max(0) |> min(1) |> to_string()
+      _none -> "0"
+    end
+  end
+
+  attr :rows, :list, required: true
+
+  attr :more, :string,
+    default: nil,
+    doc: "the disclosure's summary, with %{count} for the shops it hides"
+
+  @doc """
+  Shop rows on the offers' grid: the shop's logo (its name alone when it has
+  no logo file), its name, what it has in stock and its delivery, the delivery
+  figure where one is known, and the link out. Nothing renders for no shops.
+  More than five shops show five, and the rest sit behind a disclosure whose
+  summary names how many are hidden; `more` is that summary's wording, with
+  %{count} for the number.
+  """
+  def shop_rows(assigns) do
+    {shown, rest} =
+      if assigns[:more], do: Enum.split(assigns.rows, 5), else: {assigns.rows, []}
+
+    assigns = assign(assigns, shown: shown, rest: rest)
+
+    ~H"""
+    <ul :if={@shown != []} class="offer-list article-shops">
+      <.shop_row :for={row <- @shown} row={row} />
+    </ul>
+    <details :if={@rest != []} class="article-shops-more">
+      <summary>{String.replace(@more, "%{count}", Integer.to_string(length(@rest)))}</summary>
+      <ul class="offer-list article-shops">
+        <.shop_row :for={row <- @rest} row={row} />
+      </ul>
+    </details>
+    """
+  end
+
+  attr :row, :map, required: true
+
+  defp shop_row(assigns) do
+    ~H"""
+    <li class="offer">
+      <.shop_logo shop={@row.key} />
+      <div class="offer-shop">
+        <strong>{inline(@row.name)}</strong>
+        <span :if={@row[:note]} class="offer-delivery">{inline(@row.note)}</span>
+      </div>
+      <p
+        :if={@row[:delivery]}
+        class={["offer-price", @row[:delivery_known?] == false && "offer-price-unknown"]}
+      >
+        <strong :if={@row[:delivery_known?] != false}>{inline(@row.delivery)}</strong>
+        <span :if={@row[:delivery_known?] != false}>{gettext("Dostawa")}</span>
+        <span :if={@row[:delivery_known?] == false}>{inline(@row.delivery)}</span>
+      </p>
+      <a href={@row.url} class="offer-link" rel="noopener">{gettext("Do sklepu")}</a>
+    </li>
+    """
+  end
+
+  attr :kind, :map, required: true
+
+  @doc """
+  One product kind as the booster guide's "what is in each box": the photo on
+  the left (the site's placeholder when there is none), the name and a short
+  text on the right.
+  """
+  def kind(assigns) do
+    ~H"""
+    <div class="boosters-type article-kind">
+      <div class="boosters-type-head">
+        <div class="boosters-type-photo">
+          <.product_image
+            small_photo={@kind[:image]}
+            photo={@kind[:image]}
+            blur={@kind[:placeholder]}
+            kind={@kind[:kind]}
+            sizes="(max-width: 36rem) 30vw, 12rem"
+            alt=""
+            class="boosters-type-image"
+          />
+        </div>
+        <h3 class="article-kind-title">{@kind.name}</h3>
+        <div class="boosters-type-body">
+          <p :for={text <- @kind.text}>{inline(text)}</p>
+          <p :if={@kind[:price]} class="article-kind-price">
+            <strong>{inline(@kind.price)}</strong>
+            <a :if={@kind[:path]} href={@kind.path}>{@kind.product}</a>
+            <span :if={!@kind[:path]}>{@kind.product}</span>
+            <span :if={@kind[:note]} class="shops-meta">{inline(@kind[:note])}</span>
+          </p>
+        </div>
+      </div>
+    </div>
+    """
+  end
+
+  attr :drawing, :map, required: true
+
+  @doc """
+  A schematic drawing with numbered callouts: the drawing itself (a slab or a
+  card with its checkpoints) carries only the numbers, and the legend beside
+  it names each in order. The drawing's `description` is its text alternative
+  for a screen reader; the legend is readable text, so the statements survive
+  without the shapes.
+  """
+  def diagram(assigns) do
+    ~H"""
+    <figure
+      class={["article-figure", "article-diagram", "article-diagram-#{@drawing.kind}"]}
+      aria-label={@drawing.title}
+    >
+      <.drawing
+        kind={@drawing.kind}
+        description={@drawing.description}
+        count={length(@drawing.callouts)}
+        marks={Map.get(@drawing, :marks)}
+        stamp={Map.get(@drawing, :stamp, false)}
+      />
+      <ol class="article-legend">
+        <li :for={callout <- @drawing.callouts}>{inline(callout)}</li>
+      </ol>
+    </figure>
+    """
+  end
+
+  attr :kind, :atom, required: true
+  attr :description, :string, required: true
+  attr :count, :integer, default: 0
+  attr :marks, :list, default: nil
+
+  # The first-edition stamp in the picture's lower left, drawn only for a page
+  # that names the edition among its checkpoints.
+  attr :stamp, :boolean, default: false
+
+  @doc """
+  The drawing itself, without its legend: a diagram block puts numbered
+  callouts beside it, and a home-page cover draws the same schematic with no
+  marks at all.
+  """
+  def drawing(assigns) do
+    points = assigns.marks || drawing_marks(assigns.kind, assigns.count)
+    assigns = assign(assigns, marks: numbered(points))
+
+    ~H"""
+    <svg
+      class="article-drawing"
+      viewBox={drawing_view(@kind)}
+      role="img"
+      aria-label={@description}
+      focusable="false"
+    >
+      <%= if @kind == :slab do %>
+        <defs>
+          <clipPath id="article-slab-well">
+            <rect x="74" y="98" width="152" height="236" rx="2" />
+          </clipPath>
+        </defs>
+        <rect class="article-slab-case" x="60" y="12" width="180" height="336" rx="10" />
+        <rect class="article-slab-seam" x="66" y="18" width="168" height="324" rx="6" />
+        <rect class="article-slab-label" x="74" y="28" width="152" height="58" />
+        <rect class="article-card-face-name" x="82" y="38" width="76" height="8" />
+        <rect class="article-card-face-rule" x="82" y="52" width="60" height="4" />
+        <rect class="article-card-face-rule" x="82" y="61" width="48" height="4" />
+        <text class="article-slab-cert" x="82" y="78">0000 0000</text>
+        <rect class="article-slab-grade" x="188" y="36" width="30" height="42" />
+        <text class="article-slab-grade-text" x="203" y="57">10</text>
+        <rect class="article-slab-qr" x="166" y="60" width="16" height="16" />
+        <rect class="article-slab-qr-module" x="167" y="61" width="4" height="4" />
+        <rect class="article-slab-qr-module" x="173" y="61" width="4" height="4" />
+        <rect class="article-slab-qr-module" x="179" y="61" width="4" height="4" />
+        <rect class="article-slab-qr-module" x="167" y="67" width="4" height="4" />
+        <rect class="article-slab-qr-module" x="173" y="67" width="4" height="4" />
+        <rect class="article-slab-qr-module" x="179" y="67" width="4" height="4" />
+        <rect class="article-slab-well" x="74" y="98" width="152" height="236" />
+        <g transform="translate(85 125) scale(.62)">
+          <.card_face id={@kind} />
+        </g>
+        <g clip-path="url(#article-slab-well)">
+          <path class="article-slab-sheen" d="M84 320 L216 110" />
+          <path class="article-slab-sheen-thin" d="M100 330 L222 136" />
+        </g>
+      <% else %>
+        <%= cond do %>
+          <% @kind == :card_pair -> %>
+            <%!-- Oryginał --%>
+            <rect class="article-card-pair-edge" x="34" y="26" width="104" height="140" rx="8" />
+            <rect class="article-card-face-paper" x="40" y="32" width="92" height="128" rx="4" />
+            <text class="article-card-pair-letter" x="46" y="54">é</text>
+            <path class="article-card-pair-word" d="M64 46h12M80 46h9M93 46h7" />
+            <rect class="article-card-face-window" x="48" y="58" width="76" height="44" />
+            <path class="article-card-face-landscape" d="M52 96 C68 86 92 98 120 88" />
+            <rect class="article-card-face-strip" x="48" y="108" width="76" height="6" />
+            <circle class="article-card-face-energy" cx="54" cy="122" r="4.5" />
+            <circle class="article-card-face-energy" cx="67" cy="122" r="4.5" />
+            <rect class="article-card-face-rule" x="78" y="119" width="44" height="3" />
+            <rect class="article-card-face-rule" x="48" y="132" width="60" height="3" />
+            <rect class="article-card-face-rule" x="48" y="139" width="48" height="3" />
+            <rect class="article-card-face-set" x="120" y="138" width="8" height="8" />
+            <%!-- Podejrzana --%>
+            <rect class="article-card-pair-edge-thick" x="162" y="26" width="104" height="140" rx="8" />
+            <rect class="article-card-face-paper" x="170" y="34" width="88" height="124" rx="4" />
+            <text class="article-card-pair-letter" x="176" y="54">e</text>
+            <path class="article-card-pair-word" d="M194 46h12M210 46h9M223 46h7" />
+            <rect class="article-card-face-window" x="178" y="58" width="76" height="44" />
+            <path class="article-card-face-landscape" d="M182 96 C198 86 222 98 250 88" />
+            <rect class="article-card-face-strip" x="178" y="108" width="76" height="6" />
+            <circle class="article-card-pair-energy-large" cx="188" cy="124" r="11" />
+            <circle class="article-card-face-energy" cx="210" cy="124" r="4.5" />
+            <rect class="article-card-face-rule" x="226" y="120" width="28" height="3" />
+            <rect class="article-card-face-rule" x="178" y="136" width="60" height="3" />
+            <rect class="article-card-face-rule" x="178" y="143" width="48" height="3" />
+          <% @kind == :card_backs -> %>
+            <%!-- Two card backs, the only place the border colour shows. --%>
+            <rect class="article-back-band" x="68" y="16" width="76" height="108" rx="8" />
+            <rect class="article-back-face" x="76" y="24" width="60" height="92" rx="4" />
+            <rect
+              class="article-back-band article-back-band-fake"
+              x="156"
+              y="16"
+              width="76"
+              height="108"
+              rx="8"
+            />
+            <rect class="article-back-face" x="164" y="24" width="60" height="92" rx="4" />
+          <% @kind == :card_wear -> %>
+            <rect class="article-wear-panel" x="8" y="34" width="88" height="120" rx="6" />
+            <rect class="article-wear-panel" x="106" y="34" width="88" height="120" rx="6" />
+            <rect class="article-wear-panel" x="204" y="34" width="88" height="120" rx="6" />
+            <%!-- Czysty róg i róg wybielony --%>
+            <path class="article-wear-edge" d="M16 132 v-30 a8 8 0 0 1 8-8 h28" />
+            <path class="article-wear-edge" d="M58 132 v-14" />
+            <path class="article-wear-edge" d="M58 102 a8 8 0 0 1 8-8 h28" />
+            <path class="article-wear-gap" d="M58 118 v-16 a8 8 0 0 1 8-8" />
+            <%!-- Rysa --%>
+            <g transform="translate(119 50) scale(.3)">
+              <.card_face id={:card_wear_scratch} />
+            </g>
+            <path class="article-wear-defect" d="M132 72 l10 6 l-6 7 l12 5" />
+            <%!-- Złamanie --%>
+            <g transform="translate(217 50) scale(.3)">
+              <.card_face id={:card_wear_crease} />
+            </g>
+            <path class="article-wear-defect" d="M244 54 C250 80 246 110 252 138" />
+          <% @kind == :parcel -> %>
+            <%!-- A shipped parcel: tape, a label and a stamp, the delivery page's own subject. --%>
+            <rect class="article-parcel-box" x="58" y="64" width="184" height="120" rx="6" />
+            <path class="article-parcel-line" d="M58 104h184" />
+            <rect class="article-parcel-tape" x="132" y="64" width="36" height="120" />
+            <rect class="article-parcel-label" x="172" y="82" width="54" height="34" rx="3" />
+            <path class="article-parcel-line" d="M182 92h34M182 100h24M182 108h30" />
+            <rect class="article-parcel-stamp" x="74" y="118" width="42" height="34" />
+            <circle class="article-parcel-stamp-mark" cx="87" cy="135" r="10" />
+            <path class="article-parcel-line" d="M96 128v14M92 135h8" />
+          <% @kind == :sealed -> %>
+            <%!-- Sealed products: a booster box with a pack leaning on it. --%>
+            <rect class="article-sealed-box" x="52" y="78" width="140" height="106" rx="4" />
+            <rect class="article-sealed-box-band" x="52" y="104" width="140" height="18" />
+            <rect class="article-sealed-box-label" x="66" y="130" width="54" height="36" rx="2" />
+            <rect class="article-sealed-pack" x="178" y="50" width="70" height="134" rx="4" />
+            <rect class="article-sealed-pack-band" x="178" y="72" width="70" height="16" />
+            <path class="article-sealed-pack-shine" d="M188 172l50-104" />
+          <% true -> %>
+            <g transform="translate(45 20)">
+              <.card_face id={@kind} stamp={@stamp} />
+            </g>
+            <path class="article-card-edge-ticks" d="M246 272h10M246 288h10" />
+        <% end %>
+      <% end %>
+      <.mark :for={mark <- @marks} mark={mark} />
+    </svg>
+    """
+  end
+
+  defp drawing_view(:slab), do: "0 0 300 360"
+  defp drawing_view(:card_checkpoints), do: "0 0 300 333"
+  defp drawing_view(:card_pair), do: "0 0 300 264"
+  defp drawing_view(:card_wear), do: "0 0 300 166"
+  defp drawing_view(:card_backs), do: "0 0 300 140"
+  defp drawing_view(:parcel), do: "0 0 300 220"
+  defp drawing_view(:sealed), do: "0 0 300 220"
+
+  # The numbers stand outside the drawing, a leader line runs to the feature,
+  # and a ring marks the exact point the callout names. A drawing keeps one
+  # mark per callout and stops at its own points, so no mark points at nothing.
+  defp drawing_marks(:slab, count) do
+    [{24, 57, 78, 57}, {276, 200, 215, 200}, {276, 68, 174, 68}, {24, 280, 66, 280}]
+    |> Enum.take(count)
+  end
+
+  # One mark per difference: the accent on the original's name line, the
+  # counterfeit's thicker border and its oversized energy symbol.
+  defp drawing_marks(:card_pair, count) do
+    [{18, 42, 52, 39}, {286, 96, 266, 96}, {150, 238, 188, 124}]
+    |> Enum.take(count)
+  end
+
+  # The three kinds of wear, one per panel: the whitened corner, the surface
+  # scratch and the crease.
+  defp drawing_marks(:card_wear, count) do
+    [{30, 14, 58, 110}, {150, 14, 148, 76}, {258, 14, 250, 96}]
+    |> Enum.take(count)
+  end
+
+  # The back's border, official left and counterfeit right: the two colours the
+  # drawing shows side by side.
+  defp drawing_marks(:card_backs, count) do
+    [{40, 70, 68, 70}, {240, 70, 232, 70}]
+    |> Enum.take(count)
+  end
+
+  defp drawing_marks(:card_checkpoints, count) do
+    [
+      {18, 160, 49.5, 160},
+      {18, 42, 62, 42},
+      {18, 190, 72, 190},
+      {282, 75, 215, 75},
+      {282, 280, 250.5, 280}
+    ]
+    |> Enum.take(count)
+  end
+
+  # A drawing with no numbered callouts of its own, as a home-page cover is.
+  defp drawing_marks(_kind, _count), do: []
+
+  # A mark's leader starts at the square's edge and ends at the ring's outer
+  # edge (r 4 plus the 2 px stroke), around the straight line to its target.
+  defp numbered(points) do
+    points
+    |> Enum.with_index(1)
+    |> Enum.map(fn {{x, y, tx, ty}, n} ->
+      {ux, uy} = unit(x, y, tx, ty)
+
+      %{
+        n: n,
+        x: x,
+        y: y,
+        tx: tx,
+        ty: ty,
+        lx1: x + ux * 11,
+        ly1: y + uy * 11,
+        lx2: tx - ux * 6,
+        ly2: ty - uy * 6
+      }
+    end)
+  end
+
+  defp unit(x, y, tx, ty) do
+    dx = tx - x
+    dy = ty - y
+    length = :math.sqrt(dx * dx + dy * dy)
+    {dx / length, dy / length}
+  end
+
+  attr :mark, :map, required: true
+
+  defp mark(assigns) do
+    ~H"""
+    <g class="article-drawing-mark">
+      <line
+        class="article-drawing-leader"
+        x1={@mark.lx1}
+        y1={@mark.ly1}
+        x2={@mark.lx2}
+        y2={@mark.ly2}
+      />
+      <rect x={@mark.x - 11} y={@mark.y - 11} width="22" height="22" />
+      <text x={@mark.x} y={@mark.y} text-anchor="middle" dominant-baseline="central">
+        {@mark.n}
+      </text>
+      <circle class="article-drawing-ring" cx={@mark.tx} cy={@mark.ty} r="4" />
+    </g>
+    """
+  end
+
+  attr :id, :atom, required: true
+  attr :stamp, :boolean, default: false
+
+  # One generic card face, drawn once and reused by both drawings: a landscape
+  # in the window, never a character or a real card's artwork, and no company's
+  # name or logo. Its own coordinates are 210 x 293 (63:88), the slab scales it
+  # down inside the case.
+  defp card_face(assigns) do
+    ~H"""
+    <g class="article-card-face">
+      <defs>
+        <clipPath id={"article-card-window-#{@id}"}>
+          <rect x="17" y="36" width="176" height="108" rx="2" />
+        </clipPath>
+      </defs>
+      <rect class="article-card-face-border" x="0" y="0" width="210" height="293" rx="10" />
+      <rect class="article-card-face-paper" x="9" y="9" width="192" height="275" rx="4" />
+      <rect class="article-card-face-name" x="17" y="17" width="84" height="10" />
+      <rect class="article-card-face-hp" x="150" y="19" width="24" height="7" />
+      <circle class="article-card-face-type" cx="188" cy="22" r="7" />
+      <rect class="article-card-face-window" x="17" y="36" width="176" height="108" />
+      <g clip-path={"url(#article-card-window-#{@id})"}>
+        <path class="article-card-face-landscape" d="M17 112 C60 98 100 120 193 104" />
+        <circle class="article-card-face-landscape" cx="160" cy="64" r="12" />
+        <path class="article-card-face-holo" d="M110 36 L160 86 M125 36 L175 86 M140 36 L190 86" />
+      </g>
+      <rect class="article-card-face-strip" x="17" y="149" width="176" height="7" />
+      <circle class="article-card-face-energy" cx="27" cy="170" r="6" />
+      <circle class="article-card-face-energy" cx="43" cy="170" r="6" />
+      <rect class="article-card-face-name" x="57" y="166" width="72" height="8" />
+      <rect class="article-card-face-name" x="171" y="165" width="22" height="10" />
+      <rect class="article-card-face-rule" x="57" y="181" width="136" height="3" />
+      <rect class="article-card-face-rule" x="57" y="188" width="110" height="3" />
+      <circle class="article-card-face-energy" cx="27" cy="207" r="6" />
+      <circle class="article-card-face-energy" cx="43" cy="207" r="6" />
+      <circle class="article-card-face-energy" cx="59" cy="207" r="6" />
+      <rect class="article-card-face-name" x="73" y="203" width="64" height="8" />
+      <rect class="article-card-face-name" x="171" y="202" width="22" height="10" />
+      <rect class="article-card-face-rule" x="73" y="218" width="120" height="3" />
+      <rect class="article-card-face-rule" x="73" y="225" width="94" height="3" />
+      <line class="article-card-face-divider" x1="17" y1="240" x2="193" y2="240" />
+      <rect class="article-card-face-detail" x="17" y="250" width="30" height="4" />
+      <circle class="article-card-face-detail-ring" cx="55" cy="250" r="4" />
+      <rect class="article-card-face-detail" x="82" y="250" width="30" height="4" />
+      <circle class="article-card-face-detail-ring" cx="120" cy="250" r="4" />
+      <rect class="article-card-face-detail" x="147" y="250" width="30" height="4" />
+      <circle class="article-card-face-detail-ring" cx="185" cy="250" r="4" />
+      <rect class="article-card-face-rule" x="17" y="268" width="64" height="3" />
+      <circle class="article-card-face-edition" cx="120" cy="270" r="4" />
+      <%= if @stamp do %>
+        <ellipse class="article-card-face-edition" cx="38" cy="128" rx="12" ry="8" />
+        <text class="article-card-face-edition-text" x="38" y="131" text-anchor="middle">1</text>
+      <% end %>
+      <rect class="article-card-face-rule" x="140" y="268" width="32" height="3" />
+      <rect class="article-card-face-set" x="180" y="265" width="9" height="9" />
+    </g>
+    """
+  end
+
+  attr :timeline, :map, required: true
+
+  @doc """
+  Paths through dated steps: each path's label and its steps, the date at the
+  dot and one line of what happens then. Two paths stand side by side on a
+  wide screen and one under the other on a phone.
+  """
+  def timeline(assigns) do
+    ~H"""
+    <figure class="article-figure article-timeline" aria-label={inline(@timeline.title)}>
+      <ol class="article-timeline-paths">
+        <li :for={path <- @timeline.paths} class="article-timeline-path">
+          <p class="article-timeline-label">{inline(path.label)}</p>
+          <ol class="article-timeline-steps">
+            <li :for={step <- path.steps}>
+              <span class="article-timeline-when">{inline(step.when)}</span>
+              <span class="article-timeline-text">{inline(step.text)}</span>
+            </li>
+          </ol>
+        </li>
+      </ol>
+    </figure>
+    """
+  end
+
+  attr :compare, :map, required: true
+
+  @doc """
+  Two options in one column each, the first column naming the aspect; each
+  cell repeats its option's name for the stacked phone layout, where the
+  header row is hidden.
+  """
+  def compare(assigns) do
+    ~H"""
+    <div class="article-compare">
+      <table>
+        <thead>
+          <tr>
+            <td></td>
+            <th :for={column <- @compare.columns} scope="col">{inline(column)}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr :for={row <- @compare.rows}>
+            <th scope="row">{inline(hd(row))}</th>
+            <td :for={{cell, index} <- Enum.with_index(tl(row))}>
+              <span class="article-compare-cell-label">{Enum.at(@compare.columns, index)}</span>
+              <span class="article-compare-cell-text">{inline(cell)}</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    """
+  end
+
+  attr :steps, :list, required: true
+
+  @doc """
+  Numbered steps in a row on a wide screen, stacking on a phone.
+  """
+  def steps(assigns) do
+    ~H"""
+    <ol :if={@steps != []} class="article-steps">
+      <li :for={{step, number} <- Enum.with_index(@steps, 1)}>
+        <span class="article-step-number" aria-hidden="true">{number}</span>
+        <strong class="article-step-title">{inline(step.title)}</strong>
+        <span class="article-step-text">{inline(step.text)}</span>
+      </li>
+    </ol>
+    """
+  end
+
   @doc false
-  # A block's text with its inline markup as HTML, escaped.
+  # A block's text with its inline markup as HTML, escaped. Only the article's
+  # own prose and its formatted lines go through it: a name, a set or a
+  # product that came from the catalogue is interpolated as plain text, so a
+  # bracket in it cannot become a link inside a link.
   def inline(text) do
     text
     |> ArticleText.segments()

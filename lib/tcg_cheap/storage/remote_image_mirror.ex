@@ -66,6 +66,12 @@ defmodule TcgCheap.Storage.RemoteImageMirror do
       JOIN (VALUES #{@classic_collection_values}) AS m(number, code) ON m.number = c.number
       WHERE s.language = 'en' AND s.tcgdex_id = '30th-c'
     UNION
+    SELECT 'https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/CEL/CEL_CC'
+             || ltrim(substring(c.number FROM 3), '0') || '_R_EN_LG.png', 'card' AS kind
+      FROM sealed_tcgdex_cards c
+      JOIN sealed_tcgdex_sets s ON c.tcgdex_set_id = s.id
+      WHERE s.language = 'en' AND s.tcgdex_id = 'cel25cc' AND c.number ~ '^CC[0-9]{3}$'
+    UNION
     SELECT 'https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/CRZ/CRZ_GG'
              || ltrim(substring(c.number FROM 3), '0') || '_R_EN_LG.png', 'card' AS kind
       FROM sealed_tcgdex_cards c
@@ -271,7 +277,8 @@ defmodule TcgCheap.Storage.RemoteImageMirror do
       where:
         not is_nil(s.card_images_url) or
           (fragment("? ~ '^[A-Z0-9]+$'", s.abbreviation) and fragment("? ~ '^[0-9]+$'", c.number)) or
-          (s.abbreviation == "CRZ:GG" and fragment("? ~ '^GG[0-9]{2}$'", c.number)),
+          (s.abbreviation == "CRZ:GG" and fragment("? ~ '^GG[0-9]{2}$'", c.number)) or
+          (s.tcgdex_id == "cel25cc" and fragment("? ~ '^CC[0-9]{3}$'", c.number)),
       distinct: true,
       select: %{
         source_url:
@@ -281,11 +288,17 @@ defmodule TcgCheap.Storage.RemoteImageMirror do
             WHEN ? = 'CRZ:GG' AND ? ~ '^GG[0-9]{2}$'
             THEN 'https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/CRZ/CRZ_GG'
                  || ltrim(substring(? FROM 3), '0') || '_R_EN_LG.png'
+            WHEN ? = 'CEL:CC' AND ? ~ '^CC[0-9]{3}$'
+            THEN 'https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/CEL/CEL_CC'
+                 || ltrim(substring(? FROM 3), '0') || '_R_EN_LG.png'
             ELSE 'https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/' || ? || '/' || ? || '_'
                  || lpad(?, greatest(3, length(?)), '0') || '_R_EN_LG.png' END
             """,
             s.card_images_url,
             s.card_images_url,
+            c.number,
+            s.abbreviation,
+            c.number,
             c.number,
             s.abbreviation,
             c.number,
