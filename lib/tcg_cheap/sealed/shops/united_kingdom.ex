@@ -5,7 +5,7 @@ defmodule TcgCheap.Sealed.Shops.UnitedKingdom do
   """
 
   alias TcgCheap.Sealed.Shop
-  alias TcgCheap.Sealed.ShopFeed.{MagicMadhouse, NopCommerce, WooCommerce}
+  alias TcgCheap.Sealed.ShopFeed.{MagicMadhouse, NopCommerce, PrestaShop, WooCommerce}
 
   @root_product ~r|\A/[a-z0-9]+(?:-[a-z0-9]+)*/\z|
   @product ~r|\A/product/[a-z0-9]+(?:-[a-z0-9]+)*/\z|
@@ -273,6 +273,32 @@ defmodule TcgCheap.Sealed.Shops.UnitedKingdom do
       max_pages: 3,
       shipping_from: nil,
       free_shipping_from: Decimal.new("50"),
+      pickup_city: nil
+    },
+    # Read from its PrestaShop category listing (checked 2026-12-12). Its
+    # "Single Cards" category holds Pokémon singles only, "English Near Mint"
+    # as each product's description says; the graded cards, the accessories
+    # and its Lorcana range have categories of their own. It is Pulls &
+    # Positivity Ltd, in London.
+    # The listing answers the category page's own page-size parameter
+    # (`resultsPerPage=300`, checked 2026-12-12: 300 products, 7 pages of its
+    # 1 824), which keeps the read well inside the reader's page limit.
+    # https://pullsandpositivity.co.uk/content/1-delivery-returns (2026-12-12):
+    # it delivers "to addresses in the United Kingdom only", at a flat rate,
+    # "Royal Mail Tracked 48 … £3.95" (Tracked 24 £4.95), and states no free
+    # delivery.
+    %Shop{
+      key: "pullsandpositivity",
+      name: "Pulls & Positivity",
+      host: "pullsandpositivity.co.uk",
+      source: PrestaShop,
+      singles_categories: ["/11-single-cards?resultsPerPage=300"],
+      currency: "GBP",
+      singles_only: true,
+      country: "GB",
+      max_pages: 1,
+      shipping_from: Decimal.new("3.95"),
+      free_shipping_from: nil,
       pickup_city: nil
     }
   ]

@@ -485,8 +485,32 @@ defmodule TcgCheap.Cards.Matcher do
            title
          ) do
       [_, code, number] -> {String.downcase(code), number}
-      nil when is_nil(fraction) -> compact_promo(title)
+      nil when is_nil(fraction) -> dash_code_number(title) || compact_promo(title)
       nil -> {nil, nil}
+    end
+  end
+
+  # Some shops put the set code between dashes: "Absol - PFL - 063". Only a
+  # three-character label is read this way, the modern set abbreviations; a
+  # shorter token is usually a condition, a rarity or an old set code
+  # ("- NM -", "- AR -"), and a longer one a grading label. A promo prefix
+  # ("- SVP - 053") is left out on purpose: a bare promo code does not
+  # identify a card, because Japanese promos share its numbering. The number
+  # has to follow the code directly, and the set the code names still has to
+  # be a synced one.
+  defp dash_code_number(title) do
+    case Regex.run(
+           CompiledRegex.get(fn ->
+             ~r/\b((?=[A-Z0-9]{0,2}[A-Z])[A-Z0-9]{3})\s+-\s+((?:TG|GG|SV)?\d{1,4})\b/
+           end),
+           title
+         ) do
+      [_, code, number] ->
+        code = String.downcase(code)
+        if Map.has_key?(@promo_sets, code), do: nil, else: {code, number}
+
+      nil ->
+        nil
     end
   end
 
