@@ -270,9 +270,7 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
   defp cards_section(%{cards: []}) do
     [
       {:h2, "Które karty warto sprzedać"},
-      {:p,
-       "Dziś w naszych danych nie ma cen żadnej karty z rankingu, więc nie pokazujemy " <>
-         "przykładów. Ceny odświeżamy codziennie."}
+      {:p, "Dziś żadna karta z rankingu nie ma ceny, więc nie pokazujemy przykładów."}
     ]
   end
 

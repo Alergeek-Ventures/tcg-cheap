@@ -335,7 +335,7 @@ defmodule TcgCheapWeb.Articles.Poland.Fakes do
       {:diagram, card_page_diagram()},
       {:steps, check_steps(data)},
       {:p, scanner_sentence()},
-      {:p, "Karty z naszej bazy mają zdjęcie i cenę, więc porównanie masz pod ręką."}
+      {:p, "Każda karta na stronie ma zdjęcie i cenę, więc porównanie masz pod ręką."}
     ]
   end
 
@@ -433,7 +433,7 @@ defmodule TcgCheapWeb.Articles.Poland.Fakes do
   end
 
   defp example_text(card) do
-    "Przykład z naszej bazy: " <>
+    "Przykład: " <>
       card.name <>
       " (" <>
       plain_meta(card.meta) <>
@@ -484,7 +484,7 @@ defmodule TcgCheapWeb.Articles.Poland.Fakes do
   defp price_section(%{cheapest: nil}) do
     [
       {:h2, "Cena w sklepach"},
-      {:p, "Dziś żaden sklep z listy nie ma boostera w sprzedaży, więc nie mamy ceny."}
+      {:p, "Dziś żaden sklep z listy nie ma boostera w sprzedaży, więc ceny nie ma."}
     ]
   end
 

@@ -63,7 +63,7 @@ defmodule TcgCheapWeb.Articles.Poland.SoldOut do
   end
 
   def description(%{count: 0}) do
-    "Dziś w sklepach, które czytamy, nie ma boostera w ofercie; strona pokaże ceny " <>
+    "Dziś żaden polski sklep nie ma boostera w ofercie; strona pokaże ceny " <>
       "i sklepy, gdy towar wróci."
   end
 
@@ -130,7 +130,7 @@ defmodule TcgCheapWeb.Articles.Poland.SoldOut do
   def blocks(%{count: 0} = data) do
     [
       {:lead,
-       "Dziś w sklepach, które czytamy, nie ma w ofercie żadnego boostera. " <>
+       "Dziś żaden polski sklep nie ma w ofercie boostera. " <>
          "Poniżej zestawy, których szukaliśmy, i co możesz zrobić."},
       what_sold_out_means(data),
       sold_out_section(data),
@@ -173,7 +173,7 @@ defmodule TcgCheapWeb.Articles.Poland.SoldOut do
     first =
       cond do
         data.tracked == 0 ->
-          "Dziś żaden czytany przez nas sklep nie ma boostera zestawu po premierze."
+          "Dziś żaden polski sklep nie ma boostera zestawu po premierze."
 
         data.domestic_count == 0 ->
           "Dziś żaden polski sklep nie ma boostera. " <> without_abroad(data)
@@ -189,7 +189,7 @@ defmodule TcgCheapWeb.Articles.Poland.SoldOut do
             " dziś booster w polskim sklepie. " <> without_abroad(data)
       end
 
-    first <> " " <> promise(data) <> " Widzimy tylko dzisiejszy stan sklepów."
+    first <> " " <> promise(data) <> " To obraz tylko dzisiejszego stanu sklepów."
   end
 
   # The other tracked sets, counted from the same list the page shows under the
@@ -218,7 +218,7 @@ defmodule TcgCheapWeb.Articles.Poland.SoldOut do
       " dziś boostera w polskim sklepie: " <>
       Format.number(data.sold_out_abroad) <>
       " z nich kupisz za granicą, w cenie z dostawą do Polski, a pozostałego nie ma " <>
-      "dziś w żadnym sklepie, który czytamy."
+      "dziś w żadnym polskim sklepie."
   end
 
   defp promise(%{domestic_count: 0, tiles: []}) do
@@ -247,7 +247,7 @@ defmodule TcgCheapWeb.Articles.Poland.SoldOut do
        "Na tej stronie „wyprzedany” znaczy jedno: dziś nie ma boostera tego zestawu " <>
          "w żadnym z " <>
          Format.number(data.domestic_shops) <>
-         " polskich sklepów, których oferty czytamy. To nie to samo co koniec druku – " <>
+         " polskich sklepów, których ceny są na tej stronie. To nie to samo co koniec druku – " <>
          "booster może wrócić, a inne produkty zestawu mogą zostać w sklepach. " <>
          "Stan sklepów i ceny sprawdziliśmy " <> Format.date(data.today) <> "."}
     ]
@@ -272,9 +272,8 @@ defmodule TcgCheapWeb.Articles.Poland.SoldOut do
     [
       {:h2, "Zestawy bez boostera w polskim sklepie"},
       {:p,
-       "Tych zestawów brakuje dziś w polskich sklepach, choć je śledzimy. Przy cenie " <>
-         "z zagranicy dostawa jest wliczona; data mówi, kiedy booster ostatnio był " <>
-         "w polskim sklepie."},
+       "Tych zestawów brakuje dziś w polskich sklepach, więc cena jest z zagranicy, " <>
+         "z wliczoną dostawą; data mówi, kiedy booster ostatnio był w polskim sklepie."},
       {:products, data.sold_out}
     ]
   end
@@ -296,8 +295,7 @@ defmodule TcgCheapWeb.Articles.Poland.SoldOut do
   end
 
   defp data_read(%{tracked: 0}) do
-    "Nasze odczyty nie objęły dziś żadnego zestawu po premierze, więc nie mamy czego " <>
-      "porównać."
+    "Dziś nie ma jeszcze zestawu po premierze, więc nie ma czego porównać."
   end
 
   defp data_read(data) do
@@ -585,8 +583,8 @@ defmodule TcgCheapWeb.Articles.Poland.SoldOut do
   defp in_stock?(_offer), do: false
 
   defp method do
-    "Lista obejmuje zestawy, które śledzimy po premierze, także te bez boostera " <>
-      "w polskim sklepie; ceny i stany są z tego samego dnia. Cena polskiego sklepu " <>
+    "Lista obejmuje zestawy po premierze, także te bez boostera w polskim " <>
+      "sklepie; ceny i stany są z tego samego dnia. Cena polskiego sklepu " <>
       "jest bez dostawy, a cena z zagranicy – z dostawą do Polski. Daty przy " <>
       "zestawach to ostatni dzień, w którym booster był w polskim sklepie."
   end

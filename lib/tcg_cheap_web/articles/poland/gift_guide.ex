@@ -514,8 +514,7 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
   end
 
   defp nearest_sentence(nil) do
-    "Dziś żaden polski sklep nie ma w magazynie zestawu z kartą i boosterami, " <>
-      "a ceny sprawdzamy codziennie."
+    "Dziś żaden polski sklep nie ma w magazynie zestawu z kartą i boosterami."
   end
 
   defp nearest_sentence(set) do
@@ -909,7 +908,7 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
   # what the shops' prices are, never a bare "nothing".
   defp no_price_lead(_data) do
     "Dziś żaden polski sklep nie ma w magazynie boostera z bieżącego zestawu " <>
-      "w cenie do " <> budget(@budgets |> Enum.max()) <> ". Ceny sprawdzamy codziennie."
+      "w cenie do " <> budget(@budgets |> Enum.max()) <> "."
   end
 
   # The day no Polish shop has a booster of a recent regular set: say so, and
