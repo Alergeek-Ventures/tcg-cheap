@@ -832,7 +832,7 @@ defmodule TcgCheapWeb.ArticleComponents do
           <th scope="row">
             <span class="article-compare-list-head">
               <.mark_zone :if={@show_mark?} kind={:row}>
-                <.brand_mark :if={row[:logo]} src={row.logo} label={row.name} />
+                <.brand_mark :if={row[:logo]} src={row.logo} decorative />
                 <span
                   :if={!row[:logo] and row[:mark_text]}
                   class="article-mark-text"
@@ -1919,7 +1919,7 @@ defmodule TcgCheapWeb.ArticleComponents do
   # same tags, same order, no empty class and no extra whitespace.
   defp timeline_plain(assigns) do
     ~H"""
-    <figure class="article-figure article-timeline" aria-label={inline(@timeline.title)}>
+    <figure class="article-figure article-timeline" aria-label={plain(@timeline.title)}>
       <ol class="article-timeline-paths">
         <li :for={path <- @timeline.paths} class="article-timeline-path">
           <p class="article-timeline-label">{inline(path.label)}</p>
@@ -1946,7 +1946,7 @@ defmodule TcgCheapWeb.ArticleComponents do
   """
   def deadlines(assigns) do
     ~H"""
-    <figure class="article-figure article-deadlines" aria-label={inline(@deadlines.title)}>
+    <figure class="article-figure article-deadlines" aria-label={plain(@deadlines.title)}>
       <ul class="article-deadline-list">
         <li
           :for={path <- @deadlines.paths}
@@ -2017,7 +2017,7 @@ defmodule TcgCheapWeb.ArticleComponents do
     assigns = assign(assigns, legend_in_card?: one_path?(assigns.timeline))
 
     ~H"""
-    <figure class="article-figure article-timeline" aria-label={inline(@timeline.title)}>
+    <figure class="article-figure article-timeline" aria-label={plain(@timeline.title)}>
       <ul :if={@timeline[:legend] && !@legend_in_card?} class="article-timeline-legend">
         <li :for={entry <- @timeline.legend} class={"article-state-" <> state(entry.state)}>
           <span class="article-timeline-legend-mark" aria-hidden="true"></span>
@@ -2333,7 +2333,7 @@ defmodule TcgCheapWeb.ArticleComponents do
   """
   def flow(assigns) do
     ~H"""
-    <figure class="article-figure article-flow" aria-label={inline(@flow.title)}>
+    <figure class="article-figure article-flow" aria-label={plain(@flow.title)}>
       <ol class="article-flow-steps">
         <li
           :for={step <- @flow.steps}
@@ -2525,6 +2525,17 @@ defmodule TcgCheapWeb.ArticleComponents do
     |> ArticleText.segments()
     |> Enum.map_join(&segment/1)
     |> raw()
+  end
+
+  # A block's text as an attribute takes its words alone: the attribute is
+  # escaped as text, so the bold and the link markup would show as tags.
+  defp plain(text) do
+    text
+    |> ArticleText.segments()
+    |> Enum.map_join(fn
+      {:link, label, _url} -> label
+      {_text_or_bold, text} -> text
+    end)
   end
 
   defp segment({:text, text}), do: escape(text)
