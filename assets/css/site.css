@@ -2138,6 +2138,7 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
 .guide-world .article-photos-pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .guide-world .article-photos img { background: var(--bench-light); block-size: auto; border: 1px solid var(--rule); display: block; inline-size: 100%; }
 .guide-world .article-photos-caption { color: var(--muted-ink); display: grid; font-size: .9375rem; gap: .15rem; line-height: 1.45; list-style: none; margin: .5rem 0 0; padding: 0; }
+.guide-world .expensive-prose .article-photos-caption { list-style: none; margin: .5rem 0 0; padding: 0; }
 .guide-world .article-photos-credit { color: var(--muted-ink); font-size: .875rem; line-height: 1.4; margin: .35rem 0 0; }
 .guide-world .article-photos-credit a, .guide-world .article-photos-caption a { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
 .guide-world .article-bars li { grid-template-columns: minmax(0, 10rem) minmax(0, 1fr); }
@@ -2635,6 +2636,24 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
 .guide-world .article-lane-card { fill: var(--paper); stroke: var(--ink); stroke-width: 1.4; }
 .guide-world .article-lane-tick { fill: none; stroke: var(--rise); stroke-linecap: round; stroke-linejoin: round; stroke-width: 3; }
 
+/* The three packing layers of one card, for the where-to-sell guide: a
+   transparent sleeve, a rigid holder between two boards, a padded envelope
+   with the buyer's label. Packing is not a money state, so the panels are the
+   bench tones and the ink, with no state colour. */
+.guide-world .article-post-panel { fill: var(--bench-light); stroke: var(--rule); stroke-width: 1; }
+.guide-world .article-post-sleeve { fill: color-mix(in srgb, var(--ink) 7%, var(--paper)); stroke: var(--ink); stroke-dasharray: 4 3; stroke-width: 1.5; }
+.guide-world .article-post-card { fill: var(--paper); stroke: var(--ink); stroke-width: 1.8; }
+.guide-world .article-post-name { fill: var(--ink); stroke: none; }
+.guide-world .article-post-window { fill: color-mix(in srgb, var(--ink) 26%, var(--paper)); stroke: none; }
+.guide-world .article-post-line { fill: none; stroke: var(--ink); stroke-width: 1.4; }
+.guide-world .article-post-shine { stroke: var(--paper); stroke-linecap: round; stroke-width: 7; opacity: 0.9; }
+.guide-world .article-post-board { fill: var(--bench); stroke: var(--ink); stroke-width: 1.8; }
+.guide-world .article-post-holder { fill: color-mix(in srgb, var(--paper) 80%, transparent); stroke: var(--ink); stroke-dasharray: 5 3; stroke-width: 1.5; }
+.guide-world .article-post-tape { fill: color-mix(in srgb, var(--ink) 30%, var(--paper)); stroke: var(--ink); stroke-width: 1.4; }
+.guide-world .article-post-envelope { fill: var(--bench-light); stroke: var(--ink); stroke-width: 1.8; }
+.guide-world .article-post-flap { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.guide-world .article-post-label { fill: var(--paper); stroke: var(--ink); stroke-width: 1.4; }
+.guide-world .article-post-bubble { fill: color-mix(in srgb, var(--ink) 20%, var(--paper)); stroke: var(--ink); stroke-width: 1.2; }
 
 
 /* ---- The kit after the design critique ------------------------------------
@@ -2646,9 +2665,9 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
 
 /* A plain legend: the drawing carries no numbers, so the list is bullets and
    the lines are not counted. */
-.guide-world ul.article-legend-plain { counter-reset: none; }
-.guide-world ul.article-legend-plain li { counter-increment: none; display: block; margin: 0; padding-inline-start: 1rem; position: relative; }
-.guide-world ul.article-legend-plain li::before {
+.guide-world .article-legend-plain { counter-reset: none; }
+.guide-world .article-legend-plain li { counter-increment: none; display: block; margin: 0; padding-inline-start: 1rem; position: relative; }
+.guide-world .article-legend-plain li::before {
   background: var(--ink);
   block-size: .375rem;
   border-radius: 50%;
@@ -2659,7 +2678,7 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
   inset-inline-start: 0;
   position: absolute;
 }
-.guide-world ul.article-legend-plain li + li { margin-block-start: .5rem; }
+.guide-world .article-legend-plain li + li { margin-block-start: .5rem; }
 
 /* Deadlines: one date a tile, the figure in the large condensed face of the
    step's colour, the sentence under it, and a small filled drawing of what the
@@ -2679,7 +2698,6 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
   .guide-world li.article-deadline:not(:has(.article-deadline-head)) { grid-template-areas: "label" "figure" "text"; grid-template-columns: minmax(0, 1fr); }
   .guide-world ul.article-deadline-list:has(> li.article-deadline:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-
 
 /* The deadline tiles' envelopes and the money's path's hands and safe: filled
    shapes, no outline-only drawing, and no lettering of their own. */
@@ -2772,3 +2790,32 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
   .guide-world .article-deadline-figure { grid-area: figure; }
   .guide-world .article-deadline-text { grid-area: text; }
 }
+
+/* Centering: a card with its wide margin filled, so the unequal borders read
+   before the ratio under each card. */
+.guide-world .article-centre-card { fill: var(--bench-light); stroke: var(--ink); stroke-width: 1.6; }
+.guide-world .article-centre-band { fill: color-mix(in oklab, var(--ink) 16%, var(--bench-light)); }
+.guide-world .article-centre-window { fill: var(--bench-light); stroke: var(--ink); stroke-width: 1; }
+.guide-world .article-centre-art { fill: color-mix(in oklab, var(--ink) 38%, var(--paper)); }
+.guide-world .article-centre-tick { fill: none; stroke: var(--ink); stroke-width: 1.2; }
+.guide-world .article-centre-measure { fill: var(--ink); font: 700 13px/1 "Barlow Condensed", sans-serif; text-anchor: middle; }
+
+/* The grade ladder: three filled cards, the flaws drawn in paper white, and
+   the grade under each in the drawing's large condensed face. */
+.guide-world .article-grade-card { fill: color-mix(in oklab, var(--ink) 20%, var(--paper)); stroke: var(--ink); stroke-width: 1.6; }
+.guide-world .article-grade-window { fill: var(--bench-light); stroke: var(--ink); stroke-width: 1; }
+.guide-world .article-grade-art { fill: color-mix(in oklab, var(--ink) 38%, var(--paper)); }
+.guide-world .article-grade-chip { fill: var(--bench-light); }
+.guide-world .article-grade-dust { fill: var(--paper); }
+.guide-world .article-grade-scratch { fill: none; opacity: .9; stroke: var(--paper); stroke-linecap: round; stroke-width: 1.6; }
+.guide-world .article-grade-number { fill: var(--ink); font: 700 26px/1 "Barlow Condensed", sans-serif; text-anchor: middle; }
+
+/* The bill's stack: three bands in the ink ramp, the import charge outside it
+   and dashed, because only a slab returning from outside the Union pays it. */
+.guide-world .article-cost-heading { fill: var(--ink); font: 700 13px/1 "Barlow Condensed", sans-serif; }
+.guide-world .article-cost-band-1 { fill: var(--ink); }
+.guide-world .article-cost-band-2 { fill: color-mix(in oklab, var(--ink) 30%, var(--paper)); }
+.guide-world .article-cost-band-3 { fill: color-mix(in oklab, var(--ink) 14%, var(--paper)); }
+.guide-world .article-cost-band-4 { fill: var(--bench-light); stroke: var(--ink); stroke-dasharray: 5 3; stroke-width: 1.4; }
+.guide-world .article-cost-paper { fill: var(--bench-light); font: 600 13px/1 "Barlow Condensed", sans-serif; }
+.guide-world .article-cost-ink { fill: var(--ink); font: 600 13px/1 "Barlow Condensed", sans-serif; }

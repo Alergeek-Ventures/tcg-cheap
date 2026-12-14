@@ -578,7 +578,7 @@ defmodule TcgCheapWeb.ArticleComponents do
         labels={Map.get(@drawing, :labels)}
         stamp={Map.get(@drawing, :stamp, false)}
       />
-      <ol class={["article-legend", !@numbered? && "article-legend-plain"]}>
+      <ol class={"article-legend" <> if(@numbered?, do: "", else: " article-legend-plain")}>
         <li :for={callout <- @drawing.callouts}>{inline(callout)}</li>
       </ol>
     </figure>
@@ -967,6 +967,121 @@ defmodule TcgCheapWeb.ArticleComponents do
               <text class="article-drawing-label" x="75" y="166">{Enum.at(@labels || [], 3)}</text>
               <text class="article-drawing-label" x="226" y="166">{Enum.at(@labels || [], 4)}</text>
             </g>
+          <% @kind == :card_post -> %>
+            <%!-- One card made ready for the post, three panels in the order the
+            layers go on: the sleeve, the rigid holder between two boards, the
+            padded envelope with the buyer's label. The card fills its panel, so
+            the layer around it is the thing the eye compares. --%>
+            <g :for={{x, index} <- Enum.with_index([6, 106, 206])}>
+              <rect class="article-post-panel" x={x} y="14" width="88" height="130" rx="5" />
+              <%= if index == 0 do %>
+                <rect class="article-post-sleeve" x={x + 14} y="38" width="60" height="78" rx="4" />
+                <rect class="article-post-card" x={x + 19} y="43" width="50" height="68" rx="2" />
+                <rect class="article-post-name" x={x + 23} y="47" width="42" height="6" rx="3" />
+                <rect class="article-post-window" x={x + 23} y="58" width="42" height="26" />
+                <path
+                  class="article-post-line"
+                  d={"M#{x + 23} 92h38M#{x + 23} 100h28M#{x + 23} 106h34"}
+                />
+                <path class="article-post-shine" d={"M#{x + 24} 72 L#{x + 64} 46"} />
+              <% end %>
+              <%= if index == 1 do %>
+                <rect class="article-post-board" x={x + 12} y="36" width="64" height="82" rx="3" />
+                <rect class="article-post-holder" x={x + 17} y="41" width="54" height="72" rx="3" />
+                <rect class="article-post-card" x={x + 22} y="46" width="44" height="62" rx="2" />
+                <rect class="article-post-name" x={x + 26} y="50" width="36" height="6" rx="3" />
+                <rect class="article-post-window" x={x + 26} y="61" width="36" height="24" />
+                <path class="article-post-line" d={"M#{x + 26} 93h34M#{x + 26} 101h24"} />
+                <rect class="article-post-tape" x={x + 40} y="30" width="10" height="20" rx="1.5" />
+              <% end %>
+              <%= if index == 2 do %>
+                <rect class="article-post-envelope" x={x + 8} y="46" width="72" height="56" rx="3" />
+                <path class="article-post-flap" d={"M#{x + 8} 46 L#{x + 44} 70 L#{x + 80} 46"} />
+                <rect class="article-post-label" x={x + 40} y="72" width="34" height="20" rx="2" />
+                <path class="article-post-line" d={"M#{x + 43} 78h26M#{x + 43} 85h16"} />
+                <circle
+                  :for={cx <- [x + 14, x + 26, x + 38, x + 50, x + 62, x + 74]}
+                  class="article-post-bubble"
+                  cx={cx}
+                  cy="96"
+                  r="2.2"
+                />
+              <% end %>
+              <text class="article-drawing-label" x={x + 44} y="162">
+                {Enum.at(@labels || [], index)}
+              </text>
+            </g>
+          <% @kind == :centering -> %>
+            <%!-- The two sides of one card with unequal margins, each under the
+            ratio PSA and CGC allow at 10: 55/45 on the front, 75/25 on the
+            reverse. The wide margin is a filled band, so the eye reads the
+            inequality before the numbers. --%>
+            <g>
+              <rect class="article-centre-card" x="14" y="40" width="109" height="152" rx="5" />
+              <rect class="article-centre-band" x="14" y="40" width="26" height="152" rx="4" />
+              <rect class="article-centre-window" x="40" y="71" width="61" height="90" rx="2" />
+              <rect class="article-centre-art" x="46" y="77" width="49" height="60" rx="2" />
+              <rect class="article-centre-art" x="46" y="142" width="30" height="5" rx="2.5" />
+              <path class="article-centre-tick" d="M14 30v8M40 30v8M14 34h26" />
+              <path class="article-centre-tick" d="M101 30v8M123 30v8M101 34h22" />
+              <text class="article-centre-measure" x="27" y="24">55</text>
+              <text class="article-centre-measure" x="112" y="24">45</text>
+              <text class="article-drawing-label" x="68" y="216">{Enum.at(@labels || [], 0)}</text>
+            </g>
+            <g>
+              <rect class="article-centre-card" x="177" y="40" width="109" height="152" rx="5" />
+              <rect class="article-centre-band" x="177" y="40" width="36" height="152" rx="4" />
+              <rect class="article-centre-window" x="213" y="71" width="61" height="90" rx="2" />
+              <rect class="article-centre-art" x="219" y="77" width="49" height="60" rx="2" />
+              <rect class="article-centre-art" x="219" y="142" width="30" height="5" rx="2.5" />
+              <path class="article-centre-tick" d="M177 30v8M213 30v8M177 34h36" />
+              <path class="article-centre-tick" d="M274 30v8M286 30v8M274 34h12" />
+              <text class="article-centre-measure" x="195" y="24">75</text>
+              <text class="article-centre-measure" x="280" y="24">25</text>
+              <text class="article-drawing-label" x="231" y="216">{Enum.at(@labels || [], 1)}</text>
+            </g>
+          <% @kind == :grade_scale -> %>
+            <%!-- Three cards for 10, 9 and 8: a clean corner, one chipped corner
+            with a speck, two chipped edges with a scratch. The wear is drawn
+            as paper-white, the way a white edge reads on a dark border. --%>
+            <g :for={{x, index} <- Enum.with_index([12, 108, 204])}>
+              <rect class="article-grade-card" x={x} y="34" width="84" height="118" rx="5" />
+              <rect class="article-grade-window" x={x + 9} y="43" width="66" height="100" rx="2" />
+              <rect class="article-grade-art" x={x + 14} y="49" width="56" height="62" rx="2" />
+              <rect class="article-grade-art" x={x + 14} y="124" width="34" height="4" rx="2" />
+              <rect class="article-grade-art" x={x + 14} y="133" width="24" height="4" rx="2" />
+              <%= if index > 0 do %>
+                <circle
+                  class="article-grade-chip"
+                  cx={x + 84}
+                  cy="34"
+                  r={if index == 2, do: 11, else: 8}
+                />
+              <% end %>
+              <%= if index == 2 do %>
+                <circle class="article-grade-chip" cx={x} cy="152" r="8" />
+                <path class="article-grade-scratch" d={"M#{x + 28} 96 l8 5 l-5 6 l10 4"} />
+              <% end %>
+              <circle :if={index > 0} class="article-grade-dust" cx={x + 52} cy="100" r="2.4" />
+              <text class="article-grade-number" x={x + 42} y="182">
+                {Enum.at(@labels || [], index)}
+              </text>
+            </g>
+          <% @kind == :cost_stack -> %>
+            <%!-- The bill as a stack: the fee and the two legs in the ink ramp,
+            the import charge outside the bracket, dashed, because only a slab
+            coming back from outside the Union pays it. The bands show the
+            positions, not what each one costs. --%>
+            <text class="article-cost-heading" x="4" y="14">{Enum.at(@labels || [], 0)}</text>
+            <rect class="article-cost-band-1" x="4" y="22" width="292" height="30" rx="3" />
+            <text class="article-cost-paper" x="16" y="41">{Enum.at(@labels || [], 1)}</text>
+            <rect class="article-cost-band-2" x="4" y="58" width="292" height="30" rx="3" />
+            <text class="article-cost-ink" x="16" y="77">{Enum.at(@labels || [], 2)}</text>
+            <rect class="article-cost-band-3" x="4" y="94" width="292" height="30" rx="3" />
+            <text class="article-cost-ink" x="16" y="113">{Enum.at(@labels || [], 3)}</text>
+            <text class="article-cost-heading" x="4" y="148">{Enum.at(@labels || [], 4)}</text>
+            <rect class="article-cost-band-4" x="4" y="156" width="292" height="30" rx="3" />
+            <text class="article-cost-ink" x="16" y="175">{Enum.at(@labels || [], 5)}</text>
           <% @kind == :condition_scale -> %>
             <%!-- Seven grades, one row each: the card's left edge whitens and the
             wear track beside it fills from M to PO, so the ladder reads at a
@@ -1104,9 +1219,13 @@ defmodule TcgCheapWeb.ArticleComponents do
   defp drawing_view(:shop_checks), do: "0 0 300 154"
   defp drawing_view(:sealed_pair), do: "0 0 300 170"
   defp drawing_view(:basket_sum), do: "0 0 300 178"
+  defp drawing_view(:card_post), do: "0 0 300 176"
   defp drawing_view(:condition_scale), do: "0 0 300 292"
   defp drawing_view(:photo_set), do: "0 0 300 132"
   defp drawing_view(:buy_lanes), do: "0 0 300 134"
+  defp drawing_view(:centering), do: "0 0 300 226"
+  defp drawing_view(:grade_scale), do: "0 0 300 198"
+  defp drawing_view(:cost_stack), do: "0 0 300 196"
 
   # The six channel tiles of `:channels`, three a row: where each sits and the
   # icon it draws.
@@ -1206,6 +1325,10 @@ defmodule TcgCheapWeb.ArticleComponents do
   end
 
   # The three packing layers of one card, a number on each panel.
+  defp drawing_marks(:card_post, count) do
+    [{24, 27, 48, 74}, {124, 27, 148, 74}, {224, 27, 246, 84}]
+    |> Enum.take(count)
+  end
 
   # A drawing with no numbered callouts of its own, as a home-page cover is.
   defp drawing_marks(_kind, _count), do: []

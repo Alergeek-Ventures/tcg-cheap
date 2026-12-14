@@ -162,14 +162,12 @@ defmodule TcgCheapWeb.ArticleMarkdown do
   # alternative and the numbered legend, as the page shows them.
   defp block({:diagram, drawing}) do
     legend =
-      cond do
-        drawing[:numbered] == false ->
-          PageMarkdown.list(Enum.map(drawing.callouts, &inline/1))
-
-        true ->
-          drawing.callouts
-          |> Enum.with_index(1)
-          |> Enum.map_join("\n", fn {callout, number} -> "#{number}. " <> inline(callout) end)
+      if drawing[:numbered] == false do
+        PageMarkdown.list(Enum.map(drawing.callouts, &inline/1))
+      else
+        drawing.callouts
+        |> Enum.with_index(1)
+        |> Enum.map_join("\n", fn {callout, number} -> "#{number}. " <> inline(callout) end)
       end
 
     ["**" <> inline(drawing.title) <> "**", inline(drawing.description), legend]
@@ -240,18 +238,25 @@ defmodule TcgCheapWeb.ArticleMarkdown do
   # The cases side by side, one table column each: the aspects name the rows.
   defp block({:cases, %{cases: []}}), do: nil
 
+  # Cases that name the same aspects in the same order become one table. Cases
+  # that do not (one side has fewer things to say) keep their own heading and
+  # their own lines, so nothing is dropped to fit a grid.
   defp block({:cases, cases}) do
     labels = cases.cases |> hd() |> Map.fetch!(:lines) |> Enum.map(& &1.label)
 
-    table =
-      PageMarkdown.table(
-        ["" | Enum.map(cases.cases, &inline(&1.title))],
-        Enum.map(Enum.with_index(labels), fn {label, index} ->
-          [inline(label) | Enum.map(cases.cases, &inline(Enum.at(&1.lines, index).text))]
-        end)
-      )
+    body =
+      if Enum.all?(cases.cases, &(Enum.map(&1.lines, fn line -> line.label end) == labels)) do
+        PageMarkdown.table(
+          ["" | Enum.map(cases.cases, &inline(&1.title))],
+          Enum.map(Enum.with_index(labels), fn {label, index} ->
+            [inline(label) | Enum.map(cases.cases, &inline(Enum.at(&1.lines, index).text))]
+          end)
+        )
+      else
+        Enum.map_join(cases.cases, "\n\n", &case_lines/1)
+      end
 
-    [table, cases[:explanation] && inline(cases.explanation)]
+    [body, cases[:explanation] && inline(cases.explanation)]
     |> Enum.reject(&(&1 in [nil, ""]))
     |> Enum.join("\n\n")
   end
@@ -287,6 +292,14 @@ defmodule TcgCheapWeb.ArticleMarkdown do
       "#{number}. **" <> inline(step.title) <> "** — " <> inline(step.text)
     end)
   end
+
+  # One case with aspects of its own: its title, then its lines.
+  defp case_lines(c) do
+    lines = PageMarkdown.list(Enum.map(c.lines, &case_line/1))
+    "**" <> inline(c.title) <> "**\n\n" <> lines
+  end
+
+  defp case_line(line), do: inline(line.label) <> " — " <> inline(line.text)
 
   defp shops_table(rows) do
     shop = fn row -> join([linked(row.name, row[:url]), inline(row[:note] || "")], " — ") end
