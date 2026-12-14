@@ -128,7 +128,8 @@ defmodule TcgCheapWeb.Articles.Croatia.BoosterPrices do
       kind_etb: "Boosteri i pribor za igru; što točno, piše na stranici proizvoda.",
       basis_domestic: "bez dostave",
       basis_abroad: "s dostavom u Hrvatsku",
-      in_stock: "%{count} na stanju"
+      in_stock: "%{count} na stanju u Hrvatskoj",
+      in_stock_abroad: "%{count} na stanju"
     }
   end
 end

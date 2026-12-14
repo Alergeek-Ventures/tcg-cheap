@@ -178,7 +178,8 @@ defmodule TcgCheapWeb.Articles.Slovenia.BoosterPrices do
       kind_etb: "Boosterji in pripomočki za igro; kaj točno, pove stran proizvoda.",
       basis_domestic: "brez dostave",
       basis_abroad: "z dostavo v Slovenijo",
-      in_stock: "%{count} s ponudbo",
+      in_stock: "v slovenskih trgovinah s ponudbo: %{n}",
+      in_stock_abroad: "s ponudbo: %{n}",
       sources_heading: "Viri",
       sources: [
         {"Evropska komisija: pavšalna carina za blago nizke vrednosti do 1. julija 2028",

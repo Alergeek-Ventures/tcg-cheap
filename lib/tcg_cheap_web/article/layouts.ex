@@ -238,8 +238,11 @@ defmodule TcgCheapWeb.Article.Layouts do
   `%{abroad_price}` and `%{abroad_shop}`, used when a home and an abroad
   offer both exist), `cheapest_label`, `sets_heading`,
   `sets_basis`, `kinds_heading`, `basis_domestic`, `in_stock` (with
-  `%{count}`) and optional `basis_abroad` (without it a shop abroad is named
-  by its country's `delivered_from` phrase).
+  `%{count}`, the shops as a counted phrase, and `%{n}`, the bare number) and
+  optional `in_stock_abroad` (the same for the sets found only abroad, named
+  without the country; without it `in_stock` carries them too) and optional
+  `basis_abroad` (without it a shop abroad is named by its country's
+  `delivered_from` phrase).
 
   With no cheapest offer the page is one lead: no shop has a booster today.
 
@@ -378,6 +381,13 @@ defmodule TcgCheapWeb.Article.Layouts do
   end
 
   defp bars_block(sets, count_key, dearest, text) do
+    # A set found only abroad counts foreign shops, so it must not say its
+    # shops are at home: its own wording names the count without the country.
+    in_stock =
+      if count_key == :stocked_abroad,
+        do: Map.get(text, :in_stock_abroad, text.in_stock),
+        else: text.in_stock
+
     bars =
       Enum.map(sets, fn set ->
         count = Map.get(set, count_key) || set.shops
@@ -387,7 +397,10 @@ defmodule TcgCheapWeb.Article.Layouts do
           path: set.path,
           value: Format.price(set.price),
           note:
-            [basis_note(set, text), fill(text.in_stock, %{"count" => Format.shops(count)})]
+            [
+              basis_note(set, text),
+              fill(in_stock, %{"count" => Format.shops(count), "n" => Format.number(count)})
+            ]
             |> Enum.reject(&(&1 in [nil, ""]))
             |> Enum.join(" · "),
           share: share(set.price, dearest)

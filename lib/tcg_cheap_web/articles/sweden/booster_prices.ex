@@ -91,7 +91,8 @@ defmodule TcgCheapWeb.Articles.Sweden.BoosterPrices do
       kind_etb: "Boosters och speltillbehör; exakt vad står på produktsidan.",
       basis_domestic: "utan frakt",
       basis_abroad: "med frakt till Sverige",
-      in_stock: "%{count} har den i lager"
+      in_stock: "%{count} i Sverige har den i lager",
+      in_stock_abroad: "%{count} har den i lager"
     }
   end
 end

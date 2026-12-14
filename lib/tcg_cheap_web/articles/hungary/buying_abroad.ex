@@ -89,8 +89,8 @@ defmodule TcgCheapWeb.Articles.Hungary.BuyingAbroad do
       shops_caption: "külföldi bolt",
       free_label: "Ingyenes szállítás",
       free_caption: "a legkisebb összeghatár",
-      stock_label: "Készlet",
-      stock_caption: "termék és kártya raktáron a szállítást megadó boltokban",
+      stock_label: "Ajánlatok",
+      stock_caption: "termék és kártya a szállítást megadó boltokban",
       shops_more: "További %{count} bolt megjelenítése",
       customs_heading: "Vám és kezelési díj",
       customs: [

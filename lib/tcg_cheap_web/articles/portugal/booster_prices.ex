@@ -125,7 +125,8 @@ defmodule TcgCheapWeb.Articles.Portugal.BoosterPrices do
       kind_etb: "Boosters e acessórios de jogo; o que exatamente, diz a página do produto.",
       basis_domestic: "sem portes",
       basis_abroad: "com envio para Portugal",
-      in_stock: "%{count} com stock"
+      in_stock: "%{count} com stock em Portugal",
+      in_stock_abroad: "%{count} com stock"
     }
   end
 end

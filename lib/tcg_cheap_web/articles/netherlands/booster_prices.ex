@@ -201,7 +201,8 @@ defmodule TcgCheapWeb.Articles.Netherlands.BoosterPrices do
       kind_etb: "Boosters en spullen om mee te spelen; wat precies, staat op de productpagina.",
       basis_domestic: "zonder verzending",
       basis_abroad: "met verzending naar Nederland",
-      in_stock: "%{count} met voorraad",
+      in_stock: "%{count} met voorraad in Nederland",
+      in_stock_abroad: "%{count} met voorraad",
       sources_heading: "Bronnen",
       sources: [
         {"Intertoys: Delta Reign Elite Trainer Box",
