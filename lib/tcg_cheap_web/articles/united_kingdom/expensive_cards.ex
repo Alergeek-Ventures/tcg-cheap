@@ -141,7 +141,7 @@ defmodule TcgCheapWeb.Articles.UnitedKingdom.ExpensiveCards do
       reason_none:
         "No UK shop we check has single cards in stock, so the cards carry only " <>
           "Cardmarket's trend.",
-      reason_many: "%{shops} UK shops %{verb} single cards in stock (%{names}).",
+      reason_many: "%{count} UK shops %{verb} single cards in stock (%{names}).",
       reason_verbs: ["has", "have", "have"]
     }
   end
