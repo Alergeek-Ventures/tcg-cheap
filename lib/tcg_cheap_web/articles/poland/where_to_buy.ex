@@ -107,8 +107,8 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
       shops_empty_heading: "Polskie sklepy",
       shops_empty: "Dziś w naszych danych żaden polski sklep nie ma produktów na stanie.",
       shops_basis:
-        "Sklepy w kolejności liczby produktów na stanie; cena to najniższa dostawa, " <>
-          "jaką podaje sklep.",
+        "Sklepy w kolejności liczby produktów na stanie; ta kwota to najniższa cena " <>
+          "dostawy, jaką podaje sklep.",
       singles_heading: "Pojedyncze karty",
       singles_none:
         "Pojedynczych kart nie ma na stanie żaden polski sklep; jeśli kartę sprzedaje " <>
