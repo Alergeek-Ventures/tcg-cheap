@@ -16,9 +16,20 @@ defmodule TcgCheapWeb.Article.Rows do
   cached one the guide's own pages use, and the counts are today's.
   """
 
-  alias TcgCheap.Cards.{Graded, Guide, Priciest, Value}
+  alias TcgCheap.Cards.{Expensive, Graded, Guide, Priciest, Value}
   alias TcgCheap.Sealed
-  alias TcgCheap.Sealed.{BoosterGuide, Cache, Market, ShopDirectory, Shops, Summary}
+
+  alias TcgCheap.Sealed.{
+    BoosterGuide,
+    Cache,
+    Market,
+    RetailDeal,
+    SetPage,
+    ShopDirectory,
+    Shops,
+    Summary
+  }
+
   alias TcgCheapWeb.{Article, Paths}
 
   # The kinds the newest set is compared in, in the order a buyer reads them.
@@ -294,6 +305,105 @@ defmodule TcgCheapWeb.Article.Rows do
       singles_names: Enum.map(singles, & &1.name)
     }
   end
+
+  @doc """
+  The where-to-buy page's comparison of one card with the packs that hold it:
+  the dearest card of the newest expansion the dearest-cards read prices, its
+  Cardmarket trend, that expansion's single booster, and - only when the
+  expansion's own pull rates are known - the average number of boosters that
+  yield the card and what they cost. `packs` and `cost` stay nil when the
+  rates are not known, which is what the page then prints.
+
+  The card's price is its trend and the booster's the cheapest in-stock offer
+  in the market; both are without delivery, so pulling costs the offer times
+  the packs. The dearest-cards read ranks Polish prices only, so another
+  market gets nil rather than a figure in the wrong currency.
+  """
+  @spec newest_chase(TcgCheapWeb.Region.t()) :: map() | nil
+  def newest_chase(%TcgCheapWeb.Region{market: %{code: "pl"}} = region) do
+    page = BoosterGuide.guide(region.market)
+
+    Expensive.overview().new_sets
+    |> Enum.find_value(fn row ->
+      case Enum.find(
+             page.boosters,
+             &(&1.product.cardmarket_expansion_id == row.set.cardmarket_expansion_id)
+           ) do
+        nil -> nil
+        booster -> chase_row(row, booster, region)
+      end
+    end)
+  end
+
+  def newest_chase(%TcgCheapWeb.Region{}), do: nil
+
+  defp chase_row(row, booster, region) do
+    {packs, cost} = chase_packs(row, region)
+
+    %{
+      set: row.set.name,
+      card: %{
+        name: row.card.name,
+        number: row.card.number,
+        rarity: row.card.rarity,
+        price: row.value,
+        path: Paths.localize(region, row.card.public_path)
+      },
+      booster: %{
+        name: booster.product.name,
+        price: booster.verdict.cheapest.price,
+        path: product_path(region, booster.product)
+      },
+      packs: packs,
+      cost: cost
+    }
+  end
+
+  # The cards of a set are read only when its own pull rates are recorded: the
+  # read enriches every card of the set, so a set without rates would pay it
+  # for a figure it cannot print.
+  defp chase_packs(row, region) do
+    id = row.set.cardmarket_expansion_id
+
+    if own_rates?(id) do
+      case SetPage.read(id, row.set.name, DateTime.utc_now(), region.market).set do
+        %{top_cards: [%{packs: packs} = top | _]} -> {packs, top.cost}
+        _no_cards -> {nil, nil}
+      end
+    else
+      {nil, nil}
+    end
+  end
+
+  defp own_rates?(expansion_id) do
+    TcgCheap.Cards.list_sets!(
+      query: [filter: [cardmarket_expansion_id: expansion_id, language: :en]]
+    )
+    |> Enum.any?(&(&1.pull_rates && is_nil(&1.pull_rates.borrowed_from)))
+  end
+
+  @doc """
+  The retail chains' Pokémon prices running today, for the Polish market: the
+  chain, the leaflet's title, the price, the days it runs and the page it was
+  read in. A market whose chains this table does not cover gets none.
+  """
+  @spec retail_deals(TcgCheapWeb.Region.t()) :: [map()]
+  def retail_deals(%TcgCheapWeb.Region{market: %{code: "pl"}}) do
+    Date.utc_today()
+    |> Sealed.list_current_retail_deals!()
+    |> Enum.map(fn deal ->
+      %{
+        chain: RetailDeal.chain_name(deal.chain),
+        title: deal.title,
+        price: deal.price,
+        starts_on: deal.starts_on,
+        ends_on: deal.ends_on,
+        source_url: deal.source_url
+      }
+    end)
+  end
+
+  def retail_deals(%TcgCheapWeb.Region{}), do: []
 
   @doc """
   The buying-abroad page's rows for the market: its day, the shops abroad that
