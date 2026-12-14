@@ -146,6 +146,11 @@ defmodule TcgCheapWeb.ArticleComponents do
     """
   end
 
+  def article_block(%{block: {:intro, intro}} = assigns) do
+    assigns = assign(assigns, intro: intro)
+    ~H|<.article_intro lead={@intro.lead} chips={@intro.chips} />|
+  end
+
   def article_block(%{block: {:chips, rows}} = assigns) do
     assigns = assign(assigns, rows: rows)
     ~H|<.chips rows={@rows} />|
@@ -228,6 +233,11 @@ defmodule TcgCheapWeb.ArticleComponents do
     ~H|<.timeline timeline={@timeline} />|
   end
 
+  def article_block(%{block: {:deadlines, deadlines}} = assigns) do
+    assigns = assign(assigns, deadlines: deadlines)
+    ~H|<.deadlines deadlines={@deadlines} />|
+  end
+
   def article_block(%{block: {:compare, compare}} = assigns) do
     assigns = assign(assigns, compare: compare)
     ~H|<.compare compare={@compare} />|
@@ -284,6 +294,23 @@ defmodule TcgCheapWeb.ArticleComponents do
         </p>
       </li>
     </ul>
+    """
+  end
+
+  attr :lead, :string, required: true
+  attr :chips, :list, default: []
+
+  @doc """
+  The title's answer and its figure row together: on a phone the lead stands
+  above the chips, on a wide screen the chips sit beside it, so the same
+  figures are not repeated over the opening picture.
+  """
+  def article_intro(assigns) do
+    ~H"""
+    <div class={["article-intro", @chips != [] && "article-intro-with-chips"]}>
+      <p class="expensive-lead">{inline(@lead)}</p>
+      <.chips :if={@chips != []} rows={@chips} />
+    </div>
     """
   end
 
@@ -531,7 +558,13 @@ defmodule TcgCheapWeb.ArticleComponents do
   for a screen reader; the legend is readable text, so the statements survive
   without the shapes.
   """
+  # Kinds drawn before the legend followed their numbers keep the numbered
+  # legend they have always printed.
+  @numbered_without_marks [:booster]
+
   def diagram(assigns) do
+    assigns = assign(assigns, numbered?: diagram_numbered?(assigns.drawing))
+
     ~H"""
     <figure
       class={["article-figure", "article-diagram", "article-diagram-#{@drawing.kind}"]}
@@ -545,11 +578,22 @@ defmodule TcgCheapWeb.ArticleComponents do
         labels={Map.get(@drawing, :labels)}
         stamp={Map.get(@drawing, :stamp, false)}
       />
-      <ol class="article-legend">
+      <ol :if={@numbered?} class="article-legend">
         <li :for={callout <- @drawing.callouts}>{inline(callout)}</li>
       </ol>
+      <ul :if={!@numbered?} class="article-legend article-legend-plain">
+        <li :for={callout <- @drawing.callouts}>{inline(callout)}</li>
+      </ul>
     </figure>
     """
+  end
+
+  # The legend is numbered only when the drawing carries the same numbers:
+  # `drawing/1` puts a mark beside every point it can name. A kind with no
+  # marks gets a plain list, so its legend does not point at nothing.
+  defp diagram_numbered?(%{kind: kind, callouts: callouts} = drawing) do
+    marks = Map.get(drawing, :marks) || drawing_marks(kind, length(callouts))
+    Map.get(drawing, :numbered, marks != [] or kind in @numbered_without_marks)
   end
 
   attr :kind, :atom, required: true
@@ -791,6 +835,126 @@ defmodule TcgCheapWeb.ArticleComponents do
             <rect class="article-sealed-pack" x="178" y="50" width="70" height="134" rx="4" />
             <rect class="article-sealed-pack-band" x="178" y="72" width="70" height="16" />
             <path class="article-sealed-pack-shine" d="M188 172l50-104" />
+          <% @kind == :channels -> %>
+            <%!-- Six places a Polish buyer can buy in, one tile each: the shop,
+            the marketplace's bag, the chain's leaflet, the league's table, the
+            marketplace's envelope and the parcel from another EU country. --%>
+            <g :for={{x, y, index} <- channels_tiles()}>
+              <rect class="article-channel-tile" x={x} y={y} width="88" height="86" rx="6" />
+              <g transform={"translate(#{x + 24} #{y + 12})"} class="article-channel-icon">
+                <%= case index do %>
+                  <% 0 -> %>
+                    <path d="M2 12h36" />
+                    <path d="M6 12v18h28V12" />
+                    <path d="M4 8h36l-3 5H7z" class="article-channel-fill" />
+                    <path d="M16 30v-9h8v9" />
+                  <% 1 -> %>
+                    <path d="M6 12h28l-3 22H9z" class="article-channel-fill" />
+                    <path d="M13 12v-4a7 7 0 0 1 14 0v4" />
+                  <% 2 -> %>
+                    <path d="M8 4h20l4 4v24H8z" />
+                    <path d="M12 12h14M12 18h12M12 24h8" />
+                    <circle cx="21" cy="28" r="3" class="article-channel-fill" />
+                  <% 3 -> %>
+                    <path d="M4 14h32M4 26h32" />
+                    <rect x="8" y="4" width="10" height="7" rx="1" class="article-channel-fill" />
+                    <rect x="24" y="16" width="10" height="7" rx="1" class="article-channel-fill" />
+                  <% 4 -> %>
+                    <path d="M4 10h32v20H4z" />
+                    <path d="M4 10l16 12 16-12" />
+                    <rect x="18" y="22" width="14" height="10" rx="1" class="article-channel-fill" />
+                  <% _ -> %>
+                    <path d="M4 14h24v16H4z" />
+                    <path d="M4 14l4-6h16l4 6" />
+                    <path d="M28 22h8M33 18l3 4-3 4" />
+                    <path d="M12 30v-8h8v8" />
+                <% end %>
+              </g>
+              <text class="article-drawing-label" x={x + 44} y={y + 74}>
+                {Enum.at(@labels || [], index)}
+              </text>
+            </g>
+          <% @kind == :shop_checks -> %>
+            <%!-- The four checks before paying a shop nobody has bought from: the
+            register entry, the delivery date, the payment method, the parcel
+            that does not come. --%>
+            <g :for={{x, index} <- Enum.with_index([4, 80, 156, 232])}>
+              <rect class="article-check-panel" x={x} y="14" width="64" height="112" rx="6" />
+              <g transform={"translate(#{x + 14} #{38})"} class="article-check-icon">
+                <%= case index do %>
+                  <% 0 -> %>
+                    <rect x="2" y="2" width="32" height="42" rx="2" />
+                    <path d="M8 12h20M8 20h20M8 28h12" />
+                    <circle cx="26" cy="38" r="7" class="article-check-fill" />
+                  <% 1 -> %>
+                    <rect x="2" y="6" width="32" height="34" rx="3" />
+                    <path d="M2 16h32M10 2v8M26 2v8" />
+                    <path d="M9 25l5 5 11-11" class="article-check-stroke" />
+                  <% 2 -> %>
+                    <rect x="2" y="10" width="32" height="22" rx="3" />
+                    <path d="M2 17h32" />
+                    <rect x="6" y="22" width="12" height="4" rx="2" class="article-check-fill" />
+                  <% _ -> %>
+                    <path d="M4 18h22v18H4z" />
+                    <path d="M4 18l4-5h14l4 5" />
+                    <path d="M27 26h8M32 22l3 4-3 4" />
+                    <path d="M12 24v8" class="article-check-stroke" />
+                <% end %>
+              </g>
+              <circle class="article-check-number" cx={x + 12} cy="26" r="9" />
+              <text class="article-check-number-text" x={x + 12} y="26">{index + 1}</text>
+            </g>
+          <% @kind == :sealed_pair -> %>
+            <%!-- A sealed booster box beside an opened one: the foil and the shine
+            on the left, the splayed flaps and the packs on the right, so a page
+            about a return shows the difference it means. --%>
+            <rect class="article-open-box" x="18" y="44" width="112" height="80" rx="4" />
+            <rect class="article-open-pack" x="18" y="58" width="112" height="16" />
+            <rect class="article-foil-wrap" x="14" y="40" width="120" height="88" rx="6" />
+            <path class="article-foil-shine" d="M34 120l46-66" />
+            <path class="article-open-tear" d="M14 84h120" />
+            <g transform="translate(160 30) scale(0.5)">
+              <path class="article-open-flap" d="M52 82L34 34l22-4 18 46z" />
+              <path class="article-open-flap" d="M248 82l18-48-22-4-18 46z" />
+              <path class="article-open-flap" d="M96 78L80 26l24-6 14 52z" />
+              <path class="article-open-flap" d="M204 78l16-52-24-6-14 52z" />
+              <rect class="article-open-pack" x="78" y="52" width="38" height="62" rx="3" />
+              <rect class="article-open-pack" x="126" y="44" width="38" height="70" rx="3" />
+              <rect class="article-open-pack" x="174" y="56" width="38" height="58" rx="3" />
+              <rect class="article-open-box" x="52" y="80" width="196" height="86" rx="4" />
+              <path class="article-open-foil" d="M52 80q20 8 40 0t40 0 40 0 40 0 36 0" />
+              <path
+                class="article-open-tear"
+                d="M60 96l10-8 8 8 10-8 8 8 10-8 8 8 10-8 8 8 10-8 8 8 10-8 8 8 10-8 8 8 10-8 8 8 10-8 8 8 10-8"
+              />
+            </g>
+            <text class="article-drawing-label" x="74" y="152">{Enum.at(@labels || [], 0)}</text>
+            <text class="article-drawing-label" x="250" y="152">{Enum.at(@labels || [], 1)}</text>
+          <% @kind == :basket_sum -> %>
+            <%!-- What a basket costs and what two baskets cost: the product, the
+            delivery, the sum, then two shops against one. --%>
+            <g class="article-basket-row">
+              <rect class="article-basket-item" x="6" y="10" width="66" height="50" rx="4" />
+              <text class="article-drawing-label" x="39" y="42">{Enum.at(@labels || [], 0)}</text>
+              <text class="article-basket-sign" x="88" y="44">+</text>
+              <rect class="article-basket-item" x="104" y="10" width="66" height="50" rx="4" />
+              <path class="article-basket-van" d="M112 44h24v-12h-24zM136 44h12l6-8h-18z" />
+              <text class="article-drawing-label" x="147" y="60">{Enum.at(@labels || [], 1)}</text>
+              <text class="article-basket-sign" x="186" y="44">=</text>
+              <rect class="article-basket-total" x="202" y="10" width="92" height="50" rx="4" />
+              <text class="article-drawing-label" x="248" y="42">{Enum.at(@labels || [], 2)}</text>
+            </g>
+            <g class="article-basket-row">
+              <rect class="article-basket-item" x="6" y="104" width="60" height="46" rx="4" />
+              <path class="article-basket-van" d="M14 134h20v-10H14zM34 134h10l5-7H34z" />
+              <rect class="article-basket-item" x="72" y="104" width="60" height="46" rx="4" />
+              <path class="article-basket-van" d="M80 134h20v-10H80zM100 134h10l5-7h-15z" />
+              <text class="article-drawing-label" x="69" y="164">{Enum.at(@labels || [], 3)}</text>
+              <text class="article-basket-sign" x="150" y="136">→</text>
+              <rect class="article-basket-total" x="176" y="104" width="118" height="46" rx="4" />
+              <path class="article-basket-van" d="M186 134h26v-10h-26zM212 134h12l6-7h-18z" />
+              <text class="article-drawing-label" x="235" y="164">{Enum.at(@labels || [], 4)}</text>
+            </g>
           <% true -> %>
             <g transform="translate(45 20)">
               <.card_face id={@kind} stamp={@stamp} />
@@ -815,6 +979,23 @@ defmodule TcgCheapWeb.ArticleComponents do
   defp drawing_view(:parcel), do: "0 0 300 220"
   defp drawing_view(:parcel_pair), do: "0 0 300 186"
   defp drawing_view(:sealed), do: "0 0 300 220"
+  defp drawing_view(:channels), do: "0 0 300 232"
+  defp drawing_view(:shop_checks), do: "0 0 300 134"
+  defp drawing_view(:sealed_pair), do: "0 0 300 166"
+  defp drawing_view(:basket_sum), do: "0 0 300 176"
+
+  # The six channel tiles of `:channels`, three a row: where each sits and the
+  # icon it draws.
+  defp channels_tiles do
+    [
+      {10, 26, 0},
+      {105, 26, 1},
+      {200, 26, 2},
+      {10, 132, 3},
+      {105, 132, 4},
+      {200, 132, 5}
+    ]
+  end
 
   # The numbers stand outside the drawing, a leader line runs to the feature,
   # and a ring marks the exact point the callout names. A drawing keeps one
@@ -1055,12 +1236,90 @@ defmodule TcgCheapWeb.ArticleComponents do
     """
   end
 
-  # With states, each step's dot, date and icon take its colour, and the
+  attr :deadlines, :map, required: true
+
+  @doc """
+  One or more deadlines, each a path of exactly one step: the tile carries the
+  date in the large condensed face of the step's colour, one line of text, and
+  optionally a drawing of the thing the deadline is about. A one-step path in
+  `:timeline` keeps drawing as a timeline, so this block is the way a page
+  says it is naming deadlines rather than a calendar.
+  """
+  def deadlines(assigns) do
+    ~H"""
+    <figure class="article-figure article-deadlines" aria-label={inline(@deadlines.title)}>
+      <ul class="article-deadline-list">
+        <li
+          :for={path <- @deadlines.paths}
+          class={["article-deadline", "article-state-" <> state(Enum.at(path.steps, 0)[:state])]}
+        >
+          <.deadline_head :if={path[:drawing]} kind={path.drawing} />
+          <span class="article-deadline-label">{inline(path.label)}</span>
+          <strong class="article-deadline-figure">{inline(Enum.at(path.steps, 0).when)}</strong>
+          <span class="article-deadline-text">{inline(Enum.at(path.steps, 0).text)}</span>
+        </li>
+      </ul>
+    </figure>
+    """
+  end
+
+  # An open hand: four fingers, a thumb and the palm, filled paper with an ink
+  # line, so it reads as a hand at 60 px and never as a bag or a box.
+  defp palm(assigns) do
+    ~H"""
+    <rect
+      class="fh-paper fh-line"
+      x="16"
+      y="46"
+      width="48"
+      height="10"
+      rx="5"
+      transform="rotate(-14 40 51)"
+    />
+    <rect class="fh-paper fh-line" x="24" y="40" width="8" height="28" rx="4" />
+    <rect class="fh-paper fh-line" x="34" y="32" width="8" height="34" rx="4" />
+    <rect class="fh-paper fh-line" x="44" y="34" width="8" height="32" rx="4" />
+    <rect class="fh-paper fh-line" x="54" y="40" width="8" height="26" rx="4" />
+    <rect class="fh-paper fh-line" x="24" y="58" width="40" height="20" rx="8" />
+    """
+  end
+
+  attr :kind, :atom, required: true
+
+  # The head of a deadline tile: a filled drawing, never a company's mark. The
+  # tracked parcel carries a white sticker with the barcode, the untracked one
+  # only its stamp, so the two cards differ in the picture as well as in words.
+  defp deadline_head(assigns) do
+    ~H"""
+    <svg class="article-deadline-head" viewBox="0 0 120 84" aria-hidden="true" focusable="false">
+      <rect class="article-head-envelope" x="8" y="18" width="104" height="58" rx="3" />
+      <path class="article-head-flap" d="M8 18 L60 52 L112 18" />
+      <rect class="article-head-stamp" x="18" y="26" width="16" height="19" rx="1" />
+      <path class="article-head-stamp-mark" d="M22 31h8M22 35h8M22 39h5" />
+      <rect class="article-head-address" x="42" y="28" width="36" height="3" />
+      <rect class="article-head-address" x="42" y="35" width="28" height="3" />
+      <rect class="article-head-address" x="42" y="42" width="32" height="3" />
+      <%= if @kind == :envelope_tracked do %>
+        <rect class="article-head-sticker" x="82" y="42" width="26" height="26" rx="2" />
+        <path
+          class="article-head-code"
+          d="M86 46v18M90 46v18M94 46v18M98 46v18M102 46v18M106 46v18"
+        />
+      <% end %>
+    </svg>
+    """
+  end
+
+  # With states, each step's dot and coloured date carry its state once; the
   # legend above the paths names every colour the steps use.
   defp timeline_stateful(assigns) do
+    # A single path is one card, so its key sits inside it; two paths keep the
+    # key above both, where it reads as the figure's.
+    assigns = assign(assigns, legend_in_card?: one_path?(assigns.timeline))
+
     ~H"""
     <figure class="article-figure article-timeline" aria-label={inline(@timeline.title)}>
-      <ul :if={@timeline[:legend]} class="article-timeline-legend">
+      <ul :if={@timeline[:legend] && !@legend_in_card?} class="article-timeline-legend">
         <li :for={entry <- @timeline.legend} class={"article-state-" <> state(entry.state)}>
           <.state_icon state={entry.state} />
           <span>{inline(entry.label)}</span>
@@ -1069,11 +1328,18 @@ defmodule TcgCheapWeb.ArticleComponents do
       <ol class="article-timeline-paths">
         <li :for={path <- @timeline.paths} class="article-timeline-path">
           <p class="article-timeline-label">{inline(path.label)}</p>
+          <ul
+            :if={@timeline[:legend] && @legend_in_card?}
+            class="article-timeline-legend article-timeline-legend-in-card"
+          >
+            <li :for={entry <- @timeline.legend} class={"article-state-" <> state(entry.state)}>
+              <.state_icon state={entry.state} />
+              <span>{inline(entry.label)}</span>
+            </li>
+          </ul>
           <ol class="article-timeline-steps">
             <li :for={step <- path.steps} {step_attrs(step)}>
-              <span class="article-timeline-when"><.state_icon :if={step[:state]} state={step.state} />{inline(
-                step.when
-              )}</span>
+              <span class="article-timeline-when">{inline(step.when)}</span>
               <span class="article-timeline-text">{inline(step.text)}</span>
             </li>
           </ol>
@@ -1082,6 +1348,9 @@ defmodule TcgCheapWeb.ArticleComponents do
     </figure>
     """
   end
+
+  defp one_path?(%{paths: [_only]}), do: true
+  defp one_path?(_timeline), do: false
 
   defp step_attrs(%{state: step_state}), do: [class: state_class(step_state)]
   defp step_attrs(_step), do: []
@@ -1236,15 +1505,65 @@ defmodule TcgCheapWeb.ArticleComponents do
           :for={step <- @flow.steps}
           class={["article-flow-step", "article-state-" <> state(step.state)]}
         >
+          <.flow_head :if={step[:drawing]} kind={step.drawing} />
           <span class="article-flow-head">
-            <.state_icon state={step.state} />
+            <.state_icon :if={!step[:drawing]} state={step.state} />
             <span class="article-flow-label">{inline(step.label)}</span>
           </span>
           <span class="article-flow-text">{inline(step.text)}</span>
         </li>
       </ol>
-      <p :if={@flow[:note]} class="article-flow-note">{inline(@flow.note)}</p>
+      <figcaption :if={@flow[:note]} class="article-flow-note">{inline(@flow.note)}</figcaption>
     </figure>
+    """
+  end
+
+  attr :kind, :atom, required: true
+
+  # The drawn head of a flow panel: the buyer's hand with its banknote, the
+  # marketplace's closed safe with an hourglass, the seller's hand with the
+  # money in it. Filled shapes in the guide's inks, no logo and no lettering,
+  # so the panel's own words stay the only text.
+  defp flow_head(assigns) do
+    ~H"""
+    <svg class="article-flow-head-drawing" viewBox="0 0 96 84" aria-hidden="true" focusable="false">
+      <%= case @kind do %>
+        <% :hand_pay -> %>
+          <rect class="fh-ink" x="26" y="2" width="44" height="20" rx="2" />
+          <rect class="fh-paper" x="30" y="5" width="36" height="14" rx="1" />
+          <circle class="fh-ink" cx="48" cy="12" r="4" />
+          <path class="fh-arrow" d="M48 26v10M42 31l6 6 6-6" />
+          <.palm />
+        <% :safe -> %>
+          <rect class="fh-hold" x="14" y="10" width="68" height="70" rx="5" />
+          <rect class="fh-paper" x="21" y="17" width="54" height="56" rx="3" />
+          <path class="fh-hold" d="M40 32h16l-8 9 8 9H40l8-9z" />
+          <path class="fh-hold-bar" d="M46 56h4a3 3 0 0 1 3 3v7" />
+          <rect class="fh-hold" x="30" y="24" width="6" height="3" rx="1.5" />
+          <rect class="fh-hold" x="60" y="24" width="6" height="3" rx="1.5" />
+        <% :hand_receive -> %>
+          <.palm />
+          <rect
+            class="fh-ink"
+            x="28"
+            y="40"
+            width="40"
+            height="17"
+            rx="2"
+            transform="rotate(-8 48 48)"
+          />
+          <rect
+            class="fh-paper"
+            x="33"
+            y="43"
+            width="30"
+            height="11"
+            rx="1"
+            transform="rotate(-8 48 48)"
+          />
+          <circle class="fh-ink" cx="48" cy="48" r="3.5" />
+      <% end %>
+    </svg>
     """
   end
 
@@ -1252,7 +1571,9 @@ defmodule TcgCheapWeb.ArticleComponents do
 
   @doc """
   Two or more cases in their own colour: a title, then each aspect as a short
-  label over its one text. One row on a wide screen, stacked on a phone.
+  label over its one text. One row on a wide screen, stacked on a phone. A
+  sentence that explains a row for every case goes in `explanation`, under
+  the cards, so a row stays short enough to read on a phone.
   """
   def cases(assigns) do
     ~H"""
@@ -1270,6 +1591,7 @@ defmodule TcgCheapWeb.ArticleComponents do
         </dl>
       </section>
     </div>
+    <p :if={@cases[:explanation]} class="article-cases-note">{inline(@cases.explanation)}</p>
     """
   end
 
@@ -1316,9 +1638,16 @@ defmodule TcgCheapWeb.ArticleComponents do
     ~H"""
     <figure class="article-figure article-tally">
       <div class="article-tally-stack" aria-hidden="true">
-        <span class="article-tally-card"></span>
-        <span class="article-tally-card"></span>
-        <span class="article-tally-card"></span>
+        <svg class="article-tally-brick" viewBox="0 0 96 84" focusable="false">
+          <rect class="article-brick-body" x="10" y="16" width="66" height="58" rx="3" />
+          <path
+            class="article-brick-edge"
+            d="M10 24h66M10 32h66M10 40h66M10 48h66M10 56h66M10 64h66"
+          />
+          <rect class="article-brick-side" x="76" y="16" width="10" height="58" rx="2" />
+          <rect class="article-brick-top" x="14" y="9" width="58" height="8" rx="2" />
+        </svg>
+        <span :if={@tally[:tag]} class="article-tally-tag">{inline(@tally.tag)}</span>
       </div>
       <p class="article-tally-line" aria-label={@tally[:spoken]}>
         <span class="article-tally-count">{inline(@tally.count)}</span>
@@ -1346,6 +1675,7 @@ defmodule TcgCheapWeb.ArticleComponents do
   defp tone(:right), do: "right"
   defp tone(:a), do: "a"
   defp tone(:b), do: "b"
+  defp tone(:c), do: "c"
   defp tone(other), do: state(other)
 
   @doc false

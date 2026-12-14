@@ -59,6 +59,14 @@ defmodule TcgCheapWeb.ArticleMarkdown do
   # same numbers and links as the page's row.
   defp block({:chips, rows}), do: PageMarkdown.list(Enum.map(rows, &chip/1))
 
+  # The lead and its figures: the same sentence as the page's lead, then the
+  # same chips as a list.
+  defp block({:intro, intro}) do
+    [inline(intro.lead), PageMarkdown.list(Enum.map(intro.chips, &chip/1))]
+    |> Enum.reject(&(&1 in [nil, ""]))
+    |> Enum.join("\n\n")
+  end
+
   # Products, cards, bars and shops are tables: the Markdown page carries the
   # same names, prices and links as the tiles and rows, without their pictures.
   defp block({:products, rows}) do
@@ -154,9 +162,15 @@ defmodule TcgCheapWeb.ArticleMarkdown do
   # alternative and the numbered legend, as the page shows them.
   defp block({:diagram, drawing}) do
     legend =
-      drawing.callouts
-      |> Enum.with_index(1)
-      |> Enum.map_join("\n", fn {callout, number} -> "#{number}. " <> inline(callout) end)
+      cond do
+        drawing[:numbered] == false ->
+          PageMarkdown.list(Enum.map(drawing.callouts, &inline/1))
+
+        true ->
+          drawing.callouts
+          |> Enum.with_index(1)
+          |> Enum.map_join("\n", fn {callout, number} -> "#{number}. " <> inline(callout) end)
+      end
 
     ["**" <> inline(drawing.title) <> "**", inline(drawing.description), legend]
     |> Enum.join("\n\n")
@@ -175,6 +189,17 @@ defmodule TcgCheapWeb.ArticleMarkdown do
       end)
 
     "**" <> inline(timeline.title) <> "**\n\n" <> paths
+  end
+
+  # Each deadline and its one line: the same dates the page's tiles carry.
+  defp block({:deadlines, deadlines}) do
+    paths =
+      Enum.map_join(deadlines.paths, "\n", fn path ->
+        step = hd(path.steps)
+        "- **" <> inline(path.label) <> "** — " <> inline(step.when) <> ": " <> inline(step.text)
+      end)
+
+    "**" <> inline(deadlines.title) <> "**\n\n" <> paths
   end
 
   # The comparison as its table: the first column the aspect, then one column
@@ -218,12 +243,17 @@ defmodule TcgCheapWeb.ArticleMarkdown do
   defp block({:cases, cases}) do
     labels = cases.cases |> hd() |> Map.fetch!(:lines) |> Enum.map(& &1.label)
 
-    PageMarkdown.table(
-      ["" | Enum.map(cases.cases, &inline(&1.title))],
-      Enum.map(Enum.with_index(labels), fn {label, index} ->
-        [inline(label) | Enum.map(cases.cases, &inline(Enum.at(&1.lines, index).text))]
-      end)
-    )
+    table =
+      PageMarkdown.table(
+        ["" | Enum.map(cases.cases, &inline(&1.title))],
+        Enum.map(Enum.with_index(labels), fn {label, index} ->
+          [inline(label) | Enum.map(cases.cases, &inline(Enum.at(&1.lines, index).text))]
+        end)
+      )
+
+    [table, cases[:explanation] && inline(cases.explanation)]
+    |> Enum.reject(&(&1 in [nil, ""]))
+    |> Enum.join("\n\n")
   end
 
   # The bar's rows as a list: the same labels, counts and links, then the line
