@@ -122,7 +122,7 @@ msgstr "Cardmarket-ár"
 msgid "Chińska"
 msgstr "Kínai"
 
-#: lib/tcg_cheap_web/components/article_components.ex:478
+#: lib/tcg_cheap_web/components/article_components.ex:785
 #: lib/tcg_cheap_web/components/offer_components.ex:282
 #: lib/tcg_cheap_web/components/verdict_components.ex:231
 #: lib/tcg_cheap_web/live/graded_cards_live.ex:160
@@ -1866,7 +1866,7 @@ msgstr "%{chain}: az ár forrása (új lapon nyílik meg)"
 msgid "Ile kosztuje booster"
 msgstr "Mennyibe kerül egy booster"
 
-#: lib/tcg_cheap_web/article.ex:454
+#: lib/tcg_cheap_web/article.ex:652
 #: lib/tcg_cheap_web/components/site_components.ex:37
 #: lib/tcg_cheap_web/live/booster_price_live.ex:118
 #: lib/tcg_cheap_web/live/home_live.ex:328
@@ -2420,6 +2420,7 @@ msgstr "Mew %{letter}"
 msgid "Mew %{letter} z 30th Celebration"
 msgstr "Mew %{letter} (30th Celebration)"
 
+#: lib/tcg_cheap_web/article_markdown.ex:251
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:285
 #, elixir-autogen, elixir-format
 msgid "Miejsce"
@@ -2475,7 +2476,7 @@ msgstr "Minden új szett legdrágább kártyája"
 msgid "Najdroższa w polskim sklepie"
 msgstr "A legdrágább egy lengyel boltban"
 
-#: lib/tcg_cheap_web/article.ex:455
+#: lib/tcg_cheap_web/article.ex:653
 #: lib/tcg_cheap_web/components/site_components.ex:38
 #: lib/tcg_cheap_web/live/card_value_live.ex:238
 #: lib/tcg_cheap_web/live/card_value_live.ex:425
@@ -3000,7 +3001,7 @@ msgstr "Mennyit ér a Pokémon-kártyád: kártyaárak lengyel boltokban"
 msgid "Ile jest warta twoja karta Pokémon?"
 msgstr "Mennyit ér a Pokémon-kártyád?"
 
-#: lib/tcg_cheap_web/article.ex:456
+#: lib/tcg_cheap_web/article.ex:654
 #: lib/tcg_cheap_web/components/site_components.ex:39
 #: lib/tcg_cheap_web/live/home_live.ex:357
 #: lib/tcg_cheap_web/page_markdown.ex:87
@@ -4208,7 +4209,7 @@ msgstr "Elérhetőség"
 msgid "Jak oceniamy cenę"
 msgstr "Hogyan értékeljük az árat"
 
-#: lib/tcg_cheap_web/article_markdown.ex:100
+#: lib/tcg_cheap_web/article_markdown.ex:131
 #: lib/tcg_cheap_web/page_markdown.ex:717
 #: lib/tcg_cheap_web/page_markdown.ex:832
 #: lib/tcg_cheap_web/page_markdown.ex:1194
@@ -4270,7 +4271,7 @@ msgstr "Értékelés: %{verdict}"
 msgid "Oferty"
 msgstr "Ajánlatok a boltokban"
 
-#: lib/tcg_cheap_web/article_markdown.ex:66
+#: lib/tcg_cheap_web/article_markdown.ex:97
 #: lib/tcg_cheap_web/page_markdown.ex:761
 #: lib/tcg_cheap_web/page_markdown.ex:1109
 #: lib/tcg_cheap_web/page_markdown.ex:1212
@@ -4278,9 +4279,9 @@ msgstr "Ajánlatok a boltokban"
 msgid "Produkt"
 msgstr "Termék"
 
-#: lib/tcg_cheap_web/article_markdown.ex:66
-#: lib/tcg_cheap_web/article_markdown.ex:266
-#: lib/tcg_cheap_web/article_markdown.ex:270
+#: lib/tcg_cheap_web/article_markdown.ex:97
+#: lib/tcg_cheap_web/article_markdown.ex:418
+#: lib/tcg_cheap_web/article_markdown.ex:422
 #: lib/tcg_cheap_web/live/shops_live.ex:295
 #: lib/tcg_cheap_web/page_markdown.ex:721
 #: lib/tcg_cheap_web/page_markdown.ex:1145
@@ -4651,8 +4652,8 @@ msgstr "Árak szállítás nélkül."
 msgid "taniej niż na Cardmarket"
 msgstr "olcsóbb, mint a Cardmarketen"
 
-#: lib/tcg_cheap_web/article_markdown.ex:266
-#: lib/tcg_cheap_web/components/article_components.ex:475
+#: lib/tcg_cheap_web/article_markdown.ex:418
+#: lib/tcg_cheap_web/components/article_components.ex:782
 #: lib/tcg_cheap_web/live/shops_live.ex:299
 #: lib/tcg_cheap_web/page_markdown.ex:1375
 #, elixir-autogen
@@ -5000,7 +5001,7 @@ msgstr "a teljes szett a Cardmarketen"
 msgid "Poradnik · zaktualizowano %{date}"
 msgstr "Útmutató · frissítve: %{date}"
 
-#: lib/tcg_cheap_web/components/article_components.ex:1486
+#: lib/tcg_cheap_web/components/article_components.ex:2648
 #, elixir-autogen, elixir-format
 msgid "Ten artykuł jest %{article_language}. %{link_language}:"
 msgstr "Ez a cikk %{article_language} íródott. %{link_language}:"
@@ -5542,7 +5543,7 @@ msgstr "Ezen a listán minden kártyának van Cardmarket-ára."
 msgid "%{boosters} w zafoliowanym kartonie jednego setu. Wychodzi tylko do zwykłych setów, sety specjalne go nie mają. Do niektórych setów jest też Enhanced Booster Display z dodatkową kartą promo."
 msgstr "%{boosters} egy szett fóliázott dobozában. Csak a fő szettekhez jelenik meg, a különleges szettekhez nincs. Néhány szetthez van Enhanced Booster Display is, egy extra promo kártyával."
 
-#: lib/tcg_cheap_web/article_markdown.ex:114
+#: lib/tcg_cheap_web/article_markdown.ex:145
 #, elixir-autogen, elixir-format
 msgid "Hodnota"
 msgstr "Érték"
@@ -5552,7 +5553,7 @@ msgstr "Érték"
 msgid "Liczby na wykresie to karty, każda w najniższej cenie sklepu. Filtr listy kart liczy trend Cardmarket, więc pokaże inne liczby."
 msgstr "A diagram számai kártyák, mindegyik a bolt legalacsonyabb árán. A kártyalista szűrője a Cardmarket-trendet számolja, ezért más számokat mutat."
 
-#: lib/tcg_cheap_web/article_markdown.ex:114
+#: lib/tcg_cheap_web/article_markdown.ex:145
 #, elixir-autogen, elixir-format
 msgid "Položka"
 msgstr "Tétel"
@@ -5618,8 +5619,8 @@ msgstr "Ennyi bolt még nem árulja, ezért a Cardmarket trendjével vetjük ös
 msgid "Tyle sklepów jeszcze go nie ma, więc porównujemy z trendem Cardmarket."
 msgstr "Ennyi bolt még nem árulja, ezért a Cardmarket trendjével vetjük össze."
 
-#: lib/tcg_cheap_web/article_markdown.ex:66
-#: lib/tcg_cheap_web/article_markdown.ex:100
+#: lib/tcg_cheap_web/article_markdown.ex:97
+#: lib/tcg_cheap_web/article_markdown.ex:131
 #, elixir-autogen, elixir-format
 msgid "Cena"
 msgstr "Ár"

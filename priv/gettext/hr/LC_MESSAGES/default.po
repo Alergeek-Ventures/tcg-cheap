@@ -127,7 +127,7 @@ msgstr "Cijena na Cardmarketu"
 msgid "Chińska"
 msgstr "Kineska"
 
-#: lib/tcg_cheap_web/components/article_components.ex:478
+#: lib/tcg_cheap_web/components/article_components.ex:785
 #: lib/tcg_cheap_web/components/offer_components.ex:282
 #: lib/tcg_cheap_web/components/verdict_components.ex:231
 #: lib/tcg_cheap_web/live/graded_cards_live.ex:160
@@ -1888,7 +1888,7 @@ msgstr "%{chain}: izvor cijene (otvara se u novoj kartici)"
 msgid "Ile kosztuje booster"
 msgstr "Koliko košta booster"
 
-#: lib/tcg_cheap_web/article.ex:454
+#: lib/tcg_cheap_web/article.ex:652
 #: lib/tcg_cheap_web/components/site_components.ex:37
 #: lib/tcg_cheap_web/live/booster_price_live.ex:118
 #: lib/tcg_cheap_web/live/home_live.ex:328
@@ -2443,6 +2443,7 @@ msgstr "Mew %{letter}"
 msgid "Mew %{letter} z 30th Celebration"
 msgstr "Mew %{letter} iz 30th Celebration"
 
+#: lib/tcg_cheap_web/article_markdown.ex:251
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:285
 #, elixir-autogen, elixir-format
 msgid "Miejsce"
@@ -2498,7 +2499,7 @@ msgstr "Najskuplja karta iz svakog novog seta"
 msgid "Najdroższa w polskim sklepie"
 msgstr "Najskuplja u poljskoj trgovini"
 
-#: lib/tcg_cheap_web/article.ex:455
+#: lib/tcg_cheap_web/article.ex:653
 #: lib/tcg_cheap_web/components/site_components.ex:38
 #: lib/tcg_cheap_web/live/card_value_live.ex:238
 #: lib/tcg_cheap_web/live/card_value_live.ex:425
@@ -3023,7 +3024,7 @@ msgstr "Koliko vrijedi tvoja Pokémon karta: cijene karata u poljskim trgovinama
 msgid "Ile jest warta twoja karta Pokémon?"
 msgstr "Koliko vrijedi tvoja Pokémon karta?"
 
-#: lib/tcg_cheap_web/article.ex:456
+#: lib/tcg_cheap_web/article.ex:654
 #: lib/tcg_cheap_web/components/site_components.ex:39
 #: lib/tcg_cheap_web/live/home_live.ex:357
 #: lib/tcg_cheap_web/page_markdown.ex:87
@@ -4237,7 +4238,7 @@ msgstr "Dostupnost"
 msgid "Jak oceniamy cenę"
 msgstr "Kako ocjenjujemo cijenu"
 
-#: lib/tcg_cheap_web/article_markdown.ex:100
+#: lib/tcg_cheap_web/article_markdown.ex:131
 #: lib/tcg_cheap_web/page_markdown.ex:717
 #: lib/tcg_cheap_web/page_markdown.ex:832
 #: lib/tcg_cheap_web/page_markdown.ex:1194
@@ -4299,7 +4300,7 @@ msgstr "Ocjena cijene: %{verdict}"
 msgid "Oferty"
 msgstr "Ponude"
 
-#: lib/tcg_cheap_web/article_markdown.ex:66
+#: lib/tcg_cheap_web/article_markdown.ex:97
 #: lib/tcg_cheap_web/page_markdown.ex:761
 #: lib/tcg_cheap_web/page_markdown.ex:1109
 #: lib/tcg_cheap_web/page_markdown.ex:1212
@@ -4307,9 +4308,9 @@ msgstr "Ponude"
 msgid "Produkt"
 msgstr "Proizvod"
 
-#: lib/tcg_cheap_web/article_markdown.ex:66
-#: lib/tcg_cheap_web/article_markdown.ex:266
-#: lib/tcg_cheap_web/article_markdown.ex:270
+#: lib/tcg_cheap_web/article_markdown.ex:97
+#: lib/tcg_cheap_web/article_markdown.ex:418
+#: lib/tcg_cheap_web/article_markdown.ex:422
 #: lib/tcg_cheap_web/live/shops_live.ex:295
 #: lib/tcg_cheap_web/page_markdown.ex:721
 #: lib/tcg_cheap_web/page_markdown.ex:1145
@@ -4681,8 +4682,8 @@ msgstr "Cijene bez dostave."
 msgid "taniej niż na Cardmarket"
 msgstr "jeftinije nego na Cardmarketu"
 
-#: lib/tcg_cheap_web/article_markdown.ex:266
-#: lib/tcg_cheap_web/components/article_components.ex:475
+#: lib/tcg_cheap_web/article_markdown.ex:418
+#: lib/tcg_cheap_web/components/article_components.ex:782
 #: lib/tcg_cheap_web/live/shops_live.ex:299
 #: lib/tcg_cheap_web/page_markdown.ex:1375
 #, elixir-autogen
@@ -5030,7 +5031,7 @@ msgstr "cijeli set na Cardmarketu"
 msgid "Poradnik · zaktualizowano %{date}"
 msgstr "Vodič · ažurirano %{date}"
 
-#: lib/tcg_cheap_web/components/article_components.ex:1486
+#: lib/tcg_cheap_web/components/article_components.ex:2648
 #, elixir-autogen, elixir-format
 msgid "Ten artykuł jest %{article_language}. %{link_language}:"
 msgstr "Ovaj je članak %{article_language}. %{link_language}:"
@@ -5573,7 +5574,7 @@ msgstr "Sve karte na ovom popisu imaju cijenu s Cardmarketa."
 msgid "%{boosters} w zafoliowanym kartonie jednego setu. Wychodzi tylko do zwykłych setów, sety specjalne go nie mają. Do niektórych setów jest też Enhanced Booster Display z dodatkową kartą promo."
 msgstr "%{boosters} u zatvorenoj kutiji jednog seta. Izlazi samo za glavne setove, specijalni setovi ga nemaju. Neki setovi dobiju i Enhanced Booster Display s dodatnom promo kartom."
 
-#: lib/tcg_cheap_web/article_markdown.ex:114
+#: lib/tcg_cheap_web/article_markdown.ex:145
 #, elixir-autogen, elixir-format
 msgid "Hodnota"
 msgstr "Vrijednost"
@@ -5583,7 +5584,7 @@ msgstr "Vrijednost"
 msgid "Liczby na wykresie to karty, każda w najniższej cenie sklepu. Filtr listy kart liczy trend Cardmarket, więc pokaże inne liczby."
 msgstr "Brojevi na grafikonu su karte, svaka po najnižoj cijeni trgovine. Filter popisa karata računa Cardmarketov trend, pa pokazuje druge brojeve."
 
-#: lib/tcg_cheap_web/article_markdown.ex:114
+#: lib/tcg_cheap_web/article_markdown.ex:145
 #, elixir-autogen, elixir-format
 msgid "Položka"
 msgstr "Stavka"
@@ -5649,8 +5650,8 @@ msgstr "Toliko trgovina ga još nema pa uspoređujemo s trendom na Cardmarketu, 
 msgid "Tyle sklepów jeszcze go nie ma, więc porównujemy z trendem Cardmarket."
 msgstr "Toliko trgovina ga još nema pa uspoređujemo s trendom na Cardmarketu."
 
-#: lib/tcg_cheap_web/article_markdown.ex:66
-#: lib/tcg_cheap_web/article_markdown.ex:100
+#: lib/tcg_cheap_web/article_markdown.ex:97
+#: lib/tcg_cheap_web/article_markdown.ex:131
 #, elixir-autogen, elixir-format
 msgid "Cena"
 msgstr "Cijena"
