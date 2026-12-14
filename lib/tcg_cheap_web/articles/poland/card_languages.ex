@@ -49,8 +49,8 @@ defmodule TcgCheapWeb.Articles.Poland.CardLanguages do
   # The publisher's own picture of both backs: the Japanese band is yellow.
   @backs_url "https://www.pokemon-card.com/howtoplay/"
 
-  @description "Angielska karta to pewny wybór do gry w Polsce, japońska – do kolekcji. " <>
-                 "Sprawdź, ile kart ma booster i czym różnią się wydania."
+  @description "Do gry w Polsce kupuj angielskie karty, japońskie są dla kolekcjonerów. " <>
+                 "Sprawdź, ile kart ma japoński booster i jak odróżnić wydania."
 
   @impl true
   def topic, do: :card_languages
@@ -65,7 +65,7 @@ defmodule TcgCheapWeb.Articles.Poland.CardLanguages do
   def description(nil), do: @description
 
   def description(%{cheapest: %{price: price, shop: shop, basis: basis}}) do
-    "Do gry kupuj angielskie karty; najtańszy booster" <>
+    "Do gry kupuj angielskie karty. Najtańszy booster" <>
       scope(basis) <>
       " kosztuje dziś " <>
       Format.price(price) <>
@@ -159,11 +159,10 @@ defmodule TcgCheapWeb.Articles.Poland.CardLanguages do
   end
 
   defp lead do
-    "Do gry w Polsce kupuj angielskie karty: sprzedają je polskie sklepy, " <>
-      "a na turnieju Play! Pokémon japońskimi kartami nie zagrasz, bo regulamin " <>
-      "uznaje je za oznaczone. Japońskie karty są równie oryginalne, ale to osobny " <>
-      "produkt z własnym opakowaniem i rynkiem – dlatego wybiera je kolekcjoner, " <>
-      "nie gracz."
+    "Do gry w Polsce kupuj angielskie karty. Sprzedają je polskie sklepy, a japońskimi " <>
+      "nie zagrasz na turnieju Play! Pokémon – regulamin uznaje je za karty " <>
+      "oznaczone. Japońskie są tak samo oryginalne, tylko to inne wydanie: inne " <>
+      "opakowania i osobny rynek. Dlatego kupują je kolekcjonerzy, nie gracze."
   end
 
   # Today's English products in stock; only a photo they really carry is shown.
@@ -171,8 +170,8 @@ defmodule TcgCheapWeb.Articles.Poland.CardLanguages do
     [
       {:h2, "Angielskie karty w sklepach"},
       {:p,
-       "Dziś żaden produkt z najnowszego zestawu nie ma tu zdjęcia. " <>
-         "Ceny boosterów są na stronie " <>
+       "Dziś nie mamy zdjęć produktów z najnowszego zestawu. " <>
+         "Ceny boosterów znajdziesz na stronie " <>
          link_if(data.prices_path, "Ile kosztuje booster Pokémon?") <> "."}
     ]
   end
@@ -183,44 +182,45 @@ defmodule TcgCheapWeb.Articles.Poland.CardLanguages do
       {:p, newest_sentence(newest)},
       {:products, tiles},
       {:p,
-       "Ceny wszystkich boosterów są na stronie " <>
+       "Ceny wszystkich boosterów znajdziesz na stronie " <>
          link_if(data.prices_path, "Ile kosztuje booster Pokémon?") <> "."}
     ]
   end
 
   defp newest_sentence(nil) do
-    "Najnowszy zestaw w polskich sklepach dziś."
+    "Produkty z najnowszego zestawu kosztują dziś w polskich sklepach:"
   end
 
   defp newest_sentence(newest) do
-    "Najnowszy zestaw, " <> newest <> ", w polskich sklepach dziś."
+    "Najnowszy zestaw to " <> newest <> ". Jego produkty kosztują dziś w polskich sklepach:"
   end
 
   defp language_section(data) do
     [
-      {:h2, "Angielska czy japońska"}
+      {:h2, "Angielskie czy japońskie – czym się różnią"}
     ] ++
       pair_tiles(data.pair) ++
       [
         {:compare,
          %{
-           columns: ["Angielska", "Japońska"],
+           columns: ["Angielskie", "Japońskie"],
            rows: [
              [
                "Gdzie kupisz",
-               "Polskie sklepy i sklepy z zagranicy z dostawą do Polski.",
-               "Osobne opakowanie i osobny rynek; japońskie oferty są tu tylko przykładami."
+               "W polskich sklepach i w sklepach z zagranicy, które wysyłają do Polski.",
+               "Na osobnym rynku, w innych opakowaniach. Oferty pokazujemy tu tylko " <>
+                 "jako przykład."
              ],
              [
-               "Cena w zestawieniach",
-               "Ceny i oferty angielskich produktów we wszystkich zestawieniach na stronie.",
-               "Cenę japońskiego boostera pokazujemy tylko w parze powyżej, nie w zestawieniach."
+               "Ceny u nas",
+               "We wszystkich zestawieniach, razem z ofertami sklepów.",
+               "Tylko japoński booster, w parze z angielskim wyżej. W zestawieniach go nie ma."
              ],
              [
                "Język na turnieju",
-               "Język dozwolony w Europie; karty z polskich sklepów są po angielsku.",
-               "Regulamin uznaje je za oznaczone, bo mają inny rewers: nie da się nimi " <>
-                 "grać na żadnym turnieju Play! Pokémon."
+               "Dozwolony w Europie. Karty z polskich sklepów są po angielsku.",
+               "Mają inny rewers, więc regulamin uznaje je za oznaczone. Nie zagrasz " <>
+                 "nimi na żadnym turnieju Play! Pokémon."
              ]
            ]
          }},
@@ -228,8 +228,8 @@ defmodule TcgCheapWeb.Articles.Poland.CardLanguages do
         {:diagram, backs_diagram()},
         {:p, languages_rule()},
         {:p,
-         "Regulamin: „TCG Tournament Handbook”, wersja z 1 września 2026, czytana " <>
-           "13 grudnia 2026 – " <> ArticleText.link("PDF", @handbook_url) <> "."}
+         "Regulamin to „TCG Tournament Handbook” w wersji z 1 września 2026, " <>
+           "sprawdzony 13 grudnia 2026 (" <> ArticleText.link("PDF", @handbook_url) <> ")."}
       ]
   end
 
@@ -237,21 +237,21 @@ defmodule TcgCheapWeb.Articles.Poland.CardLanguages do
   # a marked card can be told apart without seeing its face, and Japanese backs
   # differ from every other Pokémon card's back.
   defp marked_rule do
-    "Regulamin (rozdział 2.1) traktuje japońskie karty jak **oznaczone**, czyli " <>
-      "takie, które da się rozpoznać, nie widząc obrazka: japoński rewers różni się " <>
-      "od rewersu wszystkich pozostałych kart Pokémon. Oznaczonych kart nie wolno " <>
-      "grać na żadnym turnieju Play! Pokémon. Karta musi też pasować do formatu " <>
-      "turnieju – w formacie Standard to karty z zestawów, które wydawca wtedy " <>
-      "dopuszcza."
+    "Regulamin (rozdział 2.1) zalicza japońskie karty do **oznaczonych**, czyli " <>
+      "takich, które rozpoznasz bez odwracania. Japoński rewers różni się " <>
+      "od rewersów wszystkich innych kart Pokémon. Kartami oznaczonymi nie wolno " <>
+      "grać na żadnym turnieju Play! Pokémon. Karta musi też pasować do " <>
+      "formatu turnieju. W formacie Standard grasz kartami z zestawów, które " <>
+      "wydawca akurat dopuszcza."
   end
 
   # The whole rule for languages: the rating zone decides at Championship
   # Series events, the organizer everywhere else.
   defp languages_rule do
-    "Na turniejach Championship Series języki zależą od strefy (rozdział 2.3); " <>
-      "w Europie wolno grać kartami angielskimi, francuskimi, niemieckimi, " <>
-      "włoskimi, portugalskimi i hiszpańskimi (2.3.1). O językach na pozostałych " <>
-      "turniejach i w ligach decyduje organizator."
+    "Na turniejach Championship Series dozwolone języki zależą od strefy " <>
+      "(rozdział 2.3). W Europie zagrasz kartami angielskimi, francuskimi, " <>
+      "niemieckimi, włoskimi, portugalskimi i hiszpańskimi (2.3.1). Na innych " <>
+      "turniejach i w ligach o języku decyduje organizator."
   end
 
   # The two backs side by side: the band is the whole visible difference, and it
@@ -259,13 +259,13 @@ defmodule TcgCheapWeb.Articles.Poland.CardLanguages do
   defp backs_diagram do
     %{
       kind: :card_backs_edition,
-      title: "Rewers: wydanie angielskie i japońskie",
+      title: "Rewers angielski i japoński",
       description:
-        "Dwa rewersy obok siebie: po lewej angielski z niebieską ramką, po prawej " <>
-          "japoński z żółtą; układ w środku jest ten sam.",
+        "Dwa rewersy obok siebie: po lewej angielski w niebieskiej ramce, po prawej " <>
+          "japoński w żółtej. Środek wygląda tak samo.",
       callouts: [
-        "Angielski: niebieska ramka wokół rewersu.",
-        "Japoński: żółta ramka; reszta układu jest taka sama."
+        "Angielski: niebieska ramka.",
+        "Japoński: żółta ramka, reszta bez zmian."
       ]
     }
   end
@@ -279,12 +279,12 @@ defmodule TcgCheapWeb.Articles.Poland.CardLanguages do
 
     cond do
       rows == [] ->
-        [{:p, "W katalogu nie ma dziś boostera w żadnym z wydań."}]
+        [{:p, "Dziś w katalogu nie ma boostera w żadnym wydaniu."}]
 
       Enum.any?(rows, &is_nil(&1.image)) ->
         [
           {:p,
-           "Tych boosterów nie ma w katalogu ze zdjęciem, więc podajemy nazwy: " <>
+           "Brakuje nam zdjęć, więc podajemy same nazwy: " <>
              pair_names(rows) <> "."}
         ]
 
@@ -330,9 +330,9 @@ defmodule TcgCheapWeb.Articles.Poland.CardLanguages do
 
   defp count_section do
     [
-      {:h2, "Ile kart w japońskim opakowaniu"},
+      {:h2, "Ile kart jest w japońskiej paczce"},
       {:chips, count_chips()},
-      {:p, "Liczbę kart angielskiego boostera sprawdzisz na opakowaniu."}
+      {:p, "Ile kart ma angielski booster, sprawdzisz na opakowaniu."}
     ]
   end
 
@@ -341,7 +341,7 @@ defmodule TcgCheapWeb.Articles.Poland.CardLanguages do
   defp count_chips do
     [
       %{
-        label: "Booster japoński",
+        label: "Japoński booster",
         value: card_count(@japanese_booster),
         caption: "„Wild Force” i „Cyber Judge”",
         detail: nil
@@ -357,11 +357,11 @@ defmodule TcgCheapWeb.Articles.Poland.CardLanguages do
 
   defp counterfeit_section(data) do
     [
-      {:h2, "Czego nie mylić"},
+      {:h2, "Japońska karta to nie podróbka"},
       {:p,
-       "Japoński napis nie znaczy „podróbka”: japońskie karty to oficjalne wydanie, " <>
-         "tak samo jak angielskie. Jak odróżnić podróbkę, pokazuje " <>
-         link_if(data.fakes_path, "artykuł o podróbkach kart") <> "."}
+       "Japońskie karty to oficjalne wydanie, tak samo jak angielskie. Po czym poznać " <>
+         "podróbkę, przeczytasz w " <>
+         link_if(data.fakes_path, "artykule o podróbkach kart") <> "."}
     ]
   end
 
@@ -374,9 +374,9 @@ defmodule TcgCheapWeb.Articles.Poland.CardLanguages do
 
   defp facts_note(checked_on) do
     Format.sentence(
-      "Liczby kart w japońskich opakowaniach sprawdzone " <>
+      "Liczby kart w japońskich paczkach sprawdziliśmy " <>
         Format.date(checked_on) <>
-        ", a regulamin turniejowy " <> Format.date(@rules_checked_on) <> "."
+        ", a regulamin turniejowy – " <> Format.date(@rules_checked_on) <> "."
     )
   end
 
@@ -388,7 +388,7 @@ defmodule TcgCheapWeb.Articles.Poland.CardLanguages do
        "https://www.pokemon-card.com/products/sv/sv8a.html"},
       {"Pokémon Card Game (Japonia): jak wygląda karta i jej rewers", @backs_url},
       {"Play! Pokémon: TCG Tournament Handbook, wersja z 1 września 2026 " <>
-         "(języki legalne, karty oznaczone)", @handbook_url}
+         "(dozwolone języki, karty oznaczone)", @handbook_url}
     ]
   end
 end
