@@ -161,14 +161,12 @@ defmodule TcgCheapWeb.Articles.Poland.SecondHand do
       },
       %{
         title: "Porównaj ze sklepami",
-        text:
-          "Ceny sklepów na stronie karty są bez dostawy. Porównując je z ogłoszeniem, " <>
-            "dolicz wysyłkę po obu stronach."
+        text: "Ceny sklepów na stronie karty są bez dostawy, więc dolicz wysyłkę do obu stron."
       },
       %{
         title: "Dobra cena",
         text:
-          "Dobra cena to 5% poniżej ceny sklepu albo trendu, droga — 10% powyżej. Trend " <>
+          "To 5% poniżej ceny sklepu albo trendu, a 10% powyżej to już drogo. Trend " <>
             "nie uwzględnia stanu, więc karta gorsza niż NM powinna kosztować mniej."
       }
     ]
