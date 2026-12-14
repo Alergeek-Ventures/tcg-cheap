@@ -68,6 +68,7 @@ defmodule TcgCheapWeb.Article do
   """
   @type block ::
           {:lead, String.t()}
+          | {:intro, intro()}
           | {:h2, String.t()}
           | {:p, String.t()}
           | {:list, [String.t()]}
@@ -85,6 +86,7 @@ defmodule TcgCheapWeb.Article do
           | {:kind, kind()}
           | {:diagram, diagram()}
           | {:timeline, timeline()}
+          | {:deadlines, deadlines()}
           | {:compare, compare()}
           | {:steps, [step()]}
           | {:photos, photos()}
@@ -106,6 +108,14 @@ defmodule TcgCheapWeb.Article do
         }
 
   @typedoc """
+  The title's answer beside its figure row: the same `lead` a `:lead` block
+  carries, with the page's `chips` next to it on a wide screen and above it
+  on a phone. Use it where the figures answer the lead; a page that only
+  needs one of the two keeps the plain blocks.
+  """
+  @type intro :: %{lead: String.t(), chips: [chip()]}
+
+  @typedoc """
   A drawn schematic, never a photograph: `kind` picks the drawing (`:slab`,
   a graded card in its case; `:card_checkpoints`, the points a buyer checks on
   a card; `:card_pair`, a genuine card beside a counterfeit;
@@ -114,16 +124,21 @@ defmodule TcgCheapWeb.Article do
   `:card_backs_edition`, the international back beside the Japanese one;
   `:card_page`, the prices on a card page; `:card_wear`, the places a card
   wears; `:rarity_symbols`, the three rarity marks; `:parcel`, a shipped
-  parcel; `:sealed`, a booster box and a pack), `title` and `description` are
+  parcel; `:sealed`, a booster box and a pack; `:channels`, the six places a
+  buyer can buy in; `:shop_checks`, four checks before paying a shop nobody
+  knows; `:sealed_pair`, a sealed booster box beside an opened one; `:basket_sum`, a basket's
+  product and delivery beside two shops' deliveries), `title` and `description` are
   the drawing's text alternative for a screen reader, and `callouts` are the
   legend's numbered lines in the drawing's order. `marks` puts each number
   beside the point it names, as `{x, y, point_x, point_y}`, or with its own
   number first when one difference is marked in two places; a drawing that
   names what it shows carries `labels` in the region's language. The drawing
   itself carries only the numbers, never a card's artwork or a grading
-  company's logo.
+  company's logo. The legend is numbered; a kind that draws no numbers passes
+  `numbered: false` and gets a plain list instead.
   """
   @type diagram :: %{
+          optional(:numbered) => boolean(),
           optional(:marks) => [
             {number(), number(), number(), number()}
             | {number(), number(), number(), number(), number()}
@@ -141,7 +156,11 @@ defmodule TcgCheapWeb.Article do
             | :card_wear
             | :rarity_symbols
             | :parcel
-            | :sealed,
+            | :sealed
+            | :channels
+            | :shop_checks
+            | :sealed_pair
+            | :basket_sum,
           title: String.t(),
           description: String.t(),
           callouts: [String.t()]
@@ -153,17 +172,45 @@ defmodule TcgCheapWeb.Article do
   what happens then. The paths read side by side on a wide screen and one
   under the other on a phone.
 
-  A step may carry a `state`, which colours its dot and marks it with a small
-  icon: `:hold` while the money waits somewhere, `:act` for a deadline the
-  reader has to meet, `:back` when the money comes back. Optional `legend`
-  spells the colours out above the paths, one entry per state that the page
-  uses; without it the paths stay in ink, as before.
+  A step may carry a `state`, which colours its dot and its date: `:hold`
+  while the money waits somewhere, `:act` for a deadline the reader has to
+  meet, `:back` when the money comes back. Optional `legend` spells the
+  colours out above the paths, one entry per state that the page uses;
+  without it the paths stay in ink, as before.
+
+  A timeline with a single step in every path is a calendar of one date: a
+  page that means a deadline rather than a sequence uses `:deadlines`
+  instead.
   """
   @type timeline :: %{
           optional(:legend) => [%{state: atom(), label: String.t()}],
           title: String.t(),
           paths: [
             %{
+              label: String.t(),
+              steps: [
+                %{
+                  required(:when) => String.t(),
+                  required(:text) => String.t(),
+                  optional(:state) => atom()
+                }
+              ]
+            }
+          ]
+        }
+
+  @typedoc """
+  One or more deadlines, each exactly one step: the block a page uses where a
+  timeline would draw a calendar of a single date. Every path draws as a tile
+  whose `when` stands in the large condensed face of the step's colour, above
+  its one line of `text`; `drawing` puts a small filled drawing of the thing
+  the deadline is about on the tile.
+  """
+  @type deadlines :: %{
+          title: String.t(),
+          paths: [
+            %{
+              optional(:drawing) => :envelope_tracked | :envelope_plain,
               label: String.t(),
               steps: [
                 %{
@@ -185,17 +232,27 @@ defmodule TcgCheapWeb.Article do
   """
   @type flow :: %{
           title: String.t(),
-          steps: [%{label: String.t(), text: String.t(), state: atom()}],
+          steps: [
+            %{
+              optional(:drawing) => :hand_pay | :safe | :hand_receive,
+              label: String.t(),
+              text: String.t(),
+              state: atom()
+            }
+          ],
           note: String.t() | nil
         }
 
   @typedoc """
   Two or more cases side by side, such as the two remedies a marketplace
   offers: each case's `title`, the `tone` its colour means (`:warn`,
-  `:right`), and its `lines`, each a short `label` over one `text`. The
-  cases stand in one row on a wide screen and stack on a phone.
+  `:right`, or `:a`/`:b` for a neutral series), and its `lines`, each a
+  short `label` over one `text`. The cases stand in one row on a wide screen
+  and stack on a phone. `explanation` is one sentence under the cards, for
+  what a row cannot say in two lines.
   """
   @type cases :: %{
+          optional(:explanation) => String.t(),
           cases: [
             %{title: String.t(), tone: atom(), lines: [%{label: String.t(), text: String.t()}]}
           ]
@@ -225,11 +282,13 @@ defmodule TcgCheapWeb.Article do
 
   @typedoc """
   A count, a rate and their product, such as 100 cards at 0,10 zł: the two
-  factors and the result as one large line beside a drawn stack of cards.
+  factors and the result as one large line beside a brick of cards seen from
+  the side, with `tag` on the brick when the page names its hundred.
   `caption` is one line under it.
   """
   @type tally :: %{
           optional(:spoken) => String.t(),
+          optional(:tag) => String.t(),
           count: String.t(),
           rate: String.t(),
           total: String.t(),
