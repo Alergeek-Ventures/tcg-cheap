@@ -47,7 +47,8 @@ defmodule TcgCheap.Cards.Graded do
           image: String.t() | nil,
           photo: String.t() | nil,
           expansion_name: String.t() | nil,
-          path: String.t() | nil
+          path: String.t() | nil,
+          in_stock: boolean()
         }
 
   @typedoc """
@@ -100,6 +101,23 @@ defmodule TcgCheap.Cards.Graded do
     Map.put(result, :slabs, Enum.take(result.slabs, limit))
   end
 
+  @doc """
+  The slabs whose shop photograph the site has mirrored, dearest first, at most
+  `limit` (at most #{@max_limit}), in stock or not: what a gallery can still show
+  when no slab in the shops is for sale today. Every one carries `in_stock`, so
+  a page prints a price for a live offer and only its name and grade otherwise.
+  Read once per cache lifetime, like the ranking.
+  """
+  @spec photographed(Market.t(), keyword()) :: [slab()]
+  def photographed(%Market{} = market, opts \\ []) do
+    limit = opts |> Keyword.get(:limit, @limit) |> max(1) |> min(@max_limit)
+
+    case Cache.fetch({:graded_photos, market.code}, fn -> read_photographed(market) end) do
+      slabs when is_list(slabs) -> Enum.take(slabs, limit)
+      _none -> []
+    end
+  end
+
   defp read(market) do
     today = Date.utc_today()
 
@@ -144,6 +162,18 @@ defmodule TcgCheap.Cards.Graded do
     )
   end
 
+  # The same offers, in stock or not: what a gallery may show when nothing is
+  # for sale, so a slab's own photograph still stands on the page.
+  defp graded_offers(market) do
+    from(o in subquery(Guide.compared_query(market, :all_cards)),
+      join: c in Card,
+      on: c.id == o.card_id,
+      join: s in Set,
+      on: s.id == c.tcgdex_set_id,
+      where: s.language == "en"
+    )
+  end
+
   defp counts(market) do
     from([o, _c, _s] in counted(market),
       select: %{
@@ -154,6 +184,61 @@ defmodule TcgCheap.Cards.Graded do
       }
     )
     |> Repo.one()
+  end
+
+  # The mirrored photographs first: a slab with no picture cannot stand in a
+  # gallery, and the shop's own photograph is mirrored only for some offers.
+  defp read_photographed(market) do
+    if Shops.singles?(market) do
+      rate = Market.cardmarket_rate(market, Date.utc_today())
+
+      offers =
+        from([o, c, s] in graded_offers(market),
+          left_join: p in Price,
+          on: p.cardmarket_id == c.cardmarket_id,
+          where: not is_nil(o.grading) and not is_nil(o.image_url),
+          order_by: [desc: o.price, asc: c.id],
+          select: %{
+            card: c,
+            set: s,
+            shop: o.shop,
+            url: o.url,
+            price: o.price,
+            grading: o.grading,
+            language: o.language,
+            variant: o.variant,
+            condition: o.condition,
+            home: o.home,
+            image_url: o.image_url,
+            in_stock: o.in_stock,
+            trend: p.trend,
+            trend_holo: p.trend_holo
+          }
+        )
+        |> Repo.all()
+
+      hashes =
+        offers
+        |> Enum.map(&photo_hash/1)
+        |> Enum.reject(&is_nil/1)
+        |> Enum.uniq()
+
+      mirrored = Storage.mirrored_image_urls(hashes, :detail)
+
+      offers
+      |> Enum.filter(&(photo_hash(&1) && Map.has_key?(mirrored, photo_hash(&1))))
+      |> views(market, rate)
+      |> Enum.filter(& &1.photo)
+    else
+      []
+    end
+  end
+
+  defp photo_hash(offer) do
+    case Image.photo_source_url(offer.image_url) do
+      nil -> nil
+      url -> Image.source_hash(url)
+    end
   end
 
   # The priciest slabs the market has in stock, one per offer, with the
@@ -180,6 +265,7 @@ defmodule TcgCheap.Cards.Graded do
           condition: o.condition,
           home: o.home,
           image_url: o.image_url,
+          in_stock: o.in_stock,
           trend: p.trend,
           trend_holo: p.trend_holo
         }
@@ -253,7 +339,8 @@ defmodule TcgCheap.Cards.Graded do
         image: image,
         photo: photo,
         expansion_name: expansion_name,
-        path: card_path(offer.card, expansion_name, expansion_id, collisions)
+        path: card_path(offer.card, expansion_name, expansion_id, collisions),
+        in_stock: offer.in_stock
       }
     end)
   end

@@ -15,7 +15,7 @@ defmodule TcgCheapWeb.Articles.Poland.Bulk do
   trend without delivery. The bands are the region's own in
   `TcgCheap.Countries.Poland`.
 
-  The page opens on a photograph of a loose-card pile, then draws what it
+  The page opens on a mosaic of the lowest band's own cards, then draws what it
   prices: the two lowest bands as one bar, split between them, and the rate
   times a hundred cards as one line beside a drawn stack. The bar's colours
   only tell the two bands apart and its legend names both, so no colour has to
@@ -33,6 +33,12 @@ defmodule TcgCheapWeb.Articles.Poland.Bulk do
   @facts_checked_on ~D[2026-12-12]
   @bulk_rate Decimal.new("0.10")
   @bulk_example 100
+
+  # The tile row under the answer prices four cards of the lowest band; the
+  # page opens on twelve of them, six of them enough for a phone's two rows.
+  @tiles 4
+  @mosaic 12
+  @mosaic_least 6
 
   @impl true
   def topic, do: :bulk
@@ -71,11 +77,20 @@ defmodule TcgCheapWeb.Articles.Poland.Bulk do
       |> Enum.with_index()
       |> Enum.map(&band_row(&1, region.market))
 
+    lowest_rows = bulk_rows(lowest, region.market)
+    rows = lowest_rows ++ second_rows(region.market)
+
+    tiles =
+      lowest_rows
+      |> Enum.sort_by(&is_nil(&1.image))
+      |> Enum.take(@tiles)
+
     %{
       bands: bands,
       total: bands |> Enum.map(& &1.count) |> Enum.sum(),
       under: under_label(List.last(bands)),
-      examples: examples(lowest, region.market, region),
+      examples: Enum.map(tiles, &example_tile(&1, region)),
+      mosaic: mosaic(rows, tiles),
       own_singles: Shops.own_singles?(region.market),
       cards_path: Paths.page_path(region, :cards),
       selling_path: Paths.page_path(region, {:article, :where_to_sell}),
@@ -96,19 +111,52 @@ defmodule TcgCheapWeb.Articles.Poland.Bulk do
     }
   end
 
-  # A few cards of the lowest band, with their trend as the tile's price: the
-  # page's own basis, not a shop's asking price. Only the rarities the cited
-  # buy-back takes as bulk are shown, so no card the rate would refuse stands
-  # in the example row.
-  defp examples(band, market, region) do
+  # The lowest band's cards as one read, so the tiles and the opening mosaic
+  # never show different cards. Only the rarities the cited buy-back takes as
+  # bulk are in it, with a trend to price them by, so no card the rate would
+  # refuse stands in either row.
+  defp bulk_rows(band, market) do
     {cards, _more, _count} =
       Guide.browse(%{query: "", stock: :in, expansion: nil, band: band}, 0, market)
 
-    cards
-    |> Enum.filter(&(&1.card.rarity in ["Common", "Uncommon"] and &1.cardmarket_trend))
-    |> Enum.sort_by(&is_nil(&1.image))
-    |> Enum.take(4)
-    |> Enum.map(&example_tile(&1, region))
+    Enum.filter(cards, &(&1.card.rarity in ["Common", "Uncommon"] and &1.cardmarket_trend))
+  end
+
+  # The second counted band, after the cheapest: the mosaic draws both, so every
+  # card in it is under the label the number sentence uses.
+  defp second_rows(market) do
+    case Bands.all(market) |> Enum.at(1) do
+      nil -> []
+      band -> bulk_rows(band, market)
+    end
+  end
+
+  # The page's opening picture: the same bands as pictures of their cards, in the
+  # order the list gives them, so a reload shows the same twelve. The four the
+  # tile row already prices stay out while the band holds enough others, so one
+  # card never stands on the page twice: by card, and by name too, because two
+  # printings of one Pokémon read as the same card to a reader. A card with no
+  # photograph cannot stand in it, and fewer than six leave the page without a
+  # mosaic.
+  defp mosaic(rows, tiles) do
+    with_photo = Enum.filter(rows, & &1.image)
+    taken = MapSet.new(tiles, & &1.card.id)
+    named = MapSet.new(tiles, & &1.card.name)
+
+    others =
+      Enum.reject(with_photo, fn row ->
+        MapSet.member?(taken, row.card.id) or MapSet.member?(named, row.card.name)
+      end)
+
+    pool = if length(others) >= @mosaic, do: others, else: with_photo
+
+    if length(pool) < @mosaic_least do
+      []
+    else
+      pool
+      |> Enum.take(@mosaic)
+      |> Enum.map(&%{src: &1.image, alt: ""})
+    end
   end
 
   defp example_tile(row, region) do
@@ -152,7 +200,7 @@ defmodule TcgCheapWeb.Articles.Poland.Bulk do
   @impl true
   def blocks(data) do
     [
-      {:intro, %{lead: lead(data), chips: [], opening: [{:photos, stack_photo()}]}},
+      {:intro, %{lead: lead(data), chips: [], opening: opening(data)}},
       example_section(data),
       what_section(data),
       buyback_section(data),
@@ -178,32 +226,22 @@ defmodule TcgCheapWeb.Articles.Poland.Bulk do
       Format.cards_held(total) <> " z trendem Cardmarket " <> under <> "."
   end
 
-  # The page's opening photograph: the loose pile the whole page is about.
-  # The Commons original is 640 x 425, so it is served as it is, never
-  # enlarged, and the figure is capped at half that width — the width at which
-  # it is still sharp on a 2x screen. The caption says only what the picture
-  # shows, and the credit names the author and the licence under it.
-  defp stack_photo do
-    %{
-      style: "max-width: 320px",
-      items: [
-        %{
-          src: "/images/guides/pokemon-collection-640.webp",
-          alt: "Setki luźnych kart Pokémon leżących jedna na drugiej, bez koszulek.",
-          width: 640,
-          height: 425,
-          loading: "eager",
-          fetchpriority: "high"
-        }
-      ],
-      caption: ["Luźne karty: commony, duplikaty i energie, które trafiają do skupu jako bulk."],
-      credit:
-        "Zdjęcie: " <>
-          ArticleText.link(
-            "Jarek Tuszyński, Wikimedia Commons",
-            "https://commons.wikimedia.org/wiki/File:Pokemon_collection.jpg"
-          ) <> ", licencja CC BY-SA 4.0."
-    }
+  # The opening figure: the band's cards themselves, drawn from the
+  # catalogue's own pictures at no more than their own width, with the one
+  # line that says what they are and on what basis they were picked.
+  defp opening(%{mosaic: []}), do: []
+
+  defp opening(%{mosaic: cards} = data) do
+    [{:card_mosaic, %{cards: cards, caption: mosaic_caption(data)}}]
+  end
+
+  defp mosaic_caption(%{under: under, total: total, own_singles: own_singles}) do
+    "Karty, które dziś kosztują " <>
+      under <>
+      ": takie trafiają do bulku. Wybrane z " <>
+      Format.cards_of(total) <>
+      " w tych dwóch przedziałach" <>
+      if(own_singles, do: ", na stanie w polskich sklepach", else: "") <> "."
   end
 
   defp example_section(%{examples: []}), do: []

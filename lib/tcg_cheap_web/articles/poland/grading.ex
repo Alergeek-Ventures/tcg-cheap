@@ -65,7 +65,7 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
       today: ranking.today,
       graded: graded.graded,
       graded_shops: graded.graded_shops,
-      slabs: slab_rows(graded.slabs),
+      slabs: slab_rows(graded, region.market),
       slab: slab && slab_side(slab),
       raw: raw_side(slab, card),
       paths: %{
@@ -80,20 +80,34 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
 
   # The gallery shows the slabs the bill's first line can be about, with the
   # shop's own photograph of the slab once the site has mirrored it, and the
-  # price the shop asks.
-  defp slab_rows(slabs) do
+  # price the shop asks. With nothing in stock today it still shows the
+  # photographs it has, each without a price, and one line that says why.
+  defp slab_rows(%{graded: 0}, market) do
+    market
+    |> Graded.photographed(limit: @slabs)
+    |> Enum.filter(& &1.photo)
+    |> Enum.take(@slabs)
+    |> Enum.map(&gallery_row/1)
+  end
+
+  defp slab_rows(%{slabs: slabs}, _market) do
     slabs
     |> Enum.filter(& &1.photo)
     |> Enum.take(@slabs)
-    |> Enum.map(fn slab ->
-      %{
-        name: slab.card.name,
-        grading: slab.grading,
-        price: Format.price(slab.price),
-        shop: slab.shop_name,
-        photo: slab.photo
-      }
-    end)
+    |> Enum.map(&gallery_row/1)
+  end
+
+  defp gallery_row(slab) do
+    %{
+      name: slab.card.name,
+      grading: slab.grading,
+      # The read counts only offers in stock today, so the caption's price is
+      # today's asking price of a live offer, never one already sold.
+      price: if(slab.in_stock, do: Format.price(slab.price)),
+      shop: slab.shop_name,
+      photo: slab.photo,
+      in_stock: slab.in_stock
+    }
   end
 
   defp slab_side(slab) do
@@ -118,7 +132,7 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
   @impl true
   def blocks(data) do
     [
-      {:intro, %{lead: lead(), chips: chips(), opening: opening()}},
+      {:intro, %{lead: lead(), chips: chips(), opening: opening(data)}},
       {:toc, "Spis treści"},
       anatomy_section(),
       grades_section(data),
@@ -159,9 +173,14 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
     ]
   end
 
-  # The page opens on the drawing of what a slab is; the real slabs stand where
-  # the page explains the grade.
-  defp opening, do: [{:diagram, slab_diagram()}]
+  # The page opens on the real slabs the shops have, each with its grade and the
+  # price that shop asks, so the answer to "is it worth it" stands before the
+  # first paragraph. With no slab in stock the photographs still stand, without
+  # prices and with the line that says so; only a page that has no slab
+  # photograph at all falls back to the drawing of what a slab is.
+  defp opening(%{slabs: []}), do: [{:diagram, slab_diagram()}]
+
+  defp opening(%{slabs: slabs}), do: slab_gallery(slabs)
 
   # The drawing's spots, in its own order: the label, the card, the certificate
   # number at the foot and the sealed case.
@@ -215,7 +234,7 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
     }
   end
 
-  defp grades_section(data) do
+  defp grades_section(_data) do
     [
       {:h2, "Co znaczy 10, 9, 8 i 7"},
       {:diagram, grade_scale()},
@@ -224,30 +243,31 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
        "Róg starty na biało to już 7. Przy 7 PSA dopuszcza lekkie przetarcie na kilku " <>
          "narożnikach, a przy 8 tylko minimalne postrzępienie jednego lub dwóch rogów. " <>
          "Zanim wyślesz taką kartę, policz koszt."}
-    ] ++ slab_gallery(data) ++ [slab_check_note()]
+    ] ++ [slab_check_note()]
   end
 
-  # One figure a slab, so each caption stands under its own photograph: the
-  # shop's picture of the slab, the grade and the price the shop asks. Only a
-  # slab whose photograph the site has mirrored appears; a broken picture never
-  # does.
-  defp slab_gallery(%{slabs: []}), do: []
-
-  defp slab_gallery(%{slabs: slabs}), do: Enum.map(slabs, &{:photos, slab_photo(&1)})
-
-  defp slab_photo(slab) do
-    %{items: [slab_item(slab)], caption: [slab_caption(slab)]}
+  # The slabs as one row of pictures, one figure each so every caption stands
+  # under its own photograph, the shop's picture of the slab with the grade and
+  # the price that shop asks. Only a slab whose photograph the site has
+  # mirrored appears; a broken picture never does. A gallery with no live offer
+  # carries one line about it rather than a price on any picture.
+  defp slab_gallery(rows) do
+    [{:slab_gallery, %{items: Enum.map(rows, &slab_item/1), note: gallery_note(rows)}}]
   end
 
-  defp slab_item(slab) do
+  defp slab_item(row) do
     %{
-      src: slab.photo,
-      alt: "Slab: " <> slab.name <> ", ocena " <> slab.grading <> ", oferta sklepu " <> slab.shop
+      src: row.photo,
+      alt: "Slab: " <> row.name <> ", ocena " <> row.grading <> ", oferta sklepu " <> row.shop,
+      caption:
+        [row.name, "ocena " <> row.grading, row.price, row.shop]
+        |> Enum.reject(&is_nil/1)
+        |> Enum.join(" · ")
     }
   end
 
-  defp slab_caption(slab) do
-    slab.name <> " · ocena " <> slab.grading <> " · " <> slab.price <> " · " <> slab.shop
+  defp gallery_note(rows) do
+    if Enum.any?(rows, & &1.in_stock), do: nil, else: "Te slabs nie są dziś na sprzedaż."
   end
 
   # The certificate number is a buyer's check, not a step before sending, so it
@@ -355,7 +375,8 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
 
   # The one count the page reads from its own list. The graded page answers 404
   # without a slab, so the link appears only when there is something behind it;
-  # with nothing in the shops the sentence stays out and the gallery with it.
+  # with nothing in the shops the sentence stays out, while the gallery keeps
+  # the photographs it has, without prices.
   defp graded_offer(%{graded: 0}), do: []
 
   defp graded_offer(data) do
