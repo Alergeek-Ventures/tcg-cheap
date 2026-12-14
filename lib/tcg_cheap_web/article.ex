@@ -88,6 +88,10 @@ defmodule TcgCheapWeb.Article do
           | {:compare, compare()}
           | {:steps, [step()]}
           | {:photos, photos()}
+          | {:flow, flow()}
+          | {:cases, cases()}
+          | {:spread, spread()}
+          | {:tally, tally()}
 
   @typedoc """
   One figure of `:chips`, the Polish guides' answer row: a small label above
@@ -148,10 +152,88 @@ defmodule TcgCheapWeb.Article do
   each path's label and its steps, each a `when` at the dot and one line of
   what happens then. The paths read side by side on a wide screen and one
   under the other on a phone.
+
+  A step may carry a `state`, which colours its dot and marks it with a small
+  icon: `:hold` while the money waits somewhere, `:act` for a deadline the
+  reader has to meet, `:back` when the money comes back. Optional `legend`
+  spells the colours out above the paths, one entry per state that the page
+  uses; without it the paths stay in ink, as before.
   """
   @type timeline :: %{
+          optional(:legend) => [%{state: atom(), label: String.t()}],
           title: String.t(),
-          paths: [%{label: String.t(), steps: [%{when: String.t(), text: String.t()}]}]
+          paths: [
+            %{
+              label: String.t(),
+              steps: [
+                %{
+                  required(:when) => String.t(),
+                  required(:text) => String.t(),
+                  optional(:state) => atom()
+                }
+              ]
+            }
+          ]
+        }
+
+  @typedoc """
+  The money's path, such as buyer to Cardmarket to seller: coloured panels
+  joined by arrows, each with a `label`, one line of `text`, and the
+  `state` its colour means (`:pay`, `:hold`, `:receive`, `:back`).
+  A row on a wide screen, one under the other on a phone; `note` is one
+  closing line under the panels.
+  """
+  @type flow :: %{
+          title: String.t(),
+          steps: [%{label: String.t(), text: String.t(), state: atom()}],
+          note: String.t() | nil
+        }
+
+  @typedoc """
+  Two or more cases side by side, such as the two remedies a marketplace
+  offers: each case's `title`, the `tone` its colour means (`:warn`,
+  `:right`), and its `lines`, each a short `label` over one `text`. The
+  cases stand in one row on a wide screen and stack on a phone.
+  """
+  @type cases :: %{
+          cases: [
+            %{title: String.t(), tone: atom(), lines: [%{label: String.t(), text: String.t()}]}
+          ]
+        }
+
+  @typedoc """
+  One bar split between the shares of a whole, such as the cards in the two
+  cheapest price bands: each row's linked `label`, its `value` and its
+  `share` (any positive number, proportionally), and the `tone` that picks
+  its colour. `total` is the line above the bar, `note` the line under the
+  legend. The bar is decorative: the legend carries the same labels and
+  figures as text.
+  """
+  @type spread :: %{
+          optional(:total) => String.t() | nil,
+          optional(:note) => String.t() | nil,
+          rows: [
+            %{
+              label: String.t(),
+              value: String.t(),
+              share: number(),
+              tone: atom(),
+              path: String.t() | nil
+            }
+          ]
+        }
+
+  @typedoc """
+  A count, a rate and their product, such as 100 cards at 0,10 zł: the two
+  factors and the result as one large line beside a drawn stack of cards.
+  `caption` is one line under it.
+  """
+  @type tally :: %{
+          optional(:spoken) => String.t(),
+          count: String.t(),
+          rate: String.t(),
+          total: String.t(),
+          caption: String.t() | nil
         }
 
   @typedoc """
@@ -175,6 +257,7 @@ defmodule TcgCheapWeb.Article do
   """
   @type photos :: %{
           optional(:credit) => String.t(),
+          optional(:hero) => boolean(),
           items: [%{src: String.t(), alt: String.t()}],
           caption: [String.t()]
         }
