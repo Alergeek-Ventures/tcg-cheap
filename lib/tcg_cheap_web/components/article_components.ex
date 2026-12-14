@@ -673,6 +673,7 @@ defmodule TcgCheapWeb.ArticleComponents do
           <path d="M8.5 9V6.5a3.5 3.5 0 0 1 7 0V9" fill="none" stroke="currentColor" stroke-width="2" />
         <% :auction -> %>
           <path d="M13.6 3 21 10.4l-3.2 3.2L10.4 6.2z" />
+            <span :if={row[:fact]} class="article-compare-list-fact">{inline(row.fact)}</span>
           <path d="M10.8 11.2 3 19l2 2 7.8-7.8z" />
           <path d="M3 21.5h9v1.5H3z" />
         <% :chain -> %>
@@ -2023,7 +2024,7 @@ defmodule TcgCheapWeb.ArticleComponents do
   """
   def steps(assigns) do
     ~H"""
-    <ol :if={@steps != []} class="article-steps">
+    <ol :if={@steps != []} class={["article-steps", "article-steps-#{min(length(@steps), 5)}"]}>
       <li :for={{step, number} <- Enum.with_index(@steps, 1)}>
         <span class="article-step-number" aria-hidden="true">{number}</span>
         <strong class="article-step-title">{inline(step.title)}</strong>
@@ -2334,6 +2335,7 @@ defmodule TcgCheapWeb.ArticleComponents do
   # Every other part of a dynamic list is iodata (or nil) that HEEx already
   # evaluated inside a wrapped closure: a binary, a nested list or an integer.
   defp article_locale_rendered(_language, value)
+  defp photos_class(%{class: class}), do: "article-photos " <> class
        when is_binary(value) or is_list(value) or is_nil(value) or is_integer(value),
        do: value
 
