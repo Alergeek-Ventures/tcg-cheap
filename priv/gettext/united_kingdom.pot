@@ -11,6 +11,11 @@
 msgid ""
 msgstr ""
 
+#: lib/tcg_cheap/countries/united_kingdom.ex:227
+#, elixir-autogen, elixir-format
+msgid "Ceny w innej walucie niż funt przeliczamy po dziennych kursach NBP. Paczka spoza Wielkiej Brytanii może dojść z cłem, VAT-em i opłatą przewoźnika."
+msgstr ""
+
 #: lib/tcg_cheap/countries/united_kingdom.ex:16
 #, elixir-autogen, elixir-format
 msgid "wysyłka z Wielkiej Brytanii"
