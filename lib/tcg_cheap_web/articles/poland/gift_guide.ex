@@ -210,8 +210,13 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
         row -> product_gift(set, row, budget, region)
       end
 
-    [gift | build_gifts(guide, set, region, rest, amount(gift))]
+    [gift | build_gifts(guide, set, region, rest, next_floor(gift, floor))]
   end
+
+  # The next budget's floor is this gift's total; a budget with nothing in
+  # stock leaves the floor where it was.
+  defp next_floor(%{items: items}, _floor), do: amount(items)
+  defp next_floor(_empty, floor), do: floor
 
   # The safe gift closest to the budget from below: a blister, a tin, a
   # collection or an Elite Trainer Box of a recent set, in stock at a Polish
