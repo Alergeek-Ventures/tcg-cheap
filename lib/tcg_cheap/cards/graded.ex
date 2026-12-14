@@ -20,6 +20,10 @@ defmodule TcgCheap.Cards.Graded do
   @limit 25
   @max_limit 100
 
+  # The photographed read scans the dearest graded offers with an image, enough
+  # that the mirrored ones among them still fill the largest page a caller takes.
+  @photographed_scan @max_limit * 5
+
   @type offer :: %{
           shop: String.t(),
           shop_name: String.t(),
@@ -198,6 +202,7 @@ defmodule TcgCheap.Cards.Graded do
           on: p.cardmarket_id == c.cardmarket_id,
           where: not is_nil(o.grading) and not is_nil(o.image_url),
           order_by: [desc: o.price, asc: c.id],
+          limit: ^@photographed_scan,
           select: %{
             card: c,
             set: s,
@@ -227,6 +232,7 @@ defmodule TcgCheap.Cards.Graded do
 
       offers
       |> Enum.filter(&(photo_hash(&1) && Map.has_key?(mirrored, photo_hash(&1))))
+      |> Enum.take(@max_limit)
       |> views(market, rate)
       |> Enum.filter(& &1.photo)
     else
