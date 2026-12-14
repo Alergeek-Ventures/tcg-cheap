@@ -22,12 +22,15 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
   use TcgCheapWeb.Article
 
   alias TcgCheap.Cards
+  alias TcgCheap.Cards.Rarities
   alias TcgCheap.Sealed.BoosterGuide
   alias TcgCheapWeb.Article.Rows
   alias TcgCheapWeb.{ArticleText, Format, Paths}
 
   @description "Sklepy z kartami, Allegro, sieci, ligi, Cardmarket i sklepy w UE — co daje " <>
                  "każde z nich, jak sprawdzić sprzedawcę, cenę z dostawą i zwrot w 14 dni."
+
+  @events_locator "https://events.pokemon.com/EventLocator/?locale=en-us"
 
   @impl true
   def topic, do: :where_to_buy
@@ -61,6 +64,7 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
         cardmarket: Paths.page_path(region, {:article, :cardmarket_guarantee}),
         abroad: Paths.page_path(region, {:article, :buying_abroad}),
         boosters: Paths.page_path(region, {:article, :booster_prices}),
+        cards: Paths.page_path(region, :cards),
         shops: Paths.page_path(region, :shops)
       }
     }
@@ -90,6 +94,7 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
     [
       {:intro, %{lead: lead(rows), chips: chips(rows), opening: opening(data.prices)}},
       places_section(data),
+      league_section(),
       stock_section(rows, data.paths),
       chase_section(data.chase, data.paths, data.prices),
       offer_section(rows),
@@ -182,80 +187,153 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
     })
   end
 
-  # 1. The six places as one row each, the protection in bold, then the league
-  # they include.
+  # 1. The six places as one card each: what the place is for, when it is the
+  # wrong choice, and the figure its read gives today.
   defp places_section(data) do
     [
       {:h2, "Sześć miejsc, sześć różnych zakupów"},
-      {:compare_list, %{rows: place_rows()}},
+      {:p, "**Wybierz miejsce pod to, czego szukasz.**"},
+      {:compare_list, %{rows: place_rows(data.rows, data.retail, data.paths)}},
       {:p,
        "Cardmarket i zakupy za granicą opisujemy osobno: " <>
          ArticleText.link("Cardmarket: co chroni kupującego", data.paths.cardmarket) <>
-         " i " <> ArticleText.link("zakupy z zagranicy", data.paths.abroad) <> "."},
+         " i " <> ArticleText.link("zakupy z zagranicy", data.paths.abroad) <> "."}
+    ]
+  end
+
+  # The league the list leads into: a section of its own, so the paragraph and
+  # the photograph never appear without a title that announces them.
+  defp league_section do
+    [
+      {:h2, "Liga: stół, turnieje i wymiana"},
       {:p,
-       "**Liga.** Turnieje i Prerelease nowego setu znajdziesz w oficjalnym " <>
-         ArticleText.link(
-           "Event Locatorze",
-           "https://events.pokemon.com/EventLocator/?locale=en-us"
-         ) <> ": wpisz miasto i zobacz, co jest w pobliżu."},
+       "**Prerelease nowego setu i pierwsze turnieje** znajdziesz w oficjalnym " <>
+         ArticleText.link("Event Locatorze", @events_locator) <>
+         ": wpisz miasto i zobacz, co jest w pobliżu. Liga to stół, gra i wymiana kart."},
       league_photo()
     ]
   end
 
-  defp place_rows do
+  defp place_rows(rows, retail, paths) do
     [
       %{
         icon: :shop,
         name: "Sklep z kartami",
-        key: "**14 dni na zwrot**",
-        line: "boostery, boxy, ETB · termin wysyłki w regulaminie"
+        key: "**Boostery, boxy i ETB od ręki, z paragonem**",
+        line: "Zły wybór, gdy szukasz jednej karty — sklep sprzedaje głównie opakowania.",
+        fact: shops_fact(rows)
       },
       %{
         icon: :marketplace,
         name: "Allegro",
-        key: "**zwrot pieniędzy do 20 000 zł**",
-        line: "nowe i używane karty"
+        key: "**Nowe i używane karty od wielu sprzedawców**",
+        line: "Zły wybór, gdy nie sprawdzisz sprzedawcy — opis bywa zdjęciem katalogowym.",
+        fact: "Ochrona Kupujących: zwrot **do 20 000 zł**, bez opłaty — nie zawsze 100% ceny."
       },
       %{
         icon: :chain,
         name: "Sieć i dyskont",
-        key: "produkt i cena z gazetki",
-        line: "w salonie nie ma zwrotu z ustawy"
+        key: "**Karty przy okazji, w cenie z gazetki**",
+        line: "Zły wybór, gdy potrzebujesz konkretnego setu — półka zależy od dostawy.",
+        fact: retail_fact(retail)
       },
       %{
         icon: :league,
         name: "Sklep z ligą",
-        key: "stół, turnieje, wymiana",
-        line: "sprawdź, czy liga jest blisko ciebie"
+        key: "**Granie, wymiana i pierwsze turnieje**",
+        line: "Zły wybór, gdy chcesz tylko kupić — liczy się stół i ludzie, nie magazyn.",
+        fact:
+          "Prerelease i turnieje dla początkujących: " <>
+            ArticleText.link("Event Locator", @events_locator) <> " pokaże, co jest blisko."
       },
       %{
         icon: :auction,
         name: "Cardmarket",
-        key: "**pieniądze czekają do potwierdzenia odbioru**",
-        line: "pojedyncze karty · stan i język karty"
+        key: "**Pojedyncze karty: wybór i stan karty**",
+        line: "Zły wybór, gdy chcesz zapakowany produkt — sealed kupisz w sklepie.",
+        fact: cards_fact(rows, paths)
       },
       %{
         icon: :abroad,
         name: "Sklep w UE",
-        key: "**14 dni na zwrot z prawa UE**",
-        line: "boostery, boxy, ETB · dostawa do Polski"
+        key: "**Produkty, których w Polsce brakuje**",
+        line: "Zły wybór, gdy liczy się czas — paczka i zwrot idą dłużej.",
+        fact: abroad_fact(rows)
       }
     ]
+  end
+
+  # The specialist shops' figure: how many of them have stock today and the
+  # cheapest booster a Polish shop sells.
+  defp shops_fact(%{domestic: 0}),
+    do: "Dziś nie mamy w ofercie żadnego polskiego sklepu."
+
+  defp shops_fact(%{cheapest_booster: nil} = rows) do
+    "Dziś **#{Format.number(rows.stocked)} z #{Format.number(rows.domestic)}** polskich " <>
+      "sklepów ma towar; boostera nie mamy dziś w ofercie."
+  end
+
+  defp shops_fact(%{cheapest_booster: booster} = rows) do
+    "Dziś **#{Format.number(rows.stocked)} z #{Format.number(rows.domestic)}** polskich " <>
+      "sklepów ma towar; booster **#{Format.price(booster.price)}** w " <>
+      "#{shop_label(rows, booster.shop)}."
+  end
+
+  defp shop_label(rows, key) do
+    case Enum.find(rows.shops, &(&1.key == key)) do
+      %{name: name} -> name
+      nil -> to_string(key)
+    end
+  end
+
+  # The chains' figure: today's leaflet deals, or the empty shelf said plainly.
+  defp retail_fact([]), do: "Dziś bez oferty w gazetce sieci."
+
+  defp retail_fact(deals) do
+    count = length(deals)
+
+    "Dziś **#{Format.number(count)} " <>
+      ArticleText.plural(count, ["oferta", "oferty", "ofert"]) <> "** z gazetek sieci."
+  end
+
+  # The single cards' figure: every card a shop has in stock today, counted by
+  # the cards list, and the Trustee guide those cards' platform uses.
+  defp cards_fact(rows, paths) do
+    ArticleText.link(Format.number(rows.cards_in_stock) <> " kart w sklepach", paths.cards) <>
+      " · Trustee: " <>
+      ArticleText.link("co chroni kupującego", paths.cardmarket) <> "."
+  end
+
+  # The shops abroad: how many deliver to Poland and the lowest delivery among
+  # them.
+  defp abroad_fact(%{abroad: 0}) do
+    "Dziś żaden sklep z zagranicy nie wysyła do Polski z ceną dostawy."
+  end
+
+  defp abroad_fact(%{abroad_shops: []} = rows) do
+    "Do Polski wysyła **#{Format.number(rows.abroad)}** " <>
+      abroad_noun(rows.abroad) <> "; ceny dostawy nie znamy."
+  end
+
+  defp abroad_fact(%{abroad: count, abroad_shops: [%{delivery: delivery} | _]}) do
+    "Do Polski wysyła **#{Format.number(count)}** #{abroad_noun(count)}; " <>
+      "dostawa od **#{Format.price(delivery)}**."
   end
 
   # A real photograph of a table at a tournament: the league point's picture.
   defp league_photo do
     {:photos,
      %{
+       class: "article-photos-league",
        items: [
          %{
            src: "/images/guides/pyrkon-2022.webp",
            alt:
-             "Gracze przy stołach z kartami Pokémon na Pyrkonie; na ścianie baner Pokémon " <>
-               "Trading Card Game."
+             "Gracze siedzą przy stołach z matami do gry i kartami Pokémon na Pyrkonie " <>
+               "w Poznaniu."
          }
        ],
-       caption: ["Stół z kartami na Pyrkonie w Poznaniu w 2022 roku: tu karty się wymienia."],
+       caption: ["Gra przy stołach z matami na Pyrkonie w Poznaniu, 2022."],
        credit:
          "Zdjęcie: " <>
            ArticleText.link(
@@ -410,40 +488,24 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
        Enum.join(names, ", ") <> "; cenę zobaczysz na stronie karty."}
   end
 
-  # 3. One card against the packs that hold it, on the read's own example.
-  defp chase_section(nil, paths, prices) do
-    [
-      {:h2, "Jedna karta czy otwieranie boosterów"},
-      {:p,
-       "**Zanim kupisz box dla jednej karty, sprawdź, ile kosztuje jej wylosowanie, " <>
-         "a ile ona sama.** Dziś nie mamy w odczycie karty ani boostera, żeby tę różnicę " <>
-         "policzyć."},
-      booster_sentence(prices, paths)
-    ]
-  end
+  # 3. One card against the packs that hold it, on the read's own example: the
+  # newest set whose own pull rates are recorded, so the odds and the cost are
+  # real. A page whose read has no such set renders no section at all.
+  defp chase_section(nil, _paths, _prices), do: nil
 
   defp chase_section(chase, paths, prices) do
     [
       {:h2, "Jedna karta czy otwieranie boosterów"},
       {:p,
        "**Zanim kupisz box dla jednej karty, sprawdź, ile kosztuje jej wylosowanie, " <>
-         "a ile ona sama.** Przykład z najnowszego setu: najdroższa karta w nim i booster, " <>
-         "w którym można ją trafić."},
+         "a ile ona sama.** Bierzemy najnowszy set z podanymi szansami: #{chase.set}. " <>
+         "Szansa na kartę tej rzadkości (#{Rarities.label(chase.card.rarity)}) to " <>
+         "**1 na #{Format.number(chase.packs)}** boosterów."},
       chase_compare(chase),
       {:p, chase_note(chase)},
       booster_sentence(prices, paths)
     ]
-  end
-
-  defp chase_compare(%{card: card, booster: booster, packs: nil}) do
-    {:compare,
-     %{
-       columns: ["Karta", "Booster"],
-       rows: [
-         ["Co kupujesz", card_link(card), booster_link(booster)],
-         ["Cena bez dostawy", Format.price(card.price), Format.price(booster.price)]
-       ]
-     }}
+    |> Enum.reject(&is_nil/1)
   end
 
   defp chase_compare(%{card: card, booster: booster, packs: packs, cost: cost}) do
@@ -473,14 +535,10 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
       ArticleText.plural(packs, ["booster", "boostery", "boosterów"])
   end
 
-  defp chase_note(%{packs: nil}) do
-    "**Szansy nie znamy**, więc nie ma czego liczyć: porównaj cenę karty z ceną boostera " <>
-      "i nie zakładaj, że trafisz."
-  end
-
-  defp chase_note(_known) do
-    "Koszt wylosowania wyższy od ceny karty oznacza jedno: kup kartę. Odwrotnie — " <>
-      "box ma sens wtedy, gdy otwieranie samo w sobie jest celem."
+  defp chase_note(chase) do
+    "Koszt wylosowania **#{Format.price(chase.cost)}** przy cenie karty " <>
+      "**#{Format.price(chase.card.price)}**: kup kartę. Otwieranie ma sens tylko wtedy, " <>
+      "gdy samo w sobie jest celem."
   end
 
   # The price per booster of every kind whose contents the catalogue knows, as
@@ -489,21 +547,24 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
   defp booster_sentence(%{tiles: tiles}, paths) do
     priced = Enum.filter(tiles, &(&1.boosters && &1.boosters > 0))
 
-    {:p,
-     per_booster_text(priced) <>
-       " Rodzaje opakowań opisuje " <>
-       ArticleText.link("Ile kosztuje booster Pokémon", paths.boosters) <> "."}
+    case per_booster_text(priced) do
+      nil ->
+        nil
+
+      text ->
+        {:p,
+         text <>
+           " Rodzaje opakowań opisuje " <>
+           ArticleText.link("Ile kosztuje booster Pokémon", paths.boosters) <> "."}
+    end
   end
 
-  defp per_booster_text([]) do
-    "Dziś nie znamy zawartości żadnego opakowania najnowszego setu, więc ceny za " <>
-      "booster nie policzymy."
-  end
+  # Only a kind whose contents the catalogue knows gives a per-booster price
+  # worth comparing: a page that knows nothing but the booster's own price has
+  # no comparison to make, so nothing is printed.
+  defp per_booster_text([]), do: nil
 
-  defp per_booster_text([%{kind: :booster}]) do
-    "Znamy zawartość tylko boostera; ceny reszty opakowań policzymy, gdy poznamy liczbę " <>
-      "boosterów w środku."
-  end
+  defp per_booster_text([%{kind: :booster}]), do: nil
 
   defp per_booster_text([tile]) do
     "#{kind_label(tile.kind, tile.name)} za #{Format.price(tile.price)} to " <>

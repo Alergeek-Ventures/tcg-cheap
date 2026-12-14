@@ -233,7 +233,12 @@ defmodule TcgCheapWeb.ArticleMarkdown do
   defp block({:compare_list, list}) do
     head = fn row ->
       join(
-        [linked(row.name, row[:url]), inline(row[:key] || ""), inline(row[:line] || "")],
+        [
+          linked(row.name, row[:url]),
+          inline(row[:key] || ""),
+          inline(row[:line] || ""),
+          inline(row[:fact] || "")
+        ],
         " — "
       )
     end

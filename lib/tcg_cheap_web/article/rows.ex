@@ -302,17 +302,27 @@ defmodule TcgCheapWeb.Article.Rows do
       abroad_shops: priced |> take(abroad_limit) |> Enum.map(&abroad_row/1),
       unpriced_abroad: length(directory.abroad) - length(priced),
       singles_count: length(singles),
-      singles_names: Enum.map(singles, & &1.name)
+      singles_names: Enum.map(singles, & &1.name),
+      cheapest_booster: page.cheapest_domestic,
+      cards_in_stock: cards_in_stock(region.market)
     }
+  end
+
+  # The number the cards list prints over its first page: every card a shop of
+  # the market has in stock, counted by the list's own query.
+  defp cards_in_stock(%Market{} = market) do
+    {_rows, _more?, count} = Guide.browse(%{query: "", stock: :in}, 0, market)
+    count
   end
 
   @doc """
   The where-to-buy page's comparison of one card with the packs that hold it:
-  the dearest card of the newest expansion the dearest-cards read prices, its
-  Cardmarket trend, that expansion's single booster, and - only when the
-  expansion's own pull rates are known - the average number of boosters that
-  yield the card and what they cost. `packs` and `cost` stay nil when the
-  rates are not known, which is what the page then prints.
+  the newest expansion the dearest-cards read prices whose own pull rates are
+  recorded, the dearest of its cards whose rarity has a stated rate, that
+  card's Cardmarket trend, the expansion's single booster, and the average
+  number of boosters that yield the card with what they cost. nil when no
+  priced expansion has its own rates and a rated card, so the page renders no
+  comparison at all.
 
   The card's price is its trend and the booster's the cheapest in-stock offer
   in the market; both are without delivery, so pulling costs the offer times
@@ -325,53 +335,54 @@ defmodule TcgCheapWeb.Article.Rows do
 
     Expensive.overview().new_sets
     |> Enum.find_value(fn row ->
-      case Enum.find(
-             page.boosters,
-             &(&1.product.cardmarket_expansion_id == row.set.cardmarket_expansion_id)
-           ) do
-        nil -> nil
-        booster -> chase_row(row, booster, region)
+      with booster when not is_nil(booster) <-
+             Enum.find(
+               page.boosters,
+               &(&1.product.cardmarket_expansion_id == row.set.cardmarket_expansion_id)
+             ),
+           %{packs: packs} = top when is_integer(packs) and not is_nil(top.cost) <-
+             rated_card(row, region) do
+        chase_row(row, top, booster, region)
+      else
+        _no_booster_or_rate -> nil
       end
     end)
   end
 
   def newest_chase(%TcgCheapWeb.Region{}), do: nil
 
-  defp chase_row(row, booster, region) do
-    {packs, cost} = chase_packs(row, region)
-
+  defp chase_row(row, top, booster, region) do
     %{
       set: row.set.name,
       card: %{
-        name: row.card.name,
-        number: row.card.number,
-        rarity: row.card.rarity,
-        price: row.value,
-        path: Paths.localize(region, row.card.public_path)
+        name: top.card.name,
+        number: top.card.number,
+        rarity: top.card.rarity,
+        price: top.price,
+        path: Paths.localize(region, top.card.public_path)
       },
       booster: %{
         name: booster.product.name,
         price: booster.verdict.cheapest.price,
         path: product_path(region, booster.product)
       },
-      packs: packs,
-      cost: cost
+      packs: top.packs,
+      cost: top.cost
     }
   end
 
-  # The cards of a set are read only when its own pull rates are recorded: the
-  # read enriches every card of the set, so a set without rates would pay it
-  # for a figure it cannot print.
-  defp chase_packs(row, region) do
+  # The dearest card of the set whose rarity has a rate the set itself states,
+  # with the boosters that yield it: the cards are read only when the set's own
+  # pull rates are recorded, so a set whose odds are borrowed or unknown never
+  # becomes the example.
+  defp rated_card(row, region) do
     id = row.set.cardmarket_expansion_id
 
     if own_rates?(id) do
       case SetPage.read(id, row.set.name, DateTime.utc_now(), region.market).set do
-        %{top_cards: [%{packs: packs} = top | _]} -> {packs, top.cost}
-        _no_cards -> {nil, nil}
+        %{top_cards: tops} -> Enum.find(tops, &(&1.packs && &1.cost))
+        _no_cards -> nil
       end
-    else
-      {nil, nil}
     end
   end
 

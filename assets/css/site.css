@@ -2387,6 +2387,7 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
     max-inline-size: 100%;
     vertical-align: top;
   }
+.guide-world .article-compare-list-fact { border-block-start: 1px solid var(--rule); display: block; font-size: .875rem; line-height: 1.45; margin-block-start: .5rem; padding-block-start: .5rem; }
   .guide-world .article-compare-list-cell-label { color: var(--muted); display: block; font: 700 .6875rem/1.2 "Barlow Condensed", sans-serif; letter-spacing: .04em; text-transform: uppercase; }
   .guide-world .article-compare-list-cell-text { display: inline; }
 }
@@ -3022,3 +3023,128 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
     & .article-cards { gap: .5rem; }
   }
 }
+  /* The chips beside the lede leave a hole in the 21rem column whenever their
+     count does not fill it, and squeeze a shop's name into four lines. At a
+     desk the lede takes the column, the chips follow in one row across it -
+     the column rules above fill any count - and the opening figure comes last. */
+  @media (min-width: 64rem) {
+    & .article-intro-with-chips { grid-template-columns: minmax(0, 1fr); }
+    & .article-intro-with-chips > .expensive-lead { grid-area: 1 / 1; }
+    & .article-intro-with-chips > .article-chips { grid-area: 2 / 1; }
+    & .article-intro-with-chips > .article-intro-opening { grid-area: 3 / 1; }
+  }
+  /* A list of places with no cells of its own is a one-column table: at a desk
+     it reads as cards across the band, three to a row, instead of a name
+     column beside an empty half. */
+  @media (min-width: 48rem) {
+    & .article-compare-list:not(:has(tbody td)) {
+      border-collapse: separate;
+      display: block;
+      inline-size: max(100%, min(64rem, calc(100vw - 2rem)));
+      margin-block: 1.5rem;
+      margin-inline: calc((max(100%, min(64rem, 100vw - 2rem)) - 100%) / -2);
+    }
+    & .article-compare-list:not(:has(tbody td)) thead { display: none; }
+    & .article-compare-list:not(:has(tbody td)) tbody {
+      display: grid;
+      gap: .75rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    & .article-compare-list:not(:has(tbody td)) tr {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      display: grid;
+      gap: .375rem;
+      padding: .875rem 1rem 1rem;
+    }
+    & .article-compare-list:not(:has(tbody td)) :is(th, td) { border: 0; display: block; padding: 0; }
+    & .article-compare-list:not(:has(tbody td)) tbody th { inline-size: auto; }
+  }
+  /* At a desk the wide blocks read across the band the opening photo already
+     uses: tables, steps, deadlines, scale rows, shop rows and drawings take
+     the column the page has instead of a phone's narrow stack. */
+  @media (min-width: 64rem) {
+    & :is(
+        .article-compare-list,
+        .article-table,
+        .article-steps,
+        .article-deadlines,
+        .article-scale-rows,
+        .article-shops,
+        .article-diagram
+      ) {
+      inline-size: max(100%, min(64rem, calc(100vw - 2rem)));
+      margin-inline: calc((max(100%, min(64rem, 100vw - 2rem)) - 100%) / -2);
+      max-inline-size: none;
+    }
+    & .article-compare-list:not(:has(tbody td)) tbody {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    & .article-compare-list:not(:has(tbody td)) .article-compare-list-icon {
+      block-size: 2.75rem;
+      inline-size: 2.75rem;
+    }
+    & .article-steps-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    & .article-steps-4,
+    & .article-steps-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    & .article-deadline-list:has(> li:nth-child(4):last-child) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    & .article-scale-rows li {
+      grid-template-areas: "label track text";
+      grid-template-columns: 3rem minmax(0, 1fr) minmax(0, 20rem);
+    }
+    & .article-diagram { grid-template-columns: 22rem minmax(0, 1fr); }
+    /* A drawing that carries its own labels has no legend to sit beside: it
+       takes the band centred, at a size its words can be read at, instead of
+       leaving the legend's empty half. */
+    & .article-diagram:not(:has(.article-legend li)) {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
+    }
+    & .article-diagram:not(:has(.article-legend li)) .article-drawing {
+      inline-size: 100%;
+      max-inline-size: 40rem;
+    }
+  }
+  /* The places' rows are the page's longest list: on a phone each card gives
+     its name and purpose one line, then the wrong-choice line and today's
+     figure, in the kit's smallest readable size. */
+  @media (max-width: 47.99rem) {
+    & .article-compare-list:not(:has(tbody td)) tr { gap: .25rem; padding: .375rem .5rem .5rem; }
+    & .article-compare-list:not(:has(tbody td)) .article-compare-list-head { display: inline-flex; vertical-align: -0.2rem; }
+    & .article-compare-list:not(:has(tbody td)) .article-compare-list-icon {
+      block-size: 1.25rem;
+      inline-size: 1.25rem;
+      margin-inline-end: .375rem;
+    }
+    & .article-compare-list:not(:has(tbody td)) .article-compare-list-name {
+      font-size: .9375rem;
+      line-height: 1.25;
+    }
+    & .article-compare-list:not(:has(tbody td)) .article-compare-list-key {
+      display: inline;
+      font-size: .8125rem;
+      line-height: 1.3;
+    }
+    & .article-compare-list:not(:has(tbody td)) .article-compare-list-key::before { content: " — "; }
+    & .article-compare-list:not(:has(tbody td)) .article-compare-list-line,
+    & .article-compare-list:not(:has(tbody td)) .article-compare-list-fact {
+      font-size: .8125rem;
+      line-height: 1.25;
+    }
+    & .article-compare-list:not(:has(tbody td)) .article-compare-list-fact {
+      margin-block-start: .125rem;
+      padding-block-start: .125rem;
+    }
+  }
+  /* The league's photograph is a wide hall: on a phone it keeps the width and
+     a paragraph's height instead of pushing the page a screen further. */
+  @media (max-width: 47.99rem) {
+    & .article-photos-league img { block-size: 9rem; object-fit: cover; }
+    /* Between one screen and the next a phone's guide needs less air than a
+       desktop's: the sections' 3rem gaps become 2rem. */
+    & .expensive-article { row-gap: 1.75rem; }
+    & .article-photos-league { margin-block-start: .75rem; }
+    & .article-photos-league .article-photos-caption { margin-block-start: .5rem; }
+  }
