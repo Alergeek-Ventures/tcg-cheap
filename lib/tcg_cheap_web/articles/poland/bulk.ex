@@ -14,6 +14,12 @@ defmodule TcgCheapWeb.Articles.Poland.Bulk do
   time from `TcgCheap.Cards.Guide.browse/3`, on one basis: the Cardmarket
   trend without delivery. The bands are the region's own in
   `TcgCheap.Countries.Poland`.
+
+  The page opens on a photograph of a loose-card pile, then draws what it
+  prices: the two lowest bands as one bar, split between them, and the rate
+  times a hundred cards as one line beside a drawn stack. The bar's colours
+  only tell the two bands apart and its legend names both, so no colour has to
+  be remembered.
   """
 
   use TcgCheapWeb.Article
@@ -100,6 +106,7 @@ defmodule TcgCheapWeb.Articles.Poland.Bulk do
 
     cards
     |> Enum.filter(&(&1.card.rarity in ["Common", "Uncommon"] and &1.cardmarket_trend))
+    |> Enum.sort_by(&is_nil(&1.image))
     |> Enum.take(4)
     |> Enum.map(&example_tile(&1, region))
   end
@@ -146,6 +153,7 @@ defmodule TcgCheapWeb.Articles.Poland.Bulk do
   @impl true
   def blocks(data) do
     [
+      {:photos, stack_photo()},
       {:lead, lead(data)},
       {:chips, chips(data)},
       example_section(data),
@@ -173,25 +181,34 @@ defmodule TcgCheapWeb.Articles.Poland.Bulk do
       Format.cards_held(total) <> " z trendem Cardmarket " <> under <> "."
   end
 
-  # The four figures the page answers with, the buy-back's rates first because
-  # the page's question is what bulk pays, then the two bands' counts. The band
-  # label is the link the bars used to carry.
-  defp chips(data), do: buyback_chips() ++ band_chips(data.bands)
-
-  defp band_chips(bands) do
-    bands
-    |> Enum.reject(&(&1.count == 0))
-    |> Enum.map(fn band ->
-      %{
-        label: ArticleText.link(band.label, band.path),
-        value: Format.number(band.count),
-        caption: "z trendem Cardmarket",
-        detail: nil
-      }
-    end)
+  # The page's opening photograph: the pile the whole page is about. The
+  # caption says only what the picture shows, and the credit names the author
+  # and the licence under it.
+  defp stack_photo do
+    %{
+      hero: true,
+      items: [
+        %{
+          src: "/images/guides/pokemon-collection.webp",
+          alt: "Luźne karty Pokémon rozrzucone na stole, jedna przy drugiej, bez koszulek."
+        }
+      ],
+      caption: ["Luźne karty: commony, duplikaty i energie, które trafiają do skupu jako bulk."],
+      credit:
+        "Zdjęcie: " <>
+          ArticleText.link(
+            "Jarek Tuszyński, Wikimedia Commons",
+            "https://commons.wikimedia.org/wiki/File:Pokemon_collection.jpg"
+          ) <> ", licencja CC BY-SA 4.0."
+    }
   end
 
-  defp buyback_chips do
+  # The two figures the page answers with, now that the bands and the hundred
+  # cards are drawn below: what a bulk card pays, and how many cards the page
+  # counts. Each band's own count and link live in the bar's legend.
+  defp chips(%{total: 0}), do: []
+
+  defp chips(%{total: total, under: under}) do
     [
       %{
         label: "Card Gallery",
@@ -200,9 +217,9 @@ defmodule TcgCheapWeb.Articles.Poland.Bulk do
         detail: nil
       },
       %{
-        label: Integer.to_string(@bulk_example) <> " kart",
-        value: bulk_example_total(),
-        caption: "w skupie Card Gallery",
+        label: "Karty " <> under,
+        value: Format.number(total),
+        caption: "z trendem Cardmarket",
         detail: nil
       }
     ]
@@ -224,8 +241,34 @@ defmodule TcgCheapWeb.Articles.Poland.Bulk do
     [
       {:h2, "Co to jest bulk"},
       {:p, what_text()},
+      {:spread, spread(data)},
       {:p, count_text(data)}
     ]
+    |> Enum.reject(&is_nil/1)
+  end
+
+  # The two lowest bands as one bar, split by their counts, with the same rows
+  # as a linked legend: the numbers the answer row used to carry as chips, now
+  # drawn in proportion to each other.
+  defp spread(%{total: 0}), do: nil
+
+  defp spread(%{bands: bands, total: total}) do
+    %{
+      total: "Dwa najniższe przedziały razem: " <> Format.cards_held(total),
+      rows:
+        bands
+        |> Enum.with_index()
+        |> Enum.map(fn {band, index} ->
+          %{
+            label: ArticleText.link(band.label, band.path),
+            value: Format.number(band.count) <> " kart",
+            share: band.count,
+            tone: if(index == 0, do: :a, else: :b),
+            path: band.path
+          }
+        end),
+      note: "Pasek dzieli te karty między przedziały; liczby w legendzie są dokładne."
+    }
   end
 
   defp what_text do
@@ -267,8 +310,23 @@ defmodule TcgCheapWeb.Articles.Poland.Bulk do
          "znamy. Stawki za karty wartościowe i drugi skup opisuje " <>
          link_or_text("przewodnik po sprzedaży", path) <>
          ". Czy pojedyncza karta jest warta więcej niż stos, sprawdzisz na stronie " <>
-         "karty: trend, ceny sklepów i ocenę oferty."}
+         "karty: trend, ceny sklepów i ocenę oferty."},
+      {:tally, example_tally()}
     ]
+  end
+
+  # The rate as a sum a reader can check: a round hundred cards, drawn beside
+  # the multiplication, with the same sum in one sentence for a screen reader.
+  defp example_tally do
+    %{
+      count: Integer.to_string(@bulk_example) <> " kart",
+      rate: Format.price(@bulk_rate),
+      total: bulk_example_total(),
+      spoken:
+        Integer.to_string(@bulk_example) <>
+          " kart po " <> Format.price(@bulk_rate) <> " daje " <> bulk_example_total() <> ".",
+      caption: "Przykład na stu kartach: tyle płaci skup Card Gallery."
+    }
   end
 
   # The stack the page prices: the rate times a round number of cards.
