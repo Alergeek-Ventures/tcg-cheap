@@ -101,10 +101,10 @@ defmodule TcgCheapWeb.Articles.Portugal.ExpensiveCards do
       dearest: "Preço mais alto",
       singles: "Lojas com cartas individuais",
       singles_caption: "em stock de %{shops} lojas portuguesas",
-      graded: "Cartas classificadas",
-      graded_caption: "ofertas em caixa de plástico",
-      raw: "Cartas sem classificação",
-      raw_caption: "ofertas sem caixa",
+      graded: "Ofertas com classificação",
+      graded_caption: nil,
+      raw: "Ofertas sem classificação",
+      raw_caption: nil,
       delivery_domestic:
         "Sob a tendência está a oferta mais barata de uma loja portuguesa, sem portes.",
       delivery_mixed:
@@ -121,8 +121,8 @@ defmodule TcgCheapWeb.Articles.Portugal.ExpensiveCards do
         "Sob a tendência está a oferta mais barata em stock; a linha de uma estrangeira " <>
           "diz se o envio para Portugal está incluído.",
       graded_note:
-        "As cartas classificadas ficam fora da lista: há %{graded} ofertas em caixa e " <>
-          "%{raw} sem caixa.",
+        "As cartas classificadas ficam fora da lista: %{graded} com classificação, " <>
+          "%{raw} sem classificação.",
       read_note: "O preço e a tendência estão explicados em %{link}.",
       read_link: "Como saber quanto vale a tua carta Pokémon",
       reason_heading: "Porque é que a lista é curta",

@@ -496,7 +496,8 @@ defmodule TcgCheapWeb.Article.Layouts do
 
   The figures count what they name: `singles` labels the domestic shops with
   singles in stock out of `singles_caption`'s `%{shops}` domestic shops, while
-  `graded` and `raw` count offers, so `graded_caption` and `raw_caption` say so.
+  `graded` and `raw` count offers, so their labels say so; their captions are
+  optional and carry no counted noun.
 
   A card's tile prints its trend, then the cheapest shop offer: its shop, its
   price and, where the language passes the optional `delivery_included` and

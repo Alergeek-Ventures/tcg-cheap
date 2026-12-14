@@ -73,10 +73,10 @@ defmodule TcgCheapWeb.Articles.Sweden.ExpensiveCards do
       dearest: "Högsta trenden",
       singles: "Butiker med löskort",
       singles_caption: "i lager av de %{shops} svenska butikerna vi följer",
-      graded: "Graderade kort",
-      graded_caption: "erbjudanden i fodral",
-      raw: "Ograderade kort",
-      raw_caption: "erbjudanden utan fodral",
+      graded: "Erbjudanden i fodral",
+      graded_caption: nil,
+      raw: "Erbjudanden utan fodral",
+      raw_caption: nil,
       delivery_domestic:
         "Under trenden står det billigaste erbjudandet i lager från en svensk butik, " <>
           "utan frakt.",

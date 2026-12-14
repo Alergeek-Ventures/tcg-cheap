@@ -89,10 +89,10 @@ defmodule TcgCheapWeb.Articles.Slovenia.ExpensiveCards do
       dearest: "Najvišji trend",
       singles: "Trgovine s posameznimi kartami",
       singles_caption: "na zalogi od %{shops} spremljanih trgovin v Sloveniji",
-      graded: "Ocenjene karte",
-      graded_caption: "ponudbe v ohišju",
-      raw: "Surove karte",
-      raw_caption: "ponudbe brez ohišja",
+      graded: "Ponudbe v ohišju",
+      graded_caption: nil,
+      raw: "Ponudbe brez ohišja",
+      raw_caption: nil,
       delivery_domestic: "Pod trendom je najcenejša ponudba slovenske trgovine, brez dostave.",
       delivery_mixed:
         "Pod trendom je najcenejša ponudba na zalogi; pri slovenski trgovini brez " <>
