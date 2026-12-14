@@ -2401,9 +2401,12 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
    at the kit's optical height for a list: it never sets the row's height, the
    words beside it do. */
 .guide-world .article-compare-list-head .article-brand { flex: none; }
+/* Marks that only begin the row name share one fixed-width slot, so the place
+   printed after them starts at the same x in every row. */
+.guide-world .article-compare-list-mark { align-items: center; display: flex; flex: none; inline-size: 10.5rem; }
 /* A named company with no mark of its own sets its name where the marks stand:
-   the heading face, at a list mark's optical height, on the marks' line. */
-.guide-world .article-compare-list-mark-name { font: 700 2.375rem/0.8 "Barlow Condensed", sans-serif; }
+   the heading face, its cap height the ink height of the marks beside it. */
+.guide-world .article-compare-list-mark-name { font: 700 2.55rem/1 "Barlow Condensed", sans-serif; inset-block-start: -2px; position: relative; white-space: nowrap; }
 
 .guide-world .article-compare-list-name { font: 700 1.0625rem/1.2 "Barlow Condensed", sans-serif; }
 .guide-world .article-compare-list-name a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
@@ -2414,6 +2417,10 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
 .guide-world .article-compare-list-cell-label { display: none; }
 @media (min-width: 48rem) {
   .guide-world .article-compare-list tbody th { inline-size: 17rem; }
+  /* A marked list carries the slot and the place on one line, so its head
+     column takes the room they need instead of wrapping the place under the
+     mark. */
+  .guide-world .article-compare-list:has(.article-compare-list-mark) tbody th { inline-size: 20rem; }
 }
 @media (max-width: 47.99rem) {
   .guide-world .article-compare-list thead { display: none; }
