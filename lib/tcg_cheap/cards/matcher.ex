@@ -410,7 +410,10 @@ defmodule TcgCheap.Cards.Matcher do
         do: String.replace(title, "delta species", " "),
         else: title
 
-    title |> without_base_set_description() |> classic_collection_label()
+    title
+    |> without_base_set_description()
+    |> era_151_label()
+    |> classic_collection_label()
   end
 
   defp without_base_set_description(text) do
@@ -422,6 +425,16 @@ defmodule TcgCheap.Cards.Matcher do
       "\\1"
     )
   end
+
+  # "Scarlet & Violet 151" names the 151 set, not the Scarlet & Violet base
+  # set whose name it starts with.
+  defp era_151_label(text),
+    do:
+      Regex.replace(
+        CompiledRegex.get(fn -> ~r/\b(?:scarlet and violet|sv)\s*(?=151\b)/ end),
+        text,
+        ""
+      )
 
   # Shops name the subset "30th Celebration: Classic Collection", TCGdex
   # "30th Classic Collection"; otherwise the parent set's name would win.
@@ -860,7 +873,9 @@ defmodule TcgCheap.Cards.Matcher do
   defp named_in_title?(%{normalized: "151"}, parsed),
     do:
       Regex.match?(
-        CompiledRegex.get(fn -> ~r/\[151\]|pokemon\s+151(?!\d|\s*\/)/i end),
+        CompiledRegex.get(fn ->
+          ~r/\[151\]|pokemon\s+151(?!\d|\s*\/)|(?:scarlet\s*(?:(?:and|&)\s*)?violet|sv)\s*[:-]?\s*151(?!\d|\s*\/)/i
+        end),
         parsed.title
       )
 
