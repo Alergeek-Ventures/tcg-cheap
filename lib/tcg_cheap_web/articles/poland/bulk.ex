@@ -53,8 +53,8 @@ defmodule TcgCheapWeb.Articles.Poland.Bulk do
   def description(%{total: total, under: under}) when total > 0 do
     "Card Gallery płaci " <>
       Format.price(@bulk_rate) <>
-      " za kartę w bulku. Dziś w dwóch najniższych przedziałach cenowych jest " <>
-      Format.cards_held(total) <> " z trendem Cardmarket " <> under <> "."
+      " za kartę w bulku. Dwa najniższe przedziały cenowe, z trendem Cardmarket " <>
+      under <> ", liczą dziś " <> Format.cards_held(total) <> "."
   end
 
   def description(_no_prices) do
@@ -213,17 +213,17 @@ defmodule TcgCheapWeb.Articles.Poland.Bulk do
   end
 
   defp lead(%{total: 0}) do
-    "Card Gallery płaci " <>
+    "Skup Card Gallery płaci za bulk " <>
       Format.price(@bulk_rate) <>
-      " za kartę w bulku. Dziś w dwóch najniższych przedziałach cenowych nie ma żadnej " <>
-      "karty z trendem Cardmarket."
+      " od karty. Dziś żadna karta z trendem Cardmarket nie mieści się w dwóch " <>
+      "najniższych przedziałach cenowych."
   end
 
   defp lead(%{total: total, under: under}) do
-    "Card Gallery płaci za bulk od sztuki: " <>
+    "Skup Card Gallery płaci za bulk " <>
       Format.price(@bulk_rate) <>
-      " za kartę. Dziś w dwóch najniższych przedziałach cenowych jest " <>
-      Format.cards_held(total) <> " z trendem Cardmarket " <> under <> "."
+      " od karty. Dwa najniższe przedziały cenowe, z trendem Cardmarket " <>
+      under <> ", liczą dziś " <> Format.cards_held(total) <> "."
   end
 
   # The opening figure: the band's cards themselves, drawn from the
@@ -236,11 +236,11 @@ defmodule TcgCheapWeb.Articles.Poland.Bulk do
   end
 
   defp mosaic_caption(%{under: under, total: total, own_singles: own_singles}) do
-    "Karty, które dziś kosztują " <>
+    "Takie karty trafiają do bulku: każda kosztuje dziś " <>
       under <>
-      ": takie trafiają do bulku. Wybrane z " <>
+      ". To część z " <>
       Format.cards_of(total) <>
-      " w tych dwóch przedziałach" <>
+      " w dwóch najniższych przedziałach" <>
       if(own_singles, do: ", na stanie w polskich sklepach", else: "") <> "."
   end
 
@@ -248,10 +248,10 @@ defmodule TcgCheapWeb.Articles.Poland.Bulk do
 
   defp example_section(%{examples: examples}) do
     [
-      {:h2, "Karty z najniższego przedziału"},
+      {:h2, "Ile kosztują najtańsze karty"},
       {:p,
-       "Cena na każdym kafelku to trend Cardmarket, bez kosztu dostawy. Link prowadzi " <>
-         "na stronę karty z tym samym trendem, cenami sklepów i oceną oferty."},
+       "Na kafelkach jest trend Cardmarket bez dostawy. Kliknij kartę, a zobaczysz " <>
+         "ten sam trend, ceny sklepów i ocenę oferty."},
       {:cards, examples}
     ]
   end
@@ -280,39 +280,38 @@ defmodule TcgCheapWeb.Articles.Poland.Bulk do
         |> Enum.map(fn {band, index} ->
           %{
             label: ArticleText.link(band.label, band.path),
-            value: Format.number(band.count) <> " kart",
+            value: Format.cards(band.count),
             share: band.count,
             tone: if(index == 0, do: :a, else: :b),
             path: band.path
           }
         end),
-      note: "Pasek dzieli te karty między przedziały. Legenda podaje dokładne liczby."
+      note:
+        "Pasek pokazuje, jak te karty dzielą się między przedziały. Dokładne liczby podaje legenda."
     }
   end
 
   defp what_text do
-    "Bulk to potoczna nazwa stosu commonów, uncommonów, energii i duplikatów. Takich " <>
-      "kart nie sprzedaje się pojedynczo. W tym przewodniku liczy się rozmiar stosu, " <>
-      "nie najdroższa sztuka."
+    "Bulk to stos commonów, uncommonów, energii i duplikatów. Takich kart nie " <>
+      "sprzedaje się pojedynczo, więc liczy się wielkość stosu, a nie najdroższa karta."
   end
 
   # The one basis the page's numbers share. Without shops that sell singles the
   # list holds the catalogue, whose cards are not in stock anywhere, so the
   # numbers must not promise stock.
   defp count_text(%{own_singles: true, cards_path: path}) do
-    "Liczby pochodzą z " <>
+    "Liczymy karty z " <>
       link_or_text("listy kart", path) <>
-      ": bierzemy pod uwagę karty z trendem Cardmarket, które są dziś na stanie w polskich " <>
-      "sklepach. O przedziale decyduje trend, nie cena sklepu. Kliknij w etykietę, " <>
-      "żeby otworzyć listę kart z tego przedziału."
+      ", które mają trend Cardmarket i są dziś na stanie w polskich sklepach. Do " <>
+      "przedziału kartę przypisuje trend, nie cena sklepu. Kliknij przedział, a " <>
+      "otworzysz jego listę kart."
   end
 
   defp count_text(%{cards_path: path}) do
-    "Liczby pochodzą z " <>
+    "W Polsce żaden sklep nie sprzedaje dziś singli, więc liczymy karty z " <>
       link_or_text("listy kart", path) <>
-      ". W Polsce nie ma dziś sklepu, który sprzedaje single, więc bierzemy pod uwagę " <>
-      "karty z katalogu z trendem Cardmarket. O przedziale decyduje trend, nie cena " <>
-      "sklepu. Kliknij w etykietę, żeby otworzyć listę kart z tego przedziału."
+      ", które mają trend Cardmarket. Do przedziału kartę przypisuje trend, nie cena " <>
+      "sklepu. Kliknij przedział, a otworzysz jego listę kart."
   end
 
   # Card Gallery's own page: what a bulk card pays and what it takes. The
@@ -323,13 +322,14 @@ defmodule TcgCheapWeb.Articles.Poland.Bulk do
       {:h2, "Ile płaci skup za bulk"},
       {:p,
        "Card Gallery przyjmuje karty w stanie Near Mint. Wyjątek to karty starsze " <>
-         "i vintage z lat 1998–2010. Mogą być angielskie lub japońskie."},
+         "i vintage z lat 1998–2010. Karty mogą być angielskie albo japońskie."},
       {:p,
-       "Card Gallery publikuje własną stawkę za bulk. Nie znamy stawek innych skupów. " <>
-         "Stawki za karty wartościowe i drugi skup opisuje " <>
+       "Stawek innych skupów za bulk nie znamy. Ile za cenniejsze karty płacą Card " <>
+         "Gallery i drugi skup, opisuje " <>
          link_or_text("przewodnik po sprzedaży", path) <>
-         ". Czy pojedyncza karta jest warta więcej niż stos, sprawdzisz na stronie " <>
-         "karty: jest tam trend, ceny sklepów i ocena oferty."},
+         ". Czy pojedyncza karta jest warta więcej niż cały stos, sprawdzisz na jej " <>
+         "stronie: znajdziesz tam trend, ceny sklepów i ocenę oferty."},
+      {:p, "Tak wygląda stawka Card Gallery w praktyce:"},
       {:tally, example_tally()}
     ]
   end
