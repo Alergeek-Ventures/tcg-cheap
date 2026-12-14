@@ -102,16 +102,18 @@ defmodule TcgCheapWeb.Articles.Poland.SecondHand do
       traps_section(),
       seller_section(),
       wrong_card_section(),
-      {:sources, sources(), %{summary: "Źródła · czytane #{sources_read()}"}}
+      {:h2, "Źródła"},
+      {:sources, sources(),
+       %{summary: "Źródła (#{length(sources())}) · sprawdzone #{sources_read()}"}}
     ]
     |> List.flatten()
     |> Enum.reject(&(&1 in [nil, false]))
   end
 
   defp lead do
-    "Używana karta nie ma jednej ceny. Sprawdź trend i ceny sklepów na jej stronie, " <>
-      "poproś o pięć zdjęć, poznaj terminy platform — u osoby prywatnej nie masz praw " <>
-      "konsumenta."
+    "Używana karta nie ma jednej ceny. Sprawdź trend i ceny sklepów na stronie karty, " <>
+      "poproś sprzedawcę o pięć zdjęć i poznaj terminy platform. U osoby prywatnej nie " <>
+      "masz praw konsumenta."
   end
 
   # The opening figure: what "stan" means, which is the whole subject of a used
@@ -119,7 +121,8 @@ defmodule TcgCheapWeb.Articles.Poland.SecondHand do
   defp opening_figure do
     [
       wear_diagram(),
-      {:caption, "Róg, rysa i załamanie: te trzy ślady decydują o cenie karty z ogłoszenia."}
+      {:caption,
+       "Róg, rysa i załamanie: te trzy ślady najczęściej obniżają cenę karty z ogłoszenia."}
     ]
   end
 
@@ -153,20 +156,20 @@ defmodule TcgCheapWeb.Articles.Poland.SecondHand do
       %{
         title: "Znajdź kartę i jej trend",
         text:
-          "Wpisz kartę w wyszukiwarkę albo zeskanuj; na górze jej strony jest trend bez " <>
-            "dostawy."
+          "Wpisz kartę w wyszukiwarkę albo zeskanuj. Na górze jej strony znajdziesz trend " <>
+            "bez dostawy."
       },
       %{
-        title: "Ceny sklepów i ocena",
+        title: "Ceny sklepów",
         text:
-          "Cena sklepu z dostawą jest odniesieniem; gdy polskiego sklepu nie ma — trend bez " <>
-            "dostawy."
+          "Cena sklepu na stronie karty jest bez dostawy. Do ceny z ogłoszenia dolicz " <>
+            "wysyłkę, żeby porównać dwie takie same kwoty."
       },
       %{
         title: "Dobra cena",
         text:
-          "Dobrze: 5% poniżej odniesienia i trendu. Drogo: 10% powyżej albo więcej niż " <>
-            "najlepsza oferta sklepu."
+          "Dobrze: 5% poniżej ceny sklepu albo trendu. Drogo: 10% powyżej. Trend nie " <>
+            "uwzględnia stanu, więc dla karty gorszej niż NM odniesienie jest niższe."
       }
     ]
   end
@@ -183,9 +186,9 @@ defmodule TcgCheapWeb.Articles.Poland.SecondHand do
     spread = data.spread
 
     {:p,
-     "**Mediana #{Format.price(spread.median)}** z #{Format.cards_of(spread.count)}; 9 na 10 " <>
-       "kosztuje najwyżej #{Format.price(spread.ninetieth)}, najdroższa " <>
-       "#{Format.price(spread.max)} — #{where(data.basis)}, bez dostawy."}
+     "**Mediana #{Format.price(spread.median)}** z #{Format.cards_of(spread.count)}. Dziewięć " <>
+       "na dziesięć kosztuje najwyżej #{Format.price(spread.ninetieth)}, najdroższa " <>
+       "#{Format.price(spread.max)} — #{where(data)}, bez dostawy."}
   end
 
   # 2. The seven grades, and the four sentences that decide most disputes.
@@ -193,10 +196,11 @@ defmodule TcgCheapWeb.Articles.Poland.SecondHand do
     [
       {:h2, "Skala stanu, którą posługują się sprzedawcy"},
       {:p,
-       "**Siedem skrótów Cardmarket: między NM i EX leży często większość ceny.** W " <>
-         "ogłoszeniach bywają używane luźno."},
+       "**Siedem skrótów Cardmarket.** Gdy stan się " <>
+         "nie zgadza, Cardmarket proponuje zwrot 10% wartości produktu za każdy stopień " <>
+         "różnicy w ocenie stanu — to propozycja, nie reguła."},
       {:scale_rows, scale_rows()},
-      {:p, "**Cztery zdania, które rozstrzygają większość sporów.**"},
+      {:p, "**Cztery reguły Cardmarket warte zapamiętania.**"},
       {:list, deciding_sentences()},
       {:p, scale_note(data)}
     ]
@@ -232,23 +236,25 @@ defmodule TcgCheapWeb.Articles.Poland.SecondHand do
       "Wiek karty nic nie zmienia: dwudziestoletnia ma te same kryteria.",
       "Rysy na powierzchni to najwyżej GD.",
       "Zmętnienie powierzchni (clouding) wyklucza NM.",
-      "Białe brzegi to PO, a poprawiane pisakiem też — Cardmarket nazywa to oszustwem."
+      "Brzegi wybielone na całej długości to PO, a poprawiane pisakiem też — Cardmarket " <>
+        "nazywa to oszustwem."
     ]
   end
 
   # The scale's caveat, the offer note and the grading scale, in one paragraph.
   defp scale_note(%{grading_path: path}) when is_binary(path) do
-    "**To skala jednego serwisu, nie przepis:** wiąże cię ogłoszenie, a sprzedawca, który " <>
-      "zataił wadę, odpowiada. **Notka przy ofercie** mówi, jaki wariant i stan podał sklep. " <>
-      "**Karty w gradingu** mają osobną skalę; " <>
-      "oznaczenie typu PSA 9 prowadzi do " <>
+    "**To skala jednego serwisu, nie przepis:** liczy się to, co obiecało ogłoszenie, a " <>
+      "sprzedawca, który świadomie zataił wadę, odpowiada. **Na stronie karty przy ofercie " <>
+      "sklepu** widać wariant i stan, jeśli sklep je podał. **Karty w gradowaniu** mają " <>
+      "osobną skalę; oznaczenie typu PSA 9 prowadzi do " <>
       ArticleText.link("przewodnika po gradowaniu", path) <> "."
   end
 
   defp scale_note(_data) do
-    "**To skala jednego serwisu, nie przepis.** Wiąże cię ogłoszenie; sprzedawca, który " <>
-      "zataił wadę, odpowiada. **Notka przy ofercie** mówi, jaki wariant i stan podał sklep. " <>
-      "**Karty w gradingu** mają osobną skalę."
+    "**To skala jednego serwisu, nie przepis.** Liczy się to, co obiecało ogłoszenie, a " <>
+      "sprzedawca, który świadomie zataił wadę, odpowiada. **Na stronie karty przy ofercie " <>
+      "sklepu** widać wariant i stan, jeśli sklep je podał. **Karty w gradowaniu** mają " <>
+      "osobną skalę."
   end
 
   # 3. The five photographs, and what to do when they do not come.
@@ -279,7 +285,9 @@ defmodule TcgCheapWeb.Articles.Poland.SecondHand do
     [
       %{
         title: "Poproś wprost",
-        text: "Napisz, że chcesz zobaczyć tył i rogi; droższą niż booster box pokażą na wideo."
+        text:
+          "Napisz, że chcesz zobaczyć tył i rogi. Przy karcie droższej niż booster box " <>
+            "poproś o krótkie wideo."
       },
       %{
         title: "Porównaj wydruk",
@@ -293,7 +301,7 @@ defmodule TcgCheapWeb.Articles.Poland.SecondHand do
     [
       {:h2, "Gdzie kupujesz i co ci to daje"},
       {:p,
-       "**To, gdzie kupujesz, decyduje, co zrobisz, gdy karta przyjdzie zła:** poza " <>
+       "**Od tego, gdzie kupujesz, zależy, co zrobisz, gdy karta przyjdzie zła.** Poza " <>
          "platformą zostają czat i Kodeks cywilny."},
       buy_lanes(),
       {:compare_list,
@@ -314,23 +322,36 @@ defmodule TcgCheapWeb.Articles.Poland.SecondHand do
         cells: [
           "Trustee Service: osobna opłata",
           "najpierw sprzedawca, potem support",
-          "bez Trustee pieniądze nie czekają"
+          "płatności nie opisujemy: brak źródła"
         ]
       },
       %{
         icon: :marketplace,
         name: "Vinted",
-        cells: ["zwykle 5% + 2,90 zł", "2 dni od doręczenia", "bez „Kup teraz” brak ochrony"]
+        cells: [
+          "zwykle 5% + 2,90 zł",
+          "2 dni od powiadomienia Vinted o doręczeniu",
+          "bez „Kup teraz” brak ochrony"
+        ]
       },
       %{
         icon: :shop,
         name: "OLX",
-        cells: ["w opłacie serwisowej", "48 godzin od odbioru", "poza Przesyłką brak Pakietu"]
+        cells: ["w opłacie serwisowej", "48 h od odbioru", "poza Przesyłką brak Pakietu"]
       },
       %{
-        icon: :shop,
-        name: "Allegro i Allegro Lokalnie",
-        cells: ["bez opłaty dla kupującego", "1 godzina–2 lata", "poza Allegro i gotówka"]
+        icon: :marketplace,
+        name: "Allegro",
+        cells: ["bez opłaty dla kupującego", "1 h–2 lata od zakupu", "poza Allegro i gotówka"]
+      },
+      %{
+        icon: :local,
+        name: "Allegro Lokalnie",
+        cells: [
+          "bez opłaty dla kupującego",
+          "14 dni–2 lata, przy Kup teraz lub licytacji",
+          "poza Allegro i gotówka"
+        ]
       },
       %{
         icon: :forum,
@@ -356,12 +377,14 @@ defmodule TcgCheapWeb.Articles.Poland.SecondHand do
 
   # What the rows cannot hold: the two links and the shop's own rights.
   defp channels_note(data) do
-    "**Vinted** przyjmuje zwrot, gdy przedmiot różni się od opisu; wysyłkę zwrotną płacisz " <>
-      "ty. **Grupa** wymaga sprawdzenia historii sprzedawcy i płatności po obejrzeniu karty. " <>
-      "**Sklep** daje paragon i rękojmię; ceny w " <>
+    "**Vinted** przyjmuje zwrot, gdy przedmiot znacznie różni się od opisu; wysyłkę zwrotną " <>
+      "płacisz ty. **Grupa** każe sprawdzić historię sprzedawcy i płacić po obejrzeniu karty. " <>
+      "**Sklep** odpowiada przez 2 lata za niezgodność towaru z umową, a **Cardmarket** daje " <>
+      "14 dni na zwrot bez powodu tylko wtedy, gdy sprzedaje firma. Ceny w " <>
       link(data.where_to_buy_path, "przewodniku po sklepach") <>
-      ", ochrona na Cardmarkecie w " <>
-      link(data.cardmarket_path, "przewodniku po Cardmarkecie") <> "."
+      ", ochronę na Cardmarkecie w " <>
+      link(data.cardmarket_path, "przewodniku po Cardmarkecie") <>
+      "."
   end
 
   defp singles_block(%{singles_shops: []}) do
@@ -372,10 +395,7 @@ defmodule TcgCheapWeb.Articles.Poland.SecondHand do
   end
 
   defp singles_block(data) do
-    [
-      {:p, "**Pojedyncze karty w sklepach.** Cena na stronie karty jest bez dostawy."},
-      {:shops, data.singles_shops, %{more: @shops_more}}
-    ]
+    [{:shops, data.singles_shops, %{more: @shops_more}}]
   end
 
   # 5. The traps: three of them Cardmarket's own, the rest our practice.
@@ -383,26 +403,26 @@ defmodule TcgCheapWeb.Articles.Poland.SecondHand do
     [
       {:h2, "Pułapki, które widać w ogłoszeniu"},
       {:p,
-       "**Siedem rzeczy do sprawdzenia przed przelewem.** Fałszywki, poprawiane brzegi " <>
-         "i zgrzane paczki opisuje Cardmarket; reszta to wskazówki tego przewodnika."},
+       "**Sześć rzeczy do sprawdzenia przed przelewem.** Fałszywki, poprawiane brzegi " <>
+         "i zgrzane boostery opisuje Cardmarket, resztę ten przewodnik."},
       {:list, traps()}
     ]
   end
 
   defp traps do
     [
-      "**Zdjęcie katalogowe.** Skan albo render? Karty nie widziałeś — poproś o zdjęcie.",
-      "**„NM” bez zdjęcia tyłu.** Traktuj jak EX: bez tyłu nie sprawdzisz białych kropek " <>
-        "ani brzegów.",
+      "**Zdjęcie katalogowe i sam przód.** Skanu nie sprawdzisz. Bez tyłu traktuj kartę " <>
+        "jak EX: nie zobaczysz białych kropek ani brzegów.",
       "**Karta czyszczona albo prasowana.** Patrz pod światło: falowany karton, jaśniejsze " <>
         "miejsce.",
-      "**Zestawy i „mystery bundle”.** Policz kartę za kartę; energie i trenerzy niewiele " <>
-        "ważyły.",
-      "**Cena dużo niższa niż mediana.** To prawie zawsze inna karta, język albo stan.",
+      "**Zestawy i „mystery bundle”.** Policz kartę za kartę; energie i trenerzy zwykle " <>
+        "są warte grosze.",
+      "**Cena dużo niższa niż trend tej karty.** Najczęściej to inna wersja, język albo " <>
+        "stan.",
       "**Fałszywki.** Akcent w „Pokémon”, symbol energii, ramka i krój pisma jak na stronie " <>
         "karty; „2nd edition” nie istnieje.",
-      "**Resealed.** Ślady po zgrzewie, bąble przy szwie, inny rok w copyright, brak znaku " <>
-        "wodnego."
+      "**Ponownie zgrzane boostery (resealed).** Ślady po zgrzewie, rozciągnięta folia, " <>
+        "ślad przypalenia, inny rok w copyright, brak znaku wodnego."
     ]
   end
 
@@ -410,16 +430,20 @@ defmodule TcgCheapWeb.Articles.Poland.SecondHand do
   defp seller_section do
     [
       {:h2, "Osoba prywatna czy sklep"},
-      {:p,
-       "**Cztery pytania z odpowiedzią „tak” albo „nie”; wszystko zależy od tego, kto " <>
-         "sprzedaje.**"},
       {:table, ["Pytanie", "Osoba prywatna", "Sklep"], seller_rows(), :prose},
       {:p,
-       "U osoby prywatnej nie jesteś konsumentem. **Rękojmia** to odpowiedzialność za wadę " <>
-         "karty: obniżenie ceny albo zwrot, chyba że sprzedawca wymieni kartę lub wadę " <>
-         "usunie. **Między osobami prywatnymi można ją wyłączyć** (art. 558 § 1 Kodeksu " <>
-         "cywilnego)."},
-      {:list, seller_bullets()}
+       "**Jak poznać, kto sprzedaje.** Na Vinted sprzedawca firmowy ma znaczek „Pro” przy " <>
+         "nazwie i ofercie. W ofercie na Allegro zobaczysz nazwę i adres firmy, NIP i numer " <>
+         "KRS. Na Cardmarkecie sprzedawca jest oznaczony jako Private, Professional albo " <>
+         "Power, a filtr po lewej zawęża oferty do wybranego typu."},
+      {:p,
+       "U osoby prywatnej nie jesteś konsumentem. **Rękojmia** to odpowiedzialność " <>
+         "sprzedawcy za wadę karty: obniżenie ceny albo zwrot, chyba że wymieni kartę lub " <>
+         "wadę usunie. **Między osobami prywatnymi można ją wyłączyć** (art. 558 § 1 " <>
+         "Kodeksu cywilnego), chyba że sprzedawca świadomie zataił wadę. Wadliwą kartę " <>
+         "odsyłasz mu na jego koszt. W sklepie jesteś konsumentem: **sklep odpowiada przez " <>
+         "2 lata za niezgodność towaru z umową**, a reklamację złożysz w dowolnej formie " <>
+         "i bez paragonu."}
     ]
   end
 
@@ -430,30 +454,18 @@ defmodule TcgCheapWeb.Articles.Poland.SecondHand do
       [
         "Zwrot bez powodu",
         "**Nie** — to nie zakup konsumencki",
-        "**Tak** — 14 dni przy zakupie na odległość"
+        "**Tak** — 14 dni na odstąpienie od otrzymania"
       ],
       [
-        "Koszt odesłania",
+        "Kto płaci za odesłanie",
         "**Nie dotyczy** — zwrotu nie ma",
-        "**Tak** — chyba że sklep zgodził się zapłacić"
+        "**Ty** — chyba że sklep zgodzi się zapłacić"
       ],
       [
-        "Rękojmia za wadę",
-        "**Tak** — 2 lata od wydania",
-        "**Tak** — 2 lata od wydania"
-      ],
-      [
-        "Wyłączenie w ogłoszeniu",
-        "**Tak** — art. 558 § 1",
-        "**Nie** — poza wyjątkami z ustawy"
+        "Odpowiedzialność za wadę",
+        "**Tak** — rękojmia, 2 lata od wydania",
+        "**Tak** — 2 lata za niezgodność z umową"
       ]
-    ]
-  end
-
-  defp seller_bullets do
-    [
-      "Wyłączenie rękojmi nie działa, jeśli sprzedawca zataił wadę.",
-      "Wadliwą kartę dostarczasz sprzedawcy na jego koszt, a reklamacja nie wymaga paragonu."
     ]
   end
 
@@ -462,29 +474,18 @@ defmodule TcgCheapWeb.Articles.Poland.SecondHand do
     [
       {:h2, "Karta przyszła inna"},
       {:p,
-       "**Zdjęcia paczki przed otwarciem i karty w tym samym świetle; problem zgłoś " <>
-         "w oknie platformy, o stan spieraj się potem.**"},
-      {:deadlines, %{title: "Terminy na zgłoszenie złej karty", paths: claim_deadlines()}},
-      {:p, "Pomarańczowy — termin platformy; zielony — prawo, które masz niezależnie."},
+       "**Zrób zdjęcia paczki przed otwarciem i karty w tym samym świetle.** Problem zgłoś " <>
+         "w oknie platformy, a o stan spieraj się potem. **Vinted.** Zgłoś problem w ciągu " <>
+         "2 dni od powiadomienia Vinted o doręczeniu. " <>
+         "**OLX.** Zgłaszasz w 48 h od odbioru w Pakiecie Ochronnym; sprzedający ma 120 h " <>
+         "na wyjaśnienia, a OLX rozstrzyga w 30 dni. Zwrot idzie na koszt sprzedającego."},
       {:p,
-       "**Allegro.** 7 dni na problem z przesyłką, 14 dni na pozostałe zgłoszenia; na " <>
-         "Allegro Lokalnie wniosek od 14 dni do 2 lat. **Pakiet Ochronny OLX nie zastępuje " <>
-         "ochrony prawnej**: jego decyzja nie przesądza o rękojmi ani o zgodności towaru " <>
-         "z umową."}
+       "**Allegro.** Sprzedający ma 7 dni na problem z przesyłką i 14 dni na pozostałe " <>
+         "zgłoszenia. Potem wnioskujesz o rekompensatę. Na Allegro Lokalnie wniosek " <>
+         "składasz od 14 dni do 2 lat, tylko przy Kup teraz lub licytacji. **Pakiet Ochronny " <>
+         "OLX nie zastępuje ochrony prawnej**: jego decyzja nie przesądza o rękojmi ani o " <>
+         "zgodności towaru z umową."}
     ]
-  end
-
-  defp claim_deadlines do
-    [
-      deadline("Vinted", "2 dni", "od doręczenia: „Mam problem”", :act),
-      deadline("OLX", "48 h", "od odbioru w Pakiecie Ochronnym", :act),
-      deadline("Allegro", "1 h–2 lata", "od zakupu na zgłoszenie", :act),
-      deadline("Rękojmia", "2 lata", "od wydania, gdy wada się ujawni", :back)
-    ]
-  end
-
-  defp deadline(label, when_text, text, state) do
-    %{label: label, steps: [%{when: when_text, text: text, state: state}]}
   end
 
   # The day every source below was read, so the list names its own date rather
@@ -514,14 +515,19 @@ defmodule TcgCheapWeb.Articles.Poland.SecondHand do
        "https://allegro.pl/pomoc/dla-kupujacych/problemy-transakcyjne/jak-zglosic-problem-z-zakupem-i-wyjasnic-go-ze-sprzedajacym-1nGAz9lDgT5"},
       {"Allegro Lokalnie: bezpieczne zakupy",
        "https://allegro.pl/pomoc/dla-kupujacych/zasady-i-bezpieczenstwo-na-allegro-lokalnie/bezpieczne-zakupy-i-sprzedaz-na-allegro-lokalnie-6Ma2lmb0BTZ"},
+      {"Vinted: przewodnik dla sprzedawców Pro", "https://www.vinted.com/pro-guide"},
+      {"Allegro: jak aktywować konto firmowe",
+       "https://help.allegro.com/pl/sell/a/jak-aktywowac-konto-firmowe-LR8WwM867S9"},
+      {"Cardmarket: przewodnik dla nowych użytkowników",
+       "https://help.cardmarket.com/new-user-guide"},
       {"UOKiK: czy jestem konsumentem",
        "https://prawakonsumenta.uokik.gov.pl/pytania-i-odpowiedzi/zagadnienia-ogolne"},
       {"UOKiK: niezgodność towaru z umową",
        "https://prawakonsumenta.uokik.gov.pl/reklamacja/niezgodnosc/"},
       {"Kodeks cywilny, tekst jednolity",
        "https://api.sejm.gov.pl/eli/acts/DU/2026/795/text.pdf"},
-      {"Ustawa o prawach konsumenta, tekst jednolity",
-       "https://api.sejm.gov.pl/eli/acts/DU/2020/287/text.pdf"}
+      {"Ustawa o prawach konsumenta, Dz.U. 2026 poz. 1244",
+       "https://isap.sejm.gov.pl/isap.nsf/download.xsp/WDU20260001244/T/D20261244L.pdf"}
     ]
   end
 
@@ -536,7 +542,10 @@ defmodule TcgCheapWeb.Articles.Poland.SecondHand do
 
   # The chips' prices are the market's own shops' when it has them, otherwise
   # the shops abroad that sell there.
-  defp where(:shops), do: "ceny polskich sklepów"
+  defp where(%{basis: :shops, singles_shops: [_one]}),
+    do: "ceny jedynego polskiego sklepu z singlami"
+
+  defp where(%{basis: :shops}), do: "ceny polskich sklepów z singlami"
   defp where(_abroad), do: "ceny sklepów z zagranicy"
 
   # A tile's price basis: a Polish shop's price is without delivery, an abroad
