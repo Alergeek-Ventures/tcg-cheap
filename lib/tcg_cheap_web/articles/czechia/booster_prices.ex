@@ -193,7 +193,8 @@ defmodule TcgCheapWeb.Articles.Czechia.BoosterPrices do
       kind_etb: "Boostery a potřeby ke hře; co přesně, říká stránka produktu.",
       basis_domestic: "bez dopravy",
       basis_abroad: "s dopravou do Česka",
-      in_stock: "%{count} skladem"
+      in_stock: "%{count} skladem v Česku",
+      in_stock_abroad: "%{count} skladem"
     }
   end
 

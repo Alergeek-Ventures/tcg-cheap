@@ -139,7 +139,8 @@ defmodule TcgCheapWeb.Articles.UnitedKingdom.BoosterPrices do
       kind_etb: "Boosters and game bits; the product page says exactly what.",
       basis_domestic: "without delivery",
       basis_abroad: "with delivery to the UK",
-      in_stock: "%{count} in stock"
+      in_stock: "UK shops with it in stock: %{n}",
+      in_stock_abroad: "%{count} in stock"
     }
   end
 

@@ -77,7 +77,7 @@ defmodule TcgCheapWeb.Articles.Croatia.BuyingAbroad do
       shops_caption: "s objavljenom cijenom dostave",
       free_label: "Besplatna dostava od",
       free_caption: "najniži prag među trgovinama s cijenom dostave",
-      stock_label: "Ponude",
+      stock_label: "Ponude na stanju",
       stock_caption: "u trgovinama s cijenom dostave",
       customs_heading: "Carina i PDV",
       customs: [
