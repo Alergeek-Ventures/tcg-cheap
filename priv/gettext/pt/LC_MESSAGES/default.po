@@ -2432,7 +2432,7 @@ msgstr "Posição"
 
 #: lib/tcg_cheap_web/card_records.ex:143
 #, elixir-autogen, elixir-format
-msgid "Najbardziej rozpoznawalna karta Pokémon: Charizard z pierwszego angielskiego wydania z 1999 roku. Ocenę PSA 10 ma 123 egzemplarzy i ich ceny rosną z miesiąca na miesiąc: w grudniu 2025 jeden poszedł za 550 000 dolarów, w lutym 2026 ten wyciągnięty na żywo przez Logana Paula – za 954 800, a w październiku kolejny przekroczył milion."
+msgid "Najbardziej rozpoznawalna karta Pokémon: Charizard z pierwszego angielskiego wydania z 1999 roku. Ocenę PSA 10 mają 123 egzemplarze i ich ceny rosną z miesiąca na miesiąc: w grudniu 2025 jeden poszedł za 550 000 dolarów, w lutym 2026 ten wyciągnięty na żywo przez Logana Paula – za 954 800, a w październiku kolejny przekroczył milion."
 msgstr "A carta Pokémon mais reconhecível: o Charizard da primeira edição inglesa de 1999. Existem 123 exemplares com nota PSA 10 e os preços sobem de mês para mês: em dezembro de 2025 um foi vendido por 550 000 dólares, em fevereiro de 2026 o que Logan Paul tirou em direto, por 954 800, e em outubro outro ultrapassou o milhão."
 
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:616
