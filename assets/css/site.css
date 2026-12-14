@@ -1338,6 +1338,12 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
 @media (max-width: 40rem) { .guide-world .expensive-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .guide-world .expensive-stock { color: var(--ink); font-size: .8125rem; }
 .guide-world .expensive-stock-none { color: var(--muted); }
+/* The kit's small-text floor: inside a guide nothing renders below .875rem, so
+   the shared catalogue tile and masthead labels are lifted on guide pages only. */
+.guide-world .article-sources,
+.guide-world .expensive-kicker,
+.guide-world .expensive-stock,
+.guide-world .expensive-tile-meta { font-size: .875rem; }
 
 /* Our shops' most expensive cards: the card and its market price, then the verdict and the shop's price. */
 /* The verdict and the price are columns of the whole list, so they line up
