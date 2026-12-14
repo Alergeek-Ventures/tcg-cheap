@@ -501,7 +501,6 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
           icon: :auction,
           name: "Allegro Lokalnie",
           logo: "/images/brands/allegro-lokalnie.png",
-          logo_name: "Allegro Lokalnie",
           key: "płacisz od sprzedaży, nie od ogłoszenia",
           cells: ["7,9%", "terminu nie znamy", "wniosek kupującego: 14 dni–2 lata"]
         }

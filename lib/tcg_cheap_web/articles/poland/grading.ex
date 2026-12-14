@@ -321,7 +321,6 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
         %{
           name: "PCA · Paryż",
           logo: "/images/brands/pca.png",
-          logo_name: "PCA",
           key: "od 10 kart po 10,90 €",
           line: "Wysyłasz sam, z formularzem wysyłkowym w paczce.",
           cells: ["12,90 €", "249 €", "6 miesięcy"]
@@ -329,23 +328,20 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
         %{
           name: "CGC · Monachium",
           logo: "/images/brands/cgc.svg",
-          logo_name: "CGC",
           key: "cena z VAT, od 25 kart po 20,23 €",
           line: "Wysyłasz sam po uzgodnieniu z biurem albo przez dealera.",
           cells: ["22,61 €", "1 000 €", "50 dni roboczych"]
         },
         %{
           name: "AOG · Schwaig",
-          logo: "/images/brands/aog.jpg",
-          logo_name: "AOG",
-          logo_tall: true,
+          icon: :firm,
           key: "Value Guard ubezpiecza kartę do 100 €",
           line: "Wysyłasz sam. Sklep i formularz są po niemiecku.",
           cells: ["23,90 €", "100 €", "ok. 35 dni roboczych"]
         },
         %{
           name: "PSA · Frankfurt",
-          icon: :firm,
+          logo: "/images/brands/psa.png",
           key: "cennik jest tylko w dolarach",
           line: "Biuro działa od września 2026 i przyjmuje karty z całej Unii.",
           cells: ["39,99 $", "500 $", "75–85 dni roboczych"]

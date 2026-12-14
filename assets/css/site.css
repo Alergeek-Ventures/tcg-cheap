@@ -869,8 +869,23 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
 .guide-world .table-notes .pull-rates-estimate { margin: 0; }
 .guide-world .table-sources { margin: 0 0 0 auto; text-align: end; }
 @media (max-width: 42rem) { .guide-world .table-sources { margin-inline-start: 0; text-align: start; } }
+/* ── The guides' brand marks ──────────────────────────────────────────
+   One presentation for every mark in the six Polish guides: the file itself
+   on whatever it lands on, with no plate, border or tint of ours. A mark is
+   sized by its optical height rather than by the corner of its file, so each
+   brand carries its own multiplier from the component's table and the heavy
+   all-caps marks do not outweigh the lowercase ones beside them. Three
+   heights serve every place a mark appears: a list or scenario row, a section
+   head, and the money path's figure. A wide wordmark is capped by its column
+   and shrinks with it rather than overflowing a phone. */
+.guide-world .article-brand { --brand-base: 1.875rem; block-size: calc(var(--brand-base) * var(--brand-optical, 1)); display: block; inline-size: auto; max-inline-size: 100%; object-fit: contain; object-position: left center; }
+.guide-world .article-brand-head { --brand-base: 2.75rem; margin-block-end: .4rem; }
+.guide-world .article-brand-hero { --brand-base: 4rem; }
+/* The money path's figure names the company whose path it draws, above the
+   three panels: the mark at the kit's largest height, on the page itself. */
+.guide-world .article-flow-brand-band { margin-block-end: .875rem; }
+
 /* An article's sources: a plain list of links under its last section. */
-.guide-world .article-section-logo { background: var(--paper); block-size: 1.5rem; display: block; inline-size: auto; margin-block-end: .4rem; max-inline-size: 8rem; object-fit: contain; }
 .guide-world .article-sources { color: var(--muted); font-size: .8125rem; line-height: 1.5; margin: 0; padding-inline-start: 1rem; }
 .guide-world .article-sources li { margin-block-start: .25rem; }
 .guide-world .article-sources a { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
@@ -2374,21 +2389,19 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
 .guide-world .article-compare-list :is(th, td) { border-block-end: 1px solid var(--rule); padding: .625rem .75rem; text-align: start; vertical-align: top; }
 .guide-world .article-compare-list thead th { border-block-end: 2px solid var(--ink); color: var(--muted); font: 700 .8125rem/1.2 "Barlow Condensed", sans-serif; letter-spacing: .06em; text-transform: uppercase; }
 .guide-world .article-compare-list tbody th { color: var(--ink); font-weight: 400; }
+/* The mark and the name share a line, centred on each other. A wide wordmark
+   beside a long name leaves the name less room than one word needs, so in a
+   row that carries a mark the pair wraps: the name takes the whole line under
+   its mark rather than breaking into a column of single words. A row without a
+   mark keeps its one-line head. */
 .guide-world .article-compare-list-head { align-items: center; display: flex; gap: .625rem; }
+.guide-world .article-compare-list-head:has(.article-brand) { flex-wrap: wrap; }
 .guide-world .article-compare-list-icon { block-size: 2.5rem; color: var(--ink); flex: none; inline-size: 2.5rem; }
-/* A named company's own mark, unmodified, on the page's light plate and at one
-   optical height down the list: the mark never sets the row's height, the
-   name beside it does. */
-.guide-world .article-compare-list-logo { background: var(--paper); block-size: 1.5rem; flex: none; inline-size: auto; max-inline-size: 7.5rem; object-fit: contain; }
-/* A mark drawn inside a square badge carries its wordmark in the middle, so at
-   the list's optical height the letters would be half the size of a plain
-   wordmark's; the badge takes the height that brings its letters back to the
-   same size as the rest. */
-.guide-world .article-compare-list-logo-tall { block-size: 2.5rem; }
-@media (min-width: 48rem) {
-  .guide-world .article-compare-list-logo { block-size: 1.75rem; }
-  .guide-world .article-compare-list-logo-tall { block-size: 2.75rem; }
-}
+/* A named company's own mark at the row's head, on the row's own surface and
+   at the kit's optical height for a list: it never sets the row's height, the
+   words beside it do. */
+.guide-world .article-compare-list-head .article-brand { flex: none; }
+
 .guide-world .article-compare-list-name { font: 700 1.0625rem/1.2 "Barlow Condensed", sans-serif; }
 .guide-world .article-compare-list-name a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
 .guide-world .article-compare-list-key { display: block; font-size: .9375rem; font-weight: 700; line-height: 1.35; margin-block-start: .2rem; }
@@ -2881,11 +2894,9 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
 
 .guide-world .article-flow-head-drawing { block-size: 3.75rem; display: block; inline-size: auto; margin-block-end: .375rem; }
 /* A named company's mark where a drawing of an invented object used to stand:
-   the mark on the page's light plate, framed in the state's own ink, with the
-   state's marker beside it so the plate keeps the panel's meaning. */
-.guide-world .article-flow-brand { align-items: center; background: var(--paper); border: 2px solid var(--state); border-radius: 4px; display: flex; gap: .45rem; inline-size: fit-content; margin-block-end: .375rem; padding: .4rem .55rem; }
-.guide-world .article-flow-brand img { block-size: 1.75rem; inline-size: auto; max-inline-size: 12rem; object-fit: contain; }
-.guide-world .article-flow-brand-mark { block-size: .75rem; fill: var(--state); flex: none; inline-size: .75rem; }
+   the kit's largest optical height, straight on the panel's surface, with no
+   plate of ours around it and the panel's state colour still doing the
+   framing. */
 .guide-world .article-flow-head-drawing .fh-ink { fill: var(--ink); }
 .guide-world .article-flow-head-drawing .fh-paper { fill: var(--paper); }
 .guide-world .article-flow-head-drawing .fh-line { stroke: var(--ink); stroke-linejoin: round; stroke-width: 1.6; }
