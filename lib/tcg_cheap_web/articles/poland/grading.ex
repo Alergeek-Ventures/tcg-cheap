@@ -145,8 +145,7 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
 
   defp lead do
     "Gradowanie opłaca się tylko wtedy, gdy slab sprzedasz drożej od surowej karty " <>
-      "o więcej, niż zapłacisz firmie i za dwie wysyłki. Te koszty ponosisz z góry, " <>
-      "zanim cokolwiek sprzedasz."
+      "o więcej, niż zapłacisz firmie i za dwie wysyłki. Te koszty ponosisz z góry."
   end
 
   # The figures the lead does not already carry: the scale it names stays out.
@@ -231,10 +230,8 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
       {:diagram, grade_scale()},
       {:p, "PCA dodaje własne oceny: 10+ Collector i 9.5 New."},
       {:p,
-       "Ocenę najczęściej obniżają rogi. Przy 8 PSA dopuszcza tylko minimalne " <>
-         "postrzępienie jednego lub dwóch rogów, przy 7 lekkie postrzępienie kilku. Gdy " <>
-         "róg jest wytarty na biało, licz się z 7 albo mniej i policz koszt, zanim " <>
-         "wyślesz kartę."}
+       "Przy 8 PSA dopuszcza tylko minimalne postrzępienie jednego lub dwóch rogów. " <>
+         "Róg wytarty na biało to już 7 albo mniej, więc policz koszt, zanim wyślesz kartę."}
     ] ++ slab_gallery(data.slabs) ++ [slab_check_note()]
   end
 
