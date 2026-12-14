@@ -30,9 +30,8 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
   # not prices that move with today's market; the tiles carry their own date.
   @facts_checked_on ~D[2026-12-14]
 
-  @description "Vinted bez prowizji od sprzedającego, Cardmarket 5% od karty, " <>
-                 "skup 50–70% wartości i 60–80% najniższej oferty Cardmarket, " <>
-                 "OLX 8% w Kolekcjach."
+  @description "Vinted nie bierze nic od sprzedającego, Cardmarket 5%, OLX 8% w Kolekcjach. Skup " <>
+                 "płaci 50–70% wartości (Card Gallery) lub 60–80% najniższej oferty (Świat Kart)."
 
   @impl true
   def topic, do: :where_to_sell
@@ -150,7 +149,6 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
       places_section() ++
       choice_section(data) ++
       vinted_section() ++
-      paying_section() ++
       packing_section() ++
       bundle_section() ++
       dispute_section() ++
@@ -160,17 +158,15 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
       buy_list_section(data) ++
       tax_section() ++
       [
-        {:note, facts_note(data.facts_checked_on)},
         {:h2, "Źródła"},
         {:sources, sources(), %{summary: sources_summary(data.facts_checked_on)}}
       ]
   end
 
   defp lead do
-    "Ile dostaniesz, zależy od miejsca: od opłaty, terminu wypłaty i tego, kto " <>
-      "rozstrzyga spór. Vinted nie zabiera sprzedającemu nic, Cardmarket bierze 5% " <>
-      "wartości karty, a skup płaci 50–70% wartości w Card Gallery i 60–80% " <>
-      "najniższej oferty w Świecie Kart."
+    "Ile ci zostanie, zależy od miejsca: od opłaty, terminu wypłaty i od tego, kto " <>
+      "rozstrzyga spór. Na Vinted sprzedający nie płaci nic, na Cardmarkecie 5% " <>
+      "wartości karty."
   end
 
   # The opening figure: three cards a seller typically holds, at the trend the
@@ -179,8 +175,8 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
   defp opening(%{cards: []}) do
     [
       {:p,
-       "Dziś w wycenie brakuje kart z ceną, więc nie pokazujemy przykładów. Zajrzyj " <>
-         "na stronę karty, którą chcesz sprzedać."}
+       "Dziś nie mamy przykładowych kart z ceną. Cenę swojej karty sprawdzisz na " <>
+         "jej stronie."}
     ]
   end
 
@@ -193,13 +189,13 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
   end
 
   defp pair_caption do
-    "Co zwykle masz w pudełku: karta tania i droższa. Cena to trend Cardmarket " <>
-      "bez dostawy. Pod spodem stoi najniższa oferta sklepu."
+    "Dwie karty, jakie zwykle masz do sprzedania. Cena to trend Cardmarketu bez " <>
+      "dostawy, pod nią najniższa oferta sklepu."
   end
 
   defp examples_caption do
-    "Co zwykle masz w pudełku: karta tania, średnia i droga. Cena to trend " <>
-      "Cardmarket bez dostawy. Pod spodem stoi najniższa oferta sklepu."
+    "Trzy karty, jakie zwykle masz do sprzedania. Cena to trend Cardmarketu bez " <>
+      "dostawy, pod nią najniższa oferta sklepu."
   end
 
   defp median_sentence(%{median: nil}),
@@ -217,18 +213,7 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
   # Plain-word advice, not a figure read from the catalogue: the bands are
   # round enough for a reader to place their own card in one.
   defp thresholds do
-    "Bulk to commony, uncommony i energie, których nie sprzedasz pojedynczo. Kartę " <>
-      "za kilka złotych sprzedasz w pakiecie albo w zestawie, a kartę za " <>
-      "kilkadziesiąt–kilkaset złotych już jako pojedynczą, ze zdjęciem. Powyżej " <>
-      "tysiąca kupujący chce pewności, że jest oryginalna."
-  end
-
-  defp value_link(nil),
-    do: "Jak czytać cenę karty, opisuje przewodnik po wycenie kart."
-
-  defp value_link(path) do
-    "Jak czytać cenę karty, opisuje " <>
-      ArticleText.link("przewodnik po wycenie kart", path) <> "."
+    "Bulk to commony, uncommony i energie, których nie sprzedasz pojedynczo."
   end
 
   defp vinted_section do
@@ -237,12 +222,13 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
        %{src: "/images/brands/vinted.svg", name: "Vinted"}},
       {:p,
        "Kartę wystawiasz w kategorii Hobby i kolekcjonerstwo\u00A0→\u00A0Karty " <>
-         "kolekcjonerskie. Zmieścisz tam pojedyncze karty, zestawy, boostery, talie " <>
-         "i arkusze."},
+         "kolekcjonerskie."},
       {:timeline, order_timeline()},
       {:p,
-       "Portfel to miejsce w Vinted, w którym leżą twoje pieniądze do wypłaty, " <>
-         "dopóki nie przelejesz ich na konto."}
+       "Opłatę Vinted (zwykle 5% + 2,90 zł, zależnie od zamówienia) i etykietę płaci " <>
+         "kupujący, więc cała cena karty zostaje u ciebie. Ty drukujesz i naklejasz " <>
+         "etykietę; rozmiar paczki i przewoźnika ustawiasz przy wystawianiu, potem już " <>
+         "ich nie zmienisz."}
     ]
   end
 
@@ -252,7 +238,7 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
   # everywhere in the kit.
   defp order_timeline do
     %{
-      title: "Ścieżka zamówienia",
+      title: "Zamówienie krok po kroku",
       legend: [
         %{state: :act, label: "twój termin"},
         %{state: :hold, label: "okno kupującego, pieniądze czekają"},
@@ -260,38 +246,40 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
       ],
       paths: [
         %{
-          label: "Zamówienie",
+          label: "Od wystawienia do wypłaty",
           steps: [
             %{
               when: "Wystawiasz",
-              text: "własne zdjęcia prawdziwej karty, bez linków do innych stron",
+              text: "własne zdjęcia tej karty, bez linków",
               state: :neutral
             },
             %{
               when: "Kup teraz",
-              text: "kupujący płaci i kupuje etykietę",
+              text: "kupujący płaci za kartę i etykietę",
               state: :neutral
             },
             %{
               when: "5 dni roboczych",
-              text: "na nadanie. Potem zamówienie anuluje się samo, a kupujący dostaje zwrot",
+              text:
+                "na nadanie paczki; potem zamówienie anuluje się samo, a kupujący " <>
+                  "dostaje zwrot",
               state: :act
             },
             %{
               when: "2 dni na decyzję",
               text:
-                "kupujący wybiera „Wszystko OK” albo „Mam problem”. Bez ruchu zamówienie " <>
-                  "kończy się samo",
+                "kupujący wybiera „Wszystko OK” albo „Mam problem”; bez wyboru " <>
+                  "zamówienie zakończy się samo",
               state: :hold
             },
             %{
               when: "2 dni po zakończeniu",
-              text: "płatność wchodzi do Portfela",
+              text: "pieniądze trafiają do Portfela, twojego salda w Vinted",
               state: :neutral
             },
             %{
               when: "Do 5 dni roboczych",
-              text: "wypłacasz z Portfela na konto w polskim banku, tylko w złotych",
+              text: "wypłata na konto w polskim banku, tylko w złotych",
               state: :neutral
             }
           ]
@@ -300,40 +288,13 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
     }
   end
 
-  defp paying_section do
-    [
-      {:h2, "Vinted: kto płaci za co"},
-      {:basket,
-       %{
-         rows: [
-           %{
-             label: "Opłata Vinted",
-             value: "zwykle 5% + 2,90 zł",
-             note:
-               "Dodaje ją kupujący. Kwota zależy od przedmiotu i zamówienia, a " <>
-                 "dokładną widzi w podsumowaniu."
-           },
-           %{
-             label: "Etykieta",
-             value: "kupuje kupujący",
-             note:
-               "Ty ją drukujesz i naklejasz. Rozmiar i przewoźnika wybierasz przy " <>
-                 "wystawianiu, a potem ich nie zmienisz."
-           }
-         ],
-         total: %{label: "Dla ciebie", value: "cała cena karty"}
-       }}
-    ]
-  end
-
   defp packing_section do
     [
       {:h2, "Jak zapakować jedną kartę"},
       {:diagram, card_post_drawing()},
       {:p,
-       "Vinted każe nie używać kopert bez wyściółki. Zrób zdjęcia karty i " <>
-         "zapakowanej paczki, w środku i na zewnątrz. W sporze o transport te " <>
-         "zdjęcia rozstrzygają najszybciej."}
+       "Vinted każe nie używać kopert bez wyściółki. Przed nadaniem sfotografuj kartę " <>
+         "i zapakowaną paczkę: przy sporze o uszkodzenie będą twoim dowodem."}
     ]
   end
 
@@ -342,39 +303,26 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
   defp card_post_drawing do
     %{
       kind: :card_post,
-      title: "Trzy warstwy jednej karty",
+      title: "Trzy warstwy ochrony",
       description:
-        "Rysunek trzech paneli: karta w koszulce, ta sama karta w sztywnej osłonie " <>
-          "zaklejonej taśmą i koperta z wyściółką.",
+        "Trzy panele: karta w koszulce, ta sama karta w toploaderze zaklejonym taśmą " <>
+          "i koperta bąbelkowa.",
       callouts: [
-        "Koszulka: karta do koszulki, potem do sztywnej osłony albo między dwie tekturki.",
-        "Sztywna osłona (toploader): zaklej ją taśmą, żeby karta nie wysunęła się w drodze.",
-        "Koperta z wyściółką: wolną przestrzeń wypełnij, żeby karta się nie przesuwała."
+        "Koszulka, potem toploader albo dwie tekturki.",
+        "Toploader zaklej taśmą, żeby karta nie wysunęła się w drodze.",
+        "Koperta bąbelkowa: wypełnij wolne miejsce."
       ]
     }
   end
 
   defp bundle_section do
     [
-      {:h2, "Kilka kart naraz"},
-      {:table, ["", "Pakiet", "Zestaw"],
-       [
-         [
-           "Co to",
-           "jedno ogłoszenie, do 5 przedmiotów",
-           "kilka twoich ogłoszeń, kupionych razem"
-         ],
-         [
-           "Zdjęcie i nazwa",
-           "pierwsze zdjęcie pokazuje wszystkie przedmioty, a w nazwie stoi „pakiet” lub „zestaw”",
-           "każde ogłoszenie ma własne zdjęcie i nazwę"
-         ],
-         [
-           "Cena",
-           "dotyczy całości pakietu",
-           "za każde osobno, z rabatem za liczbę i jedną wysyłką"
-         ]
-       ]},
+      {:h2, "Kilka kart naraz: pakiet albo zestaw"},
+      {:p,
+       "**Pakiet** to jedno ogłoszenie z najwyżej 5 przedmiotami i jedną ceną za " <>
+         "całość: na pierwszym zdjęciu pokaż wszystko, a w nazwie napisz „pakiet” albo " <>
+         "„zestaw”. **Zestaw** to kilka twoich ogłoszeń, które kupujący bierze razem: " <>
+         "każde ma własne zdjęcie i cenę, możesz ustawić na nie rabat, a wysyłka jest jedna."},
       {:p,
        "**Konto prywatne to nie sklep.** Kupowanie boxów po to, by z zyskiem " <>
          "sprzedać karty, Vinted uznaje za sprzedaż komercyjną. Konto prywatne na to " <>
@@ -384,12 +332,11 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
 
   defp dispute_section do
     [
-      {:h2, "Vinted: spór o stan karty"},
+      {:h2, "Vinted: gdy kupujący zgłosi problem"},
       {:p,
        "Kupujący zgłasza problem w ciągu 2 dni od powiadomienia Vinted o " <>
-         "doręczeniu, gdy karta znacznie różni się od opisu. Wada, którą opisałeś " <>
-         "albo pokazałeś na zdjęciu, nie jest „znaczną różnicą”. Różnica bez wpływu " <>
-         "na wygląd i użytkowanie też nie wystarczy."},
+         "doręczeniu, gdy karta znacznie różni się od opisu. Różnica bez wpływu na " <>
+         "wygląd i użytkowanie nie wystarczy."},
       {:cases, dispute_cases()},
       {:list, donts()}
     ]
@@ -430,13 +377,13 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
             },
             %{
               label: "Bez dowodu",
-              text: "transakcja jest anulowana, a kupujący nie odsyła karty."
+              text: "zamówienie jest anulowane, a karta zostaje u kupującego."
             },
             %{
               label: "Dowód",
               text:
-                "twoje zdjęcia przodu i tyłu bez koszulki. Vinted nie mówi, jaki " <>
-                  "dowód wystarczy."
+                "Vinted nie mówi, jaki dowód wystarczy. Miej własne zdjęcia przodu " <>
+                  "i tyłu karty bez koszulki."
             }
           ]
         }
@@ -446,12 +393,10 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
 
   defp donts do
     [
-      "Nie dogaduj się poza platformą ani nie przenoś rozmowy na SMS lub inną " <>
-        "aplikację. Płatność bez „Kup teraz” nie ma żadnej ochrony.",
-      "Nie sprzedawaj podróbek. To zakaz, a sprzedaż może skończyć się sprawą " <>
-        "cywilną lub karną.",
-      "Nie licz na weryfikację. Usługa dotyczy wybranych ogłoszeń z przedmiotami " <>
-        "designerskimi, kosztuje 45 zł za przedmiot i wykupuje ją tylko kupujący."
+      "Nie przenoś rozmowy ani płatności poza Vinted: bez „Kup teraz” nie ma ochrony.",
+      "Nie sprzedawaj podróbek: grozi za to sprawa cywilna albo karna.",
+      "Nie licz na weryfikację Vinted: obejmuje wybrane przedmioty designerskie, a " <>
+        "zamawia ją kupujący, za 45 zł."
     ]
   end
 
@@ -460,43 +405,25 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
       {:h2, "Podatek: zgłoszenie do KAS to nie podatek"},
       {:p,
        "Sprzedaż karty z prywatnej kolekcji po pół roku od końca miesiąca, w którym " <>
-         "ją nabyłeś, nie podlega PIT. Platforma może ją zgłosić do KAS, ale samo " <>
-         "zgłoszenie nie jest podatkiem."},
+         "ją nabyłeś, nie podlega PIT. Raport do KAS to co innego: gdy masz co najmniej 30 " <>
+         "sprzedaży albo ponad 2000 euro (około 8600 zł) w roku kalendarzowym na jednej " <>
+         "platformie, przekazuje ona urzędowi skarbowemu dane o twojej sprzedaży. Sam " <>
+         "raport nie oznacza, że musisz zapłacić podatek."},
       {:cases, tax_cases()},
       {:p,
-       "**Koszt karty wyjętej z boostera jest nieznany.** Nie mamy źródła, które " <>
-         "mówi, jak go policzyć, więc nie zgadujemy."},
+       "**Koszt karty wyjętej z boostera:** nie znaleźliśmy źródła, które mówi, jak " <>
+         "go policzyć, więc nie zgadujemy."},
       {:note,
        "To nie jest porada podatkowa: kupowanie kart na sprzedaż to inna sytuacja niż " <>
          "sprzedaż kolekcji — zapytaj księgową."}
     ]
   end
 
-  # The report is paperwork in ink; the tax itself is what the six-month rule
-  # decides, and its filing window is the one deadline here, in orange.
+  # The report to KAS is said in the lead; the tax itself is what the six-month
+  # rule decides, and its filing window is the one deadline here, in orange.
   defp tax_cases do
     %{
       cases: [
-        %{
-          title: "Raport do KAS",
-          tone: :neutral,
-          lines: [
-            %{
-              label: "Kiedy",
-              text:
-                "co najmniej 30 sprzedaży albo ponad 2000 euro (około 8600 zł) " <>
-                  "w roku kalendarzowym na jednej platformie."
-            },
-            %{
-              label: "Co to jest",
-              text: "platforma przekazuje dane o twojej sprzedaży do urzędu skarbowego."
-            },
-            %{
-              label: "Czy to podatek",
-              text: "nie. Wypełnienie raportu nie oznacza obowiązku zapłaty."
-            }
-          ]
-        },
         %{
           title: "Podatek",
           tone: :warn,
@@ -504,8 +431,8 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
             %{
               label: "Kiedy",
               text:
-                "sprzedaż przed upływem pół roku od końca miesiąca nabycia, poza " <>
-                  "działalnością gospodarczą."
+                "sprzedaż przed upływem pół roku od końca miesiąca, w którym kartę " <>
+                  "nabyłeś, poza działalnością gospodarczą."
             },
             %{
               label: "Gdzie",
@@ -513,7 +440,7 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
                 "PIT-36, część E, wiersz „Odpłatne zbycie rzeczy… art. 10 ust. 1 pkt 8 lit. d”."
             },
             %{
-              label: "Do kiedy",
+              label: "Kiedy złożyć",
               text: "od 15 lutego do 30 kwietnia następnego roku."
             },
             %{
@@ -532,7 +459,7 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
   # them. The platform sections below keep this order.
   defp places_section do
     [
-      {:h2, "Cztery miejsca obok siebie"},
+      {:h2, "Gdzie sprzedać: cztery platformy obok siebie"},
       {:compare_list, places_compare()}
     ]
   end
@@ -542,31 +469,33 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
   # consequence that decides the choice on this page.
   defp places_compare do
     %{
-      columns: ["Opłata", "Kiedy pieniądze", "Co ryzykujesz"],
+      columns: ["Ile płacisz", "Kiedy dostajesz pieniądze", "Co ryzykujesz"],
       rows: [
         %{
           icon: :marketplace,
           name: "Vinted",
           logo: "/images/brands/vinted.svg",
           key: "cała cena zostaje u ciebie",
-          line: "Kupujący płaci Opłatę i etykietę.",
-          cells: ["0 zł", "Portfel po 2 dniach", "spór 2 dni, podróbka 48 h"]
+          cells: ["0 zł", "w Portfelu 2 dni po zakończeniu", "2 dni na spór, 48 h przy podróbce"]
         },
         %{
           icon: :abroad,
           name: "Cardmarket",
           logo: "/images/brands/cardmarket.png",
-          key: "Cardmarket trzyma pieniądze do potwierdzenia odbioru",
+          key: "przy śledzonej przesyłce pieniądze czekają na odbiór",
           line: "Trustee Service płaci kupujący: 0,5–1% wartości kart w zamówieniu.",
-          cells: ["5%, maks. 100 €", "po potwierdzeniu", "10% za stopień stanu"]
+          cells: [
+            "5%, najwyżej 100 € za kartę",
+            "po potwierdzeniu odbioru",
+            "spór o stan: 10% za stopień"
+          ]
         },
         %{
           icon: :local,
           name: "OLX",
           logo: "/images/brands/olx.svg",
-          key: "procent tylko, gdy sprzedasz",
-          line: "„Zapłać, jeśli sprzedasz” w Kolekcjach, przy Przesyłce OLX.",
-          cells: ["limit bezpłatny; 8% z przesyłką", "terminu nie znamy", "zwrot na twój koszt"]
+          key: "ogłoszenie w limicie za darmo",
+          cells: ["8% przy Przesyłce OLX", "terminu nie znamy", "zwrot na twój koszt"]
         },
         %{
           icon: :auction,
@@ -574,8 +503,7 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
           logo: "/images/brands/allegro-lokalnie.png",
           logo_name: "Allegro Lokalnie",
           key: "płacisz od sprzedaży, nie od ogłoszenia",
-          line: "7,9% przy Kup teraz lub w licytacji, wystawienie bezpłatne.",
-          cells: ["7,9%", "też nie znamy", "wniosek 14 dni–2 lata"]
+          cells: ["7,9%", "terminu nie znamy", "wniosek kupującego: 14 dni–2 lata"]
         }
       ]
     }
@@ -586,19 +514,14 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
   # the other guide.
   defp cardmarket_section(data) do
     [
-      {:h2, "Cardmarket: sprzedaż z Trustee",
+      {:h2, "Cardmarket: prowizja, stan karty i Trustee",
        %{src: "/images/brands/cardmarket.png", name: "Cardmarket"}},
-      {:p,
-       "Trustee Service to usługa Cardmarketu, którą płaci kupujący: 0,5–1% " <>
-         "wartości kart w zamówieniu, zależnie od wybranej przesyłki."},
       {:steps, cardmarket_steps()},
       {:p,
        "Kupujący ma 14 dni na odstąpienie od otrzymania tylko wtedy, gdy sprzedaje " <>
-         "firma, a kupujący albo sprzedawca jest z UE. Ciebie jako prywatnego " <>
-         "sprzedawcę ten termin nie dotyczy."},
-      {:p,
-       "Kiedy Cardmarket wypuszcza pieniądze i co zrobić, gdy paczka zginie, " <>
-         "opisuje " <>
+         "firma, a kupujący albo sprzedawca jest z UE; prywatnego sprzedawcy to nie " <>
+         "dotyczy. Kiedy dostaniesz pieniądze i co zrobić, " <>
+         "gdy paczka zginie, opisuje " <>
          link_or_text("przewodnik po Cardmarkecie", data.paths.guarantee) <> "."}
     ]
   end
@@ -612,14 +535,14 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
       %{
         title: "Stan karty",
         text:
-          "Podaj stan ze skali Cardmarket. Gdy kupujący go zakwestionuje, dostaje " <>
-            "propozycję 10% wartości za każdy stopień różnicy."
+          "Opisz stan według skali Cardmarketu. Jeśli kupujący się z nim nie zgodzi, " <>
+            "dostaje propozycję 10% wartości za każdy stopień różnicy."
       },
       %{
         title: "Przesyłka",
         text:
-          "Powyżej 25 € śledzenie jest obowiązkowe. Przy śledzonej przesyłce Cardmarket " <>
-            "trzyma pieniądze, dopóki kupujący nie potwierdzi odbioru."
+          "Zamówienie powyżej 25 € musi iść przesyłką śledzoną. Przy śledzonej przesyłce " <>
+            "Cardmarket trzyma pieniądze, dopóki kupujący nie potwierdzi odbioru."
       }
     ]
   end
@@ -628,10 +551,9 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
     [
       {:h2, "OLX: ogłoszenie i Pakiet Ochronny", %{src: "/images/brands/olx.svg", name: "OLX"}},
       {:p,
-       "W ramach limitu ogłoszenie jest bezpłatne. „Zapłać, jeśli sprzedasz” to 8% " <>
-         "ceny w Kolekcjach, ale płacisz je dopiero wtedy, gdy kupujący kupi " <>
-         "przedmiot z Przesyłką OLX. Do jego zamówienia OLX dolicza jeszcze Pakiet " <>
-         "Ochronny, płatną ochronę kupującego. Kupujący zgłasza problem w 48 h od " <>
+       "W limicie ogłoszeń wystawiasz za darmo. W Kolekcjach „Zapłać, jeśli sprzedasz” " <>
+         "to 8% ceny, ale tylko przy sprzedaży z Przesyłką OLX; kupującemu OLX dolicza " <>
+         "wtedy płatny Pakiet Ochronny. Kupujący zgłasza problem w 48 h od " <>
          "odbioru w Pakiecie Ochronnym; masz 120 h na wyjaśnienia, a OLX rozstrzyga " <>
          "w 30 dni. Zwrot idzie na twój koszt."}
     ]
@@ -642,10 +564,10 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
       {:h2, "Allegro Lokalnie: Kup teraz albo licytacja",
        %{src: "/images/brands/allegro-lokalnie.png", name: "Allegro Lokalnie"}},
       {:p,
-       "Wystawiasz bezpłatnie. Płacisz 7,9%, gdy sprzedasz przez Kup teraz albo " <>
-         "w licytacji, i tylko wtedy, gdy kupujący zapłaci z góry albo wypełni " <>
-         "formularz dostawy przy pobraniu. Ochrona Kupujących obejmuje Kup teraz " <>
-         "i licytację. Wniosek o ochronę kupujący składa od 14 dni do 2 lat od zakupu."}
+       "7,9% płacisz dopiero przy sprzedaży przez Kup teraz albo " <>
+         "w licytacji, i to tylko wtedy, gdy kupujący zapłaci z góry albo przy pobraniu " <>
+         "wypełni formularz dostawy. O Ochronę Kupujących kupujący wnioskuje od 14 dni " <>
+         "do 2 lat od zakupu, tylko przy Kup teraz lub licytacji."}
     ]
   end
 
@@ -653,10 +575,9 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
     [
       {:h2, "Skup: cała kolekcja naraz"},
       {:p,
-       "Card Gallery płaci 50–70% wartości karty, a Świat Kart 60–80% najniższej " <>
-         "oferty Cardmarket w języku karty. Card Gallery wypłaca przelewem albo " <>
-         "kredytem sklepowym, Świat Kart przelewem albo voucherem. To dwa sklepy, " <>
-         "nie cała lista."},
+       "Card Gallery liczy stawkę od wartości karty, Świat " <>
+         "Kart od najniższej oferty na Cardmarkecie w języku twojej karty. To tylko dwa " <>
+         "przykłady skupów."},
       {:shops, data.shops}
     ]
   end
@@ -667,13 +588,14 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
     paths = data.paths
 
     [
-      {:h2, "Co wybrać: co masz, gdzie to sprzedać"},
+      {:h2, "Co gdzie sprzedać: od bulku po całą kolekcję"},
       {:p, median_sentence(data) <> " " <> thresholds()},
       {:compare_list, %{rows: choice_rows(paths)}},
       {:p,
-       value_link(paths.card_value) <>
-         " Kupujesz używane karty? Sprawdź, na co patrzeć: " <>
-         link_or_text("używane karty Pokémon", paths.second_hand) <> "."}
+       "Jak odczytać cenę karty, podpowie " <>
+         link_or_text("przewodnik po wycenie kart", paths.card_value) <>
+         ", a jak ocenić jej stan — " <>
+         link_or_text("poradnik o używanych kartach", paths.second_hand) <> "."}
     ]
   end
 
@@ -682,47 +604,44 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
       %{
         icon: :shop,
         name: "Commony i uncommony",
-        key: "skup: 10 gr za kartę",
+        key: "skup Card Gallery: 10 gr za kartę",
         line:
-          "Setki commonów sprzedasz jako bulk: " <>
+          "Jak sprzedać je hurtem, opisuje " <>
             link_or_text("przewodnik po bulku", paths.bulk) <> "."
       },
       %{
         logo: "/images/brands/vinted.svg",
         name: "Karta za kilka–kilkanaście złotych",
         key: "Vinted: w pakiecie albo w zestawie",
-        line: "Kupujący dokłada do ceny zwykle 5% + 2,90 zł i etykietę."
+        line: "Kupujący dopłaca zwykle 5% + 2,90 zł, więc tanie karty sprzedawaj po kilka."
       },
       %{
         logo: "/images/brands/vinted.svg",
-        name: "Pojedyncza karta do kilkuset złotych",
-        key: "Vinted: cała cena",
-        line: "Powyżej kilkuset złotych rośnie ryzyko sporu o podróbkę."
+        name: "Karta za kilkadziesiąt–kilkaset złotych",
+        key: "Vinted: cała cena zostaje u ciebie",
+        line: "Im droższa karta, tym większe ryzyko sporu o podróbkę."
       },
       %{
         logo: "/images/brands/cardmarket.png",
         name: "Karta za ponad tysiąc złotych",
         key: "Cardmarket z Trustee",
         line:
-          "Cardmarket wypuszcza pieniądze po potwierdzeniu odbioru — " <>
-            link_or_text("jak działa ochrona", paths.guarantee) <> "."
+          "Pieniądze dostajesz po potwierdzeniu odbioru (" <>
+            link_or_text("jak działa ochrona", paths.guarantee) <> ")."
       },
       %{
         icon: :shop,
         name: "Slab albo produkty sealed",
-        key: "skup: 50–70% wartości",
+        key: "skup Card Gallery: 50–70% wartości",
         line:
-          "Card Gallery przyjmuje slaby (PSA, CGC, BGS) oraz booster boxy, ETB, " <>
+          "Card Gallery skupuje slaby PSA, CGC i BGS oraz booster boxy, ETB, " <>
             "blistry i 3-packi. Co daje gradowanie, opisuje " <>
             link_or_text("przewodnik po gradowaniu", paths.grading) <> "."
       },
       %{
         icon: :shop,
         name: "Cała kolekcja",
-        key: "wycena w skupie",
-        line:
-          "Zamiast stu ogłoszeń sprzedasz ją w skupie: 50–70% w Card Gallery, " <>
-            "60–80% w Świecie Kart."
+        key: "skup: jedna wycena zamiast stu ogłoszeń"
       }
     ]
   end
@@ -735,13 +654,6 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
   defp sources_summary(checked_on) do
     "Źródła (" <>
       Integer.to_string(length(sources())) <> ") · sprawdzone " <> Format.date(checked_on)
-  end
-
-  defp facts_note(checked_on) do
-    Format.sentence(
-      "Zasady Vinted, OLX, Allegro Lokalnie, Cardmarketu i polskie przepisy podatkowe " <>
-        "sprawdziliśmy " <> Format.date(checked_on) <> "."
-    )
   end
 
   defp sources do
