@@ -87,10 +87,10 @@ defmodule TcgCheapWeb.Articles.Czechia.ExpensiveCards do
       dearest: "Nejvyšší cena",
       singles: "Obchody s kusovkami",
       singles_caption: "skladem z %{shops} českých obchodů",
-      graded: "Gradované karty",
-      graded_caption: "nabídky v pouzdře",
-      raw: "Surové karty",
-      raw_caption: "nabídky bez pouzdra",
+      graded: "Nabídky v pouzdře",
+      graded_caption: nil,
+      raw: "Nabídky bez pouzdra",
+      raw_caption: nil,
       delivery_domestic: "Pod trendem je nejlevnější nabídka českého obchodu, bez dopravy.",
       delivery_mixed:
         "Pod trendem je nejlevnější nabídka skladem; u českého obchodu bez dopravy, " <>

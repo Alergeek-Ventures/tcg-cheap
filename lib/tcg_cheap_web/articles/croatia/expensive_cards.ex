@@ -98,10 +98,10 @@ defmodule TcgCheapWeb.Articles.Croatia.ExpensiveCards do
       dearest: "Najviša cijena",
       singles: "Trgovine s pojedinačnim kartama",
       singles_caption: "na stanju od %{shops} hrvatskih trgovina koje pratimo",
-      graded: "Ocijenjene karte",
-      graded_caption: "ponude u kućištu",
-      raw: "Neocijenjene karte",
-      raw_caption: "ponude bez kućišta",
+      graded: "Ponude u kućištu",
+      graded_caption: nil,
+      raw: "Ponude bez kućišta",
+      raw_caption: nil,
       delivery_domestic:
         "Pod trendom je najjeftinija ponuda hrvatske trgovine na stanju, bez dostave.",
       delivery_mixed:
