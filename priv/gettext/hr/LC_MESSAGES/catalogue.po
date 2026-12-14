@@ -1564,6 +1564,10 @@ msgid "Leafeon (karta holo)"
 msgstr "Leafeon (holo)"
 
 #. promo card
+msgid "losowa (1 z 4: Ceruledge, Zacian, Flygon, Toxtricity – MEP 014–017)"
+msgstr "nasumična (1 od 4: Ceruledge, Zacian, Flygon, Toxtricity – MEP 014–017)"
+
+#. promo card
 msgid "losowa (1 z 4: Cherrim, Octillery, Houndoom, Bronzong – SWSH 088–091)"
 msgstr "nasumična (1 od 4: Cherrim, Octillery, Houndoom, Bronzong – SWSH 088–091)"
 
