@@ -199,6 +199,56 @@ defmodule TcgCheapWeb.ArticleMarkdown do
     |> Enum.join("\n\n")
   end
 
+  # The money's path as the same panels: label, state and its line, then the
+  # note under them.
+  defp block({:flow, flow}) do
+    steps =
+      Enum.map_join(flow.steps, "\n", fn step ->
+        "- **" <> inline(step.label) <> "** — " <> inline(step.text)
+      end)
+
+    ["**" <> inline(flow.title) <> "**", steps, flow[:note] && inline(flow.note)]
+    |> Enum.reject(&(&1 in [nil, ""]))
+    |> Enum.join("\n\n")
+  end
+
+  # The cases side by side, one table column each: the aspects name the rows.
+  defp block({:cases, %{cases: []}}), do: nil
+
+  defp block({:cases, cases}) do
+    labels = cases.cases |> hd() |> Map.fetch!(:lines) |> Enum.map(& &1.label)
+
+    PageMarkdown.table(
+      ["" | Enum.map(cases.cases, &inline(&1.title))],
+      Enum.map(Enum.with_index(labels), fn {label, index} ->
+        [inline(label) | Enum.map(cases.cases, &inline(Enum.at(&1.lines, index).text))]
+      end)
+    )
+  end
+
+  # The bar's rows as a list: the same labels, counts and links, then the line
+  # above the bar and the note under its legend.
+  defp block({:spread, spread}) do
+    rows =
+      PageMarkdown.list(
+        Enum.map(spread.rows, fn row -> inline(row.label) <> " — " <> inline(row.value) end)
+      )
+
+    [spread[:total] && inline(spread.total), rows, spread[:note] && inline(spread.note)]
+    |> Enum.reject(&(&1 in [nil, ""]))
+    |> Enum.join("\n\n")
+  end
+
+  # The sum as one line, then the reason under it.
+  defp block({:tally, tally}) do
+    [
+      inline(tally.count) <> " × " <> inline(tally.rate) <> " = " <> inline(tally.total),
+      tally[:caption] && inline(tally.caption)
+    ]
+    |> Enum.reject(&(&1 in [nil, ""]))
+    |> Enum.join("\n\n")
+  end
+
   # The steps in order, each with its one line.
   defp block({:steps, steps}) do
     steps

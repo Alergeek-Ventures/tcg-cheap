@@ -243,6 +243,26 @@ defmodule TcgCheapWeb.ArticleComponents do
     ~H|<.photos photos={@photos} />|
   end
 
+  def article_block(%{block: {:flow, flow}} = assigns) do
+    assigns = assign(assigns, flow: flow)
+    ~H|<.flow flow={@flow} />|
+  end
+
+  def article_block(%{block: {:cases, cases}} = assigns) do
+    assigns = assign(assigns, cases: cases)
+    ~H|<.cases cases={@cases} />|
+  end
+
+  def article_block(%{block: {:spread, spread}} = assigns) do
+    assigns = assign(assigns, spread: spread)
+    ~H|<.spread spread={@spread} />|
+  end
+
+  def article_block(%{block: {:tally, tally}} = assigns) do
+    assigns = assign(assigns, tally: tally)
+    ~H|<.tally tally={@tally} />|
+  end
+
   attr :rows, :list, required: true
 
   @doc """
@@ -746,6 +766,23 @@ defmodule TcgCheapWeb.ArticleComponents do
             <rect class="article-parcel-stamp" x="74" y="118" width="42" height="34" />
             <circle class="article-parcel-stamp-mark" cx="87" cy="135" r="10" />
             <path class="article-parcel-line" d="M96 128v14M92 135h8" />
+          <% @kind == :parcel_pair -> %>
+            <%!-- Two envelopes side by side: the tracked one carries a barcode
+            label, the untracked one an empty dashed outline where the label
+            would be. The words under them say which is which, so the label
+            never has to be guessed from the drawing. --%>
+            <rect class="article-parcel-body" x="18" y="40" width="126" height="92" rx="4" />
+            <path class="article-parcel-flap" d="M18 40 L81 88 L144 40" />
+            <rect class="article-parcel-label" x="102" y="96" width="34" height="28" rx="2" />
+            <path
+              class="article-parcel-code"
+              d="M106 102v16M110 102v16M114 102v16M118 102v16M124 102v16M128 102v16M132 102v16"
+            />
+            <rect class="article-parcel-body" x="156" y="40" width="126" height="92" rx="4" />
+            <path class="article-parcel-flap" d="M156 40 L219 88 L282 40" />
+            <rect class="article-parcel-label-empty" x="240" y="96" width="34" height="28" rx="2" />
+            <text class="article-parcel-pair-label" x="81" y="166">{Enum.at(@labels, 0)}</text>
+            <text class="article-parcel-pair-label" x="219" y="166">{Enum.at(@labels, 1)}</text>
           <% @kind == :sealed -> %>
             <%!-- Sealed products: a booster box with a pack leaning on it. --%>
             <rect class="article-sealed-box" x="52" y="78" width="140" height="106" rx="4" />
@@ -776,6 +813,7 @@ defmodule TcgCheapWeb.ArticleComponents do
   defp drawing_view(:card_backs_edition), do: "0 0 300 140"
   defp drawing_view(:rarity_symbols), do: "0 0 300 104"
   defp drawing_view(:parcel), do: "0 0 300 220"
+  defp drawing_view(:parcel_pair), do: "0 0 300 186"
   defp drawing_view(:sealed), do: "0 0 300 220"
 
   # The numbers stand outside the drawing, a leader line runs to the feature,
@@ -986,8 +1024,20 @@ defmodule TcgCheapWeb.ArticleComponents do
   Paths through dated steps: each path's label and its steps, the date at the
   dot and one line of what happens then. Two paths stand side by side on a
   wide screen and one under the other on a phone.
+
+  A step with a `state` gets that state's colour and icon, and `legend`
+  names the colours above the paths, so the colour never carries a meaning
+  alone.
   """
   def timeline(assigns) do
+    if stateful?(assigns.timeline),
+      do: timeline_stateful(assigns),
+      else: timeline_plain(assigns)
+  end
+
+  # A timeline with no state and no legend renders exactly as it always did:
+  # same tags, same order, no empty class and no extra whitespace.
+  defp timeline_plain(assigns) do
     ~H"""
     <figure class="article-figure article-timeline" aria-label={inline(@timeline.title)}>
       <ol class="article-timeline-paths">
@@ -1002,6 +1052,94 @@ defmodule TcgCheapWeb.ArticleComponents do
         </li>
       </ol>
     </figure>
+    """
+  end
+
+  # With states, each step's dot, date and icon take its colour, and the
+  # legend above the paths names every colour the steps use.
+  defp timeline_stateful(assigns) do
+    ~H"""
+    <figure class="article-figure article-timeline" aria-label={inline(@timeline.title)}>
+      <ul :if={@timeline[:legend]} class="article-timeline-legend">
+        <li :for={entry <- @timeline.legend} class={"article-state-" <> state(entry.state)}>
+          <.state_icon state={entry.state} />
+          <span>{inline(entry.label)}</span>
+        </li>
+      </ul>
+      <ol class="article-timeline-paths">
+        <li :for={path <- @timeline.paths} class="article-timeline-path">
+          <p class="article-timeline-label">{inline(path.label)}</p>
+          <ol class="article-timeline-steps">
+            <li :for={step <- path.steps} {step_attrs(step)}>
+              <span class="article-timeline-when"><.state_icon :if={step[:state]} state={step.state} />{inline(
+                step.when
+              )}</span>
+              <span class="article-timeline-text">{inline(step.text)}</span>
+            </li>
+          </ol>
+        </li>
+      </ol>
+    </figure>
+    """
+  end
+
+  defp step_attrs(%{state: step_state}), do: [class: state_class(step_state)]
+  defp step_attrs(_step), do: []
+
+  defp stateful?(%{legend: legend}) when is_list(legend), do: legend != []
+
+  defp stateful?(%{paths: paths}),
+    do: Enum.any?(paths, &Enum.any?(&1.steps, fn step -> step[:state] end))
+
+  defp state(:hold), do: "hold"
+  defp state(:act), do: "act"
+  defp state(:back), do: "back"
+  defp state(:pay), do: "pay"
+  defp state(:receive), do: "receive"
+  defp state(_other), do: "neutral"
+
+  defp state_class(value), do: "article-timeline-step article-state-" <> state(value)
+
+  attr :state, :atom, required: true
+
+  @doc false
+  # The small mark a state carries beside its colour: money leaving the buyer,
+  # money waiting, a deadline the reader has to meet, money coming back.
+  def state_icon(assigns) do
+    ~H"""
+    <svg
+      class="article-state-icon"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.7"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <%= case @state do %>
+        <% :pay -> %>
+          <rect x="2.5" y="7" width="12" height="10" rx="1.5" />
+          <path d="M2.5 10.5h12" />
+          <circle cx="18" cy="12" r="3.5" />
+        <% :hold -> %>
+          <path d="M7 3h10M7 21h10" />
+          <path d="M8.5 3c0 4 7 5 7 9s-7 5-7 9M15.5 3c0 4-7 5-7 9s7 5 7 9" />
+        <% :act -> %>
+          <circle cx="12" cy="13" r="7.5" />
+          <path d="M12 9.5V13l2.5 1.5M9 2h6" />
+        <% :back -> %>
+          <path d="M20 13H6.5" />
+          <path d="M10.5 8.5 6 13l4.5 4.5" />
+          <path d="M4 4.5h8.5" />
+        <% :receive -> %>
+          <rect x="2.5" y="8" width="11" height="11" rx="1.5" />
+          <path d="M13.5 13.5H21M18 10.5l3 3-3 3" />
+        <% _ -> %>
+          <circle cx="12" cy="12" r="5" />
+      <% end %>
+    </svg>
     """
   end
 
@@ -1063,7 +1201,7 @@ defmodule TcgCheapWeb.ArticleComponents do
   """
   def photos(assigns) do
     ~H"""
-    <figure :if={@photos.items != []} class="article-photos">
+    <figure :if={@photos.items != []} class={photos_class(@photos)}>
       <div class={["article-photos-row", length(@photos.items) > 1 && "article-photos-pair"]}>
         <img
           :for={item <- @photos.items}
@@ -1082,6 +1220,133 @@ defmodule TcgCheapWeb.ArticleComponents do
     </figure>
     """
   end
+
+  attr :flow, :map, required: true
+
+  @doc """
+  The money's path as coloured panels joined by arrows, one under the other on
+  a phone: each panel's label, one line of what happens, and the colour its
+  state means. The closing note sits under the panels.
+  """
+  def flow(assigns) do
+    ~H"""
+    <figure class="article-figure article-flow" aria-label={inline(@flow.title)}>
+      <ol class="article-flow-steps">
+        <li
+          :for={step <- @flow.steps}
+          class={["article-flow-step", "article-state-" <> state(step.state)]}
+        >
+          <span class="article-flow-head">
+            <.state_icon state={step.state} />
+            <span class="article-flow-label">{inline(step.label)}</span>
+          </span>
+          <span class="article-flow-text">{inline(step.text)}</span>
+        </li>
+      </ol>
+      <p :if={@flow[:note]} class="article-flow-note">{inline(@flow.note)}</p>
+    </figure>
+    """
+  end
+
+  attr :cases, :map, required: true
+
+  @doc """
+  Two or more cases in their own colour: a title, then each aspect as a short
+  label over its one text. One row on a wide screen, stacked on a phone.
+  """
+  def cases(assigns) do
+    ~H"""
+    <div class="article-cases">
+      <section
+        :for={one <- @cases.cases}
+        class={["article-case", "article-tone-" <> tone(one.tone)]}
+      >
+        <h3 class="article-case-title">{inline(one.title)}</h3>
+        <dl class="article-case-lines">
+          <div :for={line <- one.lines}>
+            <dt>{inline(line.label)}</dt>
+            <dd>{inline(line.text)}</dd>
+          </div>
+        </dl>
+      </section>
+    </div>
+    """
+  end
+
+  attr :spread, :map, required: true
+
+  @doc """
+  One bar split between its rows, with the same rows as a legend under it: the
+  bar is decorative, the legend carries every label, figure and link as text.
+  """
+  def spread(assigns) do
+    ~H"""
+    <figure class="article-figure article-spread">
+      <p :if={@spread[:total]} class="article-spread-total">{inline(@spread.total)}</p>
+      <div class="article-spread-bar" aria-hidden="true">
+        <span
+          :for={row <- @spread.rows}
+          class={["article-spread-segment", "article-tone-" <> tone(row.tone)]}
+          style={"flex-grow: #{share(row.share)}"}
+        ></span>
+      </div>
+      <ul class="article-spread-legend">
+        <li :for={row <- @spread.rows}>
+          <span
+            class={["article-spread-swatch", "article-tone-" <> tone(row.tone)]}
+            aria-hidden="true"
+          ></span>
+          <span class="article-spread-label">{inline(row.label)}</span>
+          <strong class="article-spread-value">{inline(row.value)}</strong>
+        </li>
+      </ul>
+      <figcaption :if={@spread[:note]} class="article-spread-note">{inline(@spread.note)}</figcaption>
+    </figure>
+    """
+  end
+
+  attr :tally, :map, required: true
+
+  @doc """
+  A count times a rate as one large line beside a drawn stack of cards, with
+  the reason under it. `spoken` is the same sum as one sentence for a screen
+  reader, in place of the signs.
+  """
+  def tally(assigns) do
+    ~H"""
+    <figure class="article-figure article-tally">
+      <div class="article-tally-stack" aria-hidden="true">
+        <span class="article-tally-card"></span>
+        <span class="article-tally-card"></span>
+        <span class="article-tally-card"></span>
+      </div>
+      <p class="article-tally-line" aria-label={@tally[:spoken]}>
+        <span class="article-tally-count">{inline(@tally.count)}</span>
+        <span class="article-tally-op" aria-hidden="true">×</span>
+        <span class="article-tally-rate">{inline(@tally.rate)}</span>
+        <span class="article-tally-op" aria-hidden="true">=</span>
+        <strong class="article-tally-total">{inline(@tally.total)}</strong>
+      </p>
+      <figcaption :if={@tally[:caption]} class="article-tally-caption">
+        {inline(@tally.caption)}
+      </figcaption>
+    </figure>
+    """
+  end
+
+  # A hero keeps its own class; every other photo figure renders exactly the
+  # class it always did, so no page that already has photos changes.
+  defp photos_class(%{hero: true}), do: "article-photos article-photos-hero"
+  defp photos_class(_photos), do: "article-photos"
+
+  defp share(value) when is_number(value) and value >= 0, do: to_string(value)
+  defp share(_none), do: "1"
+
+  defp tone(:warn), do: "warn"
+  defp tone(:right), do: "right"
+  defp tone(:a), do: "a"
+  defp tone(:b), do: "b"
+  defp tone(other), do: state(other)
 
   @doc false
   # A block's text with its inline markup as HTML, escaped. Only the article's

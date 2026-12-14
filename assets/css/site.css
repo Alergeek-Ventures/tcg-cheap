@@ -2356,3 +2356,221 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
    beside its own name; the name sits under the picture at every width. */
 .guide-world .article-kind .article-kind-product { font-size: .8125rem; line-height: 1.25; margin: .375rem 0 0; text-align: center; }
 @media (max-width: 36rem) { .guide-world .article-kind .boosters-type-head { grid-template-columns: minmax(0, 40%) minmax(0, 1fr); } }
+
+/* ---- Colour that means a state, and the blocks that use it ----------------
+   The guides' palette already has the three inks these blocks need, so no hue
+   is invented: navy is money waiting somewhere (the marketplace holding the
+   seller's money, a parcel in transit), the guides' orange is a deadline the
+   reader has to meet, and the guides' green is money coming back or a right
+   the reader has. A state shows as a 4 px rule, a dot, an icon in the same
+   colour, and a 10 % tint of it behind ink text, so the tint never carries
+   the colour's meaning on its own; every block spells its colours out in
+   words beside them. */
+.guide-world {
+  --hold: #1c3f8f;
+  --tint-hold: color-mix(in oklab, var(--hold) 10%, var(--paper));
+  --tint-act: color-mix(in oklab, var(--orange) 10%, var(--paper));
+  --tint-back: color-mix(in oklab, var(--rise) 10%, var(--paper));
+}
+.guide-world .article-state-pay,
+.guide-world .article-state-neutral { --state: var(--ink); --state-tint: var(--paper); }
+.guide-world .article-state-hold { --state: var(--hold); --state-tint: var(--tint-hold); }
+.guide-world .article-state-act,
+.guide-world .article-tone-warn { --state: var(--orange); --state-tint: var(--tint-act); }
+.guide-world .article-state-back,
+.guide-world .article-state-receive,
+.guide-world .article-tone-right { --state: var(--rise); --state-tint: var(--tint-back); }
+.guide-world .article-tone-a { --state: var(--hold); --state-tint: var(--tint-hold); }
+.guide-world .article-tone-b { --state: var(--orange); --state-tint: var(--tint-act); }
+.guide-world .article-state-icon { block-size: 1.125rem; flex: none; inline-size: 1.125rem; }
+
+/* The timelines' key: the same icon and ink as the steps, in one line above
+   them, so a colour is never the only thing that says "money is held". */
+.guide-world ul.article-timeline-legend {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: .8125rem;
+  gap: .375rem 1rem;
+  line-height: 1.3;
+  list-style: none;
+  margin: 0 0 .875rem;
+  padding: 0;
+}
+.guide-world .article-timeline-legend li { align-items: center; display: flex; gap: .375rem; margin: 0; }
+.guide-world .article-timeline-legend .article-state-icon { color: var(--state); }
+/* A dated step in its state: the dot, the icon and the date take the ink. */
+.guide-world li.article-timeline-step .article-timeline-when {
+  align-items: center;
+  color: var(--state);
+  display: flex;
+  gap: .375rem;
+}
+.guide-world li.article-timeline-step .article-state-icon { margin-block-start: -0.1rem; }
+.guide-world li.article-timeline-step.article-state-hold::before,
+.guide-world li.article-timeline-step.article-state-act::before,
+.guide-world li.article-timeline-step.article-state-back::before { border-color: var(--state); }
+.guide-world li.article-timeline-step.article-state-hold::before,
+.guide-world li.article-timeline-step.article-state-back::before { background: var(--state); }
+
+/* The money's path: one tinted panel per holder, joined by an arrow that
+   turns down when the panels stack on a phone. */
+.guide-world .article-flow { margin: 1.5rem 0; }
+.guide-world ol.article-flow-steps {
+  display: grid;
+  gap: 1.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.guide-world li.article-flow-step {
+  background: var(--state-tint);
+  border-block-start: 4px solid var(--state);
+  margin: 0;
+  padding: .875rem 1rem 1rem;
+  position: relative;
+}
+.guide-world .article-flow-head { align-items: center; display: flex; gap: .5rem; margin-block-end: .25rem; }
+.guide-world .article-flow-head .article-state-icon { color: var(--state); }
+.guide-world .article-flow-label { font: 700 1.125rem/1.2 "Barlow Condensed", sans-serif; }
+.guide-world .article-flow-text { display: block; font-size: .9375rem; line-height: 1.45; }
+.guide-world li.article-flow-step + li.article-flow-step::before {
+  color: var(--state);
+  content: "→";
+  font: 700 1.375rem/1 "Barlow Condensed", sans-serif;
+  inset-block-start: 50%;
+  inset-inline-start: -1.3rem;
+  position: absolute;
+  transform: translateY(-50%);
+}
+.guide-world p.article-flow-note {
+  border-block-start: 1px solid var(--rule);
+  font-size: .875rem;
+  line-height: 1.45;
+  margin: 1rem 0 0;
+  padding-block-start: .75rem;
+}
+@media (max-width: 45.99rem) {
+  .guide-world li.article-flow-step + li.article-flow-step::before {
+    content: "↓";
+    inset-block-start: -1.5rem;
+    inset-inline-start: 50%;
+    transform: translateX(-50%);
+  }
+}
+@media (min-width: 46rem) {
+  .guide-world ol.article-flow-steps {
+    gap: 2.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  }
+}
+
+/* Two cases, each in its own colour: two panels on a wide screen, one under
+   the other on a phone, with the aspects as short coloured labels. */
+.guide-world .article-cases { display: grid; gap: 1rem; margin: 1.5rem 0; }
+.guide-world .article-case {
+  background: var(--state-tint);
+  border-block-start: 4px solid var(--state);
+  padding: 1rem 1.125rem 1.125rem;
+}
+.guide-world h3.article-case-title { font: 700 1.375rem/1.1 "Barlow Condensed", sans-serif; margin: 0 0 .75rem; }
+.guide-world .article-case-lines { display: grid; gap: .75rem; margin: 0; }
+.guide-world .article-case-lines > div {
+  border-block-start: 1px solid color-mix(in oklab, var(--state) 35%, transparent);
+  padding-block-start: .5rem;
+}
+.guide-world .article-case-lines dt { color: var(--state); font: 700 .875rem/1.2 "Barlow Condensed", sans-serif; }
+.guide-world .article-case-lines dd { font-size: .9375rem; line-height: 1.5; margin: .125rem 0 0; }
+@media (min-width: 40.01rem) {
+  .guide-world .article-cases { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+}
+
+/* One bar split between its rows, and the same rows as a legend under it: the
+   bar is decoration, the legend is what a reader and a screen reader read. */
+.guide-world p.article-spread-total { font: 700 1.0625rem/1.3 "Barlow Condensed", sans-serif; margin: 0 0 .5rem; }
+.guide-world .article-spread-bar { background: var(--rule); block-size: 1.25rem; display: flex; overflow: clip; }
+.guide-world .article-spread-segment { background: var(--state); }
+.guide-world .article-spread-segment + .article-spread-segment { border-inline-start: 2px solid var(--paper); }
+.guide-world ul.article-spread-legend { display: grid; gap: .5rem; list-style: none; margin: .75rem 0 0; padding: 0; }
+.guide-world .article-spread-legend li {
+  align-items: baseline;
+  display: grid;
+  gap: .5rem;
+  grid-template-columns: .75rem minmax(0, 1fr) auto;
+  margin: 0;
+}
+.guide-world .article-spread-swatch { align-self: center; background: var(--state); block-size: .75rem; border-radius: 50%; }
+.guide-world .article-spread-label { font-size: .9375rem; }
+.guide-world .article-spread-value { font: 700 1.125rem/1 "Barlow Condensed", sans-serif; }
+.guide-world figcaption.article-spread-note { color: var(--muted); font-size: .8125rem; line-height: 1.45; margin: .75rem 0 0; }
+
+/* A count times a rate: three card backs fanned beside the sum. */
+.guide-world .article-tally {
+  align-items: center;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  display: grid;
+  gap: .75rem 1rem;
+  grid-template-columns: auto minmax(0, 1fr);
+  margin: 1.5rem 0;
+  max-inline-size: 36rem;
+  padding: 1rem 1.125rem;
+}
+.guide-world .article-tally-stack { block-size: 4.5rem; inline-size: 4.5rem; position: relative; }
+.guide-world .article-tally-card {
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  border-radius: .35rem;
+  block-size: 100%;
+  inline-size: 68%;
+  inset-block-start: 0;
+  inset-inline-start: 16%;
+  position: absolute;
+}
+.guide-world .article-tally-card::after {
+  background: var(--hold);
+  border-radius: .2rem;
+  content: "";
+  inset: 17% 12%;
+  position: absolute;
+}
+.guide-world .article-tally-card:nth-child(1) { transform: rotate(-8deg) translateX(-13%); }
+.guide-world .article-tally-card:nth-child(3) { transform: rotate(8deg) translateX(13%); }
+.guide-world p.article-tally-line {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  font: 700 1.0625rem/1.2 "Barlow Condensed", sans-serif;
+  gap: .125rem .5rem;
+  margin: 0;
+}
+.guide-world .article-tally-count,
+.guide-world .article-tally-rate,
+.guide-world .article-tally-op { color: var(--muted); }
+.guide-world .article-tally-total { font-size: 1.75rem; }
+.guide-world figcaption.article-tally-caption {
+  color: var(--muted);
+  font-size: .8125rem;
+  grid-column: 1 / -1;
+  line-height: 1.45;
+  margin: 0;
+}
+@media (max-width: 30rem) {
+  .guide-world .article-tally-stack { block-size: 3.75rem; inline-size: 3.75rem; }
+}
+
+/* The page's opening photograph: no frame, the column's full width, and one
+   caption sentence without a list marker, since it describes the picture
+   rather than listing what to look at in it. */
+.guide-world .article-photos-hero { margin-block-start: 1.25rem; }
+.guide-world .article-photos-hero img { background: none; border: 0; }
+.guide-world .article-photos-hero .article-photos-caption { list-style: none; padding-inline-start: 0; }
+
+/* Two envelopes, the tracked one with its barcode label in the "in transit"
+   navy, the untracked one with an empty dashed label outline. Only the new
+   kind's own classes are set, so the parcel drawing other guides use keeps
+   its picture. */
+.guide-world .article-parcel-body { fill: var(--paper); stroke: var(--ink); stroke-linejoin: round; stroke-width: 1.6; }
+.guide-world .article-parcel-flap { fill: none; stroke: var(--ink); stroke-width: 1.3; }
+.guide-world .article-parcel-code { fill: none; stroke: var(--hold); stroke-width: 1.6; }
+.guide-world .article-parcel-label-empty { fill: none; stroke: var(--muted); stroke-dasharray: 3 3; stroke-width: 1.2; }
+.guide-world .article-parcel-pair-label { fill: var(--ink); font: 700 12.5px/1 "Barlow Condensed", sans-serif; text-anchor: middle; }
