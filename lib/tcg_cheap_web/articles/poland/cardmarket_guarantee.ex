@@ -96,7 +96,7 @@ defmodule TcgCheapWeb.Articles.Poland.CardmarketGuarantee do
         }
       ],
       note:
-        "Granat znaczy, że pieniądze gdzieś czekają; atrament - że płacisz albo " <>
+        "Granat znaczy, że pieniądze gdzieś czekają; atrament – że płacisz albo " <>
           "że dostaje je sprzedawca."
     }
   end
