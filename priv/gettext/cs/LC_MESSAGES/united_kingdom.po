@@ -4,6 +4,11 @@ msgstr ""
 "Language: cs\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
+#: lib/tcg_cheap/countries/united_kingdom.ex:227
+#, elixir-autogen, elixir-format
+msgid "Ceny w innej walucie niż funt przeliczamy po dziennych kursach NBP. Paczka spoza Wielkiej Brytanii może dojść z cłem, VAT-em i opłatą przewoźnika."
+msgstr "Ceny v jiné měně než v librách přepočítáváme podle denních kurzů Polské národní banky (NBP). Balík ze zahraničí může dorazit s clem, DPH a poplatkem dopravce."
+
 #: lib/tcg_cheap/countries/united_kingdom.ex:16
 #, elixir-autogen, elixir-format
 msgid "wysyłka z Wielkiej Brytanii"

@@ -11,6 +11,11 @@ msgstr ""
 "Language: hu\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: lib/tcg_cheap/countries/united_kingdom.ex:227
+#, elixir-autogen, elixir-format
+msgid "Ceny w innej walucie niż funt przeliczamy po dziennych kursach NBP. Paczka spoza Wielkiej Brytanii może dojść z cłem, VAT-em i opłatą przewoźnika."
+msgstr "A nem fontban megadott árakat a napi NBP-árfolyamokon számoljuk át. A külföldről érkező csomag vámmal, áfával és a szállító díjával érkezhet."
+
 #: lib/tcg_cheap/countries/united_kingdom.ex:16
 #, elixir-autogen, elixir-format
 msgid "wysyłka z Wielkiej Brytanii"

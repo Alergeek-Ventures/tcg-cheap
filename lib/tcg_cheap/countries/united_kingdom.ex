@@ -211,13 +211,23 @@ defmodule TcgCheap.Countries.UnitedKingdom do
         )
       )
 
+  # Only a price the guide actually shows from a shop abroad needs the note on
+  # that shop's price and page; without one, the paragraph keeps what holds for
+  # the Cardmarket reference the verdict compares with.
   @impl TcgCheapWeb.RegionText
-  def foreign_shops_note,
-    do:
+  def foreign_shops_note do
+    if TcgCheapWeb.RegionText.delivers_abroad?(:sealed) do
       dgettext(
         "united_kingdom",
         "Cena sklepu z zagranicy to ta, którą sklep podaje kupującym z Wielkiej Brytanii. Ceny w innej walucie niż funt przeliczamy po dziennych kursach NBP. Paczka spoza Wielkiej Brytanii może dojść z cłem, VAT-em i opłatą przewoźnika. Strona sklepu może być w innym języku."
       )
+    else
+      dgettext(
+        "united_kingdom",
+        "Ceny w innej walucie niż funt przeliczamy po dziennych kursach NBP. Paczka spoza Wielkiej Brytanii może dojść z cłem, VAT-em i opłatą przewoźnika."
+      )
+    end
+  end
 
   @impl TcgCheapWeb.RegionText
   def markdown_method(window),
