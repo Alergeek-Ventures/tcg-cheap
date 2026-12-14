@@ -112,8 +112,8 @@ defmodule TcgCheapWeb.Articles.Czechia.WhereToBuy do
       shops_empty_heading: "České obchody",
       shops_empty: "Dnes nemá v našich datech skladem žádný český obchod.",
       shops_basis:
-        "%{shops} v pořadí podle produktů skladem; cena je nejnižší doprava, kterou " <>
-          "obchod uvádí.",
+        "%{shops} v pořadí podle produktů skladem; částka je nejnižší cena dopravy, " <>
+          "kterou obchod uvádí.",
       singles_heading: "Kusové karty",
       singles_none:
         "Kusové karty nemá skladem žádný český obchod; u karty, kterou prodává " <>
