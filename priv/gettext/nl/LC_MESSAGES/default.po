@@ -5114,7 +5114,7 @@ msgstr "Sets in de winkels"
 #: lib/tcg_cheap_web/components/listing_components.ex:313
 #, elixir-autogen, elixir-format
 msgid "Cardmarket (bez wysyłki): %{price}"
-msgstr "Cardmarket (zonder levering): %{price}"
+msgstr "Cardmarket (excl. verzending): %{price}"
 
 #: lib/tcg_cheap_web/shops_text.ex:51
 #, elixir-autogen, elixir-format
