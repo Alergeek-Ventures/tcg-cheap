@@ -2496,6 +2496,8 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
    photo and must keep the guide's own size and spacing. */
 .guide-world .article-kind .article-kind-title { align-self: end; font: 700 1.75rem/1.05 "Barlow Condensed", sans-serif; grid-area: title; margin: 0 0 .75rem; }
 .guide-world .article-kind .boosters-type-body p { margin: 0 0 .625rem; }
+/* A kind without a price names its product under the picture, at every width. */
+.guide-world .article-kind .article-kind-product { font-size: .8125rem; line-height: 1.25; margin: .375rem 0 0; text-align: center; }
 @media (max-width: 36rem) { .guide-world .article-kind .article-kind-title { align-self: center; font-size: 1.5rem; margin: 0; } }
 
 /* ---- Colour that means a state, and the blocks that use it ----------------
@@ -3018,8 +3020,7 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
   /* The slab's certificate line is a label too. */
   & .article-slab-cert { font-size: 13px; }
   /* The kind's photo takes 40 % of the column on a phone, so the product reads
-     beside its own name; the name sits under the picture at every width. */
-  & .article-kind .article-kind-product { font-size: .8125rem; line-height: 1.25; margin: .375rem 0 0; text-align: center; }
+     beside its own name. */
   @media (max-width: 36rem) {
     & .article-kind .boosters-type-head { grid-template-columns: minmax(0, 40%) minmax(0, 1fr); }
   }
