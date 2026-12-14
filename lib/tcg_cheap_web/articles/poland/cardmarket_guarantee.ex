@@ -4,10 +4,13 @@ defmodule TcgCheapWeb.Articles.Poland.CardmarketGuarantee do
   seller's money, what happens when a tracked shipment does not arrive, and
   where the protection ends.
 
-  The page answers with two timelines - a tracked parcel that does not arrive,
-  and a parcel the buyer does not confirm - then with the two remedies side by
-  side: a card whose grade is wrong and a return without a reason. It quotes no
-  prices and shows no cards, so its date is the day the rules were read.
+  The page opens on the money's path - buyer, Cardmarket, seller - drawn as
+  three coloured panels, then answers with two timelines and the two remedies
+  side by side. The colours are the page's own key: navy while the money waits
+  somewhere, orange for a deadline the buyer has to meet, green when the money
+  comes back or moves on; every block names its colours in words, and the
+  drawing and the panels carry no colour alone. It quotes no prices and shows
+  no cards, so its date is the day the rules were read.
 
   The rules are Cardmarket's own, from the help pages linked in the sources and
   read on the day in the article's note; the Polish overlay on the 14-day
@@ -50,19 +53,48 @@ defmodule TcgCheapWeb.Articles.Poland.CardmarketGuarantee do
   @impl true
   def blocks(data) do
     [
+      {:flow, money_path()},
       {:lead, lead()},
       {:chips, chips()},
+      {:diagram, parcel_pair()},
       {:h2, "Gdy paczka nie dotrze"},
       {:timeline, lost_timeline()},
       {:h2, "Gdy nie potwierdzisz odbioru"},
       {:timeline, confirm_timeline()},
       {:h2, "Dwa powody zwrotu"},
-      {:compare, remedies()},
+      {:cases, remedies()},
       {:p, help_sentence()},
       {:note, facts_note(data.facts_checked_on)},
       {:h2, "Źródła"},
       {:sources, sources()}
     ]
+  end
+
+  # The page's opening picture: who holds the money between the payment and
+  # the confirmation. The closing line is the lead's own promise, drawn as the
+  # fourth state rather than a fourth panel.
+  defp money_path do
+    %{
+      title: "Droga pieniędzy: kupujący, Cardmarket, sprzedawca",
+      steps: [
+        %{
+          label: "Płacisz",
+          text: "Cena karty i dostawa trafiają do Cardmarketu, nie do sprzedawcy.",
+          state: :pay
+        },
+        %{
+          label: "Cardmarket trzyma",
+          text: "Pieniądze czekają u Cardmarketu, dopóki nie potwierdzisz odbioru.",
+          state: :hold
+        },
+        %{
+          label: "Sprzedawca dostaje",
+          text: "Po potwierdzeniu Cardmarket przekazuje pieniądze sprzedawcy.",
+          state: :receive
+        }
+      ],
+      note: "Gdy paczka nie dotrze, pieniądze wracają do ciebie, a sprzedawca ich nie dostaje."
+    }
   end
 
   defp lead do
@@ -90,24 +122,66 @@ defmodule TcgCheapWeb.Articles.Poland.CardmarketGuarantee do
     ]
   end
 
+  # The two parcels the page's thresholds are about, drawn side by side: the
+  # tracked one carries its barcode label, the untracked one an empty outline.
+  # The legend states the difference in words, so nothing is left to the label
+  # on the envelope alone.
+  defp parcel_pair do
+    %{
+      kind: :parcel_pair,
+      title: "Dwie paczki: śledzona i bez śledzenia",
+      description:
+        "Dwie koperty obok siebie: lewa z naklejką i kodem kreskowym, prawa z pustym " <>
+          "konturem naklejki.",
+      labels: ["śledzona", "bez śledzenia"],
+      callouts: [
+        "Śledzona: numer na naklejce pozwala sprawdzić, gdzie jest paczka.",
+        "Bez śledzenia: bez numeru, więc po 40 dniach system potwierdza odbiór sam."
+      ]
+    }
+  end
+
   # The lost tracked parcel's own calendar: Cardmarket keeps the buyer's money
-  # through every step, so each step names the deadline it measures. The
-  # deadlines that are not about a lost parcel are the next timeline's.
+  # through every step, so each step names the deadline it measures, and the
+  # one step that returns the money is green.
   defp lost_timeline do
     %{
       title: "Śledzona paczka, która nie dotarła",
+      legend: [
+        %{state: :hold, label: "pieniądze czekają u Cardmarketu"},
+        %{state: :act, label: "twój termin"},
+        %{state: :back, label: "pieniądze wracają do ciebie"}
+      ],
       paths: [
         %{
           label: "Śledzona",
           steps: [
-            %{when: "Start", text: "płacisz za śledzenie, sprzedawca potwierdza wysyłkę"},
-            %{when: "14 dni po potwierdzeniu", text: "pojawia się „Did arrive? -> NO”"},
+            %{
+              when: "Start",
+              text: "płacisz za śledzenie, sprzedawca potwierdza wysyłkę",
+              state: :hold
+            },
+            %{
+              when: "14 dni po potwierdzeniu",
+              text: "pojawia się „Did arrive? -> NO”",
+              state: :act
+            },
             %{
               when: "14 dni sprzedawcy",
-              text: "na numer śledzenia i postępowanie pocztowe; inaczej zwrot całości"
+              text: "na numer śledzenia i postępowanie pocztowe",
+              state: :hold
             },
-            %{when: "30 dni", text: "od wysyłki można wszcząć postępowanie pocztowe"},
-            %{when: "Do 3 miesięcy", text: "trwa badanie, a Cardmarket czeka z rozstrzygnięciem"}
+            %{when: "Brak dowodu wysyłki", text: "zwrot całości do ciebie", state: :back},
+            %{
+              when: "30 dni",
+              text: "od wysyłki można wszcząć postępowanie pocztowe",
+              state: :act
+            },
+            %{
+              when: "Do 3 miesięcy",
+              text: "trwa badanie, a Cardmarket czeka z rozstrzygnięciem",
+              state: :hold
+            }
           ]
         }
       ]
@@ -119,16 +193,20 @@ defmodule TcgCheapWeb.Articles.Poland.CardmarketGuarantee do
   defp confirm_timeline do
     %{
       title: "Paczka bez potwierdzenia odbioru",
+      legend: [
+        %{state: :act, label: "twój termin"},
+        %{state: :receive, label: "pieniądze przechodzą do sprzedawcy"}
+      ],
       paths: [
         %{
           label: "Śledzona",
           steps: [
-            %{when: "7 dni", text: "na potwierdzenie odbioru, gdy pomoże Cardmarket"}
+            %{when: "7 dni", text: "na potwierdzenie odbioru, gdy pomoże Cardmarket", state: :act}
           ]
         },
         %{
           label: "Bez śledzenia",
-          steps: [%{when: "40 dni", text: "system potwierdza odbiór sam"}]
+          steps: [%{when: "40 dni", text: "system potwierdza odbiór sam", state: :receive}]
         }
       ]
     }
@@ -136,34 +214,53 @@ defmodule TcgCheapWeb.Articles.Poland.CardmarketGuarantee do
 
   # The two remedies, the aspects a buyer weighs before writing to the seller:
   # what can be asked for, by when, who pays the return, and when it applies.
+  # Each case keeps its colour: orange where the card's condition is the
+  # question, green where the 14-day right is.
   defp remedies do
     %{
-      columns: ["Stan się nie zgadza", "Zwrot bez powodu"],
-      rows: [
-        [
-          "Czego możesz żądać",
-          "Zwrotu części ceny: Cardmarket proponuje 10% wartości produktu za każdy " <>
-            "stopień różnicy w ocenie stanu. To **propozycja**, a nie należne " <>
-            "uprawnienie, więc przy karcie „played” możesz jej nie przyjąć; gdy strony " <>
-            "się nie zgodzą, sprawę przejmuje obsługa klienta.",
-          "Zwrotu całej ceny, gdy odeślesz zakup."
-        ],
-        [
-          "W jakim czasie",
-          "Zasady nie podają terminu na zgłoszenie stanu: zgłoś różnicę, gdy ją zobaczysz.",
-          "14 dni."
-        ],
-        [
-          "Kto płaci za odesłanie",
-          "Zasady stanu karty tego nie mówią; spór rozstrzyga obsługa klienta.",
-          "Kupujący."
-        ],
-        [
-          "Kiedy przysługuje",
-          "Gdy stopień lub stan karty różni się od opisu w ofercie.",
-          "Tylko gdy sprzedaje firma, kupuje osoba prywatna, a adres kupującego lub " <>
-            "sprzedawcy jest w UE."
-        ]
+      cases: [
+        %{
+          title: "Stan się nie zgadza",
+          tone: :warn,
+          lines: [
+            %{
+              label: "Czego możesz żądać",
+              text:
+                "Zwrotu części ceny: Cardmarket proponuje 10% wartości produktu za każdy " <>
+                  "stopień różnicy w ocenie stanu. To **propozycja**, a nie należne " <>
+                  "uprawnienie, więc przy karcie „played” możesz jej nie przyjąć; gdy " <>
+                  "strony się nie zgodzą, sprawę przejmuje obsługa klienta."
+            },
+            %{
+              label: "W jakim czasie",
+              text:
+                "Zasady nie podają terminu na zgłoszenie stanu: zgłoś różnicę, gdy ją zobaczysz."
+            },
+            %{
+              label: "Kto płaci za odesłanie",
+              text: "Zasady stanu karty tego nie mówią; spór rozstrzyga obsługa klienta."
+            },
+            %{
+              label: "Kiedy przysługuje",
+              text: "Gdy stopień lub stan karty różni się od opisu w ofercie."
+            }
+          ]
+        },
+        %{
+          title: "Zwrot bez powodu",
+          tone: :right,
+          lines: [
+            %{label: "Czego możesz żądać", text: "Zwrotu całej ceny, gdy odeślesz zakup."},
+            %{label: "W jakim czasie", text: "14 dni."},
+            %{label: "Kto płaci za odesłanie", text: "Kupujący."},
+            %{
+              label: "Kiedy przysługuje",
+              text:
+                "Tylko gdy sprzedaje firma, kupuje osoba prywatna, a adres kupującego lub " <>
+                  "sprzedawcy jest w UE."
+            }
+          ]
+        }
       ]
     }
   end
