@@ -316,10 +316,11 @@ defmodule TcgCheapWeb.Article.Rows do
   priced expansion has its own rates and a rated card, so the page renders no
   comparison at all.
 
-  The card's price is its trend and the booster's the cheapest in-stock offer
-  in the market; both are without delivery, so pulling costs the offer times
-  the packs. The dearest-cards read ranks Polish prices only, so another
-  market gets nil rather than a figure in the wrong currency.
+  The card's price is its trend, without delivery, and the booster's the
+  cheapest in-stock offer in the market on its own `basis` (a shop abroad's
+  price holds its delivery); pulling costs that same offer times the packs. The
+  dearest-cards read ranks Polish prices only, so another market gets nil
+  rather than a figure in the wrong currency.
   """
   @spec newest_chase(TcgCheapWeb.Region.t()) :: map() | nil
   def newest_chase(%TcgCheapWeb.Region{market: %{code: "pl"}} = region) do
@@ -332,7 +333,7 @@ defmodule TcgCheapWeb.Article.Rows do
                page.boosters,
                &(&1.product.cardmarket_expansion_id == row.set.cardmarket_expansion_id)
              ),
-           %{packs: packs} = top when is_integer(packs) and not is_nil(top.cost) <-
+           %{packs: packs} = top when is_integer(packs) <-
              rated_card(row, region) do
         chase_row(row, top, booster, region)
       else
@@ -343,7 +344,11 @@ defmodule TcgCheapWeb.Article.Rows do
 
   def newest_chase(%TcgCheapWeb.Region{}), do: nil
 
+  # The booster's price, its basis and the cost of pulling come from one offer,
+  # so the cost is always the printed price times the printed packs.
   defp chase_row(row, top, booster, region) do
+    offer = booster.verdict.cheapest
+
     %{
       set: row.set.name,
       card: %{
@@ -355,11 +360,12 @@ defmodule TcgCheapWeb.Article.Rows do
       },
       booster: %{
         name: booster.product.name,
-        price: booster.verdict.cheapest.price,
+        price: offer.price,
+        basis: basis(offer.shop, region.market),
         path: product_path(region, booster.product)
       },
       packs: top.packs,
-      cost: top.cost
+      cost: Decimal.mult(offer.price, top.packs)
     }
   end
 
@@ -372,7 +378,7 @@ defmodule TcgCheapWeb.Article.Rows do
 
     if own_rates?(id) do
       case SetPage.read(id, row.set.name, DateTime.utc_now(), region.market).set do
-        %{top_cards: tops} -> Enum.find(tops, &(&1.packs && &1.cost))
+        %{top_cards: tops} -> Enum.find(tops, & &1.packs)
         _no_cards -> nil
       end
     end
