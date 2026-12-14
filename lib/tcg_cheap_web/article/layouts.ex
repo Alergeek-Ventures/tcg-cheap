@@ -181,10 +181,9 @@ defmodule TcgCheapWeb.Article.Layouts do
           unpriced_abroad: non_neg_integer(),
           singles_count: non_neg_integer(),
           singles_names: [String.t()],
-          # The cheapest in-stock single booster at home, and every card a
-          # shop of the market has in stock: the where-to-buy page's places.
-          cheapest_booster: map() | nil,
-          cards_in_stock: non_neg_integer()
+          # The cheapest in-stock single booster at home: the where-to-buy
+          # page's places.
+          cheapest_booster: map() | nil
         }
 
   @typedoc "One shop at home: its stock, free-delivery threshold and delivery floor."
