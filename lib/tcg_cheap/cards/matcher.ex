@@ -311,12 +311,11 @@ defmodule TcgCheap.Cards.Matcher do
     }
 
     promo_labels = promo_label_sets(parsed, index.sets)
-    sets = candidates(set_parse, index.sets, promo_labels)
-    named = Enum.filter(index.sets, &named_in_title?(&1, set_parse))
-    # Keep independent set evidence, even when a different set has a longer name.
-    # A parent label inside a subset name is redundant, not a second identity.
-    named = most_specific_sets(named)
-    category = category_sets(parsed.category, index.sets)
+    # Only the title's own text can name the card's set; a code or name found in
+    # the shop's category is category evidence, never the title's identity.
+    named = title_named_sets(set_parse, index.sets)
+    category = category_evidence(parsed, index.sets)
+    sets = candidates(set_parse, index.sets, promo_labels, category)
     evidence = Enum.uniq_by(named ++ category ++ promo_labels, & &1.id)
 
     identity =
@@ -336,6 +335,17 @@ defmodule TcgCheap.Cards.Matcher do
     cards = card_candidates(sets, parsed, index.name_extensions)
     agreed = Enum.filter(cards, & &1.name_agrees)
 
+    # The title's own code, set name or promo label may name the card outright.
+    # A set taken only from the shop's category cannot then veto that card, but
+    # it still does when it could be the same card: the same name at the same
+    # number. Otherwise the category is only where the shop filed the offer.
+    title_decided =
+      Enum.any?(agreed, fn card ->
+        title_set?(card.why) and
+          Enum.all?(named ++ promo_labels, &related_set?(card.set, &1.id)) and
+          category_lets_title_decide?(category, card, index)
+      end)
+
     # Check every independent label against the final identity, not the union
     # of candidates: two contradictory labels cannot validate each other.
     possible_sets =
@@ -344,7 +354,7 @@ defmodule TcgCheap.Cards.Matcher do
         else: Enum.map(agreed, & &1.set)
 
     conflict =
-      possible_sets != [] and
+      possible_sets != [] and not title_decided and
         not Enum.any?(possible_sets, fn id ->
           Enum.all?(named ++ promo_labels, &related_set?(id, &1.id)) and
             category_agrees?(id, category)
@@ -773,12 +783,9 @@ defmodule TcgCheap.Cards.Matcher do
     |> String.replace(CompiledRegex.get(fn -> ~r/([a-z])0+(?=\d)/ end), "\\1")
   end
 
-  defp candidates(parsed, sets, promo_labels) do
+  defp candidates(parsed, sets, promo_labels, category) do
     promo = promo_code_sets(parsed, sets)
     coded = Enum.filter(sets, &code_matches?(&1, parsed))
-
-    named = if coded == [], do: named_sets(parsed, sets), else: []
-    gallery = gallery_sets(parsed, named, sets)
 
     cond do
       # "XY 146" may still be the XY base set's card; the name decides.
@@ -789,11 +796,24 @@ defmodule TcgCheap.Cards.Matcher do
       Map.has_key?(@promo_sets, parsed.code) ->
         []
 
+      true ->
+        uncoded_candidates(parsed, sets, promo_labels, category)
+    end
+  end
+
+  defp uncoded_candidates(parsed, sets, promo_labels, category) do
+    named = title_named_sets(parsed, sets)
+    gallery = gallery_sets(parsed, named, sets)
+
+    cond do
       gallery != [] ->
         gallery
 
       named != [] ->
-        named |> most_specific_sets() |> Enum.map(&{&1, :name})
+        named |> Enum.map(&{&1, :name}) |> most_specific_tagged()
+
+      category != [] ->
+        category_candidates(parsed, category, sets)
 
       promo_labels != [] ->
         Enum.map(promo_labels, &{&1, :promo_label})
@@ -801,6 +821,13 @@ defmodule TcgCheap.Cards.Matcher do
       true ->
         total_sets(parsed.total, sets)
     end
+  end
+
+  # A gallery number belongs to the gallery of the category's set, which the
+  # category names just as the title would; it stays category evidence.
+  defp category_candidates(parsed, category, sets) do
+    gallery = for {set, _why} <- gallery_sets(parsed, category, sets), do: {set, :category}
+    Enum.map(category, &{&1, :category}) ++ gallery
   end
 
   defp total_sets(nil, _sets), do: []
@@ -854,14 +881,56 @@ defmodule TcgCheap.Cards.Matcher do
 
   defp digits_only?(text), do: Regex.match?(CompiledRegex.get(fn -> ~r/^\d+$/ end), text)
 
-  defp named_sets(parsed, sets) do
-    in_title =
-      Enum.filter(
-        sets,
-        &named_in_title?(&1, parsed)
-      )
+  # A set the title names carries the title's authority; one taken from the
+  # shop's category only describes where the shop filed the offer.
+  defp title_set?(why), do: why in [:abbreviation, :promo, :promo_label, :name, :gallery]
 
-    if in_title == [], do: category_sets(parsed.category, sets), else: in_title
+  defp title_named_sets(parsed, sets) do
+    # Keep independent set evidence, even when a different set has a longer name.
+    # A parent label inside a subset name is redundant, not a second identity.
+    sets
+    |> Enum.filter(&named_in_title?(&1, parsed))
+    |> most_specific_sets()
+  end
+
+  # The category is evidence about where the shop filed the offer: a set name in
+  # its path or a set code standing alone as a segment. It never supplies the
+  # card's identity.
+  defp category_evidence(parsed, sets) do
+    named = category_sets(parsed.category, sets)
+
+    coded =
+      Enum.filter(sets, fn set ->
+        set.base_abbreviation && MapSet.member?(parsed.category_segments, set.base_abbreviation)
+      end)
+
+    Enum.uniq_by(named ++ coded, & &1.id) |> most_specific_sets()
+  end
+
+  # A category set that names the card's own set agrees with the title. A set
+  # naming another one vetoes while it, or a subset filed under it, could be the
+  # same card: the same name at the same number. Every category set has to agree
+  # or be unable to be the card; one agreeing leaf cannot overrule another set.
+  defp category_lets_title_decide?(category, card, index) do
+    category == [] or
+      Enum.all?(category, fn set ->
+        related_set?(card.set, set.id) or not category_holds?(set, card, index.sets)
+      end)
+  end
+
+  # The number is the key the card was found by: a Classic Collection card is
+  # filed under the number printed on the original card.
+  defp category_holds?(category_set, card, sets) do
+    name = identity_name(card.name)
+    key = set_number(card.set, card.number)
+
+    sets
+    |> Enum.filter(&related_set?(&1.id, category_set.id))
+    |> Enum.any?(fn set ->
+      set.cards
+      |> Map.get(key, [])
+      |> Enum.any?(&(identity_name(&1.name) == name))
+    end)
   end
 
   # Google feeds separate a category path with ">", Shoper's Ceneo feed with " / ".
@@ -871,6 +940,16 @@ defmodule TcgCheap.Cards.Matcher do
     |> Enum.reverse()
     |> Enum.find_value([], &category_segment(&1, sets))
     |> then(fn result -> if result == :no_set, do: [], else: result end)
+  end
+
+  defp most_specific_tagged(tagged) do
+    keep =
+      tagged
+      |> Enum.map(&elem(&1, 0))
+      |> most_specific_sets()
+      |> MapSet.new(& &1.id)
+
+    Enum.filter(tagged, fn {set, _why} -> MapSet.member?(keep, set.id) end)
   end
 
   defp most_specific_sets(sets) do
@@ -946,8 +1025,8 @@ defmodule TcgCheap.Cards.Matcher do
 
   defp code_matches?(set, parsed) do
     # Match complete tokens, so MEW never matches Mew as a card's name alone.
-    set.base_abbreviation == parsed.code or
-      MapSet.member?(parsed.category_segments, set.base_abbreviation)
+    # Only the title's code: a code in the category is category evidence.
+    set.base_abbreviation == parsed.code
   end
 
   defp card_candidates(sets, parsed, extensions) do
