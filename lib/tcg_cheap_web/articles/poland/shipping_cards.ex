@@ -101,8 +101,7 @@ defmodule TcgCheapWeb.Articles.Poland.ShippingCards do
   end
 
   defp lead(%{domestic: 0} = data) do
-    "W naszej liście nie ma dziś polskich sklepów, więc o ich wysyłce nic nie " <>
-      "powiemy. " <>
+    "Dziś nie ma tu żadnego polskiego sklepu, więc jego wysyłki nie znamy. " <>
       link_or_text("Strona sklepów", data.shops_path) <> " pokazuje, co jest."
   end
 

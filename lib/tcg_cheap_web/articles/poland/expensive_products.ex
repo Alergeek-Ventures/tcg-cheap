@@ -203,8 +203,7 @@ defmodule TcgCheapWeb.Articles.Poland.ExpensiveProducts do
     [
       {:lead,
        "Dziś żaden angielski zapieczętowany produkt nie ma najtańszej oferty " <>
-         "w polskim sklepie, więc nie ma też ceny najdroższego. " <>
-         "Ceny odświeżamy codziennie."}
+         "w polskim sklepie, więc nie ma też ceny najdroższego."}
     ]
   end
 
@@ -223,7 +222,7 @@ defmodule TcgCheapWeb.Articles.Poland.ExpensiveProducts do
   defp shelf_note(_data) do
     [
       {:p,
-       "Na zdjęciach są najdroższe produkty na stanie, dla których mamy zdjęcie " <>
+       "Na zdjęciach są najdroższe produkty na stanie, które mają zdjęcie " <>
          "opakowania; pełna lista jest w tabeli poniżej."}
     ]
   end
@@ -240,7 +239,7 @@ defmodule TcgCheapWeb.Articles.Poland.ExpensiveProducts do
   end
 
   defp top_reference(%{reference: nil}) do
-    "; do tego produktu nie mamy dziś referencji Cardmarket"
+    "; do tego produktu nie ma dziś referencji Cardmarket"
   end
 
   defp top_reference(%{price: price, reference: reference}) do
@@ -407,8 +406,8 @@ defmodule TcgCheapWeb.Articles.Poland.ExpensiveProducts do
   end
 
   defp reference_sentence(%{with_reference: 0}) do
-    "Do żadnego produktu na liście nie mamy dziś referencji Cardmarket, więc " <>
-      "pokazujemy tylko cenę sklepu, bez dostawy."
+    "Żaden produkt na liście nie ma dziś referencji Cardmarket, więc widać tylko " <>
+      "cenę sklepu, bez dostawy."
   end
 
   defp reference_sentence(%{with_reference: 1, above: 1, doubled: 1}) do
@@ -426,7 +425,7 @@ defmodule TcgCheapWeb.Articles.Poland.ExpensiveProducts do
   end
 
   defp reference_sentence(data) do
-    "Referencję Cardmarket mamy dla " <>
+    "Referencja Cardmarket jest dla " <>
       of_products(data.with_reference) <>
       " z listy: " <>
       above_part(data.above) <>

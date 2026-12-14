@@ -41,7 +41,7 @@ defmodule TcgCheapWeb.Articles.Poland.Bulk do
   def description(%{total: total, under: under}) when total > 0 do
     "Card Gallery płaci " <>
       Format.price(@bulk_rate) <>
-      " za kartę w bulku. W dwóch najniższych przedziałach cenowych mamy dziś " <>
+      " za kartę w bulku. W dwóch najniższych przedziałach cenowych jest dziś " <>
       Format.cards_held(total) <> " z trendem Cardmarket " <> under <> "."
   end
 
@@ -162,14 +162,14 @@ defmodule TcgCheapWeb.Articles.Poland.Bulk do
   defp lead(%{total: 0}) do
     "Za bulk Card Gallery płaci " <>
       Format.price(@bulk_rate) <>
-      " za kartę. Dziś w dwóch najniższych przedziałach cenowych nie mamy żadnej karty " <>
+      " za kartę. Dziś w dwóch najniższych przedziałach cenowych nie ma żadnej karty " <>
       "z trendem Cardmarket."
   end
 
   defp lead(%{total: total, under: under}) do
     "Bulk rozlicza się na sztuki: Card Gallery płaci " <>
       Format.price(@bulk_rate) <>
-      " za kartę. W dwóch najniższych przedziałach cenowych mamy dziś " <>
+      " za kartę. W dwóch najniższych przedziałach cenowych jest dziś " <>
       Format.cards_held(total) <> " z trendem Cardmarket " <> under <> "."
   end
 
@@ -240,15 +240,15 @@ defmodule TcgCheapWeb.Articles.Poland.Bulk do
   defp count_text(%{own_singles: true, cards_path: path}) do
     "Liczby pochodzą z " <>
       link_or_text("listy kart", path) <>
-      ": liczymy karty z trendem Cardmarket, które są dziś na stanie w sklepach, które " <>
-      "czytamy; o przedziale decyduje trend, nie cena sklepu. Etykieta przedziału " <>
+      ": liczby obejmują karty z trendem Cardmarket, które są dziś na stanie w polskich " <>
+      "sklepach; o przedziale decyduje trend, nie cena sklepu. Etykieta przedziału " <>
       "otwiera listę kart z tym przedziałem."
   end
 
   defp count_text(%{cards_path: path}) do
     "Liczby pochodzą z " <>
       link_or_text("listy kart", path) <>
-      ". W naszym rynku nie ma dziś sklepów sprzedających single, więc liczymy karty " <>
+      ". W Polsce nie ma dziś sklepu sprzedającego single, więc liczby obejmują karty " <>
       "z katalogu, które mają trend Cardmarket; o przedziale decyduje trend, nie cena " <>
       "sklepu. Etykieta przedziału otwiera listę kart z tym przedziałem."
   end
@@ -263,8 +263,8 @@ defmodule TcgCheapWeb.Articles.Poland.Bulk do
        "Card Gallery przyjmuje karty w stanie Near Mint; wyjątkiem są karty starsze " <>
          "i vintage z lat 1998–2010. Karty mogą być angielskie lub japońskie."},
       {:p,
-       "Card Gallery publikuje swoją stawkę za bulk; stawki innych skupów za bulk nie " <>
-         "są przez nas zbierane. Stawki za karty wartościowe i drugi skup opisuje " <>
+       "Card Gallery publikuje swoją stawkę za bulk; stawek innych skupów za bulk nie " <>
+         "znamy. Stawki za karty wartościowe i drugi skup opisuje " <>
          link_or_text("przewodnik po sprzedaży", path) <>
          ". Czy pojedyncza karta jest warta więcej niż stos, sprawdzisz na stronie " <>
          "karty: trend, ceny sklepów i ocenę oferty."}

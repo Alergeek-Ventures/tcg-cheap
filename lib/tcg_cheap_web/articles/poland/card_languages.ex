@@ -159,7 +159,7 @@ defmodule TcgCheapWeb.Articles.Poland.CardLanguages do
   end
 
   defp lead do
-    "Do gry w Polsce kupuj angielskie karty: sprzedają je sklepy, które sprawdzamy, " <>
+    "Do gry w Polsce kupuj angielskie karty: sprzedają je polskie sklepy, " <>
       "a na turnieju Play! Pokémon japońskimi kartami nie zagrasz, bo regulamin " <>
       "uznaje je za oznaczone. Japońskie karty są równie oryginalne, ale to osobny " <>
       "produkt z własnym opakowaniem i rynkiem – dlatego wybiera je kolekcjoner, " <>
@@ -171,7 +171,7 @@ defmodule TcgCheapWeb.Articles.Poland.CardLanguages do
     [
       {:h2, "Angielskie karty w sklepach"},
       {:p,
-       "Dziś nie mamy zapisanego zdjęcia żadnego produktu z najnowszego zestawu. " <>
+       "Dziś żaden produkt z najnowszego zestawu nie ma tu zdjęcia. " <>
          "Ceny boosterów są na stronie " <>
          link_if(data.prices_path, "Ile kosztuje booster Pokémon?") <> "."}
     ]
@@ -189,11 +189,11 @@ defmodule TcgCheapWeb.Articles.Poland.CardLanguages do
   end
 
   defp newest_sentence(nil) do
-    "Najnowszy zestaw w sklepach, które czytamy codziennie."
+    "Najnowszy zestaw w polskich sklepach dziś."
   end
 
   defp newest_sentence(newest) do
-    "Najnowszy zestaw, " <> newest <> ", w sklepach, które czytamy codziennie."
+    "Najnowszy zestaw, " <> newest <> ", w polskich sklepach dziś."
   end
 
   defp language_section(data) do
@@ -208,12 +208,12 @@ defmodule TcgCheapWeb.Articles.Poland.CardLanguages do
            rows: [
              [
                "Gdzie kupisz",
-               "Polskie sklepy, które czytamy codziennie, i sklepy z zagranicy z dostawą do Polski.",
-               "Osobne opakowanie i osobny rynek; japońskie oferty zbieramy tylko jako przykłady."
+               "Polskie sklepy i sklepy z zagranicy z dostawą do Polski.",
+               "Osobne opakowanie i osobny rynek; japońskie oferty są tu tylko przykładami."
              ],
              [
-               "Co wyceniamy",
-               "Ceny i oferty angielskich produktów we wszystkich naszych zestawieniach.",
+               "Cena w zestawieniach",
+               "Ceny i oferty angielskich produktów we wszystkich zestawieniach na stronie.",
                "Cenę japońskiego boostera pokazujemy tylko w parze powyżej, nie w zestawieniach."
              ],
              [
@@ -279,10 +279,14 @@ defmodule TcgCheapWeb.Articles.Poland.CardLanguages do
 
     cond do
       rows == [] ->
-        [{:p, "W katalogu nie mamy dziś boostera w żadnym z wydań."}]
+        [{:p, "W katalogu nie ma dziś boostera w żadnym z wydań."}]
 
       Enum.any?(rows, &is_nil(&1.image)) ->
-        [{:p, "Zdjęć tych boosterów nie mamy, więc podajemy nazwy: " <> pair_names(rows) <> "."}]
+        [
+          {:p,
+           "Tych boosterów nie ma w katalogu ze zdjęciem, więc podajemy nazwy: " <>
+             pair_names(rows) <> "."}
+        ]
 
       true ->
         [{:products, Enum.map(rows, &pair_tile/1)}]
@@ -357,7 +361,7 @@ defmodule TcgCheapWeb.Articles.Poland.CardLanguages do
       {:p,
        "Japoński napis nie znaczy „podróbka”: japońskie karty to oficjalne wydanie, " <>
          "tak samo jak angielskie. Jak odróżnić podróbkę, pokazuje " <>
-         link_if(data.fakes_path, "nasz artykuł o podróbkach kart") <> "."}
+         link_if(data.fakes_path, "artykuł o podróbkach kart") <> "."}
     ]
   end
 
