@@ -192,11 +192,10 @@ defmodule TcgCheapWeb.PageMarkdown do
       )
 
     out_cards = Keyword.get(search, :out_cards, [])
-    set? = Keyword.get(search, :set?, false)
     banner = set_banner(Keyword.get(search, :set_banner))
     seo = filtered_description(seo, groups, Keyword.get(search, :filtered?, false))
 
-    page(seo, today, [banner | cards_groups(cards, out_cards, groups, search, set?)])
+    page(seo, today, [banner | cards_groups(cards, out_cards, groups, search, banner != nil)])
   end
 
   # A filtered list opens with its own count, as the page's results headline
@@ -239,20 +238,24 @@ defmodule TcgCheapWeb.PageMarkdown do
   # list's own heading, as the page's results do, then the cards under theirs.
   # The page states what its prices are there too, and no delivery: no shop
   # has the card, so there is none to charge.
-  defp cards_groups(_cards, out_cards, %{stock: :out} = groups, search, _set?) do
+  defp cards_groups(_cards, out_cards, %{stock: :out} = groups, search, set_banner?) do
     [
-      section(gettext("Karty"), [card_counter(groups), cards_intro(nil), card_prices(search)]),
+      section(gettext("Karty"), [
+        card_counter(groups),
+        cards_intro(set_banner?),
+        card_prices(search)
+      ]),
       cards_out(out_cards, groups, search)
     ]
   end
 
-  defp cards_groups(cards, out_cards, groups, search, set?) do
-    delivery = delivery_note(cards, set?)
+  defp cards_groups(cards, out_cards, groups, search, set_banner?) do
+    delivery = delivery_note(cards, set_banner?)
 
     [
       section(gettext("Karty"), [
         card_counter(groups),
-        cards_intro(delivery),
+        cards_intro(set_banner?),
         card_prices(search),
         delivery,
         cards_table(cards),
@@ -306,6 +309,8 @@ defmodule TcgCheapWeb.PageMarkdown do
   # The page states the delivery above the list of the region's shops, as the
   # HTML page does, not of a page of its rows; a set page states it in its own
   # copy.
+  # The banner above a set's list states the prices without delivery, so the
+  # line under it leaves that out and the list's own note on delivery with it.
   defp delivery_note(_cards, true), do: nil
 
   defp delivery_note(_cards, false),
@@ -339,13 +344,14 @@ defmodule TcgCheapWeb.PageMarkdown do
   defp cut_note(_more?, _loaded, _count), do: nil
 
   # The list's price basis, in the page's words above it, with where the whole
-  # catalogue is. Where a sentence on delivery follows (`delivery`), it says
-  # the prices are without delivery, so this line leaves that out.
-  defp cards_intro(delivery) do
+  # catalogue is. The set's banner above (`set_banner?`) states the prices
+  # without delivery exactly when it renders; elsewhere this line says it, and
+  # the list's sentence on delivery follows it.
+  defp cards_intro(set_banner?) do
     [
-      if(is_nil(delivery),
-        do: gettext("Cena to trend na Cardmarket, bez wysyłki, w walucie tego kraju."),
-        else: gettext("Cena to trend na Cardmarket w walucie tego kraju.")
+      if(set_banner?,
+        do: gettext("Cena to trend na Cardmarket w walucie tego kraju."),
+        else: gettext("Cena to trend na Cardmarket, bez wysyłki, w walucie tego kraju.")
       ),
       gettext("Pełna lista rozszerzeń: %{url}", url: url(~p"/llms.txt"))
     ]
