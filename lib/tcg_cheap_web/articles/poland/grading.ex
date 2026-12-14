@@ -193,9 +193,9 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
         "Rysunek slabu: etykieta z oceną, karta w środku, numer certyfikatu " <>
           "i zgrzewany pojemnik.",
       callouts: [
-        "Etykieta: nazwa karty i ocena od 1 do 10, z ocenami połówkowymi.",
+        "Etykieta: nazwa karty i ocena w skali od 1 do 10.",
         "Karta w środku, widoczna przez tworzywo.",
-        "Numer certyfikatu i kod QR do sprawdzenia w serwisie firmy.",
+        "Numer certyfikatu na etykiecie; firmy mają wyszukiwarkę numeru.",
         "Zgrzewany pojemnik, odporny na próby otwarcia."
       ]
     }

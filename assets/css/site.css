@@ -2220,7 +2220,7 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
 .guide-world .article-slab-case { fill: var(--paper); stroke: var(--ink); stroke-linejoin: round; stroke-width: 2.5; }
 .guide-world .article-slab-seam { fill: none; stroke: var(--muted); stroke-dasharray: 4 3; stroke-width: 1; }
 .guide-world .article-slab-label { fill: var(--bench-light); stroke: var(--ink); stroke-width: 1.5; }
-.guide-world .article-slab-cert { fill: var(--ink); font-family: "Azeret Mono", ui-monospace, monospace; font-size: 8px; }
+.guide-world .article-slab-cert { fill: var(--ink); font-family: "Azeret Mono", ui-monospace, monospace; font-size: 13px; }
 .guide-world .article-slab-grade { fill: var(--ink); }
 .guide-world .article-slab-grade-text { dominant-baseline: central; fill: var(--bench-light); font: 700 20px/1 "Barlow Condensed", sans-serif; text-anchor: middle; }
 .guide-world .article-slab-qr { fill: none; stroke: var(--ink); stroke-width: 1; }
