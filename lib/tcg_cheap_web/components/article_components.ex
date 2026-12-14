@@ -30,6 +30,77 @@ defmodule TcgCheapWeb.ArticleComponents do
   # guard below makes adding one fail loudly rather than silently render in the
   # visitor's language.
 
+  # The guides' brand marks in one table: the file, the file's own pixel size
+  # so the browser reserves the box before the image arrives, and the optical
+  # multiplier that brings every mark to the same visual height. Height here is
+  # optical, not the bounding box: a solid all-caps wordmark reads heavier than
+  # a lowercase one drawn to the same box, so it takes a smaller box to sit at
+  # the same weight beside its neighbours. A file missing from the table fails
+  # loudly rather than rendering an unsized mark.
+  @brands %{
+    "allegro" => %{name: "Allegro", w: 145, h: 50, optical: 0.92},
+    "allegro-lokalnie" => %{name: "Allegro Lokalnie", w: 1004, h: 134, optical: 0.92},
+    "cardmarket" => %{name: "Cardmarket", w: 2805, h: 395, optical: 0.94},
+    "vinted" => %{name: "Vinted", w: 83, h: 27, optical: 1.0},
+    "olx" => %{name: "OLX", w: 207, h: 119, optical: 0.9},
+    "facebook" => %{name: "Facebook", w: 2938, h: 427, optical: 0.94},
+    "cgc" => %{name: "CGC", w: 301, h: 93, optical: 0.95},
+    "psa" => %{name: "PSA", w: 405, h: 152, optical: 1.0},
+    "pca" => %{name: "PCA", w: 426, h: 142, optical: 1.18}
+  }
+
+  attr :src, :string, required: true, doc: "the mark's file under /images/brands"
+  attr :size, :atom, default: :row, values: [:row, :head, :hero]
+
+  attr :decorative, :boolean,
+    default: false,
+    doc: "true where the words beside it already name the brand"
+
+  @doc """
+  A brand's own mark, drawn straight on whatever it lands on: no plate, no
+  border, no tint of ours. The size is one of the kit's three optical heights,
+  a list row, a section head or the money path's figure, and the mark's own
+  width and height ride on the `img` so the row does not jump while it loads.
+  Its `alt` is the brand's name unless the words beside it already say it.
+  """
+  def brand_mark(assigns) do
+    brand = assigns.src |> Path.basename() |> Path.rootname()
+    spec = Map.fetch!(@brands, brand)
+
+    assigns =
+      assign(assigns,
+        brand: brand,
+        name: spec.name,
+        w: spec.w,
+        h: spec.h,
+        optical: spec.optical
+      )
+
+    ~H"""
+    <img
+      class={["article-brand", "article-brand-" <> Atom.to_string(@size), "article-brand-" <> @brand]}
+      style={"--brand-optical: #{@optical}"}
+      src={@src}
+      alt={if @decorative, do: "", else: @name}
+      width={@w}
+      height={@h}
+      loading="lazy"
+      decoding="async"
+    />
+    """
+  end
+
+  @doc """
+  The brand a mark's file belongs to, or nil for a file that is not one: a list
+  row whose name repeats it does not print that name a second time.
+  """
+  def brand_name(src) do
+    case Map.fetch(@brands, src |> Path.basename() |> Path.rootname()) do
+      {:ok, spec} -> spec.name
+      :error -> nil
+    end
+  end
+
   attr :read, :map,
     required: true,
     doc: "the article read for the page (`TcgCheapWeb.Article.read/2`)"
@@ -45,14 +116,10 @@ defmodule TcgCheapWeb.ArticleComponents do
       class="expensive-section expensive-column expensive-prose"
     >
       <h2>
-        <img
-          :if={section.logo}
-          class="article-section-logo"
-          src={section.logo.src}
-          alt=""
-          height="24"
-          loading="lazy"
-        />{inline(section.title)}
+        <%!-- The heading's own words already name the brand, so the mark is
+        decoration here and keeps an empty `alt`. --%>
+        <.brand_mark :if={section.logo} src={section.logo.src} size={:head} decorative />
+        {inline(section.title)}
       </h2>
       <.article_block
         :for={block <- section.blocks}
@@ -711,12 +778,24 @@ defmodule TcgCheapWeb.ArticleComponents do
 
   attr :list, :map, required: true
 
+  # A wordmark already says the brand's name: printing that name again beside
+  # it would set the same word twice on one line. The name stays in the mark's
+  # `alt` and in the row data, so the .md twin still reads it.
+  defp repeats_name?(row) do
+    case row[:logo] do
+      src when is_binary(src) -> brand_name(src) == row.name
+      _ -> false
+    end
+  end
+
   @doc """
   The compact comparison list: one row per place, platform or firm, a mark at
   the row head, its name, the key fact in bold ink, one muted line and the
   row's optional 2 to 3 short cells (columns of at most six words each). A row
   with a `url` links its name out. A row of a named company takes the brand's
-  own mark (`logo`) on a light plate; a generic place keeps its glyph. On a
+  own mark (`logo`) straight on the row's surface; a generic place keeps its
+  glyph. A wordmark already spells the name, so a row whose mark belongs to the
+  brand it names drops the printed name and keeps it in the mark's `alt`. On a
   phone each row is a stack with the cells as a labelled grid; from 48rem the
   same rows are a real table.
   """
@@ -742,19 +821,9 @@ defmodule TcgCheapWeb.ArticleComponents do
         <tr :for={row <- @rows}>
           <th scope="row">
             <span class="article-compare-list-head">
-              <img
-                :if={row[:logo]}
-                class={[
-                  "article-compare-list-logo",
-                  row[:logo_tall] && "article-compare-list-logo-tall"
-                ]}
-                src={row.logo}
-                alt=""
-                height="22"
-                loading="lazy"
-              />
+              <.brand_mark :if={row[:logo]} src={row.logo} size={:row} />
               <.place_icon :if={!row[:logo] and @show_mark? and row[:icon]} icon={row[:icon]} />
-              <span class="article-compare-list-name">
+              <span :if={!repeats_name?(row)} class="article-compare-list-name">
                 <a :if={row[:url]} href={row.url} rel="noopener">{inline(row.name)}</a>
                 <span :if={!row[:url]}>{inline(row.name)}</span>
               </span>
@@ -2238,16 +2307,15 @@ defmodule TcgCheapWeb.ArticleComponents do
   def flow(assigns) do
     ~H"""
     <figure class="article-figure article-flow" aria-label={inline(@flow.title)}>
+      <div :if={@flow[:brand]} class="article-flow-brand-band">
+        <.brand_mark src={@flow.brand.src} size={:hero} />
+      </div>
       <ol class="article-flow-steps">
         <li
           :for={step <- @flow.steps}
           class={["article-flow-step", "article-state-" <> state(step.state)]}
         >
-          <.flow_head
-            :if={step[:drawing] || step[:logo]}
-            kind={step[:drawing]}
-            logo={step[:logo]}
-          />
+          <.flow_head :if={step[:drawing]} kind={step[:drawing]} />
           <span class="article-flow-head">
             <.state_icon :if={!step[:drawing]} state={step.state} />
             <span class="article-flow-label">{inline(step.label)}</span>
@@ -2261,26 +2329,14 @@ defmodule TcgCheapWeb.ArticleComponents do
   end
 
   attr :kind, :atom, default: nil
-  attr :logo, :map, default: nil
 
   # The head of a flow panel: the buyer's hand with its banknote, the
   # marketplace's hold with an hourglass, the seller's hand with the money in
-  # it. A panel about one named company takes that company's mark instead of a
-  # drawing of an invented object; filled shapes in the guide's inks, no
-  # lettering, so the panel's own words stay the only text.
+  # it. Filled shapes in the guide's inks, no lettering, so the panel's own
+  # words stay the only text.
   defp flow_head(assigns) do
     ~H"""
-    <%!-- A panel that is about one company shows that company's own mark on
-    the page's plate, inside the state's border, with the state's marker
-    beside it; the drawn object stands in only for a place with no mark. --%>
-    <span :if={@logo} class="article-flow-brand">
-      <img src={@logo.src} alt={@logo.name} height="20" loading="lazy" />
-      <svg class="article-flow-brand-mark" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
-        <path d="M2 1h8L6 6l4 5H2l4-5z" />
-      </svg>
-    </span>
     <svg
-      :if={!@logo}
       class="article-flow-head-drawing"
       viewBox="0 0 96 84"
       aria-hidden="true"

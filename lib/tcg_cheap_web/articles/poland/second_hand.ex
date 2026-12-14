@@ -366,7 +366,7 @@ defmodule TcgCheapWeb.Articles.Poland.SecondHand do
       %{
         icon: :forum,
         name: "Grupa na Facebooku i giełda",
-        logo: "/images/brands/facebook.png",
+        logo: "/images/brands/facebook.svg",
         cells: ["nic", "nie ma terminów", "umowa i Kodeks cywilny"]
       }
     ]
