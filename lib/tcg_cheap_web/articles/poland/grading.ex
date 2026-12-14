@@ -334,6 +334,7 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
         },
         %{
           name: "AOG · Schwaig",
+          mark_text: "AOG",
           key: "Value Guard ubezpiecza kartę do 100 €",
           line: "Wysyłasz sam. Sklep i formularz są po niemiecku.",
           cells: ["23,90 €", "100 €", "ok. 35 dni roboczych"]

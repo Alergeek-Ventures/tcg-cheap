@@ -798,8 +798,9 @@ defmodule TcgCheapWeb.ArticleComponents do
   Every row of a list that shows marks has the same head: a mark zone of one
   fixed height, then the row's whole name in the list's name face. The zone
   holds the company's own mark (`logo`) or, for a generic place, its glyph
-  (`icon`); a named company with no usable mark keeps the empty zone rather
-  than a glyph or a word set in a mark's place. So every name, mark or no
+  (`icon`); a named company with no usable mark sets its own short name there
+  (`mark_text`) in the heading face, at the visual weight of the marks
+  beside it, never a glyph of ours. So every name, mark or no
   mark, starts at the same place, and a mark is never the only thing naming a
   row. On a phone the name leads the row's first line and the zone closes it at
   the far edge, so every name starts at one x and every mark ends at one x;
@@ -832,7 +833,14 @@ defmodule TcgCheapWeb.ArticleComponents do
             <span class="article-compare-list-head">
               <.mark_zone :if={@show_mark?} kind={:row}>
                 <.brand_mark :if={row[:logo]} src={row.logo} label={row.name} />
-                <.place_icon :if={!row[:logo] and row[:icon]} icon={row[:icon]} />
+                <span
+                  :if={!row[:logo] and row[:mark_text]}
+                  class="article-mark-text"
+                  aria-hidden="true"
+                >
+                  {row.mark_text}
+                </span>
+                <.place_icon :if={!row[:logo] and !row[:mark_text] and row[:icon]} icon={row[:icon]} />
               </.mark_zone>
               <span class="article-compare-list-name">
                 <a :if={row[:url]} href={row.url} rel="noopener">{inline(row.name)}</a>

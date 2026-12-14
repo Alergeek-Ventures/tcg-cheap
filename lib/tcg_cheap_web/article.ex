@@ -371,7 +371,8 @@ defmodule TcgCheapWeb.Article do
   One row of `:compare_list`: its `icon` (a filled mark: `:shop`,
   `:marketplace`, `:auction`, `:chain`, `:league`, `:abroad`,
   `:local`, `:forum`, `:desk` or `:firm`) or a named company's own mark
-  (`logo`, a file under /images/brands), its name (linked out through `url`
+  (`logo`, a file under /images/brands) or, for a company with no usable
+  mark, its short name set as one (`mark_text`), its name (linked out through `url`
   when given), the key fact in bold ink (`key`), one muted line (`line`), an
   optional figure of today's read (`fact`) and one short cell per column, each
   of at most six words. The row always prints its whole name; the mark only
@@ -381,6 +382,7 @@ defmodule TcgCheapWeb.Article do
           required(:name) => String.t(),
           optional(:icon) => atom(),
           optional(:logo) => String.t(),
+          optional(:mark_text) => String.t(),
           optional(:fact) => String.t() | nil,
           optional(:key) => String.t() | nil,
           optional(:line) => String.t() | nil,
