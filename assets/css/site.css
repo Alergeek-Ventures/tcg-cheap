@@ -2305,6 +2305,35 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
 /* Two options compared: two columns on a wide screen with the aspect in
    Barlow and each option's name on a ruled header; on a phone each aspect is
    a paper card, its option labels beside the values. */
+/* The compact comparison list: one row per place, platform or firm, its filled
+   mark at the head, the name, the key fact in bold ink, one muted line and up
+   to three short cells. Rows stack on a phone, the cells become a labelled
+   grid, and from 48rem the same rows are a table. Neutral inks only: the
+   block never tints a place. */
+.guide-world .article-compare-list { border-collapse: collapse; inline-size: 100%; margin: 1.25rem 0; }
+.guide-world .article-compare-list :is(th, td) { border-block-end: 1px solid var(--rule); padding: .625rem .75rem; text-align: start; vertical-align: top; }
+.guide-world .article-compare-list thead th { border-block-end: 2px solid var(--ink); color: var(--muted); font: 700 .8125rem/1.2 "Barlow Condensed", sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+.guide-world .article-compare-list tbody th { color: var(--ink); font-weight: 400; }
+.guide-world .article-compare-list-head { align-items: center; display: flex; gap: .625rem; }
+.guide-world .article-compare-list-icon { block-size: 2.5rem; color: var(--ink); flex: none; inline-size: 2.5rem; }
+.guide-world .article-compare-list-name { font: 700 1.0625rem/1.2 "Barlow Condensed", sans-serif; }
+.guide-world .article-compare-list-name a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+.guide-world .article-compare-list-key { display: block; font-size: .9375rem; font-weight: 700; line-height: 1.35; margin-block-start: .2rem; }
+.guide-world .article-compare-list-line { color: var(--muted); display: block; font-size: .8125rem; line-height: 1.4; }
+.guide-world .article-compare-list td { font-size: .9375rem; line-height: 1.45; }
+.guide-world .article-compare-list-cell-label { display: none; }
+@media (min-width: 48rem) {
+  .guide-world .article-compare-list tbody th { inline-size: 17rem; }
+}
+@media (max-width: 47.99rem) {
+  .guide-world .article-compare-list thead { display: none; }
+  .guide-world .article-compare-list tbody { display: grid; gap: .5rem; }
+  .guide-world .article-compare-list tr { background: var(--paper); display: grid; gap: .5rem; padding: .75rem .875rem .625rem; }
+  .guide-world .article-compare-list :is(th, td) { border: 0; display: block; padding: 0; }
+  .guide-world .article-compare-list td { display: grid; gap: 0 .5rem; grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr)); }
+  .guide-world .article-compare-list-cell-label { color: var(--muted); display: block; font: 700 .75rem/1.2 "Barlow Condensed", sans-serif; letter-spacing: .04em; text-transform: uppercase; }
+  .guide-world .article-compare-list-cell-text { display: block; }
+}
 .guide-world .article-compare { margin: 1.5rem 0; max-inline-size: 100%; }
 .guide-world .article-compare table { border-collapse: collapse; inline-size: 100%; }
 .guide-world .article-compare :is(th, td) { border-block-end: 1px solid var(--rule); padding: .625rem .75rem; text-align: start; vertical-align: top; }

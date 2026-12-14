@@ -57,6 +57,9 @@ defmodule TcgCheapWeb.Article do
       screen (`timeline()`);
     * `:compare` - two options compared in one column each, stacking on a
       phone (`compare()`);
+    * `:compare_list` - the compact comparison list: one row per place,
+      platform or firm with its filled icon, its name, the key fact in bold
+      ink, one muted line and up to three short cells (`compare_list()`);
     * `:steps` - numbered steps in a row, stacking on a phone (`step()`);
     * `:photos` - photographs the licence lets the page show, with their
       caption and credit (`photos()`).
@@ -88,6 +91,7 @@ defmodule TcgCheapWeb.Article do
           | {:timeline, timeline()}
           | {:deadlines, deadlines()}
           | {:compare, compare()}
+          | {:compare_list, compare_list()}
           | {:steps, [step()]}
           | {:photos, photos()}
           | {:flow, flow()}
@@ -315,6 +319,33 @@ defmodule TcgCheapWeb.Article do
   table stacks on a phone, each cell under its option's name.
   """
   @type compare :: %{columns: [String.t()], rows: [[String.t()]]}
+
+  @typedoc """
+  The compact comparison list: `rows` holds one `compare_list_row()` per
+  place, platform or firm, and `columns` (optional) names the 2 or 3 short
+  cells each row carries, in order. Rows stack on a phone, their cells as a
+  labelled grid, and from 48rem the same rows are a table.
+  """
+  @type compare_list :: %{
+          required(:rows) => [compare_list_row()],
+          optional(:columns) => [String.t()]
+        }
+
+  @typedoc """
+  One row of `:compare_list`: its `icon` (a filled mark: `:shop`,
+  `:marketplace`, `:auction`, `:chain`, `:league`, `:abroad`,
+  `:local`, `:forum`, `:desk` or `:firm`), its name (linked out through
+  `url` when given), the key fact in bold ink (`key`), one muted line
+  (`line`) and one short cell per column, each of at most six words.
+  """
+  @type compare_list_row :: %{
+          required(:name) => String.t(),
+          optional(:icon) => atom(),
+          optional(:key) => String.t() | nil,
+          optional(:line) => String.t() | nil,
+          optional(:cells) => [String.t()],
+          optional(:url) => String.t() | nil
+        }
 
   @typedoc """
   One step of `:steps`: its name and one line of what happens in it. The

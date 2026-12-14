@@ -181,6 +181,11 @@ defmodule TcgCheapWeb.ArticleComponents do
     ~H|<.shop_rows rows={@rows} more={@more} />|
   end
 
+  def article_block(%{block: {:compare_list, list}} = assigns) do
+    assigns = assign(assigns, list: list)
+    ~H|<.compare_list list={@list} />|
+  end
+
   # The three safe gifts, one tile a budget: the photos of what it buys, the
   # contents in a child's words, one sentence on why it cannot disappoint and
   # the total with the shop it comes from. A budget with nothing in stock is
@@ -504,6 +509,112 @@ defmodule TcgCheapWeb.ArticleComponents do
       </p>
       <a href={@row.url} class="offer-link" rel="noopener">{gettext("Do sklepu")}</a>
     </li>
+    """
+  end
+
+  attr :list, :map, required: true
+
+  @doc """
+  The compact comparison list: one row per place, platform or firm, its filled
+  icon at the row head, its name, the key fact in bold ink, one muted line and
+  the row's optional 2 to 3 short cells (columns of at most six words each).
+  A row with a `url` links its name out. On a phone each row is a stack with
+  the cells as a labelled grid; from 48rem the same rows are a real table.
+  """
+  def compare_list(assigns) do
+    ~H"""
+    <table :if={@list.rows != []} class="article-compare-list">
+      <thead>
+        <tr>
+          <td></td>
+          <th :for={column <- @list[:columns] || []} scope="col">{inline(column)}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr :for={row <- @list.rows}>
+          <th scope="row">
+            <span class="article-compare-list-head">
+              <.place_icon icon={row[:icon]} />
+              <span class="article-compare-list-name">
+                <a :if={row[:url]} href={row.url} rel="noopener">{inline(row.name)}</a>
+                <span :if={!row[:url]}>{inline(row.name)}</span>
+              </span>
+            </span>
+            <strong :if={row[:key]} class="article-compare-list-key">{inline(row.key)}</strong>
+            <span :if={row[:line]} class="article-compare-list-line">{inline(row.line)}</span>
+          </th>
+          <td :for={{cell, index} <- Enum.with_index(row[:cells] || [])}>
+            <span class="article-compare-list-cell-label">
+              {Enum.at(@list[:columns] || [], index)}
+            </span>
+            <span class="article-compare-list-cell-text">{inline(cell)}</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    """
+  end
+
+  attr :icon, :atom, default: nil
+
+  @doc false
+  # The filled mark at a comparison row's head: one solid shape per kind of
+  # place, so the eye finds a row before it reads its name.
+  def place_icon(assigns) do
+    ~H"""
+    <svg
+      class="article-compare-list-icon"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+      fill="currentColor"
+    >
+      <%= case @icon do %>
+        <% :shop -> %>
+          <path d="M2 8h20l-1.7-4.4H3.7z" />
+          <path d="M4 9.5h16V21H4z" />
+          <rect x="10" y="14" width="4" height="7" fill="var(--paper)" />
+        <% :marketplace -> %>
+          <path d="M4.5 8h15L18 21H6z" />
+          <path d="M8.5 9V6.5a3.5 3.5 0 0 1 7 0V9" fill="none" stroke="currentColor" stroke-width="2" />
+        <% :auction -> %>
+          <path d="M13.6 3 21 10.4l-3.2 3.2L10.4 6.2z" />
+          <path d="M10.8 11.2 3 19l2 2 7.8-7.8z" />
+          <path d="M3 21.5h9v1.5H3z" />
+        <% :chain -> %>
+          <path d="M4 3h10l6 5v13H4z" />
+          <rect x="7" y="11" width="10" height="2" fill="var(--paper)" />
+          <rect x="7" y="15" width="7" height="2" fill="var(--paper)" />
+          <circle cx="12" cy="7" r="2.2" fill="var(--paper)" />
+        <% :league -> %>
+          <path d="M3 4h18v4H3z" />
+          <path d="M3 10h11v4H3z" />
+          <path d="M3 16h8v4H3z" />
+        <% :abroad -> %>
+          <path d="M2 9h13v12H2z" />
+          <path d="M2 9l2.5-4h8L15 9" />
+          <path d="M15 15h7M19 11l4 4-4 4" />
+        <% :local -> %>
+          <path d="M12 2a7.5 7.5 0 0 1 7.5 7.5c0 5.5-7.5 12.5-7.5 12.5S4.5 15 4.5 9.5A7.5 7.5 0 0 1 12 2z" />
+          <circle cx="12" cy="9.5" r="2.6" fill="var(--paper)" />
+        <% :forum -> %>
+          <path d="M2 4h13v9H7l-5 4z" />
+          <path d="M9 15h13v6l-3-2H9z" />
+        <% :desk -> %>
+          <path d="M2 10h20v3H2z" />
+          <path d="M4 13h3v8H4zM17 13h3v8h-3z" />
+          <circle cx="12" cy="5.5" r="3.5" />
+        <% :firm -> %>
+          <path d="M6 2h12v16H6z" />
+          <path d="M9 18h6l-1 4h-4z" />
+          <rect x="8.5" y="5" width="7" height="2" fill="var(--paper)" />
+          <rect x="8.5" y="9" width="7" height="5" fill="var(--paper)" />
+          <rect x="8.5" y="16" width="5" height="1.6" fill="var(--paper)" />
+        <% _ -> %>
+          <circle cx="12" cy="9" r="6" />
+          <path d="M5 19h14v2H5z" />
+      <% end %>
+    </svg>
     """
   end
 
