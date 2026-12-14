@@ -53,8 +53,7 @@ defmodule TcgCheapWeb.Articles.Poland.CardmarketGuarantee do
   @impl true
   def blocks(data) do
     [
-      {:intro, %{lead: lead(), chips: chips()}},
-      {:flow, money_path()},
+      {:intro, %{lead: lead(), chips: chips(), opening: [{:flow, money_path()}]}},
       {:h2, "Gdy paczka nie dotrze"},
       {:timeline, lost_timeline()},
       {:h2, "Gdy nie potwierdzisz odbioru"},

@@ -152,8 +152,7 @@ defmodule TcgCheapWeb.Articles.Poland.Bulk do
   @impl true
   def blocks(data) do
     [
-      {:intro, %{lead: lead(data), chips: chips(data)}},
-      {:photos, stack_photo()},
+      {:intro, %{lead: lead(data), chips: chips(data), opening: [{:photos, stack_photo()}]}},
       example_section(data),
       what_section(data),
       buyback_section(data),

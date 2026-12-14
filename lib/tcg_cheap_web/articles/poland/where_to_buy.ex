@@ -88,8 +88,7 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
     rows = data.rows
 
     [
-      {:intro, %{lead: lead(rows), chips: chips(rows)}},
-      opening(data.prices),
+      {:intro, %{lead: lead(rows), chips: chips(rows), opening: opening(data.prices)}},
       places_section(data),
       stock_section(rows, data.paths),
       chase_section(data.chase, data.paths, data.prices),
