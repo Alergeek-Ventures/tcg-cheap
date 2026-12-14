@@ -838,8 +838,8 @@ defmodule TcgCheapWeb.Article.Layouts do
   `%{domestic}`), `largest` (`%{names}`, the home shops with the most
   stock, three at most), `cheapest_label`,
   `delivery_label`, `delivery_caption`, `free_label`, `free_caption`
-  (both are the lowest figures among the domestic shops with stock, and the
-  captions say so),
+  (both are the lowest figures among the domestic shops with stock, sealed or
+  single cards, and the captions say so),
   `shops_heading`, `shops_empty_heading`, `shops_empty`, `shops_basis`
   (`%{shops}`), `singles_heading`, `singles_none`, `singles_one`
   (`%{name}`), `singles_many` (`%{names}`), `abroad_heading`,

@@ -267,6 +267,11 @@ defmodule TcgCheapWeb.Article.Rows do
       |> Enum.filter(&(&1.sealed.in_stock > 0))
       |> Enum.sort_by(&{-&1.sealed.in_stock, &1.name})
 
+    # The delivery chips name every shop with stock that day, sealed or single
+    # cards, so their minima come from that whole population, not from the
+    # sealed-stocked shops the list and its stock chip count.
+    stocked_shops = Enum.filter(directory.shops, &stocked_shop?/1)
+
     singles = singles(directory.shops)
     shop_limit = Keyword.get(opts, :shops)
     abroad_limit = Keyword.get(opts, :abroad)
@@ -279,8 +284,8 @@ defmodule TcgCheapWeb.Article.Rows do
       domestic: length(directory.shops),
       largest: shops |> Enum.take(@chip_shops) |> Enum.map(& &1.name),
       products: buy_products(page, region),
-      delivery_from: min_price(shops, & &1.shipping_from),
-      free_from: min_price(shops, & &1.free_shipping_from),
+      delivery_from: min_price(stocked_shops, & &1.shipping_from),
+      free_from: min_price(stocked_shops, & &1.free_shipping_from),
       shops: shops |> take(shop_limit) |> Enum.map(&shop_row/1),
       abroad: length(priced),
       abroad_total: length(directory.abroad),
@@ -748,6 +753,8 @@ defmodule TcgCheapWeb.Article.Rows do
   end
 
   defp singles(shops), do: Enum.filter(shops, &(&1.singles.in_stock > 0))
+
+  defp stocked_shop?(shop), do: shop.sealed.in_stock + shop.singles.in_stock > 0
 
   defp min_price(shops, field) do
     shops
