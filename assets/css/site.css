@@ -340,7 +340,7 @@
 .guide-world .guide-empty .guide-empty-other-editions a { display: inline; margin-top: 0; }
 
 /* Filters: a side panel on wide screens, folded behind "Filtry" on narrow ones. */
-.guide-world .guide-browse { align-items: start; display: grid; gap: 1.5rem; }
+.guide-world .guide-browse { align-items: start; display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); }
 /* In-page links and the results jump land below the sticky masthead (and search bar). */
 html:has(.guide-world .site-header) { scroll-padding-block-start: calc(5rem + 1px); }
 .guide-world #guide-results-title { scroll-margin-block-start: calc(var(--guide-search-gap) + var(--guide-search-size)); }
@@ -821,7 +821,8 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
 .guide-world .pull-rates tbody th a { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
 @media (hover: hover) and (pointer: fine) { .guide-world .pull-rates tbody tr:hover { background: var(--bench-light); } .guide-world .pull-rates tbody th a:hover { color: var(--orange); } }
 .guide-world .pull-rates :is(th, td):first-child { inline-size: 100%; }
-.guide-world .pull-rates :is(th, td):last-child { text-align: end; white-space: nowrap; }
+.guide-world .pull-rates :is(th, td):last-child { text-align: end; }
+.guide-world .pull-rates tbody :is(th, td):last-child { white-space: nowrap; }
 .guide-world .pull-rate-detail { color: var(--muted); display: block; font-size: .8125rem; font-weight: 400; }
 /* The chance is the figure to read, so it takes the display face. */
 .guide-world .pull-rate-percent { font: 700 1.25rem/1.2 "Barlow Condensed", sans-serif; font-variant-numeric: tabular-nums; white-space: nowrap; }
