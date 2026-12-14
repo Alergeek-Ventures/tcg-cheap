@@ -3193,6 +3193,15 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
     inline-size: calc(var(--zone) * .75);
   }
   & .article-mark-zone .article-flow-head-drawing { block-size: 100%; margin: 0; }
+  /* A firm with no usable mark sets its short name in the zone instead: the
+     heading face, its caps about the height and weight of the marks around
+     it, never a headline. */
+  & .article-mark-text {
+    color: var(--ink);
+    font: 700 calc(var(--zone) * var(--mark-text-k, .8))/1 "Barlow Condensed", sans-serif;
+    letter-spacing: .02em;
+    white-space: nowrap;
+  }
 
   & .article-compare-list-head {
     align-items: center;
