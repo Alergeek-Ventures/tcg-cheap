@@ -4417,12 +4417,6 @@ msgctxt "markdown"
 msgid "Sieć"
 msgstr "Kedja"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1176
-#, elixir-autogen
-msgctxt "markdown"
-msgid "brak"
-msgstr "inget"
-
 #: lib/tcg_cheap_web/components/site_components.ex:160
 #, elixir-autogen, elixir-format
 msgid "Więcej języków"

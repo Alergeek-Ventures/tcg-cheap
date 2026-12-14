@@ -1173,7 +1173,7 @@ defmodule TcgCheapWeb.PageMarkdown do
 
   defp stock(%{in_stock: true}), do: gettext("na stanie")
   defp stock(%{preorder: true}), do: gettext("przedsprzedaż")
-  defp stock(_offer), do: pgettext("markdown", "brak")
+  defp stock(_offer), do: gettext("brak na stanie")
 
   defp cards_table([]), do: gettext("Brak kart na stanie.")
 
