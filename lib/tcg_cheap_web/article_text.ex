@@ -107,19 +107,81 @@ defmodule TcgCheapWeb.ArticleText do
 
   @doc """
   A block list split into what comes before the first heading and its sections:
-  each `:h2` opens a section of the blocks that follow it.
+  each `:h2` opens a section of the blocks that follow it. A heading carries
+  its anchor, the same slug the contents list links to, and optionally the
+  brand mark of the company the section is about.
   """
-  @spec sections([{atom(), term()}]) :: {[{atom(), term()}], [{String.t(), [{atom(), term()}]}]}
+  @spec sections([{atom(), term()}]) :: {[{atom(), term()}], [section()]}
   def sections(blocks) do
     {intro, sections} = Enum.reduce(blocks, {[], []}, &split/2)
 
     {Enum.reverse(intro),
-     sections |> Enum.reverse() |> Enum.map(fn {title, rev} -> {title, Enum.reverse(rev)} end)}
+     sections
+     |> Enum.reverse()
+     |> Enum.map(fn {title, logo, rev} ->
+       %{title: title, id: slug(title), logo: logo, blocks: Enum.reverse(rev)}
+     end)}
   end
 
-  defp split({:h2, title}, {intro, sections}), do: {intro, [{title, []} | sections]}
+  @typedoc """
+  One section of an article: its heading, the anchor that heading carries and
+  the contents list links to, the brand mark at the heading when the section is
+  about one company, and the blocks under it.
+  """
+  @type section :: %{
+          title: String.t(),
+          id: String.t(),
+          logo: %{src: String.t(), name: String.t()} | nil,
+          blocks: [{atom(), term()}]
+        }
+
+  @doc """
+  A heading's anchor: its words in lower case, Polish diacritics folded to
+  their Latin letters and everything else that is not a letter or a digit
+  collapsed into one hyphen. Two headings with the same words share an anchor,
+  so a page never repeats a heading twice.
+  """
+  @spec slug(String.t()) :: String.t()
+  def slug(title) do
+    title
+    |> fold_diacritics()
+    |> String.downcase()
+    |> String.replace(~r/[^a-z0-9]+/u, "-")
+    |> String.trim("-")
+  end
+
+  @diacritics %{
+    "ą" => "a",
+    "ć" => "c",
+    "ę" => "e",
+    "ł" => "l",
+    "ń" => "n",
+    "ó" => "o",
+    "ś" => "s",
+    "ź" => "z",
+    "ż" => "z",
+    "Ą" => "a",
+    "Ć" => "c",
+    "Ę" => "e",
+    "Ł" => "l",
+    "Ń" => "n",
+    "Ó" => "o",
+    "Ś" => "s",
+    "Ź" => "z",
+    "Ż" => "z"
+  }
+
+  defp fold_diacritics(text) do
+    text |> String.graphemes() |> Enum.map_join(&Map.get(@diacritics, &1, &1))
+  end
+
+  defp split({:h2, title}, acc), do: split({:h2, title, nil}, acc)
+
+  defp split({:h2, title, logo}, {intro, sections}),
+    do: {intro, [{title, logo, []} | sections]}
 
   defp split(block, {intro, []}), do: {[block | intro], []}
 
-  defp split(block, {intro, [{title, rev} | rest]}), do: {intro, [{title, [block | rev]} | rest]}
+  defp split(block, {intro, [{title, logo, rev} | rest]}),
+    do: {intro, [{title, logo, [block | rev]} | rest]}
 end

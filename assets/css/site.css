@@ -870,6 +870,7 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
 .guide-world .table-sources { margin: 0 0 0 auto; text-align: end; }
 @media (max-width: 42rem) { .guide-world .table-sources { margin-inline-start: 0; text-align: start; } }
 /* An article's sources: a plain list of links under its last section. */
+.guide-world .article-section-logo { background: var(--paper); block-size: 1.5rem; display: block; inline-size: auto; margin-block-end: .4rem; max-inline-size: 8rem; object-fit: contain; }
 .guide-world .article-sources { color: var(--muted); font-size: .8125rem; line-height: 1.5; margin: 0; padding-inline-start: 1rem; }
 .guide-world .article-sources li { margin-block-start: .25rem; }
 .guide-world .article-sources a { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
@@ -2190,6 +2191,23 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
 .guide-world .expensive-prose .article-photos-caption { list-style: none; margin: .5rem 0 0; padding: 0; }
 .guide-world .article-photos-credit { color: var(--muted-ink); font-size: .875rem; line-height: 1.4; margin: .35rem 0 0; }
 .guide-world .article-photos-credit a, .guide-world .article-photos-caption a { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
+/* The contents of a long guide: one closed disclosure on a phone, where an open
+   list would take the top of the page before the reader knows what it holds,
+   and the same list open in two columns at a desk. Both carry the page's own
+   words for the label; a section's anchor is the same slug its heading has. */
+.guide-world .article-toc { margin: 1.5rem 0; }
+.guide-world .article-toc-phone { border-block: 1px solid var(--rule); }
+.guide-world .article-toc-phone summary { color: var(--ink); font: 700 .9375rem/1.3 "Barlow Condensed", sans-serif; letter-spacing: .06em; padding: .65rem 0; text-transform: uppercase; }
+.guide-world .article-toc-desk { display: none; }
+.guide-world .article-toc-title { color: var(--muted); font: 700 .8125rem/1.2 "Barlow Condensed", sans-serif; letter-spacing: .06em; margin: 0 0 .5rem; text-transform: uppercase; }
+.guide-world .article-toc-list { font-size: .9375rem; line-height: 1.45; list-style: none; margin: 0; padding: 0; }
+.guide-world .article-toc-list li { margin-block-end: .3rem; }
+.guide-world .article-toc-list a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+@media (min-width: 48rem) {
+  .guide-world .article-toc-phone { display: none; }
+  .guide-world .article-toc-desk { display: block; }
+  .guide-world .article-toc-list { columns: 2; column-gap: 2rem; }
+}
 .guide-world .article-bars li { grid-template-columns: minmax(0, 10rem) minmax(0, 1fr); }
 @media (max-width: 36rem) { .guide-world .article-bars li { grid-template-columns: minmax(0, 1fr) auto; } }
 /* Product tiles: two a row on a phone, and three when the row holds three -
@@ -2358,10 +2376,24 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
 .guide-world .article-compare-list tbody th { color: var(--ink); font-weight: 400; }
 .guide-world .article-compare-list-head { align-items: center; display: flex; gap: .625rem; }
 .guide-world .article-compare-list-icon { block-size: 2.5rem; color: var(--ink); flex: none; inline-size: 2.5rem; }
+/* A named company's own mark, unmodified, on the page's light plate and at one
+   optical height down the list: the mark never sets the row's height, the
+   name beside it does. */
+.guide-world .article-compare-list-logo { background: var(--paper); block-size: 1.5rem; flex: none; inline-size: auto; max-inline-size: 7.5rem; object-fit: contain; }
+/* A mark drawn inside a square badge carries its wordmark in the middle, so at
+   the list's optical height the letters would be half the size of a plain
+   wordmark's; the badge takes the height that brings its letters back to the
+   same size as the rest. */
+.guide-world .article-compare-list-logo-tall { block-size: 2.5rem; }
+@media (min-width: 48rem) {
+  .guide-world .article-compare-list-logo { block-size: 1.75rem; }
+  .guide-world .article-compare-list-logo-tall { block-size: 2.75rem; }
+}
 .guide-world .article-compare-list-name { font: 700 1.0625rem/1.2 "Barlow Condensed", sans-serif; }
 .guide-world .article-compare-list-name a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
 .guide-world .article-compare-list-key { display: block; font-size: .9375rem; font-weight: 700; line-height: 1.35; margin-block-start: .2rem; }
 .guide-world .article-compare-list-line { color: var(--muted); display: block; font-size: .875rem; line-height: 1.4; }
+.guide-world .article-compare-list-fact { border-block-start: 1px solid var(--rule); display: block; font-size: .875rem; line-height: 1.45; margin-block-start: .5rem; padding-block-start: .5rem; }
 .guide-world .article-compare-list td { font-size: .9375rem; line-height: 1.45; }
 .guide-world .article-compare-list-cell-label { display: none; }
 @media (min-width: 48rem) {
@@ -2387,7 +2419,6 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
     max-inline-size: 100%;
     vertical-align: top;
   }
-.guide-world .article-compare-list-fact { border-block-start: 1px solid var(--rule); display: block; font-size: .875rem; line-height: 1.45; margin-block-start: .5rem; padding-block-start: .5rem; }
   .guide-world .article-compare-list-cell-label { color: var(--muted); display: block; font: 700 .6875rem/1.2 "Barlow Condensed", sans-serif; letter-spacing: .04em; text-transform: uppercase; }
   .guide-world .article-compare-list-cell-text { display: inline; }
 }
@@ -2849,6 +2880,12 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
 .guide-world .article-head-code { fill: none; stroke: var(--hold); stroke-linecap: butt; stroke-width: 2; }
 
 .guide-world .article-flow-head-drawing { block-size: 3.75rem; display: block; inline-size: auto; margin-block-end: .375rem; }
+/* A named company's mark where a drawing of an invented object used to stand:
+   the mark on the page's light plate, framed in the state's own ink, with the
+   state's marker beside it so the plate keeps the panel's meaning. */
+.guide-world .article-flow-brand { align-items: center; background: var(--paper); border: 2px solid var(--state); border-radius: 4px; display: flex; gap: .45rem; inline-size: fit-content; margin-block-end: .375rem; padding: .4rem .55rem; }
+.guide-world .article-flow-brand img { block-size: 1.75rem; inline-size: auto; max-inline-size: 12rem; object-fit: contain; }
+.guide-world .article-flow-brand-mark { block-size: .75rem; fill: var(--state); flex: none; inline-size: .75rem; }
 .guide-world .article-flow-head-drawing .fh-ink { fill: var(--ink); }
 .guide-world .article-flow-head-drawing .fh-paper { fill: var(--paper); }
 .guide-world .article-flow-head-drawing .fh-line { stroke: var(--ink); stroke-linejoin: round; stroke-width: 1.6; }
@@ -3015,14 +3052,6 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
   @media (min-width: 48rem) {
     & .article-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
-  /* A phone's card tiles carry the same picture in less padding: four of them
-     are the page's opening, and every row of padding is a row of the guide. */
-  @media (max-width: 47.99rem) {
-    & .expensive-tile { padding: .625rem; }
-    & .expensive-tile img { margin-block-end: .375rem; }
-    & .article-cards { gap: .5rem; }
-  }
-}
   /* The chips beside the lede leave a hole in the 21rem column whenever their
      count does not fill it, and squeeze a shop's name into four lines. At a
      desk the lede takes the column, the chips follow in one row across it -
@@ -3107,6 +3136,13 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
       max-inline-size: 40rem;
     }
   }
+  /* A phone's card tiles carry the same picture in less padding: four of them
+     are the page's opening, and every row of padding is a row of the guide. */
+  @media (max-width: 47.99rem) {
+    & .expensive-tile { padding: .625rem; }
+    & .expensive-tile img { margin-block-end: .375rem; }
+    & .article-cards { gap: .5rem; }
+  }
   /* The places' rows are the page's longest list: on a phone each card gives
      its name and purpose one line, then the wrong-choice line and today's
      figure, in the kit's smallest readable size. */
@@ -3148,3 +3184,4 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
     & .article-photos-league { margin-block-start: .75rem; }
     & .article-photos-league .article-photos-caption { margin-block-start: .5rem; }
   }
+}

@@ -15,7 +15,7 @@ defmodule TcgCheapWeb.Articles.Poland.Bulk do
   trend without delivery. The bands are the region's own in
   `TcgCheap.Countries.Poland`.
 
-  The page opens on a photograph of a loose-card pile, then draws what it
+  The page opens on its own figure of what bulk pays, then draws what it
   prices: the two lowest bands as one bar, split between them, and the rate
   times a hundred cards as one line beside a drawn stack. The bar's colours
   only tell the two bands apart and its legend names both, so no colour has to
@@ -152,7 +152,8 @@ defmodule TcgCheapWeb.Articles.Poland.Bulk do
   @impl true
   def blocks(data) do
     [
-      {:intro, %{lead: lead(data), chips: chips(data), opening: [{:photos, stack_photo()}]}},
+      {:intro, %{lead: lead(data), chips: chips(data), opening: []}},
+      {:toc, "Spis treści"},
       example_section(data),
       what_section(data),
       buyback_section(data),
@@ -176,28 +177,6 @@ defmodule TcgCheapWeb.Articles.Poland.Bulk do
       Format.price(@bulk_rate) <>
       " za kartę. W dwóch najniższych przedziałach cenowych jest dziś " <>
       Format.cards_held(total) <> " z trendem Cardmarket " <> under <> "."
-  end
-
-  # The page's opening photograph: the pile the whole page is about. The
-  # caption says only what the picture shows, and the credit names the author
-  # and the licence under it.
-  defp stack_photo do
-    %{
-      hero: true,
-      items: [
-        %{
-          src: "/images/guides/pokemon-collection.webp",
-          alt: "Luźne karty Pokémon rozrzucone na stole, jedna przy drugiej, bez koszulek."
-        }
-      ],
-      caption: ["Luźne karty: commony, duplikaty i energie, które trafiają do skupu jako bulk."],
-      credit:
-        "Zdjęcie: " <>
-          ArticleText.link(
-            "Jarek Tuszyński, Wikimedia Commons",
-            "https://commons.wikimedia.org/wiki/File:Pokemon_collection.jpg"
-          ) <> ", licencja CC BY-SA 4.0."
-    }
   end
 
   # The one figure the answer needs: what a bulk card pays. The count is in

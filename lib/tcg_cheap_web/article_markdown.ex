@@ -24,9 +24,9 @@ defmodule TcgCheapWeb.ArticleMarkdown do
     intro = read.intro |> Enum.map(&block/1) |> Enum.reject(&is_nil/1)
 
     sections =
-      for {title, blocks} <- read.sections do
+      for %{title: heading, blocks: blocks} <- read.sections do
         PageMarkdown.section(
-          title(title),
+          title(heading),
           blocks |> Enum.map(&block/1) |> Enum.reject(&is_nil/1)
         )
       end
@@ -39,6 +39,10 @@ defmodule TcgCheapWeb.ArticleMarkdown do
 
   defp block({:lead, text}), do: inline(text)
   defp block({:h2, _title}), do: nil
+
+  # The contents list is the Markdown page's own table of contents; a twin does
+  # not repeat it as a block.
+  defp block({:toc, _label}), do: nil
   defp block({:p, text}), do: inline(text)
 
   defp block({:list, items}), do: PageMarkdown.list(Enum.map(items, &inline/1))
