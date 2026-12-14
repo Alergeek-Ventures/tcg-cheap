@@ -15,7 +15,7 @@ defmodule TcgCheapWeb.Articles.Poland.Bulk do
   trend without delivery. The bands are the region's own in
   `TcgCheap.Countries.Poland`.
 
-  The page opens on its own figure of what bulk pays, then draws what it
+  The page opens on a photograph of a loose-card pile, then draws what it
   prices: the two lowest bands as one bar, split between them, and the rate
   times a hundred cards as one line beside a drawn stack. The bar's colours
   only tell the two bands apart and its legend names both, so no colour has to
@@ -152,8 +152,7 @@ defmodule TcgCheapWeb.Articles.Poland.Bulk do
   @impl true
   def blocks(data) do
     [
-      {:intro, %{lead: lead(data), chips: chips(data), opening: []}},
-      {:toc, "Spis treści"},
+      {:intro, %{lead: lead(data), chips: [], opening: [{:photos, stack_photo()}]}},
       example_section(data),
       what_section(data),
       buyback_section(data),
@@ -179,20 +178,32 @@ defmodule TcgCheapWeb.Articles.Poland.Bulk do
       Format.cards_held(total) <> " z trendem Cardmarket " <> under <> "."
   end
 
-  # The one figure the answer needs: what a bulk card pays. The count is in
-  # the same sentence and again in the bar's title, and a third place would
-  # repeat it within one screen.
-  defp chips(%{total: 0}), do: []
-
-  defp chips(_data) do
-    [
-      %{
-        label: "Card Gallery",
-        value: Format.price(@bulk_rate),
-        caption: "za kartę w bulku",
-        detail: nil
-      }
-    ]
+  # The page's opening photograph: the loose pile the whole page is about.
+  # The Commons original is 640 x 425, so it is served as it is, never
+  # enlarged, and the figure is capped at half that width — the width at which
+  # it is still sharp on a 2x screen. The caption says only what the picture
+  # shows, and the credit names the author and the licence under it.
+  defp stack_photo do
+    %{
+      style: "max-width: 320px",
+      items: [
+        %{
+          src: "/images/guides/pokemon-collection-640.webp",
+          alt: "Setki luźnych kart Pokémon leżących jedna na drugiej, bez koszulek.",
+          width: 640,
+          height: 425,
+          loading: "eager",
+          fetchpriority: "high"
+        }
+      ],
+      caption: ["Luźne karty: commony, duplikaty i energie, które trafiają do skupu jako bulk."],
+      credit:
+        "Zdjęcie: " <>
+          ArticleText.link(
+            "Jarek Tuszyński, Wikimedia Commons",
+            "https://commons.wikimedia.org/wiki/File:Pokemon_collection.jpg"
+          ) <> ", licencja CC BY-SA 4.0."
+    }
   end
 
   defp example_section(%{examples: []}), do: []
