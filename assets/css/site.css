@@ -1277,22 +1277,12 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
 .guide-world .expensive-column { margin-inline: auto; max-inline-size: 48rem; inline-size: 100%; }
 .guide-world .expensive-wide { margin-inline: auto; max-inline-size: 64rem; inline-size: 100%; }
 .guide-world .expensive-section { display: grid; gap: 1.5rem; }
-/* Leading follows the measure: a phone line runs about 34 characters and wants
-   1.5, the desk's 68-character line keeps the page's 1.6. */
-@media (max-width: 47.99rem) {
-  .guide-world .expensive-section { gap: 1rem; line-height: 1.5; }
-}
 .guide-world .expensive-section.expensive-prose { display: block; }
 .guide-world .expensive-prose p { margin: 0 0 1rem; text-wrap: pretty; }
 .guide-world .expensive-prose ul { list-style: disc; margin: 0 0 1rem; padding-inline-start: 1.25rem; }
 .guide-world .expensive-prose li { margin-block-end: .35rem; text-wrap: pretty; }
 .guide-world .expensive-prose ul:last-child { margin-block-end: 0; }
 .guide-world .expensive-prose p:last-child { margin-block-end: 0; }
-/* Prose in a mono face runs about 80 characters in the 768 px column: 68 keeps
-   a paragraph readable. Lists of the page's own blocks keep their own width. */
-@media (min-width: 48rem) {
-  .guide-world .expensive-prose :is(p, ul, ol):not([class]) { max-inline-size: 68ch; }
-}
 
 /* A section heading sits half as far from its text as from the section above (3rem); in a grid
    section the grid's gap already gives that space. */
@@ -1397,12 +1387,6 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
 @media (max-width: 40rem) { .guide-world .expensive-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .guide-world .expensive-stock { color: var(--ink); font-size: .8125rem; }
 .guide-world .expensive-stock-none { color: var(--muted); }
-/* The kit's small-text floor: inside a guide nothing renders below .875rem, so
-   the shared catalogue tile and masthead labels are lifted on guide pages only. */
-.guide-world .article-sources,
-.guide-world .expensive-kicker,
-.guide-world .expensive-stock,
-.guide-world .expensive-tile-meta { font-size: .875rem; }
 
 /* Our shops' most expensive cards: the card and its market price, then the verdict and the shop's price. */
 /* The verdict and the price are columns of the whole list, so they line up
@@ -2285,7 +2269,7 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
 .guide-world .article-slab-case { fill: var(--paper); stroke: var(--ink); stroke-linejoin: round; stroke-width: 2.5; }
 .guide-world .article-slab-seam { fill: none; stroke: var(--muted); stroke-dasharray: 4 3; stroke-width: 1; }
 .guide-world .article-slab-label { fill: var(--bench-light); stroke: var(--ink); stroke-width: 1.5; }
-.guide-world .article-slab-cert { fill: var(--ink); font-family: "Azeret Mono", ui-monospace, monospace; font-size: 13px; }
+.guide-world .article-slab-cert { fill: var(--ink); font-family: "Azeret Mono", ui-monospace, monospace; font-size: 8px; }
 .guide-world .article-slab-grade { fill: var(--ink); }
 .guide-world .article-slab-grade-text { dominant-baseline: central; fill: var(--bench-light); font: 700 20px/1 "Barlow Condensed", sans-serif; text-anchor: middle; }
 .guide-world .article-slab-qr { fill: none; stroke: var(--ink); stroke-width: 1; }
@@ -2305,7 +2289,6 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
 .guide-world .article-card-pair-letter { fill: var(--ink); font: 700 18px "Barlow", sans-serif; }
 .guide-world .article-card-pair-stacked .article-card-pair-letter { font-size: 26px; }
 .guide-world .article-card-pair-label { fill: var(--ink); font: 700 18px "Barlow Condensed", sans-serif; text-anchor: middle; }
-.guide-world .article-diagram-card_pair .article-drawing, .guide-world .article-diagram-card_pair_stacked .article-drawing { max-inline-size: 22rem; }
 .guide-world .article-page-frame { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
 .guide-world .article-page-line { fill: var(--rule); }
 .guide-world .article-page-price { fill: var(--ink); }
@@ -2328,9 +2311,7 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
 .guide-world .article-wear-defect { fill: none; stroke: var(--orange); stroke-linecap: round; stroke-width: 2; }
 .guide-world .article-drawing-leader { stroke: var(--ink); stroke-width: 1; }
 .guide-world .article-drawing-mark rect { fill: var(--ink); }
-/* The callout digit is a label a reader matches to the legend, so it sits at the
-   kit floor like every other label, in the same 22 px badge. */
-.guide-world .article-drawing-mark text { dominant-baseline: central; fill: var(--bench-light); font: 700 15px/1 "Barlow Condensed", sans-serif; text-anchor: middle; }
+.guide-world .article-drawing-mark text { dominant-baseline: central; fill: var(--bench-light); font: 700 13px/1 "Barlow Condensed", sans-serif; text-anchor: middle; }
 .guide-world .article-drawing-ring { fill: none; stroke: var(--orange); stroke-width: 2; }
 .guide-world .article-legend { counter-reset: legend; display: grid; gap: .5rem; list-style: none; margin: 0; padding: 0; }
 .guide-world .article-legend li { align-items: start; counter-increment: legend; display: grid; gap: .75rem; grid-template-columns: 1.5rem minmax(0, 1fr); margin: 0; }
@@ -2351,7 +2332,7 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
 @media (min-width: 40.01rem) { .guide-world .article-timeline-paths { gap: 2rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* One path alone takes the row instead of leaving half of it empty, with a
      measure short enough to read. */
-  .guide-world .article-timeline-paths > :only-child { grid-column: 1 / -1; } }
+  .guide-world .article-timeline-paths > :only-child { grid-column: 1 / -1; max-inline-size: 46rem; } }
 .guide-world .article-timeline-path { background: var(--paper); margin: 0; padding: 1rem 1rem 1.25rem; }
 .guide-world .article-timeline-label { background: var(--ink); color: var(--bench-light); display: inline-block; font: 700 1rem/1.2 "Barlow Condensed", sans-serif; margin: 0 0 1rem; padding: .35rem .6rem; }
 .guide-world .article-timeline-path:not(:first-child) .article-timeline-label { background: none; border: 1.5px solid var(--ink); color: var(--ink); }
@@ -2408,11 +2389,6 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
   }
   .guide-world .article-compare-list-cell-label { color: var(--muted); display: block; font: 700 .6875rem/1.2 "Barlow Condensed", sans-serif; letter-spacing: .04em; text-transform: uppercase; }
   .guide-world .article-compare-list-cell-text { display: inline; }
-  /* A phone's card tiles carry the same picture in less padding: four of them
-     are the page's opening, and every row of padding is a row of the guide. */
-  .guide-world .expensive-tile { padding: .625rem; }
-  .guide-world .expensive-tile img { margin-block-end: .375rem; }
-  .guide-world .article-cards { gap: .5rem; }
 }
 /* The checklist with filled marks: the mark takes the step marker's place, the
    title beside it and the line under, so no icon panel repeats the titles
@@ -2469,10 +2445,6 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
 /* Numbered steps in a row, stacking on a phone: three shared rows keep the
    titles and the texts at the same height across the columns. */
 .guide-world .article-steps { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); grid-template-rows: auto auto 1fr; list-style: none; margin: 1.5rem 0; padding: 0; }
-/* Two per row from 48rem: a third would squeeze a step under the measure. */
-@media (min-width: 48rem) {
-  .guide-world .article-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 .guide-world .article-steps li { align-content: start; border-block-start: 2px solid var(--ink); display: grid; gap: .25rem; grid-row: span 3; grid-template-rows: subgrid; margin: 0; padding-block-start: .75rem; }
 .guide-world .article-step-number { align-items: center; background: var(--ink); block-size: 1.75rem; color: var(--bench-light); display: flex; font: 700 1rem/1 "Barlow Condensed", sans-serif; inline-size: 1.75rem; justify-content: center; }
 .guide-world .article-step-title { font: 700 1.125rem/1.2 "Barlow Condensed", sans-serif; }
@@ -2508,10 +2480,6 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
 .guide-world .article-kind .article-kind-title { align-self: end; font: 700 1.75rem/1.05 "Barlow Condensed", sans-serif; grid-area: title; margin: 0 0 .75rem; }
 .guide-world .article-kind .boosters-type-body p { margin: 0 0 .625rem; }
 @media (max-width: 36rem) { .guide-world .article-kind .article-kind-title { align-self: center; font-size: 1.5rem; margin: 0; } }
-/* The kind's photo is 40 % of the column on a phone, so the product reads
-   beside its own name; the name sits under the picture at every width. */
-.guide-world .article-kind .article-kind-product { font-size: .8125rem; line-height: 1.25; margin: .375rem 0 0; text-align: center; }
-@media (max-width: 36rem) { .guide-world .article-kind .boosters-type-head { grid-template-columns: minmax(0, 40%) minmax(0, 1fr); } }
 
 /* ---- Colour that means a state, and the blocks that use it ----------------
    The guides' palette already has the three inks these blocks need, so no hue
@@ -2939,20 +2907,12 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
   }
 }
 
-/* A drawing stands tall enough to read as a picture on a phone. */
-.guide-world .article-drawing { min-block-size: 8.75rem; }
-
 /* Every step's marker is one filled square in its own state's ink, so the
    form never changes meaning between steps. */
-.guide-world .article-timeline-steps li::before { background: var(--state); border-color: var(--state); }
+.guide-world .article-timeline-steps li.article-timeline-step::before { background: var(--state); border-color: var(--state); }
 /* The key inside a one-path card sits under its label, so it keeps a little
    air above the first step. */
 .guide-world .article-timeline-legend-in-card { margin-block-start: .25rem; }
-/* A chip's label and caption in the article's row keep the kit's smallest
-   readable size. */
-.guide-world .article-chips .expensive-stat-label,
-.guide-world .article-chips .expensive-stat-caption,
-.guide-world .article-chips .expensive-stat-caption span { font-size: .875rem; }
 
 /* A deadline tile at a desk's width: the drawing on the left, its label, its
    figure and its sentence beside it, so the row of tiles reads in one line. */
@@ -2996,3 +2956,69 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
 .guide-world .article-cost-band-4 { fill: var(--bench-light); stroke: var(--ink); stroke-dasharray: 5 3; stroke-width: 1.4; }
 .guide-world .article-cost-paper { fill: var(--bench-light); font: 600 15px/1 "Barlow Condensed", sans-serif; }
 .guide-world .article-cost-ink { fill: var(--ink); font: 600 15px/1 "Barlow Condensed", sans-serif; }
+
+/* ---- The rebuilt guides' page scope -------------------------------------
+   The kit's rules that the older pages' markup also matches hang off the six
+   rebuilt Polish guides, named by their own slugs: the where-to-buy, used-card,
+   where-to-sell, grading, Cardmarket and bulk pages. Every other page — another
+   region's guide or another Polish guide — renders exactly as it did before the
+   rebuild, page heights included, because none of these selectors reaches it. */
+.guide-world :is(
+    main[data-article-slug="gdzie-kupic-karty-pokemon"],
+    main[data-article-slug="uzywane-karty-pokemon"],
+    main[data-article-slug="gdzie-sprzedac-karty-pokemon"],
+    main[data-article-slug="grading-kart-pokemon"],
+    main[data-article-slug="cardmarket-ochrona-kupujacego"],
+    main[data-article-slug="bulk-kart-pokemon"]
+  ) {
+  /* Leading follows the measure: a phone line runs about 34 characters and wants
+     1.5, the desk's 68-character line keeps the page's 1.6. */
+  @media (max-width: 47.99rem) {
+    & .expensive-section { gap: 1rem; line-height: 1.5; }
+  }
+  /* Prose in a mono face runs about 80 characters in the 768 px column: 68 keeps
+     a paragraph readable. Lists of the page's own blocks keep their own width. */
+  @media (min-width: 48rem) {
+    & .expensive-prose :is(p, ul, ol):not([class]) { max-inline-size: 68ch; }
+  }
+  /* The kit's small-text floor: inside these guides nothing renders below
+     .875rem, so the shared catalogue tile and masthead labels are lifted. */
+  & .article-sources,
+  & .expensive-kicker,
+  & .expensive-stock,
+  & .expensive-tile-meta { font-size: .875rem; }
+  /* A callout digit is a label a reader matches to the legend, so it sits at the
+     kit's 15 px floor, in the same 22 px badge. */
+  & .article-drawing-mark text { font-size: 15px; }
+  /* A drawing stands tall enough to read as a picture on a phone. */
+  & .article-drawing { min-block-size: 8.75rem; }
+  /* A lone timeline path takes the row, without the desk's 46rem measure. */
+  @media (min-width: 40.01rem) {
+    & .article-timeline-paths > :only-child { max-inline-size: none; }
+  }
+  /* A chip's label and caption in the article's row keep the kit's smallest
+     readable size. */
+  & .article-chips .expensive-stat-label,
+  & .article-chips .expensive-stat-caption,
+  & .article-chips .expensive-stat-caption span { font-size: .875rem; }
+  /* The slab's certificate line is a label too. */
+  & .article-slab-cert { font-size: 13px; }
+  /* The kind's photo takes 40 % of the column on a phone, so the product reads
+     beside its own name; the name sits under the picture at every width. */
+  & .article-kind .article-kind-product { font-size: .8125rem; line-height: 1.25; margin: .375rem 0 0; text-align: center; }
+  @media (max-width: 36rem) {
+    & .article-kind .boosters-type-head { grid-template-columns: minmax(0, 40%) minmax(0, 1fr); }
+  }
+  /* Numbered steps go two per row from 48rem: a third would squeeze a step
+     under the measure. */
+  @media (min-width: 48rem) {
+    & .article-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  /* A phone's card tiles carry the same picture in less padding: four of them
+     are the page's opening, and every row of padding is a row of the guide. */
+  @media (max-width: 47.99rem) {
+    & .expensive-tile { padding: .625rem; }
+    & .expensive-tile img { margin-block-end: .375rem; }
+    & .article-cards { gap: .5rem; }
+  }
+}
