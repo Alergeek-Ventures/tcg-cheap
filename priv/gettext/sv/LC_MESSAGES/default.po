@@ -69,25 +69,25 @@ msgid "Blister"
 msgstr "Blister"
 
 #: lib/tcg_cheap/sealed/kinds.ex:86
-#: lib/tcg_cheap_web/article/layouts.ex:422
-#: lib/tcg_cheap_web/live/booster_price_live.ex:918
-#: lib/tcg_cheap_web/live/booster_price_live.ex:997
+#: lib/tcg_cheap_web/article/layouts.ex:435
+#: lib/tcg_cheap_web/live/booster_price_live.ex:921
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1000
 #, elixir-autogen, elixir-format
 msgid "Booster"
 msgstr "Booster"
 
 #: lib/tcg_cheap/sealed/kinds.ex:88
-#: lib/tcg_cheap_web/article/layouts.ex:425
-#: lib/tcg_cheap_web/live/booster_price_live.ex:925
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1045
+#: lib/tcg_cheap_web/article/layouts.ex:438
+#: lib/tcg_cheap_web/live/booster_price_live.ex:928
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1064
 #, elixir-autogen, elixir-format
 msgid "Booster Box"
 msgstr "Booster Box"
 
 #: lib/tcg_cheap/sealed/kinds.ex:87
-#: lib/tcg_cheap_web/article/layouts.ex:423
-#: lib/tcg_cheap_web/live/booster_price_live.ex:922
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1017
+#: lib/tcg_cheap_web/article/layouts.ex:436
+#: lib/tcg_cheap_web/live/booster_price_live.ex:925
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1020
 #, elixir-autogen, elixir-format
 msgid "Booster Bundle"
 msgstr "Booster Bundle"
@@ -120,7 +120,7 @@ msgstr "Cardmarket har inget pris för den här produkten än."
 
 #: lib/tcg_cheap_web/components/verdict_components.ex:145
 #: lib/tcg_cheap_web/components/verdict_components.ex:306
-#: lib/tcg_cheap_web/live/browse_live.ex:918
+#: lib/tcg_cheap_web/live/browse_live.ex:937
 #, elixir-autogen, elixir-format
 msgid "Cena na Cardmarket"
 msgstr "Pris på Cardmarket"
@@ -130,7 +130,7 @@ msgstr "Pris på Cardmarket"
 msgid "Chińska"
 msgstr "Kinesiska"
 
-#: lib/tcg_cheap_web/components/article_components.ex:458
+#: lib/tcg_cheap_web/components/article_components.ex:478
 #: lib/tcg_cheap_web/components/offer_components.ex:282
 #: lib/tcg_cheap_web/components/verdict_components.ex:231
 #: lib/tcg_cheap_web/live/graded_cards_live.ex:160
@@ -149,7 +149,7 @@ msgid "Drogo"
 msgstr "Dyrt"
 
 #: lib/tcg_cheap/sealed/kinds.ex:89
-#: lib/tcg_cheap_web/live/booster_price_live.ex:924
+#: lib/tcg_cheap_web/live/booster_price_live.ex:927
 #, elixir-autogen, elixir-format
 msgid "Elite Trainer Box"
 msgstr "Elite Trainer Box"
@@ -175,7 +175,7 @@ msgid "Karton zbiorczy"
 msgstr "Case"
 
 #: lib/tcg_cheap/sealed/kinds.ex:91
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1204
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1223
 #, elixir-autogen, elixir-format
 msgid "Kolekcja"
 msgstr "Collection Box"
@@ -202,7 +202,7 @@ msgstr "Bara din webbläsare kommer ihåg platsen, vi sparar den inte. Avstånde
 
 #: lib/tcg_cheap_web/components/price_chart.ex:46
 #: lib/tcg_cheap_web/live/single_live.ex:576
-#: lib/tcg_cheap_web/page_markdown.ex:867
+#: lib/tcg_cheap_web/page_markdown.ex:873
 #, elixir-autogen, elixir-format
 msgid "Mamy ceny z %{days} (od %{date}). Wykres pokażemy, gdy będzie ich co najmniej %{minimum}."
 msgstr "Vi har priser för %{days} (sedan %{date}). Vi visar ett diagram när vi har priser för minst %{minimum} dagar."
@@ -262,57 +262,57 @@ msgstr "Priser i butikerna"
 msgid "Ostatnio najtaniej: %{price} (%{date})."
 msgstr "Senast billigast: %{price} (%{date})."
 
-#: lib/tcg_cheap_web/live/browse_live.ex:1101
-#: lib/tcg_cheap_web/live/browse_live.ex:1151
-#: lib/tcg_cheap_web/page_markdown.ex:334
+#: lib/tcg_cheap_web/live/browse_live.ex:1120
+#: lib/tcg_cheap_web/live/browse_live.ex:1170
+#: lib/tcg_cheap_web/page_markdown.ex:339
 #, elixir-autogen
 msgid "Pokazano %{loaded} z %{count}."
 msgstr "Visar %{loaded} av %{count}."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1281
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1296
 #, elixir-autogen, elixir-format
 msgid "Zwykle kosztuje o %{amount} mniej niż %{boosters} osobno (po %{single})."
 msgstr "Vanligtvis kostar den %{amount} mindre än %{boosters} köpta var för sig (à %{single})."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1237
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1252
 #, elixir-autogen, elixir-format
 msgid "Zwykle kosztuje o %{amount} mniej niż sam booster (%{single})."
 msgstr "Vanligtvis kostar den %{amount} mindre än boostern ensam (%{single})."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1295
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1310
 #, elixir-autogen, elixir-format
 msgid "Zwykle kosztuje o %{amount} więcej niż %{boosters} osobno (po %{single})."
 msgstr "Vanligtvis kostar den %{amount} mer än %{boosters} köpta var för sig (à %{single})."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1249
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1264
 #, elixir-autogen, elixir-format
 msgid "Zwykle kosztuje o %{amount} więcej niż sam booster (%{single})."
 msgstr "Vanligtvis kostar den %{amount} mer än boostern ensam (%{single})."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1269
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1284
 #, elixir-autogen, elixir-format
 msgid "Zwykle kosztuje tyle samo co %{boosters} osobno (po %{single})."
 msgstr "Vanligtvis kostar den lika mycket som %{boosters} köpta var för sig (à %{single})."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1231
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1246
 #, elixir-autogen, elixir-format
 msgid "Zwykle kosztuje tyle samo co sam booster (%{single})."
 msgstr "Vanligtvis kostar den lika mycket som boostern ensam (%{single})."
 
-#: lib/tcg_cheap_web/live/browse_live.ex:988
-#: lib/tcg_cheap_web/live/browse_live.ex:1046
+#: lib/tcg_cheap_web/live/browse_live.ex:1007
+#: lib/tcg_cheap_web/live/browse_live.ex:1065
 #: lib/tcg_cheap_web/page_markdown.ex:152
 #, elixir-autogen
 msgid "pokaż"
 msgstr "visa"
 
-#: lib/tcg_cheap_web/live/browse_live.ex:1098
-#: lib/tcg_cheap_web/live/browse_live.ex:1149
+#: lib/tcg_cheap_web/live/browse_live.ex:1117
+#: lib/tcg_cheap_web/live/browse_live.ex:1168
 #, elixir-autogen
 msgid "Pokaż więcej"
 msgstr "Visa fler"
 
-#: lib/tcg_cheap_web/live/browse_live.ex:1074
+#: lib/tcg_cheap_web/live/browse_live.ex:1093
 #, elixir-autogen
 msgid "Pokaż wszystkie produkty"
 msgstr "Visa alla produkter"
@@ -333,8 +333,8 @@ msgid "Puszka"
 msgstr "Tin"
 
 #: lib/tcg_cheap_web/live/browse_live/filters.ex:131
-#: lib/tcg_cheap_web/page_markdown.ex:1080
-#: lib/tcg_cheap_web/page_markdown.ex:1207
+#: lib/tcg_cheap_web/page_markdown.ex:1086
+#: lib/tcg_cheap_web/page_markdown.ex:1213
 #, elixir-autogen
 msgid "Rodzaj"
 msgstr "Produkttyp"
@@ -345,7 +345,7 @@ msgstr "Produkttyp"
 msgid "Sprawdź, czy cena jest dobra"
 msgstr "Se om priset är bra"
 
-#: lib/tcg_cheap_web/live/browse_live.ex:608
+#: lib/tcg_cheap_web/live/browse_live.ex:626
 #, elixir-autogen
 msgid "Szukaj produktu"
 msgstr "Sök produkt"
@@ -409,8 +409,8 @@ msgstr "Använd min plats"
 msgid "W %{shop} %{delivery}"
 msgstr "Hos %{shop}: %{delivery}"
 
-#: lib/tcg_cheap_web/live/browse_live.ex:1096
-#: lib/tcg_cheap_web/live/browse_live.ex:1148
+#: lib/tcg_cheap_web/live/browse_live.ex:1115
+#: lib/tcg_cheap_web/live/browse_live.ex:1167
 #, elixir-autogen
 msgid "Wczytuję…"
 msgstr "Laddar…"
@@ -440,8 +440,8 @@ msgstr "Alla"
 msgid "Wszystkie produkty"
 msgstr "Alla produkter"
 
-#: lib/tcg_cheap_web/live/browse_live.ex:888
-#: lib/tcg_cheap_web/page_markdown.ex:805
+#: lib/tcg_cheap_web/live/browse_live.ex:907
+#: lib/tcg_cheap_web/page_markdown.ex:811
 #, elixir-autogen
 msgid "Wyniki"
 msgstr "Resultat"
@@ -826,7 +826,7 @@ msgid "Zwykle najtaniej"
 msgstr "Vanligtvis billigast"
 
 #: lib/tcg_cheap_web/components/price_chart.ex:117
-#: lib/tcg_cheap_web/live/booster_price_live.ex:778
+#: lib/tcg_cheap_web/live/booster_price_live.ex:781
 #, elixir-autogen, elixir-format
 msgid "zwykle %{price}"
 msgstr "vanligtvis %{price}"
@@ -889,7 +889,8 @@ msgstr "Inte i lager: %{offers}"
 
 #: lib/tcg_cheap_web/components/offer_components.ex:293
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:98
-#: lib/tcg_cheap_web/page_markdown.ex:1222
+#: lib/tcg_cheap_web/page_markdown.ex:1182
+#: lib/tcg_cheap_web/page_markdown.ex:1228
 #, elixir-autogen
 msgid "brak na stanie"
 msgstr "inte i lager"
@@ -1007,8 +1008,8 @@ msgstr "Avböj"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:490
 #: lib/tcg_cheap_web/components/set_components.ex:51
-#: lib/tcg_cheap_web/page_markdown.ex:835
-#: lib/tcg_cheap_web/page_markdown.ex:1276
+#: lib/tcg_cheap_web/page_markdown.ex:841
+#: lib/tcg_cheap_web/page_markdown.ex:1282
 #, elixir-autogen
 msgid "Rzadkość"
 msgstr "Sällsynthet"
@@ -1029,7 +1030,7 @@ msgid "Szansa na drop"
 msgstr "Pull rates"
 
 #: lib/tcg_cheap_web/components/set_components.ex:56
-#: lib/tcg_cheap_web/page_markdown.ex:1276
+#: lib/tcg_cheap_web/page_markdown.ex:1282
 #, elixir-autogen
 msgid "Szansa w paczce"
 msgstr "Chans per booster"
@@ -1079,7 +1080,7 @@ msgstr "data från %{source}"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:505
 #: lib/tcg_cheap_web/components/set_components.ex:71
-#: lib/tcg_cheap_web/page_markdown.ex:1267
+#: lib/tcg_cheap_web/page_markdown.ex:1273
 #, elixir-autogen
 msgid "konkretna karta: %{name}"
 msgstr "ett visst kort: %{name}"
@@ -1119,13 +1120,13 @@ msgid "Szansa w paczce %{count} kart"
 msgstr "Chans i en booster med %{count} kort"
 
 #: lib/tcg_cheap_web/components/set_components.ex:123
-#: lib/tcg_cheap_web/page_markdown.ex:1290
+#: lib/tcg_cheap_web/page_markdown.ex:1296
 #, elixir-autogen
 msgid "Te szanse dotyczą zwykłej paczki %{count} kart. W tej paczce jest mniej kart, więc szanse są niższe – o ile, nie wiadomo."
 msgstr "Chanserna gäller en vanlig booster med %{count} kort. Den här boostern har färre kort, så chanserna är lägre – men hur mycket vet vi inte."
 
 #: lib/tcg_cheap_web/components/set_components.ex:128
-#: lib/tcg_cheap_web/page_markdown.ex:1284
+#: lib/tcg_cheap_web/page_markdown.ex:1290
 #, elixir-autogen
 msgid "Te szanse dotyczą zwykłej paczki. W tej paczce jest mniej kart, więc szanse są niższe – o ile, nie wiadomo."
 msgstr "Chanserna gäller en vanlig booster. Den här boostern har färre kort, så chanserna är lägre – men hur mycket vet vi inte."
@@ -1212,7 +1213,7 @@ msgid "Zwykle najtaniej %{price} w ostatnich %{days} dniach."
 msgstr "Vanligtvis billigast %{price} de senaste %{days} dagarna."
 
 #: lib/tcg_cheap_web/components/set_components.ex:107
-#: lib/tcg_cheap_web/page_markdown.ex:1252
+#: lib/tcg_cheap_web/page_markdown.ex:1258
 #, elixir-autogen
 msgid "Tego setu nikt jeszcze nie policzył: to szanse z wcześniejszego setu (%{set}), niezweryfikowane dla tego."
 msgstr "Ingen har räknat på det här setet än: det här är chanserna för ett tidigare set (%{set}) och de är inte verifierade för det här."
@@ -1244,7 +1245,7 @@ msgstr "billigast att förboka hos"
 
 #: lib/tcg_cheap_web/components/listing_components.ex:341
 #: lib/tcg_cheap_web/components/offer_components.ex:256
-#: lib/tcg_cheap_web/page_markdown.ex:1175
+#: lib/tcg_cheap_web/page_markdown.ex:1181
 #: lib/tcg_cheap_web/shops_text.ex:113
 #, elixir-autogen
 msgid "przedsprzedaż"
@@ -1467,10 +1468,10 @@ msgstr "– %{shop}"
 msgid "%{packs} po %{price}"
 msgstr "%{packs} à %{price}"
 
-#: lib/tcg_cheap_web/live/browse_live.ex:1009
-#: lib/tcg_cheap_web/live/browse_live.ex:1116
-#: lib/tcg_cheap_web/live/browse_live.ex:1134
-#: lib/tcg_cheap_web/page_markdown.ex:325
+#: lib/tcg_cheap_web/live/browse_live.ex:1028
+#: lib/tcg_cheap_web/live/browse_live.ex:1135
+#: lib/tcg_cheap_web/live/browse_live.ex:1153
+#: lib/tcg_cheap_web/page_markdown.ex:330
 #, elixir-autogen
 msgid "Bez towaru: %{cards}"
 msgstr "Inte i lager: %{cards}"
@@ -1481,7 +1482,7 @@ msgstr "Inte i lager: %{cards}"
 #: lib/tcg_cheap_web/live/graded_cards_live.ex:189
 #: lib/tcg_cheap_web/live/single_live.ex:350
 #: lib/tcg_cheap_web/live/single_live.ex:400
-#: lib/tcg_cheap_web/page_markdown.ex:743
+#: lib/tcg_cheap_web/page_markdown.ex:749
 #, elixir-autogen, elixir-format
 msgid "Brak ceny Cardmarket"
 msgstr "Inget Cardmarket-pris"
@@ -1496,7 +1497,7 @@ msgstr "Cardmarket skiljer inte på utgåvor. Vi bedömer inte priset på 1st Ed
 msgid "Cena na Cardmarket z wysyłką"
 msgstr "Cardmarket-pris inkl. frakt"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1195
+#: lib/tcg_cheap_web/page_markdown.ex:1201
 #, elixir-autogen
 msgid "Cena nieznana"
 msgstr "Okänt pris"
@@ -1506,12 +1507,12 @@ msgstr "Okänt pris"
 msgid "Ceny bez dostawy, szanse to szacunki."
 msgstr "Priserna är utan frakt, chanserna är uppskattningar."
 
-#: lib/tcg_cheap_web/live/browse_live.ex:879
+#: lib/tcg_cheap_web/live/browse_live.ex:898
 #: lib/tcg_cheap_web/live/home_live.ex:429
 #: lib/tcg_cheap_web/live/home_live.ex:520
 #: lib/tcg_cheap_web/live/shops_live.ex:298
-#: lib/tcg_cheap_web/page_markdown.ex:244
-#: lib/tcg_cheap_web/page_markdown.ex:253
+#: lib/tcg_cheap_web/page_markdown.ex:243
+#: lib/tcg_cheap_web/page_markdown.ex:256
 #: lib/tcg_cheap_web/seo.ex:161
 #: lib/tcg_cheap_web/site_search.ex:128
 #, elixir-autogen, elixir-format
@@ -1539,20 +1540,20 @@ msgstr "Du kan köpa det för"
 msgid "Najcenniejsza karta w secie"
 msgstr "Setets dyraste kort"
 
-#: lib/tcg_cheap_web/live/browse_live.ex:1039
+#: lib/tcg_cheap_web/live/browse_live.ex:1058
 #: lib/tcg_cheap_web/live/home_live.ex:412
-#: lib/tcg_cheap_web/page_markdown.ex:798
+#: lib/tcg_cheap_web/page_markdown.ex:804
 #, elixir-autogen
 msgid "Nic nie znaleźliśmy."
 msgstr "Inga träffar."
 
-#: lib/tcg_cheap_web/live/browse_live.ex:1037
+#: lib/tcg_cheap_web/live/browse_live.ex:1056
 #: lib/tcg_cheap_web/live/home_live.ex:441
 #, elixir-autogen, elixir-format
 msgid "Nie znaleźliśmy takiej karty. Wpisz angielską nazwę, np. Pikachu."
 msgstr "Vi hittade inte kortet. Skriv det engelska namnet, t.ex. Pikachu."
 
-#: lib/tcg_cheap_web/live/browse_live.ex:1072
+#: lib/tcg_cheap_web/live/browse_live.ex:1091
 #, elixir-autogen
 msgid "Pokaż wszystkie karty"
 msgstr "Visa alla kort"
@@ -1562,12 +1563,12 @@ msgstr "Visa alla kort"
 msgid "Porównujemy karty bez oceny. Sprawdź wariant i stan w sklepie."
 msgstr "Vi jämför ograderade kort. Kolla variant och skick i butiken."
 
-#: lib/tcg_cheap_web/live/browse_live.ex:873
+#: lib/tcg_cheap_web/live/browse_live.ex:892
 #: lib/tcg_cheap_web/live/browse_live/filters.ex:123
 #: lib/tcg_cheap_web/live/home_live.ex:400
 #: lib/tcg_cheap_web/live/home_live.ex:502
 #: lib/tcg_cheap_web/page_markdown.ex:135
-#: lib/tcg_cheap_web/page_markdown.ex:776
+#: lib/tcg_cheap_web/page_markdown.ex:782
 #: lib/tcg_cheap_web/site_search.ex:127
 #, elixir-autogen
 msgid "Produkty"
@@ -1588,12 +1589,12 @@ msgstr "Reverse holo:"
 msgid "Set liczy %{cards}, najdroższa to %{card} (%{price}, bez dostawy)."
 msgstr "Setet har %{cards}. Dyrast är %{card} (%{price}, utan frakt)."
 
-#: lib/tcg_cheap_web/live/browse_live.ex:607
+#: lib/tcg_cheap_web/live/browse_live.ex:625
 #, elixir-autogen
 msgid "Szukaj karty"
 msgstr "Sök kort"
 
-#: lib/tcg_cheap_web/live/browse_live.ex:855
+#: lib/tcg_cheap_web/live/browse_live.ex:874
 #, elixir-autogen
 msgid "Szukaj w katalogu"
 msgstr "Sök i katalogen"
@@ -1782,12 +1783,12 @@ msgid_plural "mediana z %{count} sklepów"
 msgstr[0] "median i %{count} butik"
 msgstr[1] "median i %{count} butiker"
 
-#: lib/tcg_cheap_web/live/browse_live.ex:612
+#: lib/tcg_cheap_web/live/browse_live.ex:630
 #, elixir-autogen
 msgid "np. ETB"
 msgstr "t.ex. ETB"
 
-#: lib/tcg_cheap_web/live/browse_live.ex:611
+#: lib/tcg_cheap_web/live/browse_live.ex:629
 #, elixir-autogen
 msgid "np. Pikachu"
 msgstr "t.ex. Pikachu"
@@ -1854,7 +1855,7 @@ msgstr[1] "butiker tar förbokningar"
 msgid "%{kind} na Cardmarket"
 msgstr "%{kind} på Cardmarket"
 
-#: lib/tcg_cheap_web/live/browse_live.ex:676
+#: lib/tcg_cheap_web/live/browse_live.ex:695
 #: lib/tcg_cheap_web/live/browse_live/filters.ex:126
 #, elixir-autogen
 msgid " filtr"
@@ -1873,7 +1874,7 @@ msgstr "%{chain}: priskälla (öppnas i ny flik)"
 msgid "Ile kosztuje booster"
 msgstr "Vad kostar en booster"
 
-#: lib/tcg_cheap_web/article.ex:371
+#: lib/tcg_cheap_web/article.ex:454
 #: lib/tcg_cheap_web/components/site_components.ex:37
 #: lib/tcg_cheap_web/live/booster_price_live.ex:118
 #: lib/tcg_cheap_web/live/home_live.ex:328
@@ -1895,7 +1896,7 @@ msgid "Teraz żaden polski sklep nie ma angielskiego boostera na stanie."
 msgstr "Ingen polsk butik har en engelsk booster i lager just nu."
 
 #: lib/tcg_cheap_web/live/product_live.ex:371
-#: lib/tcg_cheap_web/page_markdown.ex:757
+#: lib/tcg_cheap_web/page_markdown.ex:763
 #, elixir-autogen
 msgid "W sieciówkach"
 msgstr "I butikskedjor"
@@ -1931,8 +1932,8 @@ msgid "W sieciówkach: %{prices}"
 msgstr "I butikskedjor: %{prices}"
 
 #: lib/tcg_cheap_web/format.ex:198
-#: lib/tcg_cheap_web/live/booster_price_live.ex:767
-#: lib/tcg_cheap_web/live/booster_price_live.ex:777
+#: lib/tcg_cheap_web/live/booster_price_live.ex:770
+#: lib/tcg_cheap_web/live/booster_price_live.ex:780
 #: lib/tcg_cheap_web/live/card_value_live.ex:594
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:239
 #: lib/tcg_cheap_web/shops_text.ex:280
@@ -1944,7 +1945,7 @@ msgstr "från %{price}"
 #: lib/tcg_cheap_web/components/retail_components.ex:83
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:293
 #: lib/tcg_cheap_web/live/home_live.ex:628
-#: lib/tcg_cheap_web/page_markdown.ex:1126
+#: lib/tcg_cheap_web/page_markdown.ex:1132
 #, elixir-autogen
 msgid "źródło"
 msgstr "källa"
@@ -2024,7 +2025,7 @@ msgstr "Kodkort till Pokémon TCG Online eller Live"
 msgid "znaczniki obrażeń"
 msgstr "skademarkörer"
 
-#: lib/tcg_cheap_web/live/browse_live.ex:1052
+#: lib/tcg_cheap_web/live/browse_live.ex:1071
 #, elixir-autogen
 msgid "Pokaż pasujące karty: %{count}"
 msgstr "Visa matchande kort: %{count}"
@@ -2482,7 +2483,7 @@ msgstr "Dyraste kortet från varje nytt set"
 msgid "Najdroższa w polskim sklepie"
 msgstr "Dyrast i en polsk butik"
 
-#: lib/tcg_cheap_web/article.ex:372
+#: lib/tcg_cheap_web/article.ex:455
 #: lib/tcg_cheap_web/components/site_components.ex:38
 #: lib/tcg_cheap_web/live/card_value_live.ex:238
 #: lib/tcg_cheap_web/live/card_value_live.ex:425
@@ -2634,10 +2635,10 @@ msgid "Rekordy wszech czasów"
 msgstr "Rekord genom tiderna"
 
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:906
-#: lib/tcg_cheap_web/page_markdown.ex:712
-#: lib/tcg_cheap_web/page_markdown.ex:829
-#: lib/tcg_cheap_web/page_markdown.ex:1083
-#: lib/tcg_cheap_web/page_markdown.ex:1188
+#: lib/tcg_cheap_web/page_markdown.ex:718
+#: lib/tcg_cheap_web/page_markdown.ex:835
+#: lib/tcg_cheap_web/page_markdown.ex:1089
+#: lib/tcg_cheap_web/page_markdown.ex:1194
 #, elixir-autogen
 msgid "Rozszerzenie"
 msgstr "Set"
@@ -3007,7 +3008,7 @@ msgstr "Vad är ditt Pokémonkort värt? Kortpriser i polska butiker"
 msgid "Ile jest warta twoja karta Pokémon?"
 msgstr "Vad är ditt Pokémonkort värt?"
 
-#: lib/tcg_cheap_web/article.ex:373
+#: lib/tcg_cheap_web/article.ex:456
 #: lib/tcg_cheap_web/components/site_components.ex:39
 #: lib/tcg_cheap_web/live/home_live.ex:357
 #: lib/tcg_cheap_web/page_markdown.ex:87
@@ -3397,7 +3398,7 @@ msgstr "%{low} till %{high}"
 msgid "%{set} w sklepach"
 msgstr "%{set} i butikerna"
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1048
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1067
 #, elixir-autogen, elixir-format
 msgid "36 boosterów w zafoliowanym kartonie. Wychodzi tylko do zwykłych setów, sety specjalne go nie mają. Do niektórych setów jest też Enhanced Booster Display z dodatkową kartą promo."
 msgstr "36 boosters i en krympplastad låda. Den finns bara för huvudset, specialset har ingen. Vissa set får också en Enhanced Booster Display med ett extra promokort."
@@ -3412,32 +3413,32 @@ msgstr "Men det är inte den bästa första frågan. Pokémon är en dyr hobby i
 msgid "Bierz, gdy"
 msgstr "Köp om"
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:919
+#: lib/tcg_cheap_web/live/booster_price_live.ex:922
 #, elixir-autogen, elixir-format
 msgid "Blister z 1 boosterem"
 msgstr "Blister med 1 booster"
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:921
+#: lib/tcg_cheap_web/live/booster_price_live.ex:924
 #, elixir-autogen, elixir-format
 msgid "Blister z 3 boosterami"
 msgstr "Blister med 3 boosters"
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1076
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1095
 #, elixir-autogen, elixir-format
 msgid "Blister z jednym boosterem"
 msgstr "Blister med en booster"
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1113
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1132
 #, elixir-autogen, elixir-format
 msgid "Blister z trzema boosterami"
 msgstr "Blister med tre boosters"
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:932
+#: lib/tcg_cheap_web/live/booster_price_live.ex:935
 #, elixir-autogen, elixir-format
 msgid "Booster i karta promo"
 msgstr "En booster och ett promokort"
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1079
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1098
 #, elixir-autogen, elixir-format
 msgid "Booster, karta promo i moneta, zamknięte w plastiku. Karta promo jest z serii Black Star Promos, więc nie trafisz jej w żadnym boosterze. Jest też wersja Premium Checklane: booster, moneta i trzy karty jednego Pokémona, od formy podstawowej po ostatnią ewolucję, przedrukowane z wcześniejszego setu."
 msgstr "En booster, ett promokort och ett mynt, förpackade i plast. Promokortet är ett Black Star Promo-kort, så du får det inte i någon booster. Det finns också en Premium Checklane-version: en booster, ett mynt och tre kort med samma Pokémon, från grundform till sista utveckling, omtryckta från ett tidigare set."
@@ -3447,8 +3448,8 @@ msgstr "En booster, ett promokort och ett mynt, förpackade i plast. Promokortet
 msgid "Boostery setów specjalnych z ostatniego roku kosztują dziś od %{special}, a zwykłych od %{main}."
 msgstr "Boosters från fjolårets specialset kostar i dag från %{special} och boosters från huvudset från %{main}."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:923
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1129
+#: lib/tcg_cheap_web/live/booster_price_live.ex:926
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1148
 #, elixir-autogen, elixir-format
 msgid "Build & Battle Box"
 msgstr "Build & Battle Box"
@@ -3473,12 +3474,12 @@ msgstr "Dagens priser och innehåll står i de krämfärgade rutorna: från %{se
 msgid "Ceny to ceny na stanie w sklepach internetowych, bez dostawy; sklepy z zagranicy z wysyłką do Polski. Aktualizujemy je codziennie."
 msgstr "Priserna gäller varor i lager i webbutiker, utan frakt, och för butiker utomlands med frakt till Polen. Vi uppdaterar dem varje dag."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:846
+#: lib/tcg_cheap_web/live/booster_price_live.ex:849
 #, elixir-autogen, elixir-format
 msgid "Chcę jedną konkretną kartę"
 msgstr "Jag vill ha ett visst kort"
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:868
+#: lib/tcg_cheap_web/live/booster_price_live.ex:871
 #, elixir-autogen, elixir-format
 msgid "Chcę zacząć grać"
 msgstr "Jag vill börja spela"
@@ -3503,17 +3504,17 @@ msgstr "Är det lättare att få ett sällsynt kort i vissa boxar?"
 msgid "Dla porównania, z poprzednich setów:"
 msgstr "Som jämförelse, från tidigare set:"
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:933
+#: lib/tcg_cheap_web/live/booster_price_live.ex:936
 #, elixir-autogen, elixir-format
 msgid "Do gry"
 msgstr "För att spela"
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:806
+#: lib/tcg_cheap_web/live/booster_price_live.ex:809
 #, elixir-autogen, elixir-format
 msgid "Dziś Elite Trainer Box %{set} kosztuje od %{low} do %{high}."
 msgstr "I dag kostar en %{set} Elite Trainer Box från %{low} till %{high}."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1038
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1057
 #, elixir-autogen, elixir-format
 msgid "Dziś kosztuje o %{amount} mniej niż sześć boosterów osobno."
 msgstr "I dag kostar den %{amount} mindre än sex boosters köpta var för sig."
@@ -3523,12 +3524,12 @@ msgstr "I dag kostar den %{amount} mindre än sex boosters köpta var för sig."
 msgid "Zwykle kosztuje o %{amount} mniej niż sześć boosterów osobno."
 msgstr "Vanligtvis kostar den %{amount} mindre än sex boosters köpta var för sig."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1032
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1046
 #, elixir-autogen, elixir-format
 msgid "Dziś kosztuje o %{amount} więcej niż sześć boosterów osobno, więc lepiej weź pojedyncze."
 msgstr "I dag kostar den %{amount} mer än sex boosters köpta var för sig, så det är billigare att köpa boosters var för sig."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1041
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1040
 #, elixir-autogen, elixir-format
 msgid "Zwykle kosztuje o %{amount} więcej niż sześć boosterów osobno, więc lepiej weź pojedyncze."
 msgstr "Vanligtvis kostar den %{amount} mer än sex boosters köpta var för sig, så det är billigare att köpa boosters var för sig."
@@ -3544,7 +3545,7 @@ msgstr "%{set} i dag"
 msgid "ETB od %{price}"
 msgstr "ETB från %{price}"
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:863
+#: lib/tcg_cheap_web/live/booster_price_live.ex:866
 #, elixir-autogen, elixir-format
 msgid "ETB, puszka albo kolekcja i ile dopłacasz za opakowanie"
 msgstr "En ETB, en tin eller en Collection Box, och vad du betalar för förpackningen"
@@ -3554,13 +3555,13 @@ msgstr "En ETB, en tin eller en Collection Box, och vad du betalar för förpack
 msgid "ETB: brak na stanie"
 msgstr "ETB: inte i lager"
 
-#: lib/tcg_cheap_web/article/layouts.ex:424
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1149
+#: lib/tcg_cheap_web/article/layouts.ex:437
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1168
 #, elixir-autogen, elixir-format
 msgid "Elite Trainer Box (ETB)"
 msgstr "Elite Trainer Box (ETB)"
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:869
+#: lib/tcg_cheap_web/live/booster_price_live.ex:872
 #, elixir-autogen, elixir-format
 msgid "Gotowa talia i kilka boosterów"
 msgstr "Ett färdigt deck och några boosters"
@@ -3570,17 +3571,17 @@ msgstr "Ett färdigt deck och några boosters"
 msgid "Jak wychodzą nowe sety"
 msgstr "Så släpps nya set"
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1068
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1087
 #, elixir-autogen, elixir-format
 msgid "Jeden booster z kartonu wychodzi po %{per}, a osobno kosztuje zwykle %{single}."
 msgstr "En booster ur en Booster Box kommer på %{per}, köpt löst kostar den vanligtvis %{single}."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:827
+#: lib/tcg_cheap_web/live/booster_price_live.ex:830
 #, elixir-autogen, elixir-format
 msgid "Jedne zamknięte pudełka drożeją, inne nie. Kupujesz po cenie sklepowej, a sprzedajesz taniej. To ryzyko i tego nie polecamy."
 msgstr "Vissa oöppnade boxar stiger i pris, andra inte. Du köper till butikspris och säljer för mindre. Det är en risk, och vi rekommenderar det inte."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:819
+#: lib/tcg_cheap_web/live/booster_price_live.ex:822
 #, elixir-autogen, elixir-format
 msgid "Karty promo z ETB ostatnich setów kosztują dziś na Cardmarkecie %{range}."
 msgstr "Promokorten i ETB:er från de senaste seten kostar i dag %{range} på Cardmarket."
@@ -3595,22 +3596,22 @@ msgstr "Har du kort från barndomen i en låda, eller en samling efter storebror
 msgid "Każdy set wychodzi w podobnych pudełkach, więc opisy pasują do każdego setu."
 msgstr "Varje set kommer ut i liknande boxar, så beskrivningarna passar alla set."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1252
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1303
 #, elixir-autogen, elixir-format
 msgid "Kosztuje o %{amount} mniej niż %{boosters} osobno (po %{single})."
 msgstr "Den kostar %{amount} mindre än %{boosters} köpta var för sig (à %{single})."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1227
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1258
 #, elixir-autogen, elixir-format
 msgid "Kosztuje o %{amount} mniej niż sam booster (%{single})."
 msgstr "Den kostar %{amount} mindre än boostern ensam (%{single})."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1259
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1317
 #, elixir-autogen, elixir-format
 msgid "Kosztuje o %{amount} więcej niż %{boosters} osobno (po %{single})."
 msgstr "Den kostar %{amount} mer än %{boosters} köpta var för sig (à %{single})."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1233
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1270
 #, elixir-autogen, elixir-format
 msgid "Kosztuje o %{amount} więcej niż sam booster (%{single})."
 msgstr "Den kostar %{amount} mer än boostern ensam (%{single})."
@@ -3620,37 +3621,37 @@ msgstr "Den kostar %{amount} mer än boostern ensam (%{single})."
 msgid "Krótka odpowiedź: booster najnowszego setu, %{set}, kosztuje dziś od %{low}, a zwykle %{typical}."
 msgstr "Kort svar: en booster från det nyaste setet, %{set}, kostar i dag från %{low}, vanligtvis %{typical}."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:847
+#: lib/tcg_cheap_web/live/booster_price_live.ex:850
 #, elixir-autogen, elixir-format
 msgid "Kup ją osobno. Booster to loteria"
 msgstr "Köp kortet löst. En booster är ett lotteri"
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:815
+#: lib/tcg_cheap_web/live/booster_price_live.ex:818
 #, elixir-autogen, elixir-format
 msgid "Kusi cię karta promo?"
 msgstr "Lockar ett promokort?"
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:855
+#: lib/tcg_cheap_web/live/booster_price_live.ex:858
 #, elixir-autogen, elixir-format
 msgid "Lubię emocje otwierania"
 msgstr "Jag gillar att öppna boosters"
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1176
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1195
 #, elixir-autogen, elixir-format
 msgid "Metalowa puszka z kilkoma boosterami i kartą promo, zwykle z Pokémonem z wieczka. Puszka zostaje i przyda się na karty. W niektórych puszkach są boostery kilku różnych setów, więc sprawdź opis."
 msgstr "En plåtlåda med några boosters och ett promokort, oftast med Pokémonen på locket. Lådan blir kvar och går bra att förvara kort i. Vissa tins innehåller boosters från flera olika set, så läs beskrivningen."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1190
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1209
 #, elixir-autogen, elixir-format
 msgid "Mini puszka (Mini Tin) jest mniejsza: %{contents}. Kosztuje od %{price}."
 msgstr "En Mini Tin är mindre: %{contents}. Den kostar från %{price}."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:934
+#: lib/tcg_cheap_web/live/booster_price_live.ex:937
 #, elixir-autogen, elixir-format
 msgid "Na prezent"
 msgstr "Som present"
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:816
+#: lib/tcg_cheap_web/live/booster_price_live.ex:819
 #, elixir-autogen, elixir-format
 msgid "Najpierw sprawdź, ile kosztuje osobno, a dopiero potem dopłacaj do całego pudełka."
 msgstr "Kolla först vad det kostar löst och betala först därefter extra för hela boxen."
@@ -3660,7 +3661,7 @@ msgstr "Kolla först vad det kostar löst och betala först därefter extra för
 msgid "Najpierw: czego chcesz?"
 msgstr "Först: vad vill du ha?"
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:826
+#: lib/tcg_cheap_web/live/booster_price_live.ex:829
 #, elixir-autogen, elixir-format
 msgid "Nie kupuj pudełek jako inwestycji."
 msgstr "Köp inte boxar som investering."
@@ -3675,54 +3676,54 @@ msgstr "Ett nytt engelskt set kommer ungefär varannan månad. Först kommer pre
 msgid "Odpuść, gdy"
 msgstr "Hoppa över om"
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:803
+#: lib/tcg_cheap_web/live/booster_price_live.ex:806
 #, elixir-autogen, elixir-format
 msgid "Porównaj sklepy."
 msgstr "Jämför butiker."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:920
+#: lib/tcg_cheap_web/live/booster_price_live.ex:923
 #, elixir-autogen, elixir-format
 msgid "Premium Checklane"
 msgstr "Premium Checklane"
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1107
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1126
 #, elixir-autogen, elixir-format
 msgid "Premium Checklane Blister kosztuje od %{price}."
 msgstr "En Premium Checklane Blister kostar från %{price}."
 
-#: lib/tcg_cheap_web/article/layouts.ex:449
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1152
+#: lib/tcg_cheap_web/article/layouts.ex:462
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1171
 #, elixir-autogen, elixir-format
 msgid "Pudełko na prezent albo na start: zwykle dziewięć boosterów, karta promo, akcesoria do gry (koszulki, karty energii, kości, moneta) i pudełko z przegródkami, w którym potem trzymasz karty."
 msgstr "En box som present eller för att börja spela: oftast nio boosters, ett promokort, speltillbehör (kortskydd, energikort, tärningar, ett mynt) och en låda med kortavdelare att förvara korten i efteråt."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1132
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1151
 #, elixir-autogen, elixir-format
 msgid "Pudełko na turniej przedpremierowy: gotowa talia 40 kart i cztery boostery, którymi ją ulepszasz. Przed premierą kupisz je tylko jako wejściówkę na prerelease, po premierze trafia do zwykłej sprzedaży. Talia 40 kart służy do krótszej odmiany gry; do zwykłej gry 60 kartami są gotowe talie, na przykład League Battle Deck."
 msgstr "En box till prerelease-turneringen: ett färdigt deck med 40 kort och fyra boosters att förbättra det med. Före släppet kan du bara köpa den som anmälan till prerelease, efter släppet säljs den som vanligt. Ett deck med 40 kort är till för en kortare variant av spelet; för det vanliga spelet med 60 kort finns färdiga deck, som League Battle Deck."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1207
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1226
 #, elixir-autogen, elixir-format
 msgid "Pudełko z kilkoma boosterami i kartą promo, często też z jej dużą wersją. W droższych kolekcjach bywa figurka, przypinka, plakat albo segregator. Najwięcej kolekcji wychodzi do setów specjalnych."
 msgstr "En box med några boosters och ett promokort, ofta också i jumboversion. Dyrare Collection Boxar kan ha en figur, en pin, en affisch eller en pärm. De flesta Collection Boxar kommer till specialset."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1173
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1192
 #, elixir-autogen, elixir-format
 msgid "Puszka (tin)"
 msgstr "Tin"
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:931
+#: lib/tcg_cheap_web/live/booster_price_live.ex:934
 #, elixir-autogen, elixir-format
 msgid "Same boostery"
 msgstr "Bara boosters"
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:856
+#: lib/tcg_cheap_web/live/booster_price_live.ex:859
 #, elixir-autogen, elixir-format
 msgid "Same boostery: pojedynczo, po sześć albo cały karton"
 msgstr "Bara boosters: en i taget, sex på en gång eller en hel box"
 
-#: lib/tcg_cheap_web/article/layouts.ex:440
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1000
+#: lib/tcg_cheap_web/article/layouts.ex:453
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1003
 #, elixir-autogen, elixir-format
 msgid "Saszetka z kartami jednego setu: 10 losowych kart, karta energii i karta z kodem do gry Pokémon TCG Live. Każde pudełko niżej to boostery i coś jeszcze, dlatego liczymy, ile kosztowałyby same boostery z tego pudełka."
 msgstr "Ett paket med kort från ett set: 10 slumpade kort, ett energikort och ett kodkort till spelet Pokémon TCG Live. Varje box nedan är boosters plus något annat, så vi räknar ut vad boxens boosters skulle kosta var för sig."
@@ -3732,38 +3733,38 @@ msgstr "Ett paket med kort från ett set: 10 slumpade kort, ett energikort och e
 msgid "Sety specjalne na liście to %{names}. W naszym katalogu %{set} ma %{tins} i %{collections}."
 msgstr "Specialseten på listan är %{names}. I vår katalog har %{set} %{tins} och %{collections}."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1006
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1009
 #, elixir-autogen, elixir-format
 msgid "Sleeved Booster to ten sam booster w kartonowej osłonce, od %{price}. Za osłonkę nie warto dopłacać."
 msgstr "En Sleeved Booster är samma booster i ett pappfodral, från %{price}. Fodralet är inte värt att betala extra för."
 
-#: lib/tcg_cheap_web/article/layouts.ex:446
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1019
+#: lib/tcg_cheap_web/article/layouts.ex:459
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1022
 #, elixir-autogen, elixir-format
 msgid "Sześć boosterów w kartonowym pudełku. Bez dodatków."
 msgstr "Sex boosters i en kartong. Inget extra."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:862
+#: lib/tcg_cheap_web/live/booster_price_live.ex:865
 #, elixir-autogen, elixir-format
 msgid "Szukam prezentu"
 msgstr "Jag letar efter en present"
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1185
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1204
 #, elixir-autogen, elixir-format
 msgid "Ta sama karta %{card} jest też w pudełku %{product}."
 msgstr "Samma %{card} finns också i %{product}."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:804
+#: lib/tcg_cheap_web/live/booster_price_live.ex:807
 #, elixir-autogen, elixir-format
 msgid "To samo pudełko kosztuje w różnych sklepach bardzo różnie."
 msgstr "Samma box kostar väldigt olika i olika butiker."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1115
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1134
 #, elixir-autogen, elixir-format
 msgid "Trzy boostery i karta promo w jednym opakowaniu."
 msgstr "Tre boosters och ett promokort i en förpackning."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1101
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1120
 #, elixir-autogen, elixir-format
 msgid "Trzy karty z niego są warte na Cardmarkecie razem %{sum}."
 msgstr "Dess tre kort är värda %{sum} tillsammans på Cardmarket."
@@ -3808,7 +3809,7 @@ msgstr "Utgivaren säger inte hur ofta sällsynta kort dyker upp eller hur boost
 msgid "Za co dopłacasz w pudełku"
 msgstr "Vad du betalar extra för i en box"
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1145
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1164
 #, elixir-autogen, elixir-format
 msgid "Za samą dopłatę kupisz około %{count}."
 msgstr "Enbart merkostnaden räcker till ungefär %{count}."
@@ -3843,27 +3844,27 @@ msgstr "inget pris"
 msgid "ceny z %{date}"
 msgstr "priser från %{date}"
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1213
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1232
 #, elixir-autogen, elixir-format
 msgid "chcesz mieć konkretnego Pokémona na półce."
 msgstr "du vill ha en viss Pokémon på hyllan."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1011
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1014
 #, elixir-autogen, elixir-format
 msgid "chcesz otworzyć kilka boosterów albo szukasz drobnego prezentu."
 msgstr "du vill öppna några boosters eller behöver en liten present."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1089
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1108
 #, elixir-autogen, elixir-format
 msgid "chcesz samego boostera. Tu kosztuje więcej niż kupiony osobno."
 msgstr "du bara vill ha boostern. Här kostar den mer än köpt löst."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1166
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1185
 #, elixir-autogen, elixir-format
 msgid "chcesz samych boosterów."
 msgstr "du bara vill ha boosters."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1138
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1157
 #, elixir-autogen, elixir-format
 msgid "chcesz tylko otwierać boostery."
 msgstr "du bara vill öppna boosters."
@@ -3883,52 +3884,52 @@ msgstr "merkostnad för det extra"
 msgid "i"
 msgstr "och"
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1137
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1156
 #, elixir-autogen, elixir-format
 msgid "idziesz na prerelease albo chcesz od razu zagrać z kimś krótką partię."
 msgstr "du ska på prerelease eller vill spela ett snabbt parti med någon direkt."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1135
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1154
 #, elixir-autogen, elixir-format
 msgid "jedna z czterech kart promo przygotowanych do tego pudełka."
 msgstr "ett av fyra promokort gjorda för den här boxen."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1082
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1101
 #, elixir-autogen, elixir-format
 msgid "karta promo pokazana na opakowaniu."
 msgstr "promokortet som visas på förpackningen."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1116
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1135
 #, elixir-autogen, elixir-format
 msgid "karta promo z opakowania."
 msgstr "promokortet från förpackningen."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1156
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1175
 #, elixir-autogen, elixir-format
 msgid "karta promo. Poza nim ma ją tylko Pokémon Center Elite Trainer Box, wersja ze sklepu wydawcy. Tamta ma 11 boosterów zamiast 9 i drugą kartę promo, z logo Pokémon Center."
 msgstr "promokortet. Det finns bara i den och i Pokémon Center Elite Trainer Box, utgivarens egen butiksversion. Den har 11 boosters i stället för 9 och ett andra promokort med Pokémon Center-loggan."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1210
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1229
 #, elixir-autogen, elixir-format
 msgid "karty promo i gadżety z tego pudełka."
 msgstr "promokorten och prylarna i den här boxen."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1121
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1140
 #, elixir-autogen, elixir-format
 msgid "kosztuje niewiele więcej niż trzy boostery osobno. Wtedy kartę promo masz prawie gratis."
 msgstr "den kostar bara lite mer än tre boosters köpta var för sig. Då är promokortet nästan gratis."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1163
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1182
 #, elixir-autogen, elixir-format
 msgid "kupujesz prezent albo zaczynasz grać. Koszulki, energie i kości się przydadzą, a karty schowasz w pudełku."
 msgstr "du köper en present eller börjar spela. Kortskydden, energikorten och tärningarna kommer till nytta, och lådan rymmer dina kort."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1198
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1217
 #, elixir-autogen, elixir-format
 msgid "kupujesz prezent. Puszka dobrze wygląda i zostaje na półce."
 msgstr "du köper en present. En tin ser bra ut och står kvar på hyllan."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1214
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1233
 #, elixir-autogen, elixir-format
 msgid "liczysz, że karty z pudełka będą coś warte."
 msgstr "du räknar med att boxens kort ska vara värda något."
@@ -3938,37 +3939,37 @@ msgstr "du räknar med att boxens kort ska vara värda något."
 msgid "mało sklepów, liczymy najniższe ceny"
 msgstr "få butiker, vi använder de lägsta priserna"
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1053
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1072
 #, elixir-autogen, elixir-format
 msgid "nie chcesz wydawać kilkuset złotych na jeden set."
 msgstr "du inte vill lägga flera hundra zloty på ett set."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1318
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1376
 #, elixir-autogen, elixir-format
 msgid "od %{low} do %{high}"
 msgstr "från %{low} till %{high}"
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:769
+#: lib/tcg_cheap_web/live/booster_price_live.ex:766
 #, elixir-autogen, elixir-format
 msgid "od %{low}, zwykle %{typical}"
 msgstr "från %{low}, vanligtvis %{typical}"
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1052
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1071
 #, elixir-autogen, elixir-format
 msgid "otwierasz dużo albo bierzesz karton na spółkę ze znajomymi."
 msgstr "du öppnar mycket eller delar en box med kompisar."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1088
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1107
 #, elixir-autogen, elixir-format
 msgid "podoba ci się ta karta promo albo szukasz prezentu za kilkadziesiąt złotych."
 msgstr "du gillar promokortet eller behöver en present för några tiotal zloty."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1199
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1218
 #, elixir-autogen, elixir-format
 msgid "puszka kosztuje wyraźnie więcej niż boostery w niej kupione osobno."
 msgstr "tinen kostar klart mer än boosters i den köpta var för sig."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1179
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1198
 #, elixir-autogen, elixir-format
 msgid "sama puszka."
 msgstr "själva tinen."
@@ -3978,7 +3979,7 @@ msgstr "själva tinen."
 msgid "set specjalny"
 msgstr "specialset"
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1012
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1015
 #, elixir-autogen, elixir-format
 msgid "szukasz jednej, konkretnej karty. Taniej kupisz ją osobno."
 msgstr "du är ute efter ett visst kort. Du får det billigare löst."
@@ -3988,7 +3989,7 @@ msgstr "du är ute efter ett visst kort. Du får det billigare löst."
 msgid "taniej o %{amount}"
 msgstr "%{amount} billigare"
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1124
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1143
 #, elixir-autogen, elixir-format
 msgid "trzy pojedyncze boostery wychodzą wyraźnie taniej."
 msgstr "tre lösa boosters blir klart billigare."
@@ -3998,12 +3999,12 @@ msgstr "tre lösa boosters blir klart billigare."
 msgid "tyle oszczędzasz"
 msgstr "vad du sparar"
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1022
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1025
 #, elixir-autogen, elixir-format
 msgid "wychodzi drożej. Wtedy weź pojedyncze."
 msgstr "den blir dyrare. Köp då boosters var för sig."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1021
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1024
 #, elixir-autogen, elixir-format
 msgid "wychodzi taniej niż sześć boosterów osobno."
 msgstr "den blir billigare än sex boosters köpta var för sig."
@@ -4049,7 +4050,7 @@ msgstr "Kort svar: en booster från det nyaste setet, %{set}, kostar i dag från
 msgid "Pojedynczy booster kosztuje tu %{single}. Ciemna część paska to boostery z pudełka po tej cenie, pomarańczowa to dopłata."
 msgstr "Här kostar en lös booster %{single}. Den mörka delen av varje stapel är boxens boosters till det priset, den orange delen är merkostnaden."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1029
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1037
 #, elixir-autogen, elixir-format
 msgid "Dziś kosztuje tyle samo co sześć boosterów osobno."
 msgstr "I dag kostar den lika mycket som sex boosters köpta var för sig."
@@ -4059,17 +4060,17 @@ msgstr "I dag kostar den lika mycket som sex boosters köpta var för sig."
 msgid "Zwykle kosztuje tyle samo co sześć boosterów osobno."
 msgstr "Vanligtvis kostar den lika mycket som sex boosters köpta var för sig."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1063
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1082
 #, elixir-autogen, elixir-format
 msgid "Jeden booster z kartonu wychodzi po %{per}, a osobno kosztuje od %{single}."
 msgstr "En booster ur en Booster Box kommer på %{per}, köpt löst kostar den från %{single}."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1246
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1290
 #, elixir-autogen, elixir-format
 msgid "Kosztuje tyle samo co %{boosters} osobno (po %{single})."
 msgstr "Den kostar lika mycket som %{boosters} köpta var för sig (à %{single})."
 
-#: lib/tcg_cheap_web/live/booster_price_live.ex:1224
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1249
 #, elixir-autogen, elixir-format
 msgid "Kosztuje tyle samo co sam booster (%{single})."
 msgstr "Den kostar lika mycket som boostern ensam (%{single})."
@@ -4148,63 +4149,63 @@ msgstr "ca %{amount} tusen %{currency}"
 msgid "Niezależna porównywarka cen, nie sklep."
 msgstr "En oberoende prisjämförelse, inte en butik."
 
-#: lib/tcg_cheap_web/page_markdown.ex:1235
+#: lib/tcg_cheap_web/page_markdown.ex:1241
 #, elixir-autogen
 msgid "%{offer} (przedsprzedaż)"
 msgstr "%{offer} (förbokning)"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1229
+#: lib/tcg_cheap_web/page_markdown.ex:1235
 #, elixir-autogen
 msgid "%{offer} (przedsprzedaż, premiera %{date})"
 msgstr "%{offer} (förbokning, släpps %{date})"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1243
+#: lib/tcg_cheap_web/page_markdown.ex:1249
 #, elixir-autogen
 msgid "%{price} – %{shop}"
 msgstr "%{price} – %{shop}"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1167
+#: lib/tcg_cheap_web/page_markdown.ex:1173
 #, elixir-autogen
 msgid "%{stock}, sprawdzono %{when}"
 msgstr "%{stock}, kontrollerat %{when}"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1321
+#: lib/tcg_cheap_web/page_markdown.ex:1327
 #, elixir-autogen
 msgid "%{title}: %{price} (trend Cardmarket, bez dostawy)"
 msgstr "%{title}: %{price} (Cardmarket-trend, utan frakt)"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1301
+#: lib/tcg_cheap_web/page_markdown.ex:1307
 #, elixir-autogen
 msgid "Bez rzadkości"
 msgstr "Utan sällsynthet"
 
-#: lib/tcg_cheap_web/page_markdown.ex:945
+#: lib/tcg_cheap_web/page_markdown.ex:951
 #, elixir-autogen
 msgid "Brak ceny Cardmarket."
 msgstr "Inget Cardmarket-pris."
 
-#: lib/tcg_cheap_web/page_markdown.ex:1178
+#: lib/tcg_cheap_web/page_markdown.ex:1184
 #, elixir-autogen
 msgid "Brak kart na stanie."
 msgstr "Inga kort i lager."
 
-#: lib/tcg_cheap_web/page_markdown.ex:1201
+#: lib/tcg_cheap_web/page_markdown.ex:1207
 #, elixir-autogen
 msgid "Brak produktów."
 msgstr "Inga produkter."
 
-#: lib/tcg_cheap_web/page_markdown.ex:1097
+#: lib/tcg_cheap_web/page_markdown.ex:1103
 #, elixir-autogen
 msgid "Ceny z gazetek sieci i zgłoszeń z konkretnych sklepów. Dostępność bywa różna, więc nie wliczamy ich do oceny."
 msgstr "Priser från butikskedjornas reklamblad och tips om enskilda butiker. Tillgången varierar, så vi räknar inte in dem i bedömningen."
 
-#: lib/tcg_cheap_web/page_markdown.ex:1041
+#: lib/tcg_cheap_web/page_markdown.ex:1047
 #, elixir-autogen
 msgid "Dobra cena do %{good}, normalna do %{normal}"
 msgstr "Bra pris: högst %{good}, normalt pris: högst %{normal}"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1139
-#: lib/tcg_cheap_web/page_markdown.ex:1372
+#: lib/tcg_cheap_web/page_markdown.ex:1145
+#: lib/tcg_cheap_web/page_markdown.ex:1378
 #, elixir-autogen
 msgid "Dostępność"
 msgstr "Lagerstatus"
@@ -4216,14 +4217,14 @@ msgid "Jak oceniamy cenę"
 msgstr "Så bedömer vi priset"
 
 #: lib/tcg_cheap_web/article_markdown.ex:100
-#: lib/tcg_cheap_web/page_markdown.ex:711
-#: lib/tcg_cheap_web/page_markdown.ex:826
-#: lib/tcg_cheap_web/page_markdown.ex:1188
+#: lib/tcg_cheap_web/page_markdown.ex:717
+#: lib/tcg_cheap_web/page_markdown.ex:832
+#: lib/tcg_cheap_web/page_markdown.ex:1194
 #, elixir-autogen
 msgid "Karta"
 msgstr "Kort"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1299
+#: lib/tcg_cheap_web/page_markdown.ex:1305
 #, elixir-autogen
 msgid "Lista kart (%{cards})"
 msgstr "Kortlista (%{cards})"
@@ -4233,30 +4234,30 @@ msgstr "Kortlista (%{cards})"
 msgid "Najpierw produkty na stanie w sklepach, potem najnowsze; angielskie wydania. Pełna lista rozszerzeń: %{url}"
 msgstr "Först produkter som finns i lager i butikerna, sedan de nyaste; engelska utgåvor. Hela listan över set: %{url}"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1061
+#: lib/tcg_cheap_web/page_markdown.ex:1067
 #, elixir-autogen
 msgid "Najtańsza oferta (przedsprzedaż): %{price} – %{shop}"
 msgstr "Billigast just nu (förbokning): %{price} hos %{shop}"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1062
+#: lib/tcg_cheap_web/page_markdown.ex:1068
 #, elixir-autogen
 msgid "Najtańsza oferta: %{price} – %{shop}"
 msgstr "Billigast just nu: %{price} hos %{shop}"
 
 #: lib/tcg_cheap_web/controllers/error_html.ex:28
 #: lib/tcg_cheap_web/controllers/error_html.ex:38
-#: lib/tcg_cheap_web/page_markdown.ex:962
+#: lib/tcg_cheap_web/page_markdown.ex:968
 #, elixir-autogen
 msgid "Nie znaleziono"
 msgstr "Hittades inte"
 
-#: lib/tcg_cheap_web/page_markdown.ex:828
+#: lib/tcg_cheap_web/page_markdown.ex:834
 #, elixir-autogen
 msgid "Numer: %{number}"
 msgstr "Nummer: %{number}"
 
-#: lib/tcg_cheap_web/page_markdown.ex:713
-#: lib/tcg_cheap_web/page_markdown.ex:1209
+#: lib/tcg_cheap_web/page_markdown.ex:719
+#: lib/tcg_cheap_web/page_markdown.ex:1215
 #, elixir-autogen
 msgid "Ocena"
 msgstr "Bedömning"
@@ -4266,73 +4267,73 @@ msgstr "Bedömning"
 msgid "Ocena nigdy nie opiera się na cenie sugerowanej producenta. Brakujące dane pokazujemy jako brakujące."
 msgstr "Bedömningen bygger aldrig på tillverkarens rekommenderade pris. Saknade uppgifter visas som saknade."
 
-#: lib/tcg_cheap_web/page_markdown.ex:1036
+#: lib/tcg_cheap_web/page_markdown.ex:1042
 #, elixir-autogen
 msgid "Ocena: %{verdict}"
 msgstr "Bedömning: %{verdict}"
 
-#: lib/tcg_cheap_web/page_markdown.ex:756
-#: lib/tcg_cheap_web/page_markdown.ex:937
+#: lib/tcg_cheap_web/page_markdown.ex:762
+#: lib/tcg_cheap_web/page_markdown.ex:943
 #, elixir-autogen
 msgid "Oferty"
 msgstr "Priser i butikerna"
 
 #: lib/tcg_cheap_web/article_markdown.ex:66
-#: lib/tcg_cheap_web/page_markdown.ex:755
-#: lib/tcg_cheap_web/page_markdown.ex:1103
-#: lib/tcg_cheap_web/page_markdown.ex:1206
+#: lib/tcg_cheap_web/page_markdown.ex:761
+#: lib/tcg_cheap_web/page_markdown.ex:1109
+#: lib/tcg_cheap_web/page_markdown.ex:1212
 #, elixir-autogen
 msgid "Produkt"
 msgstr "Produkt"
 
 #: lib/tcg_cheap_web/article_markdown.ex:66
-#: lib/tcg_cheap_web/article_markdown.ex:216
-#: lib/tcg_cheap_web/article_markdown.ex:220
+#: lib/tcg_cheap_web/article_markdown.ex:266
+#: lib/tcg_cheap_web/article_markdown.ex:270
 #: lib/tcg_cheap_web/live/shops_live.ex:295
-#: lib/tcg_cheap_web/page_markdown.ex:715
-#: lib/tcg_cheap_web/page_markdown.ex:1139
-#: lib/tcg_cheap_web/page_markdown.ex:1367
+#: lib/tcg_cheap_web/page_markdown.ex:721
+#: lib/tcg_cheap_web/page_markdown.ex:1145
+#: lib/tcg_cheap_web/page_markdown.ex:1373
 #, elixir-autogen
 msgid "Sklep"
 msgstr "Butik"
 
-#: lib/tcg_cheap_web/page_markdown.ex:990
+#: lib/tcg_cheap_web/page_markdown.ex:996
 #, elixir-autogen
 msgid "Stan na: %{date}"
 msgstr "Uppdaterat: %{date}"
 
-#: lib/tcg_cheap_web/page_markdown.ex:985
-#: lib/tcg_cheap_web/page_markdown.ex:989
+#: lib/tcg_cheap_web/page_markdown.ex:991
+#: lib/tcg_cheap_web/page_markdown.ex:995
 #, elixir-autogen
 msgid "Strona: %{url}"
 msgstr "Sida: %{url}"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1274
+#: lib/tcg_cheap_web/page_markdown.ex:1280
 #, elixir-autogen
 msgid "Szanse na drop (pull rates)"
 msgstr "Pull rates"
 
-#: lib/tcg_cheap_web/page_markdown.ex:964
+#: lib/tcg_cheap_web/page_markdown.ex:970
 #, elixir-autogen
 msgid "Tej strony nie ma w TCG Cheap. Spis stron: %{url}"
 msgstr "Den här sidan finns inte på TCG Cheap. Alla sidor: %{url}"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1258
+#: lib/tcg_cheap_web/page_markdown.ex:1264
 #, elixir-autogen
 msgid "To szacunki społeczności, sprawdzone %{date}. Źródła: %{sources}"
 msgstr "Det här är uppskattningar från communityn, kontrollerade %{date}. Källor: %{sources}"
 
-#: lib/tcg_cheap_web/page_markdown.ex:951
+#: lib/tcg_cheap_web/page_markdown.ex:957
 #, elixir-autogen
 msgid "Trend Cardmarket: %{price} (%{eur}), bez dostawy."
 msgstr "Cardmarket-trend: %{price} (%{eur}), utan frakt."
 
-#: lib/tcg_cheap_web/page_markdown.ex:1067
+#: lib/tcg_cheap_web/page_markdown.ex:1073
 #, elixir-autogen
 msgid "Trend Cardmarket: %{price} bez dostawy"
 msgstr "Cardmarket-trend: %{price} utan frakt"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1072
+#: lib/tcg_cheap_web/page_markdown.ex:1078
 #, elixir-autogen
 msgid "Trend Cardmarket: %{price} bez dostawy, %{delivered} z przesyłką z Niemiec"
 msgstr "Cardmarket-trend: %{price} utan frakt, %{delivered} med frakt från Tyskland"
@@ -4343,75 +4344,75 @@ msgid "Typowa cena to mediana cen samego produktu, bez dostawy, po jednej z każ
 msgstr "Typiskt pris är medianen av priserna på själva produkten, utan frakt, ett per butik som har den i lager (minst %{minimum} butiker); när bara butiker utomlands har den räknar vi med frakt."
 
 #: lib/tcg_cheap_web/articles/netherlands/booster_prices.ex:133
-#: lib/tcg_cheap_web/page_markdown.ex:1019
+#: lib/tcg_cheap_web/page_markdown.ex:1025
 #, elixir-autogen
 msgid "Typowa cena w sklepach: %{typical} (mediana z %{count} sklepów, z dostawą)"
 msgstr "Typiskt pris i butikerna: %{typical} (median av %{count} butiker, med frakt)"
 
 #: lib/tcg_cheap_web/articles/netherlands/booster_prices.ex:138
-#: lib/tcg_cheap_web/page_markdown.ex:1024
+#: lib/tcg_cheap_web/page_markdown.ex:1030
 #, elixir-autogen
 msgid "Typowa cena w sklepach: %{typical} (mediana cen produktu bez dostawy z %{count} sklepów)"
 msgstr "Typiskt pris i butikerna: %{typical} (median av produktpriser utan frakt, %{count} butiker)"
 
-#: lib/tcg_cheap_web/page_markdown.ex:754
+#: lib/tcg_cheap_web/page_markdown.ex:760
 #, elixir-autogen
 msgid "Werdykt"
 msgstr "Prisbedömning"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1081
+#: lib/tcg_cheap_web/page_markdown.ex:1087
 #, elixir-autogen
 msgid "Wydanie: %{edition}"
 msgstr "Utgåva: %{edition}"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1046
+#: lib/tcg_cheap_web/page_markdown.ex:1052
 #, elixir-autogen
 msgid "Zwykła cena z ostatnich %{days} dni: %{price}"
 msgstr "Vanligt pris de senaste %{days} dagarna: %{price}"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1174
+#: lib/tcg_cheap_web/page_markdown.ex:1180
 #, elixir-autogen
 msgid "na stanie"
 msgstr "i lager"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1106
+#: lib/tcg_cheap_web/page_markdown.ex:1112
 #, elixir-autogen
 msgid "Źródło"
 msgstr "Källa"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1134
+#: lib/tcg_cheap_web/page_markdown.ex:1140
 #, elixir-autogen
 msgid "Żaden sklep nie ma teraz tej oferty."
 msgstr "Ingen butik har den just nu."
 
 #: lib/tcg_cheap_web/live/single_live.ex:250
-#: lib/tcg_cheap_web/page_markdown.ex:717
-#: lib/tcg_cheap_web/page_markdown.ex:1188
+#: lib/tcg_cheap_web/page_markdown.ex:723
+#: lib/tcg_cheap_web/page_markdown.ex:1194
 #, elixir-autogen
 msgid "Trend Cardmarket"
 msgstr "Cardmarket-trend"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1104
-#: lib/tcg_cheap_web/page_markdown.ex:1139
-#: lib/tcg_cheap_web/page_markdown.ex:1368
+#: lib/tcg_cheap_web/page_markdown.ex:1110
+#: lib/tcg_cheap_web/page_markdown.ex:1145
+#: lib/tcg_cheap_web/page_markdown.ex:1374
 #, elixir-autogen
 msgctxt "markdown"
 msgid "Cena"
 msgstr "Pris"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1105
+#: lib/tcg_cheap_web/page_markdown.ex:1111
 #, elixir-autogen
 msgctxt "markdown"
 msgid "Kiedy"
 msgstr "När"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1208
+#: lib/tcg_cheap_web/page_markdown.ex:1214
 #, elixir-autogen
 msgctxt "markdown"
 msgid "Najtaniej"
 msgstr "Billigast"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1102
+#: lib/tcg_cheap_web/page_markdown.ex:1108
 #, elixir-autogen
 msgctxt "markdown"
 msgid "Sieć"
@@ -4422,7 +4423,7 @@ msgstr "Kedja"
 msgid "Więcej języków"
 msgstr "Fler språk"
 
-#: lib/tcg_cheap_web/page_markdown.ex:949
+#: lib/tcg_cheap_web/page_markdown.ex:955
 #, elixir-autogen
 msgid "Trend Cardmarket: %{price}, bez dostawy."
 msgstr "Cardmarket-trend: %{price}, utan frakt."
@@ -4524,7 +4525,7 @@ msgstr "Just nu finns den inte i någon butik."
 msgid "Wszystkie: %{count}"
 msgstr "Alla %{count}"
 
-#: lib/tcg_cheap_web/live/browse_live.ex:860
+#: lib/tcg_cheap_web/live/browse_live.ex:879
 #: lib/tcg_cheap_web/site_search.ex:126
 #, elixir-autogen, elixir-format
 msgid "Wszystko"
@@ -4575,7 +4576,7 @@ msgstr "Engelska kort: priser på Cardmarket."
 msgid "%{card} – cena karty Pokémon na Cardmarket"
 msgstr "%{card} – pris på Pokémon-kort på Cardmarket"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1353
+#: lib/tcg_cheap_web/page_markdown.ex:1359
 #, elixir-autogen
 msgid "; Cardmarket z przesyłką: %{price}"
 msgstr "; Cardmarket med frakt: %{price}"
@@ -4585,7 +4586,7 @@ msgstr "; Cardmarket med frakt: %{price}"
 msgid "Angielskie karty Pokémon TCG z ceną z Cardmarket."
 msgstr "Engelska Pokémon TCG-kort med pris från Cardmarket."
 
-#: lib/tcg_cheap_web/page_markdown.ex:816
+#: lib/tcg_cheap_web/page_markdown.ex:822
 #, elixir-autogen
 msgid "Ceny"
 msgstr "Priser"
@@ -4600,27 +4601,27 @@ msgstr "Priser på Pokémon TCG-kort på Cardmarket"
 msgid "Karta kosztuje w sklepach najwyżej %{price}, a na Cardmarket wysyłka kosztuje więcej niż sama karta, więc to normalna cena."
 msgstr "Kortet kostar högst %{price} i butikerna och frakten från Cardmarket kostar mer än själva kortet, så det här är ett normalt pris."
 
-#: lib/tcg_cheap_web/page_markdown.ex:1371
+#: lib/tcg_cheap_web/page_markdown.ex:1377
 #, elixir-autogen
 msgid "Stan / grading"
 msgstr "Skick / gradering"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1370
+#: lib/tcg_cheap_web/page_markdown.ex:1376
 #, elixir-autogen
 msgid "Wariant"
 msgstr "Variant"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1343
+#: lib/tcg_cheap_web/page_markdown.ex:1349
 #, elixir-autogen
 msgid "brak ofert bez gradingu na stanie"
 msgstr "inga ograderade erbjudanden i lager"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1339
+#: lib/tcg_cheap_web/page_markdown.ex:1345
 #, elixir-autogen
 msgid "od %{price} – %{shop}"
 msgstr "från %{price} – %{shop}"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1358
+#: lib/tcg_cheap_web/page_markdown.ex:1364
 #, elixir-autogen
 msgid "Żaden sklep nie ma teraz tej karty."
 msgstr "Ingen butik har kortet i lager just nu."
@@ -4637,7 +4638,7 @@ msgstr[1] "%{number} butiker"
 msgid "Typowa cena to środek stawki: z każdego sklepu, który ma produkt na stanie, bierzemy cenę samego produktu, bez dostawy; gdy produkt mają tylko sklepy za granicą, bierzemy cenę z dostawą (potrzebujemy co najmniej %{shops})."
 msgstr "Typiskt pris är medianen: från varje butik som har produkten i lager tar vi priset på själva produkten, utan frakt; när bara butiker utomlands har den i lager tar vi priset med frakt (minst %{shops} krävs)."
 
-#: lib/tcg_cheap_web/page_markdown.ex:1354
+#: lib/tcg_cheap_web/page_markdown.ex:1360
 #, elixir-autogen
 msgid "; trend Cardmarket, bez dostawy: %{price}"
 msgstr "; Cardmarket-trend, utan frakt: %{price}"
@@ -4658,10 +4659,10 @@ msgstr "Priser utan frakt."
 msgid "taniej niż na Cardmarket"
 msgstr "billigare än Cardmarket"
 
-#: lib/tcg_cheap_web/article_markdown.ex:216
-#: lib/tcg_cheap_web/components/article_components.ex:455
+#: lib/tcg_cheap_web/article_markdown.ex:266
+#: lib/tcg_cheap_web/components/article_components.ex:475
 #: lib/tcg_cheap_web/live/shops_live.ex:299
-#: lib/tcg_cheap_web/page_markdown.ex:1369
+#: lib/tcg_cheap_web/page_markdown.ex:1375
 #, elixir-autogen
 msgid "Dostawa"
 msgstr "Frakt"
@@ -4746,8 +4747,8 @@ msgstr "%{cards} i lager"
 msgid "Dostawa z zagranicy kosztuje więcej niż sam produkt, więc nie oceniamy tej ceny jako dobrej."
 msgstr "Frakten från utlandet kostar mer än själva produkten, så vi bedömer inte priset som bra."
 
-#: lib/tcg_cheap_web/live/browse_live.ex:897
-#: lib/tcg_cheap_web/page_markdown.ex:800
+#: lib/tcg_cheap_web/live/browse_live.ex:916
+#: lib/tcg_cheap_web/page_markdown.ex:806
 #, elixir-autogen
 msgid "%{products} i %{cards}"
 msgstr "%{products} och %{cards}"
@@ -4757,13 +4758,13 @@ msgstr "%{products} och %{cards}"
 msgid "Nie ma w tym secie karty o tej nazwie."
 msgstr "Det finns inget kort med det namnet i detta set."
 
-#: lib/tcg_cheap_web/live/browse_live.ex:1073
+#: lib/tcg_cheap_web/live/browse_live.ex:1092
 #, elixir-autogen
 msgid "Wyczyść wyszukiwanie"
 msgstr "Rensa sökningen"
 
-#: lib/tcg_cheap_web/live/browse_live.ex:609
-#: lib/tcg_cheap_web/live/browse_live.ex:613
+#: lib/tcg_cheap_web/live/browse_live.ex:627
+#: lib/tcg_cheap_web/live/browse_live.ex:631
 #, elixir-autogen
 msgid "Szukaj w tym secie"
 msgstr "Sök i det här setet"
@@ -4824,8 +4825,8 @@ msgstr "Pokémon-kortskanner – identifiera ett kort med kameran"
 msgid "Skaner się nie wczytał. Odśwież stronę albo wybierz zdjęcie."
 msgstr "Skannern laddades inte. Ladda om sidan eller välj ett foto."
 
-#: lib/tcg_cheap_web/live/browse_live.ex:823
-#: lib/tcg_cheap_web/live/browse_live.ex:826
+#: lib/tcg_cheap_web/live/browse_live.ex:842
+#: lib/tcg_cheap_web/live/browse_live.ex:845
 #: lib/tcg_cheap_web/live/card_value_live.ex:162
 #: lib/tcg_cheap_web/live/card_value_live.ex:165
 #: lib/tcg_cheap_web/live/scanner_live.ex:101
@@ -5007,7 +5008,7 @@ msgstr "hela setet på Cardmarket"
 msgid "Poradnik · zaktualizowano %{date}"
 msgstr "Guide · uppdaterad %{date}"
 
-#: lib/tcg_cheap_web/components/article_components.ex:1221
+#: lib/tcg_cheap_web/components/article_components.ex:1486
 #, elixir-autogen, elixir-format
 msgid "Ten artykuł jest %{article_language}. %{link_language}:"
 msgstr "Den här artikeln är %{article_language}. %{link_language}:"
@@ -5100,7 +5101,7 @@ msgstr "Butiker och leverans"
 
 #: lib/tcg_cheap_web/live/shops_live.ex:133
 #: lib/tcg_cheap_web/live/shops_live.ex:137
-#: lib/tcg_cheap_web/page_markdown.ex:392
+#: lib/tcg_cheap_web/page_markdown.ex:398
 #, elixir-autogen, elixir-format
 msgid "Sety w sklepach"
 msgstr "Set i butikerna"
@@ -5115,8 +5116,8 @@ msgstr "Cardmarket (utan leverans): %{price}"
 msgid "Ceny i stan magazynowy czytamy raz dziennie ze stron sklepów. Warunki dostawy wpisujemy ręcznie, więc mogą być nieaktualne."
 msgstr "Vi läser priser och lager en gång om dagen på butikernas sidor. Leveransvillkoren för vi in för hand, så de kan vara inaktuella."
 
-#: lib/tcg_cheap_web/live/browse_live.ex:645
-#: lib/tcg_cheap_web/live/browse_live.ex:650
+#: lib/tcg_cheap_web/live/browse_live.ex:664
+#: lib/tcg_cheap_web/live/browse_live.ex:669
 #, elixir-autogen, elixir-format
 msgid "Domyślnie"
 msgstr "Standard"
@@ -5152,12 +5153,12 @@ msgstr "Kort: kontrollerad %{date}, %{cards} i lager."
 msgid "Karty: sprawdzone %{date}, oferty są, ale nic nie jest na stanie."
 msgstr "Kort: kontrollerad %{date}, det finns erbjudanden, men inget är i lager."
 
-#: lib/tcg_cheap_web/live/browse_live.ex:707
+#: lib/tcg_cheap_web/live/browse_live.ex:726
 #, elixir-autogen
 msgid "Kolejność"
 msgstr "Sortering"
 
-#: lib/tcg_cheap_web/live/browse_live.ex:1002
+#: lib/tcg_cheap_web/live/browse_live.ex:1021
 #, elixir-autogen, elixir-format
 msgid "Kolejność według ceny z ofert sklepów, które sprawdza ten poradnik."
 msgstr "Ordning efter priset i erbjudandena från butikerna som den här guiden kontrollerar."
@@ -5167,16 +5168,16 @@ msgstr "Ordning efter priset i erbjudandena från butikerna som den här guiden 
 msgid "Nie mamy teraz kursu waluty, więc nie przeliczymy ceny dostawy."
 msgstr "Vi har ingen växelkurs just nu, så vi kan inte räkna om leveranspriset."
 
-#: lib/tcg_cheap_web/live/browse_live.ex:642
-#: lib/tcg_cheap_web/live/browse_live.ex:643
-#: lib/tcg_cheap_web/live/browse_live.ex:648
-#: lib/tcg_cheap_web/live/browse_live.ex:734
+#: lib/tcg_cheap_web/live/browse_live.ex:661
+#: lib/tcg_cheap_web/live/browse_live.ex:662
+#: lib/tcg_cheap_web/live/browse_live.ex:667
+#: lib/tcg_cheap_web/live/browse_live.ex:753
 #, elixir-autogen
 msgid "Od najdroższej"
 msgstr "Dyrast först"
 
-#: lib/tcg_cheap_web/live/browse_live.ex:641
-#: lib/tcg_cheap_web/live/browse_live.ex:725
+#: lib/tcg_cheap_web/live/browse_live.ex:660
+#: lib/tcg_cheap_web/live/browse_live.ex:744
 #, elixir-autogen
 msgid "Od najtańszej"
 msgstr "Billigast först"
@@ -5337,7 +5338,7 @@ msgid_plural "%{number} ofert"
 msgstr[0] "%{number} erbjudande"
 msgstr[1] "%{number} erbjudanden"
 
-#: lib/tcg_cheap_web/page_markdown.ex:716
+#: lib/tcg_cheap_web/page_markdown.ex:722
 #, elixir-autogen, elixir-format
 msgid "Bez gradingu"
 msgstr "Utan gradering"
@@ -5352,25 +5353,25 @@ msgstr "Ingen jämförelse: inget erbjudande utan gradering och inget Cardmarket
 msgid "Brak oferty bez gradingu."
 msgstr "Inget ograderat erbjudande."
 
-#: lib/tcg_cheap_web/page_markdown.ex:714
+#: lib/tcg_cheap_web/page_markdown.ex:720
 #, elixir-autogen, elixir-format
 msgid "Cena gradowanej"
 msgstr "Graderat pris"
 
-#: lib/tcg_cheap_web/live/browse_live.ex:627
-#: lib/tcg_cheap_web/page_markdown.ex:347
+#: lib/tcg_cheap_web/live/browse_live.ex:647
+#: lib/tcg_cheap_web/page_markdown.ex:354
 #, elixir-autogen, elixir-format
 msgid "Cena to trend na Cardmarket, bez wysyłki, w walucie tego kraju."
 msgstr "Priset är Cardmarket-trenden, utan frakt, i landets valuta."
 
 #: lib/tcg_cheap_web/live/graded_cards_live.ex:82
-#: lib/tcg_cheap_web/page_markdown.ex:681
+#: lib/tcg_cheap_web/page_markdown.ex:687
 #, elixir-autogen, elixir-format
 msgid "Ceny sklepów są bez dostawy, chyba że przy sklepie jest napisane „z wysyłką”. Trend Cardmarket jest bez wysyłki."
 msgstr "Butikernas priser är utan frakt, om inte butiken är märkt ”med frakt”. Cardmarket-trenden är utan frakt."
 
 #: lib/tcg_cheap_web/live/single_live.ex:595
-#: lib/tcg_cheap_web/page_markdown.ex:874
+#: lib/tcg_cheap_web/page_markdown.ex:880
 #, elixir-autogen, elixir-format
 msgid "Ceny z %{days} (od %{first} do %{last}): najniżej %{low}, najwyżej %{high}."
 msgstr "Priser från %{days} (%{first} till %{last}): lägst %{low}, högst %{high}."
@@ -5380,13 +5381,13 @@ msgstr "Priser från %{days} (%{first} till %{last}): lägst %{low}, högst %{hi
 msgid "Do sklepu: %{shop}, %{card}"
 msgstr "Till butiken: %{shop}, %{card}"
 
-#: lib/tcg_cheap_web/page_markdown.ex:696
+#: lib/tcg_cheap_web/page_markdown.ex:702
 #: lib/tcg_cheap_web/seo/graded_cards.ex:51
 #, elixir-autogen, elixir-format
 msgid "Dziś %{graded} z oceną w %{graded_shops}; %{raw} bez oceny w %{raw_shops}. Liczymy tylko angielskie karty."
 msgstr "I dag %{graded} graderade i %{graded_shops}; %{raw} ograderade i %{raw_shops}. Vi räknar bara engelska kort."
 
-#: lib/tcg_cheap_web/page_markdown.ex:693
+#: lib/tcg_cheap_web/page_markdown.ex:699
 #: lib/tcg_cheap_web/seo/graded_cards.ex:47
 #, elixir-autogen, elixir-format
 msgid "Dziś żaden sklep, który sprawdzamy, nie ma karty z oceną na stanie."
@@ -5408,19 +5409,19 @@ msgstr "Ett graderat kort ligger i ett plastfodral från ett graderingsföretag 
 msgid "Gradowane karty Pokémon w sklepach"
 msgstr "Graderade Pokémon-kort i butikerna"
 
-#: lib/tcg_cheap_web/page_markdown.ex:676
+#: lib/tcg_cheap_web/page_markdown.ex:682
 #, elixir-autogen, elixir-format
 msgid "Gradowane karty dziś"
 msgstr "Graderade kort i dag"
 
 #: lib/tcg_cheap_web/live/single_live.ex:548
-#: lib/tcg_cheap_web/page_markdown.ex:847
-#: lib/tcg_cheap_web/page_markdown.ex:857
+#: lib/tcg_cheap_web/page_markdown.ex:853
+#: lib/tcg_cheap_web/page_markdown.ex:863
 #, elixir-autogen, elixir-format
 msgid "Historia ceny Cardmarket"
 msgstr "Cardmarket-prishistorik"
 
-#: lib/tcg_cheap_web/page_markdown.ex:685
+#: lib/tcg_cheap_web/page_markdown.ex:691
 #, elixir-autogen, elixir-format
 msgid "Karty w sklepach"
 msgstr "Kort i butikerna"
@@ -5431,7 +5432,7 @@ msgid "Najdroższe oferty z oceną"
 msgstr "Dyraste graderade erbjudanden"
 
 #: lib/tcg_cheap_web/live/single_live.ex:566
-#: lib/tcg_cheap_web/page_markdown.ex:850
+#: lib/tcg_cheap_web/page_markdown.ex:856
 #, elixir-autogen, elixir-format
 msgid "Nie mamy jeszcze zapisanej historii ceny tej karty."
 msgstr "Vi har ingen sparad prishistorik för det här kortet än."
@@ -5441,18 +5442,18 @@ msgstr "Vi har ingen sparad prishistorik för det här kortet än."
 msgid "Nie mamy teraz kursu NBP, więc nie przeliczymy historii tej karty na walutę tego kraju."
 msgstr "Vi har ingen NBP-kurs just nu, så vi kan inte räkna om kortets historik till det här landets valuta."
 
-#: lib/tcg_cheap_web/live/browse_live.ex:1029
-#: lib/tcg_cheap_web/page_markdown.ex:277
+#: lib/tcg_cheap_web/live/browse_live.ex:1048
+#: lib/tcg_cheap_web/page_markdown.ex:280
 #, elixir-autogen, elixir-format
 msgid "Nie mamy teraz kursu NBP, więc nie zawęzimy listy do tego przedziału cenowego."
 msgstr "Vi har ingen NBP-kurs just nu, så vi kan inte begränsa listan till det här prisintervallet."
 
-#: lib/tcg_cheap_web/live/browse_live.ex:1035
+#: lib/tcg_cheap_web/live/browse_live.ex:1054
 #, elixir-autogen, elixir-format
 msgid "Nie mamy w tym przedziale cenowym karty w sklepach."
 msgstr "Vi har inget kort i butikerna i det här prisintervallet."
 
-#: lib/tcg_cheap_web/page_markdown.ex:678
+#: lib/tcg_cheap_web/page_markdown.ex:684
 #: lib/tcg_cheap_web/seo/graded_cards.ex:58
 #, elixir-autogen, elixir-format
 msgid "Obok ceny gradowanej karty pokazujemy cenę tej samej karty bez gradingu i trend Cardmarket."
@@ -5463,14 +5464,14 @@ msgstr "Vid priset för ett graderat kort visar vi priset på samma kort utan gr
 msgid "Pokazujemy %{shown} z %{graded}."
 msgstr "Vi visar %{shown} av %{graded}."
 
-#: lib/tcg_cheap_web/live/browse_live.ex:644
-#: lib/tcg_cheap_web/live/browse_live.ex:649
+#: lib/tcg_cheap_web/live/browse_live.ex:663
+#: lib/tcg_cheap_web/live/browse_live.ex:668
 #, elixir-autogen, elixir-format
 msgid "Trafność"
 msgstr "Relevans"
 
-#: lib/tcg_cheap_web/live/browse_live.ex:637
-#: lib/tcg_cheap_web/live/browse_live.ex:928
+#: lib/tcg_cheap_web/live/browse_live.ex:656
+#: lib/tcg_cheap_web/live/browse_live.ex:947
 #, elixir-autogen, elixir-format
 msgid "Wszystkie ceny"
 msgstr "Alla priser"
@@ -5492,7 +5493,7 @@ msgid "trend Cardmarket, bez wysyłki"
 msgstr "Cardmarket-trend, utan frakt"
 
 #: lib/tcg_cheap_web/live/single_live.ex:550
-#: lib/tcg_cheap_web/page_markdown.ex:886
+#: lib/tcg_cheap_web/page_markdown.ex:892
 #, elixir-autogen, elixir-format
 msgid "trend na Cardmarket, bez dostawy · wersja: %{print} · wszystkie języki i stany kart"
 msgstr "Cardmarket-trend, utan frakt · version: %{print} · alla språk och skick"
@@ -5518,33 +5519,33 @@ msgstr "Den här sidan finns inte på TCG Cheap. Kontrollera adressen eller sök
 msgid "Cena: trend Cardmarket, bez wysyłki."
 msgstr "Pris: Cardmarket-trenden, utan frakt."
 
-#: lib/tcg_cheap_web/page_markdown.ex:299
 #: lib/tcg_cheap_web/page_markdown.ex:302
+#: lib/tcg_cheap_web/page_markdown.ex:305
 #, elixir-autogen, elixir-format
 msgid "Karty bez ceny Cardmarket: %{missing}."
 msgstr "Kort utan Cardmarket-pris: %{missing}."
 
-#: lib/tcg_cheap_web/page_markdown.ex:350
+#: lib/tcg_cheap_web/page_markdown.ex:356
 #, elixir-autogen, elixir-format
 msgid "Pełna lista rozszerzeń: %{url}"
 msgstr "Hela listan över expansioner: %{url}"
 
-#: lib/tcg_cheap_web/page_markdown.ex:296
+#: lib/tcg_cheap_web/page_markdown.ex:299
 #, elixir-autogen, elixir-format
 msgid "Przedział cen: %{band}."
 msgstr "Prisintervall: %{band}."
 
-#: lib/tcg_cheap_web/live/browse_live.ex:965
+#: lib/tcg_cheap_web/live/browse_live.ex:984
 #, elixir-autogen, elixir-format
 msgid "Przedziały liczą karty na stanie w sklepach. Karty bez ceny Cardmarket są poza przedziałami."
 msgstr "Intervallen räknar korten som finns i lager hos butikerna. Kort utan Cardmarket-pris ligger utanför intervallen."
 
-#: lib/tcg_cheap_web/live/browse_live.ex:1033
+#: lib/tcg_cheap_web/live/browse_live.ex:1052
 #, elixir-autogen, elixir-format
 msgid "Wszystkie karty na tej liście mają cenę Cardmarket."
 msgstr "Varje kort i listan har ett Cardmarket-pris."
 
-#: lib/tcg_cheap_web/article/layouts.ex:458
+#: lib/tcg_cheap_web/article/layouts.ex:471
 #, elixir-autogen, elixir-format
 msgid "%{boosters} w zafoliowanym kartonie jednego setu. Wychodzi tylko do zwykłych setów, sety specjalne go nie mają. Do niektórych setów jest też Enhanced Booster Display z dodatkową kartą promo."
 msgstr "%{boosters} i en försluten låda från ett set. Den kommer bara till huvudset, specialset har ingen. Vissa set får också en Enhanced Booster Display med ett extra promokort."
@@ -5554,7 +5555,7 @@ msgstr "%{boosters} i en försluten låda från ett set. Den kommer bara till hu
 msgid "Hodnota"
 msgstr "Värde"
 
-#: lib/tcg_cheap_web/article/layouts.ex:784
+#: lib/tcg_cheap_web/article/layouts.ex:799
 #, elixir-autogen, elixir-format
 msgid "Liczby na wykresie to karty, każda w najniższej cenie sklepu. Filtr listy kart liczy trend Cardmarket, więc pokaże inne liczby."
 msgstr "Siffrorna i diagrammet är kort, varje till butikens lägsta pris. Kortlistans filter räknar Cardmarket-trenden, så det visar andra antal."
@@ -5564,7 +5565,7 @@ msgstr "Siffrorna i diagrammet är kort, varje till butikens lägsta pris. Kortl
 msgid "Položka"
 msgstr "Post"
 
-#: lib/tcg_cheap_web/article/layouts.ex:465
+#: lib/tcg_cheap_web/article/layouts.ex:478
 #, elixir-autogen, elixir-format
 msgid "Zafoliowany karton z boosterami jednego setu. Wychodzi tylko do zwykłych setów, sety specjalne go nie mają. Do niektórych setów jest też Enhanced Booster Display z dodatkową kartą promo."
 msgstr "En försluten låda med boosters från ett set. Den kommer bara till huvudset, specialset har ingen. Vissa set får också en Enhanced Booster Display med ett extra promokort."
@@ -5589,8 +5590,8 @@ msgstr "Från utlandet (pris, butik, land)"
 msgid "%{verdict} – typowa cena w %{shops} to %{typical}."
 msgstr "%{verdict} – typiskt pris i %{shops} är %{typical}."
 
-#: lib/tcg_cheap_web/live/browse_live.ex:628
-#: lib/tcg_cheap_web/page_markdown.ex:348
+#: lib/tcg_cheap_web/live/browse_live.ex:646
+#: lib/tcg_cheap_web/page_markdown.ex:353
 #, elixir-autogen, elixir-format
 msgid "Cena to trend na Cardmarket w walucie tego kraju."
 msgstr "Priset är Cardmarket-trenden i landets valuta."
@@ -5631,7 +5632,7 @@ msgstr "Så många butiker har den inte än, så vi jämför med Cardmarkets tre
 msgid "Cena"
 msgstr "Pris"
 
-#: lib/tcg_cheap_web/page_markdown.ex:739
+#: lib/tcg_cheap_web/page_markdown.ex:745
 #, elixir-autogen, elixir-format
 msgid "brak"
 msgstr "inget"

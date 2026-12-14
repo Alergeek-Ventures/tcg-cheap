@@ -11,7 +11,7 @@ msgstr ""
 "Language: pl\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10||n%100>=20) ? 1 : 2);\n"
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:227
+#: lib/tcg_cheap/countries/united_kingdom.ex:225
 #, elixir-autogen, elixir-format
 msgid "Ceny w innej walucie niż funt przeliczamy po dziennych kursach NBP. Paczka spoza Wielkiej Brytanii może dojść z cłem, VAT-em i opłatą przewoźnika."
 msgstr "Ceny w innej walucie niż funt przeliczamy po dziennych kursach NBP. Paczka spoza Wielkiej Brytanii może dojść z cłem, VAT-em i opłatą przewoźnika."
@@ -76,7 +76,7 @@ msgstr "Brak w brytyjskich sklepach"
 msgid "Brak w sklepach wysyłających do Wielkiej Brytanii"
 msgstr "Brak w sklepach wysyłających do Wielkiej Brytanii"
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:217
+#: lib/tcg_cheap/countries/united_kingdom.ex:220
 #, elixir-autogen, elixir-format
 msgid "Cena sklepu z zagranicy to ta, którą sklep podaje kupującym z Wielkiej Brytanii. Ceny w innej walucie niż funt przeliczamy po dziennych kursach NBP. Paczka spoza Wielkiej Brytanii może dojść z cłem, VAT-em i opłatą przewoźnika. Strona sklepu może być w innym języku."
 msgstr "Cena sklepu z zagranicy to ta, którą sklep podaje kupującym z Wielkiej Brytanii. Ceny w innej walucie niż funt przeliczamy po dziennych kursach NBP. Paczka spoza Wielkiej Brytanii może dojść z cłem, VAT-em i opłatą przewoźnika. Strona sklepu może być w innym języku."
@@ -91,7 +91,7 @@ msgstr "Ceny Pokémon TCG ze sklepów wysyłających do Wielkiej Brytanii, spraw
 msgid "Ceny kart Pokémon TCG w Wielkiej Brytanii"
 msgstr "Ceny kart Pokémon TCG w Wielkiej Brytanii"
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:233
+#: lib/tcg_cheap/countries/united_kingdom.ex:243
 #, elixir-autogen, elixir-format
 msgid "Dobra cena to najwyżej 95% typowej, normalna najwyżej 110%, powyżej jest drogo. Dobra cena musi też być najwyżej 95% zwykłej ceny produktu z ostatnich %{window} dni i trendu Cardmarket w funtach z przesyłką z Niemiec, gdy są znane."
 msgstr "Dobra cena to najwyżej 95% typowej, normalna najwyżej 110%, powyżej jest drogo. Dobra cena musi też być najwyżej 95% zwykłej ceny produktu z ostatnich %{window} dni i trendu Cardmarket w funtach z przesyłką z Niemiec, gdy są znane."
@@ -111,7 +111,7 @@ msgstr "Porównaj ceny Pokémon TCG w sklepach wysyłających do Wielkiej Brytan
 msgid "Przejdź do wersji brytyjskiej"
 msgstr "Przejdź do wersji brytyjskiej"
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:239
+#: lib/tcg_cheap/countries/united_kingdom.ex:249
 #, elixir-autogen, elixir-format
 msgid "Przy mniejszej liczbie sklepów nie ma oceny, a jako kontekst podajemy trend Cardmarket w funtach."
 msgstr "Przy mniejszej liczbie sklepów nie ma oceny, a jako kontekst podajemy trend Cardmarket w funtach."
@@ -146,62 +146,62 @@ msgstr "z wysyłką z Niemiec"
 msgid "z tańszą z dwóch przesyłek: krajową Royal Mail albo z Niemiec"
 msgstr "z tańszą z dwóch przesyłek: krajową Royal Mail albo z Niemiec"
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:320
+#: lib/tcg_cheap/countries/united_kingdom.ex:330
 #, elixir-autogen, elixir-format
 msgid "Dziś żaden sklep w Wielkiej Brytanii nie ma nic na stanie."
 msgstr ""
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:305
+#: lib/tcg_cheap/countries/united_kingdom.ex:315
 #, elixir-autogen, elixir-format
 msgid "Dziś żaden sklep w Wielkiej Brytanii nie ma sealed produktu na stanie."
 msgstr ""
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:293
+#: lib/tcg_cheap/countries/united_kingdom.ex:303
 #, elixir-autogen, elixir-format
 msgid "Liczby to produkty z ostatniego sprawdzenia sklepu; nie wszystkie muszą być dostępne z dostawą do Wielkiej Brytanii."
 msgstr ""
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:300
+#: lib/tcg_cheap/countries/united_kingdom.ex:310
 #, elixir-autogen, elixir-format
 msgid "Nie znamy jeszcze sklepów w Wielkiej Brytanii."
 msgstr ""
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:257
+#: lib/tcg_cheap/countries/united_kingdom.ex:267
 #, elixir-autogen, elixir-format
 msgid "Sklepy i dostawa w Wielkiej Brytanii"
 msgstr ""
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:264
+#: lib/tcg_cheap/countries/united_kingdom.ex:274
 #, elixir-autogen, elixir-format
 msgid "Sklepy w Wielkiej Brytanii"
 msgstr ""
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:261
+#: lib/tcg_cheap/countries/united_kingdom.ex:271
 #, elixir-autogen, elixir-format
 msgid "Sklepy z Pokémon TCG i ceny dostawy w Wielkiej Brytanii"
 msgstr ""
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:279
+#: lib/tcg_cheap/countries/united_kingdom.ex:289
 #, elixir-autogen, elixir-format
 msgid "Sklepy z zagranicy z dostawą do Wielkiej Brytanii"
 msgstr ""
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:284
+#: lib/tcg_cheap/countries/united_kingdom.ex:294
 #, elixir-autogen, elixir-format
 msgid "Sklepy z zagranicy z dostawą do Wielkiej Brytanii: %{count}."
 msgstr ""
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:275
+#: lib/tcg_cheap/countries/united_kingdom.ex:285
 #, elixir-autogen, elixir-format
 msgid "W Wielkiej Brytanii"
 msgstr ""
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:269
+#: lib/tcg_cheap/countries/united_kingdom.ex:279
 #, elixir-autogen, elixir-format
 msgid "W sklepie w Wielkiej Brytanii (cena bez dostawy, sklep)"
 msgstr ""
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:313
+#: lib/tcg_cheap/countries/united_kingdom.ex:323
 #, elixir-autogen, elixir-format
 msgid "Żaden znany nam sklep z zagranicy nie dostarcza do Wielkiej Brytanii."
 msgstr ""
@@ -217,12 +217,12 @@ msgstr "Ceny bez dostawy."
 msgid "Ceny brytyjskich sklepów są bez wysyłki."
 msgstr "Ceny brytyjskich sklepów są bez wysyłki."
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:249
+#: lib/tcg_cheap/countries/united_kingdom.ex:259
 #, elixir-autogen, elixir-format
 msgid "Ceny brytyjskich sklepów są bez wysyłki. Do Cardmarket doliczamy %{shipping} za paczkę z Niemiec. Cena Cardmarket jest bez brytyjskich opłat importowych."
 msgstr "Ceny brytyjskich sklepów są bez wysyłki. Do Cardmarket doliczamy %{shipping} za paczkę z Niemiec. Cena Cardmarket jest bez brytyjskich opłat importowych."
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:227
+#: lib/tcg_cheap/countries/united_kingdom.ex:237
 #, elixir-autogen, elixir-format
 msgid "Ceny pochodzą z publicznych feedów produktowych sklepów, pobieranych raz dziennie; podajemy je w funtach tak, jak podają je sklepy. Ceny brytyjskich sklepów nie obejmują dostawy. Cena Cardmarket jest bez brytyjskich opłat importowych."
 msgstr "Ceny pochodzą z publicznych feedów produktowych sklepów, pobieranych raz dziennie; podajemy je w funtach tak, jak podają je sklepy. Ceny brytyjskich sklepów nie obejmują dostawy. Cena Cardmarket jest bez brytyjskich opłat importowych."
@@ -232,7 +232,7 @@ msgstr "Ceny pochodzą z publicznych feedów produktowych sklepów, pobieranych 
 msgid "Porównujemy najtańszą ofertę z ceną na Cardmarket z wysyłką: według niej sklepy wyceniają karty. Do ceny na Cardmarket doliczamy tańszą z dwóch przesyłek: krajową Royal Mail albo z Niemiec. Dobra cena jest co najmniej 5% niższa od niej i od samej ceny na Cardmarket bez wysyłki, normalna – najwyżej 10% wyższa od ceny z wysyłką, wyższa – drogo. Ceny brytyjskich sklepów są bez dostawy. Cena Cardmarket jest bez brytyjskich opłat importowych."
 msgstr "Porównujemy najtańszą ofertę z ceną na Cardmarket z wysyłką: według niej sklepy wyceniają karty. Do ceny na Cardmarket doliczamy tańszą z dwóch przesyłek: krajową Royal Mail albo z Niemiec. Dobra cena jest co najmniej 5% niższa od niej i od samej ceny na Cardmarket bez wysyłki, normalna – najwyżej 10% wyższa od ceny z wysyłką, wyższa – drogo. Ceny brytyjskich sklepów są bez dostawy. Cena Cardmarket jest bez brytyjskich opłat importowych."
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:336
+#: lib/tcg_cheap/countries/united_kingdom.ex:346
 #, elixir-autogen, elixir-format
 msgid "Ceny ze sklepów z zagranicy są z wysyłką do Wielkiej Brytanii."
 msgstr ""
