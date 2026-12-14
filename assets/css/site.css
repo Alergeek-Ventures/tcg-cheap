@@ -880,10 +880,10 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
    and shrinks with it rather than overflowing a phone. */
 .guide-world .article-brand { --brand-base: 1.875rem; block-size: calc(var(--brand-base) * var(--brand-optical, 1)); display: block; inline-size: auto; max-inline-size: 100%; object-fit: contain; object-position: left center; }
 .guide-world .article-brand-head { --brand-base: 2.75rem; margin-block-end: .4rem; }
-.guide-world .article-brand-hero { --brand-base: 4rem; }
-/* The money path's figure names the company whose path it draws, above the
-   three panels: the mark at the kit's largest height, on the page itself. */
-.guide-world .article-flow-brand-band { margin-block-end: .875rem; }
+/* The money path's middle panel is held by the company itself, so its mark
+   stands where the other panels' drawings do: the kit's panel height, straight
+   on the panel's tint, capped by the panel's width. */
+.guide-world .article-brand-panel { --brand-base: 3.25rem; block-size: auto; margin-block-end: .375rem; max-block-size: calc(var(--brand-base) * var(--brand-optical, 1)); }
 
 /* An article's sources: a plain list of links under its last section. */
 .guide-world .article-sources { color: var(--muted); font-size: .8125rem; line-height: 1.5; margin: 0; padding-inline-start: 1rem; }
@@ -2401,6 +2401,9 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
    at the kit's optical height for a list: it never sets the row's height, the
    words beside it do. */
 .guide-world .article-compare-list-head .article-brand { flex: none; }
+/* A named company with no mark of its own sets its name where the marks stand:
+   the heading face, at a list mark's optical height, on the marks' line. */
+.guide-world .article-compare-list-mark-name { font: 700 2.375rem/0.8 "Barlow Condensed", sans-serif; }
 
 .guide-world .article-compare-list-name { font: 700 1.0625rem/1.2 "Barlow Condensed", sans-serif; }
 .guide-world .article-compare-list-name a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
@@ -2638,6 +2641,21 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
     gap: 2.25rem;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
   }
+}
+/* A panel that carries a company's wordmark needs the room to draw it at the
+   kit's panel height. It stays stacked until three columns can give it that
+   room, and then takes a wider middle column than its neighbours. */
+@media (max-width: 49.99rem) {
+  .guide-world ol.article-flow-steps-brand { grid-template-columns: minmax(0, 1fr); }
+  .guide-world .article-flow-steps-brand li.article-flow-step + li.article-flow-step::before {
+    content: "↓";
+    inset-block-start: -1.5rem;
+    inset-inline-start: 50%;
+    transform: translateX(-50%);
+  }
+}
+@media (min-width: 50rem) {
+  .guide-world ol.article-flow-steps-brand { grid-template-columns: 1fr 1.41fr 1fr; }
 }
 
 /* Two cases, each in its own colour: two panels on a wide screen, one under
@@ -2882,8 +2900,8 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
   .guide-world li.article-deadline:not(:has(.article-deadline-head)) { grid-template-areas: "label" "figure" "text"; grid-template-columns: minmax(0, 1fr); }
 }
 
-/* The deadline tiles' envelopes and the money's path's hands and safe: filled
-   shapes, no outline-only drawing, and no lettering of their own. */
+/* The deadline tiles' envelopes and the money's path's hands: filled shapes,
+   no outline-only drawing, and no lettering of their own. */
 .guide-world .article-head-envelope { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
 .guide-world .article-head-flap { fill: none; stroke: var(--ink); stroke-linejoin: round; stroke-width: 1.6; }
 .guide-world .article-head-stamp { fill: var(--bench); stroke: var(--ink); stroke-width: 1.2; }
@@ -2893,16 +2911,10 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
 .guide-world .article-head-code { fill: none; stroke: var(--hold); stroke-linecap: butt; stroke-width: 2; }
 
 .guide-world .article-flow-head-drawing { block-size: 3.75rem; display: block; inline-size: auto; margin-block-end: .375rem; }
-/* A named company's mark where a drawing of an invented object used to stand:
-   the kit's largest optical height, straight on the panel's surface, with no
-   plate of ours around it and the panel's state colour still doing the
-   framing. */
 .guide-world .article-flow-head-drawing .fh-ink { fill: var(--ink); }
 .guide-world .article-flow-head-drawing .fh-paper { fill: var(--paper); }
 .guide-world .article-flow-head-drawing .fh-line { stroke: var(--ink); stroke-linejoin: round; stroke-width: 1.6; }
 .guide-world .article-flow-head-drawing .fh-arrow { fill: none; stroke: var(--ink); stroke-linecap: round; stroke-linejoin: round; stroke-width: 2; }
-.guide-world .article-flow-head-drawing .fh-hold { fill: var(--hold); }
-.guide-world .article-flow-head-drawing .fh-hold-bar { stroke: var(--paper); stroke-linecap: round; stroke-width: 3; }
 
 /* The case cards' one sentence under them. */
 .guide-world p.article-cases-note { color: var(--ink); font-size: .9375rem; line-height: 1.5; margin: .75rem 0 0; }

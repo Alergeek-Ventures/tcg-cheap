@@ -44,13 +44,13 @@ defmodule TcgCheapWeb.ArticleComponents do
     "vinted" => %{name: "Vinted", w: 83, h: 27, optical: 1.0},
     "olx" => %{name: "OLX", w: 207, h: 119, optical: 0.9},
     "facebook" => %{name: "Facebook", w: 2938, h: 427, optical: 0.94},
-    "cgc" => %{name: "CGC", w: 301, h: 93, optical: 0.95},
+    "cgc" => %{name: "CGC", w: 130, h: 28, optical: 0.95},
     "psa" => %{name: "PSA", w: 405, h: 152, optical: 1.0},
-    "pca" => %{name: "PCA", w: 426, h: 142, optical: 1.18}
+    "pca" => %{name: "PCA", w: 253, h: 81, optical: 0.66}
   }
 
   attr :src, :string, required: true, doc: "the mark's file under /images/brands"
-  attr :size, :atom, default: :row, values: [:row, :head, :hero]
+  attr :size, :atom, default: :row, values: [:row, :head, :panel]
 
   attr :decorative, :boolean,
     default: false,
@@ -59,7 +59,7 @@ defmodule TcgCheapWeb.ArticleComponents do
   @doc """
   A brand's own mark, drawn straight on whatever it lands on: no plate, no
   border, no tint of ours. The size is one of the kit's three optical heights,
-  a list row, a section head or the money path's figure, and the mark's own
+  a list row, a section head or the money path's panel, and the mark's own
   width and height ride on the `img` so the row does not jump while it loads.
   Its `alt` is the brand's name unless the words beside it already say it.
   """
@@ -794,8 +794,10 @@ defmodule TcgCheapWeb.ArticleComponents do
   row's optional 2 to 3 short cells (columns of at most six words each). A row
   with a `url` links its name out. A row of a named company takes the brand's
   own mark (`logo`) straight on the row's surface; a generic place keeps its
-  glyph. A wordmark already spells the name, so a row whose mark belongs to the
-  brand it names drops the printed name and keeps it in the mark's `alt`. On a
+  glyph. A named company with no mark to show sets its name in the mark's place
+  instead of borrowing a glyph that is not its own (`name_as_mark`). A wordmark
+  already spells the name, so a row whose mark belongs to the brand it names
+  drops the printed name and keeps it in the mark's `alt`. On a
   phone each row is a stack with the cells as a labelled grid; from 48rem the
   same rows are a real table.
   """
@@ -807,7 +809,10 @@ defmodule TcgCheapWeb.ArticleComponents do
     # company with its own logo.
     logos? = Enum.any?(rows, & &1[:logo])
     icons = rows |> Enum.map(& &1[:icon]) |> Enum.uniq()
-    assigns = assign(assigns, rows: rows, show_mark?: logos? or length(icons) > 1)
+    names? = Enum.any?(rows, & &1[:name_as_mark])
+
+    assigns =
+      assign(assigns, rows: rows, show_mark?: logos? or names? or length(icons) > 1)
 
     ~H"""
     <table :if={@list.rows != []} class="article-compare-list">
@@ -823,7 +828,13 @@ defmodule TcgCheapWeb.ArticleComponents do
             <span class="article-compare-list-head">
               <.brand_mark :if={row[:logo]} src={row.logo} size={:row} />
               <.place_icon :if={!row[:logo] and @show_mark? and row[:icon]} icon={row[:icon]} />
-              <span :if={!repeats_name?(row)} class="article-compare-list-name">
+              <span :if={row[:name_as_mark]} class="article-compare-list-mark-name">
+                {inline(row.name)}
+              </span>
+              <span
+                :if={!repeats_name?(row) and !row[:name_as_mark]}
+                class="article-compare-list-name"
+              >
                 <a :if={row[:url]} href={row.url} rel="noopener">{inline(row.name)}</a>
                 <span :if={!row[:url]}>{inline(row.name)}</span>
               </span>
@@ -2302,20 +2313,23 @@ defmodule TcgCheapWeb.ArticleComponents do
   @doc """
   The money's path as coloured panels joined by arrows, one under the other on
   a phone: each panel's label, one line of what happens, and the colour its
-  state means. The closing note sits under the panels.
+  state means. A panel whose holder is a named company shows that company's own
+  mark as its figure, on the panel's surface. The closing note sits under the
+  panels.
   """
   def flow(assigns) do
     ~H"""
     <figure class="article-figure article-flow" aria-label={inline(@flow.title)}>
-      <div :if={@flow[:brand]} class="article-flow-brand-band">
-        <.brand_mark src={@flow.brand.src} size={:hero} />
-      </div>
-      <ol class="article-flow-steps">
+      <ol class={[
+        "article-flow-steps",
+        Enum.any?(@flow.steps, & &1[:brand]) && "article-flow-steps-brand"
+      ]}>
         <li
           :for={step <- @flow.steps}
           class={["article-flow-step", "article-state-" <> state(step.state)]}
         >
           <.flow_head :if={step[:drawing]} kind={step[:drawing]} />
+          <.brand_mark :if={step[:brand]} src={step.brand} size={:panel} />
           <span class="article-flow-head">
             <.state_icon :if={!step[:drawing]} state={step.state} />
             <span class="article-flow-label">{inline(step.label)}</span>
@@ -2330,10 +2344,10 @@ defmodule TcgCheapWeb.ArticleComponents do
 
   attr :kind, :atom, default: nil
 
-  # The head of a flow panel: the buyer's hand with its banknote, the
-  # marketplace's hold with an hourglass, the seller's hand with the money in
-  # it. Filled shapes in the guide's inks, no lettering, so the panel's own
-  # words stay the only text.
+  # The head of a flow panel: the buyer's hand with its banknote or the
+  # seller's hand with the money in it. Filled shapes in the guide's inks, no
+  # lettering, so the panel's own words stay the only text. A panel held by a
+  # named company shows its mark instead; the state icon still names the state.
   defp flow_head(assigns) do
     ~H"""
     <svg
@@ -2349,13 +2363,6 @@ defmodule TcgCheapWeb.ArticleComponents do
           <circle class="fh-ink" cx="48" cy="12" r="4" />
           <path class="fh-arrow" d="M48 26v10M42 31l6 6 6-6" />
           <.palm />
-        <% :safe -> %>
-          <rect class="fh-hold" x="14" y="10" width="68" height="70" rx="5" />
-          <rect class="fh-paper" x="21" y="17" width="54" height="56" rx="3" />
-          <path class="fh-hold" d="M40 32h16l-8 9 8 9H40l8-9z" />
-          <path class="fh-hold-bar" d="M46 56h4a3 3 0 0 1 3 3v7" />
-          <rect class="fh-hold" x="30" y="24" width="6" height="3" rx="1.5" />
-          <rect class="fh-hold" x="60" y="24" width="6" height="3" rx="1.5" />
         <% :hand_receive -> %>
           <.palm />
           <rect
