@@ -635,6 +635,7 @@ defmodule TcgCheapWeb.Article.Layouts do
 
     fill(text.reason_many, %{
       "verb" => ArticleText.plural(count, text.reason_verbs),
+      "count" => Format.number(count),
       "shops" => Format.shops(count),
       "names" => Enum.join(rows.singles_shops, ", ")
     })
