@@ -136,8 +136,8 @@ defmodule TcgCheapWeb.ArticleText do
         }
 
   @doc """
-  A heading's anchor: its words in lower case, Polish diacritics folded to
-  their Latin letters and everything else that is not a letter or a digit
+  A heading's anchor: its words in lower case, Latin diacritics folded to
+  their base letters and everything else that is not a letter or a digit
   collapsed into one hyphen. Two headings with the same words share an anchor,
   so a page never repeats a heading twice.
   """
@@ -150,29 +150,27 @@ defmodule TcgCheapWeb.ArticleText do
     |> String.trim("-")
   end
 
-  @diacritics %{
-    "ą" => "a",
-    "ć" => "c",
-    "ę" => "e",
+  # Latin letters that do not decompose into a base letter plus a combining
+  # mark, so Unicode normalisation alone cannot fold them.
+  @folded %{
     "ł" => "l",
-    "ń" => "n",
-    "ó" => "o",
-    "ś" => "s",
-    "ź" => "z",
-    "ż" => "z",
-    "Ą" => "a",
-    "Ć" => "c",
-    "Ę" => "e",
-    "Ł" => "l",
-    "Ń" => "n",
-    "Ó" => "o",
-    "Ś" => "s",
-    "Ź" => "z",
-    "Ż" => "z"
+    "ø" => "o",
+    "đ" => "d",
+    "ð" => "d",
+    "þ" => "th",
+    "æ" => "ae",
+    "œ" => "oe",
+    "ß" => "ss",
+    "ı" => "i"
   }
 
   defp fold_diacritics(text) do
-    text |> String.graphemes() |> Enum.map_join(&Map.get(@diacritics, &1, &1))
+    text
+    |> :unicode.characters_to_nfd_binary()
+    |> String.replace(~r/[\x{0300}-\x{036F}]/u, "")
+    |> String.downcase()
+    |> String.graphemes()
+    |> Enum.map_join(&Map.get(@folded, &1, &1))
   end
 
   defp split({:h2, title}, acc), do: split({:h2, title, nil}, acc)

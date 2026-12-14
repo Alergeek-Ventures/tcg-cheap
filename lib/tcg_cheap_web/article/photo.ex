@@ -68,10 +68,12 @@ defmodule TcgCheapWeb.Article.Photo do
   # the original's own size caps the list, since a wider file would only be an
   # upscale.
   defp item(base, {width, height}, alt, sizes, loading, priority) do
+    widths = Enum.filter(@widths, &(&1 <= width))
+
     %{
-      src: base <> "-1600.webp",
+      src: variant(base, List.last(widths) || List.first(@widths)),
       alt: alt,
-      srcset: srcset(base, width),
+      srcset: srcset(base, widths),
       sizes: sizes,
       width: width,
       height: height,
@@ -81,10 +83,14 @@ defmodule TcgCheapWeb.Article.Photo do
     |> then(&if(priority, do: &1, else: Map.delete(&1, :fetchpriority)))
   end
 
-  defp srcset(base, original) do
-    case Enum.filter(@widths, &(&1 <= original)) do
-      [] -> to_string(original)
-      widths -> Enum.map_join(widths, ", ", &"#{base}-#{&1}.webp #{&1}w")
-    end
-  end
+  # `src` is the largest file no wider than the original, so a browser without
+  # `srcset` never asks for a variant that was not generated. A caller whose
+  # original is narrower than 800 px has no correct file; it gets the smallest
+  # variant rather than a 404 from a name that was never written.
+  defp variant(base, width), do: base <> "-" <> Integer.to_string(width) <> ".webp"
+
+  defp srcset(_base, []), do: nil
+
+  defp srcset(base, widths),
+    do: Enum.map_join(widths, ", ", &"#{base}-#{&1}.webp #{&1}w")
 end

@@ -106,6 +106,13 @@ defmodule TcgCheap.Storage.RemoteImageMirror do
       FROM sealed_products,
            jsonb_array_elements(COALESCE(contents->'items', '[]'::jsonb)) AS item
     UNION
+    -- A shop's own photograph of a graded card: the only picture that shows
+    -- the slab rather than the card, mirrored like a contents photo.
+    SELECT o.image_url AS url, 'photo' AS kind
+      FROM sealed_card_offers o
+     WHERE o.in_stock AND o.grading IS NOT NULL
+       AND o.image_url IS NOT NULL AND o.image_url <> ''
+    UNION
     SELECT url, 'expansion_logo' AS kind FROM sealed_expansion_logos
   ) AS sources
   WHERE url IS NOT NULL AND url <> ''

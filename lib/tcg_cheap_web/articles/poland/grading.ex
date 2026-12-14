@@ -1,7 +1,7 @@
 defmodule TcgCheapWeb.Articles.Poland.Grading do
   @moduledoc """
   Poland's "Grading kart Pokémon: czy warto?": the four things a grade is made
-  of, what 10, 9 and 8 allow, the European offices that take a parcel from
+  of, what 10, 9, 8 and 7 allow, the European offices that take a parcel from
   Poland, the whole bill and the home check before a card is sent, with today's
   count of graded offers in the guide's shops.
 
@@ -13,13 +13,11 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
   one it could quote, and no VAT rate, because no customs page it could open
   states one.
 
-  The bill in "Jak policzyć" reads the graded offers and the cheapest raw copy
-  of the same print at render time and shows each term as the read or the
-  firm's own price list has it; with no slab in the shops it keeps one honest
-  sentence instead of an empty sum. The slab gallery sits where the page
-  explains the grade: in-stock slabs with their prices, and with none in stock
-  the slabs the shops last photographed, named by card, firm and grade, with no
-  price and one line saying they are not for sale today.
+  The bill in "Ile to naprawdę kosztuje" reads the graded offers and the
+  cheapest raw copy of the same print at render time and shows each term as the
+  read or the firm's own price list has it. With no slab in the shops it prices
+  one card at AOG, the only firm publishing both its fee and a return post to
+  Poland, and names the outbound leg without a number.
   """
 
   use TcgCheapWeb.Article
@@ -32,11 +30,11 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
   # schedule; the note under the page carries the date they were read.
   @facts_checked_on ~D[2026-12-14]
 
-  # Four slab offers fill the gallery; the shops rarely list more.
+  # The bill compares the dearest slab the shops have; four is enough to sort it.
   @slabs 4
 
   @description "Co oceniają PSA, CGC, AOG i PCA, ile kosztuje wysłanie karty " <>
-                 "z Polski, kiedy grading się opłaca i jak sprawdzić kartę przed wysyłką."
+                 "z Polski, kiedy gradowanie się opłaca i jak sprawdzić kartę przed wysyłką."
 
   @impl true
   def topic, do: :grading
@@ -68,23 +66,24 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
       graded: graded.graded,
       graded_shops: graded.graded_shops,
       slabs: slab_rows(graded.slabs),
-      examples: Graded.examples(region.market, limit: @slabs),
       slab: slab && slab_side(slab),
       raw: raw_side(slab, card),
       paths: %{
         graded: graded.graded > 0 && Paths.page_path(region, :graded_cards),
         value: ranking.card_value_path,
-        cards: ranking.cards_path
+        cards: ranking.cards_path,
+        abroad: Paths.page_path(region, {:article, :buying_abroad})
       },
       facts_checked_on: @facts_checked_on
     }
   end
 
-  # The gallery shows only slabs whose offer carries a photo; the caption names
-  # the shop, the grade and its price, so a picture is never a claim alone.
+  # The gallery shows the slabs the bill's first line can be about, with the
+  # shop's own photograph of the slab once the site has mirrored it, and the
+  # price the shop asks.
   defp slab_rows(slabs) do
     slabs
-    |> Enum.filter(& &1.image)
+    |> Enum.filter(& &1.photo)
     |> Enum.take(@slabs)
     |> Enum.map(fn slab ->
       %{
@@ -92,7 +91,7 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
         grading: slab.grading,
         price: Format.price(slab.price),
         shop: slab.shop_name,
-        image: slab.image
+        photo: slab.photo
       }
     end)
   end
@@ -136,20 +135,19 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
   end
 
   defp lead do
-    "Slab to karta w zamkniętym pojemniku, z etykietą i oceną od 1 do 10. Kosztuje cię " <>
-      "opłata firmie i dwie wysyłki, a płacisz je przed sprzedażą — dlatego grading " <>
-      "opłaca się tylko wtedy, gdy karta w slabie jest droższa od surowej o więcej niż " <>
-      "te koszty."
+    "Gradowanie opłaca się tylko wtedy, gdy slab jest droższy od surowej karty " <>
+      "o więcej niż opłata firmie i dwie wysyłki. Płacisz je przed sprzedażą. " <>
+      "Slab to karta w zamkniętym pojemniku z etykietą i oceną od 1 do 10."
   end
 
   # The figures the lead does not already carry: the scale it names stays out.
   defp chips do
     [
-      %{label: "Firmy", value: "4", caption: "przyjmują kartę z Polski", detail: nil},
+      %{label: "Firmy", value: "4", caption: "opisane firmy z biurem w UE", detail: nil},
       %{
-        label: "CGC Bulk",
-        value: "20,23 €",
-        caption: "za kartę, z VAT, min. 25 kart",
+        label: "CGC Economy",
+        value: "22,61 €",
+        caption: "za jedną kartę, z VAT",
         detail: nil
       },
       %{
@@ -187,17 +185,16 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
     [
       {:h2, "Z czego składa się ocena"},
       {:p,
-       "Ocena to jedna liczba z czterech rzeczy: centrowania, narożników, krawędzi " <>
-         "i powierzchni. Każda firma opisuje je po swojemu, a centrowanie jest jedyną " <>
-         "z nich, którą zmierzysz linijką."},
+       "Ocenę tworzą cztery rzeczy: centrowanie, narożniki, krawędzie i powierzchnia. " <>
+         "Każda firma opisuje je po swojemu. Centrowanie zmierzysz linijką, reszty nie."},
       {:diagram, centering_diagram()},
       {:p,
-       "**Narożniki** to ostrość, białe kropki i rozdwojenia; **krawędzie** to biały " <>
-         "osuw i wgniecenia; **powierzchnia** to rysy, wgniecenia, odciski, matowe plamy " <>
-         "i printline, czyli cienka linia po druku."},
+       "**Narożniki** to ostrość, białe kropki i rozdwojenia. **Krawędzie** to " <>
+         "wybielenia, nierówności i wgniecenia, a **powierzchnia** to rysy, odciski, " <>
+         "matowe plamy i printline, czyli cienka linia po druku."},
       {:p,
        "AOG podaje wagi: centrowanie 18%, powierzchnia 32%, krawędzie 25%, narożniki " <>
-         "25%; PCA wymienia, co ogląda w każdej z nich."}
+         "25%. PCA mówi tylko, na co patrzy w każdej z nich."}
     ]
   end
 
@@ -220,13 +217,46 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
 
   defp grades_section(data) do
     [
-      {:h2, "Co znaczy 10, 9 i 8"},
+      {:h2, "Co znaczy 10, 9, 8 i 7"},
       {:diagram, grade_scale()},
       {:p, "PCA dodaje własne oceny: 10+ Collector i 9.5 New."},
       {:p,
-       "Białe przetarcie na narożniku oznacza, że nie licz na 10. Patrz na 8–9 i dla " <>
-         "takiej oceny policz koszt."}
-    ] ++ slab_gallery(data)
+       "Róg starty na biało to już 7. Przy 7 PSA dopuszcza lekkie przetarcie na kilku " <>
+         "narożnikach, a przy 8 tylko minimalne postrzępienie jednego lub dwóch rogów. " <>
+         "Zanim wyślesz taką kartę, policz koszt."}
+    ] ++ slab_gallery(data) ++ [slab_check_note()]
+  end
+
+  # One figure a slab, so each caption stands under its own photograph: the
+  # shop's picture of the slab, the grade and the price the shop asks. Only a
+  # slab whose photograph the site has mirrored appears; a broken picture never
+  # does.
+  defp slab_gallery(%{slabs: []}), do: []
+
+  defp slab_gallery(%{slabs: slabs}), do: Enum.map(slabs, &{:photos, slab_photo(&1)})
+
+  defp slab_photo(slab) do
+    %{items: [slab_item(slab)], caption: [slab_caption(slab)]}
+  end
+
+  defp slab_item(slab) do
+    %{
+      src: slab.photo,
+      alt: "Slab: " <> slab.name <> ", ocena " <> slab.grading <> ", oferta sklepu " <> slab.shop
+    }
+  end
+
+  defp slab_caption(slab) do
+    slab.name <> " · ocena " <> slab.grading <> " · " <> slab.price <> " · " <> slab.shop
+  end
+
+  # The certificate number is a buyer's check, not a step before sending, so it
+  # stands with the real slabs it applies to.
+  defp slab_check_note do
+    {:p,
+     "Kupujesz gotowy slab? Wpisz numer z etykiety na stronie firmy (PSA, CGC, " <>
+       "PCA, AOG), zanim zapłacisz. PSA sprawdza też ślady retuszu, na przykład " <>
+       "kolorowania i przycinania — tych samych śladów szukaj sam."}
   end
 
   # Three grades, three magnified corners: the wear each one allows is drawn on
@@ -236,19 +266,19 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
     %{
       kind: :grade_scale,
       numbered: false,
-      labels: ["10", "9", "8"],
+      labels: ["10", "9", "7"],
       title: "Skala ocen",
       description:
-        "Rysunek trzech powiększonych narożników kart z ocenami 10, 9 i 8: czysty " <>
-          "narożnik, narożnik z jedną białą kropką i narożnik wytarty na biało.",
+        "Rysunek trzech powiększonych narożników kart z ocenami 10, 9 i 7: czysty " <>
+          "narożnik, narożnik z lekko złamaną bielą brzegu i narożnik wytarty na biało.",
       callouts: [
-        "10: PSA „virtually perfect” — cztery ostre narożniki, pełny połysk. CGC: Gem " <>
+        "10: PSA „virtually perfect” — cztery ostre narożniki i pełny połysk. CGC: Gem " <>
           "Mint 10, a Pristine 10 wymaga centrowania 50/50.",
-        "9: PSA dopuszcza jedną wadę — plamę po wosku na odwrocie, błąd druku albo " <>
-          "przyżółcone brzegi; centrowanie 60/40. CGC: ostre narożniki z drobnym " <>
+        "9: PSA dopuszcza tylko jedną drobną wadę, na przykład błąd druku albo lekko " <>
+          "złamaną biel brzegu, i centrowanie 60/40. CGC: ostre narożniki z drobnym " <>
           "zużyciem i kilka drobinek.",
-        "8: PSA — wygląda jak 9, ale ma lekkie przetarcia na narożnikach i centrowanie " <>
-          "65/35. CGC: gładkie krawędzie, drobne ślady obchodzenia."
+        "7: PSA — lekki ślad zużycia na powierzchni i lekkie przetarcie na kilku " <>
+          "narożnikach; centrowanie 70/30."
       ]
     }
   end
@@ -256,10 +286,9 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
   defp routes_section(data) do
     [
       {:h2, "Kto przyjmie kartę z Polski"},
-      {:p, "Ceny są za kartę i w walucie, w której firma je podaje."},
+      {:p, "Każda firma podaje cenę za kartę we własnej walucie."},
       {:compare_list, firms()},
-      {:details, "Adresy i warunki", [{:list, addresses()}, {:p, companies_note()}]},
-      {:p, brokers_note()}
+      {:details, "Adresy i warunki", [{:list, addresses()}, {:p, companies_note()}]}
     ] ++ graded_offer(data)
   end
 
@@ -275,16 +304,16 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
           logo: "/images/brands/pca.png",
           logo_name: "PCA",
           key: "od 10 kart 10,90 €",
-          line: "Paryż, bezpośrednio, z wydrukowanym formularzem.",
+          line: "Bezpośrednio; do paczki dołącz formularz wysyłkowy.",
           cells: ["12,90 €", "249 €", "6 miesięcy"]
         },
         %{
           name: "CGC · Monachium",
           logo: "/images/brands/cgc.svg",
           logo_name: "CGC",
-          key: "ceny brutto, z VAT",
-          line: "Monachium, bezpośrednio, po uzgodnieniu.",
-          cells: ["20,23 €", "500 €", "85 dni roboczych"]
+          key: "ceny brutto, z VAT; Bulk od 25 kart po 20,23 €",
+          line: "Bezpośrednio, po uzgodnieniu.",
+          cells: ["22,61 €", "1 000 €", "50 dni roboczych"]
         },
         %{
           name: "AOG · Schwaig",
@@ -292,13 +321,14 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
           logo_name: "AOG",
           logo_tall: true,
           key: "limit to suma Value Guard",
-          line: "Schwaig, bezpośrednio; sklep i formularz po niemiecku.",
+          line: "Bezpośrednio; sklep i formularz po niemiecku.",
           cells: ["23,90 €", "100 €", "ok. 35 dni roboczych"]
         },
         %{
           name: "PSA · Frankfurt",
+          icon: :firm,
           key: "cennik tylko w dolarach",
-          line: "Frankfurt od września 2026, zgłoszenia z Unii.",
+          line: "Biuro od września 2026, zgłoszenia z Unii.",
           cells: ["39,99 $", "500 $", "75–85 dni roboczych"]
         }
       ]
@@ -308,21 +338,19 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
   defp addresses do
     [
       "CGC: Elsenheimerstraße 63, 80687 Monachium; na paczce napisz „CGC CARDS”. " <>
-        "Bez umowy z biurem zostaje droga przez autoryzowanego dealera.",
+        "Do monachijskiego biura wysyłasz po uzgodnieniu i jako członek Collectors " <>
+        "Society — wystarczy darmowe członkostwo Free. Bez tego zostaje autoryzowany " <>
+        "dealer.",
       "AOG: Reichswaldstraße 52, 90571 Schwaig pod Norymbergą.",
       "PCA: 2, rue Raffet, 75016 Paryż."
     ]
   end
 
   defp companies_note do
-    "Limit to najwyższa wartość karty przyjmowana w danym progu. Ceny CGC w " <>
-      "Monachium są brutto, z 19% niemieckiego VAT, także dla prywatnych klientów spoza " <>
-      "Niemiec, a Bulk wymaga 25 kart. PCA liczy 12,90 € za kartę, a od 10 kart 10,90 €."
-  end
-
-  defp brokers_note do
-    "Pośrednicy zbierają zgłoszenia do większych firm: sprawdź, kto jest nadawcą " <>
-      "paczki, kto ubezpiecza i czy cena zawiera ich opłatę."
+    "Limit to najwyższa wartość karty, jaką firma przyjmie w danym progu. Ceny CGC " <>
+      "w Monachium są brutto, z 19% niemieckiego VAT — także dla prywatnych klientów " <>
+      "spoza Niemiec. Economy przyjmuje kartę do 1 000 €, a Bulk wymaga 25 kart. " <>
+      "PCA liczy 12,90 € za kartę, a od 10 kart 10,90 €."
   end
 
   # The one count the page reads from its own list. The graded page answers 404
@@ -333,7 +361,7 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
   defp graded_offer(data) do
     [
       {:p,
-       "Dziś karty z gradingiem ma " <>
+       "Dziś karty z gradowaniem ma " <>
          Format.offers(data.graded) <> " w sklepach z listy." <> graded_link(data)}
     ]
   end
@@ -344,76 +372,6 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
 
   defp graded_link(_data), do: ""
 
-  # Up to four slabs, two a figure, so the caption can name each picture's
-  # shop, grade and price on a phone. With none in stock the page shows the
-  # slabs the shops last photographed, without a price: the pictures teach what
-  # a slab is even when nothing is for sale, and the line under them says so.
-  defp slab_gallery(%{slabs: []} = data), do: example_gallery(data.examples)
-
-  defp slab_gallery(%{slabs: slabs}) do
-    slabs
-    |> Enum.chunk_every(2)
-    |> Enum.map(&slab_photo/1)
-  end
-
-  defp example_gallery([]), do: []
-
-  defp example_gallery(examples) do
-    figures =
-      examples
-      |> Enum.chunk_every(2)
-      |> Enum.map(fn pair ->
-        {:photos,
-         %{
-           items: Enum.map(pair, &example_item/1),
-           caption: example_caption_lines(pair),
-           credit: "Zdjęcia pochodzą z ofert sklepów w katalogu."
-         }}
-      end)
-
-    figures ++
-      [
-        {:p,
-         "Te slaby nie są dziś na sprzedaż: to zdjęcia, które sklepy pokazywały " <>
-           "ostatnio, więc pokazują, jak wygląda karta po ocenie."}
-      ]
-  end
-
-  defp example_item(slab) do
-    %{src: slab.image, alt: "Slab: " <> slab.name <> ", ocena " <> slab.grading}
-  end
-
-  defp example_caption_lines([slab]), do: [example_caption(slab)]
-
-  defp example_caption_lines([left, right]),
-    do: ["Z lewej: " <> example_caption(left), "Z prawej: " <> example_caption(right)]
-
-  defp example_caption(slab), do: slab.name <> " · ocena " <> slab.grading
-
-  defp slab_photo(slabs) do
-    %{
-      items: Enum.map(slabs, &slab_item/1),
-      caption: caption_lines(slabs),
-      credit: "Zdjęcia pochodzą z ofert sklepów w katalogu."
-    }
-  end
-
-  defp slab_item(slab) do
-    %{
-      src: slab.photo || slab.image,
-      alt: "Slab: " <> slab.name <> ", ocena " <> slab.grading <> ", oferta sklepu " <> slab.shop
-    }
-  end
-
-  defp caption_lines([slab]), do: [slab_caption(slab)]
-
-  defp caption_lines([left, right]),
-    do: ["Z lewej: " <> slab_caption(left), "Z prawej: " <> slab_caption(right)]
-
-  defp slab_caption(slab) do
-    slab.name <> " · ocena " <> slab.grading <> " · " <> slab.price <> " · " <> slab.shop
-  end
-
   # One bill for the whole page: the fee and the two legs, the import charge as
   # a condition, and the slab with the raw card it is compared with when the
   # read has them. A term the page has no number for keeps its name, and the
@@ -421,19 +379,35 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
   defp billing_section(data) do
     [
       {:h2, "Ile to naprawdę kosztuje"},
-      {:p, "Do opłaty doliczasz dwie wysyłki, a przy powrocie spoza Unii także VAT i cło."},
+      {:p, "Do opłaty doliczasz dwie wysyłki."},
       {:basket, bill(data)},
       {:p, bill_line(data)},
-      {:p,
-       "Karta do Niemiec albo Francji nie opuszcza Unii, więc nie ma importu; spoza " <>
-         "Unii wraca tylko z USA. Tańsza droga, czyli uszlachetnianie bierne, wymaga " <>
-         "pozwolenia przed wysyłką."},
+      import_note(data),
       {:p, "Licz koszt dla oceny o jedno oczko niższej, niż wygląda na zdjęciu."}
     ]
   end
 
+  # The one case that brings Polish import charges, with the guide that explains
+  # them. No rate is typed: the customs pages this page could read state none.
+  defp import_note(%{paths: %{abroad: path}}) when is_binary(path) do
+    {:p,
+     "Gdy karta jedzie do USA, slab wraca do Polski jako import: od wartości celnej " <>
+       "płacisz cło i VAT. Jak to policzyć, opisują " <>
+       ArticleText.link("zakupy z zagranicy", path) <> "."}
+  end
+
+  defp import_note(_data) do
+    {:p,
+     "Gdy karta jedzie do USA, slab wraca do Polski jako import: od wartości celnej " <>
+       "płacisz cło i VAT."}
+  end
+
   defp bill(%{slab: nil}) do
-    %{rows: bill_rows(), total: %{label: "Razem", value: "opłata i wysyłki"}}
+    %{
+      rows: bill_rows(),
+      total: %{label: "Razem w AOG", value: "36,89 €"},
+      caption: "23,90 € za kartę i 12,99 € za odesłanie do 5 kg. Wysyłkę tam wycenia przewoźnik."
+    }
   end
 
   defp bill(%{slab: slab, raw: raw}) do
@@ -441,21 +415,22 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
       rows: [slab_row(slab), raw_row(raw) | bill_rows()],
       total: %{label: "Zostaje po kosztach", value: "różnica cen"},
       caption:
-        "Slab to cena z oferty sklepu, karta surowa to trend Cardmarket z ostatnich " <>
-          "dni, bez dostawy, " <>
-          "a opłata jest w euro: przelicz ją przed odjęciem."
+        "Cena slabu pochodzi z oferty sklepu, a karta surowa to trend Cardmarket " <>
+          "z ostatnich dni, bez dostawy. Opłata jest w euro, więc przelicz ją, zanim " <>
+          "odejmiesz."
     }
   end
 
   # The comparison's own sentence, or today's count when there is no slab.
   defp bill_line(%{slab: nil}) do
-    "Dziś żaden sklep z listy nie ma slabu: ceny nie ma i nie zgadujemy jej, nie mamy " <>
-      "też zdjęcia prawdziwego slabu. Gdy będzie, odejmiesz od niej cenę surowej karty, " <>
-      "opłatę i dwie wysyłki, przeliczając euro."
+    "Dziś żaden sklep z listy nie ma slabu, więc nie podajemy ceny i jej nie zgadujemy. " <>
+      "Gdy będzie, odejmiesz od niej cenę surowej karty, opłatę i dwie wysyłki, " <>
+      "przeliczając euro."
   end
 
   defp bill_line(_data) do
-    "Porównaj cenę slabu z najtańszą surową kartą tego samego druku i odejmij cały koszt."
+    "Porównaj cenę slabu z najtańszą surową kartą tego samego druku, a potem odejmij " <>
+      "cały koszt."
   end
 
   defp slab_row(slab) do
@@ -469,9 +444,9 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
   defp bill_rows do
     [
       %{
-        label: "Opłata firmy (CGC)",
-        value: "20,23 €",
-        note: "cennik podaje ją za kartę, brutto"
+        label: "Opłata firmy (AOG)",
+        value: "23,90 €",
+        note: "za kartę do 100 €, z VAT"
       },
       %{
         label: "Wysyłka tam",
@@ -481,12 +456,12 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
       %{
         label: "Wysyłka z powrotem",
         value: "12,99 €",
-        note: "AOG do Polski; CGC i PCA nie podają"
+        note: "AOG do Polski, do 5 kg"
       },
       %{
         label: "VAT i cło",
         value: "tylko spoza Unii",
-        note: "podstawa: wartość celna plus cło; VAT jak cło, także przy cle 0%",
+        note: "podstawa: wartość celna plus cło",
         dashed: true
       }
     ]
@@ -516,18 +491,12 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
       },
       %{
         title: "Lupa",
-        text: "10× wystarczy, żeby zobaczyć białe kropki na krawędziach i drobne wgniecenia."
+        text: "10× wystarczy. Zobaczysz białe kropki na krawędziach i drobne wgniecenia."
       },
       %{
         title: "Zdjęcia",
-        text: "Zrób przód i tył pod kątem przed pakowaniem i po wyjęciu karty z koszulki."
-      },
-      %{
-        title: "Numer certyfikatu",
         text:
-          "Kupując slab, wpisz numer na stronie firmy (PSA, CGC, PCA, AOG). PSA " <>
-            "sprawdza też ślady retuszu, na przykład kolorowania i przycinania; tych " <>
-            "samych śladów szukaj sam."
+          "Wyjmij kartę z koszulki, sfotografuj przód i tył prosto i pod kątem, potem zapakuj."
       }
     ]
   end
@@ -544,11 +513,11 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
     [
       "**Falsyfikat** — PCA nie przyjmie fałszywej karty ani takiej ze śladami retuszu. " <>
         "PSA sprawdza autentyczność przed oceną.",
-      "**Karta po naprawach** — przycinanie i kolorowanie to rzeczy, których firmy szukają. " <>
-        "Taka karta wróci bez oceny albo z obniżoną.",
-      "**Karta tania** — najtańsza usługa AOG obejmuje kartę do 100 € wartości; przy " <>
-        "karcie za kilkadziesiąt złotych grading nie ma z czego się zwrócić.",
-      "**Karta bardzo zniszczona** — grading opisuje stan, nie poprawia go."
+      "**Karta po naprawach** — przycinania i kolorowania szukają wszystkie firmy. " <>
+        "Nie wysyłaj karty, która ma takie ślady.",
+      "**Karta tania** — opłata AOG i odesłanie to 36,89 €, czyli około 165 zł, bez " <>
+        "wysyłki tam. Karta za kilkadziesiąt złotych tego nie odrobi.",
+      "**Karta bardzo zniszczona** — gradowanie opisuje stan, nie poprawia go."
     ]
   end
 
@@ -578,14 +547,14 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
 
   defp facts_note(checked_on) do
     Format.sentence(
-      "Cenniki i skale PSA, CGC, AOG i PCA, przepisy celne i zdjęcia z Wikimedia " <>
-        "Commons sprawdzone " <> Format.date(checked_on) <> "."
+      "Cenniki i skale PSA, CGC, AOG i PCA oraz przepisy celne sprawdziliśmy " <>
+        Format.date(checked_on) <> "."
     )
   end
 
   defp sources_summary(checked_on) do
     "Źródła (" <>
-      Integer.to_string(length(sources())) <> ") · czytane " <> Format.date(checked_on)
+      Integer.to_string(length(sources())) <> ") · sprawdzone " <> Format.date(checked_on)
   end
 
   defp sources do
