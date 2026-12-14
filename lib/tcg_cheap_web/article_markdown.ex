@@ -48,6 +48,8 @@ defmodule TcgCheapWeb.ArticleMarkdown do
 
   defp block({:table, header, rows, :figures}), do: block({:table, header, rows})
 
+  defp block({:table, header, rows, :prose}), do: block({:table, header, rows})
+
   defp block({:note, text}), do: "> " <> inline(text)
 
   defp block({:caption, text}), do: "**" <> inline(text) <> "**"
@@ -55,14 +57,31 @@ defmodule TcgCheapWeb.ArticleMarkdown do
   defp block({:sources, sources}),
     do: PageMarkdown.list(sources |> Enum.map(&source/1) |> Enum.reject(&is_nil/1))
 
+  # The disclosure is a page's presentation: the Markdown twin keeps the whole
+  # list, as it would without one.
+  defp block({:sources, sources, _opts}),
+    do: PageMarkdown.list(sources |> Enum.map(&source/1) |> Enum.reject(&is_nil/1))
+
   # The answer chips: one item a figure, its caption and its detail, so the
   # same numbers and links as the page's row.
   defp block({:chips, rows}), do: PageMarkdown.list(Enum.map(rows, &chip/1))
 
-  # The lead and its figures: the same sentence as the page's lead, then the
-  # same chips as a list.
+  # The lead, its opening figure and its figures: the same sentence as the
+  # page's lead, the opening figure's own blocks, then the same chips as a list.
   defp block({:intro, intro}) do
-    [inline(intro.lead), PageMarkdown.list(Enum.map(intro.chips, &chip/1))]
+    opening = intro |> Map.get(:opening, []) |> Enum.map(&block/1)
+
+    ([inline(intro.lead)] ++
+       opening ++
+       [PageMarkdown.list(Enum.map(intro.chips, &chip/1))])
+    |> Enum.reject(&(&1 in [nil, ""]))
+    |> Enum.join("\n\n")
+  end
+
+  # A disclosure is the page's presentation: its summary stays as a bold line
+  # and its material follows in full, as it would without one.
+  defp block({:details, summary, blocks}) do
+    (["**" <> inline(summary) <> "**"] ++ Enum.map(blocks, &block/1))
     |> Enum.reject(&(&1 in [nil, ""]))
     |> Enum.join("\n\n")
   end
@@ -223,6 +242,41 @@ defmodule TcgCheapWeb.ArticleMarkdown do
       [gettext("Miejsce") | Enum.map(list[:columns] || [], &inline/1)],
       Enum.map(list.rows, fn row -> [head.(row) | Enum.map(row[:cells] || [], &inline/1)] end)
     )
+  end
+
+  # A scale as plain bullets: each grade with its definition, which is the whole
+  # content of the rows.
+  defp block({:scale_rows, rows}) do
+    PageMarkdown.list(
+      Enum.map(rows, fn row -> "**" <> inline(row.label) <> "** — " <> inline(row.text) end)
+    )
+  end
+
+  # The checklist as plain bullets: the marks are decoration, the words are the
+  # content.
+  defp block({:marks, marks}) do
+    PageMarkdown.list(
+      Enum.map(marks, fn mark -> "**" <> inline(mark.title) <> "** — " <> inline(mark.text) end)
+    )
+  end
+
+  # The basket's sum as the same numbers: one line per row, then the total.
+  defp block({:basket, basket}) do
+    rows =
+      Enum.map(basket.rows, fn row ->
+        "**" <>
+          inline(row.label) <>
+          "** — " <>
+          inline(row.value) <> if row[:note], do: " (" <> inline(row.note) <> ")", else: ""
+      end)
+
+    total = "**" <> inline(basket.total.label) <> "** — " <> inline(basket.total.value)
+
+    [PageMarkdown.list(rows), total, basket[:caption] && inline(basket.caption)]
+    |> Enum.reject(&(&1 in [nil, ""]))
+    |> Enum.join("
+
+")
   end
 
   # The photographs as the same files the page shows: one image per item, then

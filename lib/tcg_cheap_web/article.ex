@@ -38,10 +38,15 @@ defmodule TcgCheapWeb.Article do
     * `:list` - bullet points;
     * `:table` - a header row and the rows under it; `:figures` marks a
       ranking whose phone layout puts the record on one line and its two
-      figures side by side under it;
+      figures side by side under it, and `:prose` a table of sentences rather
+      than figures: its last column wraps where the others end, and on a phone
+      each row becomes one block with its column named on the line;
     * `:note` - a smaller aside, such as the method;
     * `:caption` - a chart's own caption, ruled off from the block above;
-    * `:sources` - the `{label, url}` pages a claim came from;
+    * `:sources` - the `{label, url}` pages a claim came from, alone or
+      behind a disclosure that `summary` names (`sources_opts()`);
+    * `:details` - a page's reference material behind a disclosure that its
+      summary names, such as a firm's addresses and its fine print;
     * `:chips` - the row of big figures at the top of the Polish guides
       (`chip()`);
     * `:products` - packaging-photo tiles of products (`product_tile()`);
@@ -60,6 +65,10 @@ defmodule TcgCheapWeb.Article do
     * `:compare_list` - the compact comparison list: one row per place,
       platform or firm with its filled icon, its name, the key fact in bold
       ink, one muted line and up to three short cells (`compare_list()`);
+    * `:marks` - a checklist whose items carry filled marks instead of numbers
+      (`mark()`);
+    * `:basket` - the basket as a sum: each thing paid for, then the total
+      (`basket()`);
     * `:steps` - numbered steps in a row, stacking on a phone (`step()`);
     * `:photos` - photographs the licence lets the page show, with their
       caption and credit (`photos()`).
@@ -77,9 +86,12 @@ defmodule TcgCheapWeb.Article do
           | {:list, [String.t()]}
           | {:table, [String.t()], [[String.t()]]}
           | {:table, [String.t()], [[String.t()]], :figures}
+          | {:table, [String.t()], [[String.t()]], :prose}
           | {:note, String.t()}
           | {:caption, String.t()}
           | {:sources, [{String.t(), String.t()}]}
+          | {:sources, [{String.t(), String.t()}], sources_opts()}
+          | {:details, String.t(), [block()]}
           | {:chips, [chip()]}
           | {:products, [product_tile()]}
           | {:cards, [card_tile()]}
@@ -92,6 +104,9 @@ defmodule TcgCheapWeb.Article do
           | {:deadlines, deadlines()}
           | {:compare, compare()}
           | {:compare_list, compare_list()}
+          | {:marks, [mark()]}
+          | {:scale_rows, [scale_row()]}
+          | {:basket, basket()}
           | {:steps, [step()]}
           | {:photos, photos()}
           | {:flow, flow()}
@@ -116,8 +131,17 @@ defmodule TcgCheapWeb.Article do
   carries, with the page's `chips` next to it on a wide screen and above it
   on a phone. Use it where the figures answer the lead; a page that only
   needs one of the two keeps the plain blocks.
+
+  `opening` is the page's opening figure and its caption: a phone shows the
+  lead, then that figure, then the chips, so the first picture is not pushed
+  under the figures that summarise it; from 64rem the chips sit beside the lead
+  and the figure runs under both.
   """
-  @type intro :: %{lead: String.t(), chips: [chip()]}
+  @type intro :: %{
+          required(:lead) => String.t(),
+          required(:chips) => [chip()],
+          optional(:opening) => [block()]
+        }
 
   @typedoc """
   A drawn schematic, never a photograph: `kind` picks the drawing (`:slab`,
@@ -314,6 +338,13 @@ defmodule TcgCheapWeb.Article do
         }
 
   @typedoc """
+  `:sources`' disclosure: the `summary` names the list ("Źródła (33) ·
+  czytane 14 grudnia 2026"), which then stays collapsed on a phone and opens
+  itself on a wide screen. A sources block without these stays the plain list.
+  """
+  @type sources_opts :: %{optional(:summary) => String.t() | nil}
+
+  @typedoc """
   Two options compared in one column each: `columns` names the options, and
   every row starts with the aspect it compares, then one cell per option. The
   table stacks on a phone, each cell under its option's name.
@@ -345,6 +376,42 @@ defmodule TcgCheapWeb.Article do
           optional(:line) => String.t() | nil,
           optional(:cells) => [String.t()],
           optional(:url) => String.t() | nil
+        }
+
+  @typedoc """
+  One item of `:marks`: a filled mark (`:price`, `:truck`, `:basket`,
+  `:calendar`, `:document`, `:card` or `:parcel`), its name and one line of
+  what to check. The marks name what to check, not an order.
+  """
+  @type mark :: %{required(:icon) => atom(), required(:title) => String.t(), :text => String.t()}
+
+  @typedoc """
+  One row of `:scale_rows`: the grade's `label`, how far the track fills
+  (`level`, 1 to 7) and the definition printed on that row.
+  """
+  @type scale_row :: %{
+          required(:label) => String.t(),
+          required(:level) => 1..7,
+          required(:text) => String.t()
+        }
+
+  @typedoc """
+  The basket of `:basket`: one row per thing paid for, each with its own
+  number and an optional note, then the total under a rule. A page only draws
+  it when its read has every number the sum needs. A `dashed` row is a
+  condition rather than a fixed cost, and says so in its own line.
+  """
+  @type basket :: %{
+          required(:rows) => [
+            %{
+              required(:label) => String.t(),
+              required(:value) => String.t(),
+              optional(:note) => String.t(),
+              optional(:dashed) => boolean()
+            }
+          ],
+          required(:total) => %{required(:label) => String.t(), required(:value) => String.t()},
+          optional(:caption) => String.t()
         }
 
   @typedoc """
