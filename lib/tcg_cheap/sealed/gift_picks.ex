@@ -53,14 +53,14 @@ defmodule TcgCheap.Sealed.GiftPicks do
   Reads the market's offers once for all budgets; shared for the cache's
   lifetime.
   """
-  @spec for_budgets([Decimal.t() | integer()], Market.t(), keyword()) :: %{
+  @spec for_budgets([Decimal.t() | integer()], Market.t()) :: %{
           market: String.t(),
           currency: String.t(),
           on: Date.t(),
           budgets: [%{budget: Decimal.t(), picks: [pick()]}]
         }
-  def for_budgets(budgets, %Market{} = market, opts \\ []) when is_list(budgets) do
-    %{on: on, rows: rows} = candidates(market, opts)
+  def for_budgets(budgets, %Market{} = market) when is_list(budgets) do
+    %{on: on, rows: rows} = candidates(market)
 
     %{
       market: market.code,
@@ -80,17 +80,11 @@ defmodule TcgCheap.Sealed.GiftPicks do
   # The cheapest offer of every in-stock product of a gift kind in the
   # market, with what the product page shows beside its price; shared for the
   # cache's lifetime, with the time taken here.
-  defp candidates(market, opts) do
-    key =
-      {:gift_candidates, market.code, sorted(opts[:sets]), Enum.sort(opts[:kinds] || @kinds)}
-
-    Cache.fetch(key, fn -> read_candidates(market, opts) end)
+  defp candidates(market) do
+    Cache.fetch({:gift_candidates, market.code}, fn -> read_candidates(market) end)
   end
 
-  defp sorted(nil), do: nil
-  defp sorted(sets), do: Enum.sort(sets)
-
-  defp read_candidates(market, opts) do
+  defp read_candidates(market) do
     now = DateTime.utc_now()
     today = DateTime.to_date(now)
 
@@ -106,20 +100,14 @@ defmodule TcgCheap.Sealed.GiftPicks do
     ids = offers |> Enum.map(& &1.product_id) |> Enum.uniq()
 
     products =
-      Sealed.list_products!(
-        query: [filter: [id: [in: ids], edition: :en, kind: [in: opts[:kinds] || @kinds]]]
-      )
+      Sealed.list_products!(query: [filter: [id: [in: ids], edition: :en, kind: [in: @kinds]]])
       |> Map.new(&{&1.id, &1})
 
     deliveries = Delivered.deliveries(market)
-    sets = opts[:sets]
 
     rows =
       offers
-      |> Enum.filter(fn offer ->
-        Map.has_key?(products, offer.product_id) and
-          (sets == nil or products[offer.product_id].set_name in sets)
-      end)
+      |> Enum.filter(&Map.has_key?(products, &1.product_id))
       |> Enum.group_by(& &1.product_id)
       |> Enum.map(fn {_product_id, offers} -> pick(offers, products, deliveries, market) end)
 
