@@ -106,10 +106,23 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerce do
 
   defp fetch_pages(shop, query, req_options, page, total, acc) do
     with {:ok, products, page_total} <- request(shop, query, req_options, page),
+         :ok <- check_page_size(page, products, page_total),
          :ok <- check_total(query.max_pages, total, page_total) do
       fetch_pages(shop, query, req_options, page + 1, page_total, [products | acc])
     end
   end
+
+  # A shop that applies the query answers every page but the last with the 100
+  # products it was asked for. One that ignores the query's parameters answers
+  # with its own page size and states how many such pages it has (pika answered
+  # the singles request with 10 products of 210, page 1 of 21), so a page that
+  # is not the last one and holds fewer products than asked for is not the
+  # category's listing.
+  defp check_page_size(page, products, {pages, _items})
+       when page < pages and length(products) < @per_page,
+       do: {:error, :filter_ignored}
+
+  defp check_page_size(_page, _products, _page_total), do: :ok
 
   defp check_total(max_pages, _total, {pages, _items}) when pages > max_pages,
     do: {:error, :too_many_pages}
