@@ -547,7 +547,7 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
        rows: [
          ["Co kupujesz", card_link(card), booster_link(booster), packs_sentence(packs)],
          [
-           "Cena bez dostawy",
+           price_label(booster.basis),
            Format.price(card.price),
            Format.price(booster.price),
            Format.price(cost)
@@ -555,6 +555,9 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
        ]
      }}
   end
+
+  defp price_label(:abroad), do: "Cena"
+  defp price_label(_domestic), do: "Cena bez dostawy"
 
   defp card_link(card) do
     ArticleText.link(card.name <> ", " <> card.number, card.path)
@@ -578,8 +581,17 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
       "Możesz trafić ją w pierwszym boosterze, a możesz nie mieć jej nawet po " <>
       "#{Format.number(chase.packs * 2)} boosterach. Sama karta kosztuje " <>
       "**#{Format.price(chase.card.price)}**: jeśli chcesz właśnie ją, kup ją, a boostery " <>
-      "otwieraj dla samego otwierania. Cena karty to trend Cardmarketu, boostera — " <>
-      "najtańsza oferta polskiego sklepu; obie bez dostawy."
+      "otwieraj dla samego otwierania. " <> prices_basis(chase.booster.basis)
+  end
+
+  defp prices_basis(:abroad) do
+    "Cena karty to trend Cardmarketu bez dostawy, boostera — najtańsza oferta sklepu " <>
+      "z zagranicy, z dostawą do Polski."
+  end
+
+  defp prices_basis(_domestic) do
+    "Cena karty to trend Cardmarketu, boostera — najtańsza oferta polskiego sklepu; " <>
+      "obie bez dostawy."
   end
 
   defp spoken_price(%Decimal{} = price) do
