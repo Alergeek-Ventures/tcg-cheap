@@ -60,7 +60,10 @@ defmodule TcgCheap.Sealed.Matcher do
   which only a booster box, case or display meets, so they never match one item.
   Titles for multi-item bundles, empty, damaged,
   opened or used boxes, singles and accessories are excluded outright; a title naming a
-  pre-order matches like any other (`preorder_title?/1` marks the offer). Otherwise a known
+  pre-order matches like any other (`preorder_title?/1` marks the offer). A title naming an
+  art set is vetoed outright (`title_veto/1`); a digital code, another edition's upper-case
+  mark or a promo card added beside a single booster refuses the product it reached
+  (`refusal/3`). Otherwise a known
   EAN (`TcgCheap.Sealed.known_eans/0`) wins over the title, unless the title matches another
   product and contradicts the EAN's one (`contradicts?/4`): shops sell single boosters under
   their display's EAN (a title saying "Booster" does not name the box, case, display or bundle
@@ -359,6 +362,25 @@ defmodule TcgCheap.Sealed.Matcher do
   # since a Dutch or Polish shop writes its own negation before the English
   # phrase ("geen Boosterbox", "bez Boosterbox").
   @negations ~w(no not without non geen zonder bez nie)
+
+  # A title selling a code for the online game ("… Booster Pack Code", "TCG
+  # Live") sells the code, which redeems online, not the sealed product it
+  # names. "kod" and "code card" are already exclusions, so the words left here
+  # are the ones a shop writes for codes alone.
+  @code_words ~w(code codes kody)
+
+  # An art set is a product's whole set of artworks sold together, several
+  # boosters or tins at once, which the catalogue holds no product for
+  # ("Prismatic Evolutions Booster Pack Art Set", "Sleeved Boosterpack Art-set").
+  @art_phrase "art set"
+
+  # Upper-case codes of other editions: a title marked so ("… Booster Pack - FR",
+  # "Booster IT") sells that edition's print, unless the product's own name
+  # carries the mark ("McDonald's Collection 2018 FR Booster") or the title names
+  # the English print too ("Booster Pack DE/EN"). A bracketed or terminal code
+  # already reads as its language's word, which no product meets (see the
+  # edition codes of tokens/1).
+  @foreign_marks ~w(FR DE IT ES PT)
 
   @series [
     "mega evolution",
@@ -742,6 +764,7 @@ defmodule TcgCheap.Sealed.Matcher do
             set_tokens: MapSet.new(tokens(Map.get(product, :set_name) || "")),
             kind: Map.get(product, :kind),
             single?: Map.get(product, :kind) == :booster or single_blister?(name_tokens),
+            marks: marks_in(product.name),
             form_pairs: form_pairs(name_tokens)
           }
 
@@ -909,7 +932,7 @@ defmodule TcgCheap.Sealed.Matcher do
     |> ean_or_title(by_title, offer_tokens, index, packs?)
     |> without_extra_item(condition_stripped_title(offer), index)
     |> only_stated_printing(title, index)
-    |> without_larger_container(offer_tokens, index)
+    |> without_refusal(title, offer_tokens, index)
   end
 
   # A title naming the printing ("American Version") or the packaging
@@ -933,18 +956,88 @@ defmodule TcgCheap.Sealed.Matcher do
 
   defp only_stated_printing(result, _title, _index), do: result
 
-  # A title naming a container over a smaller product ("Boosterbox Case" for a
-  # box, "Mini Tin Display" over one tin) sells the container, which the
-  # catalogue may hold no product for: the box or tin its EAN or title reached
-  # is no match.
-  defp without_larger_container({:matched, id} = result, offer_tokens, index) do
+  # The refusals a matched product carries, read against the product's own name
+  # rather than the title's words alone: what `explain/3` reports on a candidate.
+  #
+  # A title adding a promo card to one booster ("… Booster Pack + Promo Card",
+  # "… Booster with Promo") sells more than the sealed pack, which holds no
+  # promo; a product named promo ("… Promo Pack", "… Promos: 2020 Event
+  # Organizer Trainer's Pack") answers for the title's word, and a blister's
+  # promo card is its own. A title selling a code sells the code, not the single
+  # booster it names, while a box, bundle or tin that says it includes a code
+  # card is still that product. A title marked with another edition's code ("-
+  # FR", "Booster IT") sells that print, unless the product's name carries the
+  # mark or the title names English too ("DE/EN"). A title naming a container
+  # over a smaller product ("Boosterbox Case" for a box, "Mini Tin Display" over
+  # one tin) sells the container, which the catalogue may hold no product for.
+  defp without_refusal({:matched, id} = result, title, offer_tokens, index) do
     case Map.fetch(index.by_id, id) do
-      {:ok, entry} -> if container_excess?(offer_tokens, entry), do: :unmatched, else: result
+      {:ok, entry} -> if refusal(title, entry, offer_tokens), do: :unmatched, else: result
       :error -> result
     end
   end
 
-  defp without_larger_container(result, _offer_tokens, _index), do: result
+  defp without_refusal(result, _title, _offer_tokens, _index), do: result
+
+  defp refusal(title, entry, offer_tokens) do
+    cond do
+      added_promo?(title, entry) -> "added promo"
+      digital_code?(title, entry) -> "digital code"
+      other_edition?(title, entry) -> "other edition"
+      container_excess?(offer_tokens, entry) -> "container"
+      true -> nil
+    end
+  end
+
+  defp added_promo?(title, entry) do
+    Map.get(entry, :kind) == :booster and not promo_named?(entry) and promo_added?(title)
+  end
+
+  defp promo_named?(entry),
+    do: MapSet.member?(entry.tokens, "promo") or MapSet.member?(entry.tokens, "promos")
+
+  # An extra item joined to the unit ("+ Promo Card", "with Promo", "plus a
+  # promo", "+ karta promo").
+  defp promo_added?(title) do
+    Regex.match?(promo_addition_regex(), String.downcase(title))
+  end
+
+  defp promo_addition_regex do
+    CompiledRegex.get(fn ->
+      ~r/(?:\+\s*|(?:^| )(?:with|plus|including|includes) )(?:\p{L}+\s+){0,2}(?:promos?|promocyjn\p{L}+)(?!\p{L})/iu
+    end)
+  end
+
+  # Only a single booster is the whole product a code is sold for: a title
+  # naming a code that reached a box, bundle or tin sells that product's code.
+  defp digital_code?(title, entry),
+    do: Map.get(entry, :kind) == :booster and digital_code(title) != nil
+
+  # The product's own name carries the mark only as the same upper-case word
+  # ("McDonald's Collection 2018 FR Booster"), never as an ordinary word a
+  # lower-cased token hides ("It's Mimikyu Special Box" holds "it", not "IT").
+  defp other_edition?(title, entry) do
+    case foreign_edition(title) do
+      nil -> false
+      mark -> not english_choice?(title) and not MapSet.member?(entry.marks, mark)
+    end
+  end
+
+  # A title naming the English print as one of two choices ("Booster Pack
+  # DE/EN", "FR/EN"): the mark alone then names no single other print.
+  defp english_choice?(title), do: Regex.match?(english_choice_regex(), title)
+
+  defp english_choice_regex do
+    CompiledRegex.get(fn ->
+      marks = Enum.join(@foreign_marks, "|")
+
+      Regex.compile!(
+        "(?<![\\p{L}\\p{N}])(?:#{marks})\\s*\\/\\s*(?:EN|ANG)(?![\\p{L}\\p{N}])" <>
+          "|(?<![\\p{L}\\p{N}])(?:EN|ANG)\\s*\\/\\s*(?:#{marks})(?![\\p{L}\\p{N}])",
+        "u"
+      )
+    end)
+  end
 
   # A product named as the printing or packaging the title states outright.
   defp printing_fits?(entry, stated), do: MapSet.subset?(stated, entry.tokens)
@@ -1195,7 +1288,10 @@ defmodule TcgCheap.Sealed.Matcher do
       sleeved words an explicit "American Version" or "Cardboard Packaging" title
       states and the name lacks), `:shadowed?` (the title names a set whose name
       holds the product's, "Prismatic Evolutions" over "Evolutions"),
-      `:shadowed_by` (that longer set's words, or nil) and `:qualifies?`.
+      `:shadowed_by` (that longer set's words, or nil), `:refusal` (why the
+      product itself refuses the title: "added promo", "digital code", "other
+      edition" or "container", or nil), `:vetoed?` (a refusal is there) and
+      `:qualifies?`.
 
   Products whose names reduce to fewer than two tokens are not indexed and
   never match.
@@ -1212,47 +1308,28 @@ defmodule TcgCheap.Sealed.Matcher do
     stated = stated_printing(title)
     veto = title_veto(title)
 
+    context = %{
+      title: title,
+      offer_tokens: offer_tokens,
+      offer_set: offer_set,
+      qualifiers: qualifiers,
+      packs?: packs?,
+      forms: forms,
+      stated: stated,
+      shadow: shadow
+    }
+
     candidates =
       for entry <- index.entries,
           shared = MapSet.size(MapSet.intersection(entry.tokens, offer_set)),
           shared > 0 do
-        {veto == nil and candidate?(entry, offer_set, qualifiers, packs?) and
-           form_fits?(entry, forms) and printing_fits?(entry, stated) and
-           not shadowed?(entry, shadow) and not container_excess?(offer_tokens, entry), shared,
-         entry}
+        {qualifies?(veto, entry, context), shared, entry}
       end
-      |> Enum.sort_by(fn {qualifies?, shared, entry} ->
-        {not qualifies?, -shared, entry.size - shared}
+      |> Enum.sort_by(fn {fits?, shared, entry} ->
+        {not fits?, -shared, entry.size - shared}
       end)
       |> Enum.take(limit)
-      |> Enum.map(fn {qualifies?, _shared, entry} ->
-        %{
-          id: entry.id,
-          tokens: Enum.sort(entry.tokens),
-          missing:
-            entry.tokens
-            |> MapSet.difference(offer_set)
-            |> MapSet.difference(entry.omissible)
-            |> Enum.sort(),
-          missing_qualifiers:
-            qualifiers
-            |> MapSet.difference(MapSet.union(entry.tokens, entry.meets))
-            |> Enum.sort(),
-          unexplained: offer_set |> unexplained(entry) |> Enum.sort(),
-          code_tokens: Enum.sort(entry.code_tokens),
-          max_unexplained: max_unexplained(entry, qualifiers),
-          meets: Enum.sort(entry.meets),
-          edition_named?: edition_named?(entry, offer_set),
-          missing_forms:
-            for({form, word} <- forms, word in entry.tokens, form not in entry.tokens, do: form)
-            |> Enum.sort(),
-          missing_printing: stated |> MapSet.difference(entry.tokens) |> Enum.sort(),
-          shadowed?: shadowed?(entry, shadow),
-          shadowed_by: shadowing_set(entry, shadow),
-          vetoed?: container_excess?(offer_tokens, entry),
-          qualifies?: qualifies?
-        }
-      end)
+      |> Enum.map(&candidate_explanation(&1, context))
 
     normalized = normalize(title)
 
@@ -1267,6 +1344,57 @@ defmodule TcgCheap.Sealed.Matcher do
       qualifiers: Enum.sort(qualifiers),
       max_unexplained: @max_unexplained,
       candidates: candidates
+    }
+  end
+
+  # Whether a candidate answers the title: it names what the title names and
+  # nothing more, its form and printing fit, and no refusal reaches it. A title
+  # vetoed once qualifies nothing.
+  defp qualifies?(nil, entry, context) do
+    candidate?(entry, context.offer_set, context.qualifiers, context.packs?) and
+      form_fits?(entry, context.forms) and
+      printing_fits?(entry, context.stated) and
+      not shadowed?(entry, context.shadow) and
+      refusal(context.title, entry, context.offer_tokens) == nil
+  end
+
+  defp qualifies?(_veto, _entry, _context), do: false
+
+  # One candidate of `explain/3`, its refusals read against its own name.
+  defp candidate_explanation({fits?, _shared, entry}, context) do
+    refusal_reason = refusal(context.title, entry, context.offer_tokens)
+
+    %{
+      id: entry.id,
+      tokens: Enum.sort(entry.tokens),
+      missing:
+        entry.tokens
+        |> MapSet.difference(context.offer_set)
+        |> MapSet.difference(entry.omissible)
+        |> Enum.sort(),
+      missing_qualifiers:
+        context.qualifiers
+        |> MapSet.difference(MapSet.union(entry.tokens, entry.meets))
+        |> Enum.sort(),
+      unexplained: context.offer_set |> unexplained(entry) |> Enum.sort(),
+      code_tokens: Enum.sort(entry.code_tokens),
+      max_unexplained: max_unexplained(entry, context.qualifiers),
+      meets: Enum.sort(entry.meets),
+      edition_named?: edition_named?(entry, context.offer_set),
+      missing_forms:
+        for(
+          {form, word} <- context.forms,
+          word in entry.tokens,
+          form not in entry.tokens,
+          do: form
+        )
+        |> Enum.sort(),
+      missing_printing: context.stated |> MapSet.difference(entry.tokens) |> Enum.sort(),
+      shadowed?: shadowed?(entry, context.shadow),
+      shadowed_by: shadowing_set(entry, context.shadow),
+      refusal: refusal_reason,
+      vetoed?: refusal_reason != nil,
+      qualifies?: fits?
     }
   end
 
@@ -2074,20 +2202,62 @@ defmodule TcgCheap.Sealed.Matcher do
     |> Enum.reject(&(&1 in @stopwords))
   end
 
-  # The veto a title carries: a negation or a source word that reaches a unit
-  # phrase says the offer is not that product (or any product) at all, so no
-  # word is removed and nothing smaller is matched.
+  # The veto a title carries on its own, before any product is known: a negation
+  # or a source word that reaches a unit phrase says the offer is not that
+  # product (or any product) at all, and an art set is a product's whole set of
+  # artworks. Neither is a sealed product, so no word is removed and nothing
+  # smaller is matched.
   defp title_veto(title) do
-    case negated_unit(title) do
-      nil ->
-        case source_container(title) do
-          nil -> nil
-          phrase -> %{reason: "source container", detail: phrase}
-        end
-
-      phrase ->
-        %{reason: "negated unit", detail: phrase}
+    cond do
+      phrase = negated_unit(title) -> %{reason: "negated unit", detail: phrase}
+      phrase = source_container(title) -> %{reason: "source container", detail: phrase}
+      phrase = art_set(title) -> %{reason: "art set", detail: phrase}
+      true -> nil
     end
+  end
+
+  # The word naming a digital code ("… Booster Pack Code", "TCG Live", "kody do
+  # gry"): the offer sells the code, which redeems online, not the sealed pack.
+  defp digital_code(title) do
+    normalized = " " <> normalize(title) <> " "
+
+    Enum.find(@code_words, &String.contains?(normalized, " " <> &1 <> " ")) ||
+      if(String.contains?(normalized, " tcg live "), do: "tcg live")
+  end
+
+  # The art wording of a title that sells a product's whole set of artworks.
+  defp art_set(title) do
+    if String.contains?(" " <> normalize(title) <> " ", " " <> @art_phrase <> " "),
+      do: @art_phrase
+  end
+
+  # The code of another edition standing as a word of its own ("… - FR", "Booster
+  # IT"). Read only in a title with lower-case words: an all-capitals title may
+  # spell "IT" or "ES" as ordinary words, and a mark followed by an apostrophe
+  # and an "S" is "it's". Whether the mark refuses the match is the matched
+  # product's own name's call (`other_edition?/2`).
+  defp foreign_edition(title) do
+    if Regex.match?(lower_case_regex(), title) do
+      case Regex.run(foreign_mark_regex(), title) do
+        [_, mark] -> mark
+        _ -> nil
+      end
+    end
+  end
+
+  # The upper-case edition marks a product's own name writes as separate words.
+  defp marks_in(name),
+    do: name |> then(&Regex.scan(foreign_mark_regex(), &1)) |> MapSet.new(&hd/1)
+
+  defp foreign_mark_regex do
+    CompiledRegex.get(fn ->
+      marks = Enum.join(@foreign_marks, "|")
+
+      Regex.compile!(
+        "(?<![\\p{L}\\p{N}'\u2019\u00B4`\u02BC])(#{marks})(?![\\p{L}\\p{N}'\u2019\u00B4`\u02BC])",
+        "u"
+      )
+    end)
   end
 
   # A negation reaches a unit phrase in its own clause ("geen Boosterbox",
