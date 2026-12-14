@@ -63,6 +63,72 @@ defmodule TcgCheap.Cards.Matcher do
         ~r/\b((poke|master|quick|dusk)\s*ball|ball pattern|energy\s*(symbol|pattern)|stamped|stamp|cosmos|cosmic holo|galaxy holo|galactic holo|holo energy pattern|rocket reverse|prize pack|pps\s*\d+|pokemon day|snowflake|gamestop|thank you|peelable|top\s*(4|8|16|32|64|128))\b/
       end)
 
+  # Celebrations' Classic Collection is 25 reprints of older cards, and shops
+  # write one as "Name (CEL <original code> <original number>)": the code and
+  # number after CEL are the source print's, which the reprint keeps. TCGdex
+  # numbers the reprints CC001-CC025, and the source set alone does not say
+  # which reprint a title means, so this table maps every reprint to the set and
+  # number it was originally printed as. Verified card by card against TCGdex's
+  # cel25cc-CC001..CC025: the reprint and its source carry the same card name
+  # and the same illustrator, which is what tells the right source apart.
+  @classic_collection_sources %{
+    "CC001" => {"base1", "2"},
+    "CC002" => {"base1", "4"},
+    "CC003" => {"base1", "15"},
+    "CC004" => {"base1", "73"},
+    "CC005" => {"base5", "8"},
+    "CC006" => {"base5", "15"},
+    "CC007" => {"gym2", "15"},
+    "CC008" => {"basep", "24"},
+    "CC009" => {"neo1", "20"},
+    "CC010" => {"neo3", "66"},
+    "CC011" => {"ex4", "9"},
+    "CC012" => {"ex7", "86"},
+    "CC013" => {"ex12", "88"},
+    "CC014" => {"ex15", "93"},
+    "CC015" => {"pop5", "17"},
+    "CC016" => {"dp4", "15"},
+    "CC017" => {"pl2", "109"},
+    "CC018" => {"pl3", "145"},
+    "CC019" => {"hgss1", "107"},
+    "CC020" => {"bw1", "113"},
+    "CC021" => {"bw1", "114"},
+    "CC022" => {"bw4", "54"},
+    "CC023" => {"xy1", "97"},
+    "CC024" => {"xy6", "76"},
+    "CC025" => {"sm2", "60"}
+  }
+
+  # The source sets as the feeds write them. TCGdex abbreviates several older
+  # sets differently from the shops ("N1" for what they call "NG", "G2" for
+  # "GC"), and abbreviates both Team Rocket and Team Rocket Returns "TR", so a
+  # code can stand for more than one set and the number tells them apart.
+  @classic_source_codes %{
+    "BS" => ["base1"],
+    "TR" => ["base5", "ex7"],
+    "G2" => ["gym2"],
+    "GC" => ["gym2"],
+    "N1" => ["neo1"],
+    "NG" => ["neo1"],
+    "N3" => ["neo3"],
+    "NR" => ["neo3"],
+    "MA" => ["ex4"],
+    "TRR" => ["ex7"],
+    "DF" => ["ex15"],
+    "LM" => ["ex12"],
+    "GE" => ["dp4"],
+    "RR" => ["pl2"],
+    "SV" => ["pl3"],
+    "HS" => ["hgss1"],
+    "BLW" => ["bw1"],
+    "NXD" => ["bw4"],
+    "ROS" => ["xy6"],
+    "XY" => ["xy1"],
+    "GRI" => ["sm2"],
+    "P5" => ["pop5"],
+    "POP5" => ["pop5"]
+  }
+
   # 30th Classic Collection reprints print their original number (Charizard
   # 4/102), which shops quote; TCGdex numbers them 001–030 in order of it.
   # Three cards print 106 and two print 11, so the name still has to agree.
@@ -170,9 +236,67 @@ defmodule TcgCheap.Cards.Matcher do
   @doc "Identity result; explain/2 includes the evidence and rejected candidates."
   def match(offer, index), do: offer |> explain(index) |> Map.fetch!(:result)
 
-  def explain(offer, index) do
-    parsed = parse(offer)
+  def explain(offer, index), do: offer |> parse() |> explain_parsed(index)
 
+  defp explain_parsed(%{celebrations_classic: source} = parsed, index) when is_tuple(source),
+    do: explain_celebrations_classic(parsed, index)
+
+  defp explain_parsed(parsed, index), do: explain_catalogue(parsed, index)
+
+  # A Celebrations Classic Collection reprint keeps its source print's set code
+  # and number, which is what the title carries, and its own CC number is not
+  # written anywhere. Only the table places it, and only the reprint of that
+  # exact source print may match; the original set's card never may.
+  defp explain_celebrations_classic(parsed, index) do
+    {code, source_number} = parsed.celebrations_classic
+    cc = classic_source(code, source_number)
+    sets = Enum.filter(index.sets, &(&1.id == "cel25cc"))
+
+    parsed =
+      Map.put(
+        parsed,
+        :identity_title,
+        Regex.replace(
+          CompiledRegex.get(fn ->
+            ~r/\bCEL\s+[A-Z][A-Z0-9]{0,4}\s+\d{1,3}(?:\s*\/\s*\d+)?\b/
+          end),
+          parsed.title,
+          " "
+        )
+      )
+
+    cards =
+      case cc && Enum.find(sets, &(&1.id == "cel25cc")) do
+        nil ->
+          []
+
+        set ->
+          for card <- Map.get(set.cards, number(cc), []),
+              do: card_candidate(set, card, :classic_source, parsed, index.name_extensions)
+      end
+
+    result = result(parsed, sets, cards)
+
+    Map.merge(parsed, %{
+      set_conflict: false,
+      set_evidence: Enum.map(sets, &Map.take(&1, [:id, :name])),
+      sets: Enum.map(sets, fn set -> %{id: set.id, name: set.name, why: :classic_source} end),
+      candidates: Enum.map(cards, &Map.drop(&1, [:card])),
+      result: result
+    })
+  end
+
+  # The reprint of that source print, or nil when the table has none.
+  defp classic_source(code, source_number) do
+    set_ids = Map.get(@classic_source_codes, code, [])
+    source_number = number(source_number)
+
+    Enum.find_value(@classic_collection_sources, fn {cc, {id, printed}} ->
+      if id in set_ids and number(printed) == source_number, do: cc
+    end)
+  end
+
+  defp explain_catalogue(parsed, index) do
     set_title = set_title(parsed, index)
 
     set_parse = %{
@@ -299,6 +423,23 @@ defmodule TcgCheap.Cards.Matcher do
   defp classic_collection_label(text),
     do: String.replace(text, "30th celebration classic collection", "30th classic collection")
 
+  # PokeStasch writes a Celebrations Classic Collection reprint as "Name (CEL
+  # <original set code> <original number>)": the set code and the number after
+  # CEL are the reprint's source, not its identity, and TCGdex numbers the
+  # reprint series CC001-CC025, so only the name places it. "CEL 025" alone is
+  # the Celebrations set proper and keeps the ordinary path.
+  defp celebrations_classic?(title) do
+    case Regex.run(
+           CompiledRegex.get(fn ->
+             ~r/\bCEL\s+([A-Z][A-Z0-9]{0,4})\s+(\d{1,3})(?:\s*\/\s*\d+)?\b/
+           end),
+           title
+         ) do
+      [_, code, number] -> {code, number}
+      nil -> nil
+    end
+  end
+
   @doc "Parsed offer attributes, independent of the catalogue."
   def parse(offer) do
     title = offer.title
@@ -331,6 +472,7 @@ defmodule TcgCheap.Cards.Matcher do
           number(code_number) != number(Enum.at(fraction, 1)),
       # Several promo numbers are several cards ("MEP023 & MEP024"), not one.
       number: if(num && not several_promos?(identity_title), do: number(num)),
+      celebrations_classic: celebrations_classic?(identity_title),
       total: total,
       title: title,
       category: category,
@@ -739,22 +881,25 @@ defmodule TcgCheap.Cards.Matcher do
 
   defp card_candidates(sets, parsed, extensions) do
     for {set, why} <- sets,
-        card <- Map.get(set.cards, parsed.number, []) do
-      %{
-        id: card.id,
-        tcgdex_id: card.tcgdex_id,
-        name: card.name,
-        number: card.number,
-        set: set.id,
-        variants: Map.get(card, :variants) || [],
-        why: why,
-        name_agrees: name_agrees?(card.name, parsed, extensions),
-        variant_agrees:
-          parsed.variant != :reverse or Map.get(card, :variants, []) in [nil, []] or
-            "reverse" in card.variants,
-        card: card
-      }
-    end
+        card <- Map.get(set.cards, parsed.number, []),
+        do: card_candidate(set, card, why, parsed, extensions)
+  end
+
+  defp card_candidate(set, card, why, parsed, extensions) do
+    %{
+      id: card.id,
+      tcgdex_id: card.tcgdex_id,
+      name: card.name,
+      number: card.number,
+      set: set.id,
+      variants: Map.get(card, :variants) || [],
+      why: why,
+      name_agrees: name_agrees?(card.name, parsed, extensions),
+      variant_agrees:
+        parsed.variant != :reverse or Map.get(card, :variants, []) in [nil, []] or
+          "reverse" in card.variants,
+      card: card
+    }
   end
 
   defp name_agrees?(name, parsed, name_extensions) do
