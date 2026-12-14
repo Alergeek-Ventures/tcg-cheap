@@ -75,6 +75,7 @@ defmodule TcgCheap.Sealed.AgentTools.ExplainMatch do
             missing_qualifiers: candidate.missing_qualifiers,
             missing_printing: candidate.missing_printing,
             vetoed: candidate.vetoed?,
+            refusal: candidate.refusal,
             shadowed: candidate.shadowed?,
             shadowed_by: candidate.shadowed_by && Enum.join(candidate.shadowed_by, " "),
             unexplained_tokens: candidate.unexplained,
@@ -179,9 +180,21 @@ defmodule TcgCheap.Sealed.AgentTools.ExplainMatch do
   defp veto_line(%{veto: %{reason: reason, detail: detail}}, _candidate),
     do: "the title vetoes matching (#{reason}: \"#{detail}\")"
 
-  defp veto_line(_explanation, %{vetoed?: true}),
-    do:
-      "the title names a container its name lacks (\"box\", \"case\", \"display\" or \"karton\")"
+  defp veto_line(_explanation, %{refusal: reason}) when is_binary(reason),
+    do: refusal_line(reason)
 
   defp veto_line(_explanation, _candidate), do: nil
+
+  defp refusal_line("added promo"),
+    do: "the title adds a promo card beside a single booster, which holds none"
+
+  defp refusal_line("digital code"),
+    do: "the title sells a code for the online game, not the single booster it names"
+
+  defp refusal_line("other edition"),
+    do: "the title names another edition's printing, which the product's name does not carry"
+
+  defp refusal_line("container"),
+    do:
+      "the title names a container its name lacks (\"box\", \"case\", \"display\" or \"karton\")"
 end
