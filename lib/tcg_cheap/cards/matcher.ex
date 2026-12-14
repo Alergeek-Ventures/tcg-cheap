@@ -40,11 +40,16 @@ defmodule TcgCheap.Cards.Matcher do
         ]
       end)
 
-  # A grade may follow its label: "CGC Pristine 10", "PSA Gem Mint 10".
+  # A grade may follow its label: "CGC Pristine 10", "PSA Gem Mint 10", and a
+  # hyphen or an en dash may stand between the two: "PSA - 10", "PSA – 10". The
+  # dash belongs to PSA, CGC, BGS and Beckett only: "TAG - 1/181" is a tag-team
+  # label and "ACE - 8/122" a name. Graded slabs are also written out of ten
+  # ("PSA 10/10", "BGS - 9.5/10"), and a grade never ends in a printed fraction:
+  # "TAG 1/181" is a card number.
   defp grading_regex,
     do:
       CompiledRegex.get(fn ->
-        ~r/\b(PSA|CGC|BGS|Beckett|ACE|TAG)\s*(?:(?:pristine|gem\s*mint|mint|perfect|black\s*label)\s*)?(10|[1-9](?:[.,]5)?)\b/i
+        ~r/\b(?:(PSA|CGC|BGS|Beckett)\s*(?:(?:pristine|gem\s*mint|mint|perfect|black\s*label)\s*)?[-\x{2013}]?\s*(10|[1-9](?:[.,]5)?)(?:\s*\/\s*10)?(?![\d\/]|[.,]\d)|(ACE|TAG)\s*(?:(?:pristine|gem\s*mint|mint|perfect|black\s*label)\s*)?(10|[1-9](?:[.,]5)?)\b(?!\s*\/))/iu
       end)
 
   defp not_card_regex,
@@ -555,10 +560,14 @@ defmodule TcgCheap.Cards.Matcher do
 
   defp grading(title) do
     case Regex.run(grading_regex(), title) do
-      [_, grader, grade] -> String.upcase(grader) <> " " <> String.replace(grade, ",", ".")
-      nil -> nil
+      [_, company, grade | _] when company != "" -> format_grade(company, grade)
+      [_, "", "", company, grade | _] when company != "" -> format_grade(company, grade)
+      _ -> nil
     end
   end
+
+  defp format_grade(company, grade),
+    do: String.upcase(company) <> " " <> String.replace(grade, ",", ".")
 
   defp variant_without_name(parsed, residual) do
     # Only the remaining print description may identify Energy/Rocket reverse;
