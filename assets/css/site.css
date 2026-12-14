@@ -2590,7 +2590,7 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
 .guide-world .article-channel-tile:nth-of-type(even) { fill: color-mix(in srgb, var(--ink) 13%, var(--paper)); }
 .guide-world .article-channel-icon { fill: none; stroke: var(--ink); stroke-linecap: round; stroke-linejoin: round; stroke-width: 2; }
 .guide-world .article-channel-fill { fill: var(--ink); stroke: none; }
-.guide-world .article-drawing-label { fill: var(--ink); font: 700 12px/1 "Barlow Condensed", sans-serif; text-anchor: middle; }
+.guide-world .article-drawing-label { fill: var(--ink); font: 700 13px/1 "Barlow Condensed", sans-serif; text-anchor: middle; }
 .guide-world .article-foil-wrap { fill: color-mix(in srgb, var(--paper) 60%, transparent); stroke: var(--muted); stroke-dasharray: 4 3; stroke-width: 1.3; }
 .guide-world .article-foil-shine { fill: none; stroke: var(--bench); stroke-linecap: round; stroke-width: 7; opacity: 0.55; }
 .guide-world .article-check-panel { fill: color-mix(in srgb, var(--ink) 6%, var(--paper)); stroke: var(--ink); stroke-width: 1.4; }
@@ -2604,9 +2604,12 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
 .guide-world .article-open-pack { fill: var(--bench-light); stroke: var(--ink); stroke-width: 1.5; }
 .guide-world .article-open-foil { fill: none; stroke: var(--ink); stroke-width: 1.5; }
 .guide-world .article-open-tear { fill: none; stroke: var(--muted); stroke-dasharray: 4 3; stroke-width: 1.4; }
-.guide-world .article-basket-item { fill: color-mix(in srgb, var(--ink) 6%, var(--paper)); stroke: var(--ink); stroke-width: 1.4; }
-.guide-world .article-basket-total { fill: color-mix(in srgb, var(--ink) 16%, var(--paper)); stroke: var(--ink); stroke-width: 2; }
-.guide-world .article-basket-van { fill: none; stroke: var(--ink); stroke-linejoin: round; stroke-width: 1.9; }
+.guide-world .article-basket-pack { fill: var(--bench-light); stroke: var(--ink); stroke-width: 1.6; }
+.guide-world .article-basket-band { fill: color-mix(in srgb, var(--ink) 45%, var(--paper)); stroke: none; }
+.guide-world .article-basket-parcel { fill: var(--paper); stroke: var(--ink); stroke-width: 1.6; }
+.guide-world .article-basket-line { fill: none; stroke: var(--ink); stroke-width: 1.3; }
+.guide-world .article-basket-receipt { fill: color-mix(in srgb, var(--ink) 14%, var(--paper)); stroke: var(--ink); stroke-linejoin: round; stroke-width: 1.6; }
+.guide-world .article-basket-rule { fill: none; stroke: var(--ink); stroke-width: 1.2; opacity: 0.75; }
 .guide-world .article-basket-sign { dominant-baseline: central; fill: var(--ink); font: 700 20px/1 "Barlow Condensed", sans-serif; text-anchor: middle; }
 
 

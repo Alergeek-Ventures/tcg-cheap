@@ -901,19 +901,23 @@ defmodule TcgCheapWeb.ArticleComponents do
                     <path d="M12 24v8" class="article-check-stroke" />
                 <% end %>
               </g>
-              <circle class="article-check-number" cx={x + 12} cy="26" r="9" />
-              <text class="article-check-number-text" x={x + 12} y="26">{index + 1}</text>
+              <circle class="article-check-number" cx={x + 12} cy="24" r="9" />
+              <text class="article-check-number-text" x={x + 12} y="24">{index + 1}</text>
+              <text class="article-drawing-label" x={x + 32} y="144">
+                {Enum.at(@labels || [], index)}
+              </text>
             </g>
           <% @kind == :sealed_pair -> %>
             <%!-- A sealed booster box beside an opened one: the foil and the shine
             on the left, the splayed flaps and the packs on the right, so a page
             about a return shows the difference it means. --%>
-            <rect class="article-open-box" x="18" y="44" width="112" height="80" rx="4" />
-            <rect class="article-open-pack" x="18" y="58" width="112" height="16" />
-            <rect class="article-foil-wrap" x="14" y="40" width="120" height="88" rx="6" />
-            <path class="article-foil-shine" d="M34 120l46-66" />
-            <path class="article-open-tear" d="M14 84h120" />
-            <g transform="translate(160 30) scale(0.5)">
+            <rect class="article-foil-wrap" x="10" y="36" width="126" height="106" rx="7" />
+            <path class="article-foil-shine" d="M26 134l26-34" />
+            <path class="article-foil-shine" d="M36 138l14-18" />
+            <rect class="article-sealed-box" x="20" y="46" width="104" height="86" rx="3" />
+            <rect class="article-sealed-box-band" x="20" y="68" width="104" height="14" />
+            <rect class="article-sealed-box-label" x="31" y="90" width="44" height="30" rx="2" />
+            <g transform="translate(162 54) scale(0.45)">
               <path class="article-open-flap" d="M52 82L34 34l22-4 18 46z" />
               <path class="article-open-flap" d="M248 82l18-48-22-4-18 46z" />
               <path class="article-open-flap" d="M96 78L80 26l24-6 14 52z" />
@@ -928,32 +932,43 @@ defmodule TcgCheapWeb.ArticleComponents do
                 d="M60 96l10-8 8 8 10-8 8 8 10-8 8 8 10-8 8 8 10-8 8 8 10-8 8 8 10-8 8 8 10-8 8 8 10-8 8 8 10-8"
               />
             </g>
-            <text class="article-drawing-label" x="74" y="152">{Enum.at(@labels || [], 0)}</text>
-            <text class="article-drawing-label" x="250" y="152">{Enum.at(@labels || [], 1)}</text>
+            <text class="article-drawing-label" x="72" y="158">{Enum.at(@labels || [], 0)}</text>
+            <text class="article-drawing-label" x="228" y="158">{Enum.at(@labels || [], 1)}</text>
           <% @kind == :basket_sum -> %>
-            <%!-- What a basket costs and what two baskets cost: the product, the
-            delivery, the sum, then two shops against one. --%>
-            <g class="article-basket-row">
-              <rect class="article-basket-item" x="6" y="10" width="66" height="50" rx="4" />
-              <text class="article-drawing-label" x="39" y="42">{Enum.at(@labels || [], 0)}</text>
-              <text class="article-basket-sign" x="88" y="44">+</text>
-              <rect class="article-basket-item" x="104" y="10" width="66" height="50" rx="4" />
-              <path class="article-basket-van" d="M112 44h24v-12h-24zM136 44h12l6-8h-18z" />
-              <text class="article-drawing-label" x="147" y="60">{Enum.at(@labels || [], 1)}</text>
-              <text class="article-basket-sign" x="186" y="44">=</text>
-              <rect class="article-basket-total" x="202" y="10" width="92" height="50" rx="4" />
-              <text class="article-drawing-label" x="248" y="42">{Enum.at(@labels || [], 2)}</text>
+            <%!-- What one basket costs and what two baskets carry: a product plus
+            a parcel equals the total, then the two deliveries that total holds. --%>
+            <g>
+              <rect class="article-basket-pack" x="16" y="16" width="48" height="44" rx="3" />
+              <rect class="article-basket-band" x="16" y="30" width="48" height="9" />
+              <text class="article-basket-sign" x="80" y="40">+</text>
+              <rect class="article-basket-parcel" x="94" y="16" width="52" height="44" rx="3" />
+              <path class="article-basket-line" d="M120 16v44" />
+              <path class="article-basket-line" d="M94 30h52" />
+              <text class="article-basket-sign" x="164" y="40">=</text>
+              <path
+                class="article-basket-receipt"
+                d="M180 14h84v40l-8.4 6-8.4-6-8.4 6-8.4-6-8.4 6-8.4-6-8.4 6-8.4-6-8.4 6-8.4-6z"
+              />
+              <path class="article-basket-rule" d="M190 24h64M190 32h64M190 40h44" />
+              <text class="article-drawing-label" x="40" y="80">{Enum.at(@labels || [], 0)}</text>
+              <text class="article-drawing-label" x="120" y="80">{Enum.at(@labels || [], 1)}</text>
+              <text class="article-drawing-label" x="222" y="80">{Enum.at(@labels || [], 2)}</text>
             </g>
-            <g class="article-basket-row">
-              <rect class="article-basket-item" x="6" y="104" width="60" height="46" rx="4" />
-              <path class="article-basket-van" d="M14 134h20v-10H14zM34 134h10l5-7H34z" />
-              <rect class="article-basket-item" x="72" y="104" width="60" height="46" rx="4" />
-              <path class="article-basket-van" d="M80 134h20v-10H80zM100 134h10l5-7h-15z" />
-              <text class="article-drawing-label" x="69" y="164">{Enum.at(@labels || [], 3)}</text>
-              <text class="article-basket-sign" x="150" y="136">→</text>
-              <rect class="article-basket-total" x="176" y="104" width="118" height="46" rx="4" />
-              <path class="article-basket-van" d="M186 134h26v-10h-26zM212 134h12l6-7h-18z" />
-              <text class="article-drawing-label" x="235" y="164">{Enum.at(@labels || [], 4)}</text>
+            <g>
+              <rect class="article-basket-parcel" x="16" y="102" width="52" height="44" rx="3" />
+              <path class="article-basket-line" d="M42 102v44" />
+              <path class="article-basket-line" d="M16 116h52" />
+              <rect class="article-basket-parcel" x="82" y="102" width="52" height="44" rx="3" />
+              <path class="article-basket-line" d="M108 102v44" />
+              <path class="article-basket-line" d="M82 116h52" />
+              <text class="article-basket-sign" x="154" y="126">→</text>
+              <path
+                class="article-basket-receipt"
+                d="M176 102h100v38l-10 8-10-8-10 8-10-8-10 8-10-8-10 8-10-8-10 8-10-8z"
+              />
+              <path class="article-basket-rule" d="M186 112h80M186 122h80M186 132h56" />
+              <text class="article-drawing-label" x="75" y="166">{Enum.at(@labels || [], 3)}</text>
+              <text class="article-drawing-label" x="226" y="166">{Enum.at(@labels || [], 4)}</text>
             </g>
           <% true -> %>
             <g transform="translate(45 20)">
@@ -980,9 +995,9 @@ defmodule TcgCheapWeb.ArticleComponents do
   defp drawing_view(:parcel_pair), do: "0 0 300 186"
   defp drawing_view(:sealed), do: "0 0 300 220"
   defp drawing_view(:channels), do: "0 0 300 232"
-  defp drawing_view(:shop_checks), do: "0 0 300 134"
-  defp drawing_view(:sealed_pair), do: "0 0 300 166"
-  defp drawing_view(:basket_sum), do: "0 0 300 176"
+  defp drawing_view(:shop_checks), do: "0 0 300 154"
+  defp drawing_view(:sealed_pair), do: "0 0 300 170"
+  defp drawing_view(:basket_sum), do: "0 0 300 178"
 
   # The six channel tiles of `:channels`, three a row: where each sits and the
   # icon it draws.
