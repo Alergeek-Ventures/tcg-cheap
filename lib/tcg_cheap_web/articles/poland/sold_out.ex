@@ -42,6 +42,10 @@ defmodule TcgCheapWeb.Articles.Poland.SoldOut do
   # "updated" day from the support page's API, not our reading day.
   @notice_updated_on ~D[2026-05-26]
 
+  # The day the notice's text was last checked against the support page: a
+  # fixed date, so the note never claims a reading the render did not make.
+  @notice_read_on ~D[2026-12-14]
+
   # The same two wordings the buying guide passes to the shared layout, so a
   # shop's blank delivery column reads the same on both pages.
   @delivery_text %{delivery_from: "od %{price}", delivery_unknown: "ceny dostawy nie znamy"}
@@ -248,8 +252,7 @@ defmodule TcgCheapWeb.Articles.Poland.SoldOut do
          "w żadnym z " <>
          Format.number(data.domestic_shops) <>
          " polskich sklepów, których ceny są na tej stronie. To nie to samo co koniec druku – " <>
-         "booster może wrócić, a inne produkty zestawu mogą zostać w sklepach. " <>
-         "Stan sklepów i ceny sprawdziliśmy " <> Format.date(data.today) <> "."}
+         "booster może wrócić, a inne produkty zestawu mogą zostać w sklepach."}
     ]
   end
 
@@ -290,7 +293,7 @@ defmodule TcgCheapWeb.Articles.Poland.SoldOut do
          "sprzedają. Komunikat zaktualizowano " <>
          Format.date(@notice_updated_on) <> "."},
       {:p, data_read(data)},
-      {:note, source_note(data)}
+      {:note, source_note()}
     ]
   end
 
@@ -349,8 +352,8 @@ defmodule TcgCheapWeb.Articles.Poland.SoldOut do
 
   defp set_example(_no_sold_out), do: ""
 
-  defp source_note(data) do
-    Format.sentence("Komunikat wydawcy czytaliśmy " <> Format.date(data.today) <> ".")
+  defp source_note do
+    Format.sentence("Treść komunikatu wydawcy sprawdzona " <> Format.date(@notice_read_on) <> ".")
   end
 
   defp sources do
@@ -380,9 +383,9 @@ defmodule TcgCheapWeb.Articles.Poland.SoldOut do
       value: Format.number(count),
       caption:
         plural(count, [
-          "zestaw ma dziś booster w którymś z czytanych sklepów",
-          "zestawy mają dziś booster w którymś z czytanych sklepów",
-          "zestawów ma dziś booster w którymś z czytanych sklepów"
+          "zestaw ma dziś booster w sklepie w Polsce albo z dostawą do Polski",
+          "zestawy mają dziś booster w sklepie w Polsce albo z dostawą do Polski",
+          "zestawów ma dziś booster w sklepie w Polsce albo z dostawą do Polski"
         ]),
       detail: nil
     }

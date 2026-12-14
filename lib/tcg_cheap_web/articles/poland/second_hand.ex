@@ -38,7 +38,7 @@ defmodule TcgCheapWeb.Articles.Poland.SecondHand do
 
   @impl true
   def updated_on(%{today: %Date{} = today}), do: today
-  def updated_on(_no_data), do: @facts_checked_on
+  def updated_on(_no_data), do: Date.utc_today()
 
   @impl true
   def data(region, _now) do
@@ -79,16 +79,9 @@ defmodule TcgCheapWeb.Articles.Poland.SecondHand do
     }
   end
 
-  # The home page's cover: one of the example cards a reader looks up.
+  # The page reads no example cards, so the home page keeps its plain cover.
   @impl true
-  def cover(%{cards: cards}) do
-    case Enum.find(cards, & &1.image) do
-      nil -> nil
-      row -> %{picture: row.image}
-    end
-  end
-
-  def cover(_no_data), do: nil
+  def cover(_data), do: nil
 
   @impl true
   def blocks(data) do
@@ -186,11 +179,16 @@ defmodule TcgCheapWeb.Articles.Poland.SecondHand do
     {:p,
      "**Większość kart jest warta niewiele:** połowa z " <>
        Format.cards_of(spread.count) <>
-       " na stanie w polskich sklepach kosztuje najwyżej " <>
+       " " <>
+       in_stock_at(data.basis) <>
+       " kosztuje najwyżej " <>
        Format.whole_price_ceiling(spread.median) <>
        ". Dziewięć na dziesięć kosztuje najwyżej #{Format.price(spread.ninetieth)}, " <>
        "najdroższa #{Format.price(spread.max)}; to #{where(data)}, bez dostawy."}
   end
+
+  defp in_stock_at(:abroad), do: "na stanie w sklepach z zagranicy"
+  defp in_stock_at(_shops), do: "na stanie w polskich sklepach"
 
   # 2. The seven grades, and the four sentences that decide most disputes.
   defp condition_section(data) do
@@ -569,10 +567,6 @@ defmodule TcgCheapWeb.Articles.Poland.SecondHand do
 
   defp where(%{basis: :shops}), do: "ceny polskich sklepów z singlami"
   defp where(_abroad), do: "ceny sklepów z zagranicy"
-
-  # A tile's price basis: a Polish shop's price is without delivery, an abroad
-  # price carries it when a Polish shop stocks the card, else the card page
-  # prints it beside the price.
 
   defp link(path, label) when is_binary(path), do: ArticleText.link(label, path)
   defp link(_path, label), do: label
