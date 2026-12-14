@@ -122,8 +122,8 @@ defmodule TcgCheapWeb.Articles.Netherlands.WhereToBuy do
       shops_empty:
         "Vandaag heeft geen Nederlandse winkel in onze lijst Pokémon-producten op voorraad.",
       shops_basis:
-        "%{shops} op aantal producten op voorraad; het bedrag is de laagste " <>
-          "verzendkosten die de winkel noemt.",
+        "%{shops}, gesorteerd op aantal producten op voorraad; het bedrag is de " <>
+          "laagste verzendkosten die de winkel noemt.",
       singles_heading: "Losse kaarten",
       singles_none: "Losse kaarten verkoopt geen Nederlandse winkel in onze lijst op voorraad.",
       singles_one:
