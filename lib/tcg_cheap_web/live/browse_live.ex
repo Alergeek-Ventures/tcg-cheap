@@ -72,6 +72,7 @@ defmodule TcgCheapWeb.BrowseLive do
        set_page: nil,
        set_cards: nil,
        set_card_count: nil,
+       cards_set_banner?: false,
        # A reconnect mounts the page again; its view was already counted.
        remount?: connected?(socket) and get_connect_params(socket)["_mounts"] != 0,
        list_restore: if(connected?(socket), do: get_connect_params(socket)["_guide_list"]),
@@ -111,10 +112,13 @@ defmodule TcgCheapWeb.BrowseLive do
           |> filtered_cards_seo(socket.assigns)
 
         # A chosen expansion's cards open with the same banner as its set page.
+        page = expansion && set_page(socket, expansion)
+
         {:noreply,
          socket
          |> assign(
-           set_page: expansion && set_page(socket, expansion),
+           set_page: page,
+           cards_set_banner?: cards_set_banner?(page, socket.assigns.region),
            seo: seo,
            page_title: seo.page_title
          )
@@ -225,6 +229,13 @@ defmodule TcgCheapWeb.BrowseLive do
       page_title: seo.page_title
     )
   end
+
+  # The chosen set's banner above the card list states the prices without
+  # delivery exactly where it renders: a region whose shops sell singles, on a
+  # set with card prices. The markdown page reads the same banner.
+  defp cards_set_banner?(%{set: %{singles: %{}}}, region), do: Region.singles?(region)
+
+  defp cards_set_banner?(_page, _region), do: false
 
   defp search_set_page(_set_page, _expansion, ""), do: nil
 
@@ -350,7 +361,13 @@ defmodule TcgCheapWeb.BrowseLive do
         if(groups.stock == :out,
           do: nil,
           else: cards_delivery_note(Enum.map(Shops.singles_shops(market), & &1.key))
-        )
+        ),
+      # The chosen set's banner above the list states the prices without
+      # delivery, exactly as the markdown page's banner does: it renders for a
+      # region whose shops sell singles, on a set with card prices.
+      cards_set_banner?:
+        Region.singles?(socket.assigns.region) and
+          match?(%{set: %{singles: %{}}}, socket.assigns.set_page)
     )
     |> stream(:products, [], reset: true)
     |> stream(:cards, rows, reset: true)
@@ -375,6 +392,7 @@ defmodule TcgCheapWeb.BrowseLive do
     |> assign(:form, to_form(%{"q" => filters.query}))
     |> assign(:cards_out_count, 0)
     |> assign(:cards_delivery_note, nil)
+    |> assign(:cards_set_banner?, false)
     |> assign(:graded_any, false)
     |> assign(:rate_missing?, false)
     |> assign(:set_cards, nil)
@@ -618,16 +636,17 @@ defmodule TcgCheapWeb.BrowseLive do
     do: Format.products(count)
 
   # The line above a card list, in the page's words: its prices are the
-  # Cardmarket trend, and where no singles shop is at home, the delivery the
-  # shops abroad charge (the markdown page and the set page's banner state it
-  # too).
-  defp cards_prices_note(delivery_note, set_page?) do
+  # Cardmarket trend. The set's banner above states the prices without delivery
+  # exactly when it renders, and the unfiltered list states them in the delivery
+  # note below, so the line itself leaves "without delivery" to whichever one is
+  # there (the markdown page states it the same way).
+  defp cards_prices_note(delivery_note, set_banner?) do
     [
-      if(is_nil(delivery_note) or set_page?,
-        do: gettext("Cena to trend na Cardmarket, bez wysyłki, w walucie tego kraju."),
-        else: gettext("Cena to trend na Cardmarket w walucie tego kraju.")
+      if(set_banner?,
+        do: gettext("Cena to trend na Cardmarket w walucie tego kraju."),
+        else: gettext("Cena to trend na Cardmarket, bez wysyłki, w walucie tego kraju.")
       ),
-      if(!set_page?, do: delivery_note)
+      if(!set_banner?, do: delivery_note)
     ]
     |> Enum.reject(&is_nil/1)
     |> Enum.join(" ")
@@ -974,7 +993,7 @@ defmodule TcgCheapWeb.BrowseLive do
                 id="guide-cards-prices-note"
                 class="guide-note guide-prices-note"
               >
-                {cards_prices_note(@cards_delivery_note, @set_page)}
+                {cards_prices_note(@cards_delivery_note, @cards_set_banner?)}
               </p>
               <p
                 :if={
