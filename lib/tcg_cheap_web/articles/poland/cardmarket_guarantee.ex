@@ -68,12 +68,11 @@ defmodule TcgCheapWeb.Articles.Poland.CardmarketGuarantee do
   end
 
   # The page's opening picture: who holds the money between the payment and
-  # the confirmation - a hand with the banknote, the market's hold, a hand
-  # taking it - under Cardmarket's own mark, which names the path.
+  # the confirmation - a hand with the banknote, the market's own mark, a hand
+  # taking the money.
   defp money_path do
     %{
       title: "Droga pieniędzy: kupujący, Cardmarket, sprzedawca",
-      brand: %{src: "/images/brands/cardmarket.png", name: "Cardmarket"},
       steps: [
         %{
           label: "Płacisz",
@@ -85,7 +84,7 @@ defmodule TcgCheapWeb.Articles.Poland.CardmarketGuarantee do
           label: "Cardmarket trzyma",
           text: "Pieniądze czekają u Cardmarketu, dopóki nie potwierdzisz odbioru.",
           state: :hold,
-          drawing: :safe
+          brand: "/images/brands/cardmarket.png"
         },
         %{
           label: "Sprzedawca dostaje",
