@@ -156,10 +156,12 @@ defmodule TcgCheapWeb.ArticleMarkdown do
   defp block({:shops, rows, _opts}), do: shops_table(rows)
 
   defp block({:kind, kind}) do
+    # A kind without a price names its product on its own line; one with a
+    # price names it in the price line.
     product =
-      case kind[:product] do
-        name when is_binary(name) and name != "" -> [linked(name, kind[:path])]
-        _product -> []
+      case {kind[:price], kind[:product]} do
+        {nil, name} when is_binary(name) and name != "" -> [linked(name, kind[:path])]
+        _priced_or_unnamed -> []
       end
 
     price =
@@ -167,6 +169,7 @@ defmodule TcgCheapWeb.ArticleMarkdown do
         line =
           [
             inline(kind.price),
+            linked(kind[:product] || "", kind[:path]),
             kind[:note] && inline(kind[:note])
           ]
           |> Enum.reject(&(&1 in [nil, ""]))
