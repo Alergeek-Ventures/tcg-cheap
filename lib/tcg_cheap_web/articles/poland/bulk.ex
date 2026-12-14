@@ -119,7 +119,6 @@ defmodule TcgCheapWeb.Articles.Poland.Bulk do
         [row.card.rarity, row.card.number, row.expansion_name]
         |> Enum.reject(&is_nil/1)
         |> Enum.join(" · "),
-      note: "Trend Cardmarket",
       path: Paths.localize(region, row.path),
       image: row.image
     }
@@ -153,9 +152,8 @@ defmodule TcgCheapWeb.Articles.Poland.Bulk do
   @impl true
   def blocks(data) do
     [
+      {:intro, %{lead: lead(data), chips: chips(data)}},
       {:photos, stack_photo()},
-      {:lead, lead(data)},
-      {:chips, chips(data)},
       example_section(data),
       what_section(data),
       buyback_section(data),
@@ -203,23 +201,17 @@ defmodule TcgCheapWeb.Articles.Poland.Bulk do
     }
   end
 
-  # The two figures the page answers with, now that the bands and the hundred
-  # cards are drawn below: what a bulk card pays, and how many cards the page
-  # counts. Each band's own count and link live in the bar's legend.
+  # The one figure the answer needs: what a bulk card pays. The count is in
+  # the same sentence and again in the bar's title, and a third place would
+  # repeat it within one screen.
   defp chips(%{total: 0}), do: []
 
-  defp chips(%{total: total, under: under}) do
+  defp chips(_data) do
     [
       %{
         label: "Card Gallery",
         value: Format.price(@bulk_rate),
         caption: "za kartę w bulku",
-        detail: nil
-      },
-      %{
-        label: "Karty " <> under,
-        value: Format.number(total),
-        caption: "z trendem Cardmarket",
         detail: nil
       }
     ]
@@ -231,8 +223,8 @@ defmodule TcgCheapWeb.Articles.Poland.Bulk do
     [
       {:h2, "Karty z najniższego przedziału"},
       {:p,
-       "Cena na kafelku to trend Cardmarket; link otwiera stronę karty z trendem, " <>
-         "cenami sklepów i oceną oferty."},
+       "Cena na każdym kafelku to trend Cardmarket, bez kosztu dostawy. Link otwiera " <>
+         "stronę karty z tym trendem, cenami sklepów i oceną oferty."},
       {:cards, examples}
     ]
   end
@@ -319,6 +311,7 @@ defmodule TcgCheapWeb.Articles.Poland.Bulk do
   # the multiplication, with the same sum in one sentence for a screen reader.
   defp example_tally do
     %{
+      tag: Integer.to_string(@bulk_example),
       count: Integer.to_string(@bulk_example) <> " kart",
       rate: Format.price(@bulk_rate),
       total: bulk_example_total(),
