@@ -370,13 +370,18 @@ defmodule TcgCheapWeb.Article do
   @typedoc """
   One row of `:compare_list`: its `icon` (a filled mark: `:shop`,
   `:marketplace`, `:auction`, `:chain`, `:league`, `:abroad`,
-  `:local`, `:forum`, `:desk` or `:firm`), its name (linked out through
-  `url` when given), the key fact in bold ink (`key`), one muted line
-  (`line`) and one short cell per column, each of at most six words.
+  `:local`, `:forum`, `:desk` or `:firm`) or a named company's own mark
+  (`logo`, a file under /images/brands), its name (linked out through `url`
+  when given), the key fact in bold ink (`key`), one muted line (`line`), an
+  optional figure of today's read (`fact`) and one short cell per column, each
+  of at most six words. The row always prints its whole name; the mark only
+  stands beside it.
   """
   @type compare_list_row :: %{
           required(:name) => String.t(),
           optional(:icon) => atom(),
+          optional(:logo) => String.t(),
+          optional(:fact) => String.t() | nil,
           optional(:key) => String.t() | nil,
           optional(:line) => String.t() | nil,
           optional(:cells) => [String.t()],

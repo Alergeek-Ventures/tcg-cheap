@@ -869,22 +869,6 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
 .guide-world .table-notes .pull-rates-estimate { margin: 0; }
 .guide-world .table-sources { margin: 0 0 0 auto; text-align: end; }
 @media (max-width: 42rem) { .guide-world .table-sources { margin-inline-start: 0; text-align: start; } }
-/* ── The guides' brand marks ──────────────────────────────────────────
-   One presentation for every mark in the six Polish guides: the file itself
-   on whatever it lands on, with no plate, border or tint of ours. A mark is
-   sized by its optical height rather than by the corner of its file, so each
-   brand carries its own multiplier from the component's table and the heavy
-   all-caps marks do not outweigh the lowercase ones beside them. Three
-   heights serve every place a mark appears: a list or scenario row, a section
-   head, and the money path's figure. A wide wordmark is capped by its column
-   and shrinks with it rather than overflowing a phone. */
-.guide-world .article-brand { --brand-base: 1.875rem; block-size: calc(var(--brand-base) * var(--brand-optical, 1)); display: block; inline-size: auto; max-inline-size: 100%; object-fit: contain; object-position: left center; }
-.guide-world .article-brand-head { --brand-base: 2.75rem; margin-block-end: .4rem; }
-/* The money path's middle panel is held by the company itself, so its mark
-   stands where the other panels' drawings do: the kit's panel height, straight
-   on the panel's tint, capped by the panel's width. */
-.guide-world .article-brand-panel { --brand-base: 3.25rem; block-size: auto; margin-block-end: .375rem; max-block-size: calc(var(--brand-base) * var(--brand-optical, 1)); }
-
 /* An article's sources: a plain list of links under its last section. */
 .guide-world .article-sources { color: var(--muted); font-size: .8125rem; line-height: 1.5; margin: 0; padding-inline-start: 1rem; }
 .guide-world .article-sources li { margin-block-start: .25rem; }
@@ -2389,25 +2373,7 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
 .guide-world .article-compare-list :is(th, td) { border-block-end: 1px solid var(--rule); padding: .625rem .75rem; text-align: start; vertical-align: top; }
 .guide-world .article-compare-list thead th { border-block-end: 2px solid var(--ink); color: var(--muted); font: 700 .8125rem/1.2 "Barlow Condensed", sans-serif; letter-spacing: .06em; text-transform: uppercase; }
 .guide-world .article-compare-list tbody th { color: var(--ink); font-weight: 400; }
-/* The mark and the name share a line, centred on each other. A wide wordmark
-   beside a long name leaves the name less room than one word needs, so in a
-   row that carries a mark the pair wraps: the name takes the whole line under
-   its mark rather than breaking into a column of single words. A row without a
-   mark keeps its one-line head. */
-.guide-world .article-compare-list-head { align-items: center; display: flex; gap: .625rem; }
-.guide-world .article-compare-list-head:has(.article-brand) { flex-wrap: wrap; }
 .guide-world .article-compare-list-icon { block-size: 2.5rem; color: var(--ink); flex: none; inline-size: 2.5rem; }
-/* A named company's own mark at the row's head, on the row's own surface and
-   at the kit's optical height for a list: it never sets the row's height, the
-   words beside it do. */
-.guide-world .article-compare-list-head .article-brand { flex: none; }
-/* Marks that only begin the row name share one fixed-width slot, so the place
-   printed after them starts at the same x in every row. */
-.guide-world .article-compare-list-mark { align-items: center; display: flex; flex: none; inline-size: 10.5rem; }
-/* A named company with no mark of its own sets its name where the marks stand:
-   the heading face, its cap height the ink height of the marks beside it. */
-.guide-world .article-compare-list-mark-name { font: 700 2.55rem/1 "Barlow Condensed", sans-serif; inset-block-start: -2px; position: relative; white-space: nowrap; }
-
 .guide-world .article-compare-list-name { font: 700 1.0625rem/1.2 "Barlow Condensed", sans-serif; }
 .guide-world .article-compare-list-name a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
 .guide-world .article-compare-list-key { display: block; font-size: .9375rem; font-weight: 700; line-height: 1.35; margin-block-start: .2rem; }
@@ -2417,10 +2383,6 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
 .guide-world .article-compare-list-cell-label { display: none; }
 @media (min-width: 48rem) {
   .guide-world .article-compare-list tbody th { inline-size: 17rem; }
-  /* A marked list carries the slot and the place on one line, so its head
-     column takes the room they need instead of wrapping the place under the
-     mark. */
-  .guide-world .article-compare-list:has(.article-compare-list-mark) tbody th { inline-size: 20rem; }
 }
 @media (max-width: 47.99rem) {
   .guide-world .article-compare-list thead { display: none; }
@@ -2649,22 +2611,6 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
   }
 }
-/* A panel that carries a company's wordmark needs the room to draw it at the
-   kit's panel height. It stays stacked until three columns can give it that
-   room, and then takes a wider middle column than its neighbours. */
-@media (max-width: 49.99rem) {
-  .guide-world ol.article-flow-steps-brand { grid-template-columns: minmax(0, 1fr); }
-  .guide-world .article-flow-steps-brand li.article-flow-step + li.article-flow-step::before {
-    content: "↓";
-    inset-block-start: -1.5rem;
-    inset-inline-start: 50%;
-    transform: translateX(-50%);
-  }
-}
-@media (min-width: 50rem) {
-  .guide-world ol.article-flow-steps-brand { grid-template-columns: 1fr 1.41fr 1fr; }
-}
-
 /* Two cases, each in its own colour: two panels on a wide screen, one under
    the other on a phone, with the aspects as short coloured labels. */
 .guide-world .article-cases { display: grid; gap: 1rem; margin: 1.5rem 0; }
@@ -3139,10 +3085,6 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
     & .article-compare-list:not(:has(tbody td)) tbody {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
-    & .article-compare-list:not(:has(tbody td)) .article-compare-list-icon {
-      block-size: 2.75rem;
-      inline-size: 2.75rem;
-    }
     & .article-steps-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     & .article-steps-4,
     & .article-steps-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -3173,37 +3115,132 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
     & .expensive-tile img { margin-block-end: .375rem; }
     & .article-cards { gap: .5rem; }
   }
-  /* The places' rows are the page's longest list: on a phone each card gives
-     its name and purpose one line, then the wrong-choice line and today's
-     figure, in the kit's smallest readable size. */
+  /* The places' rows are the page's longest list: on a phone each card keeps
+     its padding tight, and its wrong-choice line and today's figure sit close
+     under the key. */
   @media (max-width: 47.99rem) {
-    & .article-compare-list:not(:has(tbody td)) tr { gap: .25rem; padding: .375rem .5rem .5rem; }
-    & .article-compare-list:not(:has(tbody td)) .article-compare-list-head { display: inline-flex; vertical-align: -0.2rem; }
-    & .article-compare-list:not(:has(tbody td)) .article-compare-list-icon {
-      block-size: 1.25rem;
-      inline-size: 1.25rem;
-      margin-inline-end: .375rem;
-    }
-    & .article-compare-list:not(:has(tbody td)) .article-compare-list-name {
-      font-size: .9375rem;
-      line-height: 1.25;
-    }
+    & .article-compare-list:not(:has(tbody td)) tr { padding: .375rem .5rem .375rem; }
+    & .article-compare-list:not(:has(tbody td)) tbody { gap: .3125rem; }
     & .article-compare-list:not(:has(tbody td)) .article-compare-list-key {
-      display: inline;
-      font-size: .8125rem;
+      font-size: .875rem;
       line-height: 1.3;
-    }
-    & .article-compare-list:not(:has(tbody td)) .article-compare-list-key::before { content: " — "; }
-    & .article-compare-list:not(:has(tbody td)) .article-compare-list-line,
-    & .article-compare-list:not(:has(tbody td)) .article-compare-list-fact {
-      font-size: .8125rem;
-      line-height: 1.25;
-    }
-    & .article-compare-list:not(:has(tbody td)) .article-compare-list-fact {
       margin-block-start: .125rem;
-      padding-block-start: .125rem;
+    }
+    & .article-compare-list:not(:has(tbody td)) :is(.article-compare-list-line, .article-compare-list-fact) {
+      font-size: .875rem;
+      line-height: 1.28;
+    }
+    & .article-compare-list:not(:has(tbody td)) .article-compare-list-fact {
+      margin-block-start: .1875rem;
+      padding-block-start: .1875rem;
+    }
+    /* A cell's label runs into its value at the kit's smallest readable size,
+       set in sentence case so it stays short: one line per cell instead of a
+       label line over a value line. A list of exactly two short cells keeps
+       them side by side instead, each label over its value. */
+    & .article-compare-list td { display: block; margin: .1875rem 0 0; }
+    & .article-compare-list:has(thead th:nth-of-type(2)):not(:has(thead th:nth-of-type(3))) {
+      & td { display: inline-block; margin-inline-end: 1rem; max-inline-size: 100%; }
+      & .article-compare-list-cell-label { display: block; margin: 0; }
+    }
+    & .article-compare-list-cell-label {
+      display: inline;
+      font-size: .875rem;
+      letter-spacing: 0;
+      margin-inline-end: .375rem;
+      text-transform: none;
+    }
+
+  }
+
+  /* ---- Marks: one zone, one head, one rule for names --------------------
+     Wherever a company or a generic place heads a row, a card, a section or a
+     money-path panel, its mark stands in a zone of the context's one fixed
+     height: 1.75rem in a phone's list row, 2.5rem in a desk's, 2.5rem over a
+     section heading on a phone (3.25rem at a desk) and 3.75rem in a money-path
+     panel, the height of the panels' own drawings. The
+     zone keeps its height when a firm has no usable mark, so the words after
+     it start at the same place in every row and every card.
+     Inside the zone a brand's mark takes its own share of that height from the
+     component's table (--mark-k): one visual area for all, so a long wordmark
+     stands lower than a compact one and no mark outweighs its neighbours. A
+     generic place's glyph takes three quarters of the zone, the weight of the
+     marks around it. Marks sit at the zone's start, centred on its height.
+     Every row prints its whole name in one face and size: first on its line
+     with the zone at the line's far edge on a phone, under the zone at a fixed
+     .375rem from 48rem. */
+  & .article-mark-zone {
+    --zone: 1.75rem;
+    align-items: center;
+    block-size: var(--zone);
+    display: flex;
+    flex: none;
+    justify-content: flex-start;
+  }
+  & .article-mark-zone-head { --zone: 3.25rem; margin-block-end: .5rem; }
+  & .article-mark-zone-panel { --zone: 3.75rem; margin-block-end: .5rem; }
+  & .article-brand {
+    block-size: calc(var(--zone) * var(--mark-k, .75));
+    display: block;
+    flex: none;
+    inline-size: auto;
+    max-inline-size: 100%;
+    object-fit: contain;
+    object-position: left center;
+  }
+  & .article-mark-zone .article-compare-list-icon {
+    block-size: calc(var(--zone) * .75);
+    inline-size: calc(var(--zone) * .75);
+  }
+  & .article-mark-zone .article-flow-head-drawing { block-size: 100%; margin: 0; }
+
+  & .article-compare-list-head {
+    align-items: center;
+    display: flex;
+    flex-wrap: nowrap;
+  }
+  & .article-compare-list-head .article-mark-zone { margin-inline-end: .625rem; }
+  /* A firm with no usable mark keeps the zone's height but not its gap, so its
+     name starts at the row's edge like every name under a mark at a desk. */
+  & .article-compare-list-head .article-mark-zone:not(:has(*)) { margin-inline-end: 0; }
+  & .article-compare-list-name {
+    font: 700 1.0625rem/1.2 "Barlow Condensed", sans-serif;
+    min-inline-size: 0;
+  }
+
+  @media (max-width: 47.99rem) {
+    /* The zone already holds air above and below the name, so the key follows
+       it closely; rows sit a little tighter than a desk's, and a heading's
+       mark stands lower than at a desk. */
+    & .article-compare-list .article-compare-list-key { margin-block-start: .125rem; }
+    /* On a phone the name leads at the row's edge and the zone closes the same
+       line, its mark against the row's far edge: every name starts at one x
+       and every mark ends at one x, whatever the mark's width. */
+    & .article-compare-list-head { flex-direction: row-reverse; justify-content: space-between; }
+    & .article-compare-list-head .article-mark-zone { justify-content: flex-end; margin-inline: .75rem 0; }
+    & .article-compare-list .article-compare-list-line { font-size: .875rem; line-height: 1.3; }
+    & .article-compare-list:has(tbody td) tbody { gap: .375rem; }
+    & .article-compare-list:has(tbody td) tr { padding: .4375rem .625rem .5rem; }
+    & .article-mark-zone-head { --zone: 2.5rem; margin-block-end: .375rem; }
+  }
+
+  @media (min-width: 48rem) {
+    & .article-mark-zone-row { --zone: 2.5rem; }
+    & .article-compare-list-head {
+      align-items: start;
+      display: grid;
+      justify-items: start;
+      row-gap: .375rem;
+    }
+    & .article-compare-list-head .article-mark-zone { margin-inline-end: 0; }
+    & .article-compare-list:has(.article-mark-zone) .article-compare-list-key { margin-block-start: .375rem; }
+    /* In a table the cells start level with the row's name, not with its mark:
+       the zone is the row's picture band, the words read across in one line. */
+    & .article-compare-list:has(.article-mark-zone) tbody td {
+      padding-block-start: calc(.625rem + 2.5rem + .375rem);
     }
   }
+
   /* The league's photograph is a wide hall: on a phone it keeps the width and
      a paragraph's height instead of pushing the page a screen further. */
   @media (max-width: 47.99rem) {

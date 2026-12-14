@@ -30,27 +30,33 @@ defmodule TcgCheapWeb.ArticleComponents do
   # guard below makes adding one fail loudly rather than silently render in the
   # visitor's language.
 
-  # The guides' brand marks in one table: the file, the file's own pixel size
-  # so the browser reserves the box before the image arrives, and the optical
-  # multiplier that brings every mark to the same visual height. Height here is
-  # optical, not the bounding box: a solid all-caps wordmark reads heavier than
-  # a lowercase one drawn to the same box, so it takes a smaller box to sit at
-  # the same weight beside its neighbours. A file missing from the table fails
-  # loudly rather than rendering an unsized mark.
+  # The guides' brand marks in one table: the file, its own pixel size (the
+  # `img` carries it so the browser reserves the box before the file arrives)
+  # and `k`, the mark's height as a share of the zone it stands in.
+  #
+  # Every mark stands in a zone of one fixed height per context (a list row, a
+  # section head, the money path's panel), so the words under or beside it start
+  # at the same place whatever the mark. Inside the zone the marks share one
+  # visual area, not one height: the logo-wall method. A mark's height falls
+  # with its aspect ratio (height ∝ ratio^-0.4) and with how much dark ink it
+  # lays down (∝ (mean ink / its ink)^0.3, ink measured from the file's own
+  # pixels), so the long `cardmarket` wordmark is short and the compact `olx`
+  # tall, and the solid black CGC slab draws smaller than the light PCA outline.
+  # The shares were then checked by eye side by side at 390, 1280 and 1536.
+  # A file missing from the table fails loudly rather than rendering unsized.
   @brands %{
-    "allegro" => %{name: "Allegro", w: 145, h: 50, optical: 0.99},
-    "allegro-lokalnie" => %{name: "Allegro Lokalnie", w: 1004, h: 134, optical: 0.95},
-    "cardmarket" => %{name: "Cardmarket", w: 2805, h: 395, optical: 0.95},
-    "vinted" => %{name: "Vinted", w: 83, h: 27, optical: 0.95},
-    "olx" => %{name: "OLX", w: 207, h: 119, optical: 0.95},
-    "facebook" => %{name: "Facebook", w: 2938, h: 427, optical: 0.95},
-    "cgc" => %{name: "CGC", w: 130, h: 28, optical: 0.95},
-    "psa" => %{name: "PSA", w: 405, h: 152, optical: 0.976},
-    "pca" => %{name: "PCA", w: 253, h: 81, optical: 1.75}
+    "allegro" => %{name: "Allegro", w: 145, h: 50, k: 0.86},
+    "allegro-lokalnie" => %{name: "Allegro Lokalnie", w: 1004, h: 134, k: 0.6},
+    "cardmarket" => %{name: "Cardmarket", w: 2805, h: 395, k: 0.54},
+    "vinted" => %{name: "Vinted", w: 83, h: 27, k: 0.75},
+    "olx" => %{name: "OLX", w: 207, h: 119, k: 0.82},
+    "facebook" => %{name: "Facebook", w: 2938, h: 427, k: 0.55},
+    "cgc" => %{name: "CGC", w: 300, h: 64, k: 0.56},
+    "psa" => %{name: "PSA", w: 405, h: 152, k: 0.72},
+    "pca" => %{name: "PCA", w: 253, h: 81, k: 0.82}
   }
 
   attr :src, :string, required: true, doc: "the mark's file under /images/brands"
-  attr :size, :atom, default: :row, values: [:row, :head, :panel]
 
   attr :decorative, :boolean,
     default: false,
@@ -62,28 +68,21 @@ defmodule TcgCheapWeb.ArticleComponents do
 
   @doc """
   A brand's own mark, drawn straight on whatever it lands on: no plate, no
-  border, no tint of ours. The size is one of the kit's three optical heights,
-  a list row, a section head or the money path's panel, and the mark's own
-  width and height ride on the `img` so the row does not jump while it loads.
-  Its `alt` is the brand's name unless the words beside it already say it.
+  border, no tint of ours. It takes its height from the zone around it
+  (`mark_zone/1`) times its own share from the table, never its file's corner,
+  and its width follows from its own proportions. Its `alt` is the words it
+  stands for unless the heading beside it already says them.
   """
   def brand_mark(assigns) do
     brand = assigns.src |> Path.basename() |> Path.rootname()
     spec = Map.fetch!(@brands, brand)
 
-    assigns =
-      assign(assigns,
-        brand: brand,
-        name: spec.name,
-        w: spec.w,
-        h: spec.h,
-        optical: spec.optical
-      )
+    assigns = assign(assigns, brand: brand, name: spec.name, w: spec.w, h: spec.h, k: spec.k)
 
     ~H"""
     <img
-      class={["article-brand", "article-brand-" <> Atom.to_string(@size), "article-brand-" <> @brand]}
-      style={"--brand-optical: #{@optical}"}
+      class={["article-brand", "article-brand-" <> @brand]}
+      style={"--mark-k: #{@k}"}
       src={@src}
       alt={if @decorative, do: "", else: @label || @name}
       width={@w}
@@ -94,15 +93,21 @@ defmodule TcgCheapWeb.ArticleComponents do
     """
   end
 
+  attr :kind, :atom, required: true, values: [:row, :head, :panel]
+  slot :inner_block
+
   @doc """
-  The brand a mark's file belongs to, or nil for a file that is not one: a list
-  row whose name repeats it does not print that name a second time.
+  The one place a mark stands: a box of the context's fixed height (a list row,
+  a section head, the money path's panel) with the mark or the generic place's
+  glyph left-aligned and centred in it. The box keeps its height when it is
+  empty, so the words after it start at the same place in every row.
   """
-  def brand_name(src) do
-    case Map.fetch(@brands, src |> Path.basename() |> Path.rootname()) do
-      {:ok, spec} -> spec.name
-      :error -> nil
-    end
+  def mark_zone(assigns) do
+    ~H"""
+    <span class={["article-mark-zone", "article-mark-zone-" <> Atom.to_string(@kind)]}>
+      {render_slot(@inner_block)}
+    </span>
+    """
   end
 
   attr :read, :map,
@@ -122,7 +127,9 @@ defmodule TcgCheapWeb.ArticleComponents do
       <h2>
         <%!-- The heading's own words already name the brand, so the mark is
         decoration here and keeps an empty `alt`. --%>
-        <.brand_mark :if={section.logo} src={section.logo.src} size={:head} decorative />
+        <.mark_zone :if={section.logo} kind={:head}>
+          <.brand_mark src={section.logo.src} decorative />
+        </.mark_zone>
         {inline(section.title)}
       </h2>
       <.article_block
@@ -782,89 +789,34 @@ defmodule TcgCheapWeb.ArticleComponents do
 
   attr :list, :map, required: true
 
-  # A wordmark already says the brand's name: printing that name again beside
-  # it would set the same word twice on one line. The name stays in the mark's
-  # `alt` and in the row data, so the .md twin still reads it.
-  defp repeats_name?(row) do
-    case row[:logo] do
-      src when is_binary(src) -> brand_name(src) == row.name
-      _ -> false
-    end
-  end
-
-  # A row may name the place after the firm the mark belongs to, as
-  # "PCA · Paryż": the mark already says "PCA", so the row prints "Paryż". The
-  # split only applies when the mark really is that firm's, or when the row has
-  # no mark and sets its name in the mark's place.
-  defp name_parts(row) do
-    case row[:name] do
-      name when is_binary(name) -> name_parts(row, name)
-      _ -> {nil, nil}
-    end
-  end
-
-  defp name_parts(row, name) do
-    with [mark, place] <- String.split(name, " · ", parts: 2),
-         true <- row[:name_as_mark] || (is_binary(row[:logo]) && brand_name(row.logo) == mark) do
-      {mark, place}
-    else
-      _ -> {nil, name}
-    end
-  end
-
-  # The word a markless firm sets in the mark's place: the firm alone, not the
-  # place beside it.
-  defp mark_word(row) do
-    case name_parts(row) do
-      {mark, _place} when is_binary(mark) -> mark
-      {nil, name} -> if row[:name_as_mark], do: name
-    end
-  end
-
-  # The words the row prints beside its mark: the place alone when the mark
-  # already names the firm, and nothing when the mark repeats the whole name.
-  defp place_name(row) do
-    case name_parts(row) do
-      {nil, name} -> if row[:name_as_mark] || repeats_name?(row), do: nil, else: name
-      {_mark, place} -> place
-    end
-  end
-
-  # A list whose marks only begin the row name puts them in one fixed-width
-  # slot, so every place starts at the same x down the column.
-  defp mark_slot?(row),
-    do: row[:name_as_mark] || match?({mark, _} when is_binary(mark), name_parts(row))
-
   @doc """
   The compact comparison list: one row per place, platform or firm, a mark at
   the row head, its name, the key fact in bold ink, one muted line and the
   row's optional 2 to 3 short cells (columns of at most six words each). A row
-  with a `url` links its name out. A row of a named company takes the brand's
-  own mark (`logo`) straight on the row's surface; a generic place keeps its
-  glyph. A named company with no mark to show sets its name in the mark's place
-  instead of borrowing a glyph that is not its own (`name_as_mark`). A mark
-  already spells the firm, so a row named "PCA · Paryż" prints only "Paryż" and
-  keeps the full name in the mark's `alt`; the marks then share one fixed-width
-  slot so the place starts at the same x in every row. A row with no mark at all
-  keeps its whole name. On a phone each row is a stack with the cells as a
-  labelled grid; from 48rem the same rows are a real table.
+  with a `url` links its name out.
+
+  Every row of a list that shows marks has the same head: a mark zone of one
+  fixed height, then the row's whole name in the list's name face. The zone
+  holds the company's own mark (`logo`) or, for a generic place, its glyph
+  (`icon`); a named company with no usable mark keeps the empty zone rather
+  than a glyph or a word set in a mark's place. So every name, mark or no
+  mark, starts at the same place, and a mark is never the only thing naming a
+  row. On a phone the name leads the row's first line and the zone closes it at
+  the far edge, so every name starts at one x and every mark ends at one x;
+  from 48rem the name sits under the zone, so neighbouring cards and table rows
+  start their words at one height. On a phone each row is a stack with the cells as a labelled
+  grid; from 48rem the same rows are a real table.
   """
   def compare_list(assigns) do
     rows = assigns.list.rows
 
     # One glyph repeated down every row tells the reader nothing: the mark
-    # column appears when the rows differ in kind or any row is a named
-    # company with its own logo.
+    # zone appears when the rows differ in kind or any row is a named company
+    # with its own logo.
     logos? = Enum.any?(rows, & &1[:logo])
     icons = rows |> Enum.map(& &1[:icon]) |> Enum.uniq()
-    names? = Enum.any?(rows, & &1[:name_as_mark])
 
-    assigns =
-      assign(assigns,
-        rows: rows,
-        show_mark?: logos? or names? or length(icons) > 1,
-        mark_slot?: Enum.any?(rows, &mark_slot?/1)
-      )
+    assigns = assign(assigns, rows: rows, show_mark?: logos? or length(icons) > 1)
 
     ~H"""
     <table :if={@list.rows != []} class="article-compare-list">
@@ -878,25 +830,13 @@ defmodule TcgCheapWeb.ArticleComponents do
         <tr :for={row <- @rows}>
           <th scope="row">
             <span class="article-compare-list-head">
-              <span
-                :if={@mark_slot? and (row[:logo] || row[:name_as_mark])}
-                class="article-compare-list-mark"
-              >
-                <.brand_mark :if={row[:logo]} src={row.logo} size={:row} label={row.name} />
-                <span :if={row[:name_as_mark]} class="article-compare-list-mark-name">
-                  {inline(mark_word(row))}
-                </span>
-              </span>
-              <.brand_mark
-                :if={!@mark_slot? and row[:logo]}
-                src={row.logo}
-                size={:row}
-                label={row.name}
-              />
-              <.place_icon :if={!row[:logo] and @show_mark? and row[:icon]} icon={row[:icon]} />
-              <span :if={place_name(row)} class="article-compare-list-name">
-                <a :if={row[:url]} href={row.url} rel="noopener">{inline(place_name(row))}</a>
-                <span :if={!row[:url]}>{inline(place_name(row))}</span>
+              <.mark_zone :if={@show_mark?} kind={:row}>
+                <.brand_mark :if={row[:logo]} src={row.logo} label={row.name} />
+                <.place_icon :if={!row[:logo] and row[:icon]} icon={row[:icon]} />
+              </.mark_zone>
+              <span class="article-compare-list-name">
+                <a :if={row[:url]} href={row.url} rel="noopener">{inline(row.name)}</a>
+                <span :if={!row[:url]}>{inline(row.name)}</span>
               </span>
             </span>
             <strong :if={row[:key]} class="article-compare-list-key">{inline(row.key)}</strong>
@@ -2374,22 +2314,22 @@ defmodule TcgCheapWeb.ArticleComponents do
   The money's path as coloured panels joined by arrows, one under the other on
   a phone: each panel's label, one line of what happens, and the colour its
   state means. A panel whose holder is a named company shows that company's own
-  mark as its figure, on the panel's surface. The closing note sits under the
-  panels.
+  mark as its figure, on the panel's surface. Drawing or mark, every figure
+  stands in one zone of the same fixed height, so the three labels start at
+  one height. The closing note sits under the panels.
   """
   def flow(assigns) do
     ~H"""
     <figure class="article-figure article-flow" aria-label={inline(@flow.title)}>
-      <ol class={[
-        "article-flow-steps",
-        Enum.any?(@flow.steps, & &1[:brand]) && "article-flow-steps-brand"
-      ]}>
+      <ol class="article-flow-steps">
         <li
           :for={step <- @flow.steps}
           class={["article-flow-step", "article-state-" <> state(step.state)]}
         >
-          <.flow_head :if={step[:drawing]} kind={step[:drawing]} />
-          <.brand_mark :if={step[:brand]} src={step.brand} size={:panel} />
+          <.mark_zone kind={:panel}>
+            <.flow_head :if={step[:drawing]} kind={step[:drawing]} />
+            <.brand_mark :if={step[:brand]} src={step.brand} />
+          </.mark_zone>
           <span class="article-flow-head">
             <.state_icon :if={!step[:drawing]} state={step.state} />
             <span class="article-flow-label">{inline(step.label)}</span>
