@@ -301,6 +301,36 @@ defmodule TcgCheapWeb.ArticleMarkdown do
     |> Enum.join("\n\n")
   end
 
+  # The opening mosaic of real cards: its pictures carry no words of their
+  # own, so the twin keeps the one line under them, which names what they are
+  # and how many the read held.
+  defp block({:card_mosaic, mosaic}) do
+    case mosaic.cards do
+      [] -> nil
+      _cards -> inline(mosaic.caption)
+    end
+  end
+
+  # The real slabs as one line each — the card, its grade, the shop and, for an
+  # offer in stock today, the price — then the line about a gallery with nothing
+  # for sale: the same words the captions under the pictures carry.
+  defp block({:slab_gallery, gallery}) do
+    case gallery.items do
+      [] ->
+        nil
+
+      items ->
+        [
+          PageMarkdown.list(Enum.map(items, &inline(&1.caption))),
+          gallery[:note] && inline(gallery.note)
+        ]
+        |> Enum.reject(&(&1 in [nil, ""]))
+        |> Enum.join("
+
+")
+    end
+  end
+
   # The money's path as the same panels: label, state and its line, then the
   # note under them.
   defp block({:flow, flow}) do
