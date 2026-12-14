@@ -69,8 +69,8 @@ defmodule TcgCheapWeb.Article.Rows do
   the market prices in stock and whose picture the catalogue holds, with that
   picture as its product page shows it, the shop's price on the row's own basis
   and the product's own page. When no booster of the edition is both, the
-  cheapest with a picture stands in, marked out of stock; without a picture
-  the cheapest booster keeps its name and price alone (`image: nil`). Shared
+  cheapest in-stock one without a picture keeps its name and price alone
+  (`image: nil`); an edition no shop has in stock is left out (`nil`). Shared
   for the cache's lifetime, like every read here.
   """
   @spec edition_pair(TcgCheapWeb.Region.t()) :: %{en: map() | nil, ja: map() | nil}
@@ -92,6 +92,9 @@ defmodule TcgCheapWeb.Article.Rows do
         ],
         load: [:stored_photo_small_url, :photo_placeholder]
       )
+      # The comparison is of one set's own booster pack on each side, not of
+      # the smaller, sleeved or fun packs the catalogue also types as boosters.
+      |> Enum.filter(&BoosterGuide.regular_booster?/1)
 
     offers =
       now
@@ -110,23 +113,19 @@ defmodule TcgCheapWeb.Article.Rows do
     }
   end
 
-  # In stock with a picture first, then a picture out of stock, then a name
-  # alone: the page never drops an edition for want of a photo.
+  # In stock with a picture first, then in stock without one: the page leaves
+  # out an edition whose boosters no shop has in stock, and a name alone is
+  # better than a tile of something nobody sells.
   defp edition_booster(products, offers, region, edition) do
     rows =
       products
       |> Enum.filter(&(&1.edition == edition))
       |> Enum.map(&edition_row(&1, Map.get(offers, &1.id), region))
+      |> Enum.filter(& &1.stocked)
 
-    [
-      &(&1.stocked and &1.image),
-      & &1.image
-    ]
-    |> Enum.find_value(fn prefer -> rows |> Enum.filter(prefer) |> cheapest_row() end)
-    |> case do
-      nil -> cheapest_row(rows)
-      row -> row
-    end
+    pictured = rows |> Enum.filter(& &1.image) |> cheapest_row()
+
+    pictured || cheapest_row(rows)
   end
 
   defp cheapest_row([]), do: nil

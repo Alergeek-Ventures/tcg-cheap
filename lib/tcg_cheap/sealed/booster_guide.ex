@@ -88,6 +88,15 @@ defmodule TcgCheap.Sealed.BoosterGuide do
         }
 
   @doc """
+  Whether a product is a set's own booster: the pack named after its set, not
+  the sleeved, fun, promo or jumbo packs the catalogue also types as a
+  `booster`.
+  """
+  @spec regular_booster?(map()) :: boolean()
+  def regular_booster?(product),
+    do: product.set_name != nil and product.name == product.set_name <> " Booster"
+
+  @doc """
   The booster price page: each English single booster a shop of the market has in
   stock (`boosters`, summaries, newest expansion first, at most #{@booster_sets}),
   the cheapest of them (`cheapest`, nil when none; it carries the same
@@ -121,8 +130,7 @@ defmodule TcgCheap.Sealed.BoosterGuide do
         load: [:stored_photo_small_url, :stored_photo_card_url, :photo_placeholder]
       ]
       |> Sealed.list_products!()
-      # The set's own pack, not its sleeved or smaller ones.
-      |> Enum.filter(&(&1.set_name && &1.name == &1.set_name <> " Booster"))
+      |> Enum.filter(&regular_booster?/1)
       |> Summary.list(now, market)
       # `available` is as of the last refresh: keep the ones in stock now.
       |> Enum.filter(&(&1.verdict.cheapest && not &1.preorder?))
