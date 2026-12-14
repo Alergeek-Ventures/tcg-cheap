@@ -226,6 +226,16 @@ defmodule TcgCheapWeb.ArticleComponents do
     ~H|<.card_tiles rows={@rows} />|
   end
 
+  def article_block(%{block: {:card_mosaic, mosaic}} = assigns) do
+    assigns = assign(assigns, mosaic: mosaic)
+    ~H|<.card_mosaic mosaic={@mosaic} />|
+  end
+
+  def article_block(%{block: {:slab_gallery, gallery}} = assigns) do
+    assigns = assign(assigns, gallery: gallery)
+    ~H|<.slab_gallery gallery={@gallery} />|
+  end
+
   def article_block(%{block: {:bars, rows}} = assigns) do
     assigns = assign(assigns, rows: rows)
     ~H|<.bars rows={@rows} />|
@@ -488,6 +498,81 @@ defmodule TcgCheapWeb.ArticleComponents do
         </a>
       </li>
     </ul>
+    """
+  end
+
+  attr :mosaic, :map, required: true
+
+  @doc """
+  The page's opening picture where no photograph is free to use: the cards
+  themselves, two fanned rows of six across the column and two rows of four on
+  a phone, each drawn no wider than the catalogue's own image. No price stands
+  on them — the tile row keeps the prices — and the one line under them says
+  what they are and how many the read held. The rules live with the component
+  because the row is this page's own; the guide's shared sheet keeps the rest.
+  """
+  def card_mosaic(assigns) do
+    ~H"""
+    <figure :if={@mosaic.cards != []} class="article-card-mosaic">
+      <style phx-no-curly-interpolation>
+        .article-card-mosaic { margin: 1.5rem 0; max-inline-size: 64rem; }
+        .article-card-mosaic-cards { display: grid; gap: .5rem .25rem; grid-template-columns: repeat(6, minmax(0, 1fr)); padding-inline-start: 1.75rem; }
+        .article-card-mosaic-cards img { aspect-ratio: 5 / 7; border-radius: .2rem; box-shadow: 0 .15rem .4rem rgba(0, 0, 0, .35); display: block; inline-size: 100%; margin-inline-start: -1.75rem; object-fit: cover; }
+        .article-card-mosaic figcaption { color: var(--muted-ink); font-size: .9375rem; line-height: 1.45; margin-block-start: .6rem; }
+        @media (max-width: 47.99rem) {
+          .article-card-mosaic-cards { gap: .4rem .2rem; grid-template-columns: repeat(4, minmax(0, 1fr)); padding-inline-start: 1.25rem; }
+          .article-card-mosaic-cards img { margin-inline-start: -1.25rem; }
+          .article-card-mosaic-cards img:nth-child(n + 9) { display: none; }
+        }
+      </style>
+      <div class="article-card-mosaic-cards">
+        <img
+          :for={card <- @mosaic.cards}
+          src={card.src}
+          alt={card[:alt]}
+          width="245"
+          height="342"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </div>
+      <figcaption>{inline(@mosaic.caption)}</figcaption>
+    </figure>
+    """
+  end
+
+  attr :gallery, :map, required: true
+
+  @doc """
+  Real slabs side by side, one figure each so every caption stands under its
+  own photograph: four columns at a desk, two on a phone, and no column wider
+  than the shop's picture, so nothing is enlarged. Each caption names the card,
+  its grade and the shop, with the price only of an offer in stock today; with
+  none in stock the pictures stay and one line under them says so.
+  """
+  def slab_gallery(assigns) do
+    ~H"""
+    <div :if={@gallery.items != []} class="article-slab-gallery">
+      <style phx-no-curly-interpolation>
+        .article-slab-gallery { margin: 1.5rem 0; max-inline-size: 64rem; }
+        .article-slab-gallery-grid { display: grid; gap: 1rem .75rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .article-slab-gallery figure { margin: 0; }
+        .article-slab-gallery img { block-size: auto; border: 1px solid var(--rule); display: block; inline-size: 100%; }
+        .article-slab-gallery figcaption { color: var(--muted-ink); font-size: .875rem; line-height: 1.4; margin-block-start: .4rem; }
+        .article-slab-gallery-note { color: var(--muted-ink); font-size: .9375rem; line-height: 1.45; margin-block-start: .75rem; }
+        @media (min-width: 48rem) {
+          .article-slab-gallery-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        }
+      </style>
+      <div class="article-slab-gallery-grid">
+        <figure :for={item <- @gallery.items}>
+          <img src={item.src} alt={item.alt} loading="lazy" decoding="async" />
+          <figcaption>{inline(item.caption)}</figcaption>
+        </figure>
+      </div>
+      <p :if={@gallery[:note]} class="article-slab-gallery-note">{inline(@gallery[:note])}</p>
+    </div>
     """
   end
 
