@@ -389,8 +389,8 @@ defmodule TcgCheapWeb.Articles.Poland.SecondHand do
   # What the rows cannot hold: the two links and the shop's own rights.
   defp channels_note(data) do
     "**Vinted** przyjmuje zwrot, gdy przedmiot znacznie różni się od opisu; wysyłkę " <>
-      "zwrotną płacisz ty, chyba że umówicie się inaczej. **Na grupie** płać dopiero " <>
-      "po obejrzeniu karty i sprawdzeniu sprzedawcy. **Sklep** odpowiada przez 2 lata za " <>
+      "zwrotną płacisz ty. **Na grupie** płać dopiero po obejrzeniu karty i sprawdzeniu " <>
+      "sprzedawcy. **Sklep** odpowiada przez 2 lata za " <>
       "niezgodność towaru z umową. Na **Cardmarkecie** 14 dni na odstąpienie od otrzymania " <>
       "masz tylko wtedy, gdy sprzedaje firma, a ty albo sprzedawca jesteście z UE. Ceny " <>
       "porównasz w " <>
