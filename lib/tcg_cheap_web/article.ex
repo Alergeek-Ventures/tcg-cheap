@@ -33,7 +33,8 @@ defmodule TcgCheapWeb.Article do
   One piece of an article:
 
     * `:lead` - the answer, shown larger at the top;
-    * `:h2` - a section heading;
+    * `:h2` - a section heading; it may carry the brand mark of the company the
+      section is about, as `{:h2, title, logo}`;
     * `:p` - a paragraph;
     * `:list` - bullet points;
     * `:table` - a header row and the rows under it; `:figures` marks a
@@ -71,7 +72,9 @@ defmodule TcgCheapWeb.Article do
       (`basket()`);
     * `:steps` - numbered steps in a row, stacking on a phone (`step()`);
     * `:photos` - photographs the licence lets the page show, with their
-      caption and credit (`photos()`).
+      caption and credit (`photos()`);
+    * `:toc` - the page's own contents: every section heading as an anchor
+      link, so a long guide shows what it holds before its first section.
 
   Every block is plain data the article's `data/2` built under the region's
   language: no function receives the page, reads the database or knows the
@@ -82,6 +85,7 @@ defmodule TcgCheapWeb.Article do
           {:lead, String.t()}
           | {:intro, intro()}
           | {:h2, String.t()}
+          | {:h2, String.t(), %{src: String.t(), name: String.t()}}
           | {:p, String.t()}
           | {:list, [String.t()]}
           | {:table, [String.t()], [[String.t()]]}
@@ -113,6 +117,7 @@ defmodule TcgCheapWeb.Article do
           | {:cases, cases()}
           | {:spread, spread()}
           | {:tally, tally()}
+          | {:toc, String.t() | nil}
 
   @typedoc """
   One figure of `:chips`, the Polish guides' answer row: a small label above
@@ -425,11 +430,26 @@ defmodule TcgCheapWeb.Article do
   `alt` text for a screen reader. `caption` holds one short line per thing the
   picture shows, and `credit` names the source the licence asks for. One
   photograph fills the column; two stand side by side and share the caption.
+  An item whose file exists at several widths carries them as `srcset` with the
+  `sizes` the layout asks for, and its own `width` and `height` so the column
+  reserves the place before the file arrives; `loading` and `fetchpriority`
+  follow where the picture sits on the page.
   """
   @type photos :: %{
           optional(:credit) => String.t(),
           optional(:hero) => boolean(),
-          items: [%{src: String.t(), alt: String.t()}],
+          items: [
+            %{
+              required(:src) => String.t(),
+              required(:alt) => String.t(),
+              optional(:srcset) => String.t(),
+              optional(:sizes) => String.t(),
+              optional(:width) => pos_integer(),
+              optional(:height) => pos_integer(),
+              optional(:loading) => String.t(),
+              optional(:fetchpriority) => String.t()
+            }
+          ],
           caption: [String.t()]
         }
 
@@ -525,7 +545,7 @@ defmodule TcgCheapWeb.Article do
           updated_on: Date.t() | nil,
           data: map(),
           intro: [block()],
-          sections: [{String.t(), [block()]}]
+          sections: [TcgCheapWeb.ArticleText.section()]
         }
 
   @doc "The subject, the same atom across regions (`:booster_prices`, `:where_to_buy`, …)."

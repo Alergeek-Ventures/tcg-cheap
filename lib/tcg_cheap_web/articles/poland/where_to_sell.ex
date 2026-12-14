@@ -145,15 +145,19 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
     [
       {:intro, %{lead: lead(), chips: [], opening: opening(data)}}
     ] ++
-      choice_section(data.paths) ++
-      value_section(data) ++
+      [{:toc, "Spis treści"}] ++
+      places_section() ++
+      choice_section(data) ++
       vinted_section() ++
       paying_section() ++
       packing_section() ++
       bundle_section() ++
       dispute_section() ++
+      cardmarket_section(data) ++
+      olx_section() ++
+      allegro_section() ++
+      buy_list_section(data) ++
       tax_section() ++
-      places_section(data) ++
       [
         {:note, facts_note(data.facts_checked_on)},
         {:h2, "Źródła"},
@@ -162,8 +166,9 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
   end
 
   defp lead do
-    "Vinted nie zabiera sprzedającemu nic, Cardmarket bierze 5% od karty, a skup płaci " <>
-      "50–80% wartości. Kupujący na Vinted dopłaca 5% + 2,90 zł."
+    "Z karty zostaje ci tyle, ile nie zabierze miejsce sprzedaży: jego opłata, czas " <>
+      "i ryzyko sporu. Vinted nie zabiera sprzedającemu nic, Cardmarket bierze 5% od " <>
+      "karty, a skup płaci 50–80% wartości. Kupujący na Vinted dopłaca 5% + 2,90 zł."
   end
 
   # The opening figure: the catalogue's dearest cards as the tiles the page
@@ -187,13 +192,6 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
 
   defp dearest_caption(count) do
     Format.number(count) <> " najdroższych kart; ceny to trend Cardmarket bez dostawy."
-  end
-
-  defp value_section(data) do
-    [
-      {:h2, "Najpierw sprawdź, ile karta jest warta"},
-      {:p, median_sentence(data)}
-    ] ++ [{:p, thresholds()}, {:p, value_link(data.paths.card_value)}]
   end
 
   defp median_sentence(%{median: nil}),
@@ -221,15 +219,12 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
 
   defp vinted_section do
     [
-      {:h2, "Vinted: od ogłoszenia do pieniędzy na koncie"},
+      {:h2, "Vinted: od ogłoszenia do pieniędzy na koncie",
+       %{src: "/images/brands/vinted.svg", name: "Vinted"}},
       {:p,
        "Wystawiasz kartę w kategorii Hobby i kolekcjonerstwo\u00A0→\u00A0Karty " <>
-         "kolekcjonerskie. Podkategorie: pojedyncze karty, zestawy, boostery i booster " <>
-         "boxy, talie, niepocięte arkusze."},
-      {:timeline, order_timeline()},
-      {:p,
-       "Portfel to konto, na którym Vinted trzyma twoje pieniądze do wypłaty; możesz " <>
-         "nimi zapłacić za kolejne zakupy."}
+         "kolekcjonerskie: pojedyncze karty, zestawy, boostery, talie, arkusze."},
+      {:timeline, order_timeline()}
     ]
   end
 
@@ -315,11 +310,10 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
   defp packing_section do
     [
       {:h2, "Jak zapakować jedną kartę"},
-      {:p, "Kopert bez wyściółki Vinted odradza."},
       {:diagram, card_post_drawing()},
       {:p,
-       "Zrób zdjęcia karty i zapakowanej paczki, w środku i na zewnątrz: przy sporze " <>
-         "o transport rozstrzygają najszybciej."}
+       "Kopert bez wyściółki Vinted odradza. Zrób zdjęcia karty i zapakowanej paczki, " <>
+         "w środku i na zewnątrz — przy sporze o transport rozstrzygają najszybciej."}
     ]
   end
 
@@ -373,11 +367,9 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
       {:p,
        "Kupujący ma 2 dni kalendarzowe na zgłoszenie, że karta znacznie różni się od " <>
          "opisu. Różnice bez wpływu na wygląd ani użytkowanie nie wystarczą: biały róg " <>
-         "ze zdjęcia kupujący widział."},
+         "ze zdjęcia kupujący widział. Bezpieczniej sfotografować kartę bez koszulki: " <>
+         "przód, tył, cztery rogi i przetarcia."},
       {:cases, dispute_cases()},
-      {:p,
-       "Bezpieczniej sfotografować kartę bez koszulki: przód, tył, cztery rogi " <>
-         "i przetarcia."},
       {:list, donts()}
     ]
   end
@@ -507,18 +499,12 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
     }
   end
 
-  defp places_section(data) do
+  # A: the options side by side, before the reader is told how to use any one of
+  # them. The platform sections below keep this order.
+  defp places_section do
     [
       {:h2, "Cztery miejsca obok siebie"},
-      {:compare_list, places_compare()},
-      {:p,
-       "OLX: Pakiet Ochronny to płatna ochrona kupującego — 120 godzin na dowody, " <>
-         "zgłoszenie do 30 dni, zwrot na twój koszt."},
-      {:p,
-       "Kto płaci Trustee, tabela nie mówi — nie wliczamy jej do kosztów; droga pieniędzy: " <>
-         link_or_text("Cardmarket i zwroty", data.paths.guarantee) <>
-         ". Skup: dwa sklepy podają stawki, to nie pełna lista."},
-      {:shops, data.shops}
+      {:compare_list, places_compare()}
     ]
   end
 
@@ -532,13 +518,23 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
         %{
           icon: :marketplace,
           name: "Vinted",
+          logo: "/images/brands/vinted.svg",
           key: "cała cena zostaje u ciebie",
           line: "Kupujący płaci Opłatę i etykietę.",
           cells: ["0 zł", "portfel +2 dni", "2 dni na zgłoszenie"]
         },
         %{
+          icon: :abroad,
+          name: "Cardmarket",
+          logo: "/images/brands/cardmarket.png",
+          key: "pieniądze trzyma Trustee",
+          line: "Trustee 0,5–1% przy przesyłce śledzonej; wypłata po potwierdzeniu odbioru.",
+          cells: ["5%, maks. 100 €", "po potwierdzeniu", "Trustee"]
+        },
+        %{
           icon: :local,
           name: "OLX",
+          logo: "/images/brands/olx.svg",
           key: "procent tylko, gdy sprzedasz",
           line: "„Zapłać, jeśli sprzedasz” w Kolekcjach.",
           cells: ["0 zł lub 8% ceny", "terminu nie znamy", "Pakiet Ochronny"]
@@ -549,23 +545,63 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
           key: "płacisz od sprzedaży, nie od ogłoszenia",
           line: "7,9% przy Kup teraz lub licytacji; wystawienie bezpłatne.",
           cells: ["7,9%", "terminu nie znamy", "Ochrona Kupujących"]
-        },
-        %{
-          icon: :abroad,
-          name: "Cardmarket",
-          key: "pieniądze trzyma Trustee",
-          line: "Trustee 0,5–1% przy przesyłce śledzonej; wypłata po potwierdzeniu odbioru.",
-          cells: ["5%, maks. 100 €", "po potwierdzeniu", "Trustee"]
         }
       ]
     }
   end
 
+  # C, one section per platform in A's order. Cardmarket's dossier is the fee,
+  # Trustee and the payout rule; the rest of its money path is the other guide.
+  defp cardmarket_section(data) do
+    [
+      {:h2, "Cardmarket: sprzedaż z Trustee",
+       %{src: "/images/brands/cardmarket.png", name: "Cardmarket"}},
+      {:p,
+       "Prowizja to 5% ceny karty, maksymalnie 100 €; Trustee przy przesyłce śledzonej " <>
+         "kosztuje 0,5–1%, a pieniądze wypłaca po potwierdzeniu odbioru. Kto płaci Trustee, " <>
+         "tabela nie mówi — nie wliczamy jej do kosztów; droga pieniędzy: " <>
+         link_or_text("Cardmarket i zwroty", data.paths.guarantee) <> "."}
+    ]
+  end
+
+  defp olx_section do
+    [
+      {:h2, "OLX: ogłoszenie i Pakiet Ochronny", %{src: "/images/brands/olx.svg", name: "OLX"}},
+      {:p,
+       "Wystawiasz w Kolekcjach. „Zapłać, jeśli sprzedasz” to 8% ceny i płacisz je " <>
+         "dopiero po sprzedaży; bez niego ogłoszenie jest bezpłatne. Pakiet Ochronny to " <>
+         "płatna ochrona kupującego — 120 godzin na dowody, zgłoszenie do 30 dni, zwrot na " <>
+         "twój koszt. Terminu wypłaty nie znamy."}
+    ]
+  end
+
+  defp allegro_section do
+    [
+      {:h2, "Allegro Lokalnie: Kup teraz albo licytacja"},
+      {:p,
+       "Wystawienie jest bezpłatne; sprzedaż kosztuje 7,9% — przy Kup teraz i przy " <>
+         "licytacji. Kupującego chroni Ochrona Kupujących, a terminu wypłaty nie znamy."}
+    ]
+  end
+
+  defp buy_list_section(data) do
+    [
+      {:h2, "Skup: cała kolekcja naraz"},
+      {:p,
+       "Skup płaci 60–80% najniższej oferty i jest szybszy niż sto ogłoszeń; dwa sklepy " <>
+         "podają stawki, to nie pełna lista."},
+      {:shops, data.shops}
+    ]
+  end
+
   # The page's answer stands under the opening, one row per situation the reader
   # may be in: what they have, where it sells, and the one thing that decides it.
-  defp choice_section(paths) do
+  defp choice_section(data) do
+    paths = data.paths
+
     [
-      {:h2, "Co wybrać"},
+      {:h2, "Co wybrać: co masz, gdzie to sprzedać"},
+      {:p, median_sentence(data) <> " " <> thresholds()},
       {:compare_list,
        %{
          rows: [
@@ -590,23 +626,24 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
                  link_or_text("jak działa ochrona", paths.guarantee) <> "."
            },
            %{
+             icon: :shop,
+             name: "Cała kolekcja",
+             key: "wycena w skupie",
+             line: "Szybciej niż sto ogłoszeń; 60–80% najniższej oferty."
+           },
+           %{
              icon: :firm,
              name: "Karta po ocenie",
              key: "grading: nowa cena",
              line:
                "Zmienia cenę i sposób sprzedaży; " <>
                  link_or_text("grading kart Pokémon", paths.grading) <> "."
-           },
-           %{
-             icon: :shop,
-             name: "Cała kolekcja",
-             key: "wycena w skupie",
-             line: "Szybciej niż sto ogłoszeń; 60–80% najniższej oferty."
            }
          ]
        }},
       {:p,
-       "Kupujesz używane karty? Na co patrzeć: " <>
+       value_link(paths.card_value) <>
+         " Kupujesz używane karty? Na co patrzeć: " <>
          link_or_text("używane karty Pokémon", paths.second_hand) <> "."}
     ]
   end

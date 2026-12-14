@@ -8,7 +8,8 @@ defmodule TcgCheap.Cards.Graded do
   A slab and a raw card are not one market: the guide separates them, and
   never presents a graded ask as the card's value. A market whose shops sell
   no graded cards comes back with an empty list, not with raw prices called
-  graded.
+  graded. `examples/2` answers the other question a page can ask: what a slab
+  looks like, from the photographs shops last published, with no price.
   """
 
   import Ecto.Query
@@ -45,6 +46,8 @@ defmodule TcgCheap.Cards.Graded do
           condition: atom() | nil,
           raw: offer() | nil,
           image: String.t() | nil,
+          photo: String.t() | nil,
+          seen_on: Date.t(),
           expansion_name: String.t() | nil,
           path: String.t() | nil
         }
@@ -97,6 +100,69 @@ defmodule TcgCheap.Cards.Graded do
     result = Cache.fetch({:graded_cards, market.code}, fn -> read(market) end)
 
     Map.put(result, :slabs, Enum.take(result.slabs, limit))
+  end
+
+  @doc """
+  The market's graded offers that carry a shop photograph, for a page that
+  needs a picture of a real slab rather than a price: in stock first, then the
+  most recently seen, at most one offer per grade while the list has room, so
+  the pictures show different grades. Each carries the card's name, the grade
+  as the shop wrote it, the photograph and the day it was last seen; a price is
+  not part of it, because these are examples, not offers for sale today.
+  """
+  @spec examples(Market.t(), keyword()) :: [map()]
+  def examples(%Market{} = market, opts \\ []) do
+    limit = opts |> Keyword.get(:limit, 4) |> max(1) |> min(8)
+
+    market
+    |> example_rows()
+    |> one_per_grade(limit)
+  end
+
+  defp example_rows(market) do
+    from(o in subquery(Guide.compared_query(market, :all_cards)),
+      join: c in Card,
+      on: c.id == o.card_id,
+      join: s in Set,
+      on: s.id == c.tcgdex_set_id,
+      where: not is_nil(o.grading) and not is_nil(o.image_url) and s.language == "en",
+      order_by: [desc: o.in_stock, desc: o.last_seen_at, asc: o.price],
+      limit: ^@max_limit,
+      select: %{
+        name: c.name,
+        grading: o.grading,
+        shop: o.shop,
+        image: o.image_url,
+        seen_on: o.last_seen_at,
+        in_stock: o.in_stock
+      }
+    )
+    |> Repo.all()
+    |> Enum.map(fn row ->
+      row
+      |> Map.put(:shop_name, Shops.name(row.shop))
+      |> Map.put(:seen_on, DateTime.to_date(row.seen_on))
+    end)
+  end
+
+  # One offer per grade first, so the list shows the scale rather than four
+  # tens; the remaining places take the next most recent offers.
+  defp one_per_grade(rows, limit) do
+    {picked, _grades} =
+      Enum.reduce(rows, {[], MapSet.new()}, fn row, {picked, grades} ->
+        if length(picked) < limit and not MapSet.member?(grades, row.grading) do
+          {[row | picked], MapSet.put(grades, row.grading)}
+        else
+          {picked, grades}
+        end
+      end)
+
+    picked = Enum.reverse(picked)
+
+    picked ++
+      (rows
+       |> Enum.reject(&(&1 in picked))
+       |> Enum.take(limit - length(picked)))
   end
 
   defp read(market) do
@@ -179,7 +245,9 @@ defmodule TcgCheap.Cards.Graded do
           condition: o.condition,
           home: o.home,
           trend: p.trend,
-          trend_holo: p.trend_holo
+          trend_holo: p.trend_holo,
+          photo: o.image_url,
+          seen_on: o.last_seen_at
         }
       )
       |> Repo.all()
@@ -237,7 +305,11 @@ defmodule TcgCheap.Cards.Graded do
         variant: variant,
         condition: offer.condition,
         raw: Map.get(raws, {offer.card.id, variant, language}),
-        image: image,
+        # The shop's own photograph of the slab comes first: it is the card in
+        # its case, not a catalogue picture of the raw printing.
+        photo: offer.photo,
+        seen_on: DateTime.to_date(offer.seen_on),
+        image: offer.photo || image,
         expansion_name: expansion_name,
         path: card_path(offer.card, expansion_name, expansion_id, collisions)
       }

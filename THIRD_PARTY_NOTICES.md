@@ -88,3 +88,27 @@ Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0
 Pokémon and Pokémon character names are trademarks of Nintendo, Creatures and
 GAME FREAK; card pictures are © The Pokémon Company, Nintendo, Creatures and
 GAME FREAK. The models and embeddings above grant no rights in them.
+
+## Brand marks
+
+`priv/static/images/brands/` holds the marks of the shops, marketplaces and
+grading companies the buying and selling guides name in their text. Each file
+was downloaded unmodified and is shown only beside the company's own name,
+which stays in the page as text; the guides name no company as an endorsement.
+The marks remain the trademarks of their owners.
+
+| File | Company | Source | Licence or terms |
+| --- | --- | --- | --- |
+| `vinted.svg` | Vinted | https://www.vinted.com/ (header asset, `marketplace-web-assets.vinted.com`) | No licence published; trademark of Vinted |
+| `olx.svg` | OLX | https://commons.wikimedia.org/wiki/File:OLX_logo.svg | Public domain (PD-textlogo), trademarked |
+| `allegro.svg` | Allegro | https://commons.wikimedia.org/wiki/File:Allegro.pl_sklep.svg | Public domain (pd-text), trademarked |
+| `allegro-lokalnie.png` | Allegro Lokalnie | https://allegrolokalnie.pl/ (site logo asset) | No licence published; trademark of Allegro |
+| `cardmarket.png` | Cardmarket | https://news.cardmarket.com/ (site logo asset) | All rights reserved, Sammelkartenmarkt GmbH & Co. KG |
+| `cgc.svg` | CGC | https://www.cgccards.com/ (site logo set) | All rights reserved, Certified Guaranty Company, LLC |
+| `pca.png` | PCA | https://pcagrade.com/ (navbar logo) | All rights reserved, PCA |
+| `aog.jpg` | AOG | https://ao-grading.com/ (brand asset) | All rights reserved, Absolute Objective GmbH & Co. KG |
+| `facebook.png` | Facebook | https://www.meta.com/brand/resources/facebook/logo/ | Meta brand guidelines |
+
+PSA has no mark in this repository: psacard.com refuses automated requests and
+Wikimedia Commons holds no file for it, so the grading guide names PSA in text
+only.

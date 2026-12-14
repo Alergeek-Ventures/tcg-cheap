@@ -37,19 +37,34 @@ defmodule TcgCheapWeb.ArticleComponents do
   def article_body(assigns) do
     ~H"""
     <div :if={@read.intro != []} class="expensive-section expensive-column expensive-prose">
-      <.article_block :for={block <- @read.intro} block={block} />
+      <.article_block :for={block <- @read.intro} block={block} sections={@read.sections} />
     </div>
     <section
-      :for={{title, blocks} <- @read.sections}
+      :for={section <- @read.sections}
+      id={section.id}
       class="expensive-section expensive-column expensive-prose"
     >
-      <h2>{inline(title)}</h2>
-      <.article_block :for={block <- blocks} block={block} />
+      <h2>
+        <img
+          :if={section.logo}
+          class="article-section-logo"
+          src={section.logo.src}
+          alt={section.logo.name}
+          height="24"
+          loading="lazy"
+        />{inline(section.title)}
+      </h2>
+      <.article_block
+        :for={block <- section.blocks}
+        block={block}
+        sections={@read.sections}
+      />
     </section>
     """
   end
 
   attr :block, :any, required: true
+  attr :sections, :list, default: [], doc: "the read's sections, for the contents block"
 
   def article_block(%{block: {:lead, text}} = assigns) do
     assigns = assign(assigns, text: text)
@@ -57,6 +72,14 @@ defmodule TcgCheapWeb.ArticleComponents do
     ~H"""
     <p class="expensive-lead">{inline(@text)}</p>
     """
+  end
+
+  # The contents block is the only one that needs the rest of the page: it is
+  # the list of every section's heading and anchor.
+  def article_block(%{block: {:toc, label}} = assigns) do
+    assigns = assign(assigns, label: label)
+
+    ~H|<.article_toc label={@label} sections={@sections} />|
   end
 
   def article_block(%{block: {:p, text}} = assigns) do
@@ -604,17 +627,23 @@ defmodule TcgCheapWeb.ArticleComponents do
   attr :list, :map, required: true
 
   @doc """
-  The compact comparison list: one row per place, platform or firm, its filled
-  icon at the row head, its name, the key fact in bold ink, one muted line and
-  the row's optional 2 to 3 short cells (columns of at most six words each).
-  A row with a `url` links its name out. On a phone each row is a stack with
-  the cells as a labelled grid; from 48rem the same rows are a real table.
+  The compact comparison list: one row per place, platform or firm, a mark at
+  the row head, its name, the key fact in bold ink, one muted line and the
+  row's optional 2 to 3 short cells (columns of at most six words each). A row
+  with a `url` links its name out. A row of a named company takes the brand's
+  own mark (`logo`) on a light plate; a generic place keeps its glyph. On a
+  phone each row is a stack with the cells as a labelled grid; from 48rem the
+  same rows are a real table.
   """
   def compare_list(assigns) do
-    # One glyph repeated down every row tells the reader nothing: the column
-    # appears only when the rows differ in kind.
-    icons = assigns.list.rows |> Enum.map(& &1[:icon]) |> Enum.uniq()
-    assigns = assign(assigns, show_icon?: length(icons) > 1)
+    rows = assigns.list.rows
+
+    # One glyph repeated down every row tells the reader nothing: the mark
+    # column appears when the rows differ in kind or any row is a named
+    # company with its own logo.
+    logos? = Enum.any?(rows, & &1[:logo])
+    icons = rows |> Enum.map(& &1[:icon]) |> Enum.uniq()
+    assigns = assign(assigns, rows: rows, show_mark?: logos? or length(icons) > 1)
 
     ~H"""
     <table :if={@list.rows != []} class="article-compare-list">
@@ -625,10 +654,21 @@ defmodule TcgCheapWeb.ArticleComponents do
         </tr>
       </thead>
       <tbody>
-        <tr :for={row <- @list.rows}>
+        <tr :for={row <- @rows}>
           <th scope="row">
             <span class="article-compare-list-head">
-              <.place_icon :if={@show_icon?} icon={row[:icon]} />
+              <img
+                :if={row[:logo]}
+                class={[
+                  "article-compare-list-logo",
+                  row[:logo_tall] && "article-compare-list-logo-tall"
+                ]}
+                src={row.logo}
+                alt={row[:logo_name] || row.name}
+                height="22"
+                loading="lazy"
+              />
+              <.place_icon :if={!row[:logo] and @show_mark?} icon={row[:icon]} />
               <span class="article-compare-list-name">
                 <a :if={row[:url]} href={row.url} rel="noopener">{inline(row.name)}</a>
                 <span :if={!row[:url]}>{inline(row.name)}</span>
@@ -636,6 +676,7 @@ defmodule TcgCheapWeb.ArticleComponents do
             </span>
             <strong :if={row[:key]} class="article-compare-list-key">{inline(row.key)}</strong>
             <span :if={row[:line]} class="article-compare-list-line">{inline(row.line)}</span>
+            <span :if={row[:fact]} class="article-compare-list-fact">{inline(row.fact)}</span>
           </th>
           <td :for={{cell, index} <- Enum.with_index(row[:cells] || [])}>
             <span class="article-compare-list-cell-label">
@@ -646,6 +687,38 @@ defmodule TcgCheapWeb.ArticleComponents do
         </tr>
       </tbody>
     </table>
+    """
+  end
+
+  attr :label, :string, required: true
+  attr :sections, :list, required: true
+
+  @doc """
+  The page's contents: every section's heading as an anchor link. On a phone it
+  is one closed disclosure a thumb opens; on a desk the same list stands open
+  in two columns, so a long guide shows what it holds before its first section.
+  The block renders nothing when the page has no sections.
+  """
+  def article_toc(assigns) do
+    ~H"""
+    <nav :if={@sections != []} class="article-toc" aria-label={@label}>
+      <details class="article-toc-phone">
+        <summary>{@label}</summary>
+        <ol class="article-toc-list">
+          <li :for={section <- @sections}>
+            <a href={"#" <> section.id}>{inline(section.title)}</a>
+          </li>
+        </ol>
+      </details>
+      <div class="article-toc-desk">
+        <p class="article-toc-title">{@label}</p>
+        <ol class="article-toc-list">
+          <li :for={section <- @sections}>
+            <a href={"#" <> section.id}>{inline(section.title)}</a>
+          </li>
+        </ol>
+      </div>
+    </nav>
     """
   end
 
@@ -673,7 +746,6 @@ defmodule TcgCheapWeb.ArticleComponents do
           <path d="M8.5 9V6.5a3.5 3.5 0 0 1 7 0V9" fill="none" stroke="currentColor" stroke-width="2" />
         <% :auction -> %>
           <path d="M13.6 3 21 10.4l-3.2 3.2L10.4 6.2z" />
-            <span :if={row[:fact]} class="article-compare-list-fact">{inline(row.fact)}</span>
           <path d="M10.8 11.2 3 19l2 2 7.8-7.8z" />
           <path d="M3 21.5h9v1.5H3z" />
         <% :chain -> %>
@@ -2040,7 +2112,9 @@ defmodule TcgCheapWeb.ArticleComponents do
   Photographs the page shows as they are, one or two in a row and full width on
   a phone: each item's `src`, its `alt` text, the caption's short lines and the
   credit the licence asks for. A photograph is never a drawing: it carries the
-  picture itself, with the credit under it.
+  picture itself, with the credit under it. An item with several files gives
+  them as `srcset` and `sizes`; its own `width` and `height` keep the column
+  from jumping before the picture arrives.
   """
   def photos(assigns) do
     ~H"""
@@ -2049,8 +2123,13 @@ defmodule TcgCheapWeb.ArticleComponents do
         <img
           :for={item <- @photos.items}
           src={item.src}
+          srcset={item[:srcset]}
+          sizes={item[:sizes]}
+          width={item[:width]}
+          height={item[:height]}
           alt={item.alt}
-          loading="lazy"
+          loading={item[:loading] || "lazy"}
+          fetchpriority={item[:fetchpriority]}
           decoding="async"
         />
       </div>
@@ -2079,7 +2158,11 @@ defmodule TcgCheapWeb.ArticleComponents do
           :for={step <- @flow.steps}
           class={["article-flow-step", "article-state-" <> state(step.state)]}
         >
-          <.flow_head :if={step[:drawing]} kind={step.drawing} />
+          <.flow_head
+            :if={step[:drawing] || step[:logo]}
+            kind={step[:drawing]}
+            logo={step[:logo]}
+          />
           <span class="article-flow-head">
             <.state_icon :if={!step[:drawing]} state={step.state} />
             <span class="article-flow-label">{inline(step.label)}</span>
@@ -2092,15 +2175,32 @@ defmodule TcgCheapWeb.ArticleComponents do
     """
   end
 
-  attr :kind, :atom, required: true
+  attr :kind, :atom, default: nil
+  attr :logo, :map, default: nil
 
-  # The drawn head of a flow panel: the buyer's hand with its banknote, the
-  # marketplace's closed safe with an hourglass, the seller's hand with the
-  # money in it. Filled shapes in the guide's inks, no logo and no lettering,
-  # so the panel's own words stay the only text.
+  # The head of a flow panel: the buyer's hand with its banknote, the
+  # marketplace's hold with an hourglass, the seller's hand with the money in
+  # it. A panel about one named company takes that company's mark instead of a
+  # drawing of an invented object; filled shapes in the guide's inks, no
+  # lettering, so the panel's own words stay the only text.
   defp flow_head(assigns) do
     ~H"""
-    <svg class="article-flow-head-drawing" viewBox="0 0 96 84" aria-hidden="true" focusable="false">
+    <%!-- A panel that is about one company shows that company's own mark on
+    the page's plate, inside the state's border, with the state's marker
+    beside it; the drawn object stands in only for a place with no mark. --%>
+    <span :if={@logo} class="article-flow-brand">
+      <img src={@logo.src} alt={@logo.name} height="20" loading="lazy" />
+      <svg class="article-flow-brand-mark" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+        <path d="M2 1h8L6 6l4 5H2l4-5z" />
+      </svg>
+    </span>
+    <svg
+      :if={!@logo}
+      class="article-flow-head-drawing"
+      viewBox="0 0 96 84"
+      aria-hidden="true"
+      focusable="false"
+    >
       <%= case @kind do %>
         <% :hand_pay -> %>
           <rect class="fh-ink" x="26" y="2" width="44" height="20" rx="2" />
@@ -2239,6 +2339,7 @@ defmodule TcgCheapWeb.ArticleComponents do
 
   # A hero keeps its own class; every other photo figure renders exactly the
   # class it always did, so no page that already has photos changes.
+  defp photos_class(%{class: class}), do: "article-photos " <> class
   defp photos_class(%{hero: true}), do: "article-photos article-photos-hero"
   defp photos_class(%{half: true}), do: "article-photos article-photos-half"
   defp photos_class(_photos), do: "article-photos"
@@ -2335,7 +2436,6 @@ defmodule TcgCheapWeb.ArticleComponents do
   # Every other part of a dynamic list is iodata (or nil) that HEEx already
   # evaluated inside a wrapped closure: a binary, a nested list or an integer.
   defp article_locale_rendered(_language, value)
-  defp photos_class(%{class: class}), do: "article-photos " <> class
        when is_binary(value) or is_list(value) or is_nil(value) or is_integer(value),
        do: value
 

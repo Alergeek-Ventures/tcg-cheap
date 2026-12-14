@@ -16,8 +16,10 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
   The bill in "Jak policzyć" reads the graded offers and the cheapest raw copy
   of the same print at render time and shows each term as the read or the
   firm's own price list has it; with no slab in the shops it keeps one honest
-  sentence instead of an empty sum. The slab gallery appears only for offers
-  that carry a photograph.
+  sentence instead of an empty sum. The slab gallery sits where the page
+  explains the grade: in-stock slabs with their prices, and with none in stock
+  the slabs the shops last photographed, named by card, firm and grade, with no
+  price and one line saying they are not for sale today.
   """
 
   use TcgCheapWeb.Article
@@ -66,6 +68,7 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
       graded: graded.graded,
       graded_shops: graded.graded_shops,
       slabs: slab_rows(graded.slabs),
+      examples: Graded.examples(region.market, limit: @slabs),
       slab: slab && slab_side(slab),
       raw: raw_side(slab, card),
       paths: %{
@@ -117,8 +120,9 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
   def blocks(data) do
     [
       {:intro, %{lead: lead(), chips: chips(), opening: opening()}},
+      {:toc, "Spis treści"},
       anatomy_section(),
-      grades_section(),
+      grades_section(data),
       routes_section(data),
       billing_section(data),
       presend_section(),
@@ -132,9 +136,10 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
   end
 
   defp lead do
-    "Slab to karta w zamkniętym pojemniku, z etykietą i oceną od 1 do 10. Grading " <>
-      "opłaca się tylko wtedy, gdy karta w slabie jest droższa od surowej o więcej " <>
-      "niż opłata i dwie wysyłki."
+    "Slab to karta w zamkniętym pojemniku, z etykietą i oceną od 1 do 10. Kosztuje cię " <>
+      "opłata firmie i dwie wysyłki, a płacisz je przed sprzedażą — dlatego grading " <>
+      "opłaca się tylko wtedy, gdy karta w slabie jest droższa od surowej o więcej niż " <>
+      "te koszty."
   end
 
   # The figures the lead does not already carry: the scale it names stays out.
@@ -156,8 +161,8 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
     ]
   end
 
-  # The page opens on the drawing of what a slab is; the loupe photograph sits
-  # beside the step that uses it.
+  # The page opens on the drawing of what a slab is; the real slabs stand where
+  # the page explains the grade.
   defp opening, do: [{:diagram, slab_diagram()}]
 
   # The drawing's spots, in its own order: the label, the card, the certificate
@@ -213,7 +218,7 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
     }
   end
 
-  defp grades_section do
+  defp grades_section(data) do
     [
       {:h2, "Co znaczy 10, 9 i 8"},
       {:diagram, grade_scale()},
@@ -221,7 +226,7 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
       {:p,
        "Białe przetarcie na narożniku oznacza, że nie licz na 10. Patrz na 8–9 i dla " <>
          "takiej oceny policz koszt."}
-    ]
+    ] ++ slab_gallery(data)
   end
 
   # Three grades, three magnified corners: the wear each one allows is drawn on
@@ -255,7 +260,7 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
       {:compare_list, firms()},
       {:details, "Adresy i warunki", [{:list, addresses()}, {:p, companies_note()}]},
       {:p, brokers_note()}
-    ] ++ graded_offer(data) ++ slab_gallery(data)
+    ] ++ graded_offer(data)
   end
 
   # One row per firm: the three numbers the choice turns on, and in the bold
@@ -266,28 +271,31 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
       columns: ["Najtaniej", "Limit", "Czas"],
       rows: [
         %{
-          icon: :firm,
           name: "PCA · Paryż",
+          logo: "/images/brands/pca.png",
+          logo_name: "PCA",
           key: "od 10 kart 10,90 €",
           line: "Paryż, bezpośrednio, z wydrukowanym formularzem.",
           cells: ["12,90 €", "249 €", "6 miesięcy"]
         },
         %{
-          icon: :firm,
           name: "CGC · Monachium",
+          logo: "/images/brands/cgc.svg",
+          logo_name: "CGC",
           key: "ceny brutto, z VAT",
           line: "Monachium, bezpośrednio, po uzgodnieniu.",
           cells: ["20,23 €", "500 €", "85 dni roboczych"]
         },
         %{
-          icon: :firm,
           name: "AOG · Schwaig",
+          logo: "/images/brands/aog.jpg",
+          logo_name: "AOG",
+          logo_tall: true,
           key: "limit to suma Value Guard",
           line: "Schwaig, bezpośrednio; sklep i formularz po niemiecku.",
           cells: ["23,90 €", "100 €", "ok. 35 dni roboczych"]
         },
         %{
-          icon: :firm,
           name: "PSA · Frankfurt",
           key: "cennik tylko w dolarach",
           line: "Frankfurt od września 2026, zgłoszenia z Unii.",
@@ -337,14 +345,50 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
   defp graded_link(_data), do: ""
 
   # Up to four slabs, two a figure, so the caption can name each picture's
-  # shop, grade and price on a phone.
-  defp slab_gallery(%{slabs: []}), do: []
+  # shop, grade and price on a phone. With none in stock the page shows the
+  # slabs the shops last photographed, without a price: the pictures teach what
+  # a slab is even when nothing is for sale, and the line under them says so.
+  defp slab_gallery(%{slabs: []} = data), do: example_gallery(data.examples)
 
   defp slab_gallery(%{slabs: slabs}) do
     slabs
     |> Enum.chunk_every(2)
     |> Enum.map(&slab_photo/1)
   end
+
+  defp example_gallery([]), do: []
+
+  defp example_gallery(examples) do
+    figures =
+      examples
+      |> Enum.chunk_every(2)
+      |> Enum.map(fn pair ->
+        {:photos,
+         %{
+           items: Enum.map(pair, &example_item/1),
+           caption: example_caption_lines(pair),
+           credit: "Zdjęcia pochodzą z ofert sklepów w katalogu."
+         }}
+      end)
+
+    figures ++
+      [
+        {:p,
+         "Te slaby nie są dziś na sprzedaż: to zdjęcia, które sklepy pokazywały " <>
+           "ostatnio, więc pokazują, jak wygląda karta po ocenie."}
+      ]
+  end
+
+  defp example_item(slab) do
+    %{src: slab.image, alt: "Slab: " <> slab.name <> ", ocena " <> slab.grading}
+  end
+
+  defp example_caption_lines([slab]), do: [example_caption(slab)]
+
+  defp example_caption_lines([left, right]),
+    do: ["Z lewej: " <> example_caption(left), "Z prawej: " <> example_caption(right)]
+
+  defp example_caption(slab), do: slab.name <> " · ocena " <> slab.grading
 
   defp slab_photo(slabs) do
     %{
@@ -356,7 +400,7 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
 
   defp slab_item(slab) do
     %{
-      src: slab.image,
+      src: slab.photo || slab.image,
       alt: "Slab: " <> slab.name <> ", ocena " <> slab.grading <> ", oferta sklepu " <> slab.shop
     }
   end
@@ -452,8 +496,7 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
     [
       {:h2, "Zanim wyślesz kartę"},
       {:steps, presend_steps()},
-      {:diagram, wear_diagram()},
-      {:photos, loupe_photo()}
+      {:diagram, wear_diagram()}
     ]
   end
 
@@ -487,28 +530,6 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
             "samych śladów szukaj sam."
       }
     ]
-  end
-
-  # The loupe beside the step that uses it: half the column on a desk. The
-  # caption carries the size of its glass; the step carries the 10× the check
-  # needs. Author and licence follow.
-  defp loupe_photo do
-    %{
-      half: true,
-      items: [
-        %{
-          src: "/images/guides/loupe.webp",
-          alt: "Lupa jubilerska w mosiężnej oprawie na dłoni, z nadrukiem 30X21MM na obudowie."
-        }
-      ],
-      caption: ["Lupa jubilerska: na obudowie ma rozmiar szkła, 30 × 21 mm."],
-      credit:
-        "Zdjęcie: " <>
-          ArticleText.link(
-            "Billjones94, Wikimedia Commons",
-            "https://commons.wikimedia.org/wiki/File:A_jeweller%27s_loupe.jpg"
-          ) <> ", licencja CC BY-SA 4.0."
-    }
   end
 
   defp not_to_send_section(data) do
@@ -587,9 +608,7 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
       {"PCA: pytania i skala", "https://pcagrade.com/en/ressources"},
       {"PCA: cennik", "https://pcagrade.com/en/prices"},
       {"Biznes.gov.pl: VAT przy imporcie", "https://www.biznes.gov.pl/pl/portal/00262"},
-      {"Biznes.gov.pl: uszlachetnianie bierne", "https://www.biznes.gov.pl/pl/portal/ou760"},
-      {"Wikimedia Commons: lupa jubilerska, Billjones94, CC BY-SA 4.0",
-       "https://commons.wikimedia.org/wiki/File:A_jeweller%27s_loupe.jpg"}
+      {"Biznes.gov.pl: uszlachetnianie bierne", "https://www.biznes.gov.pl/pl/portal/ou760"}
     ]
   end
 end

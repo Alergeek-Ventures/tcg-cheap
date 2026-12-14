@@ -68,9 +68,9 @@ defmodule TcgCheapWeb.Articles.Poland.CardmarketGuarantee do
   end
 
   # The page's opening picture: who holds the money between the payment and
-  # the confirmation, each holder drawn as its own object - the buyer's hand
-  # with the banknote, the marketplace's closed safe, the seller's hand taking
-  # the money. The caption spells out what the one coloured object means.
+  # the confirmation - a hand with the banknote, Cardmarket's own mark on the
+  # plate while it holds the money, a hand taking it. The caption spells out
+  # what the one coloured panel means.
   defp money_path do
     %{
       title: "Droga pieniędzy: kupujący, Cardmarket, sprzedawca",
@@ -85,7 +85,7 @@ defmodule TcgCheapWeb.Articles.Poland.CardmarketGuarantee do
           label: "Cardmarket trzyma",
           text: "Pieniądze czekają u Cardmarketu, dopóki nie potwierdzisz odbioru.",
           state: :hold,
-          drawing: :safe
+          logo: %{src: "/images/brands/cardmarket.png", name: "Cardmarket"}
         },
         %{
           label: "Sprzedawca dostaje",
