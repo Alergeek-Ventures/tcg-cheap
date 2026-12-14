@@ -113,17 +113,17 @@ defmodule TcgCheapWeb.Articles.UnitedKingdom.BoosterPrices do
   defp text(rows) do
     %{
       lead:
-        "The cheapest booster of the newest sets we price is in a UK shop the " <>
-          "%{set} Booster: %{price} at %{shop}, without delivery.",
+        "The cheapest booster of the newest sets we price in a UK shop today: " <>
+          "%{set} Booster, %{price} at %{shop}, without delivery.",
       lead_abroad:
         "No UK shop we check has a loose booster of the newest sets in stock today; " <>
           "the cheapest from abroad, with delivery to the UK, is the %{set} Booster: " <>
           "%{price} at %{shop}.",
       lead_both:
-        "The cheapest booster of the newest sets we price is in a UK shop the " <>
-          "%{set} Booster: %{price} at %{shop}, without delivery. From abroad, with " <>
-          "delivery to the UK, the cheapest is the %{abroad_set} Booster: " <>
-          "%{abroad_price} at %{abroad_shop}.",
+        "The cheapest booster of the newest sets we price in a UK shop today: " <>
+          "%{set} Booster, %{price} at %{shop}, without delivery. From abroad, with " <>
+          "delivery to the UK: %{abroad_set} Booster, %{abroad_price} at " <>
+          "%{abroad_shop}.",
       lead_none:
         "No shop we check has a loose booster in stock today. When stock returns, the " <>
           "price is here.",
