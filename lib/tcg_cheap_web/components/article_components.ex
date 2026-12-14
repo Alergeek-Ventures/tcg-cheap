@@ -976,11 +976,16 @@ defmodule TcgCheapWeb.ArticleComponents do
             page_photo={@kind[:page_photo]}
             blur={@kind[:placeholder]}
             kind={@kind[:kind]}
-            sizes="(max-width: 36rem) 40vw, 12rem"
+            sizes={
+              if(@kind[:page_photo],
+                do: "(max-width: 36rem) 40vw, 12rem",
+                else: "(max-width: 36rem) 30vw, 12rem"
+              )
+            }
             alt=""
             class="boosters-type-image"
           />
-          <p :if={@kind[:product]} class="article-kind-product">
+          <p :if={@kind[:product] && !@kind[:price]} class="article-kind-product">
             <a :if={@kind[:path]} href={@kind.path}>{@kind.product}</a>
             <span :if={!@kind[:path]}>{@kind.product}</span>
           </p>
