@@ -33,6 +33,10 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
   # The bill compares the dearest slab the shops have; four is enough to sort it.
   @slabs 4
 
+  # The graded read's own cap (`Graded.graded/2`): the gallery keeps only the
+  # slabs with a mirrored photo, so it filters the whole read before taking four.
+  @read_slabs 100
+
   @description "Co oceniają PSA, CGC, AOG i PCA, ile kosztuje wysłanie karty " <>
                  "z Polski, kiedy gradowanie się opłaca i jak sprawdzić kartę przed wysyłką."
 
@@ -57,7 +61,7 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
   @impl true
   def data(region, _now) do
     ranking = Rows.expensive_cards(region, limit: 1)
-    graded = Graded.graded(region.market, limit: @slabs)
+    graded = Graded.graded(region.market, limit: @read_slabs)
     slab = List.first(graded.slabs)
 
     %{
@@ -80,20 +84,19 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
   # The gallery shows the slabs the bill's first line can be about, with the
   # shop's own photograph of the slab once the site has mirrored it, and the
   # price the shop asks. With nothing in stock today it still shows the
-  # photographs it has, each without a price, and one line that says why.
-  defp slab_rows(%{graded: 0}, market) do
-    market
-    |> Graded.photographed(limit: @slabs)
-    |> Enum.filter(& &1.photo)
-    |> Enum.take(@slabs)
-    |> Enum.map(&gallery_row/1)
-  end
+  # photographs it has, each without a price, and one line that says why; so
+  # does a day whose slabs in stock have no mirrored photograph.
+  defp slab_rows(%{slabs: slabs}, market) do
+    case slabs |> Enum.filter(& &1.photo) |> Enum.take(@slabs) do
+      [] ->
+        market
+        |> Graded.photographed(limit: @slabs)
+        |> Enum.filter(& &1.photo)
+        |> Enum.map(&gallery_row/1)
 
-  defp slab_rows(%{slabs: slabs}, _market) do
-    slabs
-    |> Enum.filter(& &1.photo)
-    |> Enum.take(@slabs)
-    |> Enum.map(&gallery_row/1)
+      photographed ->
+        Enum.map(photographed, &gallery_row/1)
+    end
   end
 
   defp gallery_row(slab) do
