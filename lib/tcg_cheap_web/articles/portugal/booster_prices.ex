@@ -101,11 +101,11 @@ defmodule TcgCheapWeb.Articles.Portugal.BoosterPrices do
   defp text(rows) do
     %{
       lead:
-        "O booster mais barato das expansões mais recentes que acompanhamos é hoje " <>
-          "em loja portuguesa %{set}: %{price} sem portes em %{shop}.",
+        "O booster mais barato das expansões mais recentes que acompanhamos, hoje em " <>
+          "loja portuguesa: %{set}, %{price} sem portes em %{shop}.",
       lead_both:
-        "O booster mais barato das expansões mais recentes que acompanhamos é hoje " <>
-          "em loja portuguesa %{set}: %{price} sem portes em %{shop}. No estrangeiro, o " <>
+        "O booster mais barato das expansões mais recentes que acompanhamos, hoje em " <>
+          "loja portuguesa: %{set}, %{price} sem portes em %{shop}. No estrangeiro, o " <>
           "mais barato com o envio para Portugal é %{abroad_set}, por %{abroad_price} " <>
           "em %{abroad_shop}.",
       lead_abroad:

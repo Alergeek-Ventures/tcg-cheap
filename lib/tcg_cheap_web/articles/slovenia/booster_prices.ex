@@ -155,16 +155,16 @@ defmodule TcgCheapWeb.Articles.Slovenia.BoosterPrices do
   defp text(rows) do
     %{
       lead:
-        "Najcenejši booster najnovejših setov, ki jih spremljamo, je danes v " <>
-          "slovenskih trgovinah %{set}: %{price} brez dostave v trgovini %{shop}.",
+        "Najcenejši booster najnovejših setov, ki jih spremljamo, je danes v slovenskih " <>
+          "trgovinah: %{set}, %{price} brez dostave v trgovini %{shop}.",
       lead_abroad:
-        "Najcenejši booster najnovejših setov z dostavo v Slovenijo je danes %{set}: " <>
-          "v slovenskih trgovinah ga ni, stane %{price} v trgovini %{shop}.",
+        "Najcenejši booster najnovejših setov z dostavo v Slovenijo je danes: %{set}, " <>
+          "%{price} v trgovini %{shop}; v slovenskih trgovinah ga ni.",
       lead_both:
-        "Najcenejši booster najnovejših setov, ki jih spremljamo, je danes v " <>
-          "slovenskih trgovinah %{set}: %{price} brez dostave v trgovini %{shop}. V " <>
-          "tujini je najcenejši %{abroad_set} z dostavo v Slovenijo za " <>
-          "%{abroad_price} v trgovini %{abroad_shop}.",
+        "Najcenejši booster najnovejših setov, ki jih spremljamo, je danes v slovenskih " <>
+          "trgovinah: %{set}, %{price} brez dostave v trgovini %{shop}. V tujini je " <>
+          "najcenejši %{abroad_set} z dostavo v Slovenijo za %{abroad_price} v trgovini " <>
+          "%{abroad_shop}.",
       lead_none:
         "V naših podatkih danes nobena trgovina nima angleškega boosterja v " <>
           "ponudbi. Cene se obnovijo vsak dan.",

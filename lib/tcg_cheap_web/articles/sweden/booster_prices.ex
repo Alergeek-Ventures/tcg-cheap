@@ -67,11 +67,11 @@ defmodule TcgCheapWeb.Articles.Sweden.BoosterPrices do
   defp text(rows) do
     %{
       lead:
-        "Billigast bland de nyaste seten vi följer är i dag i en svensk butik en " <>
-          "booster från %{set}: %{price} utan frakt hos %{shop}.",
+        "Billigast bland de nyaste seten vi följer i en svensk butik i dag: en " <>
+          "booster från %{set}, %{price} utan frakt hos %{shop}.",
       lead_both:
-        "Billigast bland de nyaste seten vi följer är i dag i en svensk butik en " <>
-          "booster från %{set}: %{price} utan frakt hos %{shop}. Från utlandet kostar " <>
+        "Billigast bland de nyaste seten vi följer i en svensk butik i dag: en " <>
+          "booster från %{set}, %{price} utan frakt hos %{shop}. Från utlandet kostar " <>
           "den billigaste boostern från %{abroad_set} %{abroad_price} med frakt till " <>
           "Sverige hos %{abroad_shop}.",
       lead_abroad:

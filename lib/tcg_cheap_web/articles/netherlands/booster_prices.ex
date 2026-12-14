@@ -174,17 +174,17 @@ defmodule TcgCheapWeb.Articles.Netherlands.BoosterPrices do
   defp text(rows) do
     %{
       lead:
-        "De goedkoopste losse booster van de nieuwste sets die we volgen is vandaag " <>
-          "bij een Nederlandse winkel %{set}: %{price} zonder verzending bij %{shop}.",
+        "De goedkoopste losse booster van de nieuwste sets die we volgen, vandaag in " <>
+          "een Nederlandse winkel: %{set}, %{price} zonder verzending bij %{shop}.",
       lead_both:
-        "De goedkoopste losse booster van de nieuwste sets die we volgen is vandaag " <>
-          "bij een Nederlandse winkel %{set}: %{price} zonder verzending bij %{shop}. " <>
-          "Uit het buitenland kost de %{abroad_set} %{abroad_price} met verzending naar " <>
+        "De goedkoopste losse booster van de nieuwste sets die we volgen, vandaag in " <>
+          "een Nederlandse winkel: %{set}, %{price} zonder verzending bij %{shop}. Uit " <>
+          "het buitenland kost de %{abroad_set} %{abroad_price} met verzending naar " <>
           "Nederland bij %{abroad_shop}.",
       lead_abroad:
-        "De goedkoopste losse booster van de nieuwste sets is vandaag %{set}: " <>
-          "Nederlandse winkels hebben hem niet, uit het buitenland kost hij %{price} " <>
-          "met verzending naar Nederland bij %{shop}.",
+        "De goedkoopste losse booster van de nieuwste sets, vandaag met verzending " <>
+          "naar Nederland: %{set}, %{price} bij %{shop}; Nederlandse winkels hebben " <>
+          "hem niet.",
       lead_none:
         "Vandaag heeft geen winkel die we volgen een Engelse booster op voorraad. De " <>
           "prijzen verversen elke dag.",
