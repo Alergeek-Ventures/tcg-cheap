@@ -135,7 +135,7 @@ defmodule TcgCheapWeb.Articles.Poland.SoldOut do
     [
       {:lead,
        "Dziś żaden polski sklep nie ma w ofercie boostera. " <>
-         "Poniżej zestawy, których szukaliśmy, i co możesz zrobić."},
+         "Poniżej śledzone zestawy i co możesz zrobić."},
       what_sold_out_means(data),
       sold_out_section(data),
       why_section(data),
@@ -262,12 +262,7 @@ defmodule TcgCheapWeb.Articles.Poland.SoldOut do
   defp sold_out_section(%{sold_out: []} = data) do
     [
       {:h2, "Zestawy bez boostera w polskim sklepie"},
-      {:p,
-       "Sprawdziliśmy " <>
-         Format.number(data.tracked) <>
-         " " <>
-         plural(data.tracked, ["śledzony zestaw", "śledzone zestawy", "śledzonych zestawów"]) <>
-         " – każdy ma dziś booster w polskim sklepie."}
+      {:p, all_in_stock(data.tracked)}
     ]
   end
 
@@ -279,6 +274,14 @@ defmodule TcgCheapWeb.Articles.Poland.SoldOut do
          "z wliczoną dostawą; data mówi, kiedy booster ostatnio był w polskim sklepie."},
       {:products, data.sold_out}
     ]
+  end
+
+  defp all_in_stock(0), do: "Dziś nie ma jeszcze zestawu po premierze."
+  defp all_in_stock(1), do: "Jedyny śledzony zestaw ma dziś booster w polskim sklepie."
+
+  defp all_in_stock(tracked) do
+    "Każdy z " <>
+      Format.number(tracked) <> " śledzonych zestawów ma dziś booster w polskim sklepie."
   end
 
   # Why the publisher says supply fell short, dated and in the past tense, then
