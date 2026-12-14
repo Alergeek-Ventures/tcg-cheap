@@ -58,7 +58,7 @@ defmodule TcgCheapWeb.Articles.Poland.CardmarketGuarantee do
       {:timeline, lost_timeline()},
       {:h2, "Gdy nie potwierdzisz odbioru"},
       {:deadlines, confirm_deadlines()},
-      {:h2, "Dwa powody zwrotu"},
+      {:h2, "Zwrot pieniędzy: zły stan albo 14 dni na odstąpienie"},
       {:cases, remedies()},
       {:p, help_sentence()},
       {:note, facts_note(data.facts_checked_on)},
@@ -98,8 +98,9 @@ defmodule TcgCheapWeb.Articles.Poland.CardmarketGuarantee do
 
   defp lead do
     "Przy śledzonej przesyłce Cardmarket trzyma pieniądze sprzedawcy, dopóki nie " <>
-      "potwierdzisz odbioru – z nielicznymi wyjątkami. Jeśli paczka zginie, dostajesz " <>
-      "zwrot. Przesyłkę bez śledzenia system potwierdza sam."
+      "potwierdzisz odbioru, poza nielicznymi wyjątkami. Gdy paczka zginie, " <>
+      "a sprzedawca nie ma dowodu wysyłki, dostajesz zwrot całości. Przesyłkę bez " <>
+      "śledzenia system po 40 dniach potwierdza sam."
   end
 
   # The two shipping rules a buyer can lean on; every other deadline is a step
@@ -107,15 +108,15 @@ defmodule TcgCheapWeb.Articles.Poland.CardmarketGuarantee do
   defp chips do
     [
       %{
-        label: "Śledzenie",
+        label: "Przesyłka śledzona",
         value: "25 €",
-        caption: "powyżej tej kwoty jest obowiązkowe",
+        caption: "obowiązkowa, gdy zamówienie kosztuje więcej",
         detail: nil
       },
       %{
         label: "Zgubione przesyłki",
         value: "2%",
-        caption: "powyżej tego udziału śledzenie jest obowiązkowe",
+        caption: "gdy ginie ich więcej, śledzenie staje się obowiązkowe",
         detail: nil
       }
     ]
@@ -137,29 +138,29 @@ defmodule TcgCheapWeb.Articles.Poland.CardmarketGuarantee do
           label: "Śledzona",
           steps: [
             %{
-              when: "Start",
-              text: "płacisz za śledzenie, sprzedawca potwierdza wysyłkę",
+              when: "Zamówienie",
+              text: "płacisz za śledzenie, a sprzedawca potwierdza wysyłkę",
               state: :hold
             },
             %{
               when: "14 dni po potwierdzeniu",
-              text: "pojawia się „Did arrive?\u00A0→\u00A0NO”",
+              text: "przy zamówieniu pojawia się „Did arrive?\u00A0→\u00A0NO”",
               state: :act
             },
             %{
-              when: "14 dni sprzedawcy",
+              when: "14 dni dla sprzedawcy",
               text: "na numer śledzenia i postępowanie pocztowe",
               state: :hold
             },
-            %{when: "Brak dowodu wysyłki", text: "zwrot całości do ciebie", state: :back},
+            %{when: "Bez dowodu wysyłki", text: "dostajesz zwrot całości", state: :back},
             %{
-              when: "30 dni",
-              text: "od wysyłki można wszcząć postępowanie pocztowe",
+              when: "30 dni od wysyłki",
+              text: "dopiero wtedy można wszcząć postępowanie pocztowe",
               state: :act
             },
             %{
               when: "Do 3 miesięcy",
-              text: "trwa badanie, a Cardmarket czeka z rozstrzygnięciem",
+              text: "trwa postępowanie, a Cardmarket czeka z decyzją",
               state: :hold
             }
           ]
@@ -182,7 +183,7 @@ defmodule TcgCheapWeb.Articles.Poland.CardmarketGuarantee do
           steps: [
             %{
               when: "7 dni",
-              text: "na potwierdzenie odbioru, gdy pomoże Cardmarket",
+              text: "tyle masz na potwierdzenie odbioru, gdy w sprawę włączy się Cardmarket",
               state: :act
             }
           ]
@@ -191,7 +192,7 @@ defmodule TcgCheapWeb.Articles.Poland.CardmarketGuarantee do
           label: "Bez śledzenia",
           drawing: :envelope_plain,
           steps: [
-            %{when: "40 dni", text: "system potwierdza odbiór sam", state: :neutral}
+            %{when: "40 dni", text: "po tym czasie system sam potwierdza odbiór", state: :neutral}
           ]
         }
       ]
@@ -206,10 +207,9 @@ defmodule TcgCheapWeb.Articles.Poland.CardmarketGuarantee do
   defp remedies do
     %{
       explanation:
-        "Dziesięć procent za stopień różnicy to **propozycja**, a nie należne " <>
-          "uprawnienie. Przy karcie „played” możesz jej nie przyjąć. Gdy strony się " <>
-          "nie zgodzą, sprawę przejmuje obsługa klienta." <>
-          " Zasady nie podają terminu na zgłoszenie stanu karty.",
+        "10% za stopień różnicy to **propozycja**, a nie twoje prawo. Przy karcie " <>
+          "„played” możesz jej nie przyjąć. Jeśli się nie dogadacie, sprawę przejmuje " <>
+          "obsługa klienta. Zasady nie mówią, ile masz czasu na zgłoszenie stanu karty.",
       cases: [
         %{
           title: "Stan się nie zgadza",
@@ -221,29 +221,29 @@ defmodule TcgCheapWeb.Articles.Poland.CardmarketGuarantee do
                 "Zwrotu części ceny. Propozycja to 10% wartości produktu za każdy " <>
                   "stopień różnicy w ocenie stanu."
             },
-            %{label: "W jakim czasie", text: "Zgłoś różnicę, gdy ją zobaczysz."},
+            %{label: "W jakim czasie", text: "Zgłoś różnicę, gdy ją zauważysz."},
             %{
               label: "Kto płaci za odesłanie",
-              text: "Zasady stanu karty tego nie mówią. Spór rozstrzyga obsługa klienta."
+              text: "Zasady o stanie karty tego nie mówią. W sporze decyduje obsługa klienta."
             },
             %{
               label: "Kiedy przysługuje",
-              text: "Gdy stopień lub stan karty różni się od opisu w ofercie."
+              text: "Gdy stan karty jest inny niż w ofercie."
             }
           ]
         },
         %{
-          title: "Zwrot bez powodu",
+          title: "Zwrot bez podania przyczyny",
           tone: :right,
           lines: [
             %{label: "Czego możesz żądać", text: "Zwrotu całej ceny, gdy odeślesz zakup."},
-            %{label: "W jakim czasie", text: "14 dni."},
-            %{label: "Kto płaci za odesłanie", text: "Kupujący."},
+            %{label: "W jakim czasie", text: "14 dni na odstąpienie od otrzymania."},
+            %{label: "Kto płaci za odesłanie", text: "Ty."},
             %{
               label: "Kiedy przysługuje",
               text:
-                "Tylko gdy sprzedaje firma i kupuje osoba prywatna, a adres kupującego " <>
-                  "lub sprzedawcy jest w UE."
+                "Tylko gdy sprzedaje firma, ty kupujesz jako osoba prywatna, a ty albo " <>
+                  "sprzedawca macie adres w UE."
             }
           ]
         }
