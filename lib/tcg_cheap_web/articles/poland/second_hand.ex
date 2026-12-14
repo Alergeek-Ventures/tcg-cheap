@@ -321,8 +321,7 @@ defmodule TcgCheapWeb.Articles.Poland.SecondHand do
         name: "Cardmarket",
         cells: [
           "Trustee Service: osobna opłata",
-          "najpierw sprzedawca, potem support",
-          "płatności nie opisujemy: brak źródła"
+          "najpierw sprzedawca, potem support"
         ]
       },
       %{
