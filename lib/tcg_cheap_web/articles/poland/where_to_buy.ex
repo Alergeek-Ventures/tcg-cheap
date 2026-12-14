@@ -63,6 +63,7 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
       prices: Rows.booster_prices(region),
       chase: Rows.newest_chase(region),
       retail: Rows.retail_deals(region),
+      cards_in_stock: cards_in_stock(region.market),
       premiere: premiere(region),
       paths: %{
         cardmarket: Paths.page_path(region, {:article, :cardmarket_guarantee}),
@@ -87,6 +88,13 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
     else
       _none -> nil
     end
+  end
+
+  # The number the cards list prints over its first page: every card a shop of
+  # the market has in stock, counted by the list's own query.
+  defp cards_in_stock(market) do
+    {_rows, _more?, count} = Cards.Guide.browse(%{query: "", stock: :in}, 0, market)
+    count
   end
 
   defp newest_booster(region) do
@@ -204,14 +212,15 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
   defp places_section(data) do
     [
       {:h2, "Gdzie kupić karty: sześć miejsc"},
-      {:compare_list, %{rows: place_rows(data.rows, data.retail, data.paths)}}
+      {:compare_list,
+       %{rows: place_rows(data.rows, data.retail, data.cards_in_stock, data.paths)}}
     ]
   end
 
   # Each row answers four things: what you buy there, why you go there rather
   # than anywhere else, when it is the wrong place, and the one figure the read
   # gives today. The reason never rests on a right every online shop owes you.
-  defp place_rows(rows, retail, paths) do
+  defp place_rows(rows, retail, cards_in_stock, paths) do
     [
       %{
         icon: :shop,
@@ -258,7 +267,7 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
         logo: "/images/brands/cardmarket.png",
         key: "**Pojedyncze karty: wybierasz stan, język i sprzedawcę**",
         line: "Boostery i boxy kupuj w sklepie; tu szukasz kart na sztuki.",
-        fact: cards_fact(rows, paths)
+        fact: cards_fact(cards_in_stock, paths)
       },
       %{
         icon: :abroad,
@@ -275,6 +284,9 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
   # and does not need saying twice in one screen.
   defp shops_fact(%{domestic: 0}, _paths),
     do: "Dziś nie pokazujemy żadnego polskiego sklepu."
+
+  defp shops_fact(%{stocked: 0}, _paths),
+    do: "Dziś żaden polski sklep nie ma towaru na stanie."
 
   defp shops_fact(%{cheapest_booster: nil} = rows, _paths) do
     "Towar ma dziś **#{Format.number(rows.stocked)} " <>
@@ -297,7 +309,7 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
   defp shop_label(rows, key) do
     case Enum.find(rows.shops, &(&1.key == key)) do
       %{name: name} -> name
-      nil -> to_string(key)
+      nil -> Shops.name(key)
     end
   end
 
@@ -318,9 +330,7 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
 
   # The single cards' figure: every card a shop has in stock today, counted by
   # the cards list, and the Trustee guide those cards' platform uses.
-  defp cards_fact(rows, paths) do
-    count = rows.cards_in_stock
-
+  defp cards_fact(count, paths) do
     "Zanim kupisz, porównaj cenę ze sklepami: mają dziś na stanie " <>
       ArticleText.link(
         Format.number(count) <> " " <> ArticleText.plural(count, ["kartę", "karty", "kart"]),
@@ -668,6 +678,10 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
   # line without a number, and the total then says so instead of guessing.
   defp basket_blocks(%{cheapest: nil}), do: []
 
+  # A shop abroad's price already holds its delivery to Poland, so a basket of
+  # its price and a home shop's delivery would count the delivery twice.
+  defp basket_blocks(%{cheapest: %{basis: :abroad}}), do: []
+
   defp basket_blocks(rows) do
     cheapest = rows.cheapest
     shop = Enum.find(rows.shops, &(&1.key == cheapest.shop))
@@ -691,7 +705,7 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
   end
 
   defp shop_name(_cheapest, %{name: name}) when is_binary(name), do: name
-  defp shop_name(cheapest, _unknown), do: to_string(cheapest.shop)
+  defp shop_name(cheapest, _unknown), do: Shops.name(cheapest.shop)
 
   defp delivery_value(%Decimal{} = price), do: Format.price(price)
   defp delivery_value(_unknown), do: "nie znamy"
@@ -905,6 +919,8 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
        }}
     ]
   end
+
+  defp until_sentence(%{starts_on: starts, ends_on: nil}), do: "od #{Format.date(starts)}"
 
   defp until_sentence(%{starts_on: starts, ends_on: ends}) do
     "od #{Format.date(starts)} do #{Format.date(ends)}"

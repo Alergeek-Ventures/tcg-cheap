@@ -303,16 +303,8 @@ defmodule TcgCheapWeb.Article.Rows do
       unpriced_abroad: length(directory.abroad) - length(priced),
       singles_count: length(singles),
       singles_names: Enum.map(singles, & &1.name),
-      cheapest_booster: page.cheapest_domestic,
-      cards_in_stock: cards_in_stock(region.market)
+      cheapest_booster: page.cheapest_domestic
     }
-  end
-
-  # The number the cards list prints over its first page: every card a shop of
-  # the market has in stock, counted by the list's own query.
-  defp cards_in_stock(%Market{} = market) do
-    {_rows, _more?, count} = Guide.browse(%{query: "", stock: :in}, 0, market)
-    count
   end
 
   @doc """
