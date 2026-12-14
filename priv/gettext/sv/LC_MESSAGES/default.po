@@ -269,6 +269,36 @@ msgstr "Senast billigast: %{price} (%{date})."
 msgid "Pokazano %{loaded} z %{count}."
 msgstr "Visar %{loaded} av %{count}."
 
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1281
+#, elixir-autogen, elixir-format
+msgid "Zwykle kosztuje o %{amount} mniej niż %{boosters} osobno (po %{single})."
+msgstr "Vanligtvis kostar den %{amount} mindre än %{boosters} köpta var för sig (à %{single})."
+
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1237
+#, elixir-autogen, elixir-format
+msgid "Zwykle kosztuje o %{amount} mniej niż sam booster (%{single})."
+msgstr "Vanligtvis kostar den %{amount} mindre än boostern ensam (%{single})."
+
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1295
+#, elixir-autogen, elixir-format
+msgid "Zwykle kosztuje o %{amount} więcej niż %{boosters} osobno (po %{single})."
+msgstr "Vanligtvis kostar den %{amount} mer än %{boosters} köpta var för sig (à %{single})."
+
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1249
+#, elixir-autogen, elixir-format
+msgid "Zwykle kosztuje o %{amount} więcej niż sam booster (%{single})."
+msgstr "Vanligtvis kostar den %{amount} mer än boostern ensam (%{single})."
+
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1269
+#, elixir-autogen, elixir-format
+msgid "Zwykle kosztuje tyle samo co %{boosters} osobno (po %{single})."
+msgstr "Vanligtvis kostar den lika mycket som %{boosters} köpta var för sig (à %{single})."
+
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1231
+#, elixir-autogen, elixir-format
+msgid "Zwykle kosztuje tyle samo co sam booster (%{single})."
+msgstr "Vanligtvis kostar den lika mycket som boostern ensam (%{single})."
+
 #: lib/tcg_cheap_web/live/browse_live.ex:988
 #: lib/tcg_cheap_web/live/browse_live.ex:1046
 #: lib/tcg_cheap_web/page_markdown.ex:152
@@ -3488,10 +3518,20 @@ msgstr "I dag kostar en %{set} Elite Trainer Box från %{low} till %{high}."
 msgid "Dziś kosztuje o %{amount} mniej niż sześć boosterów osobno."
 msgstr "I dag kostar den %{amount} mindre än sex boosters köpta var för sig."
 
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1052
+#, elixir-autogen, elixir-format
+msgid "Zwykle kosztuje o %{amount} mniej niż sześć boosterów osobno."
+msgstr "Vanligtvis kostar den %{amount} mindre än sex boosters köpta var för sig."
+
 #: lib/tcg_cheap_web/live/booster_price_live.ex:1032
 #, elixir-autogen, elixir-format
 msgid "Dziś kosztuje o %{amount} więcej niż sześć boosterów osobno, więc lepiej weź pojedyncze."
 msgstr "I dag kostar den %{amount} mer än sex boosters köpta var för sig, så det är billigare att köpa boosters var för sig."
+
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1041
+#, elixir-autogen, elixir-format
+msgid "Zwykle kosztuje o %{amount} więcej niż sześć boosterów osobno, więc lepiej weź pojedyncze."
+msgstr "Vanligtvis kostar den %{amount} mer än sex boosters köpta var för sig, så det är billigare att köpa boosters var för sig."
 
 #: lib/tcg_cheap_web/live/booster_price_live.ex:226
 #: lib/tcg_cheap_web/live/booster_price_live.ex:643
@@ -4013,6 +4053,11 @@ msgstr "Här kostar en lös booster %{single}. Den mörka delen av varje stapel 
 #, elixir-autogen, elixir-format
 msgid "Dziś kosztuje tyle samo co sześć boosterów osobno."
 msgstr "I dag kostar den lika mycket som sex boosters köpta var för sig."
+
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1034
+#, elixir-autogen, elixir-format
+msgid "Zwykle kosztuje tyle samo co sześć boosterów osobno."
+msgstr "Vanligtvis kostar den lika mycket som sex boosters köpta var för sig."
 
 #: lib/tcg_cheap_web/live/booster_price_live.ex:1063
 #, elixir-autogen, elixir-format
