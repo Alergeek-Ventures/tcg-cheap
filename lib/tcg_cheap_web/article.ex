@@ -272,7 +272,7 @@ defmodule TcgCheapWeb.Article do
           title: String.t(),
           steps: [
             %{
-              optional(:drawing) => :hand_pay | :safe | :hand_receive,
+              optional(:drawing) => :hand_pay | :hand_receive,
               label: String.t(),
               text: String.t(),
               state: atom()
