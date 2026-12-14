@@ -860,6 +860,7 @@ defmodule TcgCheapWeb.Article.Rows do
       key: shop.key,
       name: shop.name,
       url: shop.url,
+      country: shop.country,
       delivery: shop.delivery.shipping_from
     }
   end

@@ -27,10 +27,14 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
   alias TcgCheapWeb.Article.Rows
   alias TcgCheapWeb.{ArticleText, Format, Paths}
 
-  @description "Sklepy z kartami, Allegro, sieci, ligi, Cardmarket i sklepy w UE — co daje " <>
-                 "każde z nich, jak sprawdzić sprzedawcę, cenę z dostawą i zwrot w 14 dni."
+  @description "Sklepy z kartami, Allegro, sieci, ligi, Cardmarket i sklepy za granicą: " <>
+                 "co daje każde z nich i jak sprawdzić sprzedawcę, cenę z dostawą i zwrot."
 
-  @events_locator "https://events.pokemon.com/EventLocator/?locale=en-us"
+  # The countries whose parcels reach Poland without customs or import VAT: a
+  # shop outside them is an import, and the list says so at its row.
+  @eu_countries ~w(AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE)
+
+  @events_locator "https://events.pokemon.com/EventLocator/"
 
   @impl true
   def topic, do: :where_to_buy
@@ -70,13 +74,15 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
     }
   end
 
-  # The day the newest priced set comes out, read from its English set: the
-  # page dates a pre-order from it. nil when neither the set nor its date is
-  # in the catalogue, and the step then says the date is not known.
+  # The day the newest priced set comes out, read from its English set. The
+  # page dates a pre-order from it, so a date already behind us gives nil and
+  # the calendar is not drawn at all: "today" before a past premiere is the
+  # timeline of an order nobody can place.
   defp premiere(region) do
     with %{product: product} <- newest_booster(region),
          id when is_integer(id) <- product.cardmarket_expansion_id,
-         [%{released_on: %Date{} = date} | _] <- Cards.list_english_sets_of_expansion!(id) do
+         [%{released_on: %Date{} = date} | _] <- Cards.list_english_sets_of_expansion!(id),
+         :gt <- Date.compare(date, Date.utc_today()) do
       date
     else
       _none -> nil
@@ -101,8 +107,9 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
       unknown_shop_section(),
       return_section(),
       preorder_section(data),
+      {:h2, "Źródła"},
       {:sources, sources(),
-       %{summary: "Źródła (#{length(sources())}) · czytane #{sources_read()}"}}
+       %{summary: "Źródła (#{length(sources())}) · sprawdzone #{sources_read()}"}}
     ]
     |> List.flatten()
     |> Enum.reject(&(&1 in [nil, false]))
@@ -111,18 +118,18 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
   # The answer the first screen carries, in the draft's own words, and the four
   # figures under it.
   defp lead(%{cheapest: nil, domestic: 0}) do
-    "Dziś nie mamy w ofercie żadnego polskiego sklepu; niżej kanały zakupu " <>
+    "Dziś nie mamy w ofercie żadnego polskiego sklepu. Niżej opisujemy kanały zakupu " <>
       "i to, co każdy z nich ci daje."
   end
 
-  defp lead(%{cheapest: nil} = rows) do
-    "Dziś żaden z #{Format.number(rows.domestic)} polskich sklepów nie ma produktów na " <>
-      "stanie; niżej kanały zakupu i to, co każdy z nich ci daje."
+  defp lead(%{cheapest: nil}) do
+    "Dziś żaden polski sklep nie ma produktów na stanie. Niżej kanały zakupu i to, " <>
+      "co każdy z nich ci daje."
   end
 
   defp lead(_rows) do
-    "Wybierz kanał, potem sprawdź sprzedawcę, cenę z dostawą i termin — każde z sześciu " <>
-      "miejsc inaczej cię chroni."
+    "Wybierz miejsce po tym, co chcesz kupić. Potem sprawdź sprzedawcę, cenę z dostawą " <>
+      "i termin wysyłki."
   end
 
   defp chips(rows) do
@@ -137,15 +144,21 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
   defp stock_chip(%{domestic: 0}), do: nil
   defp stock_chip(%{stocked: 0}), do: nil
 
+  # The chip counts today's stock alone. "7 z 131" read as a verdict on the
+  # other 124 shops, none of which this page has checked, so the total of
+  # configured shops is gone from it.
   defp stock_chip(rows) do
+    count = rows.stocked
+
     %{
       label: "Sklepy z produktami",
-      value:
-        case rows.domestic do
-          1 -> "1"
-          _many -> "#{Format.number(rows.stocked)} z #{Format.number(rows.domestic)}"
-        end,
-      caption: if(rows.domestic == 1, do: "jedyny polski sklep", else: "polskich sklepów"),
+      value: Format.number(count),
+      caption:
+        ArticleText.plural(count, [
+          "polski sklep ma dziś produkty z najnowszego zestawu",
+          "polskie sklepy mają dziś produkty z najnowszego zestawu",
+          "polskich sklepów ma dziś produkty z najnowszego zestawu"
+        ]),
       detail: nil
     }
   end
@@ -192,12 +205,7 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
   defp places_section(data) do
     [
       {:h2, "Sześć miejsc, sześć różnych zakupów"},
-      {:p, "**Wybierz miejsce pod to, czego szukasz.**"},
-      {:compare_list, %{rows: place_rows(data.rows, data.retail, data.paths)}},
-      {:p,
-       "Cardmarket i zakupy za granicą opisujemy osobno: " <>
-         ArticleText.link("Cardmarket: co chroni kupującego", data.paths.cardmarket) <>
-         " i " <> ArticleText.link("zakupy z zagranicy", data.paths.abroad) <> "."}
+      {:compare_list, %{rows: place_rows(data.rows, data.retail, data.paths)}}
     ]
   end
 
@@ -207,40 +215,46 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
     [
       {:h2, "Liga: stół, turnieje i wymiana"},
       {:p,
-       "**Prerelease nowego setu i pierwsze turnieje** znajdziesz w oficjalnym " <>
-         ArticleText.link("Event Locatorze", @events_locator) <>
-         ": wpisz miasto i zobacz, co jest w pobliżu. Liga to stół, gra i wymiana kart."},
+       "Na **prerelease nowego zestawu** i na pierwszy turniej idź do sklepu, który prowadzi " <>
+         "ligę. Wpisz miasto w oficjalny " <>
+         ArticleText.link("Event Locator", @events_locator) <>
+         " i zobacz, co jest w pobliżu."},
       league_photo()
     ]
   end
 
+  # Each row answers four things: what you buy there, why you go there rather
+  # than anywhere else, when it is the wrong place, and the one figure the read
+  # gives today. The reason never rests on a right every online shop owes you.
   defp place_rows(rows, retail, paths) do
     [
       %{
         icon: :shop,
         name: "Sklep z kartami",
-        key: "**Boostery, boxy i ETB od ręki, z paragonem**",
+        key: "**Boostery, boxy i ETB od ręki, z dostawą w Polsce**",
         line: "Zły wybór, gdy szukasz jednej karty — sklep sprzedaje głównie opakowania.",
-        fact: shops_fact(rows)
+        fact: shops_fact(rows, paths)
       },
       %{
         icon: :marketplace,
         name: "Allegro",
-        key: "**Nowe i używane karty od wielu sprzedawców**",
-        line: "Zły wybór, gdy nie sprawdzisz sprzedawcy — opis bywa zdjęciem katalogowym.",
-        fact: "Ochrona Kupujących: zwrot **do 20 000 zł**, bez opłaty — nie zawsze 100% ceny."
+        key: "**Pojedyncze karty i używane, od wielu sprzedawców naraz**",
+        line: "Zły wybór, gdy sprzedawcy nie sprawdzisz — opis bywa zdjęciem katalogowym.",
+        fact:
+          "Ochrona Kupujących zwraca **do 20 000 zł**, gdy sprzedający nie rozwiąże " <>
+            "problemu, i **nie zawsze całość** ceny."
       },
       %{
         icon: :chain,
         name: "Sieć i dyskont",
-        key: "**Karty przy okazji, w cenie z gazetki**",
-        line: "Zły wybór, gdy potrzebujesz konkretnego setu — półka zależy od dostawy.",
+        key: "**Karty w cenie z gazetki, bez czekania na paczkę**",
+        line: "Zły wybór, gdy potrzebujesz konkretnego zestawu — półka zależy od dostawy.",
         fact: retail_fact(retail)
       },
       %{
         icon: :league,
         name: "Sklep z ligą",
-        key: "**Granie, wymiana i pierwsze turnieje**",
+        key: "**Stół do grania i ludzie, którzy wytłumaczą zasady**",
         line: "Zły wybór, gdy chcesz tylko kupić — liczy się stół i ludzie, nie magazyn.",
         fact:
           "Prerelease i turnieje dla początkujących: " <>
@@ -249,35 +263,41 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
       %{
         icon: :auction,
         name: "Cardmarket",
-        key: "**Pojedyncze karty: wybór i stan karty**",
+        key: "**Pojedyncze karty: wybór, stan i język**",
         line: "Zły wybór, gdy chcesz zapakowany produkt — sealed kupisz w sklepie.",
         fact: cards_fact(rows, paths)
       },
       %{
         icon: :abroad,
-        name: "Sklep w UE",
-        key: "**Produkty, których w Polsce brakuje**",
+        name: "Sklep za granicą",
+        key: "**Produkty, których w Polsce brakuje, i wydania, których tu nie ma**",
         line: "Zły wybór, gdy liczy się czas — paczka i zwrot idą dłużej.",
-        fact: abroad_fact(rows)
+        fact: abroad_fact(rows, paths)
       }
     ]
   end
 
-  # The specialist shops' figure: how many of them have stock today and the
-  # cheapest booster a Polish shop sells.
-  defp shops_fact(%{domestic: 0}),
+  # The specialist shops' figure: the cheapest booster a Polish shop sells and
+  # the delivery floor under it. The count of stocked shops is the chip above
+  # and does not need saying twice in one screen.
+  defp shops_fact(%{domestic: 0}, _paths),
     do: "Dziś nie mamy w ofercie żadnego polskiego sklepu."
 
-  defp shops_fact(%{cheapest_booster: nil} = rows) do
-    "Dziś **#{Format.number(rows.stocked)} z #{Format.number(rows.domestic)}** polskich " <>
-      "sklepów ma towar; boostera nie mamy dziś w ofercie."
+  defp shops_fact(%{cheapest_booster: nil} = rows, _paths) do
+    "Towar ma dziś **#{Format.number(rows.stocked)} " <>
+      ArticleText.plural(rows.stocked, ["sklep", "sklepy", "sklepów"]) <>
+      "**; boostera nie mamy dziś w ofercie."
   end
 
-  defp shops_fact(%{cheapest_booster: booster} = rows) do
-    "Dziś **#{Format.number(rows.stocked)} z #{Format.number(rows.domestic)}** polskich " <>
-      "sklepów ma towar; booster **#{Format.price(booster.price)}** w " <>
-      "#{shop_label(rows, booster.shop)}."
+  defp shops_fact(%{cheapest_booster: booster} = rows, paths) do
+    "Booster **#{Format.price(booster.price)}** w #{shop_label(rows, booster.shop)}" <>
+      delivery_clause(rows.delivery_from) <>
+      "; " <>
+      ArticleText.link("lista sklepów", paths.shops) <> "."
   end
+
+  defp delivery_clause(%Decimal{} = price), do: ", dostawa od #{Format.price(price)}"
+  defp delivery_clause(_unknown), do: ""
 
   defp shop_label(rows, key) do
     case Enum.find(rows.shops, &(&1.key == key)) do
@@ -286,38 +306,57 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
     end
   end
 
-  # The chains' figure: today's leaflet deals, or the empty shelf said plainly.
-  defp retail_fact([]), do: "Dziś bez oferty w gazetce sieci."
+  # The chains' figure: today's leaflet deals. A day without one says what the
+  # channel does owe the reader instead of advertising the gap: the shelf is
+  # whatever the delivery brought, and the return right is the chain's own.
+  defp retail_fact([]) do
+    "Zwrotu w salonie nie ma z ustawy — zależy od sieci, a kartę kupisz, gdy trafi na półkę."
+  end
 
   defp retail_fact(deals) do
     count = length(deals)
 
     "Dziś **#{Format.number(count)} " <>
-      ArticleText.plural(count, ["oferta", "oferty", "ofert"]) <> "** z gazetek sieci."
+      ArticleText.plural(count, ["oferta", "oferty", "ofert"]) <>
+      "** z gazetek sieci, dopóki trwają."
   end
 
   # The single cards' figure: every card a shop has in stock today, counted by
   # the cards list, and the Trustee guide those cards' platform uses.
   defp cards_fact(rows, paths) do
     ArticleText.link(Format.number(rows.cards_in_stock) <> " kart w sklepach", paths.cards) <>
-      " · Trustee: " <>
-      ArticleText.link("co chroni kupującego", paths.cardmarket) <> "."
+      " · Trustee trzyma pieniądze do potwierdzenia odbioru **przy śledzonej " <>
+      "przesyłce**: " <> ArticleText.link("co chroni kupującego", paths.cardmarket) <> "."
   end
 
   # The shops abroad: how many deliver to Poland and the lowest delivery among
   # them.
-  defp abroad_fact(%{abroad: 0}) do
+  defp abroad_fact(%{abroad: 0}, _paths) do
     "Dziś żaden sklep z zagranicy nie wysyła do Polski z ceną dostawy."
   end
 
-  defp abroad_fact(%{abroad_shops: []} = rows) do
+  defp abroad_fact(%{abroad_shops: []} = rows, _paths) do
     "Do Polski wysyła **#{Format.number(rows.abroad)}** " <>
       abroad_noun(rows.abroad) <> "; ceny dostawy nie znamy."
   end
 
-  defp abroad_fact(%{abroad: count, abroad_shops: [%{delivery: delivery} | _]}) do
+  defp abroad_fact(%{abroad: count, abroad_shops: [%{delivery: delivery} | _]} = rows, paths) do
     "Do Polski wysyła **#{Format.number(count)}** #{abroad_noun(count)}; " <>
-      "dostawa od **#{Format.price(delivery)}**."
+      "dostawa od **#{Format.price(delivery)}**; " <>
+      ArticleText.link("sklepy z zagranicy", paths.shops) <>
+      "." <>
+      import_sentence(rows.abroad_shops, paths)
+  end
+
+  # A shop outside the EU sends a parcel through customs: the row says which
+  # one, and the figure names the duty and the VAT it brings.
+  defp import_sentence(shops, paths) do
+    if Enum.any?(shops, &(&1.country not in @eu_countries)) do
+      " Sklep spoza UE to import: doliczysz do niego " <>
+        ArticleText.link("cło i VAT", paths.abroad) <> "."
+    else
+      ""
+    end
   end
 
   # A real photograph of a table at a tournament: the league point's picture.
@@ -329,11 +368,14 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
          %{
            src: "/images/guides/pyrkon-2022.webp",
            alt:
-             "Gracze siedzą przy stołach z matami do gry i kartami Pokémon na Pyrkonie " <>
+             "Gracze siedzą przy stołach z matami do gry na stoisku Pokémon TCG na Pyrkonie " <>
                "w Poznaniu."
          }
        ],
-       caption: ["Gra przy stołach z matami na Pyrkonie w Poznaniu, 2022."],
+       caption: [
+         "Przy tych stołach na Pyrkonie w Poznaniu w 2022 roku grało się także " <>
+           "pierwszy raz."
+       ],
        credit:
          "Zdjęcie: " <>
            ArticleText.link(
@@ -352,8 +394,8 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
       {:p, abroad_lead(rows)},
       abroad_list(rows, paths),
       {:note,
-       "Sklepy w kolejności liczby produktów na stanie; cena polskiego sklepu bez " <>
-         "dostawy, zagranicznego z wysyłką do Polski."},
+       "Kolejność: liczba produktów na stanie. Cena polskiego sklepu bez dostawy, " <>
+         "zagranicznego z wysyłką."},
       singles(rows)
     ]
   end
@@ -411,6 +453,7 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
                icon: :abroad,
                name: row.name,
                url: row.url,
+               line: import_line(row.country),
                cells: [delivery_cell(row.delivery)]
              }
            end)
@@ -418,6 +461,9 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
       more_shops(length(rows.abroad_shops) - length(shown), paths)
     ]
   end
+
+  defp import_line(country) when country in @eu_countries, do: nil
+  defp import_line(_country), do: "spoza UE: cło i VAT"
 
   defp more_shops(0, _paths), do: nil
 
@@ -479,12 +525,13 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
 
   defp singles(%{singles_names: [name]}) do
     {:p,
-     "**Pojedyncze karty** ma na stanie tylko " <> name <> "; cenę zobaczysz na stronie karty."}
+     "**Pojedyncze karty** ma dziś tylko " <>
+       name <> "; cenę zobaczysz na stronie karty."}
   end
 
   defp singles(%{singles_names: names}) do
     {:p,
-     "**Pojedyncze karty.** Pojedyncze karty mają na stanie " <>
+     "**Pojedyncze karty** mają dziś " <>
        Enum.join(names, ", ") <> "; cenę zobaczysz na stronie karty."}
   end
 
@@ -498,7 +545,7 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
       {:h2, "Jedna karta czy otwieranie boosterów"},
       {:p,
        "**Zanim kupisz box dla jednej karty, sprawdź, ile kosztuje jej wylosowanie, " <>
-         "a ile ona sama.** Bierzemy najnowszy set z podanymi szansami: #{chase.set}. " <>
+         "a ile ona sama.** Bierzemy najnowszy set, którego szanse znamy: #{chase.set}. " <>
          "Szansa na kartę tej rzadkości (#{Rarities.label(chase.card.rarity)}) to " <>
          "**1 na #{Format.number(chase.packs)}** boosterów."},
       chase_compare(chase),
@@ -538,7 +585,8 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
   defp chase_note(chase) do
     "Koszt wylosowania **#{Format.price(chase.cost)}** przy cenie karty " <>
       "**#{Format.price(chase.card.price)}**: kup kartę. Otwieranie ma sens tylko wtedy, " <>
-      "gdy samo w sobie jest celem."
+      "gdy samo w sobie jest celem. Karta to trend Cardmarket, booster — najtańsza oferta " <>
+      "polskiego sklepu; obie bez dostawy."
   end
 
   # The price per booster of every kind whose contents the catalogue knows, as
@@ -595,7 +643,6 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
   defp offer_section(rows) do
     [
       {:h2, "Jak porównać ofertę, żeby nie przepłacić na dostawie"},
-      {:p, "**Porównuj cenę z dostawą, nie samą cenę.**"},
       {:marks,
        [
          %{
@@ -619,7 +666,7 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
                "nie porównuj jej z produktem na stanie."
          }
        ]}
-    ] ++ basket_blocks(rows)
+    ] ++ basket_blocks(rows) ++ delivery_lessons(rows)
   end
 
   # The basket as the sum a reader pays: the cheapest product, its own shop's
@@ -663,6 +710,31 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
 
   defp total_value(_price, _unknown), do: "produkt bez dostawy"
 
+  # The basket's payoff, and only when the arithmetic earns it: a delivery
+  # above half the product's price doubles what one booster costs.
+  defp delivery_lessons(%{cheapest: nil}), do: []
+
+  defp delivery_lessons(rows) do
+    cheapest = rows.cheapest
+    shop = Enum.find(rows.shops, &(&1.key == cheapest.shop))
+
+    case shop && shop.delivery_from do
+      %Decimal{} = delivery ->
+        if Decimal.compare(delivery, Decimal.div(cheapest.price, 2)) == :gt do
+          [
+            {:p,
+             "Dostawa kosztuje więcej niż połowę boostera: jeden kup na miejscu, a większe " <>
+               "zamówienie dołóż do progu darmowej dostawy."}
+          ]
+        else
+          []
+        end
+
+      _unknown ->
+        []
+    end
+  end
+
   defp free_step(%{free_from: nil}) do
     "Sklep podaje próg darmowej dostawy w swoim cenniku; dziś nie znamy żadnego."
   end
@@ -683,28 +755,32 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
            icon: :document,
            title: "Firma i rejestr",
            text:
-             "Regulamin musi podać firmę i numer rejestrowy — w praktyce NIP albo KRS. " <>
-               "Sprawdź go w CEIDG (działalność) albo w KRS (spółka)."
+             "Sklep musi podać firmę i numer, pod którym jest zarejestrowana — w praktyce " <>
+               "NIP albo KRS. Sprawdź go w CEIDG (działalność) albo w KRS (spółka)."
          },
          %{
            icon: :calendar,
            title: "Termin",
-           text: "Regulamin musi podać termin realizacji. Szukaj daty, nie słowa „szybko”."
+           text:
+             "Sklep musi przed zamówieniem podać termin realizacji. Szukaj daty, nie słowa „szybko”."
          },
          %{
            icon: :card,
            title: "Płatność",
            text:
-             "Płać kartą albo przez platformę, która zwraca pieniądze, gdy sprzedawca " <>
-               "zawiedzie; przelew na konto nieznanego sklepu tego nie daje."
+             "**To nasza rada: płać przez platformę, która cię chroni.** Allegro zwraca do " <>
+               "20 000 zł, " <>
+               "gdy sprzedający nie rozwiąże problemu, a Cardmarket trzyma pieniądze przy " <>
+               "śledzonej przesyłce."
          },
          %{
            icon: :parcel,
            title: "Gdy paczka nie przyjdzie",
            text:
-             "Sprzedawca ma 30 dni na wydanie rzeczy, chyba że umówiliście się inaczej; " <>
-               "potem wyznacz mu dodatkowy termin na piśmie. Reklamację rozpatruje w 14 dni, " <>
-               "a za paczkę w drodze odpowiada on, nie kurier."
+             "Sprzedawca ma 30 dni na wydanie rzeczy, chyba że umówiliście się inaczej. Gdy " <>
+               "minie, wyznacz dodatkowy termin; jeśli i w nim nie wyda, możesz odstąpić od " <>
+               "umowy. Reklamację rozpatruje w 14 dni, a brak odpowiedzi znaczy, że ją uznał. " <>
+               "Za paczkę w drodze odpowiada on, chyba że sam wybrałeś przewoźnika."
          }
        ]}
     ]
@@ -715,8 +791,10 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
     [
       {:h2, "Zwrot zafoliowanego pudełka"},
       {:p,
-       "**Zafoliowane pudełko kupione przez internet odeślesz bez przyczyny w 14 dni, " <>
-         "na twój koszt; otwarte też ma 14 dni, ale sklep może obniżyć kwotę zwrotu.**"},
+       "**Pudełko kupione przez internet odeślesz bez podania przyczyny. Masz 14 dni na " <>
+         "odstąpienie od otrzymania paczki, a na odesłanie kolejne 14 dni od złożenia " <>
+         "oświadczenia. Odesłanie płacisz ty, chyba że sklep zgodził się je ponieść albo nie " <>
+         "powiedział, że jest po twojej stronie.**"},
       {:diagram,
        %{
          kind: :sealed_pair,
@@ -729,32 +807,44 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
          labels: ["zafoliowane", "otwarte"]
        }},
       {:p,
-       "**Ustawa nie wyłącza kart.** Wymienia wyłączenia i żadne nie dotyczy kart: " <>
-         "zapieczętowane opakowanie liczy się tylko wtedy, gdy po otwarciu nie da się go " <>
-         "zwrócić ze względu na zdrowie lub higienę (UOKiK podaje soczewki kontaktowe). " <>
-         "Przeczytaj, co sklep pisze o otwartych pudełkach, zanim kupisz. **Informacja:** " <>
-         "sklep musi powiedzieć, kiedy zwrot nie przysługuje; jeśli nie podał prawa " <>
-         "odstąpienia, nie może potrącić opłaty za korzystanie."}
+       "**Otwarte pudełko też odeślesz, ale sklep może obniżyć kwotę zwrotu.** Możesz " <>
+         "obejrzeć towar tak, jak w sklepie; otwarcie boosterów to już korzystanie i za nie " <>
+         "odpowiadasz. Przeczytaj, co sklep pisze o otwartych pudełkach. **Wyjątek dotyczy " <>
+         "towaru, którego po otwarciu nie można zwrócić ze względu na zdrowie lub higienę:** " <>
+         "UOKiK podaje soczewki kontaktowe, a kart tam nie wymieniono. Sklep musi powiedzieć, " <>
+         "kiedy zwrot nie przysługuje; jeśli nie podał prawa odstąpienia, nie odpowiadasz za " <>
+         "zmniejszenie wartości towaru."}
     ]
   end
 
-  # 7. A pre-order's calendar, then the reprint note and today's leaflets.
+  # 7. A pre-order's calendar (only while a premiere is still ahead), the
+  # reprint note, and today's leaflets when there are any.
   defp preorder_section(data) do
     [
-      {:h2, "Przedsprzedaż, dodruki i gazetki"},
+      {:h2, preorder_title(data.retail)},
       {:p,
-       "**W przedsprzedaży ryzykujesz termin: sprawdź premierę, termin realizacji " <>
-         "i to, czy zdążysz na swoje granie.**"},
+       "**W przedsprzedaży kupujesz termin, a nie towar.** Sprawdź premierę i termin " <>
+         "realizacji, żeby wiedzieć, czy zdążysz na swoje granie. **Data z przedsprzedaży to " <>
+         "wasz umówiony termin:** gdy minie, wyznacz sklepowi dodatkowy czas, a jeśli i wtedy " <>
+         "nic nie przyjdzie, możesz odstąpić od umowy."},
       timeline(%{set: data.prices.newest, premiere: data.premiere}),
       {:p,
-       "**Dodruki.** Notatka wydawcy z 26 maja 2026: z powodu bardzo dużego popytu " <>
-         "brakuje części produktów, więc dodruki trafią do sprzedawców „tak szybko, jak to " <>
-         "możliwe i z maksymalną wydajnością”. To ówczesna zapowiedź, nie gwarancja."},
+       "**Dodruki.** Wydawca zaktualizował notatkę 26 maja 2026: popyt jest tak duży, że " <>
+         "brakuje części produktów, a dodruki trafią do sprzedawców „tak szybko, jak to " <>
+         "możliwe i z maksymalną wydajnością”. To zapowiedź, nie gwarancja terminu. Linię cen " <>
+         "z ostatnich 30 dni znajdziesz na stronie produktu."},
       retail(data.retail)
     ]
+    |> List.flatten()
+    |> Enum.reject(&(&1 in [nil, false]))
   end
 
-  defp timeline(%{set: set, premiere: premiere}) do
+  defp preorder_title([]), do: "Przedsprzedaż i dodruki"
+  defp preorder_title(_deals), do: "Przedsprzedaż, dodruki i gazetki"
+
+  defp timeline(%{premiere: nil}), do: nil
+
+  defp timeline(%{set: set, premiere: %Date{} = premiere}) do
     {:timeline,
      %{
        title: "Przedsprzedaż krok po kroku",
@@ -774,17 +864,17 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
              },
              %{
                when: premiere_label(premiere),
-               text: "Premiera serii: od tego dnia sklep może wysłać zamówienie.",
+               text: "Premiera zestawu. Ta data to wasz umówiony termin wysyłki.",
                state: :hold
              },
              %{
                when: "Wysyłka",
-               text: "Sklep realizuje zamówienie w terminie z regulaminu.",
+               text: "Sklep wysyła zamówienie w terminie, który podał przed zakupem.",
                state: :hold
              },
              %{
                when: "14 dni",
-               text: "Od otrzymania paczki masz 14 dni na zwrot.",
+               text: "Od otrzymania paczki masz 14 dni na odstąpienie.",
                state: :back
              }
            ]
@@ -794,11 +884,10 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
   end
 
   defp premiere_label(%Date{} = date), do: Format.date(date)
-  defp premiere_label(_unknown), do: "Premiera"
 
-  defp retail([]) do
-    {:p, "**Gazetki sieci.** Dziś nie mamy żadnej aktualnej oferty z gazetki."}
-  end
+  # No current leaflet deal means no leaflet block: the heading loses the word
+  # rather than the section advertising a gap.
+  defp retail([]), do: nil
 
   defp retail(deals) do
     [
