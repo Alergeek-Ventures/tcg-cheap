@@ -611,6 +611,11 @@ defmodule TcgCheapWeb.ArticleComponents do
   the cells as a labelled grid; from 48rem the same rows are a real table.
   """
   def compare_list(assigns) do
+    # One glyph repeated down every row tells the reader nothing: the column
+    # appears only when the rows differ in kind.
+    icons = assigns.list.rows |> Enum.map(& &1[:icon]) |> Enum.uniq()
+    assigns = assign(assigns, show_icon?: length(icons) > 1)
+
     ~H"""
     <table :if={@list.rows != []} class="article-compare-list">
       <thead>
@@ -623,7 +628,7 @@ defmodule TcgCheapWeb.ArticleComponents do
         <tr :for={row <- @list.rows}>
           <th scope="row">
             <span class="article-compare-list-head">
-              <.place_icon icon={row[:icon]} />
+              <.place_icon :if={@show_icon?} icon={row[:icon]} />
               <span class="article-compare-list-name">
                 <a :if={row[:url]} href={row.url} rel="noopener">{inline(row.name)}</a>
                 <span :if={!row[:url]}>{inline(row.name)}</span>
