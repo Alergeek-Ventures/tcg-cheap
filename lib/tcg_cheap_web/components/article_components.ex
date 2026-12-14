@@ -2118,7 +2118,7 @@ defmodule TcgCheapWeb.ArticleComponents do
   """
   def photos(assigns) do
     ~H"""
-    <figure :if={@photos.items != []} class={photos_class(@photos)}>
+    <figure :if={@photos.items != []} class={photos_class(@photos)} style={@photos[:style]}>
       <div class={["article-photos-row", length(@photos.items) > 1 && "article-photos-pair"]}>
         <img
           :for={item <- @photos.items}

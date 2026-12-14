@@ -680,7 +680,7 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
   defp choice_rows(paths) do
     [
       %{
-        icon: :desk,
+        icon: :shop,
         name: "Commony i uncommony",
         key: "skup: 10 gr za kartę",
         line:
@@ -688,19 +688,19 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
             link_or_text("przewodnik po bulku", paths.bulk) <> "."
       },
       %{
-        icon: :marketplace,
+        logo: "/images/brands/vinted.svg",
         name: "Karta za kilka–kilkanaście złotych",
         key: "Vinted: w pakiecie albo w zestawie",
         line: "Kupujący dokłada do ceny zwykle 5% + 2,90 zł i etykietę."
       },
       %{
-        icon: :marketplace,
+        logo: "/images/brands/vinted.svg",
         name: "Pojedyncza karta do kilkuset złotych",
         key: "Vinted: cała cena",
         line: "Powyżej kilkuset złotych rośnie ryzyko sporu o podróbkę."
       },
       %{
-        icon: :forum,
+        logo: "/images/brands/cardmarket.png",
         name: "Karta za ponad tysiąc złotych",
         key: "Cardmarket z Trustee",
         line:
@@ -708,18 +708,13 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
             link_or_text("jak działa ochrona", paths.guarantee) <> "."
       },
       %{
-        icon: :firm,
-        name: "Slab PSA, CGC albo BGS",
+        icon: :shop,
+        name: "Slab albo produkty sealed",
         key: "skup: 50–70% wartości",
         line:
-          "Card Gallery przyjmuje slaby. Co daje gradowanie, opisuje " <>
+          "Card Gallery przyjmuje slaby (PSA, CGC, BGS) oraz booster boxy, ETB, " <>
+            "blistry i 3-packi. Co daje gradowanie, opisuje " <>
             link_or_text("przewodnik po gradowaniu", paths.grading) <> "."
-      },
-      %{
-        icon: :shop,
-        name: "Produkty sealed",
-        key: "skup: 50–70% wartości",
-        line: "Booster boxy, ETB, blistry i 3-packi też przyjmuje Card Gallery."
       },
       %{
         icon: :shop,
