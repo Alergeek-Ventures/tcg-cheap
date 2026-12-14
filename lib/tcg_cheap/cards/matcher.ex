@@ -482,7 +482,8 @@ defmodule TcgCheap.Cards.Matcher do
       language: language(title, category),
       condition: condition(title),
       grading: grading(title),
-      variant: variant(title, category, text),
+      print_prefix: print_prefix?(title),
+      variant: variant(title, category, text, print_prefix?(title)),
       code: code,
       number_evidence: %{code: code_number, fraction: fraction && Enum.at(fraction, 1)},
       number_conflict:
@@ -591,8 +592,19 @@ defmodule TcgCheap.Cards.Matcher do
        ),
        do: :special,
        else:
-         variant(residual, parsed.category, Matcher.normalize(residual <> " " <> parsed.category))
+         variant(
+           residual,
+           parsed.category,
+           Matcher.normalize(residual <> " " <> parsed.category),
+           parsed.print_prefix
+         )
   end
+
+  # "xWHT 081": the shop's own marker of a pattern print, next to the plain
+  # print of the same set and number. It is a lower-case x directly before an
+  # upper-case set code; "XYP 12" and "Xatu 25/75" are a code and a name.
+  defp print_prefix?(title),
+    do: Regex.match?(CompiledRegex.get(fn -> ~r/\bx[A-Z]{2,5}\s+\d/ end), title)
 
   defp energy_pattern?(title),
     do:
@@ -601,12 +613,12 @@ defmodule TcgCheap.Cards.Matcher do
         title
       )
 
-  defp variant(title, category, text) do
+  defp variant(title, category, text, print_prefix) do
     normalized = Matcher.normalize(title)
     energy_pattern = energy_pattern?(title)
 
     cond do
-      energy_pattern or Regex.match?(special_regex(), text) ->
+      print_prefix or energy_pattern or Regex.match?(special_regex(), text) ->
         :special
 
       reverse?(normalized) ->
@@ -644,15 +656,23 @@ defmodule TcgCheap.Cards.Matcher do
   defp set_code_number(title, fraction) do
     case Regex.run(
            CompiledRegex.get(fn ->
-             ~r/\b(?!(?:EX|GX)\b)((?=[A-Z0-9]{0,4}[A-Z])[A-Z0-9]{2,5})\s+((?:TG|GG|SV)?\d{1,4})\b/
+             ~r/\b(?!(?:EX|GX)\b)([Xx]?(?=[A-Z0-9]{0,4}[A-Z])[A-Z0-9]{2,5})\s+((?:TG|GG|SV)?\d{1,4})\b/
            end),
            title
          ) do
-      [_, code, number] -> {String.downcase(code), number}
+      [_, code, number] -> {code |> without_print_prefix() |> String.downcase(), number}
       nil when is_nil(fraction) -> dash_code_number(title) || compact_promo(title)
       nil -> {nil, nil}
     end
   end
+
+  # A shop marks a pattern print of the same card by putting "x" in front of the
+  # set code ("xWHT 081", "xPRE 009"): the set and the number stay the plain
+  # card's, and the print itself is named in the title.
+  defp without_print_prefix("x" <> <<first, _::binary>> = code) when first in ?A..?Z,
+    do: binary_part(code, 1, byte_size(code) - 1)
+
+  defp without_print_prefix(code), do: code
 
   # Some shops put the set code between dashes: "Absol - PFL - 063". Only a
   # three-character label is read this way, the modern set abbreviations; a
