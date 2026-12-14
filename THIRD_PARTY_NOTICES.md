@@ -91,24 +91,24 @@ GAME FREAK. The models and embeddings above grant no rights in them.
 
 ## Brand marks
 
-`priv/static/images/brands/` holds the marks of the shops, marketplaces and
-grading companies the buying and selling guides name in their text. Each file
-was downloaded unmodified and is shown only beside the company's own name,
-which stays in the page as text; the guides name no company as an endorsement.
-The marks remain the trademarks of their owners.
+`priv/static/images/brands/` holds the marks of the marketplaces and grading
+companies the buying and selling guides name in their text. Each is shown only
+beside the company's own name, which stays in the page as text; the guides
+name no company as an endorsement. The marks themselves are not redrawn or
+recoloured; where noted, an opaque background around the mark was made
+transparent and the empty margin trimmed. The marks remain the trademarks of
+their owners.
 
 | File | Company | Source | Licence or terms |
 | --- | --- | --- | --- |
-| `vinted.svg` | Vinted | https://www.vinted.com/ (header asset, `marketplace-web-assets.vinted.com`) | No licence published; trademark of Vinted |
-| `olx.svg` | OLX | https://commons.wikimedia.org/wiki/File:OLX_logo.svg | Public domain (PD-textlogo), trademarked |
+| `vinted.svg` | Vinted | https://commons.wikimedia.org/wiki/File:Vinted_Logo_2022.svg | Trademark of Vinted |
+| `olx.svg` | OLX | https://commons.wikimedia.org/wiki/File:OLX_2019.svg | Trademark of OLX |
 | `allegro.svg` | Allegro | https://commons.wikimedia.org/wiki/File:Allegro.pl_sklep.svg | Public domain (pd-text), trademarked |
-| `allegro-lokalnie.png` | Allegro Lokalnie | https://allegrolokalnie.pl/ (site logo asset) | No licence published; trademark of Allegro |
-| `cardmarket.png` | Cardmarket | https://news.cardmarket.com/ (site logo asset) | All rights reserved, Sammelkartenmarkt GmbH & Co. KG |
-| `cgc.svg` | CGC | https://www.cgccards.com/ (site logo set) | All rights reserved, Certified Guaranty Company, LLC |
-| `pca.png` | PCA | https://pcagrade.com/ (navbar logo) | All rights reserved, PCA |
-| `aog.jpg` | AOG | https://ao-grading.com/ (brand asset) | All rights reserved, Absolute Objective GmbH & Co. KG |
-| `facebook.png` | Facebook | https://www.meta.com/brand/resources/facebook/logo/ | Meta brand guidelines |
+| `allegro-lokalnie.png` | Allegro Lokalnie | https://allegrolokalnie.pl/ (site logo asset; white background made transparent) | No licence published; trademark of Allegro |
+| `cardmarket.png` | Cardmarket | https://help.cardmarket.com/en/Downloads (horizontal trademark) | All rights reserved, Sammelkartenmarkt GmbH & Co. KG |
+| `cgc.svg` | CGC | https://www.cgccards.com/ (site logo set, trimmed) | All rights reserved, Certified Guaranty Company, LLC |
+| `pca.png` | PCA | https://pcagrade.com/ (navbar logo; white background made transparent) | All rights reserved, PCA |
+| `psa.png` | PSA | https://commons.wikimedia.org/wiki/File:Professional_Sports_Authenticator_Logo.png (trimmed) | Trademark of Collectors Universe |
+| `facebook.svg` | Facebook | https://commons.wikimedia.org/wiki/File:Facebook_logo_and_wordmark.svg | Trademark of Meta Platforms |
 
-PSA has no mark in this repository: psacard.com refuses automated requests and
-Wikimedia Commons holds no file for it, so the grading guide names PSA in text
-only.
+AOG has no mark in this repository: the grading guide names it in text only.
