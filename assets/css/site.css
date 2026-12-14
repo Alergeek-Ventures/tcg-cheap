@@ -819,6 +819,9 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
   }
   .guide-world .article-table-prose td:first-child { font: 700 1.25rem/1.2 "Barlow Condensed", sans-serif; padding-block: .25rem; }
   .guide-world .article-table-prose td:first-child::before { content: none; }
+  /* The answers are sentences, so they keep the page's reading face instead of
+     the stacked table's condensed figures; the bold inside them still reads. */
+  .guide-world .article-table-prose td:not(:first-child) { font: 400 1rem/1.5 "Azeret Mono", ui-monospace, monospace; }
 }
 
 /* The dearest-products ranking: on a phone the product takes its own line and
