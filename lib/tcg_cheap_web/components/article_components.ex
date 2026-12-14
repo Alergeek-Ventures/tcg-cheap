@@ -49,7 +49,7 @@ defmodule TcgCheapWeb.ArticleComponents do
           :if={section.logo}
           class="article-section-logo"
           src={section.logo.src}
-          alt={section.logo.name}
+          alt=""
           height="24"
           loading="lazy"
         />{inline(section.title)}
@@ -664,11 +664,11 @@ defmodule TcgCheapWeb.ArticleComponents do
                   row[:logo_tall] && "article-compare-list-logo-tall"
                 ]}
                 src={row.logo}
-                alt={row[:logo_name] || row.name}
+                alt=""
                 height="22"
                 loading="lazy"
               />
-              <.place_icon :if={!row[:logo] and @show_mark?} icon={row[:icon]} />
+              <.place_icon :if={!row[:logo] and @show_mark? and row[:icon]} icon={row[:icon]} />
               <span class="article-compare-list-name">
                 <a :if={row[:url]} href={row.url} rel="noopener">{inline(row.name)}</a>
                 <span :if={!row[:url]}>{inline(row.name)}</span>

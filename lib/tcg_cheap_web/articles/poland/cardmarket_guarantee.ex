@@ -69,15 +69,14 @@ defmodule TcgCheapWeb.Articles.Poland.CardmarketGuarantee do
 
   # The page's opening picture: who holds the money between the payment and
   # the confirmation - a hand with the banknote, Cardmarket's own mark on the
-  # plate while it holds the money, a hand taking it. The caption spells out
-  # what the one coloured panel means.
+  # plate while it holds the money, a hand taking it.
   defp money_path do
     %{
       title: "Droga pieniędzy: kupujący, Cardmarket, sprzedawca",
       steps: [
         %{
           label: "Płacisz",
-          text: "Cena karty i dostawa trafiają do Cardmarketu, nie do sprzedawcy.",
+          text: "Kartę i dostawę opłacasz Cardmarketowi, nie sprzedawcy.",
           state: :pay,
           drawing: :hand_pay
         },
@@ -93,16 +92,13 @@ defmodule TcgCheapWeb.Articles.Poland.CardmarketGuarantee do
           state: :neutral,
           drawing: :hand_receive
         }
-      ],
-      note:
-        "Granat znaczy, że pieniądze gdzieś czekają; atrament – że płacisz albo " <>
-          "że dostaje je sprzedawca."
+      ]
     }
   end
 
   defp lead do
-    "Przy śledzonej przesyłce Cardmarket, z nielicznymi wyjątkami, trzyma pieniądze " <>
-      "sprzedawcy, dopóki nie potwierdzisz odbioru; jeśli paczka zginie, dostajesz " <>
+    "Przy śledzonej przesyłce Cardmarket trzyma pieniądze sprzedawcy, dopóki nie " <>
+      "potwierdzisz odbioru – z nielicznymi wyjątkami. Jeśli paczka zginie, dostajesz " <>
       "zwrot. Przesyłkę bez śledzenia system potwierdza sam."
   end
 
@@ -113,13 +109,13 @@ defmodule TcgCheapWeb.Articles.Poland.CardmarketGuarantee do
       %{
         label: "Śledzenie",
         value: "25 €",
-        caption: "powyżej tej kwoty obowiązkowe",
+        caption: "powyżej tej kwoty jest obowiązkowe",
         detail: nil
       },
       %{
         label: "Zgubione przesyłki",
         value: "2%",
-        caption: "powyżej tego udziału śledzenie obowiązkowe",
+        caption: "powyżej tego udziału śledzenie jest obowiązkowe",
         detail: nil
       }
     ]
@@ -211,7 +207,7 @@ defmodule TcgCheapWeb.Articles.Poland.CardmarketGuarantee do
     %{
       explanation:
         "Dziesięć procent za stopień różnicy to **propozycja**, a nie należne " <>
-          "uprawnienie: przy karcie „played” możesz jej nie przyjąć, a gdy strony się " <>
+          "uprawnienie. Przy karcie „played” możesz jej nie przyjąć. Gdy strony się " <>
           "nie zgodzą, sprawę przejmuje obsługa klienta." <>
           " Zasady nie podają terminu na zgłoszenie stanu karty.",
       cases: [
@@ -222,13 +218,13 @@ defmodule TcgCheapWeb.Articles.Poland.CardmarketGuarantee do
             %{
               label: "Czego możesz żądać",
               text:
-                "Zwrotu części ceny: propozycja to 10% wartości produktu za każdy " <>
+                "Zwrotu części ceny. Propozycja to 10% wartości produktu za każdy " <>
                   "stopień różnicy w ocenie stanu."
             },
             %{label: "W jakim czasie", text: "Zgłoś różnicę, gdy ją zobaczysz."},
             %{
               label: "Kto płaci za odesłanie",
-              text: "Zasady stanu karty tego nie mówią; spór rozstrzyga obsługa klienta."
+              text: "Zasady stanu karty tego nie mówią. Spór rozstrzyga obsługa klienta."
             },
             %{
               label: "Kiedy przysługuje",
@@ -246,8 +242,8 @@ defmodule TcgCheapWeb.Articles.Poland.CardmarketGuarantee do
             %{
               label: "Kiedy przysługuje",
               text:
-                "Tylko gdy sprzedaje firma, kupuje osoba prywatna, a adres kupującego lub " <>
-                  "sprzedawcy jest w UE."
+                "Tylko gdy sprzedaje firma i kupuje osoba prywatna, a adres kupującego " <>
+                  "lub sprzedawcy jest w UE."
             }
           ]
         }
@@ -256,13 +252,13 @@ defmodule TcgCheapWeb.Articles.Poland.CardmarketGuarantee do
   end
 
   defp help_sentence do
-    "Pełne zasady opisują " <>
-      ArticleText.link("strony pomocy Cardmarket po angielsku", @help_url) <> "."
+    "Pełne zasady przeczytasz " <>
+      ArticleText.link("na stronach pomocy Cardmarket po angielsku", @help_url) <> "."
   end
 
   defp facts_note(checked_on) do
     Format.sentence(
-      "Zasady Cardmarketu i polskie prawa konsumenta sprawdzone " <>
+      "Zasady Cardmarketu i polskie prawa konsumenta sprawdziliśmy " <>
         Format.date(checked_on) <> "."
     )
   end
