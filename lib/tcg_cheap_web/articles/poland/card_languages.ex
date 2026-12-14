@@ -93,13 +93,15 @@ defmodule TcgCheapWeb.Articles.Poland.CardLanguages do
   def data(region, _now) do
     rows = Rows.booster_prices(region)
     pair = Rows.edition_pair(region)
+    newest_products = newest_products(rows.products, pair[:en])
 
     %{
       today: rows.today,
       cheapest: rows.cheapest,
       newest: rows.newest,
       pair: pair,
-      tiles: tiles(rows.products, pair[:en]),
+      tiles: Enum.map(newest_products, &tile/1),
+      newest_scope: newest_scope(newest_products),
       prices_path: Paths.page_path(region, :booster_prices),
       fakes_path: Paths.page_path(region, {:article, :fakes}),
       facts_checked_on: @facts_checked_on
@@ -109,22 +111,28 @@ defmodule TcgCheapWeb.Articles.Poland.CardLanguages do
   # The newest set's products with a stored photo, in a full row's count: two
   # on a phone, four when there are that many. The pair's English booster is
   # left out: it stands in the pair above, and one product is shown once.
-  defp tiles(products, pair_booster) do
-    tiles =
+  defp newest_products(products, pair_booster) do
+    products =
       products
       |> Enum.filter(& &1.photo.image)
       |> Enum.reject(&(pair_booster && &1.name == pair_booster.name))
 
-    tiles
-    |> Enum.take(if length(tiles) >= @tiles, do: @tiles, else: 2)
-    |> Enum.map(fn product ->
-      Map.merge(product.photo, %{
-        name: product.name,
-        price: Format.price(product.price),
-        note: note(product),
-        path: product.path
-      })
-    end)
+    Enum.take(products, if(length(products) >= @tiles, do: @tiles, else: 2))
+  end
+
+  defp tile(product) do
+    Map.merge(product.photo, %{
+      name: product.name,
+      price: Format.price(product.price),
+      note: note(product),
+      path: product.path
+    })
+  end
+
+  # The sentence above the tiles names the shops they come from: Polish shops
+  # only when every tile is one, otherwise shops that deliver to Poland.
+  defp newest_scope(products) do
+    if Enum.all?(products, &(&1.basis == :domestic)), do: :domestic, else: :abroad
   end
 
   defp note(product) do
@@ -179,7 +187,7 @@ defmodule TcgCheapWeb.Articles.Poland.CardLanguages do
   defp english_section(%{tiles: tiles, newest: newest} = data) do
     [
       {:h2, "Angielskie karty w sklepach"},
-      {:p, newest_sentence(newest)},
+      {:p, newest_sentence(newest, data.newest_scope)},
       {:products, tiles},
       {:p,
        "Ceny wszystkich boosterów znajdziesz na stronie " <>
@@ -187,13 +195,17 @@ defmodule TcgCheapWeb.Articles.Poland.CardLanguages do
     ]
   end
 
-  defp newest_sentence(nil) do
-    "Produkty z najnowszego zestawu kosztują dziś w polskich sklepach:"
+  defp newest_sentence(nil, scope) do
+    "Produkty z najnowszego zestawu kosztują dziś " <> shops_scope(scope) <> ":"
   end
 
-  defp newest_sentence(newest) do
-    "Najnowszy zestaw to " <> newest <> ". Jego produkty kosztują dziś w polskich sklepach:"
+  defp newest_sentence(newest, scope) do
+    "Najnowszy zestaw to " <>
+      newest <> ". Jego produkty kosztują dziś " <> shops_scope(scope) <> ":"
   end
+
+  defp shops_scope(:domestic), do: "w polskich sklepach"
+  defp shops_scope(:abroad), do: "w sklepach, które wysyłają do Polski"
 
   defp language_section(data) do
     [
@@ -240,9 +252,8 @@ defmodule TcgCheapWeb.Articles.Poland.CardLanguages do
     "Regulamin (rozdział 2.1) zalicza japońskie karty do **oznaczonych**, czyli " <>
       "takich, które rozpoznasz bez odwracania. Japoński rewers różni się " <>
       "od rewersów wszystkich innych kart Pokémon. Kartami oznaczonymi nie wolno " <>
-      "grać na żadnym turnieju Play! Pokémon. Karta musi też pasować do " <>
-      "formatu turnieju. W formacie Standard grasz kartami z zestawów, które " <>
-      "wydawca akurat dopuszcza."
+      "grać na żadnym turnieju Play! Pokémon – ani w formacie Standard, ani w " <>
+      "żadnym innym."
   end
 
   # The whole rule for languages: the rating zone decides at Championship
@@ -260,9 +271,7 @@ defmodule TcgCheapWeb.Articles.Poland.CardLanguages do
     %{
       kind: :card_backs_edition,
       title: "Rewers angielski i japoński",
-      description:
-        "Dwa rewersy obok siebie: po lewej angielski w niebieskiej ramce, po prawej " <>
-          "japoński w żółtej. Środek wygląda tak samo.",
+      description: "Dwa rewersy obok siebie: angielski po lewej, japoński po prawej.",
       callouts: [
         "Angielski: niebieska ramka.",
         "Japoński: żółta ramka, reszta bez zmian."
