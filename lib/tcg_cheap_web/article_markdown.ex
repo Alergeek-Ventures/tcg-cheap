@@ -209,6 +209,22 @@ defmodule TcgCheapWeb.ArticleMarkdown do
     )
   end
 
+  # The compact comparison list as its table: the place with its key fact and
+  # muted line in the first cell, then one column per short cell.
+  defp block({:compare_list, list}) do
+    head = fn row ->
+      join(
+        [linked(row.name, row[:url]), inline(row[:key] || ""), inline(row[:line] || "")],
+        " — "
+      )
+    end
+
+    PageMarkdown.table(
+      [gettext("Miejsce") | Enum.map(list[:columns] || [], &inline/1)],
+      Enum.map(list.rows, fn row -> [head.(row) | Enum.map(row[:cells] || [], &inline/1)] end)
+    )
+  end
+
   # The photographs as the same files the page shows: one image per item, then
   # the caption's lines and the credit the licence asks for.
   defp block({:photos, photos}) do
