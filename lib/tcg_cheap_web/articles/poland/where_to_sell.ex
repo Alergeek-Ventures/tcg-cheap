@@ -49,7 +49,7 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
   # rules keep their own date in the note.
   @impl true
   def updated_on(%{today: %Date{} = today}), do: today
-  def updated_on(_data), do: @facts_checked_on
+  def updated_on(_no_data), do: Date.utc_today()
 
   @impl true
   def data(region, _now) do
@@ -60,6 +60,7 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
       cards: card_tiles(value.cards),
       median: value.spread && value.spread.median,
       median_count: value.spread && value.spread.count,
+      basis: value.basis,
       paths: %{
         card_value: Article.path(region, :card_value),
         bulk: TcgCheapWeb.Paths.page_path(region, {:article, :bulk}),
@@ -202,13 +203,19 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
     do: "Dziś katalog nie ma dość ofert ze sklepów w Polsce, żeby podać medianę ceny karty."
 
   # The value guide's own sentence and its own basis: the lowest in-stock shop
-  # price of each card in the Polish shops we read, rounded up to whole złoty.
-  defp median_sentence(%{median: median, median_count: count}) do
+  # price of each card, in the Polish shops or, without one that sells singles,
+  # in the shops abroad that sell here, rounded up to whole złoty.
+  defp median_sentence(%{median: median, median_count: count, basis: basis}) do
     "**Większość kart jest warta niewiele:** połowa z " <>
       Format.cards_of(count) <>
-      " na stanie w polskich sklepach kosztuje najwyżej " <>
+      " " <>
+      in_stock_at(basis) <>
+      " kosztuje najwyżej " <>
       Format.whole_price_ceiling(median) <> "."
   end
+
+  defp in_stock_at(:abroad), do: "na stanie w sklepach z zagranicy"
+  defp in_stock_at(_shops), do: "na stanie w polskich sklepach"
 
   # Plain-word advice, not a figure read from the catalogue: the bands are
   # round enough for a reader to place their own card in one.

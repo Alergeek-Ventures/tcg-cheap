@@ -87,7 +87,7 @@ defmodule TcgCheapWeb.Articles.Poland.CardLanguages do
 
   @impl true
   def updated_on(%{today: %Date{} = today}), do: today
-  def updated_on(_no_data), do: @facts_checked_on
+  def updated_on(_no_data), do: Date.utc_today()
 
   @impl true
   def data(region, _now) do
