@@ -13,7 +13,15 @@ defmodule TcgCheap.Sealed.ShopFeed.ShopRenter do
   cart; for a product that cannot be bought the shop turns the link into a
   waiting-list request (`notify-request`: "Értesítés"). A pre-order (its
   badge or title, `TcgCheap.Sealed.Matcher.preorder_title?/1`) is never in
-  stock. The product's link and image must be on the shop's host or its
+  stock. A shop that states a pre-order in a product's description alone (its
+  `preorder_description_phrases`, or a damaged copy in its
+  `excluded_description_phrases`) has the page of each of its in-stock sealed
+  products read, one request each, and the description read by
+  `TcgCheap.Sealed.ShopFeed.description_mark/2`. A page that answers without a
+  description node, or that is no longer there (404, 410, a redirect, which is
+  not followed), leaves its offer as the listing states it; any other failure
+  to read one ends the fetch, so that a partial read never replaces the shop's
+  stored offers. The product's link and image must be on the shop's host or its
   ShopRenter CDN (`<shop>.cdn.shoprenter.hu`); listings carry no EAN.
 
   Every page states "from - to / total termék": the first page's `to` is the
@@ -26,6 +34,8 @@ defmodule TcgCheap.Sealed.ShopFeed.ShopRenter do
 
   @behaviour TcgCheap.Sealed.ShopFeed
 
+  require Logger
+
   alias TcgCheap.Sealed.{Matcher, Shop, ShopFeed}
   alias TcgCheap.Sealed.ShopFeed.HtmlListing
 
@@ -33,6 +43,16 @@ defmodule TcgCheap.Sealed.ShopFeed.ShopRenter do
   @range ~r/\A(\d+) - (\d+) \/ (\d+) term[ée]k\z/u
   # One request per 3 seconds: ShopRenter shops answer faster requests slowly.
   @pause_ms 3_000
+  # The node a ShopRenter product page states the product's description in: the
+  # whole attribute, as a bare class or `itemprop` would also take a related
+  # product's microdata or a page's `<meta>`.
+  @description ~s(.product-desc[itemprop="description"])
+  # The answers that say the product's page is not there: 404, 410, and a
+  # redirect, which is not followed.
+  @gone [404, 410, 301, 302, 307, 308]
+  # A shop that states a condition in descriptions is read one page per in-stock
+  # offer; a listing with far more is not one this reader knows.
+  @max_description_pages 400
 
   @impl true
   def image_hosts(%Shop{host: host}), do: [host, cdn_host(host)]
@@ -40,7 +60,8 @@ defmodule TcgCheap.Sealed.ShopFeed.ShopRenter do
   @impl true
   def fetch(%Shop{} = shop, req_options) do
     with {:ok, products} <-
-           HtmlListing.read_listings(shop, &read_category(shop, &1, req_options)) do
+           HtmlListing.read_listings(shop, &read_category(shop, &1, req_options)),
+         {:ok, products} <- described(shop, products, req_options) do
       {:ok, HtmlListing.offers(shop, products, &Matcher.sealed_title?/1)}
     end
   end
@@ -187,4 +208,131 @@ defmodule TcgCheap.Sealed.ShopFeed.ShopRenter do
   end
 
   defp shop_path(_href, _shop), do: nil
+
+  # A shop that says in a product's description that the product is a pre-order,
+  # or that its copy is damaged, says so on the product's own page alone: its
+  # listing carries neither (DrawSpot titles its Storm Emerald box a pre-order
+  # there, its pack only in the pack's description). Only the pages of products
+  # that become sealed offers in stock are read, since such a mark changes
+  # nothing for one already out of stock, and a product listed under two paths
+  # is read once.
+  defp described(
+         %Shop{preorder_description_phrases: nil, excluded_description_phrases: nil},
+         products,
+         _req_options
+       ),
+       do: {:ok, products}
+
+  defp described(shop, products, req_options) do
+    to_read =
+      products
+      |> Enum.filter(&marked?(shop, &1))
+      |> Enum.uniq_by(& &1.path)
+
+    with :ok <- few_to_read(length(to_read)),
+         {:ok, marks} <- marks(shop, to_read, req_options) do
+      {:ok, Enum.flat_map(products, &with_description(&1, marks))}
+    end
+  end
+
+  # Whether a product will become an offer: the test `HtmlListing.offers/3`
+  # makes on the title, so that no request is spent on a product it drops
+  # (DrawSpot's Mystery Bag is no sealed product) and that product takes no
+  # place under the cap either.
+  defp marked?(shop, %{in_stock: true, path: path, title: title}) when is_binary(path) do
+    with {:ok, title} <- ShopFeed.title(title),
+         true <- Matcher.sealed_title?(title) and not ShopFeed.excluded_text?(shop, title) do
+      true
+    else
+      _dropped -> false
+    end
+  end
+
+  defp marked?(_shop, _product), do: false
+
+  defp few_to_read(total) when total > @max_description_pages,
+    do: {:error, :too_many_product_pages}
+
+  defp few_to_read(_total), do: :ok
+
+  defp with_description(%{in_stock: true} = product, marks) do
+    case Map.get(marks, product.path) do
+      :preorder -> [%{product | preorder: true, in_stock: false}]
+      :excluded -> []
+      _plain_or_unread -> [product]
+    end
+  end
+
+  defp with_description(product, _marks), do: [product]
+
+  defp marks(shop, products, req_options) do
+    result =
+      Enum.reduce_while(products, {:ok, %{}, 0}, fn product, {:ok, marks, unread} ->
+        case description(shop, product, req_options) do
+          {:ok, mark} -> {:cont, {:ok, Map.put(marks, product.path, mark), unread}}
+          :unread -> {:cont, {:ok, marks, unread + 1}}
+          {:error, reason} -> {:halt, {:error, reason}}
+        end
+      end)
+
+    case result do
+      {:ok, marks, unread} ->
+        warn_unread(shop, unread, length(products))
+        {:ok, marks}
+
+      {:error, reason} ->
+        {:error, reason}
+    end
+  end
+
+  defp warn_unread(_shop, 0, _total), do: :ok
+
+  defp warn_unread(shop, unread, total) do
+    Logger.warning(
+      "sealed fetch #{shop.key}: #{unread} of #{total} product pages carry no description, " <>
+        "their offers as the listing states them"
+    )
+  end
+
+  # The pages the fetch keeps unread, their offer as the listing states it: a
+  # 200 page without a description node, and a page the shop no longer has (404,
+  # 410, or a redirect, which is not followed) - the shop saying the page is not
+  # here, not a refusal or a failure. Anything else - a refusal, a rate limit, a
+  # 5xx, a transport error, a page that cannot be decoded - ends the fetch with
+  # that error, so that a partial read never replaces the shop's stored offers
+  # and the worker's own wait and retry apply. The request is required, not
+  # `optional`: an optional page a host rate-limits with a long `Retry-After`
+  # is only remembered, and every page after it would be skipped while the
+  # fetch still succeeded.
+  defp description(shop, product, req_options) do
+    case ShopFeed.get(shop, product.path, [], req_options, pause_ms: @pause_ms) do
+      {:error, {:http_status, status}} when status in @gone ->
+        :unread
+
+      {:error, reason} ->
+        {:error, reason}
+
+      {:ok, response} ->
+        marked(shop, response)
+    end
+  end
+
+  defp marked(shop, response) do
+    with {:ok, document} <- ShopFeed.html(response) do
+      case description_node(document) do
+        nil -> :unread
+        node -> {:ok, ShopFeed.description_mark(shop, Floki.text(node, sep: " "))}
+      end
+    end
+  end
+
+  # Exactly one node, so that a `<meta itemprop="description">` or a related
+  # product's microdata is never taken for the product's description; a page
+  # with none or several has no description node.
+  defp description_node(document) do
+    case Floki.find(document, @description) do
+      [node] -> node
+      _none_or_several -> nil
+    end
+  end
 end

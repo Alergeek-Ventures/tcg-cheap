@@ -205,6 +205,11 @@ defmodule TcgCheap.Sealed.Shops.Hungary do
       currency: "HUF",
       country: "HU",
       max_pages: 4,
+      # The shop marks a pre-order in the product's description where its title
+      # and stock do not: the Storm Emerald pack reads "Raktáron" in the
+      # listing while its description reads "[ELŐRENDELÉS]" and names the
+      # delivery a week out.
+      preorder_description_phrases: ["előrendelés", "előrendelhető"],
       # https://www.drawspot.hu/fizetes-szallitas-34: Foxpost parcel locker,
       # free to a locker from 20 000 Ft, gross (2026-11-25).
       shipping_from: Decimal.new("1290"),
