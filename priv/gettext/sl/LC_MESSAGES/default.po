@@ -279,6 +279,36 @@ msgstr "Zadnja najnižja cena: %{price} (%{date})."
 msgid "Pokazano %{loaded} z %{count}."
 msgstr "Prikazano: %{loaded} od %{count}."
 
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1281
+#, elixir-autogen, elixir-format
+msgid "Zwykle kosztuje o %{amount} mniej niż %{boosters} osobno (po %{single})."
+msgstr "Običajno stane %{amount} manj kot %{boosters} posebej (po %{single})."
+
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1237
+#, elixir-autogen, elixir-format
+msgid "Zwykle kosztuje o %{amount} mniej niż sam booster (%{single})."
+msgstr "Običajno stane %{amount} manj kot sam booster (%{single})."
+
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1295
+#, elixir-autogen, elixir-format
+msgid "Zwykle kosztuje o %{amount} więcej niż %{boosters} osobno (po %{single})."
+msgstr "Običajno stane %{amount} več kot %{boosters} posebej (po %{single})."
+
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1249
+#, elixir-autogen, elixir-format
+msgid "Zwykle kosztuje o %{amount} więcej niż sam booster (%{single})."
+msgstr "Običajno stane %{amount} več kot sam booster (%{single})."
+
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1269
+#, elixir-autogen, elixir-format
+msgid "Zwykle kosztuje tyle samo co %{boosters} osobno (po %{single})."
+msgstr "Običajno stane isto kot %{boosters} posebej (po %{single})."
+
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1231
+#, elixir-autogen, elixir-format
+msgid "Zwykle kosztuje tyle samo co sam booster (%{single})."
+msgstr "Običajno stane isto kot sam booster (%{single})."
+
 #: lib/tcg_cheap_web/live/browse_live.ex:988
 #: lib/tcg_cheap_web/live/browse_live.ex:1046
 #: lib/tcg_cheap_web/page_markdown.ex:152
@@ -3534,10 +3564,20 @@ msgstr "Danes Elite Trainer Box %{set} stane od %{low} do %{high}."
 msgid "Dziś kosztuje o %{amount} mniej niż sześć boosterów osobno."
 msgstr "Danes stane %{amount} manj kot šest boosterjev posebej."
 
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1052
+#, elixir-autogen, elixir-format
+msgid "Zwykle kosztuje o %{amount} mniej niż sześć boosterów osobno."
+msgstr "Običajno stane %{amount} manj kot šest boosterjev posebej."
+
 #: lib/tcg_cheap_web/live/booster_price_live.ex:1032
 #, elixir-autogen, elixir-format
 msgid "Dziś kosztuje o %{amount} więcej niż sześć boosterów osobno, więc lepiej weź pojedyncze."
 msgstr "Danes stane %{amount} več kot šest boosterjev posebej, zato raje vzemi posamezne."
+
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1041
+#, elixir-autogen, elixir-format
+msgid "Zwykle kosztuje o %{amount} więcej niż sześć boosterów osobno, więc lepiej weź pojedyncze."
+msgstr "Običajno stane %{amount} več kot šest boosterjev posebej, zato raje vzemi posamezne."
 
 #: lib/tcg_cheap_web/live/booster_price_live.ex:226
 #: lib/tcg_cheap_web/live/booster_price_live.ex:643
@@ -4065,6 +4105,11 @@ msgstr "Posamezni booster tu stane %{single}. Temni del traku so boosterji iz š
 #, elixir-autogen, elixir-format
 msgid "Dziś kosztuje tyle samo co sześć boosterów osobno."
 msgstr "Danes stane enako kot šest boosterjev posebej."
+
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1034
+#, elixir-autogen, elixir-format
+msgid "Zwykle kosztuje tyle samo co sześć boosterów osobno."
+msgstr "Običajno stane enako kot šest boosterjev posebej."
 
 #: lib/tcg_cheap_web/live/booster_price_live.ex:1063
 #, elixir-autogen, elixir-format

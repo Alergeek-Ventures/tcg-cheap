@@ -261,6 +261,36 @@ msgstr "Legutóbbi legalacsonyabb ár: %{price} (%{date})."
 msgid "Pokazano %{loaded} z %{count}."
 msgstr "%{loaded} / %{count} látható."
 
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1281
+#, elixir-autogen, elixir-format
+msgid "Zwykle kosztuje o %{amount} mniej niż %{boosters} osobno (po %{single})."
+msgstr "Rendszerint olcsóbb, mint %{boosters} külön (darabja %{single}), a különbség %{amount}."
+
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1237
+#, elixir-autogen, elixir-format
+msgid "Zwykle kosztuje o %{amount} mniej niż sam booster (%{single})."
+msgstr "Rendszerint olcsóbb, mint maga a booster (%{single}), a különbség %{amount}."
+
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1295
+#, elixir-autogen, elixir-format
+msgid "Zwykle kosztuje o %{amount} więcej niż %{boosters} osobno (po %{single})."
+msgstr "Rendszerint drágább, mint %{boosters} külön (darabja %{single}), a különbség %{amount}."
+
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1249
+#, elixir-autogen, elixir-format
+msgid "Zwykle kosztuje o %{amount} więcej niż sam booster (%{single})."
+msgstr "Rendszerint drágább, mint maga a booster (%{single}), a különbség %{amount}."
+
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1269
+#, elixir-autogen, elixir-format
+msgid "Zwykle kosztuje tyle samo co %{boosters} osobno (po %{single})."
+msgstr "Rendszerint ugyanannyiba kerül, mint %{boosters} külön (darabja %{single})."
+
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1231
+#, elixir-autogen, elixir-format
+msgid "Zwykle kosztuje tyle samo co sam booster (%{single})."
+msgstr "Rendszerint ugyanannyiba kerül, mint maga a booster (%{single})."
+
 #: lib/tcg_cheap_web/live/browse_live.ex:988
 #: lib/tcg_cheap_web/live/browse_live.ex:1046
 #: lib/tcg_cheap_web/page_markdown.ex:152
@@ -3480,10 +3510,20 @@ msgstr "Ma egy %{set} Elite Trainer Box %{low}-tól %{high}-ig kapható."
 msgid "Dziś kosztuje o %{amount} mniej niż sześć boosterów osobno."
 msgstr "Ma olcsóbb, mint hat külön booster. Megtakarítás: %{amount}."
 
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1052
+#, elixir-autogen, elixir-format
+msgid "Zwykle kosztuje o %{amount} mniej niż sześć boosterów osobno."
+msgstr "Rendszerint olcsóbb, mint hat külön booster. Megtakarítás: %{amount}."
+
 #: lib/tcg_cheap_web/live/booster_price_live.ex:1032
 #, elixir-autogen, elixir-format
 msgid "Dziś kosztuje o %{amount} więcej niż sześć boosterów osobno, więc lepiej weź pojedyncze."
 msgstr "Ma drágább, mint hat külön booster. A különbség %{amount}, ezért inkább egyesével vedd meg őket."
+
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1041
+#, elixir-autogen, elixir-format
+msgid "Zwykle kosztuje o %{amount} więcej niż sześć boosterów osobno, więc lepiej weź pojedyncze."
+msgstr "Rendszerint drágább, mint hat külön booster. A különbség %{amount}, ezért inkább egyesével vedd meg őket."
 
 #: lib/tcg_cheap_web/live/booster_price_live.ex:226
 #: lib/tcg_cheap_web/live/booster_price_live.ex:643
@@ -4005,6 +4045,11 @@ msgstr "Egy booster ára itt %{single}. A sáv sötét része azt mutatja, menny
 #, elixir-autogen, elixir-format
 msgid "Dziś kosztuje tyle samo co sześć boosterów osobno."
 msgstr "Ma ugyanannyiba kerül, mint hat booster külön."
+
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1034
+#, elixir-autogen, elixir-format
+msgid "Zwykle kosztuje tyle samo co sześć boosterów osobno."
+msgstr "Rendszerint ugyanannyiba kerül, mint hat booster külön."
 
 #: lib/tcg_cheap_web/live/booster_price_live.ex:1063
 #, elixir-autogen, elixir-format

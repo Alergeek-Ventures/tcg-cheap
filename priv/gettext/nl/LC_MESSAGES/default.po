@@ -269,6 +269,36 @@ msgstr "Laatste laagste prijs: %{price} (%{date})."
 msgid "Pokazano %{loaded} z %{count}."
 msgstr "%{loaded} van %{count} getoond."
 
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1281
+#, elixir-autogen, elixir-format
+msgid "Zwykle kosztuje o %{amount} mniej niż %{boosters} osobno (po %{single})."
+msgstr "Meestal kost hij %{amount} minder dan %{boosters} los (à %{single})."
+
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1237
+#, elixir-autogen, elixir-format
+msgid "Zwykle kosztuje o %{amount} mniej niż sam booster (%{single})."
+msgstr "Meestal kost hij %{amount} minder dan de booster alleen (%{single})."
+
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1295
+#, elixir-autogen, elixir-format
+msgid "Zwykle kosztuje o %{amount} więcej niż %{boosters} osobno (po %{single})."
+msgstr "Meestal kost hij %{amount} meer dan %{boosters} los (à %{single})."
+
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1249
+#, elixir-autogen, elixir-format
+msgid "Zwykle kosztuje o %{amount} więcej niż sam booster (%{single})."
+msgstr "Meestal kost hij %{amount} meer dan de booster alleen (%{single})."
+
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1269
+#, elixir-autogen, elixir-format
+msgid "Zwykle kosztuje tyle samo co %{boosters} osobno (po %{single})."
+msgstr "Meestal kost hij hetzelfde als %{boosters} los (à %{single})."
+
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1231
+#, elixir-autogen, elixir-format
+msgid "Zwykle kosztuje tyle samo co sam booster (%{single})."
+msgstr "Meestal kost hij hetzelfde als de booster alleen (%{single})."
+
 #: lib/tcg_cheap_web/live/browse_live.ex:988
 #: lib/tcg_cheap_web/live/browse_live.ex:1046
 #: lib/tcg_cheap_web/page_markdown.ex:152
@@ -3488,10 +3518,20 @@ msgstr "Een Elite Trainer Box van %{set} kost nu tussen %{low} en %{high}."
 msgid "Dziś kosztuje o %{amount} mniej niż sześć boosterów osobno."
 msgstr "Hij kost nu %{amount} minder dan zes boosters los."
 
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1052
+#, elixir-autogen, elixir-format
+msgid "Zwykle kosztuje o %{amount} mniej niż sześć boosterów osobno."
+msgstr "Meestal kost hij %{amount} minder dan zes boosters los."
+
 #: lib/tcg_cheap_web/live/booster_price_live.ex:1032
 #, elixir-autogen, elixir-format
 msgid "Dziś kosztuje o %{amount} więcej niż sześć boosterów osobno, więc lepiej weź pojedyncze."
 msgstr "Hij kost nu %{amount} meer dan zes boosters los, dus koop ze liever los."
+
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1041
+#, elixir-autogen, elixir-format
+msgid "Zwykle kosztuje o %{amount} więcej niż sześć boosterów osobno, więc lepiej weź pojedyncze."
+msgstr "Meestal kost hij %{amount} meer dan zes boosters los, dus koop ze liever los."
 
 #: lib/tcg_cheap_web/live/booster_price_live.ex:226
 #: lib/tcg_cheap_web/live/booster_price_live.ex:643
@@ -4013,6 +4053,11 @@ msgstr "Een losse booster kost hier %{single}. Het donkere deel van de balk staa
 #, elixir-autogen, elixir-format
 msgid "Dziś kosztuje tyle samo co sześć boosterów osobno."
 msgstr "Hij kost nu evenveel als zes boosters los."
+
+#: lib/tcg_cheap_web/live/booster_price_live.ex:1034
+#, elixir-autogen, elixir-format
+msgid "Zwykle kosztuje tyle samo co sześć boosterów osobno."
+msgstr "Meestal kost hij hetzelfde als zes boosters los."
 
 #: lib/tcg_cheap_web/live/booster_price_live.ex:1063
 #, elixir-autogen, elixir-format

@@ -761,16 +761,19 @@ defmodule TcgCheapWeb.BoosterPriceLive do
 
   # "od 339,99 zł, zwykle 379 zł".
   defp price_line(box) do
-    cheapest = box.verdict.cheapest.price
-
-    if box.few_shops? or Decimal.equal?(cheapest, box.price),
-      do: gettext("od %{price}", price: Format.shop_price(cheapest)),
-      else:
+    if typical_basis?(box) and not Decimal.equal?(box.verdict.cheapest.price, box.price),
+      do:
         gettext("od %{low}, zwykle %{typical}",
-          low: Format.shop_price(cheapest),
+          low: Format.shop_price(box.verdict.cheapest.price),
           typical: whole(box.price)
-        )
+        ),
+      else: gettext("od %{price}", price: Format.shop_price(box.verdict.cheapest.price))
   end
+
+  # A box's numbers come from the typical price whenever the shops are many
+  # enough for it, so the sentences about them say "zwykle"; with few shops
+  # they compare cheapest with cheapest and keep "dziś".
+  defp typical_basis?(box), do: not box.few_shops?
 
   defp shelf_price(box) do
     if box.few_shops?,
@@ -1024,14 +1027,30 @@ defmodule TcgCheapWeb.BoosterPriceLive do
   end
 
   defp bundle_note(box) do
+    typical? = typical_basis?(box)
+
     cond do
+      no_extra?(box) and typical? ->
+        gettext("Zwykle kosztuje tyle samo co sześć boosterów osobno.")
+
       no_extra?(box) ->
         gettext("Dziś kosztuje tyle samo co sześć boosterów osobno.")
+
+      Decimal.positive?(box.extra) and typical? ->
+        gettext(
+          "Zwykle kosztuje o %{amount} więcej niż sześć boosterów osobno, więc lepiej weź pojedyncze.",
+          amount: whole(box.extra)
+        )
 
       Decimal.positive?(box.extra) ->
         gettext(
           "Dziś kosztuje o %{amount} więcej niż sześć boosterów osobno, więc lepiej weź pojedyncze.",
           amount: whole(box.extra)
+        )
+
+      typical? ->
+        gettext("Zwykle kosztuje o %{amount} mniej niż sześć boosterów osobno.",
+          amount: whole(Decimal.abs(box.extra))
         )
 
       true ->
@@ -1215,17 +1234,35 @@ defmodule TcgCheapWeb.BoosterPriceLive do
     })
   end
 
-  # "Kosztuje o 154 zł więcej niż 9 boosterów osobno (po 25 zł)."
+  # "Kosztuje o 154 zł więcej niż 9 boosterów osobno (po 25 zł)." The amount
+  # comes from the typical price, so under "od …, zwykle …" the sentence names
+  # that basis.
   defp extra_note(%{boosters: 1} = box) do
     single = whole(box.single)
+    typical? = typical_basis?(box)
 
     cond do
+      no_extra?(box) and typical? ->
+        gettext("Zwykle kosztuje tyle samo co sam booster (%{single}).", single: single)
+
       no_extra?(box) ->
         gettext("Kosztuje tyle samo co sam booster (%{single}).", single: single)
+
+      Decimal.negative?(box.extra) and typical? ->
+        gettext("Zwykle kosztuje o %{amount} mniej niż sam booster (%{single}).",
+          amount: whole(Decimal.abs(box.extra)),
+          single: single
+        )
 
       Decimal.negative?(box.extra) ->
         gettext("Kosztuje o %{amount} mniej niż sam booster (%{single}).",
           amount: whole(Decimal.abs(box.extra)),
+          single: single
+        )
+
+      typical? ->
+        gettext("Zwykle kosztuje o %{amount} więcej niż sam booster (%{single}).",
+          amount: whole(box.extra),
           single: single
         )
 
@@ -1240,10 +1277,24 @@ defmodule TcgCheapWeb.BoosterPriceLive do
   defp extra_note(box) do
     boosters = booster_count_label(box.boosters)
     single = whole(box.single)
+    typical? = typical_basis?(box)
 
     cond do
+      no_extra?(box) and typical? ->
+        gettext("Zwykle kosztuje tyle samo co %{boosters} osobno (po %{single}).",
+          boosters: boosters,
+          single: single
+        )
+
       no_extra?(box) ->
         gettext("Kosztuje tyle samo co %{boosters} osobno (po %{single}).",
+          boosters: boosters,
+          single: single
+        )
+
+      Decimal.negative?(box.extra) and typical? ->
+        gettext("Zwykle kosztuje o %{amount} mniej niż %{boosters} osobno (po %{single}).",
+          amount: whole(Decimal.abs(box.extra)),
           boosters: boosters,
           single: single
         )
@@ -1251,6 +1302,13 @@ defmodule TcgCheapWeb.BoosterPriceLive do
       Decimal.negative?(box.extra) ->
         gettext("Kosztuje o %{amount} mniej niż %{boosters} osobno (po %{single}).",
           amount: whole(Decimal.abs(box.extra)),
+          boosters: boosters,
+          single: single
+        )
+
+      typical? ->
+        gettext("Zwykle kosztuje o %{amount} więcej niż %{boosters} osobno (po %{single}).",
+          amount: whole(box.extra),
           boosters: boosters,
           single: single
         )
