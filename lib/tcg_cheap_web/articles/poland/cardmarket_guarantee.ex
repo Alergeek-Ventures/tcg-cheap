@@ -53,14 +53,12 @@ defmodule TcgCheapWeb.Articles.Poland.CardmarketGuarantee do
   @impl true
   def blocks(data) do
     [
+      {:intro, %{lead: lead(), chips: chips()}},
       {:flow, money_path()},
-      {:lead, lead()},
-      {:chips, chips()},
-      {:diagram, parcel_pair()},
       {:h2, "Gdy paczka nie dotrze"},
       {:timeline, lost_timeline()},
       {:h2, "Gdy nie potwierdzisz odbioru"},
-      {:timeline, confirm_timeline()},
+      {:deadlines, confirm_deadlines()},
       {:h2, "Dwa powody zwrotu"},
       {:cases, remedies()},
       {:p, help_sentence()},
@@ -71,8 +69,9 @@ defmodule TcgCheapWeb.Articles.Poland.CardmarketGuarantee do
   end
 
   # The page's opening picture: who holds the money between the payment and
-  # the confirmation. The closing line is the lead's own promise, drawn as the
-  # fourth state rather than a fourth panel.
+  # the confirmation, each holder drawn as its own object - the buyer's hand
+  # with the banknote, the marketplace's closed safe, the seller's hand taking
+  # the money. The caption spells out what the one coloured object means.
   defp money_path do
     %{
       title: "Droga pieniędzy: kupujący, Cardmarket, sprzedawca",
@@ -80,20 +79,25 @@ defmodule TcgCheapWeb.Articles.Poland.CardmarketGuarantee do
         %{
           label: "Płacisz",
           text: "Cena karty i dostawa trafiają do Cardmarketu, nie do sprzedawcy.",
-          state: :pay
+          state: :pay,
+          drawing: :hand_pay
         },
         %{
           label: "Cardmarket trzyma",
           text: "Pieniądze czekają u Cardmarketu, dopóki nie potwierdzisz odbioru.",
-          state: :hold
+          state: :hold,
+          drawing: :safe
         },
         %{
           label: "Sprzedawca dostaje",
           text: "Po potwierdzeniu Cardmarket przekazuje pieniądze sprzedawcy.",
-          state: :receive
+          state: :neutral,
+          drawing: :hand_receive
         }
       ],
-      note: "Gdy paczka nie dotrze, pieniądze wracają do ciebie, a sprzedawca ich nie dostaje."
+      note:
+        "Granat znaczy, że pieniądze gdzieś czekają; atrament - że płacisz albo " <>
+          "że dostaje je sprzedawca."
     }
   end
 
@@ -122,25 +126,6 @@ defmodule TcgCheapWeb.Articles.Poland.CardmarketGuarantee do
     ]
   end
 
-  # The two parcels the page's thresholds are about, drawn side by side: the
-  # tracked one carries its barcode label, the untracked one an empty outline.
-  # The legend states the difference in words, so nothing is left to the label
-  # on the envelope alone.
-  defp parcel_pair do
-    %{
-      kind: :parcel_pair,
-      title: "Dwie paczki: śledzona i bez śledzenia",
-      description:
-        "Dwie koperty obok siebie: lewa z naklejką i kodem kreskowym, prawa z pustym " <>
-          "konturem naklejki.",
-      labels: ["śledzona", "bez śledzenia"],
-      callouts: [
-        "Śledzona: numer na naklejce pozwala sprawdzić, gdzie jest paczka.",
-        "Bez śledzenia: bez numeru, więc po 40 dniach system potwierdza odbiór sam."
-      ]
-    }
-  end
-
   # The lost tracked parcel's own calendar: Cardmarket keeps the buyer's money
   # through every step, so each step names the deadline it measures, and the
   # one step that returns the money is green.
@@ -163,7 +148,7 @@ defmodule TcgCheapWeb.Articles.Poland.CardmarketGuarantee do
             },
             %{
               when: "14 dni po potwierdzeniu",
-              text: "pojawia się „Did arrive? -> NO”",
+              text: "pojawia się „Did arrive?\u00A0→\u00A0NO”",
               state: :act
             },
             %{
@@ -188,25 +173,31 @@ defmodule TcgCheapWeb.Articles.Poland.CardmarketGuarantee do
     }
   end
 
-  # The other situation: the parcel came and the buyer stayed silent. Both
-  # parcels answer it with one deadline, so the two columns stand level.
-  defp confirm_timeline do
+  # The other situation: the parcel came and the buyer stayed silent. Each
+  # parcel answers it with one deadline, so each is one tile, and the tracked
+  # envelope with its barcode and the bare one carry the difference in the
+  # picture as well as in the words.
+  defp confirm_deadlines do
     %{
       title: "Paczka bez potwierdzenia odbioru",
-      legend: [
-        %{state: :act, label: "twój termin"},
-        %{state: :receive, label: "pieniądze przechodzą do sprzedawcy"}
-      ],
       paths: [
         %{
           label: "Śledzona",
+          drawing: :envelope_tracked,
           steps: [
-            %{when: "7 dni", text: "na potwierdzenie odbioru, gdy pomoże Cardmarket", state: :act}
+            %{
+              when: "7 dni",
+              text: "na potwierdzenie odbioru, gdy pomoże Cardmarket",
+              state: :act
+            }
           ]
         },
         %{
           label: "Bez śledzenia",
-          steps: [%{when: "40 dni", text: "system potwierdza odbiór sam", state: :receive}]
+          drawing: :envelope_plain,
+          steps: [
+            %{when: "40 dni", text: "system potwierdza odbiór sam", state: :neutral}
+          ]
         }
       ]
     }
@@ -214,28 +205,28 @@ defmodule TcgCheapWeb.Articles.Poland.CardmarketGuarantee do
 
   # The two remedies, the aspects a buyer weighs before writing to the seller:
   # what can be asked for, by when, who pays the return, and when it applies.
-  # Each case keeps its colour: orange where the card's condition is the
-  # question, green where the 14-day right is.
+  # The condition case is not a right, so it stays in ink; the green belongs
+  # to the 14-day right alone. The long answer about the 10 % offer is the
+  # sentence under the cards, not a row a phone would scroll.
   defp remedies do
     %{
+      explanation:
+        "Dziesięć procent za stopień różnicy to **propozycja**, a nie należne " <>
+          "uprawnienie: przy karcie „played” możesz jej nie przyjąć, a gdy strony się " <>
+          "nie zgodzą, sprawę przejmuje obsługa klienta." <>
+          " Zasady nie podają terminu na zgłoszenie stanu karty.",
       cases: [
         %{
           title: "Stan się nie zgadza",
-          tone: :warn,
+          tone: :neutral,
           lines: [
             %{
               label: "Czego możesz żądać",
               text:
-                "Zwrotu części ceny: Cardmarket proponuje 10% wartości produktu za każdy " <>
-                  "stopień różnicy w ocenie stanu. To **propozycja**, a nie należne " <>
-                  "uprawnienie, więc przy karcie „played” możesz jej nie przyjąć; gdy " <>
-                  "strony się nie zgodzą, sprawę przejmuje obsługa klienta."
+                "Zwrotu części ceny: propozycja to 10% wartości produktu za każdy " <>
+                  "stopień różnicy w ocenie stanu."
             },
-            %{
-              label: "W jakim czasie",
-              text:
-                "Zasady nie podają terminu na zgłoszenie stanu: zgłoś różnicę, gdy ją zobaczysz."
-            },
+            %{label: "W jakim czasie", text: "Zgłoś różnicę, gdy ją zobaczysz."},
             %{
               label: "Kto płaci za odesłanie",
               text: "Zasady stanu karty tego nie mówią; spór rozstrzyga obsługa klienta."
