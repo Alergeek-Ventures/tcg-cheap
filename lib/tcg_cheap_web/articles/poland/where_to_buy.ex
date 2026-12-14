@@ -324,7 +324,8 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
   # The single cards' figure: every card a shop has in stock today, counted by
   # the cards list, and the Trustee guide those cards' platform uses.
   defp cards_fact(rows, paths) do
-    ArticleText.link(Format.number(rows.cards_in_stock) <> " kart w sklepach", paths.cards) <>
+    "Zanim kupisz, porównaj kartę z cenami sklepów: " <>
+      ArticleText.link(Format.number(rows.cards_in_stock) <> " kart", paths.cards) <>
       " · Trustee trzyma pieniądze do potwierdzenia odbioru **przy śledzonej " <>
       "przesyłce**: " <> ArticleText.link("co chroni kupującego", paths.cardmarket) <> "."
   end
