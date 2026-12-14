@@ -578,12 +578,9 @@ defmodule TcgCheapWeb.ArticleComponents do
         labels={Map.get(@drawing, :labels)}
         stamp={Map.get(@drawing, :stamp, false)}
       />
-      <ol :if={@numbered?} class="article-legend">
+      <ol class={["article-legend", !@numbered? && "article-legend-plain"]}>
         <li :for={callout <- @drawing.callouts}>{inline(callout)}</li>
       </ol>
-      <ul :if={!@numbered?} class="article-legend article-legend-plain">
-        <li :for={callout <- @drawing.callouts}>{inline(callout)}</li>
-      </ul>
     </figure>
     """
   end
@@ -970,6 +967,115 @@ defmodule TcgCheapWeb.ArticleComponents do
               <text class="article-drawing-label" x="75" y="166">{Enum.at(@labels || [], 3)}</text>
               <text class="article-drawing-label" x="226" y="166">{Enum.at(@labels || [], 4)}</text>
             </g>
+          <% @kind == :condition_scale -> %>
+            <%!-- Seven grades, one row each: the card's left edge whitens and the
+            wear track beside it fills from M to PO, so the ladder reads at a
+            glance without a card's artwork. --%>
+            <g :for={{label, index} <- Enum.with_index(@labels || [])}>
+              <g transform={"translate(6 #{8 + index * 40})"}>
+                <rect class="article-scale-card" x="0" y="0" width="26" height="36" rx="2.5" />
+                <rect
+                  class="article-scale-edge"
+                  x="0"
+                  y="0"
+                  width={2.5 + index * 3}
+                  height="36"
+                  rx="2.5"
+                />
+                <rect class="article-scale-frame" x="4.5" y="4.5" width="17" height="27" rx="1.5" />
+              </g>
+              <text class="article-scale-grade" x="44" y={33 + index * 40}>{label}</text>
+              <rect
+                class="article-scale-track"
+                x="84"
+                y={22 + index * 40}
+                width="206"
+                height="8"
+                rx="4"
+              />
+              <rect
+                class="article-scale-fill"
+                x="84"
+                y={22 + index * 40}
+                width={16 + index * 31.6}
+                height="8"
+                rx="4"
+              />
+            </g>
+          <% @kind == :photo_set -> %>
+            <%!-- The five photographs to ask a seller for: the front, the back,
+            one corner close up, the surface in raking light and the holo at an
+            angle. --%>
+            <g :for={{label, index} <- Enum.with_index(@labels || [])}>
+              <rect
+                class="article-photo-frame"
+                x={4 + index * 60}
+                y="6"
+                width="52"
+                height="94"
+                rx="4"
+              />
+              <g transform={"translate(#{4 + index * 60 + 9} 24)"}>
+                <%= case index do %>
+                  <% 0 -> %>
+                    <rect class="article-photo-card" x="0" y="0" width="34" height="48" rx="2" />
+                    <path class="article-photo-line" d="M5 8h24M5 14h20M5 20h12" />
+                  <% 1 -> %>
+                    <rect class="article-photo-card" x="0" y="0" width="34" height="48" rx="2" />
+                    <circle class="article-photo-line" cx="17" cy="22" r="10" />
+                    <path class="article-photo-line" d="M8 33c5 6 13 6 18 0" />
+                  <% 2 -> %>
+                    <path class="article-photo-line" d="M2 30V10a6 6 0 0 1 6-6h16" />
+                    <circle class="article-photo-ring" cx="24" cy="30" r="9" />
+                    <path class="article-photo-line" d="M30 37l6 6" />
+                  <% 3 -> %>
+                    <rect class="article-photo-card" x="2" y="8" width="30" height="42" rx="2" />
+                    <path class="article-photo-line" d="M5 2l-3 5M13 2l-3 5M21 2l-3 5" />
+                    <path class="article-photo-line" d="M9 26h16" />
+                  <% 4 -> %>
+                    <rect class="article-photo-card" x="2" y="8" width="30" height="42" rx="2" />
+                    <path
+                      class="article-photo-star"
+                      d="M17 16l2.5 7 7 2-7 2.5-2.5 7-2.5-7-7-2.5 7-2z"
+                    />
+                  <% _other -> %>
+                    <rect class="article-photo-card" x="0" y="0" width="34" height="48" rx="2" />
+                <% end %>
+              </g>
+              <text class="article-photo-label" x={30 + index * 60} y="120">{label}</text>
+            </g>
+          <% @kind == :buy_lanes -> %>
+            <%!-- The same card in three worlds after paying: the platform that
+            holds the money, the chat outside it, and the table where the card is
+            in your hand before you pay. --%>
+            <g :for={{label, index} <- Enum.with_index(@labels || [])}>
+              <rect
+                class={"article-lane article-lane-#{index + 1}"}
+                x={4 + index * 100}
+                y="6"
+                width="92"
+                height="98"
+                rx="6"
+              />
+              <g transform={"translate(#{4 + index * 100 + 22} 16)"}>
+                <%= case index do %>
+                  <% 0 -> %>
+                    <rect class="article-lane-parcel" x="0" y="12" width="48" height="28" rx="2" />
+                    <path class="article-lane-line" d="M0 22h48M24 12v28" />
+                    <rect class="article-lane-lock" x="16" y="0" width="16" height="12" rx="2" />
+                    <path class="article-lane-line" d="M20 0v-3a4 4 0 0 1 8 0v3" />
+                  <% 1 -> %>
+                    <path class="article-lane-bubble" d="M2 4h44v24H16l-8 8v-8H2z" />
+                    <path class="article-lane-line" d="M10 12h28M10 20h18" />
+                  <% 2 -> %>
+                    <rect class="article-lane-card" x="8" y="0" width="32" height="44" rx="2" />
+                    <path class="article-lane-tick" d="M16 20l6 6 12-13" />
+                  <% _other -> %>
+                    <rect class="article-lane-parcel" x="0" y="12" width="48" height="28" rx="2" />
+                <% end %>
+              </g>
+              <text class="article-lane-label" x={50 + index * 100} y="124">{label}</text>
+            </g>
           <% true -> %>
             <g transform="translate(45 20)">
               <.card_face id={@kind} stamp={@stamp} />
@@ -998,6 +1104,9 @@ defmodule TcgCheapWeb.ArticleComponents do
   defp drawing_view(:shop_checks), do: "0 0 300 154"
   defp drawing_view(:sealed_pair), do: "0 0 300 170"
   defp drawing_view(:basket_sum), do: "0 0 300 178"
+  defp drawing_view(:condition_scale), do: "0 0 300 292"
+  defp drawing_view(:photo_set), do: "0 0 300 132"
+  defp drawing_view(:buy_lanes), do: "0 0 300 134"
 
   # The six channel tiles of `:channels`, three a row: where each sits and the
   # icon it draws.
@@ -1095,6 +1204,8 @@ defmodule TcgCheapWeb.ArticleComponents do
     [{22, 130, 62, 130}, {276, 96, 199, 99}, {22, 58, 150, 74}]
     |> Enum.take(count)
   end
+
+  # The three packing layers of one card, a number on each panel.
 
   # A drawing with no numbered callouts of its own, as a home-page cover is.
   defp drawing_marks(_kind, _count), do: []

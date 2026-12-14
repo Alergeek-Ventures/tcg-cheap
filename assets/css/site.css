@@ -2611,6 +2611,30 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
 .guide-world .article-basket-receipt { fill: color-mix(in srgb, var(--ink) 14%, var(--paper)); stroke: var(--ink); stroke-linejoin: round; stroke-width: 1.6; }
 .guide-world .article-basket-rule { fill: none; stroke: var(--ink); stroke-width: 1.2; opacity: 0.75; }
 .guide-world .article-basket-sign { dominant-baseline: central; fill: var(--ink); font: 700 20px/1 "Barlow Condensed", sans-serif; text-anchor: middle; }
+.guide-world .article-scale-card { fill: color-mix(in oklab, var(--ink) 72%, var(--paper)); stroke: var(--ink); stroke-width: 1.2; }
+.guide-world .article-scale-edge { fill: var(--paper); }
+.guide-world .article-scale-frame { fill: none; opacity: .55; stroke: var(--paper); stroke-width: 1; }
+.guide-world .article-scale-grade { fill: var(--ink); font: 700 18px/1 "Barlow Condensed", sans-serif; }
+.guide-world .article-scale-track { fill: color-mix(in oklab, var(--ink) 14%, var(--paper)); }
+.guide-world .article-scale-fill { fill: color-mix(in oklab, var(--ink) 55%, var(--paper)); }
+.guide-world .article-photo-label { fill: var(--ink); font: 700 15px/1 "Barlow Condensed", sans-serif; text-anchor: middle; }
+.guide-world .article-lane-label { fill: var(--ink); font: 700 15px/1 "Barlow Condensed", sans-serif; text-anchor: middle; }
+.guide-world .article-photo-frame { fill: var(--bench-light); stroke: var(--ink); stroke-width: 1.4; }
+.guide-world .article-photo-card { fill: var(--paper); stroke: var(--ink); stroke-width: 1.3; }
+.guide-world .article-photo-line { fill: none; stroke: var(--ink); stroke-linecap: round; stroke-width: 1.4; }
+.guide-world .article-photo-ring { fill: var(--paper); stroke: var(--ink); stroke-width: 1.6; }
+.guide-world .article-photo-star { fill: var(--bench); stroke: var(--ink); stroke-width: 1.2; }
+.guide-world .article-lane { stroke: var(--ink); stroke-width: 1.4; }
+.guide-world .article-lane-1 { fill: color-mix(in oklab, var(--hold) 16%, var(--paper)); }
+.guide-world .article-lane-2 { fill: color-mix(in oklab, var(--ink) 7%, var(--paper)); }
+.guide-world .article-lane-3 { fill: color-mix(in oklab, var(--rise) 16%, var(--paper)); }
+.guide-world .article-lane-parcel { fill: var(--paper); stroke: var(--ink); stroke-width: 1.4; }
+.guide-world .article-lane-lock { fill: var(--hold); stroke: var(--ink); stroke-width: 1.1; }
+.guide-world .article-lane-bubble { fill: var(--paper); stroke: var(--ink); stroke-width: 1.4; }
+.guide-world .article-lane-line { fill: none; stroke: var(--ink); stroke-linecap: round; stroke-width: 1.2; }
+.guide-world .article-lane-card { fill: var(--paper); stroke: var(--ink); stroke-width: 1.4; }
+.guide-world .article-lane-tick { fill: none; stroke: var(--rise); stroke-linecap: round; stroke-linejoin: round; stroke-width: 3; }
+
 
 
 /* ---- The kit after the design critique ------------------------------------
@@ -2648,6 +2672,14 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
 .guide-world .article-deadline-label { color: var(--ink); font: 700 .9375rem/1.25 "Azeret Mono", ui-monospace, monospace; letter-spacing: .02em; text-transform: uppercase; }
 .guide-world .article-deadline-figure { color: var(--state); font: 700 2.75rem/1 "Barlow Condensed", sans-serif; letter-spacing: -.02em; }
 .guide-world .article-deadline-text { color: var(--ink); font-size: .9375rem; line-height: 1.45; }
+/* A tile with no drawing has no picture column to fill, so its words keep the
+   whole width; a list of four tiles reads two by two rather than three and an
+   orphan. */
+@media (min-width: 40rem) {
+  .guide-world li.article-deadline:not(:has(.article-deadline-head)) { grid-template-areas: "label" "figure" "text"; grid-template-columns: minmax(0, 1fr); }
+  .guide-world ul.article-deadline-list:has(> li.article-deadline:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 
 /* The deadline tiles' envelopes and the money's path's hands and safe: filled
    shapes, no outline-only drawing, and no lettering of their own. */

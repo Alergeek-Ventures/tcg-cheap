@@ -127,7 +127,10 @@ defmodule TcgCheapWeb.Article do
   parcel; `:sealed`, a booster box and a pack; `:channels`, the six places a
   buyer can buy in; `:shop_checks`, four checks before paying a shop nobody
   knows; `:sealed_pair`, a sealed booster box beside an opened one; `:basket_sum`, a basket's
-  product and delivery beside two shops' deliveries), `title` and `description` are
+  product and delivery beside two shops' deliveries; `:condition_scale`, the
+  seven condition grades on one ladder; `:photo_set`, the five photographs a
+  used card needs; `:buy_lanes`, a card's two ways from a seller to a buyer),
+  `title` and `description` are
   the drawing's text alternative for a screen reader, and `callouts` are the
   legend's numbered lines in the drawing's order. `marks` puts each number
   beside the point it names, as `{x, y, point_x, point_y}`, or with its own
@@ -160,7 +163,10 @@ defmodule TcgCheapWeb.Article do
             | :channels
             | :shop_checks
             | :sealed_pair
-            | :basket_sum,
+            | :basket_sum
+            | :condition_scale
+            | :photo_set
+            | :buy_lanes,
           title: String.t(),
           description: String.t(),
           callouts: [String.t()]
