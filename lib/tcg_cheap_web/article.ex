@@ -157,14 +157,10 @@ defmodule TcgCheapWeb.Article do
   `:card_backs_edition`, the international back beside the Japanese one;
   `:card_page`, the prices on a card page; `:card_wear`, the places a card
   wears; `:rarity_symbols`, the three rarity marks; `:parcel`, a shipped
-  parcel; `:sealed`, a booster box and a pack; `:channels`, the six places a
-  buyer can buy in; `:shop_checks`, four checks before paying a shop nobody
-  knows; `:sealed_pair`, a sealed booster box beside an opened one; `:basket_sum`, a basket's
-  product and delivery beside two shops' deliveries; `:card_post`, one card
-  sleeved, boarded and enveloped; `:centering`, the two sides of a card with
-  unequal margins; `:grade_scale`, three cards for 10, 9 and 8 with their
-  wear; `:cost_stack`, the positions of a grading bill one over another;
-  `:condition_scale`, the seven condition grades on one ladder; `:photo_set`, the
+  parcel; `:sealed`, a booster box and a pack; `:sealed_pair`, a sealed
+  booster box beside an opened one; `:card_post`, one card sleeved, boarded
+  and enveloped; `:centering`, the two sides of a card with unequal margins;
+  `:grade_scale`, three cards for 10, 9 and 8 with their wear; `:photo_set`, the
   five photographs a used card needs; `:buy_lanes`, a card's two ways from a
   seller to a buyer),
   `title` and `description` are
@@ -197,17 +193,12 @@ defmodule TcgCheapWeb.Article do
             | :rarity_symbols
             | :parcel
             | :sealed
-            | :channels
-            | :shop_checks
             | :sealed_pair
-            | :basket_sum
             | :card_post
-            | :condition_scale
             | :photo_set
             | :buy_lanes
             | :centering
-            | :grade_scale
-            | :cost_stack,
+            | :grade_scale,
           title: String.t(),
           description: String.t(),
           callouts: [String.t()]
@@ -273,7 +264,7 @@ defmodule TcgCheapWeb.Article do
   @typedoc """
   The money's path, such as buyer to Cardmarket to seller: coloured panels
   joined by arrows, each with a `label`, one line of `text`, and the
-  `state` its colour means (`:pay`, `:hold`, `:receive`, `:back`).
+  `state` its colour means (`:pay`, `:hold`, `:back`).
   A row on a wide screen, one under the other on a phone; `note` is one
   closing line under the panels.
   """
@@ -370,7 +361,7 @@ defmodule TcgCheapWeb.Article do
   @typedoc """
   One row of `:compare_list`: its `icon` (a filled mark: `:shop`,
   `:marketplace`, `:auction`, `:chain`, `:league`, `:abroad`,
-  `:local`, `:forum`, `:desk` or `:firm`) or a named company's own mark
+  `:local` or `:forum`) or a named company's own mark
   (`logo`, a file under /images/brands) or, for a company with no usable
   mark, its short name set as one (`mark_text`), its name (linked out through `url`
   when given), the key fact in bold ink (`key`), one muted line (`line`), an
@@ -444,7 +435,6 @@ defmodule TcgCheapWeb.Article do
   """
   @type photos :: %{
           optional(:credit) => String.t(),
-          optional(:hero) => boolean(),
           items: [
             %{
               required(:src) => String.t(),

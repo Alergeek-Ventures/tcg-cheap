@@ -334,20 +334,14 @@ defmodule TcgCheap.Sealed.BoosterGuide do
     })
   end
 
-  @doc """
-  The boosters a box holds bought loose: its booster count times the price of
-  one booster of its set, the price the guide compares a box with.
-  """
-  @spec loose(non_neg_integer(), Decimal.t()) :: Decimal.t()
-  def loose(boosters, %Decimal{} = single) when is_integer(boosters) and boosters >= 0,
+  # The boosters a box holds bought loose: its booster count times the price of
+  # one booster of its set, the price the guide compares a box with.
+  defp loose(boosters, %Decimal{} = single) when is_integer(boosters) and boosters >= 0,
     do: Decimal.mult(single, boosters)
 
-  @doc """
-  What a box costs over its loose boosters: positive for the extras it adds, a
-  negative amount when the box is cheaper than its boosters bought one by one.
-  """
-  @spec surcharge(Decimal.t(), Decimal.t()) :: Decimal.t()
-  def surcharge(%Decimal{} = price, %Decimal{} = loose), do: Decimal.sub(price, loose)
+  # What a box costs over its loose boosters: positive for the extras it adds, a
+  # negative amount when the box is cheaper than its boosters bought one by one.
+  defp surcharge(%Decimal{} = price, %Decimal{} = loose), do: Decimal.sub(price, loose)
 
   defp per_pack(%Decimal{} = price, boosters) when is_integer(boosters) and boosters > 0,
     do: price |> Decimal.div(boosters) |> Decimal.round(2)

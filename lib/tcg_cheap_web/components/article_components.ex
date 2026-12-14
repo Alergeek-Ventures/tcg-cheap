@@ -940,16 +940,6 @@ defmodule TcgCheapWeb.ArticleComponents do
         <% :forum -> %>
           <path d="M2 4h13v9H7l-5 4z" />
           <path d="M9 15h13v6l-3-2H9z" />
-        <% :desk -> %>
-          <path d="M2 10h20v3H2z" />
-          <path d="M4 13h3v8H4zM17 13h3v8h-3z" />
-          <circle cx="12" cy="5.5" r="3.5" />
-        <% :firm -> %>
-          <path d="M6 2h12v16H6z" />
-          <path d="M9 18h6l-1 4h-4z" />
-          <rect x="8.5" y="5" width="7" height="2" fill="var(--paper)" />
-          <rect x="8.5" y="9" width="7" height="5" fill="var(--paper)" />
-          <rect x="8.5" y="16" width="5" height="1.6" fill="var(--paper)" />
         <% _ -> %>
           <circle cx="12" cy="9" r="6" />
           <path d="M5 19h14v2H5z" />
@@ -1263,23 +1253,6 @@ defmodule TcgCheapWeb.ArticleComponents do
             <rect class="article-parcel-stamp" x="74" y="118" width="42" height="34" />
             <circle class="article-parcel-stamp-mark" cx="87" cy="135" r="10" />
             <path class="article-parcel-line" d="M96 128v14M92 135h8" />
-          <% @kind == :parcel_pair -> %>
-            <%!-- Two envelopes side by side: the tracked one carries a barcode
-            label, the untracked one an empty dashed outline where the label
-            would be. The words under them say which is which, so the label
-            never has to be guessed from the drawing. --%>
-            <rect class="article-parcel-body" x="18" y="40" width="126" height="92" rx="4" />
-            <path class="article-parcel-flap" d="M18 40 L81 88 L144 40" />
-            <rect class="article-parcel-label" x="102" y="96" width="34" height="28" rx="2" />
-            <path
-              class="article-parcel-code"
-              d="M106 102v16M110 102v16M114 102v16M118 102v16M124 102v16M128 102v16M132 102v16"
-            />
-            <rect class="article-parcel-body" x="156" y="40" width="126" height="92" rx="4" />
-            <path class="article-parcel-flap" d="M156 40 L219 88 L282 40" />
-            <rect class="article-parcel-label-empty" x="240" y="96" width="34" height="28" rx="2" />
-            <text class="article-parcel-pair-label" x="81" y="166">{Enum.at(@labels, 0)}</text>
-            <text class="article-parcel-pair-label" x="219" y="166">{Enum.at(@labels, 1)}</text>
           <% @kind == :sealed -> %>
             <%!-- Sealed products: a booster box with a pack leaning on it. --%>
             <rect class="article-sealed-box" x="52" y="78" width="140" height="106" rx="4" />
@@ -1288,78 +1261,6 @@ defmodule TcgCheapWeb.ArticleComponents do
             <rect class="article-sealed-pack" x="178" y="50" width="70" height="134" rx="4" />
             <rect class="article-sealed-pack-band" x="178" y="72" width="70" height="16" />
             <path class="article-sealed-pack-shine" d="M188 172l50-104" />
-          <% @kind == :channels -> %>
-            <%!-- Six places a Polish buyer can buy in, one tile each: the shop,
-            the marketplace's bag, the chain's leaflet, the league's table, the
-            marketplace's envelope and the parcel from another EU country. --%>
-            <g :for={{x, y, index} <- channels_tiles()}>
-              <rect class="article-channel-tile" x={x} y={y} width="88" height="86" rx="6" />
-              <g transform={"translate(#{x + 24} #{y + 12})"} class="article-channel-icon">
-                <%= case index do %>
-                  <% 0 -> %>
-                    <path d="M2 12h36" />
-                    <path d="M6 12v18h28V12" />
-                    <path d="M4 8h36l-3 5H7z" class="article-channel-fill" />
-                    <path d="M16 30v-9h8v9" />
-                  <% 1 -> %>
-                    <path d="M6 12h28l-3 22H9z" class="article-channel-fill" />
-                    <path d="M13 12v-4a7 7 0 0 1 14 0v4" />
-                  <% 2 -> %>
-                    <path d="M8 4h20l4 4v24H8z" />
-                    <path d="M12 12h14M12 18h12M12 24h8" />
-                    <circle cx="21" cy="28" r="3" class="article-channel-fill" />
-                  <% 3 -> %>
-                    <path d="M4 14h32M4 26h32" />
-                    <rect x="8" y="4" width="10" height="7" rx="1" class="article-channel-fill" />
-                    <rect x="24" y="16" width="10" height="7" rx="1" class="article-channel-fill" />
-                  <% 4 -> %>
-                    <path d="M4 10h32v20H4z" />
-                    <path d="M4 10l16 12 16-12" />
-                    <rect x="18" y="22" width="14" height="10" rx="1" class="article-channel-fill" />
-                  <% _ -> %>
-                    <path d="M4 14h24v16H4z" />
-                    <path d="M4 14l4-6h16l4 6" />
-                    <path d="M28 22h8M33 18l3 4-3 4" />
-                    <path d="M12 30v-8h8v8" />
-                <% end %>
-              </g>
-              <text class="article-drawing-label" x={x + 44} y={y + 74}>
-                {Enum.at(@labels || [], index)}
-              </text>
-            </g>
-          <% @kind == :shop_checks -> %>
-            <%!-- The four checks before paying a shop nobody has bought from: the
-            register entry, the delivery date, the payment method, the parcel
-            that does not come. --%>
-            <g :for={{x, index} <- Enum.with_index([4, 80, 156, 232])}>
-              <rect class="article-check-panel" x={x} y="14" width="64" height="112" rx="6" />
-              <g transform={"translate(#{x + 14} #{38})"} class="article-check-icon">
-                <%= case index do %>
-                  <% 0 -> %>
-                    <rect x="2" y="2" width="32" height="42" rx="2" />
-                    <path d="M8 12h20M8 20h20M8 28h12" />
-                    <circle cx="26" cy="38" r="7" class="article-check-fill" />
-                  <% 1 -> %>
-                    <rect x="2" y="6" width="32" height="34" rx="3" />
-                    <path d="M2 16h32M10 2v8M26 2v8" />
-                    <path d="M9 25l5 5 11-11" class="article-check-stroke" />
-                  <% 2 -> %>
-                    <rect x="2" y="10" width="32" height="22" rx="3" />
-                    <path d="M2 17h32" />
-                    <rect x="6" y="22" width="12" height="4" rx="2" class="article-check-fill" />
-                  <% _ -> %>
-                    <path d="M4 18h22v18H4z" />
-                    <path d="M4 18l4-5h14l4 5" />
-                    <path d="M27 26h8M32 22l3 4-3 4" />
-                    <path d="M12 24v8" class="article-check-stroke" />
-                <% end %>
-              </g>
-              <circle class="article-check-number" cx={x + 12} cy="24" r="9" />
-              <text class="article-check-number-text" x={x + 12} y="24">{index + 1}</text>
-              <text class="article-drawing-label" x={x + 32} y="144">
-                {Enum.at(@labels || [], index)}
-              </text>
-            </g>
           <% @kind == :sealed_pair -> %>
             <%!-- A sealed booster box beside an opened one: the foil and the shine
             on the left, the splayed flaps and the packs on the right, so a page
@@ -1387,42 +1288,6 @@ defmodule TcgCheapWeb.ArticleComponents do
             </g>
             <text class="article-drawing-label" x="72" y="158">{Enum.at(@labels || [], 0)}</text>
             <text class="article-drawing-label" x="228" y="158">{Enum.at(@labels || [], 1)}</text>
-          <% @kind == :basket_sum -> %>
-            <%!-- What one basket costs and what two baskets carry: a product plus
-            a parcel equals the total, then the two deliveries that total holds. --%>
-            <g>
-              <rect class="article-basket-pack" x="16" y="16" width="48" height="44" rx="3" />
-              <rect class="article-basket-band" x="16" y="30" width="48" height="9" />
-              <text class="article-basket-sign" x="80" y="40">+</text>
-              <rect class="article-basket-parcel" x="94" y="16" width="52" height="44" rx="3" />
-              <path class="article-basket-line" d="M120 16v44" />
-              <path class="article-basket-line" d="M94 30h52" />
-              <text class="article-basket-sign" x="164" y="40">=</text>
-              <path
-                class="article-basket-receipt"
-                d="M180 14h84v40l-8.4 6-8.4-6-8.4 6-8.4-6-8.4 6-8.4-6-8.4 6-8.4-6-8.4 6-8.4-6z"
-              />
-              <path class="article-basket-rule" d="M190 24h64M190 32h64M190 40h44" />
-              <text class="article-drawing-label" x="40" y="80">{Enum.at(@labels || [], 0)}</text>
-              <text class="article-drawing-label" x="120" y="80">{Enum.at(@labels || [], 1)}</text>
-              <text class="article-drawing-label" x="222" y="80">{Enum.at(@labels || [], 2)}</text>
-            </g>
-            <g>
-              <rect class="article-basket-parcel" x="16" y="102" width="52" height="44" rx="3" />
-              <path class="article-basket-line" d="M42 102v44" />
-              <path class="article-basket-line" d="M16 116h52" />
-              <rect class="article-basket-parcel" x="82" y="102" width="52" height="44" rx="3" />
-              <path class="article-basket-line" d="M108 102v44" />
-              <path class="article-basket-line" d="M82 116h52" />
-              <text class="article-basket-sign" x="154" y="126">→</text>
-              <path
-                class="article-basket-receipt"
-                d="M176 102h100v38l-10 8-10-8-10 8-10-8-10 8-10-8-10 8-10-8-10 8-10-8z"
-              />
-              <path class="article-basket-rule" d="M186 112h80M186 122h80M186 132h56" />
-              <text class="article-drawing-label" x="75" y="166">{Enum.at(@labels || [], 3)}</text>
-              <text class="article-drawing-label" x="226" y="166">{Enum.at(@labels || [], 4)}</text>
-            </g>
           <% @kind == :card_post -> %>
             <%!-- One card made ready for the post, three panels in the order the
             layers go on: the sleeve, the rigid holder between two boards, the
@@ -1516,56 +1381,6 @@ defmodule TcgCheapWeb.ArticleComponents do
               <text class="article-grade-number" x={x + 42} y="178">
                 {Enum.at(@labels || [], index)}
               </text>
-            </g>
-          <% @kind == :cost_stack -> %>
-            <%!-- The bill as a stack: the fee and the two legs in the ink ramp,
-            the import charge outside the bracket, dashed, because only a slab
-            coming back from outside the Union pays it. The bands show the
-            positions, not what each one costs. --%>
-            <text class="article-cost-heading" x="4" y="14">{Enum.at(@labels || [], 0)}</text>
-            <rect class="article-cost-band-1" x="4" y="22" width="292" height="30" rx="3" />
-            <text class="article-cost-paper" x="16" y="41">{Enum.at(@labels || [], 1)}</text>
-            <rect class="article-cost-band-2" x="4" y="58" width="292" height="30" rx="3" />
-            <text class="article-cost-ink" x="16" y="77">{Enum.at(@labels || [], 2)}</text>
-            <rect class="article-cost-band-3" x="4" y="94" width="292" height="30" rx="3" />
-            <text class="article-cost-ink" x="16" y="113">{Enum.at(@labels || [], 3)}</text>
-            <text class="article-cost-heading" x="4" y="148">{Enum.at(@labels || [], 4)}</text>
-            <rect class="article-cost-band-4" x="4" y="156" width="292" height="30" rx="3" />
-            <text class="article-cost-ink" x="16" y="175">{Enum.at(@labels || [], 5)}</text>
-          <% @kind == :condition_scale -> %>
-            <%!-- Seven grades, one row each: the card's left edge whitens and the
-            wear track beside it fills from M to PO, so the ladder reads at a
-            glance without a card's artwork. --%>
-            <g :for={{label, index} <- Enum.with_index(@labels || [])}>
-              <g transform={"translate(6 #{8 + index * 40})"}>
-                <rect class="article-scale-card" x="0" y="0" width="26" height="36" rx="2.5" />
-                <rect
-                  class="article-scale-edge"
-                  x="0"
-                  y="0"
-                  width={2.5 + index * 3}
-                  height="36"
-                  rx="2.5"
-                />
-                <rect class="article-scale-frame" x="4.5" y="4.5" width="17" height="27" rx="1.5" />
-              </g>
-              <text class="article-scale-grade" x="44" y={33 + index * 40}>{label}</text>
-              <rect
-                class="article-scale-track"
-                x="84"
-                y={22 + index * 40}
-                width="206"
-                height="8"
-                rx="4"
-              />
-              <rect
-                class="article-scale-fill"
-                x="84"
-                y={22 + index * 40}
-                width={16 + index * 31.6}
-                height="8"
-                rx="4"
-              />
             </g>
           <% @kind == :photo_set -> %>
             <%!-- The five photographs to ask a seller for: the front, the back,
@@ -1663,32 +1478,13 @@ defmodule TcgCheapWeb.ArticleComponents do
   defp drawing_view(:card_backs_edition), do: "0 0 300 140"
   defp drawing_view(:rarity_symbols), do: "0 0 300 104"
   defp drawing_view(:parcel), do: "0 0 300 220"
-  defp drawing_view(:parcel_pair), do: "0 0 300 186"
   defp drawing_view(:sealed), do: "0 0 300 220"
-  defp drawing_view(:channels), do: "0 0 300 232"
-  defp drawing_view(:shop_checks), do: "0 0 300 154"
   defp drawing_view(:sealed_pair), do: "0 0 300 170"
-  defp drawing_view(:basket_sum), do: "0 0 300 178"
   defp drawing_view(:card_post), do: "0 0 300 150"
-  defp drawing_view(:condition_scale), do: "0 0 300 292"
   defp drawing_view(:photo_set), do: "0 0 300 132"
   defp drawing_view(:buy_lanes), do: "0 0 300 134"
   defp drawing_view(:centering), do: "0 0 300 226"
   defp drawing_view(:grade_scale), do: "0 0 300 198"
-  defp drawing_view(:cost_stack), do: "0 0 300 196"
-
-  # The six channel tiles of `:channels`, three a row: where each sits and the
-  # icon it draws.
-  defp channels_tiles do
-    [
-      {10, 26, 0},
-      {105, 26, 1},
-      {200, 26, 2},
-      {10, 132, 3},
-      {105, 132, 4},
-      {200, 132, 5}
-    ]
-  end
 
   # The numbers stand outside the drawing, a leader line runs to the feature,
   # and a ring marks the exact point the callout names. A drawing keeps one
@@ -2063,7 +1859,6 @@ defmodule TcgCheapWeb.ArticleComponents do
   defp state(:act), do: "act"
   defp state(:back), do: "back"
   defp state(:pay), do: "pay"
-  defp state(:receive), do: "receive"
   defp state(_other), do: "neutral"
 
   defp state_class(value), do: "article-timeline-step article-state-" <> state(value)
@@ -2101,9 +1896,6 @@ defmodule TcgCheapWeb.ArticleComponents do
           <path d="M20 13H6.5" />
           <path d="M10.5 8.5 6 13l4.5 4.5" />
           <path d="M4 4.5h8.5" />
-        <% :receive -> %>
-          <rect x="2.5" y="8" width="11" height="11" rx="1.5" />
-          <path d="M13.5 13.5H21M18 10.5l3 3-3 3" />
         <% _ -> %>
           <circle cx="12" cy="12" r="5" />
       <% end %>
@@ -2296,7 +2088,7 @@ defmodule TcgCheapWeb.ArticleComponents do
   """
   def photos(assigns) do
     ~H"""
-    <figure :if={@photos.items != []} class={photos_class(@photos)} style={@photos[:style]}>
+    <figure :if={@photos.items != []} class="article-photos">
       <div class={["article-photos-row", length(@photos.items) > 1 && "article-photos-pair"]}>
         <img
           :for={item <- @photos.items}
@@ -2497,13 +2289,6 @@ defmodule TcgCheapWeb.ArticleComponents do
     </figure>
     """
   end
-
-  # A hero keeps its own class; every other photo figure renders exactly the
-  # class it always did, so no page that already has photos changes.
-  defp photos_class(%{class: class}), do: "article-photos " <> class
-  defp photos_class(%{hero: true}), do: "article-photos article-photos-hero"
-  defp photos_class(%{half: true}), do: "article-photos article-photos-half"
-  defp photos_class(_photos), do: "article-photos"
 
   defp share(value) when is_number(value) and value >= 0, do: to_string(value)
   defp share(_none), do: "1"
