@@ -39,7 +39,7 @@ defmodule TcgCheapWeb.Articles.Poland.CardmarketGuarantee do
   @impl true
   def description(_data) do
     "Kiedy Cardmarket trzyma pieniądze sprzedawcy, co się dzieje, gdy paczka nie " <>
-      "dotrze, i komu przysługuje prawo zwrotu w ciągu 14 dni."
+      "dotrze, i komu przysługuje prawo odstąpienia w ciągu 14 dni."
   end
 
   @impl true
