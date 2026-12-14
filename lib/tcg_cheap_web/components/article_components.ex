@@ -123,6 +123,32 @@ defmodule TcgCheapWeb.ArticleComponents do
     """
   end
 
+  # A table of sentences rather than figures: its last column wraps where the
+  # others end, and on a phone each row becomes one block whose cells carry
+  # their column's name on the same line, because a sentence needs the width.
+  def article_block(%{block: {:table, header, rows, :prose}} = assigns) do
+    assigns = assign(assigns, header: header, rows: rows)
+
+    ~H"""
+    <div class="article-table article-table-stacked article-table-prose">
+      <table class="pull-rates">
+        <thead>
+          <tr>
+            <th :for={cell <- @header} scope="col">{inline(cell)}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr :for={row <- @rows}>
+            <td :for={{cell, label} <- Enum.zip(row, @header)} data-label={label}>
+              {inline(cell)}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    """
+  end
+
   def article_block(%{block: {:note, text}} = assigns) do
     assigns = assign(assigns, text: text)
     ~H|<p class="table-note">{inline(@text)}</p>|
@@ -134,21 +160,32 @@ defmodule TcgCheapWeb.ArticleComponents do
   end
 
   def article_block(%{block: {:sources, sources}} = assigns) do
-    assigns = assign(assigns, sources: sources)
+    assigns = assign(assigns, sources: sources, summary: nil)
 
-    ~H"""
-    <ul class="article-sources">
-      <li :for={{label, url} <- @sources}>
-        <a :if={ArticleText.safe_url?(url)} href={url}>{label}</a>
-        <span :if={!ArticleText.safe_url?(url)}>{label}</span>
-      </li>
-    </ul>
-    """
+    ~H|<.sources_list sources={@sources} summary={@summary} />|
+  end
+
+  def article_block(%{block: {:sources, sources, opts}} = assigns) do
+    assigns = assign(assigns, sources: sources, summary: opts[:summary])
+
+    ~H|<.sources_list sources={@sources} summary={@summary} />|
   end
 
   def article_block(%{block: {:intro, intro}} = assigns) do
     assigns = assign(assigns, intro: intro)
-    ~H|<.article_intro lead={@intro.lead} chips={@intro.chips} />|
+
+    ~H|<.article_intro lead={@intro.lead} chips={@intro.chips} opening={Map.get(@intro, :opening, [])} />|
+  end
+
+  def article_block(%{block: {:details, summary, blocks}} = assigns) do
+    assigns = assign(assigns, summary: summary, blocks: blocks)
+
+    ~H"""
+    <details class="article-details">
+      <summary>{inline(@summary)}</summary>
+      <.article_block :for={block <- @blocks} block={block} />
+    </details>
+    """
   end
 
   def article_block(%{block: {:chips, rows}} = assigns) do
@@ -184,6 +221,21 @@ defmodule TcgCheapWeb.ArticleComponents do
   def article_block(%{block: {:compare_list, list}} = assigns) do
     assigns = assign(assigns, list: list)
     ~H|<.compare_list list={@list} />|
+  end
+
+  def article_block(%{block: {:marks, marks}} = assigns) do
+    assigns = assign(assigns, marks: marks)
+    ~H|<.marks marks={@marks} />|
+  end
+
+  def article_block(%{block: {:scale_rows, rows}} = assigns) do
+    assigns = assign(assigns, rows: rows)
+    ~H|<.scale_rows rows={@rows} />|
+  end
+
+  def article_block(%{block: {:basket, basket}} = assigns) do
+    assigns = assign(assigns, basket: basket)
+    ~H|<.basket basket={@basket} />|
   end
 
   # The three safe gifts, one tile a budget: the photos of what it buys, the
@@ -305,15 +357,23 @@ defmodule TcgCheapWeb.ArticleComponents do
   attr :lead, :string, required: true
   attr :chips, :list, default: []
 
+  attr :opening, :list,
+    default: [],
+    doc: "the page's opening figure and its caption, shown under the lead"
+
   @doc """
-  The title's answer and its figure row together: on a phone the lead stands
-  above the chips, on a wide screen the chips sit beside it, so the same
-  figures are not repeated over the opening picture.
+  The title's answer, its opening figure and its figure row together: on a
+  phone the lead, then the opening figure, then the chips; on a wide screen the
+  chips sit beside the lead and the figure below both, so the reader meets the
+  picture before the small figures that summarise it.
   """
   def article_intro(assigns) do
     ~H"""
     <div class={["article-intro", @chips != [] && "article-intro-with-chips"]}>
       <p class="expensive-lead">{inline(@lead)}</p>
+      <div :if={@opening != []} class="article-intro-opening">
+        <.article_block :for={block <- @opening} block={block} />
+      </div>
       <.chips :if={@chips != []} rows={@chips} />
     </div>
     """
@@ -454,6 +514,35 @@ defmodule TcgCheapWeb.ArticleComponents do
       share when is_number(share) -> share |> max(0) |> min(1) |> to_string()
       _none -> "0"
     end
+  end
+
+  attr :sources, :list, required: true
+  attr :summary, :string, default: nil
+
+  @doc """
+  The pages a claim came from. With a `summary` the list sits behind a
+  disclosure that names it, closed on a phone and open on a wide screen where
+  the browser supports `::details-content`; without one it stays the plain
+  list every other article keeps.
+  """
+  def sources_list(assigns) do
+    ~H"""
+    <ul :if={@summary == nil} class="article-sources">
+      <li :for={{label, url} <- @sources}>
+        <a :if={ArticleText.safe_url?(url)} href={url}>{label}</a>
+        <span :if={!ArticleText.safe_url?(url)}>{label}</span>
+      </li>
+    </ul>
+    <details :if={@summary && @sources != []} class="article-sources-details">
+      <summary>{@summary}</summary>
+      <ul class="article-sources">
+        <li :for={{label, url} <- @sources}>
+          <a :if={ArticleText.safe_url?(url)} href={url}>{label}</a>
+          <span :if={!ArticleText.safe_url?(url)}>{label}</span>
+        </li>
+      </ul>
+    </details>
+    """
   end
 
   attr :rows, :list, required: true
@@ -1118,9 +1207,6 @@ defmodule TcgCheapWeb.ArticleComponents do
                   r="2.2"
                 />
               <% end %>
-              <text class="article-drawing-label" x={x + 44} y="162">
-                {Enum.at(@labels || [], index)}
-              </text>
             </g>
           <% @kind == :centering -> %>
             <%!-- The two sides of one card with unequal margins, each under the
@@ -1152,29 +1238,26 @@ defmodule TcgCheapWeb.ArticleComponents do
               <text class="article-drawing-label" x="231" y="216">{Enum.at(@labels || [], 1)}</text>
             </g>
           <% @kind == :grade_scale -> %>
-            <%!-- Three cards for 10, 9 and 8: a clean corner, one chipped corner
-            with a speck, two chipped edges with a scratch. The wear is drawn
-            as paper-white, the way a white edge reads on a dark border. --%>
+            <%!-- Each grade as one magnified corner, side by side: the sharp
+            corner of a 10, one white dot on the corner of a 9, and the corner
+            edge whitened on an 8. The wear is drawn paper-white, as a whitened
+            edge reads on a card's dark border, and the corner is large enough
+            to see on a phone. --%>
             <g :for={{x, index} <- Enum.with_index([12, 108, 204])}>
-              <rect class="article-grade-card" x={x} y="34" width="84" height="118" rx="5" />
-              <rect class="article-grade-window" x={x + 9} y="43" width="66" height="100" rx="2" />
-              <rect class="article-grade-art" x={x + 14} y="49" width="56" height="62" rx="2" />
-              <rect class="article-grade-art" x={x + 14} y="124" width="34" height="4" rx="2" />
-              <rect class="article-grade-art" x={x + 14} y="133" width="24" height="4" rx="2" />
-              <%= if index > 0 do %>
-                <circle
-                  class="article-grade-chip"
-                  cx={x + 84}
-                  cy="34"
-                  r={if index == 2, do: 11, else: 8}
-                />
-              <% end %>
+              <rect class="article-grade-card" x={x} y="30" width="84" height="118" rx="12" />
+              <rect class="article-grade-window" x={x + 9} y="39" width="66" height="100" rx="7" />
+              <rect class="article-grade-art" x={x + 15} y="47" width="54" height="60" rx="3" />
+              <rect class="article-grade-art" x={x + 15} y="118" width="34" height="4" rx="2" />
+              <rect class="article-grade-art" x={x + 15} y="127" width="24" height="4" rx="2" />
+              <circle :if={index == 1} class="article-grade-chip" cx={x + 76} cy="38" r="6" />
               <%= if index == 2 do %>
-                <circle class="article-grade-chip" cx={x} cy="152" r="8" />
-                <path class="article-grade-scratch" d={"M#{x + 28} 96 l8 5 l-5 6 l10 4"} />
+                <path
+                  class="article-grade-wear"
+                  d={"M#{x + 84} 30 L#{x + 84} 62 L#{x + 52} 30 Z"}
+                />
+                <rect class="article-grade-wear" x={x + 77} y="38" width="7" height="44" rx="3" />
               <% end %>
-              <circle :if={index > 0} class="article-grade-dust" cx={x + 52} cy="100" r="2.4" />
-              <text class="article-grade-number" x={x + 42} y="182">
+              <text class="article-grade-number" x={x + 42} y="178">
                 {Enum.at(@labels || [], index)}
               </text>
             </g>
@@ -1330,7 +1413,7 @@ defmodule TcgCheapWeb.ArticleComponents do
   defp drawing_view(:shop_checks), do: "0 0 300 154"
   defp drawing_view(:sealed_pair), do: "0 0 300 170"
   defp drawing_view(:basket_sum), do: "0 0 300 178"
-  defp drawing_view(:card_post), do: "0 0 300 176"
+  defp drawing_view(:card_post), do: "0 0 300 150"
   defp drawing_view(:condition_scale), do: "0 0 300 292"
   defp drawing_view(:photo_set), do: "0 0 300 132"
   defp drawing_view(:buy_lanes), do: "0 0 300 134"
@@ -1681,7 +1764,7 @@ defmodule TcgCheapWeb.ArticleComponents do
     <figure class="article-figure article-timeline" aria-label={inline(@timeline.title)}>
       <ul :if={@timeline[:legend] && !@legend_in_card?} class="article-timeline-legend">
         <li :for={entry <- @timeline.legend} class={"article-state-" <> state(entry.state)}>
-          <.state_icon state={entry.state} />
+          <span class="article-timeline-legend-mark" aria-hidden="true"></span>
           <span>{inline(entry.label)}</span>
         </li>
       </ul>
@@ -1693,7 +1776,7 @@ defmodule TcgCheapWeb.ArticleComponents do
             class="article-timeline-legend article-timeline-legend-in-card"
           >
             <li :for={entry <- @timeline.legend} class={"article-state-" <> state(entry.state)}>
-              <.state_icon state={entry.state} />
+              <span class="article-timeline-legend-mark" aria-hidden="true"></span>
               <span>{inline(entry.label)}</span>
             </li>
           </ul>
@@ -1800,6 +1883,131 @@ defmodule TcgCheapWeb.ArticleComponents do
         </tbody>
       </table>
     </div>
+    """
+  end
+
+  attr :marks, :list, required: true
+
+  @doc """
+  A checklist whose items each carry a filled mark instead of a number: the
+  marks name what to check, not an order. One item per line on a phone, two
+  columns from 48rem.
+  """
+  def marks(assigns) do
+    ~H"""
+    <ul :if={@marks != []} class="article-marks">
+      <li :for={mark <- @marks}>
+        <span class="article-mark-icon" aria-hidden="true">
+          <.mark_icon name={mark.icon} />
+        </span>
+        <strong class="article-mark-title">{inline(mark.title)}</strong>
+        <span class="article-mark-text">{inline(mark.text)}</span>
+      </li>
+    </ul>
+    """
+  end
+
+  attr :name, :atom, required: true
+
+  @doc false
+  # One filled mark for a checklist item: a price tag, a delivery van, a
+  # basket, a calendar, a firm's document, a payment card or a parcel.
+  def mark_icon(assigns) do
+    ~H"""
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+      <%= case @name do %>
+        <% :price -> %>
+          <path d="M2.5 2.5h8.2l10.8 10.8-8.2 8.2L2.5 10.7z" />
+          <circle cx="7.4" cy="7.4" r="2.1" fill="var(--paper)" />
+        <% :truck -> %>
+          <path d="M1.5 5.5h12v10h-12z" />
+          <path d="M13.5 9h3.8l4.2 4.2v2.3h-8z" />
+          <circle cx="6" cy="18" r="2.3" />
+          <circle cx="17.4" cy="18" r="2.3" />
+        <% :basket -> %>
+          <path d="M2.5 8h19l-2.2 12.5H4.7z" />
+          <path
+            d="M8 8V5.8a4 4 0 0 1 8 0V8"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+          />
+        <% :calendar -> %>
+          <path d="M2.5 4.5h19v17h-19z" />
+          <rect x="5" y="1.8" width="3" height="5" />
+          <rect x="16" y="1.8" width="3" height="5" />
+          <rect x="5" y="9" width="14" height="2.2" fill="var(--paper)" />
+        <% :document -> %>
+          <path d="M4.5 1.8h9l6 6v14.4h-15z" />
+          <rect x="7.5" y="11" width="9" height="2.2" fill="var(--paper)" />
+          <rect x="7.5" y="15" width="6.5" height="2.2" fill="var(--paper)" />
+        <% :card -> %>
+          <rect x="1.8" y="4.5" width="20.4" height="15" rx="2" />
+          <rect x="1.8" y="8" width="20.4" height="3.2" fill="var(--paper)" />
+          <rect x="4.8" y="14" width="6.4" height="2.2" fill="var(--paper)" />
+        <% :parcel -> %>
+          <path d="M2.5 7 12 2.6 21.5 7v10L12 21.4 2.5 17z" />
+          <path
+            d="M2.5 7 12 11.2 21.5 7M12 11.2v10.2"
+            fill="none"
+            stroke="var(--paper)"
+            stroke-width="1.6"
+          />
+        <% _other -> %>
+          <circle cx="12" cy="12" r="8" />
+      <% end %>
+    </svg>
+    """
+  end
+
+  attr :rows, :list, required: true
+
+  @doc """
+  A scale as rows: each row carries its label, a track that fills towards the
+  worn end and the definition on the same row. Text, not a drawing, so a screen
+  reader reads every definition with its label.
+  """
+  def scale_rows(assigns) do
+    ~H"""
+    <ul :if={@rows != []} class="article-scale-rows">
+      <li :for={row <- @rows}>
+        <strong class="article-scale-rows-label">{inline(row.label)}</strong>
+        <span class="article-scale-rows-track" aria-hidden="true">
+          <span
+            class="article-scale-rows-fill"
+            style={"inline-size: #{round(row.level * 100 / 7)}%"}
+          ></span>
+        </span>
+        <span class="article-scale-rows-text">{inline(row.text)}</span>
+      </li>
+    </ul>
+    """
+  end
+
+  attr :basket, :map, required: true
+
+  @doc """
+  The basket as a sum: the product and its delivery, each with its number, and
+  the total to pay under a rule. Every number comes from the page's read.
+  """
+  def basket(assigns) do
+    ~H"""
+    <figure class="article-figure article-basket">
+      <ul class="article-basket-rows">
+        <li :for={row <- @basket.rows} class={row[:dashed] && "article-basket-conditional"}>
+          <span class="article-basket-label">{inline(row.label)}</span>
+          <strong class="article-basket-value">{inline(row.value)}</strong>
+          <span :if={row[:note]} class="article-basket-note">{inline(row.note)}</span>
+        </li>
+      </ul>
+      <p class="article-basket-total">
+        <span class="article-basket-label">{inline(@basket.total.label)}</span>
+        <strong class="article-basket-value">{inline(@basket.total.value)}</strong>
+      </p>
+      <figcaption :if={@basket[:caption]} class="article-basket-caption">
+        {inline(@basket.caption)}
+      </figcaption>
+    </figure>
     """
   end
 
@@ -2026,6 +2234,7 @@ defmodule TcgCheapWeb.ArticleComponents do
   # A hero keeps its own class; every other photo figure renders exactly the
   # class it always did, so no page that already has photos changes.
   defp photos_class(%{hero: true}), do: "article-photos article-photos-hero"
+  defp photos_class(%{half: true}), do: "article-photos article-photos-half"
   defp photos_class(_photos), do: "article-photos"
 
   defp share(value) when is_number(value) and value >= 0, do: to_string(value)

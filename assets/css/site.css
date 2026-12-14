@@ -794,6 +794,33 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
   .guide-world .article-table-stacked td:not(:first-child) > * { font: 700 1.25rem/1.2 "Barlow Condensed", sans-serif; }
 }
 
+/* A table of sentences, not figures: the last column wraps where the others
+   end, so a desk keeps three columns without running past the measure. */
+.guide-world .article-table-prose .pull-rates { inline-size: 100%; }
+.guide-world .article-table-prose .pull-rates tbody :is(th, td):last-child { white-space: normal; text-align: start; }
+
+/* On a phone three columns of sentences leave no line to read, so each row is
+   one block: the question as its heading, then each answer named on its own
+   line in the quiet mono face. */
+@media (max-width: 40rem) {
+  .guide-world .article-table-prose .pull-rates,
+  .guide-world .article-table-prose tbody,
+  .guide-world .article-table-prose tr,
+  .guide-world .article-table-prose td { display: block; inline-size: 100%; }
+  .guide-world .article-table-prose .pull-rates { overflow: visible; }
+  .guide-world .article-table-prose thead { display: none; }
+  .guide-world .article-table-prose tbody { background: none; display: grid; gap: .5rem; }
+  .guide-world .article-table-prose tr { background: var(--paper); border: 0; padding: .75rem 1rem; }
+  .guide-world .article-table-prose td { border: 0; padding-block: .125rem; white-space: normal; text-align: start; }
+  .guide-world .article-table-prose td::before {
+    color: var(--muted);
+    content: attr(data-label) ": ";
+    font: 400 .8125rem/1.4 "Azeret Mono", ui-monospace, monospace;
+  }
+  .guide-world .article-table-prose td:first-child { font: 700 1.25rem/1.2 "Barlow Condensed", sans-serif; padding-block: .25rem; }
+  .guide-world .article-table-prose td:first-child::before { content: none; }
+}
+
 /* The dearest-products ranking: on a phone the product takes its own line and
    its two figures stand side by side under it, each over its column's name.
    No "·" between a name and a price, and no link wrapping over half the card. */
@@ -843,6 +870,24 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
 .guide-world .article-sources { color: var(--muted); font-size: .8125rem; line-height: 1.5; margin: 0; padding-inline-start: 1rem; }
 .guide-world .article-sources li { margin-block-start: .25rem; }
 .guide-world .article-sources a { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
+/* A page that tucks its sources away: the summary keeps the list's own wording
+   and the same quiet ink, and the list opens only when the reader asks. */
+/* A section's reference material behind a disclosure of its own: the summary
+   names what is inside and carries the same quiet ink as the sources. */
+.guide-world .article-details { border-block-start: 2px solid var(--ink); margin: 1.5rem 0; padding-block-start: .5rem; }
+.guide-world .article-details > summary { align-items: center; cursor: pointer; display: flex; font: 700 1.0625rem/1.25 "Barlow Condensed", sans-serif; gap: .5rem; list-style: none; min-block-size: 2.75rem; }
+.guide-world .article-details > summary::-webkit-details-marker { display: none; }
+.guide-world .article-details > summary::after { content: "+"; font-size: 1.25rem; margin-inline-start: auto; }
+.guide-world .article-details[open] > summary::after { content: "−"; }
+.guide-world .article-details > :last-child { margin-block-end: 0; }
+
+.guide-world .article-sources-details { margin: 0; }
+.guide-world .article-sources-details > summary { align-items: center; border-block-start: 1px solid var(--rule); color: var(--muted); cursor: pointer; display: flex; font: 700 1rem/1.25 "Barlow Condensed", sans-serif; gap: .5rem; list-style: none; min-block-size: 2.75rem; padding-block: .5rem; }
+.guide-world .article-sources-details > summary::-webkit-details-marker { display: none; }
+.guide-world .article-sources-details > summary::after { content: "+"; font-size: 1.25rem; margin-inline-start: auto; }
+.guide-world .article-sources-details[open] > summary::after { content: "−"; }
+.guide-world .article-sources-details > .article-sources { margin-block-start: .25rem; }
+
 /* A caveat that changes how the table reads stands apart from the quiet notes. */
 .guide-world .pull-rates-borrowed { align-items: start; background: var(--bench-light); border: 1px solid var(--rule); display: flex; gap: .5rem; margin: 0 0 1rem; padding: .75rem 1rem; }
 .guide-world .pull-rates-borrowed .fluent-icon { color: var(--orange); flex: none; margin-block-start: .2rem; }
@@ -1229,12 +1274,23 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
 .guide-world .expensive-column { margin-inline: auto; max-inline-size: 48rem; inline-size: 100%; }
 .guide-world .expensive-wide { margin-inline: auto; max-inline-size: 64rem; inline-size: 100%; }
 .guide-world .expensive-section { display: grid; gap: 1.5rem; }
+/* Leading follows the measure: a phone line runs about 34 characters and wants
+   1.5, the desk's 68-character line keeps the page's 1.6. */
+@media (max-width: 47.99rem) {
+  .guide-world .expensive-section { gap: 1rem; line-height: 1.5; }
+}
 .guide-world .expensive-section.expensive-prose { display: block; }
 .guide-world .expensive-prose p { margin: 0 0 1rem; text-wrap: pretty; }
 .guide-world .expensive-prose ul { list-style: disc; margin: 0 0 1rem; padding-inline-start: 1.25rem; }
 .guide-world .expensive-prose li { margin-block-end: .35rem; text-wrap: pretty; }
 .guide-world .expensive-prose ul:last-child { margin-block-end: 0; }
 .guide-world .expensive-prose p:last-child { margin-block-end: 0; }
+/* Prose in a mono face runs about 80 characters in the 768 px column: 68 keeps
+   a paragraph readable. Lists of the page's own blocks keep their own width. */
+@media (min-width: 48rem) {
+  .guide-world .expensive-prose :is(p, ul, ol):not([class]) { max-inline-size: 68ch; }
+}
+
 /* A section heading sits half as far from its text as from the section above (3rem); in a grid
    section the grid's gap already gives that space. */
 .guide-world .expensive-section h2 { font-size: clamp(1.875rem, 4vw, 2.5rem); line-height: 1.02; margin-block-end: 1.5rem; scroll-margin-block-start: calc(var(--guide-header-size) + 1rem); }
@@ -2269,7 +2325,9 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
 .guide-world .article-wear-defect { fill: none; stroke: var(--orange); stroke-linecap: round; stroke-width: 2; }
 .guide-world .article-drawing-leader { stroke: var(--ink); stroke-width: 1; }
 .guide-world .article-drawing-mark rect { fill: var(--ink); }
-.guide-world .article-drawing-mark text { dominant-baseline: central; fill: var(--bench-light); font: 700 13px/1 "Barlow Condensed", sans-serif; text-anchor: middle; }
+/* The callout digit is a label a reader matches to the legend, so it sits at the
+   kit floor like every other label, in the same 22 px badge. */
+.guide-world .article-drawing-mark text { dominant-baseline: central; fill: var(--bench-light); font: 700 15px/1 "Barlow Condensed", sans-serif; text-anchor: middle; }
 .guide-world .article-drawing-ring { fill: none; stroke: var(--orange); stroke-width: 2; }
 .guide-world .article-legend { counter-reset: legend; display: grid; gap: .5rem; list-style: none; margin: 0; padding: 0; }
 .guide-world .article-legend li { align-items: start; counter-increment: legend; display: grid; gap: .75rem; grid-template-columns: 1.5rem minmax(0, 1fr); margin: 0; }
@@ -2290,7 +2348,7 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
 @media (min-width: 40.01rem) { .guide-world .article-timeline-paths { gap: 2rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* One path alone takes the row instead of leaving half of it empty, with a
      measure short enough to read. */
-  .guide-world .article-timeline-paths > :only-child { grid-column: 1 / -1; max-inline-size: 46rem; } }
+  .guide-world .article-timeline-paths > :only-child { grid-column: 1 / -1; } }
 .guide-world .article-timeline-path { background: var(--paper); margin: 0; padding: 1rem 1rem 1.25rem; }
 .guide-world .article-timeline-label { background: var(--ink); color: var(--bench-light); display: inline-block; font: 700 1rem/1.2 "Barlow Condensed", sans-serif; margin: 0 0 1rem; padding: .35rem .6rem; }
 .guide-world .article-timeline-path:not(:first-child) .article-timeline-label { background: none; border: 1.5px solid var(--ink); color: var(--ink); }
@@ -2319,7 +2377,7 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
 .guide-world .article-compare-list-name { font: 700 1.0625rem/1.2 "Barlow Condensed", sans-serif; }
 .guide-world .article-compare-list-name a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
 .guide-world .article-compare-list-key { display: block; font-size: .9375rem; font-weight: 700; line-height: 1.35; margin-block-start: .2rem; }
-.guide-world .article-compare-list-line { color: var(--muted); display: block; font-size: .8125rem; line-height: 1.4; }
+.guide-world .article-compare-list-line { color: var(--muted); display: block; font-size: .875rem; line-height: 1.4; }
 .guide-world .article-compare-list td { font-size: .9375rem; line-height: 1.45; }
 .guide-world .article-compare-list-cell-label { display: none; }
 @media (min-width: 48rem) {
@@ -2328,12 +2386,67 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
 @media (max-width: 47.99rem) {
   .guide-world .article-compare-list thead { display: none; }
   .guide-world .article-compare-list tbody { display: grid; gap: .5rem; }
-  .guide-world .article-compare-list tr { background: var(--paper); display: grid; gap: .5rem; padding: .75rem .875rem .625rem; }
+  .guide-world .article-compare-list tr { background: var(--paper); display: block; padding: .5rem .75rem; }
   .guide-world .article-compare-list :is(th, td) { border: 0; display: block; padding: 0; }
-  .guide-world .article-compare-list td { display: grid; gap: 0 .5rem; grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr)); }
-  .guide-world .article-compare-list-cell-label { color: var(--muted); display: block; font: 700 .75rem/1.2 "Barlow Condensed", sans-serif; letter-spacing: .04em; text-transform: uppercase; }
-  .guide-world .article-compare-list-cell-text { display: block; }
+  .guide-world .article-compare-list tbody th { display: block; }
+  .guide-world .article-compare-list-icon { block-size: 2rem; inline-size: 2rem; }
+  .guide-world .article-compare-list-key { font-size: .9375rem; line-height: 1.3; margin-block-start: .15rem; }
+  .guide-world .article-compare-list-line { font-size: .8125rem; line-height: 1.35; }
+  /* Each cell is one box with its label above its value: a box wraps whole to
+     the next line, so a value never breaks after its own label ("CZAS 6" on
+     one line, "miesięcy" on the next). */
+  .guide-world .article-compare-list td {
+    display: inline-block;
+    font-size: .875rem;
+    line-height: 1.3;
+    margin-inline-end: .875rem;
+    max-inline-size: 100%;
+    vertical-align: top;
+  }
+  .guide-world .article-compare-list-cell-label { color: var(--muted); display: block; font: 700 .6875rem/1.2 "Barlow Condensed", sans-serif; letter-spacing: .04em; text-transform: uppercase; }
+  .guide-world .article-compare-list-cell-text { display: inline; }
+  /* A phone's card tiles carry the same picture in less padding: four of them
+     are the page's opening, and every row of padding is a row of the guide. */
+  .guide-world .expensive-tile { padding: .625rem; }
+  .guide-world .expensive-tile img { margin-block-end: .375rem; }
+  .guide-world .article-cards { gap: .5rem; }
 }
+/* The checklist with filled marks: the mark takes the step marker's place, the
+   title beside it and the line under, so no icon panel repeats the titles
+   above. One item per line on a phone, two columns from 48rem. */
+.guide-world .article-marks { display: grid; gap: 1.25rem 2rem; grid-template-columns: minmax(0, 1fr); list-style: none; margin: 1.5rem 0; padding: 0; }
+.guide-world .article-marks li { column-gap: .875rem; display: grid; grid-template-areas: "i title" "i text"; grid-template-columns: 2.5rem minmax(0, 1fr); row-gap: .2rem; }
+.guide-world .article-mark-icon { align-self: start; block-size: 2rem; color: var(--ink); grid-area: i; inline-size: 2rem; }
+.guide-world .article-mark-icon svg { block-size: 100%; display: block; inline-size: 100%; }
+.guide-world .article-mark-title { font: 700 1.125rem/1.25 "Barlow Condensed", sans-serif; grid-area: title; }
+.guide-world .article-mark-text { grid-area: text; }
+@media (min-width: 48rem) {
+  .guide-world .article-marks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* A scale as rows: the grade, a track that fills towards the worn end and the
+   definition on the same row, so the seven grades need no second list. */
+.guide-world .article-scale-rows { display: grid; gap: .875rem; list-style: none; margin: 1.5rem 0; padding: 0; }
+.guide-world .article-scale-rows li { align-items: center; column-gap: .875rem; display: grid; grid-template-areas: "label track" "text text"; grid-template-columns: 2.75rem minmax(0, 1fr); row-gap: .3rem; }
+.guide-world .article-scale-rows-label { font: 700 1.125rem/1.1 "Barlow Condensed", sans-serif; grid-area: label; }
+.guide-world .article-scale-rows-track { background: color-mix(in oklab, var(--ink) 14%, var(--paper)); block-size: .375rem; border-radius: 999px; grid-area: track; overflow: hidden; }
+.guide-world .article-scale-rows-fill { background: color-mix(in oklab, var(--ink) 55%, var(--paper)); block-size: 100%; display: block; }
+.guide-world .article-scale-rows-text { grid-area: text; }
+
+/* The basket as a sum: each thing paid for with its number, then the total
+   under a heavier rule. Ink only: this money is the reader's own. */
+.guide-world .article-basket { border-block-start: 2px solid var(--ink); margin: 1.5rem 0; padding-block-start: .75rem; }
+.guide-world .article-basket-rows { list-style: none; margin: 0; padding: 0; }
+.guide-world .article-basket-rows li { align-items: baseline; border-block-end: 1px solid var(--rule); display: grid; column-gap: .75rem; grid-template-columns: 1fr auto; padding-block: .5rem; }
+.guide-world .article-basket-rows li.article-basket-conditional { border-block-end-style: dashed; }
+.guide-world .article-basket-rows li.article-basket-conditional .article-basket-value { color: var(--muted); }
+.guide-world .article-basket-label { color: var(--muted); font: 700 .9375rem/1.2 "Barlow Condensed", sans-serif; letter-spacing: .04em; text-transform: uppercase; }
+.guide-world .article-basket-value { font: 700 1.25rem/1.2 "Barlow Condensed", sans-serif; }
+.guide-world .article-basket-note { color: var(--muted); font-size: .875rem; grid-column: 1 / -1; }
+.guide-world .article-basket-total { align-items: baseline; display: grid; column-gap: .75rem; grid-template-columns: 1fr auto; margin: .75rem 0 0; }
+.guide-world .article-basket-total .article-basket-value { font-size: 1.75rem; }
+.guide-world .article-basket-caption { color: var(--muted); font-size: .875rem; margin-block-start: .5rem; }
+
 .guide-world .article-compare { margin: 1.5rem 0; max-inline-size: 100%; }
 .guide-world .article-compare table { border-collapse: collapse; inline-size: 100%; }
 .guide-world .article-compare :is(th, td) { border-block-end: 1px solid var(--rule); padding: .625rem .75rem; text-align: start; vertical-align: top; }
@@ -2353,6 +2466,10 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
 /* Numbered steps in a row, stacking on a phone: three shared rows keep the
    titles and the texts at the same height across the columns. */
 .guide-world .article-steps { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); grid-template-rows: auto auto 1fr; list-style: none; margin: 1.5rem 0; padding: 0; }
+/* Two per row from 48rem: a third would squeeze a step under the measure. */
+@media (min-width: 48rem) {
+  .guide-world .article-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .guide-world .article-steps li { align-content: start; border-block-start: 2px solid var(--ink); display: grid; gap: .25rem; grid-row: span 3; grid-template-rows: subgrid; margin: 0; padding-block-start: .75rem; }
 .guide-world .article-step-number { align-items: center; background: var(--ink); block-size: 1.75rem; color: var(--bench-light); display: flex; font: 700 1rem/1 "Barlow Condensed", sans-serif; inline-size: 1.75rem; justify-content: center; }
 .guide-world .article-step-title { font: 700 1.125rem/1.2 "Barlow Condensed", sans-serif; }
@@ -2438,7 +2555,9 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
   padding: 0;
 }
 .guide-world .article-timeline-legend li { align-items: center; display: flex; gap: .375rem; margin: 0; }
-.guide-world .article-timeline-legend .article-state-icon { color: var(--state); }
+.guide-world .article-timeline-legend-mark { background: var(--paper); border: 2px solid var(--state); block-size: .75rem; flex: none; inline-size: .75rem; }
+.guide-world .article-timeline-legend li.article-state-hold .article-timeline-legend-mark,
+.guide-world .article-timeline-legend li.article-state-back .article-timeline-legend-mark { background: var(--state); }
 /* A dated step in its state: the dot, the icon and the date take the ink. */
 .guide-world li.article-timeline-step .article-timeline-when {
   align-items: center;
@@ -2483,7 +2602,7 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
   position: absolute;
   transform: translateY(-50%);
 }
-.guide-world p.article-flow-note {
+.guide-world .article-flow-note {
   border-block-start: 1px solid var(--rule);
   font-size: .875rem;
   line-height: 1.45;
@@ -2521,6 +2640,15 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
 }
 .guide-world .article-case-lines dt { color: var(--ink); font: 700 1rem/1.2 "Barlow Condensed", sans-serif; }
 .guide-world .article-case-lines dd { font-size: .9375rem; line-height: 1.5; margin: .125rem 0 0; }
+@media (max-width: 40rem) {
+  .guide-world .article-case { padding: .75rem .875rem .875rem; }
+  .guide-world .article-case-title { margin-block-end: .5rem; }
+  .guide-world .article-case-lines { gap: .5rem; }
+  .guide-world .article-case-lines > div { padding-block-start: .375rem; }
+  .guide-world .article-case-lines dt { display: inline; }
+  .guide-world .article-case-lines dt::after { content: " — "; }
+  .guide-world .article-case-lines dd { display: inline; margin: 0; }
+}
 @media (min-width: 40.01rem) {
   .guide-world .article-cases { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
 }
@@ -2626,7 +2754,7 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
 .guide-world .article-channel-tile:nth-of-type(even) { fill: color-mix(in srgb, var(--ink) 13%, var(--paper)); }
 .guide-world .article-channel-icon { fill: none; stroke: var(--ink); stroke-linecap: round; stroke-linejoin: round; stroke-width: 2; }
 .guide-world .article-channel-fill { fill: var(--ink); stroke: none; }
-.guide-world .article-drawing-label { fill: var(--ink); font: 700 13px/1 "Barlow Condensed", sans-serif; text-anchor: middle; }
+.guide-world .article-drawing-label { fill: var(--ink); font: 700 15px/1 "Barlow Condensed", sans-serif; text-anchor: middle; }
 .guide-world .article-foil-wrap { fill: color-mix(in srgb, var(--paper) 60%, transparent); stroke: var(--muted); stroke-dasharray: 4 3; stroke-width: 1.3; }
 .guide-world .article-foil-shine { fill: none; stroke: var(--bench); stroke-linecap: round; stroke-width: 7; opacity: 0.55; }
 .guide-world .article-check-panel { fill: color-mix(in srgb, var(--ink) 6%, var(--paper)); stroke: var(--ink); stroke-width: 1.4; }
@@ -2675,20 +2803,22 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
    transparent sleeve, a rigid holder between two boards, a padded envelope
    with the buyer's label. Packing is not a money state, so the panels are the
    bench tones and the ink, with no state colour. */
-.guide-world .article-post-panel { fill: var(--bench-light); stroke: var(--rule); stroke-width: 1; }
-.guide-world .article-post-sleeve { fill: color-mix(in srgb, var(--ink) 7%, var(--paper)); stroke: var(--ink); stroke-dasharray: 4 3; stroke-width: 1.5; }
-.guide-world .article-post-card { fill: var(--paper); stroke: var(--ink); stroke-width: 1.8; }
+/* The three layers read as ink on paper, not as outlines: the sleeve, the
+   board and the envelope carry a tint deep enough to see on a phone. */
+.guide-world .article-post-panel { fill: var(--paper); stroke: var(--rule); stroke-width: 1.5; }
+.guide-world .article-post-sleeve { fill: color-mix(in srgb, var(--ink) 14%, var(--paper)); stroke: var(--ink); stroke-width: 1.8; }
+.guide-world .article-post-card { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
 .guide-world .article-post-name { fill: var(--ink); stroke: none; }
-.guide-world .article-post-window { fill: color-mix(in srgb, var(--ink) 26%, var(--paper)); stroke: none; }
+.guide-world .article-post-window { fill: color-mix(in srgb, var(--ink) 48%, var(--paper)); stroke: none; }
 .guide-world .article-post-line { fill: none; stroke: var(--ink); stroke-width: 1.4; }
 .guide-world .article-post-shine { stroke: var(--paper); stroke-linecap: round; stroke-width: 7; opacity: 0.9; }
-.guide-world .article-post-board { fill: var(--bench); stroke: var(--ink); stroke-width: 1.8; }
-.guide-world .article-post-holder { fill: color-mix(in srgb, var(--paper) 80%, transparent); stroke: var(--ink); stroke-dasharray: 5 3; stroke-width: 1.5; }
-.guide-world .article-post-tape { fill: color-mix(in srgb, var(--ink) 30%, var(--paper)); stroke: var(--ink); stroke-width: 1.4; }
-.guide-world .article-post-envelope { fill: var(--bench-light); stroke: var(--ink); stroke-width: 1.8; }
-.guide-world .article-post-flap { fill: none; stroke: var(--ink); stroke-width: 1.5; }
-.guide-world .article-post-label { fill: var(--paper); stroke: var(--ink); stroke-width: 1.4; }
-.guide-world .article-post-bubble { fill: color-mix(in srgb, var(--ink) 20%, var(--paper)); stroke: var(--ink); stroke-width: 1.2; }
+.guide-world .article-post-board { fill: color-mix(in srgb, var(--ink) 20%, var(--paper)); stroke: var(--ink); stroke-width: 2; }
+.guide-world .article-post-holder { fill: color-mix(in srgb, var(--paper) 70%, transparent); stroke: var(--ink); stroke-width: 1.8; }
+.guide-world .article-post-tape { fill: color-mix(in srgb, var(--ink) 55%, var(--paper)); stroke: var(--ink); stroke-width: 1.6; }
+.guide-world .article-post-envelope { fill: color-mix(in srgb, var(--ink) 12%, var(--paper)); stroke: var(--ink); stroke-width: 2; }
+.guide-world .article-post-flap { fill: color-mix(in srgb, var(--ink) 22%, var(--paper)); stroke: var(--ink); stroke-width: 1.5; }
+.guide-world .article-post-label { fill: var(--paper); stroke: var(--ink); stroke-width: 1.6; }
+.guide-world .article-post-bubble { fill: color-mix(in srgb, var(--ink) 38%, var(--paper)); stroke: var(--ink); stroke-width: 1.4; }
 
 
 /* ---- The kit after the design critique ------------------------------------
@@ -2726,12 +2856,14 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
 .guide-world .article-deadline-label { color: var(--ink); font: 700 .9375rem/1.25 "Azeret Mono", ui-monospace, monospace; letter-spacing: .02em; text-transform: uppercase; }
 .guide-world .article-deadline-figure { color: var(--state); font: 700 2.75rem/1 "Barlow Condensed", sans-serif; letter-spacing: -.02em; }
 .guide-world .article-deadline-text { color: var(--ink); font-size: .9375rem; line-height: 1.45; }
+/* Four tiles read two by two even on a phone: three in a row leave an orphan
+   and the fourth row empty. */
+.guide-world ul.article-deadline-list:has(> li.article-deadline:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 /* A tile with no drawing has no picture column to fill, so its words keep the
    whole width; a list of four tiles reads two by two rather than three and an
    orphan. */
 @media (min-width: 40rem) {
   .guide-world li.article-deadline:not(:has(.article-deadline-head)) { grid-template-areas: "label" "figure" "text"; grid-template-columns: minmax(0, 1fr); }
-  .guide-world ul.article-deadline-list:has(> li.article-deadline:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* The deadline tiles' envelopes and the money's path's hands and safe: filled
@@ -2778,17 +2910,25 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
 .guide-world .article-tally-op { color: var(--ink); font-size: 1.375rem; }
 .guide-world .article-tally-total { font-size: 2rem; }
 
-/* The title's answer beside its figures: the chips sit to the right of the
-   lead once the desk has the width for both. */
+/* The title's answer, its opening figure and its figures: on a phone the lead,
+   then the opening picture, then the chips that summarise it; from 64rem the
+   chips sit beside the lead and the picture runs under both. */
 .guide-world .article-intro { display: grid; gap: 1rem; margin-block-end: 1.5rem; }
+.guide-world .article-intro-opening { display: grid; gap: .75rem; }
 @media (min-width: 64rem) {
   .guide-world .article-intro-with-chips { align-items: start; column-gap: 1.5rem; grid-template-columns: minmax(0, 1fr) minmax(0, 21rem); }
+  .guide-world .article-intro-with-chips > .expensive-lead { grid-area: 1 / 1; }
+  .guide-world .article-intro-with-chips > .article-chips { grid-area: 1 / 2; }
+  .guide-world .article-intro-with-chips > .article-intro-opening { grid-area: 2 / 1 / 2 / -1; }
 }
 
 /* The opening picture: at least 200 px tall on a phone, and on a wide screen
    it takes the width the article's 48rem column leaves unused, never past the
    viewport. */
 .guide-world .article-photos-hero img { min-block-size: 12.5rem; object-fit: cover; }
+@media (min-width: 48rem) {
+  .guide-world .article-photos-half { inline-size: 50%; }
+}
 @media (min-width: 80rem) {
   .guide-world .article-photos-hero {
     inline-size: min(64rem, calc(100vw - 2rem));
@@ -2841,16 +2981,15 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
 .guide-world .article-grade-window { fill: var(--bench-light); stroke: var(--ink); stroke-width: 1; }
 .guide-world .article-grade-art { fill: color-mix(in oklab, var(--ink) 38%, var(--paper)); }
 .guide-world .article-grade-chip { fill: var(--bench-light); }
-.guide-world .article-grade-dust { fill: var(--paper); }
-.guide-world .article-grade-scratch { fill: none; opacity: .9; stroke: var(--paper); stroke-linecap: round; stroke-width: 1.6; }
+.guide-world .article-grade-wear { fill: var(--bench-light); }
 .guide-world .article-grade-number { fill: var(--ink); font: 700 26px/1 "Barlow Condensed", sans-serif; text-anchor: middle; }
 
 /* The bill's stack: three bands in the ink ramp, the import charge outside it
    and dashed, because only a slab returning from outside the Union pays it. */
-.guide-world .article-cost-heading { fill: var(--ink); font: 700 13px/1 "Barlow Condensed", sans-serif; }
+.guide-world .article-cost-heading { fill: var(--ink); font: 700 15px/1 "Barlow Condensed", sans-serif; }
 .guide-world .article-cost-band-1 { fill: var(--ink); }
 .guide-world .article-cost-band-2 { fill: color-mix(in oklab, var(--ink) 30%, var(--paper)); }
 .guide-world .article-cost-band-3 { fill: color-mix(in oklab, var(--ink) 14%, var(--paper)); }
 .guide-world .article-cost-band-4 { fill: var(--bench-light); stroke: var(--ink); stroke-dasharray: 5 3; stroke-width: 1.4; }
-.guide-world .article-cost-paper { fill: var(--bench-light); font: 600 13px/1 "Barlow Condensed", sans-serif; }
-.guide-world .article-cost-ink { fill: var(--ink); font: 600 13px/1 "Barlow Condensed", sans-serif; }
+.guide-world .article-cost-paper { fill: var(--bench-light); font: 600 15px/1 "Barlow Condensed", sans-serif; }
+.guide-world .article-cost-ink { fill: var(--ink); font: 600 15px/1 "Barlow Condensed", sans-serif; }
