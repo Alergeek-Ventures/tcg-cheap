@@ -134,13 +134,19 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
   # The cards the recorded contents say one booster holds: the pack's random
   # cards, not its energy or code card. Nil when the catalogue does not say.
   defp pack_cards(%{id: id}) do
-    count =
-      Sealed.get_product!(id, load: [:contents]).contents.items
-      |> Enum.filter(&(&1.type == :other and is_binary(Map.get(&1, :name))))
-      |> Enum.map(& &1.quantity)
-      |> Enum.sum()
+    case Sealed.get_product!(id, load: [:contents]) do
+      %{contents: %{items: [_ | _] = items}} ->
+        count =
+          items
+          |> Enum.filter(&(&1.type == :other and is_binary(Map.get(&1, :name))))
+          |> Enum.map(& &1.quantity)
+          |> Enum.sum()
 
-    if count > 0, do: count, else: nil
+        if count > 0, do: count, else: nil
+
+      _no_contents ->
+        nil
+    end
   end
 
   # The cheapest booster of a regular set with delivery to Poland, for the day
@@ -527,8 +533,9 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
       Shops.name(set.booster.domestic.shop) <> ")."
   end
 
-  # The pictures the tiles show, by product id: the small stored photo, or the
-  # product's own image when none is stored, and the placeholder's flag.
+  # The pictures the tiles show, by product id: the stored photos and the
+  # placeholder's flag. A shop's own image is on a host the page's CSP does not
+  # load, so a product without a stored photo gets the placeholder.
   defp gift_photos(gifts) do
     ids =
       gifts
@@ -573,7 +580,7 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
     do: %{image: nil, photo: nil, page_photo: nil, placeholder: nil}
 
   defp photo_fields(product) do
-    small = product.stored_photo_small_url || product.image_url
+    small = product.stored_photo_small_url
 
     %{
       image: small,
@@ -624,7 +631,7 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
             kind_text(kind, row.product),
             contents_sentence(kind, row.product.contents, path)
           ],
-          image: row.product.stored_photo_small_url || row.product.image_url,
+          image: row.product.stored_photo_small_url,
           photo: row.product.stored_photo_card_url || row.product.stored_photo_small_url,
           page_photo: row.product.stored_photo_page_url || row.product.stored_photo_card_url,
           placeholder: row.product.photo_placeholder,
@@ -662,8 +669,7 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
   defp contents?(%{contents: %{items: [_ | _]}}), do: true
   defp contents?(_product), do: false
 
-  defp photo?(product),
-    do: is_binary(product.stored_photo_small_url) or is_binary(product.image_url)
+  defp photo?(product), do: is_binary(product.stored_photo_small_url)
 
   defp league_deck?(%{kind: :deck, name: name}) when is_binary(name),
     do: name =~ "League"
