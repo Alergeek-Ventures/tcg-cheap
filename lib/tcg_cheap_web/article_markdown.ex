@@ -37,6 +37,16 @@ defmodule TcgCheapWeb.ArticleMarkdown do
   defp preface([]), do: nil
   defp preface(lines), do: Enum.join(lines, "\n\n")
 
+  # The page draws nothing for an empty list (its component's `:if`), so the
+  # twin prints nothing either: no header-only table and no empty list.
+  defp block({kind, []})
+       when kind in [:chips, :products, :cards, :bars, :shops, :marks, :scale_rows, :steps],
+       do: nil
+
+  defp block({:shops, [], _opts}), do: nil
+  defp block({:compare_list, %{rows: []}}), do: nil
+  defp block({:photos, %{items: []}}), do: nil
+
   defp block({:lead, text}), do: inline(text)
   defp block({:h2, _title}), do: nil
 
