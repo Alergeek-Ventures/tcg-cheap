@@ -778,6 +778,7 @@ defmodule TcgCheap.Cards.Matcher do
     coded = Enum.filter(sets, &code_matches?(&1, parsed))
 
     named = if coded == [], do: named_sets(parsed, sets), else: []
+    gallery = gallery_sets(parsed, named, sets)
 
     cond do
       # "XY 146" may still be the XY base set's card; the name decides.
@@ -787,6 +788,9 @@ defmodule TcgCheap.Cards.Matcher do
 
       Map.has_key?(@promo_sets, parsed.code) ->
         []
+
+      gallery != [] ->
+        gallery
 
       named != [] ->
         named |> most_specific_sets() |> Enum.map(&{&1, :name})
@@ -826,6 +830,29 @@ defmodule TcgCheap.Cards.Matcher do
   end
 
   defp promo_label_sets(_parsed, _sets), do: []
+
+  # "GG14 Comfey - Crown Zenith" counts inside the gallery of the set named in
+  # the title, whose cards carry the same prefix, and not inside that set's own
+  # numbering. Only a number that itself carries the gallery prefix can reach a
+  # gallery set, so a plain number never does.
+  defp gallery_sets(parsed, named, sets) do
+    suffix = gallery_suffix(parsed.number)
+
+    if suffix do
+      for parent <- named,
+          subset <- sets,
+          subset.id == parent.id <> suffix,
+          do: {subset, :gallery}
+    else
+      []
+    end
+  end
+
+  defp gallery_suffix("gg" <> digits), do: if(digits_only?(digits), do: "gg")
+  defp gallery_suffix("tg" <> digits), do: if(digits_only?(digits), do: "tg")
+  defp gallery_suffix(_number), do: nil
+
+  defp digits_only?(text), do: Regex.match?(CompiledRegex.get(fn -> ~r/^\d+$/ end), text)
 
   defp named_sets(parsed, sets) do
     in_title =
