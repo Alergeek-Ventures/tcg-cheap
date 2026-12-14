@@ -62,10 +62,10 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
       median_count: value.spread && value.spread.count,
       paths: %{
         card_value: Article.path(region, :card_value),
-        bulk: Article.path(region, :bulk),
-        guarantee: Article.path(region, :cardmarket_guarantee),
-        grading: Article.path(region, :grading),
-        second_hand: Article.path(region, :second_hand)
+        bulk: TcgCheapWeb.Paths.page_path(region, {:article, :bulk}),
+        guarantee: TcgCheapWeb.Paths.page_path(region, {:article, :cardmarket_guarantee}),
+        grading: TcgCheapWeb.Paths.page_path(region, {:article, :grading}),
+        second_hand: TcgCheapWeb.Paths.page_path(region, {:article, :second_hand})
       },
       shops: shops(),
       facts_checked_on: @facts_checked_on
