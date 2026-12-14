@@ -132,7 +132,7 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
   @impl true
   def blocks(data) do
     [
-      {:intro, %{lead: lead(), chips: chips(), opening: opening(data)}},
+      {:intro, %{lead: lead(), chips: chips(), opening: opening()}},
       {:toc, "Spis treści"},
       anatomy_section(),
       grades_section(data),
@@ -173,14 +173,11 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
     ]
   end
 
-  # The page opens on the real slabs the shops have, each with its grade and the
-  # price that shop asks, so the answer to "is it worth it" stands before the
-  # first paragraph. With no slab in stock the photographs still stand, without
-  # prices and with the line that says so; only a page that has no slab
-  # photograph at all falls back to the drawing of what a slab is.
-  defp opening(%{slabs: []}), do: [{:diagram, slab_diagram()}]
-
-  defp opening(%{slabs: slabs}), do: slab_gallery(slabs)
+  # The page opens on the drawing of what a slab is: the label, the card, the
+  # certificate number and the sealed case, each with its marker, which no
+  # photograph explains. The real slabs the shops have stand in the section
+  # about the grades, as the example those grades apply to.
+  defp opening, do: [{:diagram, slab_diagram()}]
 
   # The drawing's spots, in its own order: the label, the card, the certificate
   # number at the foot and the sealed case.
@@ -234,7 +231,7 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
     }
   end
 
-  defp grades_section(_data) do
+  defp grades_section(data) do
     [
       {:h2, "Co znaczy 10, 9, 8 i 7"},
       {:diagram, grade_scale()},
@@ -243,14 +240,17 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
        "Róg starty na biało to już 7. Przy 7 PSA dopuszcza lekkie przetarcie na kilku " <>
          "narożnikach, a przy 8 tylko minimalne postrzępienie jednego lub dwóch rogów. " <>
          "Zanim wyślesz taką kartę, policz koszt."}
-    ] ++ [slab_check_note()]
+    ] ++ slab_gallery(data.slabs) ++ [slab_check_note()]
   end
 
-  # The slabs as one row of pictures, one figure each so every caption stands
-  # under its own photograph, the shop's picture of the slab with the grade and
-  # the price that shop asks. Only a slab whose photograph the site has
-  # mirrored appears; a broken picture never does. A gallery with no live offer
-  # carries one line about it rather than a price on any picture.
+  # The real slabs as one row of pictures, one figure each so every caption
+  # stands under its own photograph, the shop's picture of the slab with the
+  # grade and the price that shop asks: the example the grades above describe.
+  # Only a slab whose photograph the site has mirrored appears; a broken
+  # picture never does. A gallery with no live offer carries one line about it
+  # rather than a price on any picture.
+  defp slab_gallery([]), do: []
+
   defp slab_gallery(rows) do
     [{:slab_gallery, %{items: Enum.map(rows, &slab_item/1), note: gallery_note(rows)}}]
   end
@@ -267,7 +267,7 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
   end
 
   defp gallery_note(rows) do
-    if Enum.any?(rows, & &1.in_stock), do: nil, else: "Te slabs nie są dziś na sprzedaż."
+    if Enum.any?(rows, & &1.in_stock), do: nil, else: "Tych slabów nie ma dziś w sprzedaży."
   end
 
   # The certificate number is a buyer's check, not a step before sending, so it
