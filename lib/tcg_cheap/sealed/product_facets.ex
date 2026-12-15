@@ -5,7 +5,16 @@ defmodule TcgCheap.Sealed.ProductFacets do
   """
 
   alias TcgCheap.Sealed
-  alias TcgCheap.Sealed.{Editions, ExpansionLogo, Expansions, Kinds, ProductList}
+
+  alias TcgCheap.Sealed.{
+    Editions,
+    ExpansionLogo,
+    Expansions,
+    Kinds,
+    Market,
+    ProductList,
+    Stock
+  }
 
   @doc """
   Product counts per language edition and per kind (the chosen kind stays,
@@ -14,8 +23,13 @@ defmodule TcgCheap.Sealed.ProductFacets do
   first, then newest first by the set's release date, else the day its
   first product joined the catalogue) with their logo when one is
   mirrored: the English TCGdex logo, else the one set for the expansion.
+  The sets with stock first are those with stock in `market`'s shops: for
+  Poland the availability stored on each product, for another market whether
+  one of the products left by the other filters is among the products its
+  shops have in stock now (`TcgCheap.Sealed.Stock`), whose
+  expansions lead the same way.
   """
-  @spec read(ProductList.filters()) :: %{
+  @spec read(ProductList.filters(), Market.t()) :: %{
           editions: [{atom(), pos_integer()}],
           kinds: [{atom(), non_neg_integer()}],
           expansions: [
@@ -28,7 +42,7 @@ defmodule TcgCheap.Sealed.ProductFacets do
             }
           ]
         }
-  def read(filters) do
+  def read(filters, %Market{} = market) do
     # One grouped read for all three: each count leaves out its own filter.
     groups = Sealed.count_product_facets!(filters.query)
 
@@ -55,7 +69,7 @@ defmodule TcgCheap.Sealed.ProductFacets do
         groups
         |> on_shelf(filters.kind)
         |> matching(edition: filters.edition)
-        |> expansions(filters)
+        |> expansions(filters, market_in_stock(market))
     }
   end
 
@@ -94,13 +108,24 @@ defmodule TcgCheap.Sealed.ProductFacets do
     )
   end
 
-  defp expansions(groups, filters) do
+  # The products in stock in the market, for another market than Poland,
+  # whose stored availability counts Polish shops: the ids Stock already
+  # reads for the market. A group of the filtered read counts as stocked
+  # when one of its own products is among them, as Poland's flag counts
+  # the availability stored on those same products. Poland keeps its flag.
+  @spec market_in_stock(Market.t()) :: MapSet.t(Ecto.UUID.t()) | nil
+  defp market_in_stock(%Market{code: "pl"}), do: nil
+
+  defp market_in_stock(%Market{} = market),
+    do: Stock.in_stock_ids(market, DateTime.utc_now())
+
+  defp expansions(groups, filters, in_stock) do
     logos = ExpansionLogo.mirrored_urls()
     released = Expansions.released_on()
 
     expansions =
       groups
-      |> named_expansions(logos, released)
+      |> named_expansions(logos, released, in_stock)
       |> Enum.sort_by(&(&1.newest || ~D[1990-01-01]), {:desc, Date})
       |> Enum.sort_by(&(!&1.available?))
       |> Enum.sort_by(&Enum.find_index(Editions.all(), fn edition -> edition == &1.edition end))
@@ -119,12 +144,12 @@ defmodule TcgCheap.Sealed.ProductFacets do
     else
       Sealed.count_product_facets!()
       |> Enum.filter(&(&1.cardmarket_expansion_id == id))
-      |> named_expansions(logos, Expansions.released_on())
+      |> named_expansions(logos, Expansions.released_on(), nil)
       |> Enum.map(&(&1 |> Map.drop([:available?, :newest]) |> Map.put(:count, 0)))
     end
   end
 
-  defp named_expansions(groups, logos, released) do
+  defp named_expansions(groups, logos, released, in_stock) do
     groups
     |> Enum.filter(&(&1.cardmarket_expansion_id && &1.set_name))
     |> Enum.group_by(& &1.cardmarket_expansion_id)
@@ -135,12 +160,22 @@ defmodule TcgCheap.Sealed.ProductFacets do
         edition: most_common(groups, & &1.edition),
         logo_url: Map.get(logos, id),
         count: Enum.sum_by(groups, & &1.count),
-        available?: Enum.any?(groups, & &1.available?),
+        available?:
+          case in_stock do
+            nil -> Enum.any?(groups, & &1.available?)
+            stocked -> Enum.any?(groups, &group_stocked?(&1, stocked))
+          end,
         # A product Cardmarket adds to an old set later must not make it new.
         newest: Map.get(released, id) || first_added(groups)
       }
     end)
   end
+
+  # One filtered group's products against the market's in-stock ids: the
+  # same products Poland's stored flag was read from, for this market.
+  @spec group_stocked?(map(), MapSet.t(Ecto.UUID.t())) :: boolean()
+  defp group_stocked?(group, stocked),
+    do: Enum.any?(group.product_ids, &MapSet.member?(stocked, &1))
 
   defp first_added(groups) do
     groups

@@ -57,7 +57,7 @@ defmodule TcgCheapWeb.MarkdownController do
         market = conn.assigns.region.market
         filters = list_filters(params, nil)
         {summaries, more?, count} = ProductList.browse(filters, 0, now, market)
-        other_editions = other_editions(filters)
+        other_editions = other_editions(filters, market)
         seo = SEO.Products.metadata(params)
 
         send_markdown(
@@ -85,11 +85,11 @@ defmodule TcgCheapWeb.MarkdownController do
   # A search's products in the editions the chosen language leaves out, with
   # the path of the list that shows them. With every edition chosen there is
   # nothing to add, and no facet read.
-  defp other_editions(%{query: ""}), do: nil
-  defp other_editions(%{edition: nil}), do: nil
+  defp other_editions(%{query: ""}, _market), do: nil
+  defp other_editions(%{edition: nil}, _market), do: nil
 
-  defp other_editions(filters) do
-    %{editions: editions} = ProductFacets.read(filters)
+  defp other_editions(filters, market) do
+    %{editions: editions} = ProductFacets.read(filters, market)
     count = ProductFacets.other_edition_count(filters, editions)
 
     if count > 0,
@@ -367,7 +367,7 @@ defmodule TcgCheapWeb.MarkdownController do
             summaries,
             query,
             count,
-            other_editions(filters)
+            other_editions(filters, market)
           )
         )
       else

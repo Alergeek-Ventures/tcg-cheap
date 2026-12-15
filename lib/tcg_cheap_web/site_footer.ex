@@ -8,5 +8,7 @@ defmodule TcgCheapWeb.SiteFooter do
   @sets 12
 
   def on_mount(:default, _params, _session, socket),
-    do: {:cont, assign(socket, :footer_sets, Expansions.newest(@sets))}
+    do:
+      {:cont,
+       assign(socket, :footer_sets, Expansions.newest(@sets, socket.assigns.region.market))}
 end

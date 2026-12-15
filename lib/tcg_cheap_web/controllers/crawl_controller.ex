@@ -270,7 +270,7 @@ defmodule TcgCheapWeb.CrawlController do
 
     sealed_sets =
       %{query: "", kind: nil, edition: nil, expansion: nil}
-      |> ProductFacets.read()
+      |> ProductFacets.read(Market.poland())
       |> Map.fetch!(:expansions)
       |> Enum.filter(&MapSet.member?(in_stock, &1.id))
       |> Map.new(&{&1.id, &1.name})

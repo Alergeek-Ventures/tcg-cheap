@@ -6,7 +6,7 @@ defmodule TcgCheap.Sealed.Expansions do
   """
 
   alias TcgCheap.Cards
-  alias TcgCheap.Sealed.{Cache, ProductFacets}
+  alias TcgCheap.Sealed.{Cache, Market, ProductFacets}
 
   # How soon after the expansion names were read an unknown expansion id may
   # read them again: ids come from URLs, so crawlers ask for ones that do not
@@ -63,16 +63,17 @@ defmodule TcgCheap.Sealed.Expansions do
   end
 
   @doc """
-  The English sets with products in stock, newest first, as the products
-  list's set column leads with them (`ProductFacets.read/1`, by release
-  day): the sets every page's footer links. Shared for a few minutes.
+  The English sets in the products list's set order for the market (sets
+  with stock in its shops first, then newest first by release day, as
+  `ProductFacets.read/2` orders them): the sets every page's footer
+  links, first `count` of them. It orders, it does not filter. Shared.
   """
-  @spec newest(pos_integer()) :: [%{id: integer(), name: String.t()}]
-  def newest(count) do
-    :newest_expansions
+  @spec newest(pos_integer(), Market.t()) :: [%{id: integer(), name: String.t()}]
+  def newest(count, %Market{} = market) do
+    {:newest_expansions, market.code}
     |> Cache.fetch(fn ->
       %{query: "", kind: nil, edition: :en, expansion: nil}
-      |> ProductFacets.read()
+      |> ProductFacets.read(market)
       |> Map.fetch!(:expansions)
       |> Enum.map(&Map.take(&1, [:id, :name]))
     end)
@@ -80,7 +81,7 @@ defmodule TcgCheap.Sealed.Expansions do
   end
 
   @doc """
-  The English sets with products in stock, latest release first (the
+  The English sets, latest release first whether or not in stock (the
   TCGdex set's `released_on`; sets without one last), with their logo, as
   the home page announces them. Shared for a few minutes.
   """
@@ -97,7 +98,7 @@ defmodule TcgCheap.Sealed.Expansions do
     |> Cache.fetch(fn ->
       expansions =
         %{query: "", kind: nil, edition: :en, expansion: nil}
-        |> ProductFacets.read()
+        |> ProductFacets.read(Market.poland())
         |> Map.fetch!(:expansions)
 
       released = released_on()
@@ -120,7 +121,10 @@ defmodule TcgCheap.Sealed.Expansions do
       |> Map.new(fn {id, set} -> {id, set.name} end)
 
     sealed =
-      ProductFacets.read(%{query: "", kind: nil, edition: nil, expansion: nil}).expansions
+      ProductFacets.read(
+        %{query: "", kind: nil, edition: nil, expansion: nil},
+        Market.poland()
+      ).expansions
       |> Map.new(&{&1.id, &1.name})
 
     Map.merge(catalogue, sealed)
