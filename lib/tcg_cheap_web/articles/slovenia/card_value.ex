@@ -9,13 +9,12 @@ defmodule TcgCheapWeb.Articles.Slovenia.CardValue do
   market, in the rows `TcgCheapWeb.Article.Rows.card_value/1` builds; the
   layout writes them. The read's basis says whose shops the prices are: a
   market with no singles shop of its own prices the cards of the shops abroad
-  that deliver there, and the rows then take a few of the dearest-cards ranking
-  as the example cards.
+  that deliver there; the example cards still come from that read.
 
   A shop price is stock, not a valuation: the layout's basis sentence says so.
-  The example tiles head with the trend and print the shop's offer under it,
-  and the note over them says which is the price. A card without a trend names
-  the gap instead of a price.
+  The example tiles head with the shop offer their card pages show, and the
+  note under each names the shop and that offer's delivery basis. A card
+  without a trend names the gap instead of a price.
   """
 
   use TcgCheapWeb.Article

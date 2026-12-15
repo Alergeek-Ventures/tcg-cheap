@@ -21,8 +21,9 @@ defmodule TcgCheap.Cards.Value do
   ranking can use, so its examples come from the spread's own read
   (`spread_examples`): a cheap card near its median and a middle one near its
   ninetieth percentile, each at the cheapest shop offer the spread counts, with
-  a mirrored picture of that same card. A value page's dearest example comes
-  from the market's trend ranking instead (`TcgCheapWeb.Article.Rows`).
+  a mirrored picture of that same card. A value page's dearest example is the
+  spread's own dearest card, from the same read and built the same way; the
+  market's trend ranking is only a fallback (`TcgCheapWeb.Article.Rows`).
   """
 
   import Ecto.Query
@@ -71,9 +72,12 @@ defmodule TcgCheap.Cards.Value do
           spread: spread() | nil,
           examples: [example()],
           # The spread's own cheap and middle cards, for the value pages'
-          # example rule (`Rows.card_value/2`); their dearest comes from the
-          # trend ranking.
-          spread_examples: [example()]
+          # example rule (`Rows.card_value/2`), with their dearest beside them.
+          spread_examples: [example()],
+          # The dearest card of the spread's own read, at the dearest price
+          # the spread counts; the value pages' third example, built like the
+          # cheap and middle ones.
+          spread_dearest: example() | nil
         }
 
   @doc "The guide's figures for Poland, as its page reads them."
@@ -108,7 +112,13 @@ defmodule TcgCheap.Cards.Value do
 
     case scale(market, today) do
       nil ->
-        Map.merge(base, %{scale: nil, spread: nil, examples: [], spread_examples: []})
+        Map.merge(base, %{
+          scale: nil,
+          spread: nil,
+          examples: [],
+          spread_examples: [],
+          spread_dearest: nil
+        })
 
       scale ->
         stock = stock(market, today)
@@ -121,7 +131,8 @@ defmodule TcgCheap.Cards.Value do
           # The cheap and middle examples of the one rule every value page
           # reads: near the median and near the ninetieth percentile, from the
           # same stock read as the spread.
-          spread_examples: spread_examples(stock, spread, market)
+          spread_examples: spread_examples(stock, spread, market),
+          spread_dearest: spread_dearest(stock, spread, market)
         })
     end
   end
@@ -303,6 +314,22 @@ defmodule TcgCheap.Cards.Value do
       end)
 
     examples
+  end
+
+  # The dearest card of the spread's own read, at the price the spread's
+  # dearest figure counts: the value pages' third example, built like the
+  # cheap and middle ones. Same candidates and picture rule as
+  # `spread_examples/3`.
+  defp spread_dearest(_stock, nil, _market), do: nil
+
+  defp spread_dearest(stock, spread, market) do
+    near =
+      stock
+      |> Enum.sort_by(&distance(&1.price, spread.max))
+      |> Enum.take(@example_candidates)
+
+    shown = picturing(near, market)
+    example(near, shown, MapSet.new())
   end
 
   # The nearest of a price's candidates a tile can show: a mirrored picture

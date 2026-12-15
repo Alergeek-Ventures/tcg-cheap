@@ -95,9 +95,8 @@ defmodule TcgCheapWeb.Articles.Sweden.CardValue do
   defp text do
     %{
       lead:
-        "Ett korts pris är Cardmarkets trend i kronor, utan frakt. På den här sidans " <>
-          "exempel står det billigaste erbjudandet i lager under trenden, med butik och " <>
-          "pris. En svensk butiks pris är utan frakt; erbjudandet från en butik utomlands " <>
+        "Ett korts pris är Cardmarkets trend i kronor, utan frakt. En svensk butiks " <>
+          "pris är utan frakt; erbjudandet från en butik utomlands " <>
           "är med frakt när en svensk butik också säljer kortet, annars står frakten på " <>
           "kortets sida. Saknar kortet erbjudanden finns bara trenden kvar.",
       lead_empty:
@@ -150,6 +149,7 @@ defmodule TcgCheapWeb.Articles.Sweden.CardValue do
           "ett begärt pris, inte ett slutpris.",
       delivery_included: "med frakt till Sverige",
       delivery_separate: "frakt på kortets sida",
+      basis_domestic: "utan frakt",
       scanner: "Kortet kan du också %{link}.",
       scanner_link: "skanna med kameran",
       where: "Kortets sida visar också %{link}.",
