@@ -61,7 +61,7 @@ defmodule TcgCheapWeb.Articles.Sweden.ExpensiveCards do
       lead_no_offer:
         "Det dyraste ograderade engelska kortet enligt Cardmarkets trend är %{name} från " <>
           "%{set}: %{price}. I dag har ingen av butikerna vi följer det i lager.",
-      lead_empty: "I dag finns inga kortpriser att visa. Priserna läses om varje dag.",
+      lead_empty: "I dag finns inga kortpriser att visa.",
       lead_cardmarket:
         "Ingen av butikerna vi följer har något ograderat Pokémonkort i lager, så listan " <>
           "visar bara Cardmarkets trend i kronor.",

@@ -69,9 +69,7 @@ defmodule TcgCheapWeb.Articles.Hungary.CardValue do
         "A kártya árát a Cardmarket forintban megadott trendje adja, szállítás nélkül; " <>
           "a boltok ennél többet is kérhetnek egy példányért. Ha egyik boltban sincs " <>
           "raktáron, csak a trend marad.",
-      lead_empty:
-        "A mai adatokban egyetlen kártyának sincs bolti ára. Az árak naponta " <>
-          "frissülnek.",
+      lead_empty: "A mai adatokban egyetlen kártyának sincs bolti ára.",
       lead_cardmarket:
         "A magyar boltok nem árulnak single kártyát, ezért a kártya oldala csak " <>
           "a Cardmarket forintban megadott trendjét mutatja; ugyanez a trend szerepel " <>

@@ -99,8 +99,7 @@ defmodule TcgCheapWeb.Articles.Sweden.CardValue do
           "pris är utan frakt; erbjudandet från en butik utomlands " <>
           "är med frakt när en svensk butik också säljer kortet, annars står frakten på " <>
           "kortets sida. Saknar kortet erbjudanden finns bara trenden kvar.",
-      lead_empty:
-        "I dag finns inga kortpriser för Sverige att visa. Priserna läses om varje dag.",
+      lead_empty: "I dag finns inga kortpriser för Sverige att visa.",
       lead_cardmarket:
         "Ingen av butikerna vi följer säljer löskort, så kortets sida visar bara " <>
           "Cardmarkets trend i kronor.",

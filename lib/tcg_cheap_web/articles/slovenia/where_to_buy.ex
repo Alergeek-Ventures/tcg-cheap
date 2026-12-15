@@ -161,14 +161,12 @@ defmodule TcgCheapWeb.Articles.Slovenia.WhereToBuy do
   # "nobena od 1 slovenskih trgovin" reads wrong, so with fewer than two shops
   # the sentence names no count.
   defp lead_none(domestic) when domestic < 2,
-    do:
-      "V naših podatkih danes nobena slovenska trgovina nima angleškega " <>
-        "boosterja na zalogi. Cene se obnovijo vsak dan."
+    do: "V naših podatkih danes nobena slovenska trgovina nima angleškega boosterja na zalogi."
 
   defp lead_none(_domestic),
     do:
       "V naših podatkih danes nobena od %{shops} slovenskih trgovin nima " <>
-        "angleškega boosterja na zalogi. Cene se obnovijo vsak dan."
+        "angleškega boosterja na zalogi."
 
   # A shop abroad whose delivery price is unknown or has no exchange rate to
   # the euro is counted, never priced.

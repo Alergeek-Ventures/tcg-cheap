@@ -113,9 +113,7 @@ defmodule TcgCheapWeb.Articles.Croatia.BoosterPrices do
         "Najniža cijena s dostavom u Hrvatsku za boostere najnovijih setova koje " <>
           "pratimo danas je za set %{set}: hrvatske ga trgovine nemaju na stanju, pa iz " <>
           "inozemstva stoji od %{price}, u trgovini %{shop}.",
-      lead_none:
-        "Danas nijedna trgovina iz popisa nema engleski booster na stanju. Cijene se " <>
-          "obnavljaju svaki dan.",
+      lead_none: "Danas nijedna trgovina iz popisa nema engleski booster na stanju.",
       cheapest_label: cheapest_label(rows.cheapest),
       sets_heading: "Cijene boostera po setu",
       sets_basis:

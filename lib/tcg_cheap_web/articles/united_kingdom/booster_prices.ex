@@ -100,7 +100,7 @@ defmodule TcgCheapWeb.Articles.UnitedKingdom.BoosterPrices do
 
   @impl true
   def blocks(data) do
-    Layouts.booster_prices(data.rows, text(data.rows), method_note())
+    Layouts.booster_prices(data.rows, text(data.rows))
   end
 
   # The page's words: the layout writes the numbers, the shop names and the
@@ -142,15 +142,5 @@ defmodule TcgCheapWeb.Articles.UnitedKingdom.BoosterPrices do
       in_stock: "UK shops with it in stock: %{n}",
       in_stock_abroad: "%{count} in stock"
     }
-  end
-
-  # The one method line the figures need: a daily read, and the delivery a shop
-  # publishes, which the page never adds to its price.
-  defp method_note do
-    [
-      {:note,
-       "Prices and stock are checked once a day on each shop's site; delivery terms " <>
-         "are recorded by hand."}
-    ]
   end
 end

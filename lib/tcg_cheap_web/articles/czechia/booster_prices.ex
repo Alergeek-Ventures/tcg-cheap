@@ -182,7 +182,7 @@ defmodule TcgCheapWeb.Articles.Czechia.BoosterPrices do
         "Nejlevnější booster nejnovějších setů, které sledujeme, je dnes %{set}: " <>
           "%{price} bez dopravy v obchodě %{shop}. Ze zahraničí je nejlevnější " <>
           "%{abroad_set} s dopravou do Česka za %{abroad_price} v obchodě %{abroad_shop}.",
-      lead_none: "Dnes nemá anglický booster skladem žádný obchod. Ceny se obnovují každý den.",
+      lead_none: "Dnes nemá anglický booster skladem žádný obchod.",
       cheapest_label: cheapest_label(rows.cheapest),
       sets_heading: "Ceny boosterů podle setu",
       sets_basis: "Ceny skladem: český obchod bez dopravy, zahraniční s dopravou do Česka.",

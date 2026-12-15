@@ -60,9 +60,7 @@ defmodule TcgCheapWeb.Articles.Slovenia.CardValue do
         "Cena karte je trend Cardmarket. Na njeni strani je zgoraj najnižja ponudba " <>
           "trgovine na zalogi z oceno cene; na seznamu kart je cena trend. Če karte " <>
           "nihče nima na zalogi, ostane le trend.",
-      lead_empty:
-        "V naših podatkih danes nima cene nobena angleška karta. Cene se obnovijo " <>
-          "vsak dan.",
+      lead_empty: "V naših podatkih danes nima cene nobena angleška karta.",
       lead_cardmarket:
         "Trgovine, ki jih beremo, ne prodajajo posameznih kart, zato stran karte " <>
           "pokaže le trend Cardmarket v evrih. Isti trend ima seznam kart.",

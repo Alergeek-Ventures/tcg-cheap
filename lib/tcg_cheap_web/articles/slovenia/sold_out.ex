@@ -395,7 +395,7 @@ defmodule TcgCheapWeb.Articles.Slovenia.SoldOut do
 
   defp method do
     "Stran pokaže le sete, katerih booster je danes v ponudbi pri trgovinah, ki jih " <>
-      "beremo; cene in zaloga so istega dne. Setov, ki jih danes nima nobena od teh " <>
+      "beremo. Setov, ki jih danes nima nobena od teh " <>
       "trgovin, ne more pokazati, prav tako ne, kdaj so iz ponudbe izginili."
   end
 

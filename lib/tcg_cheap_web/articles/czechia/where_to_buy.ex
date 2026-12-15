@@ -179,14 +179,12 @@ defmodule TcgCheapWeb.Articles.Czechia.WhereToBuy do
   # "žádný z 0 obchodů" and "z 1 obchodů" both read wrong, so the sentence
   # names no count until there are shops to count in the plural.
   defp lead_none(domestic) when domestic < 2,
-    do:
-      "V našich datech dnes nemá anglický booster skladem žádný český obchod. " <>
-        "Ceny se obnovují každý den."
+    do: "V našich datech dnes nemá anglický booster skladem žádný český obchod."
 
   defp lead_none(_domestic),
     do:
       "V našich datech dnes nemá anglický booster skladem žádný z %{shops} " <>
-        "českých obchodů. Ceny se obnovují každý den."
+        "českých obchodů."
 
   defp abroad_none(count) do
     "Do Česka " <>

@@ -106,9 +106,7 @@ defmodule TcgCheapWeb.Articles.Croatia.WhereToBuy do
   defp text(rows) do
     %{
       lead: lead(rows.cheapest),
-      lead_none:
-        "Danas nijedna hrvatska trgovina u podacima nema engleski booster na stanju. " <>
-          "Cijene se obnavljaju svaki dan.",
+      lead_none: "Danas nijedna hrvatska trgovina u podacima nema engleski booster na stanju.",
       stocked: "Trgovine na stanju",
       stocked_value: "%{stocked} od %{domestic}",
       stocked_caption: domestic_shops(rows.domestic),

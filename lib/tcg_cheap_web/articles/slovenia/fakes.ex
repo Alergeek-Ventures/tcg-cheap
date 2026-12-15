@@ -142,7 +142,7 @@ defmodule TcgCheapWeb.Articles.Slovenia.Fakes do
 
   defp price_blocks(%{tiles: []}) do
     [
-      {:p, "Danes v naših podatkih ni cene uradnega izdelka; cene se obnavljajo vsak dan."}
+      {:p, "Danes v naših podatkih ni cene uradnega izdelka."}
     ]
   end
 

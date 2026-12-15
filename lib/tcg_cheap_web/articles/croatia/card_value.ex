@@ -59,7 +59,7 @@ defmodule TcgCheapWeb.Articles.Croatia.CardValue do
   defp text(rows) do
     %{
       lead: lead(rows.basis),
-      lead_empty: "Danas nijedna karta u podacima nema cijenu. Cijene se obnavljaju svaki dan.",
+      lead_empty: "Danas nijedna karta u podacima nema cijenu.",
       lead_cardmarket:
         "Nijedna trgovina u našim podacima ne prodaje pojedinačne karte, pa stranica " <>
           "karte pokazuje samo trend Cardmarketa. Isti trend ima i popis karata.",

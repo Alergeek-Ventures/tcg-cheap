@@ -165,9 +165,7 @@ defmodule TcgCheapWeb.Articles.Slovenia.BoosterPrices do
           "trgovinah: %{set}, %{price} brez dostave v trgovini %{shop}. V tujini je " <>
           "najcenejši %{abroad_set} z dostavo v Slovenijo za %{abroad_price} v trgovini " <>
           "%{abroad_shop}.",
-      lead_none:
-        "V naših podatkih danes nobena trgovina nima angleškega boosterja v " <>
-          "ponudbi. Cene se obnovijo vsak dan.",
+      lead_none: "V naših podatkih danes nobena trgovina nima angleškega boosterja v ponudbi.",
       cheapest_label: cheapest_label(rows.cheapest),
       sets_heading: "Cene boosterjev po setu",
       sets_basis: "V ponudbi: slovenska trgovina brez dostave, tuja z dostavo v Slovenijo.",
