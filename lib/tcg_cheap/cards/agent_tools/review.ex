@@ -428,8 +428,11 @@ defmodule TcgCheap.Cards.AgentTools.Review do
         {status, reason} -> {status, reason, nil}
       end
 
+    # celebrations_classic is a {code, number} tuple, which has no JSON
+    # encoder: this map is the MCP tool's answer, so it is dropped here.
     explain
     |> Map.drop([
+      :celebrations_classic,
       :result,
       :text,
       :normalized_title,
