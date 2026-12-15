@@ -77,8 +77,7 @@ defmodule TcgCheapWeb.Articles.Sweden.BoosterPrices do
       lead_abroad:
         "Billigast bland de nyaste seten är i dag en booster från %{set}: %{price} " <>
           "med frakt till Sverige hos %{shop}, en butik utomlands.",
-      lead_none:
-        "Ingen av butikerna vi följer har en booster i lager i dag. Priserna läses om varje dag.",
+      lead_none: "Ingen av butikerna vi följer har en booster i lager i dag.",
       cheapest_label: cheapest_label(rows.cheapest),
       sets_heading: "Priset per set",
       sets_basis:

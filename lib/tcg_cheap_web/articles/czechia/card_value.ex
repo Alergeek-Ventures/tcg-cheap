@@ -69,9 +69,7 @@ defmodule TcgCheapWeb.Articles.Czechia.CardValue do
           "je nahoře nejnižší nabídka skladem s hodnocením, které ji s cenou z " <>
           "Cardmarketu porovnává; v seznamu karet je cena trend, vždy bez dopravy. " <>
           "Když kartu nikdo nemá skladem, zůstane jen trend.",
-      lead_empty:
-        "V našich datech dnes nemá cenu žádná anglická karta. Ceny se obnovují " <>
-          "každý den.",
+      lead_empty: "V našich datech dnes nemá cenu žádná anglická karta.",
       lead_cardmarket:
         "Kusové karty neprodává žádný obchod, který pro Česko čteme, takže stránka " <>
           "karty ukáže jen trend Cardmarketu v korunách. Stejný trend má i seznam karet.",

@@ -168,7 +168,7 @@ defmodule TcgCheapWeb.Articles.Hungary.CardLanguages do
            ],
            [
              "Hol kapod",
-             "Magyar boltok, amelyeket naponta olvasunk.",
+             "Magyar boltok.",
              "A figyelt boltok japán készlete, a bolt saját árán."
            ]
          ]

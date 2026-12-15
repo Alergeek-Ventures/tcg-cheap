@@ -159,19 +159,13 @@ defmodule TcgCheapWeb.Articles.Hungary.WhereToBuy do
   defp cheapest_label(_offer), do: "Legolcsóbb magyar ajánlat"
 
   defp lead_none(0),
-    do:
-      "Ma még egyetlen figyelt magyar boltban sincs raktáron angol booster. " <>
-        "Az árak naponta frissülnek."
+    do: "Ma még egyetlen figyelt magyar boltban sincs raktáron angol booster."
 
   defp lead_none(1),
-    do:
-      "Az egyetlen figyelt magyar boltban nincs ma raktáron angol booster. " <>
-        "Az árak naponta frissülnek."
+    do: "Az egyetlen figyelt magyar boltban nincs ma raktáron angol booster."
 
   defp lead_none(_domestic),
-    do:
-      "A %{shops} figyelt magyar bolt egyikében sincs ma raktáron angol booster. " <>
-        "Az árak naponta frissülnek."
+    do: "A %{shops} figyelt magyar bolt egyikében sincs ma raktáron angol booster."
 
   defp abroad_unpriced(1),
     do:

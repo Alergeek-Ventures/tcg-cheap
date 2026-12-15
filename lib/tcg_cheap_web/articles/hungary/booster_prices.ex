@@ -113,8 +113,7 @@ defmodule TcgCheapWeb.Articles.Hungary.BoosterPrices do
           "szettből angol kiadásban: %{price} szállítási díj nélkül, magyar boltban, " <>
           "%{shop} kínálatában. Külföldről a legolcsóbb %{abroad_set} a Magyarországra " <>
           "szállítással %{abroad_price}, %{abroad_shop} kínálatában.",
-      lead_none:
-        "Ma egyik figyelt boltban sincs raktáron angol booster. Az árak naponta frissülnek.",
+      lead_none: "Ma egyik figyelt boltban sincs raktáron angol booster.",
       cheapest_label: cheapest_label(rows.cheapest),
       sets_heading: "Booster ára szettenként",
       sets_basis:

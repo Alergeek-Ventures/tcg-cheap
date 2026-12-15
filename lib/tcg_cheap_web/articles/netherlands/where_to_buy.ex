@@ -105,8 +105,7 @@ defmodule TcgCheapWeb.Articles.Netherlands.WhereToBuy do
           "vandaag %{product}: %{price} (%{basis}). Hieronder de Nederlandse winkels " <>
           "met sealed producten of losse kaarten en hun verzendkosten.",
       lead_none:
-        "Vandaag heeft geen Nederlandse winkel in onze lijst een Engelse booster op " <>
-          "voorraad. De prijzen verversen elke dag.",
+        "Vandaag heeft geen Nederlandse winkel in onze lijst een Engelse booster op voorraad.",
       stocked: "Winkels met sealed op voorraad",
       stocked_value: "%{stocked} van %{domestic}",
       stocked_caption: domestic_shops(rows.domestic),

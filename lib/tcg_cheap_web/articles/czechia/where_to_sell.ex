@@ -169,7 +169,7 @@ defmodule TcgCheapWeb.Articles.Czechia.WhereToSell do
       {:h2, "Karty, které se vyplatí prodat"},
       {:p,
        "Dnes nemá v našich datech cenu žádná karta z žebříčku, proto příklady " <>
-         "neukazujeme. Ceny se obnovují každý den."}
+         "neukazujeme."}
     ]
   end
 

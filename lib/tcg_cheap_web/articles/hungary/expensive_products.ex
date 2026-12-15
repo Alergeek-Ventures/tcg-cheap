@@ -165,8 +165,7 @@ defmodule TcgCheapWeb.Articles.Hungary.ExpensiveProducts do
     [
       {:lead,
        "Ma nincs olyan angol, lezárt termék, amelyet a legolcsóbban magyar bolt " <>
-         "kínálna, ezért a legdrágább termékről sincs mai ár. Az árak naponta " <>
-         "frissülnek."}
+         "kínálna, ezért a legdrágább termékről sincs mai ár."}
     ]
   end
 
