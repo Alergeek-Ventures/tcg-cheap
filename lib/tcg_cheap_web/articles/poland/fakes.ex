@@ -88,7 +88,7 @@ defmodule TcgCheapWeb.Articles.Poland.Fakes do
       today: rows.today,
       cheapest: rows.cheapest,
       tiles: tiles(rows.products),
-      card: example_card(value.cards),
+      card: example_card(region),
       cards_path: value.cards_path,
       scanner_path: value.scanner_path,
       buying_safely_path: Paths.page_path(region, {:article, :buying_safely}),
@@ -97,12 +97,14 @@ defmodule TcgCheapWeb.Articles.Poland.Fakes do
     }
   end
 
-  # The worked example: a card of ours that has both a trend and a shop offer,
-  # else one with a trend, else the read's first card.
-  defp example_card(cards) do
-    Enum.find(cards, &(&1.cardmarket && &1.offer_price)) ||
-      Enum.find(cards, & &1.cardmarket) ||
-      List.first(cards)
+  # The worked example: the dearest-cards ranking's first card with a shop
+  # offer, else its first card. Read here rather than from the value page's
+  # example tiles, whose heads are shop offers and carry no trend to compare
+  # against: this page's sentence needs both numbers of one card, the trend
+  # and the offer. The scan depth is the value page's dear-example depth.
+  defp example_card(region) do
+    %{cards: cards} = Rows.expensive_cards(region, limit: 25)
+    Enum.find(cards, & &1.offer_price) || List.first(cards)
   end
 
   # The newest set's products with a stored photo, in a full row's count: two

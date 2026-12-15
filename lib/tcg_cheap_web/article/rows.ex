@@ -199,9 +199,11 @@ defmodule TcgCheapWeb.Article.Rows do
 
   A value page asks for the one example rule with `examples: :rule`: a cheap
   card near the spread's median, a middle one near its ninetieth percentile,
-  both from the spread's own in-stock read, and the dearest card of the trend
-  ranking with a shop offer (or its trend alone, with the no-shop wording, when
-  the ranked cards have none). The spread prints no empty band at either end of
+  all three from the spread's own in-stock read, headed by the shop offer
+  each tile's card page shows; only when the spread names no dearest card
+  does the dearest card of the trend ranking with a shop offer stand in, and
+  the trend alone, with the no-shop wording, only when no read prices it at
+  a shop. The spread prints no empty band at either end of
   its range.
   """
   @spec card_value(TcgCheapWeb.Region.t(), keyword()) ::
@@ -751,8 +753,10 @@ defmodule TcgCheapWeb.Article.Rows do
   end
 
   # The three examples of `:rule` span the chart: cheap near the median, middle
-  # near the ninetieth percentile, dear from the top of the trend ranking, so no
-  # value page shows only its dearest cards. A dear card without an offer keeps
+  # near the ninetieth percentile, dear the dearest of the same read, so no
+  # value page shows only its dearest cards. Every tile heads with the shop
+  # offer its card page shows and the note names that offer's delivery basis
+  # (see `dear_example/2`); only a dear card no read can price at a shop keeps
   # its trend and the page's no-shop wording.
   defp card_examples(value, region, :rule) do
     cheap_and_middle =
@@ -760,7 +764,7 @@ defmodule TcgCheapWeb.Article.Rows do
       |> Enum.take(2)
       |> Enum.map(&spread_row(&1, region))
 
-    case Enum.uniq_by(cheap_and_middle ++ List.wrap(dear_example(region)), & &1.path) do
+    case Enum.uniq_by(cheap_and_middle ++ List.wrap(dear_example(value, region)), & &1.path) do
       [_, _ | _] = rows -> rows
       _too_few -> fallback_examples(value, region)
     end
@@ -788,25 +792,63 @@ defmodule TcgCheapWeb.Article.Rows do
     examples |> Enum.take(@example_cards) |> Enum.map(&example_row(&1, region))
   end
 
-  # The dearest card the market's ranking shows with a shop offer; when none of
-  # the ranked cards has one, its top card with the trend alone, whose tile then
-  # says that no shop has it.
-  defp dear_example(region) do
-    %{cards: cards} = expensive_cards(region, limit: @dear_scan)
-    Enum.find(cards, & &1.offer_price) || List.first(cards)
+  # The dearest example, built like the cheap and middle tiles: first the
+  # spread's own dearest card, through `spread_row/2`. Only when the spread
+  # names none does the trend ranking's dearest card with a shop offer stand
+  # in, headed by that offer with its trend left off the tile; its note names
+  # the offer's delivery basis through the tile's own `delivery` (included
+  # when a home shop also stocks the card, separate when only shops abroad
+  # do, and the domestic wording when the shop is at home), which every
+  # card-value text map must phrase. With neither, the ranking's top card
+  # keeps the trend alone and the tile says that no shop has it.
+  defp dear_example(value, region) do
+    case Map.get(value, :spread_dearest) do
+      %{} = example ->
+        spread_row(example, region)
+
+      nil ->
+        %{cards: cards} = expensive_cards(region, limit: @dear_scan)
+
+        case Enum.find(cards, & &1.offer_price) do
+          %{} = row ->
+            offer_head(row)
+
+          nil ->
+            List.first(cards)
+        end
+    end
   end
 
   # A market whose read leaves fewer than two of the rule's cards keeps the
   # old fallbacks rather than an empty shelf: its own examples, else the
-  # ranking's ranks after the first.
+  # ranking's ranks after the first. The shelf is built like the rule's own
+  # tiles wherever a card has a shop offer: headed by that offer, its trend
+  # left off; a card without an offer keeps its trend and the no-shop note.
   defp fallback_examples(%{examples: [_ | _] = examples}, region) do
-    examples |> Enum.take(@example_cards) |> Enum.map(&example_row(&1, region))
+    examples
+    |> Enum.take(@example_cards)
+    |> Enum.map(&example_row(&1, region))
+    |> Enum.map(&offer_head/1)
   end
 
   defp fallback_examples(_value, region) do
     %{cards: cards} = expensive_cards(region, limit: @example_cards + 1)
-    cards |> Enum.drop(1) |> Enum.take(@example_cards)
+    cards |> Enum.drop(1) |> Enum.take(@example_cards) |> Enum.map(&offer_head/1)
   end
+
+  # A ranking tile headed by its shop offer, like a spread tile: the price
+  # the card's page shows for that shop, the trend and the duplicated offer
+  # price off the tile. A card with no offer keeps its row unchanged.
+  defp offer_head(%{offer_price: %Decimal{}} = row) do
+    Map.merge(row, %{
+      price: row.offer_price,
+      price_from: :offer,
+      offer_price: nil,
+      cardmarket: nil
+    })
+  end
+
+  defp offer_head(row), do: row
 
   defp example_row(%{row: row}, region) do
     %{

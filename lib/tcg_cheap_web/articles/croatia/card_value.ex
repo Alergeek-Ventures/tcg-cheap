@@ -10,12 +10,12 @@ defmodule TcgCheapWeb.Articles.Croatia.CardValue do
   `TcgCheapWeb.Article.Rows.card_value/1` builds; the layout writes them. The
   read's basis says whose shops the prices are: the market's own singles shops,
   or, when it has none, the shops abroad that sell there, at their item price.
-  The page words both cases. The example tiles head with the trend, the card's
-  one price, and print the cheapest shop offer beneath it.
+  The page words both cases. Every example tile heads with the shop offer
+  its card page shows - the spread's own cheap, middle and dearest cards -
+  and names the shop and that offer's delivery basis under it.
 
-  An abroad basis has no domestic example cards, so the rows take the
-  ranking's ranks 2-4 from the same shops; the layout writes them like the
-  guide's own.
+  Only when the spread names no dearest card does the trend ranking's
+  dearest card with a shop offer stand in as the third example.
   """
 
   use TcgCheapWeb.Article
