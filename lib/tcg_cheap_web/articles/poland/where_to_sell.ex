@@ -210,7 +210,7 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
       Format.cards_of(count) <>
       " " <>
       in_stock_at(basis) <>
-      " kosztuje najwyżej " <>
+      " ma najtańszą ofertę za co najwyżej " <>
       Format.whole_price_ceiling(median) <> "."
   end
 

@@ -241,7 +241,7 @@ defmodule TcgCheapWeb.Articles.Poland.Bulk do
       ". To część z " <>
       Format.cards_of(total) <>
       " w dwóch najniższych przedziałach" <>
-      if(own_singles, do: ", na stanie w polskich sklepach", else: "") <> "."
+      if(own_singles, do: ", na stanie w sklepach z dostawą do Polski", else: "") <> "."
   end
 
   defp example_section(%{examples: []}), do: []
@@ -302,7 +302,7 @@ defmodule TcgCheapWeb.Articles.Poland.Bulk do
   defp count_text(%{own_singles: true, cards_path: path}) do
     "Liczymy karty z " <>
       link_or_text("listy kart", path) <>
-      ", które mają trend Cardmarket i są dziś na stanie w polskich sklepach. Do " <>
+      ", które mają trend Cardmarket i są dziś na stanie w sklepach z dostawą do Polski. Do " <>
       "przedziału kartę przypisuje trend, nie cena sklepu. Kliknij przedział, a " <>
       "otworzysz jego listę kart."
   end
