@@ -40,10 +40,12 @@ defmodule TcgCheap.Storage.ImageDownload do
     %URI{host: host} = uri = URI.parse(url)
 
     with :ok <- not_refused(host),
-         :ok <- Bot.permit(host, Bot.target(uri), req_options) do
+         :ok <- Bot.permit(host, Bot.target(uri), req_options, missing_as_403(host)) do
       download(url, host, req_options, true)
     end
   end
+
+  defp missing_as_403(host), do: [missing_as_403: String.downcase(host) in @missing_as_403]
 
   defp not_refused(host) do
     case Hosts.image_refusal(String.downcase(host)) do
@@ -236,7 +238,13 @@ defmodule TcgCheap.Storage.ImageDownload do
          target <- URI.merge(request.url, location),
          true <- ExternalImage.valid?(URI.to_string(target)),
          true <- origin(request.url) == origin(target),
-         :ok <- Bot.permit(host, Bot.target(target), req_options, max_wait_ms: @redirect_wait_ms) do
+         :ok <-
+           Bot.permit(
+             host,
+             Bot.target(target),
+             req_options,
+             [max_wait_ms: @redirect_wait_ms] ++ missing_as_403(host)
+           ) do
       {request, response}
     else
       {:error, reason} ->
