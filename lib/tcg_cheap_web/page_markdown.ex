@@ -242,7 +242,7 @@ defmodule TcgCheapWeb.PageMarkdown do
     [
       section(gettext("Karty"), [
         card_counter(groups),
-        cards_intro(set_banner?),
+        cards_intro(set_banner?, false),
         card_prices(search)
       ]),
       cards_out(out_cards, groups, search)
@@ -255,7 +255,7 @@ defmodule TcgCheapWeb.PageMarkdown do
     [
       section(gettext("Karty"), [
         card_counter(groups),
-        cards_intro(set_banner?),
+        cards_intro(set_banner?, not is_nil(delivery)),
         card_prices(search),
         delivery,
         cards_table(cards),
@@ -344,12 +344,12 @@ defmodule TcgCheapWeb.PageMarkdown do
   defp cut_note(_more?, _loaded, _count), do: nil
 
   # The list's price basis, in the page's words above it, with where the whole
-  # catalogue is. The set's banner above (`set_banner?`) states the prices
-  # without delivery exactly when it renders; elsewhere this line says it, and
-  # the list's sentence on delivery follows it.
-  defp cards_intro(set_banner?) do
+  # catalogue is. "Without delivery" stands exactly once: the set's banner
+  # above when it renders, else the list's delivery note below when it is
+  # shown, else this line itself.
+  defp cards_intro(set_banner?, delivery_shown?) do
     [
-      if(set_banner?,
+      if(set_banner? or delivery_shown?,
         do: gettext("Cena to trend na Cardmarket w walucie tego kraju."),
         else: gettext("Cena to trend na Cardmarket, bez wysyłki, w walucie tego kraju.")
       ),

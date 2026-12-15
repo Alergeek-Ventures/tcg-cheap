@@ -636,13 +636,13 @@ defmodule TcgCheapWeb.BrowseLive do
     do: Format.products(count)
 
   # The line above a card list, in the page's words: its prices are the
-  # Cardmarket trend. The set's banner above states the prices without delivery
-  # exactly when it renders, and the unfiltered list states them in the delivery
-  # note below, so the line itself leaves "without delivery" to whichever one is
-  # there (the markdown page states it the same way).
+  # Cardmarket trend, with "without delivery" stated exactly once: by the
+  # set's banner above when it renders, else by the delivery note that follows
+  # this line when that note is there, else by this line itself. The markdown
+  # page states it the same way.
   defp cards_prices_note(delivery_note, set_banner?) do
     [
-      if(set_banner?,
+      if(set_banner? or not is_nil(delivery_note),
         do: gettext("Cena to trend na Cardmarket w walucie tego kraju."),
         else: gettext("Cena to trend na Cardmarket, bez wysyłki, w walucie tego kraju.")
       ),
