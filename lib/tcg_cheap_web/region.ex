@@ -39,7 +39,8 @@ defmodule TcgCheapWeb.Region do
                 visitors_from: [],
                 whole_prices_from: nil,
                 articles_listed: true,
-                articles_indexed: :all
+                articles_indexed: :all,
+                euro_sign_first: false
               ]
 
   @typedoc """
@@ -61,7 +62,8 @@ defmodule TcgCheapWeb.Region do
           visitors_from: [String.t()],
           whole_prices_from: Decimal.t() | nil,
           articles_listed: boolean(),
-          articles_indexed: :all | [atom()]
+          articles_indexed: :all | [atom()],
+          euro_sign_first: boolean()
         }
 
   @doc "Every region, Poland first."
@@ -85,7 +87,8 @@ defmodule TcgCheapWeb.Region do
         visitors_from: Map.get(region, :visitors_from, []),
         whole_prices_from: Map.get(region, :whole_prices_from),
         articles_listed: Map.get(region, :articles_listed, true),
-        articles_indexed: Map.get(region, :articles_indexed, :all)
+        articles_indexed: Map.get(region, :articles_indexed, :all),
+        euro_sign_first: Map.get(region, :euro_sign_first, false)
       }
     end
   end

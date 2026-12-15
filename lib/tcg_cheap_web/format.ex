@@ -509,6 +509,16 @@ defmodule TcgCheapWeb.Format do
   # The pound leads in every language the guide renders in ("£5.99"): its place
   # belongs to the currency, not to the language around it.
   defp with_currency(amount, "£"), do: "£" <> amount
+
+  # The euro leads, with no space, only where the region writes it so
+  # (the UK: "€9.34"): its place there belongs to the region, not to
+  # the page language.
+  defp with_currency(amount, "€") do
+    if Region.current().euro_sign_first,
+      do: "€" <> amount,
+      else: language().with_currency(amount, "€")
+  end
+
   defp with_currency(amount, symbol), do: language().with_currency(amount, symbol)
 
   defp currency_first?,

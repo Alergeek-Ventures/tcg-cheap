@@ -41,6 +41,10 @@ defmodule TcgCheap.Country do
     * `whole_prices_from` (optional) – the amount from which prices are
       written in whole units though smaller ones keep their `decimals`
       (Sweden: "999 kr" and "8 kr", but a cheap card's "3,50 kr");
+    * `euro_sign_first` (optional, `false` by default) – euro amounts
+      written with the sign before the amount and no space, as UK readers
+      write them ("€9.34"), whatever the page language; elsewhere the
+      language places the sign;
     * `articles_listed` (optional, `true` by default) – `false` while its
       articles stay out of its home page and footer, as
       `TcgCheapWeb.Region` reads it; their pages still answer at their
@@ -54,6 +58,7 @@ defmodule TcgCheap.Country do
           optional(:visitors_from) => [String.t()],
           optional(:whole_prices_from) => Decimal.t(),
           optional(:articles_listed) => boolean(),
+          optional(:euro_sign_first) => boolean(),
           optional(:articles_indexed) => :all | [atom()],
           code: String.t(),
           currency: String.t(),
