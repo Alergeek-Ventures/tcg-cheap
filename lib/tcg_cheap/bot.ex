@@ -13,7 +13,9 @@ defmodule TcgCheap.Bot do
     whether a path may be requested (`TcgCheap.Bot.Robots`). Rules fetched are
     used for an hour without asking again. The status of robots.txt itself
     is read like this: a 2xx is parsed; a 401 or a 403 is a refusal and
-    nothing is read (stricter than RFC 9309, which would allow everything);
+    nothing is read (stricter than RFC 9309, which would allow everything),
+    unless the caller names the host as object storage that answers 403 for
+    a missing key (`:missing_as_403` of `permit/4`);
     any other 4xx but 429 (404, 410) means there are no rules and everything
     is allowed; 429, 5xx, a
     timeout and network failures mean it cannot be read, and then the rules
@@ -133,8 +135,9 @@ defmodule TcgCheap.Bot do
   pause has been waited), or `{:error, reason}` (see the moduledoc). Fetches
   robots.txt when its rules are not at hand; `req_options` are merged into
   that request, and `opts` take `:pause_ms` (the reader's own pause, default
-  0), `:protocols`, `:max_retry_after_ms` and `:max_wait_ms` (how long to wait
-  for the turn in place).
+  0), `:protocols`, `:max_retry_after_ms`, `:max_wait_ms` (how long to wait
+  for the turn in place) and `:missing_as_403` (the host is object storage
+  that answers 403 for a key it does not have).
   """
   @spec permit(String.t(), String.t(), keyword(), keyword()) :: :ok | {:error, reason()}
   def permit(host, target, req_options, opts \\ []) do
@@ -254,7 +257,7 @@ defmodule TcgCheap.Bot do
         |> Req.merge(Keyword.drop(req_options, [:headers, :params, :url]))
 
       case Req.request(request) do
-        {:ok, response} -> robots_answer(host, response, stored)
+        {:ok, response} -> robots_answer(host, response, stored, opts)
         {:error, exception} -> unreadable(host, {:transport, exception.__struct__}, nil, stored)
       end
     end
@@ -272,14 +275,23 @@ defmodule TcgCheap.Bot do
       else: {:halt, {request, %{response | body: body <> binary_part(data, 0, room)}}}
   end
 
-  defp robots_answer(host, %Req.Response{status: status} = response, stored) do
+  defp robots_answer(host, %Req.Response{status: status} = response, stored, opts) do
     cond do
+      missing_as_403?(response, opts) -> remember(host, Robots.allow_all())
       refused?(response) -> remember_refusal(host, status)
       status in 200..299 -> remember(host, Robots.parse(body(response), @token))
       status in 400..499 and status != 429 -> remember(host, Robots.allow_all())
       true -> unreadable(host, {:http_status, status}, response, stored)
     end
   end
+
+  # Object storage that answers 403, not 404, for a key it does not have
+  # (`:missing_as_403`): its 403 for robots.txt is a missing file. A challenge
+  # there is still a refusal.
+  defp missing_as_403?(%Req.Response{status: 403} = response, opts),
+    do: Keyword.get(opts, :missing_as_403, false) and not challenge?(response)
+
+  defp missing_as_403?(_response, _opts), do: false
 
   defp body(%Req.Response{body: body}) when is_binary(body), do: body
   defp body(_response), do: ""

@@ -365,7 +365,8 @@ defmodule TcgCheap.Storage.RemoteImageMirror do
   defp log_failure({:error, {:robots_unreadable, _detail}}, image),
     do: "#{@unreadable_reason} #{URI.parse(image.source_url).host}"
 
-  # So does a host whose robots.txt refuses us (a 401, a 403 or a challenge).
+  # A host whose robots.txt refuses us (a 401, a 403 or a challenge) is counted
+  # per host in the summary as well.
   defp log_failure({:error, {:robots_refused, status}}, image),
     do: "robots.txt refused (#{status}) #{URI.parse(image.source_url).host}"
 
