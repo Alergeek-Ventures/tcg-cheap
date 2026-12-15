@@ -215,10 +215,11 @@ defmodule TcgCheapWeb.BotLive do
               <li>
                 <.fluent_icon name={:shield} />
                 <span>
-                  The status of robots.txt follows RFC 9309. A 2xx answer is parsed (the first 512 KiB
-                  are read, the rest is ignored). Any 4xx answer other than 429 (404, 410, and also 401
-                  and 403) means there are no rules: everything is allowed. A challenge response in
-                  place of robots.txt means the host refuses the bot: it is not read. When robots.txt
+                  A 2xx answer to robots.txt is parsed (the first 512 KiB are read, the rest is ignored).
+                  A 401, a 403 or a challenge response in place of robots.txt means the host refuses
+                  the bot: nothing on it is read. Any
+                  other 4xx answer except 429 (a 404 or a 410, for example) means there is no
+                  robots.txt, so there are no rules: everything is allowed (RFC 9309). When robots.txt
                   cannot be read (a 429 or 5xx answer, a timeout, a network error, any other status),
                   the rules fetched earlier are used for up to 24 hours after they were fetched, and the
                   bot asks again after the <code>Retry-After</code>

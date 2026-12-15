@@ -12,8 +12,10 @@ defmodule TcgCheap.Bot do
     one request at a time per host) before the host is read and decides
     whether a path may be requested (`TcgCheap.Bot.Robots`). Rules fetched are
     used for an hour without asking again. The status of robots.txt itself
-    follows RFC 9309: a 2xx is parsed; any 4xx but 429 (404, 410, and 401 or
-    403 too) means there are no rules and everything is allowed; 429, 5xx, a
+    is read like this: a 2xx is parsed; a 401 or a 403 is a refusal and
+    nothing is read (stricter than RFC 9309, which would allow everything);
+    any other 4xx but 429 (404, 410) means there are no rules and everything
+    is allowed; 429, 5xx, a
     timeout and network failures mean it cannot be read, and then the rules
     fetched before are used for up to 24 hours after they were fetched (a
     refresh is tried again after the `Retry-After`, or an hour), and without
@@ -23,8 +25,8 @@ defmodule TcgCheap.Bot do
     (3600 s / 300 s). A worker's next attempt waits those five minutes out
     (`rate_limit_backoff/1`), so each of its three attempts asks afresh. A
     challenge response in place of robots.txt
-    (`cf-mitigated: challenge`, a Cloudflare challenge page) is a refusal:
-    nothing is read.
+    (`cf-mitigated: challenge`, a Cloudflare challenge page) is a refusal
+    like a 401 or a 403.
   - Pace: every request to a host takes a turn (`TcgCheap.Bot.Hosts`), the
     larger of the reader's own pause and the host's `Crawl-delay` after the
     one before, whichever reader made it. A turn up to five minutes away is
@@ -272,7 +274,7 @@ defmodule TcgCheap.Bot do
 
   defp robots_answer(host, %Req.Response{status: status} = response, stored) do
     cond do
-      challenge?(response) -> remember_refusal(host, status)
+      refused?(response) -> remember_refusal(host, status)
       status in 200..299 -> remember(host, Robots.parse(body(response), @token))
       status in 400..499 and status != 429 -> remember(host, Robots.allow_all())
       true -> unreadable(host, {:http_status, status}, response, stored)
