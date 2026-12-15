@@ -383,7 +383,7 @@ defmodule TcgCheapWeb.BrowseLive do
         socket.assigns.region.market
       )
 
-    facets = ProductFacets.read(sealed_filters(filters))
+    facets = ProductFacets.read(sealed_filters(filters), socket.assigns.region.market)
     first_summary = List.first(summaries)
 
     socket
