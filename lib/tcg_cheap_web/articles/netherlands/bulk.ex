@@ -243,16 +243,15 @@ defmodule TcgCheapWeb.Articles.Netherlands.Bulk do
     ] ++ above_note(data)
   end
 
-  # The one line the contrast rests on: how each side was picked, on the same
-  # in-stock read as the bands, naming the classes the two sides actually found.
+  # The one line the contrast rests on: which cards each side holds, naming
+  # the classes the two sides actually found.
   defp above_note(%{above: []}), do: []
 
   defp above_note(%{ceiling: ceiling, rarities: rarities}) do
     [
       {:p,
-       "Uit dezelfde voorraadread als de banden: bulk zijn de duurste kaarten " <>
-         "met een trend in de twee laagste banden, boven bulk de duurste met een " <>
-         "trend per zeldzaamheid (" <>
+       "Bij bulk staat per zeldzaamheid een kaart uit de twee laagste banden; " <>
+         "boven bulk de duurste kaart per zeldzaamheid (" <>
          Enum.join(rarities, " en ") <>
          ") boven " <> Format.band_price(ceiling) <> "."}
     ]
