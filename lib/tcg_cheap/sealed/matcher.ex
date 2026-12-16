@@ -189,6 +189,8 @@ defmodule TcgCheap.Sealed.Matcher do
     {"cardboard packaging", "sleeved"},
     # Magic Madhouse names a US printing "American Version".
     {"american version", "us version"},
+    # Czech shops write the same printing "US Verze".
+    {"us verze", "us version"},
     # The set is "Obsidian Flames"; a title writing it singular names it too.
     {"obsidian flame", "obsidian flames"},
     # "Blister Pack" is the blister itself, and the Pokémon are Annihilape and
@@ -524,11 +526,11 @@ defmodule TcgCheap.Sealed.Matcher do
   # Words of a title that sells a pre-order ("Przedsprzedaż", "przedpremierowy",
   # Swedish "Förboka", "Förhandsbokning", "Förhandsbeställning", Hungarian
   # "Előrendelés", "Előrendelhető", Dutch "Voorbestellen", "Voorverkoop",
-  # Czech "Předobjednávka"…).
+  # Czech "Předobjednávka", "Předprodej"…).
   defp preorder_regex,
     do:
       CompiledRegex.get(fn ->
-        ~r/(?:\A| )(?:przedsprzedaz|przedpremier|preorder|pre order|pre venda|pre reserva|prevenda|prereserva|forbok|forhandsbok|forhandsbest|forbest|elorendel|voorbestel|voorverkoop|predobjednav|prednarocil)/
+        ~r/(?:\A| )(?:przedsprzedaz|przedpremier|preorder|pre order|pre venda|pre reserva|prevenda|prereserva|forbok|forhandsbok|forhandsbest|forbest|elorendel|voorbestel|voorverkoop|predobjednav|predprodej|prednarocil)/
       end)
 
   @exclusions [
