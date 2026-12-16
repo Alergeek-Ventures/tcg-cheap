@@ -110,6 +110,7 @@ defmodule TcgCheap.Cards.Matcher do
   # code can stand for more than one set and the number tells them apart.
   @classic_source_codes %{
     "BS" => ["base1"],
+    "BP" => ["basep"],
     "TR" => ["base5", "ex7"],
     "G2" => ["gym2"],
     "GC" => ["gym2"],
