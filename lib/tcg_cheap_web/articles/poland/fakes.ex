@@ -441,19 +441,24 @@ defmodule TcgCheapWeb.Articles.Poland.Fakes do
       plain_meta(card.meta) <>
       ") – trend Cardmarket " <>
       Format.price(card.cardmarket) <>
-      offer_sentence(card.offer_price, card.shop_name) <>
+      offer_sentence(card.offer_price, card.shop_name, card.delivery) <>
       ". " <>
       link_if(card.path, "Otwórz kartę") <>
       " i porównaj obie liczby: jeśli ktoś oferuje tę kartę za ułamek tych kwot, " <>
       "to sygnał ostrzegawczy."
   end
 
-  defp offer_sentence(nil, _shop), do: ", dziś bez oferty sklepu"
+  defp offer_sentence(nil, _shop, _delivery), do: ", dziś bez oferty sklepu"
 
-  defp offer_sentence(price, shop),
+  # A shop abroad's price carries its delivery only when a shop at home stocks
+  # the card too; every other price is the item's alone.
+  defp offer_sentence(price, shop, delivery),
     do:
       ", a najtańsza oferta sklepu " <>
-        Format.price(price) <> " (" <> shop <> ", bez dostawy)"
+        Format.price(price) <> " (" <> shop <> offer_delivery(delivery) <> ")"
+
+  defp offer_delivery(:included), do: ", z dostawą do Polski"
+  defp offer_delivery(_separate), do: ", bez dostawy"
 
   defp plain_meta(meta) do
     meta |> Enum.reject(&is_nil/1) |> Enum.join(", ")
