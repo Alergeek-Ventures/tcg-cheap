@@ -721,6 +721,41 @@ defmodule TcgCheap.Sealed.Shops.Czechia do
       shipping_from: nil,
       free_shipping_from: nil,
       pickup_city: "České Budějovice"
+    },
+    # Delivery terms: https://www.plasticwargaming.com/doprava/
+    # (2026-12-16): Balíkovna and Zásilkovna pick-up points 59 Kč, home
+    # delivery 79 Kč, personal pickup in Brno free, and free delivery in
+    # Czechia from 1 899 Kč. Its Pokémon UP accessories (sleeves, binders,
+    # deck boxes, playmats) share the listing and are left out by title.
+    %Shop{
+      key: "plasticwargaming",
+      name: "Plasticwargaming",
+      host: "www.plasticwargaming.com",
+      source: Shoptet,
+      listing_paths: ["/pokemon/"],
+      excluded_title_phrases: ["pokemon up"],
+      currency: "CZK",
+      country: "CZ",
+      max_pages: 10,
+      shipping_from: Decimal.new("59"),
+      free_shipping_from: Decimal.new("1899"),
+      pickup_city: "Brno"
+    },
+    # Delivery terms: https://www.tcg4you.cz/obchodni-podminky/
+    # (2026-12-16): it delivers within Czechia only and shows the current
+    # delivery methods and prices in the cart, so no price is published.
+    %Shop{
+      key: "tcg4you",
+      name: "TCG4You",
+      host: "www.tcg4you.cz",
+      source: Shoptet,
+      listing_paths: ["/pokemon/"],
+      currency: "CZK",
+      country: "CZ",
+      max_pages: 10,
+      shipping_from: nil,
+      free_shipping_from: nil,
+      pickup_city: nil
     }
   ]
 
