@@ -347,8 +347,13 @@ defmodule TcgCheap.Cards.Value do
 
   # The candidates as their tiles need them, in one read: the card's public
   # identity and its pictures (`Guide.enrich/3`) and the cheapest in-stock
-  # offer of the market's shops, whose price is bare because no shop of the
-  # market's own stocks the card.
+  # offer of the shops the spread counts. A market with singles shops of its
+  # own counts those shops alone (`at_home/2`), so its tiles head with the
+  # cheapest offer of a shop at home and carry no delivery label of their
+  # own: the domestic phrase the layout already names that basis with. A
+  # market without shops of its own counts the shops abroad at their item
+  # price, as `Guide.enrich/3` heads them, and keeps the separate-delivery
+  # label those prices carry.
   defp picturing(candidates, market) do
     ids = candidates |> Enum.map(& &1.tcgdex_id) |> Enum.uniq()
 
@@ -366,6 +371,7 @@ defmodule TcgCheap.Cards.Value do
     sets = rows |> Enum.map(&elem(&1, 1)) |> Enum.uniq_by(& &1.id)
     cards = rows |> Enum.map(fn {card, _set, price} -> %{card | cardmarket_price: price} end)
     cards = Guide.enrich(cards, sets, market)
+    domestic = domestic_offers(cards, market)
     thumbnails = mirrored(cards, :thumbnail)
     details = mirrored(cards, :detail)
 
@@ -375,15 +381,45 @@ defmodule TcgCheap.Cards.Value do
         |> Enum.map(&Image.source_hash/1)
         |> Enum.find(&Map.has_key?(thumbnails, &1))
 
+      at_home = Map.get(domestic, card.id)
+
+      offer =
+        at_home ||
+          (card.offer_price && %{price: card.offer_price, shop: card.offer_shop})
+
       {card.tcgdex_id,
        %{
          card: card,
-         offer: card.offer_price && %{price: card.offer_price, shop: card.offer_shop},
-         delivery: :separate,
+         offer: offer,
+         delivery: if(at_home, do: nil, else: :separate),
          image: hash && thumbnails[hash],
          image_large: hash && details[hash]
        }}
     end)
+  end
+
+  # The cheapest in-stock, ungraded offer of a shop at home, priced as the
+  # market compares it, per card: the same shops and prices the spread
+  # counts in a market that has shops of its own. Empty in a market without
+  # them, whose tiles keep the enrich read above. A candidate without such
+  # an offer keeps that read too.
+  defp domestic_offers(cards, market) do
+    if Shops.own_singles?(market) do
+      home = Shops.keys() |> Enum.filter(&Market.domestic?(&1, market)) |> MapSet.new()
+
+      cards
+      |> Enum.map(& &1.id)
+      |> Guide.current_offers()
+      |> Enum.filter(&(&1.in_stock && is_nil(&1.grading) && MapSet.member?(home, &1.shop)))
+      |> Market.compared(market, Date.utc_today())
+      |> Enum.group_by(& &1.card_id)
+      |> Map.new(fn {id, offers} ->
+        cheapest = Enum.min_by(offers, & &1.price, Decimal)
+        {id, %{price: cheapest.price, shop: cheapest.shop}}
+      end)
+    else
+      %{}
+    end
   end
 
   defp mirrored(cards, variant) do
