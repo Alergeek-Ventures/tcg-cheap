@@ -921,7 +921,7 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
                title: deal.chain,
                tone: :b,
                lines: [
-                 %{label: "Produkt", text: deal.title},
+                 %{label: "Produkt", text: deal.title, literal?: true},
                  %{label: "Cena", text: "**#{Format.price(deal.price)}**"},
                  %{label: "Kiedy", text: until_sentence(deal)},
                  %{label: "Gazetka", text: ArticleText.link("zobacz gazetkę", deal.source_url)}

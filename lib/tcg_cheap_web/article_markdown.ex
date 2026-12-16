@@ -371,7 +371,7 @@ defmodule TcgCheapWeb.ArticleMarkdown do
         PageMarkdown.table(
           ["" | Enum.map(cases.cases, &inline(&1.title))],
           Enum.map(Enum.with_index(labels), fn {label, index} ->
-            [inline(label) | Enum.map(cases.cases, &inline(Enum.at(&1.lines, index).text))]
+            [inline(label) | Enum.map(cases.cases, &case_text(Enum.at(&1.lines, index)))]
           end)
         )
       else
@@ -421,7 +421,12 @@ defmodule TcgCheapWeb.ArticleMarkdown do
     "**" <> inline(c.title) <> "**\n\n" <> lines
   end
 
-  defp case_line(line), do: inline(line.label) <> " — " <> inline(line.text)
+  defp case_line(line), do: inline(line.label) <> " — " <> case_text(line)
+
+  # A line whose text is recorded data rather than the guide's prose (a
+  # leaflet title) prints as it is: stars in it stay characters, not markup.
+  defp case_text(%{literal?: true, text: text}), do: literal(text)
+  defp case_text(%{text: text}), do: inline(text)
 
   defp shops_table(rows) do
     shop = fn row -> join([linked(row.name, row[:url]), inline(row[:note] || "")], " — ") end
