@@ -2213,7 +2213,7 @@ defmodule TcgCheapWeb.ArticleComponents do
         <dl class="article-case-lines">
           <div :for={line <- one.lines}>
             <dt>{inline(line.label)}</dt>
-            <dd>{inline(line.text)}</dd>
+            <dd>{case_line_text(line)}</dd>
           </div>
         </dl>
       </section>
@@ -2221,6 +2221,11 @@ defmodule TcgCheapWeb.ArticleComponents do
     <p :if={@cases[:explanation]} class="article-cases-note">{inline(@cases.explanation)}</p>
     """
   end
+
+  # A line whose text is recorded data rather than the guide's prose (a
+  # leaflet title) prints as it is: stars in it stay characters, not markup.
+  defp case_line_text(%{literal?: true, text: text}), do: text |> escape() |> raw()
+  defp case_line_text(%{text: text}), do: inline(text)
 
   attr :spread, :map, required: true
 

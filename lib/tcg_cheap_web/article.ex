@@ -292,7 +292,17 @@ defmodule TcgCheapWeb.Article do
   @type cases :: %{
           optional(:explanation) => String.t(),
           cases: [
-            %{title: String.t(), tone: atom(), lines: [%{label: String.t(), text: String.t()}]}
+            %{
+              title: String.t(),
+              tone: atom(),
+              lines: [
+                %{
+                  required(:label) => String.t(),
+                  required(:text) => String.t(),
+                  optional(:literal?) => boolean()
+                }
+              ]
+            }
           ]
         }
 
