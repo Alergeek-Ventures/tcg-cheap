@@ -67,18 +67,16 @@ defmodule TcgCheapWeb.Articles.Poland.Bulk do
 
   @impl true
   def data(region, _now) do
-    [{lowest, _index} | _rest] =
-      region.market |> Bands.all() |> Enum.with_index()
-
-    bands =
+    {bands, band_cards} =
       region.market
       |> Bands.all()
       |> Enum.take(2)
       |> Enum.with_index()
-      |> Enum.map(&band_row(&1, region.market))
+      |> Enum.map(&band_read(&1, region.market))
+      |> Enum.unzip()
 
-    lowest_rows = bulk_rows(lowest, region.market)
-    rows = lowest_rows ++ second_rows(region.market)
+    lowest_rows = List.first(band_cards) || []
+    rows = Enum.concat(band_cards)
 
     tiles =
       lowest_rows
@@ -98,37 +96,27 @@ defmodule TcgCheapWeb.Articles.Poland.Bulk do
     }
   end
 
-  defp band_row({{_from, _to} = band, index}, market) do
-    {_cards, _more, count} =
+  # One browse per band, for both its count and its cards: the tiles and the
+  # opening mosaic never show different cards from the number sentence, and
+  # the band is not read twice.
+  defp band_read({{_from, _to} = band, index}, market) do
+    {cards, _more, count} =
       Guide.browse(%{query: "", stock: :in, expansion: nil, band: band}, 0, market)
 
-    %{
-      label: label(band),
-      from: elem(band, 0),
-      to: elem(band, 1),
-      path: Paths.cards_in_band(index),
-      count: count
-    }
+    {%{
+       label: label(band),
+       from: elem(band, 0),
+       to: elem(band, 1),
+       path: Paths.cards_in_band(index),
+       count: count
+     }, bulk_cards(cards)}
   end
 
-  # The lowest band's cards as one read, so the tiles and the opening mosaic
-  # never show different cards. Only the rarities the cited buy-back takes as
-  # bulk are in it, with a trend to price them by, so no card the rate would
-  # refuse stands in either row.
-  defp bulk_rows(band, market) do
-    {cards, _more, _count} =
-      Guide.browse(%{query: "", stock: :in, expansion: nil, band: band}, 0, market)
-
+  # Only the rarities the cited buy-back takes as bulk are in a band's cards,
+  # with a trend to price them by, so no card the rate would refuse stands in
+  # either row.
+  defp bulk_cards(cards) do
     Enum.filter(cards, &(&1.card.rarity in ["Common", "Uncommon"] and &1.cardmarket_trend))
-  end
-
-  # The second counted band, after the cheapest: the mosaic draws both, so every
-  # card in it is under the label the number sentence uses.
-  defp second_rows(market) do
-    case Bands.all(market) |> Enum.at(1) do
-      nil -> []
-      band -> bulk_rows(band, market)
-    end
   end
 
   # The page's opening picture: the same bands as pictures of their cards, in the
