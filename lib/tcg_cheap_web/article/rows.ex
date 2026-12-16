@@ -199,8 +199,8 @@ defmodule TcgCheapWeb.Article.Rows do
 
   A value page asks for the one example rule with `examples: :rule`: a cheap
   card near the spread's median, a middle one near its ninetieth percentile,
-  all three from the spread's own in-stock read, headed by the shop offer
-  each tile's card page shows; only when the spread names no dearest card
+  all three from the spread's own in-stock read, headed by the cheapest
+  offer the spread counts (a shop at home where the market has its own); only when the spread names no dearest card
   does the dearest card of the trend ranking with a shop offer stand in, and
   the trend alone, with the no-shop wording, only when no read prices it at
   a shop. The spread prints no empty band at either end of
@@ -754,8 +754,8 @@ defmodule TcgCheapWeb.Article.Rows do
 
   # The three examples of `:rule` span the chart: cheap near the median, middle
   # near the ninetieth percentile, dear the dearest of the same read, so no
-  # value page shows only its dearest cards. Every tile heads with the shop
-  # offer its card page shows and the note names that offer's delivery basis
+  # value page shows only its dearest cards. Every tile heads with the cheapest
+  # offer the spread counts and the note names that offer's delivery basis
   # (see `dear_example/2`); only a dear card no read can price at a shop keeps
   # its trend and the page's no-shop wording.
   defp card_examples(value, region, :rule) do
