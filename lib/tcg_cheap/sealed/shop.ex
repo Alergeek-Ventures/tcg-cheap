@@ -44,9 +44,13 @@ defmodule TcgCheap.Sealed.Shop do
       sealed offer whose description holds one is dropped like an excluded
       title; nil for none) and `preorder_description_phrases` (the same, for
       the marker sentence with which it states that a product is a pre-order,
-      which is stored as such and never in stock; nil for none). Matching is
+      which is stored as such and never in stock; nil for none) and
+      `store_only_description_phrases` (the same, for the marker sentence with
+      which it states that a product is available only in its store, stored
+      as not in stock online like a `store_only_term` product; nil for none).
+      Matching is
       `TcgCheap.Sealed.ShopFeed.description_mark/2`; a shop's description HTML
-      is read only where it has one of the two lists;
+      is read only where it has one of the three lists;
     * `singles_categories` – where the shop lists single cards; nil disables
       singles (unless a Shopify shop has `singles_markers`). Google Merchant and Ceneo feeds: category path prefixes;
       WooCommerce: category ids (subcategories included); Shopify:
@@ -147,6 +151,7 @@ defmodule TcgCheap.Sealed.Shop do
                 :excluded_title_phrases,
                 :excluded_description_phrases,
                 :preorder_description_phrases,
+                :store_only_description_phrases,
                 :singles_markers,
                 :feed_path,
                 :feed_host,
@@ -191,6 +196,7 @@ defmodule TcgCheap.Sealed.Shop do
           excluded_title_phrases: [String.t()] | nil,
           excluded_description_phrases: [String.t()] | nil,
           preorder_description_phrases: [String.t()] | nil,
+          store_only_description_phrases: [String.t()] | nil,
           singles_markers: [String.t()] | nil,
           feed_path: String.t() | nil,
           feed_host: String.t() | nil,

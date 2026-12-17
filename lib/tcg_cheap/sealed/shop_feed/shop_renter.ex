@@ -217,7 +217,11 @@ defmodule TcgCheap.Sealed.ShopFeed.ShopRenter do
   # nothing for one already out of stock, and a product listed under two paths
   # is read once.
   defp described(
-         %Shop{preorder_description_phrases: nil, excluded_description_phrases: nil},
+         %Shop{
+           preorder_description_phrases: nil,
+           excluded_description_phrases: nil,
+           store_only_description_phrases: nil
+         },
          products,
          _req_options
        ),
@@ -258,6 +262,7 @@ defmodule TcgCheap.Sealed.ShopFeed.ShopRenter do
   defp with_description(%{in_stock: true} = product, marks) do
     case Map.get(marks, product.path) do
       :preorder -> [%{product | preorder: true, in_stock: false}]
+      :store_only -> [%{product | preorder: false, in_stock: false}]
       :excluded -> []
       _plain_or_unread -> [product]
     end
