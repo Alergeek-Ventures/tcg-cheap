@@ -40,7 +40,9 @@ defmodule TcgCheap.Sealed.ShopFeed.Shoptet do
 
   alias TcgCheap.Sealed.ShopFeed.HtmlListing
 
-  @path ~r/\A\/[a-z0-9-]+\/\z/
+  # A category path of one or two segments: "/pokemon/" or a shop whose
+  # canonical categories nest ("/kategorie/pokemon-box-sety\/").
+  @path ~r/\A\/(?:[a-z0-9-]+\/){1,2}\z/
   @in_stock "https://schema.org/InStock"
   # The whole text of a card's price, as the theme writes it: "5 499 Kč",
   # "od 199 Kč" (a product with variants), "1 199,00 Kč / ks", "1 699 Kč ?"
@@ -52,7 +54,8 @@ defmodule TcgCheap.Sealed.ShopFeed.Shoptet do
   # What a card's badges and a variant's name (after `Matcher.normalize/1`)
   # say about a copy that is not new, in the languages of the shops. Some
   # shops put the damage or live-opening warning only on a badge.
-  @unsafe_flags ~r/\b(?:rip ?(?:and )?ship|poskozen\w*|poskod\w*|kosmeticke vady|kosmeticka vada|natrzen\w*|promacknut\w*|vadn\w*|rozbalen\w*|otevren\w*|otevir\w*|open box|opened|used|b ware|damaged|2 jakost|druha jakost|serult|bontott|hasznalt|hibas)\b/
+  @unsafe_flags ~r/\b(?:rip ?(?:and )?ship|poskozen\w*|poskod\w*|kosmeticke vady|kosmeticka vada|natrzen\w*|promack\w*|vadn\w*|vad[auy]?|vadou|vadami|opotreb\w*|defekt\w*|oder\w*|odren\w*|vryp\w*|narazen\w*|dirk\w*|praskl\w*|roztrz\w*|skrab\w*|bez folie|rozbalen\w*|otevren\w*|otevir\w*|open box|opened|used|b ware|damaged|2 jakost|druha jakost|serult|bontott|hasznalt|hibas)\b/
+
   # Failed variant-page requests after which the shop's remaining cards keep
   # the listing's price and stock.
   @max_failed_pages 3
@@ -344,18 +347,33 @@ defmodule TcgCheap.Sealed.ShopFeed.Shoptet do
   defp pagination_prefix(_document, _path, 1), do: {:ok, nil}
 
   defp pagination_prefix(document, path, _last) do
-    pattern = Regex.compile!("\\A(" <> Regex.escape(path) <> "[a-z-]+-)[0-9]+/\\z")
-
-    prefix =
+    hrefs =
       document
       |> Floki.find(".pagination a[href]")
       |> Floki.attribute("href")
-      |> Enum.find_value(fn href ->
-        case Regex.run(pattern, URI.parse(href).path || "") do
+
+    # A shop whose canonical category nests ("/kategorie/pokemon-box-sety/")
+    # may link its pages under the shorter path; such a prefix is taken from
+    # the pager's own links below, after the configured path's links.
+    pattern = Regex.compile!("\\A(" <> Regex.escape(path) <> "[a-z-]+-)[0-9]+/\\z")
+    own = ~r/\A(.*[a-z]-)[0-9]+\/\z/
+    paths = Enum.map(hrefs, &(URI.parse(&1).path || ""))
+
+    # The configured path's own links first, over every pager link; only when
+    # none of them extends it does a link's own prefix stand.
+    prefix =
+      Enum.find_value(paths, fn path ->
+        case Regex.run(pattern, path) do
           [_, prefix] -> prefix
           nil -> nil
         end
-      end)
+      end) ||
+        Enum.find_value(paths, fn path ->
+          case Regex.run(own, path) do
+            [_, prefix] -> prefix
+            nil -> nil
+          end
+        end)
 
     if prefix, do: {:ok, prefix}, else: {:error, :malformed_pagination}
   end
@@ -366,17 +384,27 @@ defmodule TcgCheap.Sealed.ShopFeed.Shoptet do
 
   defp page(document) do
     # A banner in the middle of a listing splits it into several
-    # `.products-page` blocks, of which only the first is `#products`.
-    products =
-      document |> Floki.find(~s(.products-page [data-micro="product"])) |> Enum.map(&product/1)
+    # `.products-page` blocks, of which only the first is `#products`. A theme
+    # without that wrapper (Pop) lists its tiles bare in its products list;
+    # its cards also state wear or a release in the short description, read
+    # with the flags there.
+    {tiles, bare} =
+      case Floki.find(document, ~s(.products-page [data-micro="product"])) do
+        [] ->
+          {Floki.find(
+             document,
+             ~s(ul.products[data-testid="productCards"] [data-micro="product"])
+           ), true}
+
+        tiles ->
+          {tiles, false}
+      end
+
+    products = Enum.map(tiles, &product(&1, bare))
 
     with {:ok, number} <- page_number(document),
          {:ok, total} <- total(document, products) do
-      last =
-        case HtmlListing.first(document, ".pagination__link--last") do
-          nil -> number
-          link -> integer(HtmlListing.text(link))
-        end
+      last = last_page(document, number)
 
       if is_integer(last),
         do: {:ok, %{number: number, last: max(last, number), total: total, products: products}},
@@ -384,9 +412,30 @@ defmodule TcgCheap.Sealed.ShopFeed.Shoptet do
     end
   end
 
+  # The last page as the theme names it: its last-page link, or the
+  # "Page 1 of 2" line the bare theme repeats above and below the tiles.
+  defp last_page(document, number) do
+    case HtmlListing.first(document, ".pagination__link--last") do
+      nil ->
+        case document
+             |> Floki.find(".pagination-description-pages strong")
+             |> Enum.map(&integer(HtmlListing.text(&1))) do
+          [_, last | _] when is_integer(last) -> last
+          _ -> number
+        end
+
+      link ->
+        integer(HtmlListing.text(link))
+    end
+  end
+
   # A listing of one page has no pager.
   defp page_number(document) do
-    case HtmlListing.first(document, ".pagination__currentPage") do
+    node =
+      HtmlListing.first(document, ".pagination__currentPage") ||
+        HtmlListing.first(document, ".pagination-page-active")
+
+    case node do
       nil ->
         {:ok, 1}
 
@@ -401,7 +450,11 @@ defmodule TcgCheap.Sealed.ShopFeed.Shoptet do
   # An empty category states no total ("0 produktů") and marks its perex
   # `empty-content-category`; any other page without a total is malformed.
   defp total(document, products) do
-    case document |> HtmlListing.first(".itemsTotal strong") |> HtmlListing.text() |> integer() do
+    node =
+      HtmlListing.first(document, ".itemsTotal strong") ||
+        HtmlListing.first(document, ".pagination-description-total strong")
+
+    case node |> HtmlListing.text() |> integer() do
       nil when products == [] -> empty_category(document)
       nil -> {:error, :malformed_pagination}
       total -> {:ok, total}
@@ -423,24 +476,51 @@ defmodule TcgCheap.Sealed.ShopFeed.Shoptet do
     end
   end
 
-  defp product(node) do
+  defp product(node, bare?) do
     offer = HtmlListing.first(node, ~s([data-micro="offer"]))
     availability = offer && offer |> Floki.attribute("data-micro-availability") |> List.first()
+    flags_text = flags(node, bare?)
 
     %{
       id: node |> Floki.attribute("data-micro-product-id") |> List.first(),
       title: node |> HtmlListing.first(~s([data-micro="name"])) |> HtmlListing.text(),
       variants?: variant_code?(node),
-      flags: node |> Floki.find(".flags") |> Floki.text(sep: " ") |> Matcher.normalize(),
+      flags: flags_text,
       path: HtmlListing.attr(node, ~s(a[data-micro="url"]), "href"),
       # Thumbnails load lazily; the microdata names the full image.
-      image: HtmlListing.attr(node, "img[data-micro-image]", "data-micro-image"),
+      image: image(node),
       price: offer && offer |> Floki.attribute("data-micro-price") |> List.first(),
       currency: offer && offer |> Floki.attribute("data-micro-price-currency") |> List.first(),
       shown_price: shown_price(node),
       availability: availability,
-      in_stock: availability == @in_stock and purchasable?(node)
+      in_stock:
+        availability == @in_stock and purchasable?(node, bare?) and
+          not (bare? and dated_release?(flags_text))
     }
+  end
+
+  # A bare theme's card states wear, damage or a pre-order in its short
+  # description rather than in badges, so there the description reads with
+  # the flags; a wrapped card's badges already say it.
+  defp flags(node, false) do
+    node |> Floki.find(".flags") |> Floki.text(sep: " ") |> Matcher.normalize()
+  end
+
+  defp flags(node, true) do
+    [node |> Floki.find(".flags") |> Floki.text(sep: " "), description(node)]
+    |> Enum.join(" ")
+    |> Matcher.normalize()
+  end
+
+  # Thumbnails load lazily; the microdata names the full image where the theme
+  # writes it, and a bare card's image carries its address in `src`.
+  defp image(node) do
+    HtmlListing.attr(node, "img[data-micro-image]", "data-micro-image") ||
+      HtmlListing.attr(node, ~s(img[data-micro="image"]), "src")
+  end
+
+  defp description(node) do
+    HtmlListing.first(node, ~s([data-micro="description"])) |> HtmlListing.text() || ""
   end
 
   # The price a card shows, `{sign, amount}`: the text of Shoptet's card
@@ -449,9 +529,14 @@ defmodule TcgCheap.Sealed.ShopFeed.Shoptet do
   # shows one and all of its text reads as one price (`@shown_price`).
   # Otherwise nil: nothing read with certainty.
   defp shown_price(node) do
+    nodes =
+      case Floki.find(node, ~s(.price-final[data-testid="productCardPrice"])) do
+        [] -> Floki.find(node, ~s([data-testid="productCardPrice"]))
+        nodes -> nodes
+      end
+
     texts =
-      node
-      |> Floki.find(~s(.price-final[data-testid="productCardPrice"]))
+      nodes
       |> Enum.map(&HtmlListing.text/1)
       |> Enum.reject(&is_nil/1)
 
@@ -508,14 +593,23 @@ defmodule TcgCheap.Sealed.ShopFeed.Shoptet do
         do: currency
   end
 
-  # Some shops mark a sold-out product `InStock` in the microdata. A card
-  # that can be bought carries the add-to-cart form (`form.pr-action`); one
-  # with only a "Detail" link is either sold out or a product with variants,
-  # whose card shows the code of the variant it prices (`product/variant`,
-  # as the microdata `sku`). So a card with neither is not in stock. A card
-  # without a code shows no evidence either way and keeps its microdata.
-  defp purchasable?(node) do
+  # Some shops mark a sold-out product `InStock` in the microdata. A wrapped
+  # card that can be bought carries the add-to-cart form (`form.pr-action`);
+  # one with only a "Detail" link is either sold out or a product with
+  # variants, whose card shows the code of the variant it prices
+  # (`product/variant`, as the microdata `sku`). So a card with neither is not
+  # in stock. A card without a code shows no evidence either way and keeps
+  # its microdata. A bare theme wraps every card in its cart form, so there
+  # only the cart's own submit control proves a card can be bought: a card
+  # that shows only a "Detail" link (its availability text says "on request")
+  # is not purchasable however the microdata reads.
+  defp purchasable?(node, false) do
     Floki.find(node, "form.pr-action") != [] or is_nil(sku(node)) or variant_code?(node)
+  end
+
+  defp purchasable?(node, true) do
+    (Floki.find(node, ~s(input[type="submit"])) != [] and
+       Floki.find(node, ~s(input[name="amount"])) != []) or variant_code?(node)
   end
 
   defp variant_code?(node), do: String.contains?(sku(node) || "", "/")
@@ -556,6 +650,18 @@ defmodule TcgCheap.Sealed.ShopFeed.Shoptet do
       _ -> :invalid
     end
   end
+
+  # A bare theme's shop states a product's release in its card's short
+  # description ("Vychází 16. září", "Vychází 22.5."). Such a statement
+  # often names no year, so the reader does not judge whether the date has
+  # passed: a card whose description announces a dated release is not shown
+  # as buyable: not in stock, and not a pre-order
+  # either. A "vychází" with no date after it is ordinary prose and changes
+  # nothing. Only a bare card's flags carry its description, so a wrapped
+  # card's badges are never read this way.
+  @release_date ~r/\bvychazi(?: \w+){0,2}? \d{1,2} (?:\d{1,2}(?: \d{4})?|(?:leden|ledna|unor|unora|brezen|brezna|duben|dubna|kveten|kvetna|cerven|cervna|cervenec|cervence|srpen|srpna|zari|rijen|rijna|listopad|listopadu|prosinec|prosince)(?: \d{4})?)\b/
+
+  defp dated_release?(flags), do: Regex.match?(@release_date, flags)
 
   # Some shops list a sold-out sealed product at one unit of their currency
   # (1 Kč) instead of a price. As with any item that has no price to pay, it
