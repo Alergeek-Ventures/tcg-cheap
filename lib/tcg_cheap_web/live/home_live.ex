@@ -176,7 +176,7 @@ defmodule TcgCheapWeb.HomeLive do
   # menus (`TcgCheapWeb.Article.listed_topics/1`) shows only its own pages.
   defp articles(region) do
     for topic <- Article.listed_topics(region),
-        path = Paths.page_path(region, topic) do
+        path = Paths.page_path(region, {:article, topic}) do
       own? = not Map.has_key?(region.pages, topic)
       Map.merge(%{id: topic, path: path, lang: own? && region.language}, article(region, topic))
     end

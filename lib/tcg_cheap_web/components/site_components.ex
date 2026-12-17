@@ -18,7 +18,7 @@ defmodule TcgCheapWeb.SiteComponents do
     region = Region.current()
 
     for topic <- Article.listed_topics(region),
-        path = Paths.page_path(region, topic) do
+        path = Paths.page_path(region, {:article, topic}) do
       own? = not Map.has_key?(region.pages, topic)
       %{path: path, title: footer_guide_title(region, topic), lang: own? && region.language}
     end

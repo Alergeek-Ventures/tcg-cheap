@@ -136,7 +136,7 @@ defmodule TcgCheapWeb.CrawlController do
     # the menus and the sitemap answer different questions.
     guides =
       for topic <- Article.indexed_topics(region),
-          path = Paths.page_path(region, topic),
+          path = Paths.page_path(region, {:article, topic}),
           do: {Paths.url(path), guide_lastmod(region, topic, today)}
 
     # The graded list only where the region's shops have a graded card in
