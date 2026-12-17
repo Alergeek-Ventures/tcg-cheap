@@ -756,6 +756,35 @@ defmodule TcgCheap.Sealed.Shops.Czechia do
       shipping_from: nil,
       free_shipping_from: nil,
       pickup_city: nil
+    },
+    # Seller (terms, 2026-12-17): Successful Plan s.r.o., Ostrava.
+    # Delivery terms: https://www.pokeriders.cz/obchodni-podminky/
+    # (2026-12-17): delivery by Česká pošta or Zásilkovna within Czechia,
+    # Slovakia and Hungary, with the delivery price shown in the cart, so
+    # no price is published. The bare-theme reader also reads a card's
+    # short description, where this shop states wear, damage or a
+    # release date; a card with any of them is not stored as in stock.
+    %Shop{
+      key: "pokeriders",
+      name: "PokeRiders",
+      host: "www.pokeriders.cz",
+      source: Shoptet,
+      listing_paths: [
+        "/kategorie/pokemon-box-sety/",
+        "/kategorie/balicky-karet--booster/",
+        "/kategorie/booster-boxy/",
+        "/kategorie/premium-kolekce/",
+        "/kategorie/pokemon-plechovky--tin/",
+        "/kategorie/tin--velka-krabicka/",
+        "/kategorie/mini-tin/"
+      ],
+      excluded_title_phrases: ["mystery", "30th Celebration 2-Pack Blister"],
+      currency: "CZK",
+      country: "CZ",
+      max_pages: 10,
+      shipping_from: nil,
+      free_shipping_from: nil,
+      pickup_city: nil
     }
   ]
 
