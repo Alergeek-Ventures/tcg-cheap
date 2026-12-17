@@ -305,7 +305,7 @@ defmodule TcgCheapWeb.BoosterPriceLive do
                 <ul>
                   <li>
                     {gettext(
-                      "Ceny to ceny na stanie w sklepach internetowych, bez dostawy; sklepy z zagranicy z wysyłką do Polski. Aktualizujemy je codziennie."
+                      "Ceny to ceny na stanie w sklepach internetowych, bez dostawy; sklepy z zagranicy z wysyłką do Polski."
                     )}
                   </li>
                   <li>
