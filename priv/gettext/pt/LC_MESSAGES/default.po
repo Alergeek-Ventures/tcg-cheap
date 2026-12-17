@@ -4768,17 +4768,22 @@ msgstr "Esta imagem tem várias edições. Compara o símbolo da coleção e o n
 msgid "Nie znamy jeszcze kodu kreskowego %{ean}."
 msgstr "Ainda não conhecemos o código de barras %{ean}."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:240
+#: lib/tcg_cheap_web/live/scanner_live.ex:241
+#, elixir-autogen, elixir-format
+msgid "Skanuj kod nadrukowany na pudełku, nie naklejkę doklejoną przez sklep."
+msgstr "Lê o código impresso na caixa, não um autocolante colado pela loja."
+
+#: lib/tcg_cheap_web/live/scanner_live.ex:246
 #, elixir-autogen, elixir-format
 msgid "Znajdź produkt po nazwie"
 msgstr "Procura o produto pelo nome"
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:248
+#: lib/tcg_cheap_web/live/scanner_live.ex:254
 #, elixir-autogen, elixir-format
 msgid "Skaner nie zna kodu kreskowego %{ean}."
 msgstr "O scanner não conhece o código de barras %{ean}."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:250
+#: lib/tcg_cheap_web/live/scanner_live.ex:256
 #, elixir-autogen, elixir-format
 msgid "Wyślij nam ten kod"
 msgstr "Envia-nos este código"

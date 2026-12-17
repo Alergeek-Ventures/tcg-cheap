@@ -4762,17 +4762,22 @@ msgstr "This picture has several printings. Compare the set symbol and the numbe
 msgid "Nie znamy jeszcze kodu kreskowego %{ean}."
 msgstr "We don't know barcode %{ean} yet."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:240
+#: lib/tcg_cheap_web/live/scanner_live.ex:241
+#, elixir-autogen, elixir-format
+msgid "Skanuj kod nadrukowany na pudełku, nie naklejkę doklejoną przez sklep."
+msgstr "Scan the code printed on the box, not a sticker the shop added."
+
+#: lib/tcg_cheap_web/live/scanner_live.ex:246
 #, elixir-autogen, elixir-format
 msgid "Znajdź produkt po nazwie"
 msgstr "Find the product by name"
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:248
+#: lib/tcg_cheap_web/live/scanner_live.ex:254
 #, elixir-autogen, elixir-format
 msgid "Skaner nie zna kodu kreskowego %{ean}."
 msgstr "The scanner doesn't know barcode %{ean}."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:250
+#: lib/tcg_cheap_web/live/scanner_live.ex:256
 #, elixir-autogen, elixir-format
 msgid "Wyślij nam ten kod"
 msgstr "Send us this code"

@@ -2092,6 +2092,7 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
 /* A barcode the guide does not know: the search by name and the report, two 48px buttons. */
 .guide-world .scanner-barcode-unknown { display: grid; font-size: .875rem; gap: .5rem; }
 .guide-world .scanner-barcode-unknown p { margin: 0; text-wrap: pretty; }
+.guide-world .scanner-barcode-hint { color: var(--muted); }
 .guide-world .scanner-barcode-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 .guide-world .scanner-barcode-actions :is(a, button) { align-items: center; background: none; border: 1px solid var(--rule); color: var(--ink); cursor: pointer; display: inline-flex; font: inherit; min-block-size: 3rem; padding-inline: .75rem; text-decoration: none; }
 .guide-world .scanner-barcode-actions :is(a, button):active { color: var(--orange); }
