@@ -975,7 +975,7 @@ defmodule TcgCheapWeb.Article do
     title = module.title(data)
     canonical = Paths.url(path(region, module.topic()))
 
-    SEO.compose(title, module.description(data), canonical,
+    SEO.compose(title, SEO.limit_description(module.description(data)), canonical,
       robots: if(indexed?(region, module.topic()), do: "index, follow", else: "noindex, follow"),
       alternates:
         SEO.alternates(
