@@ -187,7 +187,7 @@ defmodule TcgCheapWeb.ExpensiveCardsLive do
                 <h1 id="expensive-cards-title">{gettext("Najdroższe karty Pokémon")}</h1>
                 <p id="expensive-cards-lead" class="expensive-lead">
                   {gettext(
-                    "Najdroższa karta Pokémon w historii kosztowała 16,49 mln dolarów. To Pikachu Illustrator – nagroda z japońskiego konkursu z 1998 roku, której nigdy nie dało się kupić w sklepie. Ale rekordy z aukcji to jedno, a karty, które realnie da się dziś kupić, to drugie. Opowiadamy o jednych i drugich – z cenami, które codziennie aktualizujemy."
+                    "Najdroższa karta Pokémon w historii kosztowała 16,49 mln dolarów. To Pikachu Illustrator – nagroda z japońskiego konkursu z 1998 roku, której nigdy nie dało się kupić w sklepie. Ale rekordy z aukcji to jedno, a karty, które realnie da się dziś kupić, to drugie. Opowiadamy o jednych i drugich."
                   )
                   |> glue_short_words()}
                 </p>
@@ -469,7 +469,7 @@ defmodule TcgCheapWeb.ExpensiveCardsLive do
                   <h2 id="w-polsce-title">{gettext("Najdroższe karty w polskich sklepach")}</h2>
                   <p>
                     {gettext(
-                      "Codziennie sprawdzamy oferty kilkudziesięciu sklepów z kartami. %{in_stock} ze %{count} najdroższych kart ma teraz na stanie przynajmniej jeden z nich. Przy każdej karcie mówimy też, czy sklep ją wycenia taniej, podobnie czy drożej, niż kosztowałoby jej sprowadzenie z Cardmarket.",
+                      "%{in_stock} ze %{count} najdroższych kart ma teraz na stanie przynajmniej jeden sklep. Przy każdej karcie mówimy też, czy sklep ją wycenia taniej, podobnie czy drożej, niż kosztowałoby jej sprowadzenie z Cardmarket.",
                       in_stock: @overview.top_in_stock,
                       count: @overview.top_count
                     )
@@ -662,7 +662,7 @@ defmodule TcgCheapWeb.ExpensiveCardsLive do
                   </li>
                   <li :if={@overview.priced_on && @overview.rate}>
                     {gettext(
-                      "Cena rynkowa to trend ceny angielskiej karty bez oceny na Cardmarket z %{date}, przeliczony po kursie NBP %{rate} zł za euro. Aktualizujemy ją codziennie.",
+                      "Cena rynkowa to trend ceny angielskiej karty bez oceny na Cardmarket z %{date}, przeliczony po kursie NBP %{rate} zł za euro.",
                       date: Format.date(@overview.priced_on),
                       rate: Format.rate(@overview.rate.rate)
                     )}

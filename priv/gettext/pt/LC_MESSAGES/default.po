@@ -2306,11 +2306,6 @@ msgstr "%{shown} de %{total}"
 msgid "Base Set 4/102, pierwsze wydanie, 1999"
 msgstr "Base Set 4/102, primeira edição, 1999"
 
-#: lib/tcg_cheap_web/live/expensive_cards_live.ex:664
-#, elixir-autogen, elixir-format
-msgid "Cena rynkowa to trend ceny angielskiej karty bez oceny na Cardmarket z %{date}, przeliczony po kursie NBP %{rate} zł za euro. Aktualizujemy ją codziennie."
-msgstr "O preço de mercado é a tendência do preço da carta em inglês sem classificação no Cardmarket de %{date}, convertida à taxa de câmbio do NBP de %{rate} zł por euro. Atualizamo-lo todos os dias."
-
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:556
 #, elixir-autogen, elixir-format
 msgid "Ceny kart potrafią się zmienić w kilka dni: po premierze rozszerzenia, gdy Pokémon staje się modny albo gdy na rynek trafia dodruk. Poniżej karty spośród %{count} najdroższych, których cena w ostatnim tygodniu najbardziej odbiegła od średniej z miesiąca."
@@ -2330,11 +2325,6 @@ msgstr "O que sobe, o que desce"
 #, elixir-autogen, elixir-format
 msgid "Co kilka miesięcy wychodzi nowe rozszerzenie, a z nim nowa karta, na którą polują wszyscy. W najnowszym, %{set}, najdroższy jest dziś %{card}."
 msgstr "De poucos em poucos meses sai uma nova expansão e, com ela, uma nova carta que todos querem. Na mais recente, %{set}, a mais cara hoje é %{card}."
-
-#: lib/tcg_cheap_web/live/expensive_cards_live.ex:471
-#, elixir-autogen, elixir-format
-msgid "Codziennie sprawdzamy oferty kilkudziesięciu sklepów z kartami. %{in_stock} ze %{count} najdroższych kart ma teraz na stanie przynajmniej jeden z nich. Przy każdej karcie mówimy też, czy sklep ją wycenia taniej, podobnie czy drożej, niż kosztowałoby jej sprowadzenie z Cardmarket."
-msgstr "Todos os dias verificamos as ofertas de várias dezenas de lojas de cartas. Das %{count} cartas mais caras, %{in_stock} estão agora em stock em pelo menos uma delas. Em cada carta dizemos também se a loja a vende mais barata, a um preço parecido ou mais cara do que custaria encomendá-la no Cardmarket."
 
 #: lib/tcg_cheap_web/live/card_value_live.ex:500
 #, elixir-autogen, elixir-format
@@ -2441,11 +2431,6 @@ msgstr "A carta Pokémon mais reconhecível: o Charizard da primeira edição in
 #, elixir-autogen, elixir-format
 msgid "Najczęstsze pytania"
 msgstr "Perguntas frequentes"
-
-#: lib/tcg_cheap_web/live/expensive_cards_live.ex:189
-#, elixir-autogen, elixir-format
-msgid "Najdroższa karta Pokémon w historii kosztowała 16,49 mln dolarów. To Pikachu Illustrator – nagroda z japońskiego konkursu z 1998 roku, której nigdy nie dało się kupić w sklepie. Ale rekordy z aukcji to jedno, a karty, które realnie da się dziś kupić, to drugie. Opowiadamy o jednych i drugich – z cenami, które codziennie aktualizujemy."
-msgstr "A carta Pokémon mais cara de sempre custou 16,49 milhões de dólares. É o Pikachu Illustrator – prémio de um concurso japonês de 1998, que nunca esteve à venda numa loja. Mas os recordes de leilão são uma coisa e as cartas que se podem mesmo comprar hoje são outra. Falamos de umas e de outras – com preços que atualizamos todos os dias."
 
 #: lib/tcg_cheap_web/seo/expensive_cards.ex:44
 #, elixir-autogen, elixir-format
@@ -3467,11 +3452,6 @@ msgstr "Os preços e o conteúdo de hoje estão nos cartões cor de creme, da ex
 #, elixir-autogen, elixir-format
 msgid "Ceny i zawartość z dziś są na kremowych kartach: z %{set}, a tam, gdzie %{set} czegoś nie ma, z %{fallback}."
 msgstr "Os preços e o conteúdo de hoje estão nos cartões cor de creme: da expansão %{set} e, quando esta expansão não tem algo, da expansão %{fallback}."
-
-#: lib/tcg_cheap_web/live/booster_price_live.ex:307
-#, elixir-autogen, elixir-format
-msgid "Ceny to ceny na stanie w sklepach internetowych, bez dostawy; sklepy z zagranicy z wysyłką do Polski. Aktualizujemy je codziennie."
-msgstr "Os preços são os de lojas online com o produto em stock, sem portes; as lojas do estrangeiro, com portes para a Polónia. Atualizamo-los todos os dias."
 
 #: lib/tcg_cheap_web/live/booster_price_live.ex:849
 #, elixir-autogen, elixir-format
@@ -5635,3 +5615,15 @@ msgstr "Preço"
 #, elixir-autogen, elixir-format
 msgid "brak"
 msgstr "nenhuma"
+
+msgid "Ceny to ceny na stanie w sklepach internetowych, bez dostawy; sklepy z zagranicy z wysyłką do Polski."
+msgstr "Os preços são os de lojas online com o produto em stock, sem portes; as lojas do estrangeiro, com portes para a Polónia."
+
+msgid "Najdroższa karta Pokémon w historii kosztowała 16,49 mln dolarów. To Pikachu Illustrator – nagroda z japońskiego konkursu z 1998 roku, której nigdy nie dało się kupić w sklepie. Ale rekordy z aukcji to jedno, a karty, które realnie da się dziś kupić, to drugie. Opowiadamy o jednych i drugich."
+msgstr "A carta Pokémon mais cara de sempre custou 16,49 milhões de dólares. É o Pikachu Illustrator – prémio de um concurso japonês de 1998, que nunca esteve à venda numa loja. Mas os recordes de leilão são uma coisa e as cartas que se podem mesmo comprar hoje são outra. Falamos de umas e de outras."
+
+msgid "%{in_stock} ze %{count} najdroższych kart ma teraz na stanie przynajmniej jeden sklep. Przy każdej karcie mówimy też, czy sklep ją wycenia taniej, podobnie czy drożej, niż kosztowałoby jej sprowadzenie z Cardmarket."
+msgstr "Das %{count} cartas mais caras, %{in_stock} estão agora em stock em pelo menos uma loja. Em cada carta dizemos também se a loja a vende mais barata, a um preço parecido ou mais cara do que custaria encomendá-la no Cardmarket."
+
+msgid "Cena rynkowa to trend ceny angielskiej karty bez oceny na Cardmarket z %{date}, przeliczony po kursie NBP %{rate} zł za euro."
+msgstr "O preço de mercado é a tendência do preço da carta em inglês sem classificação no Cardmarket de %{date}, convertida à taxa de câmbio do NBP de %{rate} zł por euro."
