@@ -235,6 +235,12 @@ defmodule TcgCheapWeb.ScannerLive do
                        (the hook attaches it). --%>
                   <div :if={!product} id="scanner-barcode-unknown" class="scanner-barcode-unknown">
                     <p>{gettext("Nie znamy jeszcze kodu kreskowego %{ean}.", ean: ean)}</p>
+                    <%!-- A shop's own sticker carries its own code, which no product has. --%>
+                    <p class="scanner-barcode-hint">
+                      {gettext(
+                        "Skanuj kod nadrukowany na pudełku, nie naklejkę doklejoną przez sklep."
+                      )}
+                    </p>
                     <p class="scanner-barcode-actions">
                       <.link id="scanner-barcode-search" navigate={Paths.products()}>
                         {gettext("Znajdź produkt po nazwie")}

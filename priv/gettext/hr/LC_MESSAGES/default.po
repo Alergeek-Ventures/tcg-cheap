@@ -4792,17 +4792,22 @@ msgstr "Ova slika ima nekoliko izdanja. Usporedi simbol seta i broj u donjem kut
 msgid "Nie znamy jeszcze kodu kreskowego %{ean}."
 msgstr "Još ne znamo crtični kod %{ean}."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:240
+#: lib/tcg_cheap_web/live/scanner_live.ex:241
+#, elixir-autogen, elixir-format
+msgid "Skanuj kod nadrukowany na pudełku, nie naklejkę doklejoną przez sklep."
+msgstr "Skeniraj kod otisnut na kutiji, ne naljepnicu koju je dodala trgovina."
+
+#: lib/tcg_cheap_web/live/scanner_live.ex:246
 #, elixir-autogen, elixir-format
 msgid "Znajdź produkt po nazwie"
 msgstr "Pronađi proizvod po nazivu"
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:248
+#: lib/tcg_cheap_web/live/scanner_live.ex:254
 #, elixir-autogen, elixir-format
 msgid "Skaner nie zna kodu kreskowego %{ean}."
 msgstr "Skener ne zna crtični kod %{ean}."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:250
+#: lib/tcg_cheap_web/live/scanner_live.ex:256
 #, elixir-autogen, elixir-format
 msgid "Wyślij nam ten kod"
 msgstr "Pošalji nam ovaj kod"

@@ -4770,17 +4770,22 @@ msgstr "Den här bilden finns i flera tryckningar. Jämför setsymbolen och numr
 msgid "Nie znamy jeszcze kodu kreskowego %{ean}."
 msgstr "Vi känner inte till streckkoden %{ean} än."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:240
+#: lib/tcg_cheap_web/live/scanner_live.ex:241
+#, elixir-autogen, elixir-format
+msgid "Skanuj kod nadrukowany na pudełku, nie naklejkę doklejoną przez sklep."
+msgstr "Skanna koden som är tryckt på kartongen, inte en etikett som butiken satt på."
+
+#: lib/tcg_cheap_web/live/scanner_live.ex:246
 #, elixir-autogen, elixir-format
 msgid "Znajdź produkt po nazwie"
 msgstr "Hitta produkten efter namn"
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:248
+#: lib/tcg_cheap_web/live/scanner_live.ex:254
 #, elixir-autogen, elixir-format
 msgid "Skaner nie zna kodu kreskowego %{ean}."
 msgstr "Skannern känner inte till streckkoden %{ean}."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:250
+#: lib/tcg_cheap_web/live/scanner_live.ex:256
 #, elixir-autogen, elixir-format
 msgid "Wyślij nam ten kod"
 msgstr "Skicka oss koden"

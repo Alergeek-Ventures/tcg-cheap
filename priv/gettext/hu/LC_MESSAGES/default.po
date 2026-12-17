@@ -4762,17 +4762,22 @@ msgstr "Ennek a képnek több kiadása van. Hasonlítsd össze a szett jelét é
 msgid "Nie znamy jeszcze kodu kreskowego %{ean}."
 msgstr "A(z) %{ean} vonalkódot még nem ismerjük."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:240
+#: lib/tcg_cheap_web/live/scanner_live.ex:241
+#, elixir-autogen, elixir-format
+msgid "Skanuj kod nadrukowany na pudełku, nie naklejkę doklejoną przez sklep."
+msgstr "A dobozra nyomtatott kódot szkenneld, ne a bolt által ráragasztott matricát."
+
+#: lib/tcg_cheap_web/live/scanner_live.ex:246
 #, elixir-autogen, elixir-format
 msgid "Znajdź produkt po nazwie"
 msgstr "Keresd meg a terméket név szerint"
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:248
+#: lib/tcg_cheap_web/live/scanner_live.ex:254
 #, elixir-autogen, elixir-format
 msgid "Skaner nie zna kodu kreskowego %{ean}."
 msgstr "A szkenner nem ismeri a(z) %{ean} vonalkódot."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:250
+#: lib/tcg_cheap_web/live/scanner_live.ex:256
 #, elixir-autogen, elixir-format
 msgid "Wyślij nam ten kod"
 msgstr "Küldd el nekünk ezt a kódot"
