@@ -140,6 +140,7 @@ defmodule TcgCheap.Cards.ScannerIndex do
           "std" => model.browser.std,
           "accept" => model.browser.accept,
           "tie" => model.browser.tie,
+          "sibling" => model.browser.sibling,
           "dim" => model.dim
         }
       })

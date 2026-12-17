@@ -4760,10 +4760,10 @@ msgstr "Gevonden: %{found} van %{total}"
 msgid "Brak dostępu do kamery. Zezwól na nią w ustawieniach albo wybierz zdjęcie."
 msgstr "Geen toegang tot de camera. Sta die toe in je instellingen of kies een foto."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:218
+#: lib/tcg_cheap_web/live/scanner_live.ex:210
 #, elixir-autogen, elixir-format
-msgid "Inne wydania z tym samym obrazkiem:"
-msgstr "Andere uitgaven met dezelfde afbeelding:"
+msgid "Ten obrazek ma kilka wydań. Porównaj symbol zestawu i numer w dolnym rogu karty."
+msgstr "Deze afbeelding heeft meerdere uitgaven. Vergelijk het setsymbool en het nummer in de onderhoek van de kaart."
 
 #: lib/tcg_cheap_web/live/scanner_live.ex:160
 #: lib/tcg_cheap_web/live/scanner_live.ex:161

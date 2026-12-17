@@ -4758,10 +4758,10 @@ msgstr "Correspondem: %{found} de %{total}"
 msgid "Brak dostępu do kamery. Zezwól na nią w ustawieniach albo wybierz zdjęcie."
 msgstr "Sem acesso à câmara. Permite-a nas definições ou escolhe uma fotografia."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:218
+#: lib/tcg_cheap_web/live/scanner_live.ex:210
 #, elixir-autogen, elixir-format
-msgid "Inne wydania z tym samym obrazkiem:"
-msgstr "Outras edições com a mesma imagem:"
+msgid "Ten obrazek ma kilka wydań. Porównaj symbol zestawu i numer w dolnym rogu karty."
+msgstr "Esta imagem tem várias edições. Compara o símbolo da coleção e o número no canto inferior da carta."
 
 #: lib/tcg_cheap_web/live/scanner_live.ex:160
 #: lib/tcg_cheap_web/live/scanner_live.ex:161

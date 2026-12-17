@@ -2087,13 +2087,7 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
 .guide-world .scanner-result-list { display: grid; gap: .75rem; list-style: none; margin: 0; padding: 0; }
 .guide-world .scanner-result { display: grid; gap: .5rem; min-inline-size: 0; }
 .guide-world .scanner-language { background: var(--bench-light); border-inline-start: 3px solid var(--orange); font-size: .875rem; margin: 0; padding: .5rem .75rem; }
-.guide-world .scanner-alternatives { font-size: .875rem; }
-.guide-world .scanner-alternatives > p { color: var(--muted); margin: 0 0 .25rem; }
-.guide-world .scanner-alternatives ul { list-style: none; margin: 0; padding: 0; }
-.guide-world .scanner-alternatives a { align-items: center; border-block-end: 1px solid var(--rule); color: var(--ink); display: flex; flex-wrap: wrap; gap: .25rem .75rem; justify-content: space-between; min-block-size: 3rem; padding-inline: .25rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
-.guide-world .scanner-alternatives a span:last-child { color: var(--muted); }
-.guide-world .scanner-alternatives a:active { color: var(--orange); }
-@media (hover: hover) and (pointer: fine) { .guide-world .scanner-alternatives a:hover { color: var(--orange); } }
+.guide-world .scanner-printings { color: var(--muted); font-size: .875rem; margin: 0; text-wrap: pretty; }
 /* How it works: three short points with a square marker, then the list's search. */
 /* The camera beside a search field: a plain link, 48px square, the same in every bar. */
 .guide-world .scanner-camera { align-items: center; color: var(--ink); display: inline-flex; flex: none; justify-content: center; min-block-size: 3rem; min-inline-size: 3rem; text-decoration: none; }
