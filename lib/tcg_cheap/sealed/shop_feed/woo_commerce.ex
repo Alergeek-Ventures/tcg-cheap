@@ -17,7 +17,9 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerce do
   of the shop's `excluded_title_phrases` is left out like one whose title does,
   and so is one whose `description` (or `short_description`) holds one of its
   `excluded_description_phrases`; a description holding one of its
-  `preorder_description_phrases` makes the product a pre-order, not in stock
+  `preorder_description_phrases` makes the product a pre-order, not in stock,
+  and one holding a `store_only_description_phrases` phrase is not in stock
+  online either, like a `store_only_term` product
   (`TcgCheap.Sealed.ShopFeed.description_mark/2`). Those two fields are
   requested only for a shop with such a list, so every other shop's page stays
   the smaller one.
@@ -131,8 +133,12 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerce do
   defp check_total(_max_pages, total, total), do: :ok
   defp check_total(_max_pages, _total, _page_total), do: {:error, :pagination_changed}
 
-  defp fields(%Shop{excluded_description_phrases: nil, preorder_description_phrases: nil}),
-    do: @fields
+  defp fields(%Shop{
+         excluded_description_phrases: nil,
+         preorder_description_phrases: nil,
+         store_only_description_phrases: nil
+       }),
+       do: @fields
 
   defp fields(_shop), do: @description_fields
 
@@ -291,9 +297,11 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerce do
     with {:ok, id} <- product_id(product["id"]),
          {:ok, url} <- product_url(shop, product["permalink"]),
          {:ok, price} <- price(product["prices"], shop.currency, kind) do
+      store_only = mark == :store_only or store_only?(shop, product["attributes"])
+
       preorder =
         (Matcher.preorder_title?(title) or preorder_category?(product["categories"]) or
-           mark == :preorder) and not store_only?(shop, product["attributes"])
+           mark == :preorder) and not store_only
 
       {:ok,
        %{
@@ -303,7 +311,7 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerce do
          image_url: image_url(shop, product["images"]),
          ean: Ean.normalize(product["sku"]),
          price: price,
-         in_stock: in_stock?(shop, product) and not preorder,
+         in_stock: in_stock?(shop, product) and not preorder and not store_only,
          preorder: preorder
        }}
     end

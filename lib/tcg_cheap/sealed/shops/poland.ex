@@ -478,8 +478,10 @@ defmodule TcgCheap.Sealed.Shops.Poland do
       category: "92",
       product_path: @produkt,
       # "Produkt dostępny tylko stacjonarnie!": the Store API still calls it
-      # purchasable, and its page hides the cart button.
+      # purchasable, and its page hides the cart button. Some products carry
+      # the message only in their short description, without the attribute.
       store_only_term: {"pa_uwagi", "noonlinesell"},
+      store_only_description_phrases: ["Produkt dostępny tylko stacjonarnie"],
       max_pages: 3,
       shipping_from: nil,
       free_shipping_from: nil,

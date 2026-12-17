@@ -275,7 +275,9 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerceExport do
          image_url: ShopFeed.image_url(product["image"], ShopFeed.image_hosts(shop)),
          ean: Ean.normalize(product["sku"]),
          price: price,
-         in_stock: in_stock and product["purchasable"] == true and not preorder,
+         in_stock:
+           in_stock and product["purchasable"] == true and not preorder and
+             mark != :store_only,
          preorder: preorder
        }}
     end

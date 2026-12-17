@@ -327,14 +327,23 @@ defmodule TcgCheap.Sealed.ShopFeed do
   @doc """
   What a product's description states about a sealed offer, by the shop's own
   marker sentences in it: `:excluded` when it holds one of the shop's
-  `excluded_description_phrases` (a damaged, opened or B-stock copy), `:preorder`
-  when it holds one of its `preorder_description_phrases`, and `:plain`
-  otherwise, or when the shop states neither. The description is HTML: its tags
-  are stripped here and it is not kept.
+  `excluded_description_phrases` (a damaged, opened or B-stock copy), `:store_only`
+  when it holds one of its `store_only_description_phrases` (a product available
+  only in a physical shop), `:preorder` when it holds one of its
+  `preorder_description_phrases`, and `:plain` otherwise, or when the shop states
+  none of them. The order is deliberate: a copy the shop will not sell online at
+  all is neither a pre-order nor in stock, so `:store_only` wins over `:preorder`
+  when a description holds both kinds of phrase. Every reader that calls this
+  function handles `:store_only` as not in stock and not a pre-order. The
+  description is HTML: its tags are stripped here and it is not kept.
   """
-  @spec description_mark(Shop.t(), term()) :: :excluded | :preorder | :plain
+  @spec description_mark(Shop.t(), term()) :: :excluded | :store_only | :preorder | :plain
   def description_mark(
-        %Shop{excluded_description_phrases: nil, preorder_description_phrases: nil},
+        %Shop{
+          excluded_description_phrases: nil,
+          preorder_description_phrases: nil,
+          store_only_description_phrases: nil
+        },
         _html
       ),
       do: :plain
@@ -344,6 +353,7 @@ defmodule TcgCheap.Sealed.ShopFeed do
 
     cond do
       text_holds?(shop.excluded_description_phrases, text) -> :excluded
+      text_holds?(shop.store_only_description_phrases, text) -> :store_only
       text_holds?(shop.preorder_description_phrases, text) -> :preorder
       true -> :plain
     end

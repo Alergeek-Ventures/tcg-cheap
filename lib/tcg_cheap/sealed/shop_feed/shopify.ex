@@ -221,7 +221,8 @@ defmodule TcgCheap.Sealed.ShopFeed.Shopify do
         image_url: image_url(shop, product["images"]),
         image_hosts: image_hosts(shop),
         single?: match?([_], variants),
-        preorder?: mark == :preorder
+        preorder?: mark == :preorder,
+        store_only?: mark == :store_only
       }
 
       offers = Enum.map(variants, &variant_offer(product_offer, &1, prices))
@@ -319,7 +320,7 @@ defmodule TcgCheap.Sealed.ShopFeed.Shopify do
          ean: Ean.normalize(variant["sku"]),
          price: price,
          market_prices: variant_market_prices(Map.get(prices, id, %{}), product.kind),
-         in_stock: available and not product.preorder?,
+         in_stock: available and not product.preorder? and not product.store_only?,
          preorder: product.preorder?
        }}
     end

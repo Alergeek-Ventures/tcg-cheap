@@ -242,6 +242,9 @@ defmodule TcgCheap.Sealed.ShopFeed.BangerpackSe do
   defp marked(offer, :preorder),
     do: offer |> Map.put(:preorder, true) |> Map.put(:in_stock, false)
 
+  defp marked(offer, :store_only),
+    do: offer |> Map.put(:preorder, false) |> Map.put(:in_stock, false)
+
   defp marked(offer, :plain), do: offer
 
   # An `optional` request: the journal keeps its failure, so a step that
