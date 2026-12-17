@@ -95,6 +95,39 @@ defmodule TcgCheapWeb.SEO do
   end
 
   @doc """
+  One description fitted to what search results show: unchanged when it fits;
+  a longer one cut at the last whole word that fits, with no trailing
+  punctuation fragment and no ellipsis. A description built from data (a shop
+  name, an amount, a set name) is measured here, where it is rendered, not
+  only without data (`TcgCheapWeb.Article.Check`).
+  """
+  @spec limit_description(String.t()) :: String.t()
+  def limit_description(description) do
+    if String.length(description) <= @description_limit,
+      do: description,
+      else: cut_to_limit(description)
+  end
+
+  defp cut_to_limit(description) do
+    prefix = String.slice(description, 0, @description_limit)
+    cut = if at_word_boundary?(prefix, description), do: prefix, else: drop_last_word(prefix)
+    cut |> String.trim_trailing() |> strip_trailing_punctuation()
+  end
+
+  defp at_word_boundary?(prefix, description) do
+    String.ends_with?(prefix, " ") or String.at(description, @description_limit) == " "
+  end
+
+  defp drop_last_word(prefix) do
+    case Regex.run(~r/\A(.*)\s[^\s]*\z/s, prefix) do
+      [_, head] -> head
+      nil -> prefix
+    end
+  end
+
+  defp strip_trailing_punctuation(text), do: Regex.replace(~r/[\s.,;:!?…–(\[-]+$/u, text, "")
+
+  @doc """
   The page's URL in each region that has it, for hreflang; none when only
   one region does. A region that keeps its page out of the index is left
   out by the caller (`indexed`).
