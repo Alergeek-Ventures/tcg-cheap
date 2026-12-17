@@ -28,6 +28,7 @@ defmodule TcgCheapWeb.PageMarkdown do
     VerdictComponents
   }
 
+  alias TcgCheapWeb.ArticleMarkdown
   alias TcgCheapWeb.BrowseLive.Banners
 
   @doc "The markdown version's URL of a page's canonical URL."
@@ -1115,15 +1116,19 @@ defmodule TcgCheapWeb.PageMarkdown do
           [
             RetailDeal.chain_name(deal.chain),
             if(deal.product,
-              do: link(deal.title, Paths.url(Paths.product(deal.product.slug))),
-              else: deal.title
+              do:
+                link(
+                  ArticleMarkdown.link_label(deal.title),
+                  Paths.url(Paths.product(deal.product.slug))
+                ),
+              else: ArticleMarkdown.literal(deal.title)
             ),
             Format.price(deal.price),
             Enum.join(
               Enum.reject(
                 [
                   Format.days(deal.starts_on, deal.ends_on),
-                  deal.note && Format.recorded(deal.note)
+                  deal.note && ArticleMarkdown.literal(Format.recorded(deal.note))
                 ],
                 &is_nil/1
               ),

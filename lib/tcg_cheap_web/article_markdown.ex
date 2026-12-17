@@ -493,7 +493,11 @@ defmodule TcgCheapWeb.ArticleMarkdown do
   # A row's own data - a set's name and number, a shop's note, a price's basis -
   # is not the writer's markup: the HTML prints it as it is, so its stars and
   # brackets stay text here too. Only the page's words go through `inline/1`.
-  defp literal(text), do: escape(text)
+  @doc false
+  def literal(text), do: escape(text)
+
+  @doc false
+  def link_label(text), do: escape_label(text)
 
   defp segment({:text, text}), do: escape(text)
   defp segment({:bold, text}), do: "**" <> escape(text) <> "**"
