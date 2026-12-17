@@ -204,34 +204,25 @@ defmodule TcgCheapWeb.ScannerLive do
                   id={"scanner-result-#{entry.row.card.id}"}
                   class="scanner-result"
                 >
+                  <%!-- Printings of one picture: the camera cannot tell them apart,
+                       the set symbol and the number at the card's foot can. --%>
+                  <p :if={entry.alternatives != []} class="scanner-printings">
+                    {gettext(
+                      "Ten obrazek ma kilka wydań. Porównaj symbol zestawu i numer w dolnym rogu karty."
+                    )}
+                  </p>
                   <ul class="guide-products">
                     <.card_row
-                      id={"scanner-row-#{entry.row.card.id}"}
-                      row={entry.row}
+                      :for={row <- [entry.row | entry.alternatives]}
+                      id={"scanner-row-#{row.card.id}"}
+                      row={row}
                       placement="scanner"
+                      rarity?={entry.alternatives != []}
                     />
                   </ul>
                   <p :if={entry.language} class="scanner-language">
                     {language_note(entry.language)}
                   </p>
-                  <div :if={entry.alternatives != []} class="scanner-alternatives">
-                    <p>{gettext("Inne wydania z tym samym obrazkiem:")}</p>
-                    <ul>
-                      <li :for={alternative <- entry.alternatives}>
-                        <.link
-                          navigate={Paths.localize(alternative.path)}
-                          id={"scanner-alternative-#{alternative.card.id}"}
-                          data-track="card_clicked"
-                          data-track-placement="scanner"
-                          data-track-card={alternative.card.id}
-                          data-track-card-name={alternative.card.name}
-                        >
-                          <span>{alternative.card.name}</span>
-                          <span>{alternative.card.number} · {alternative.expansion_name}</span>
-                        </.link>
-                      </li>
-                    </ul>
-                  </div>
                 </li>
               </ul>
             </div>
@@ -257,7 +248,8 @@ defmodule TcgCheapWeb.ScannerLive do
     assign(socket, results: results)
   end
 
-  # The scanned card's row and the printings of its picture as links. The sheet
+  # The scanned card's row and the printings of its picture, each with its
+  # price: the visitor tells which one they hold. The sheet
   # shows the last scanned card only: opening its page leaves the scanner, so a
   # list of earlier cards had nothing to offer.
   defp add_scan(socket, ids) do

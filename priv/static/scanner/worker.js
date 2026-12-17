@@ -58,7 +58,7 @@ const init = async ({urls, threads}) => {
   // The browser's model must embed into the index's space: one blank crop shows its size.
   const probe = await session.run({[session.inputNames[0]]: tensor(new Uint8ClampedArray(meta.width * meta.height * 4), meta.width, meta.height, meta.mean, meta.std)})
   if (probe[session.outputNames[0]].data.length !== index.dim) throw new Error("the model and the index differ in size")
-  postMessage({type: "ready", input: [meta.height, meta.width], accept: meta.accept, tie: meta.tie, threads: ort.env.wasm.numThreads, rows: index.rows})
+  postMessage({type: "ready", input: [meta.height, meta.width], accept: meta.accept, tie: meta.tie, sibling: meta.sibling, threads: ort.env.wasm.numThreads, rows: index.rows})
   // The language model is small and only needed once a card is named.
   download(urls.language_model, () => {})
     .then(buffer => ort.InferenceSession.create(buffer, {executionProviders: ["wasm"]}))
@@ -96,6 +96,15 @@ const nearest = (embedding, k) => {
   return best
 }
 
+// How alike the index holds two cards' pictures: the cosine of their rows.
+// A reprint's row is a near copy of the original's.
+const rowSimilarity = (a, b) => {
+  const {dim, scales, data} = index
+  let dot = 0
+  for (let d = 0; d < dim; d++) dot += data[a * dim + d] * data[b * dim + d]
+  return dot * scales[a] * scales[b]
+}
+
 const embed = async ({pixels, width, height}) => {
   const started = performance.now()
   const input = tensor(new Uint8ClampedArray(pixels), width, height, meta.mean, meta.std)
@@ -106,7 +115,10 @@ const embed = async ({pixels, width, height}) => {
   norm = Math.sqrt(norm) || 1
   const embedding = new Float32Array(raw.length)
   for (let i = 0; i < raw.length; i++) embedding[i] = raw[i] / norm
-  const top = nearest(embedding, 8).map(([row, score]) => ({id: meta.ids[row], score}))
+  // Each candidate says how alike the index holds it and the best: the page
+  // offers the printings of the best's picture among them.
+  const found = nearest(embedding, 16)
+  const top = found.map(([row, score]) => ({id: meta.ids[row], score, sibling: rowSimilarity(found[0][0], row)}))
   return {top, ms: Math.round(performance.now() - started)}
 }
 

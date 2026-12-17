@@ -4759,9 +4759,9 @@ msgstr ""
 msgid "Brak dostępu do kamery. Zezwól na nią w ustawieniach albo wybierz zdjęcie."
 msgstr ""
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:218
+#: lib/tcg_cheap_web/live/scanner_live.ex:210
 #, elixir-autogen, elixir-format
-msgid "Inne wydania z tym samym obrazkiem:"
+msgid "Ten obrazek ma kilka wydań. Porównaj symbol zestawu i numer w dolnym rogu karty."
 msgstr ""
 
 #: lib/tcg_cheap_web/live/scanner_live.ex:160

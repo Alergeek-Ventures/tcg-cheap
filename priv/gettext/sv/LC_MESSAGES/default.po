@@ -4760,10 +4760,10 @@ msgstr "Träffar: %{found} av %{total}"
 msgid "Brak dostępu do kamery. Zezwól na nią w ustawieniach albo wybierz zdjęcie."
 msgstr "Ingen åtkomst till kameran. Tillåt den i inställningarna eller välj ett foto."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:218
+#: lib/tcg_cheap_web/live/scanner_live.ex:210
 #, elixir-autogen, elixir-format
-msgid "Inne wydania z tym samym obrazkiem:"
-msgstr "Andra tryckningar med samma bild:"
+msgid "Ten obrazek ma kilka wydań. Porównaj symbol zestawu i numer w dolnym rogu karty."
+msgstr "Den här bilden finns i flera tryckningar. Jämför setsymbolen och numret i kortets nedre hörn."
 
 #: lib/tcg_cheap_web/live/scanner_live.ex:160
 #: lib/tcg_cheap_web/live/scanner_live.ex:161

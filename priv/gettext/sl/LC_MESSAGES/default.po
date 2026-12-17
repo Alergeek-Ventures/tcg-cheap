@@ -4820,10 +4820,10 @@ msgstr "Ujema se: %{found} od %{total}"
 msgid "Brak dostępu do kamery. Zezwól na nią w ustawieniach albo wybierz zdjęcie."
 msgstr "Ni dostopa do kamere. Dovoli jo v nastavitvah ali izberi fotografijo."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:218
+#: lib/tcg_cheap_web/live/scanner_live.ex:210
 #, elixir-autogen, elixir-format
-msgid "Inne wydania z tym samym obrazkiem:"
-msgstr "Druge izdaje z isto sliko:"
+msgid "Ten obrazek ma kilka wydań. Porównaj symbol zestawu i numer w dolnym rogu karty."
+msgstr "Ta slika ima več izdaj. Primerjaj simbol kompleta in številko v spodnjem kotu karte."
 
 #: lib/tcg_cheap_web/live/scanner_live.ex:160
 #: lib/tcg_cheap_web/live/scanner_live.ex:161

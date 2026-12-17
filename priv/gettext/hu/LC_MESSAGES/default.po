@@ -4752,10 +4752,10 @@ msgstr "Találat: %{found} / %{total}"
 msgid "Brak dostępu do kamery. Zezwól na nią w ustawieniach albo wybierz zdjęcie."
 msgstr "A kamerához nincs hozzáférés. Engedélyezd a beállításokban, vagy válassz fotót."
 
-#: lib/tcg_cheap_web/live/scanner_live.ex:218
+#: lib/tcg_cheap_web/live/scanner_live.ex:210
 #, elixir-autogen, elixir-format
-msgid "Inne wydania z tym samym obrazkiem:"
-msgstr "Más kiadások ugyanazzal a képpel:"
+msgid "Ten obrazek ma kilka wydań. Porównaj symbol zestawu i numer w dolnym rogu karty."
+msgstr "Ennek a képnek több kiadása van. Hasonlítsd össze a szett jelét és a számot a kártya alsó sarkában."
 
 #: lib/tcg_cheap_web/live/scanner_live.ex:160
 #: lib/tcg_cheap_web/live/scanner_live.ex:161

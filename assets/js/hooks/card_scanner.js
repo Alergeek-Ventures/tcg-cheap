@@ -7,14 +7,22 @@
 // align, glare, hold, dark, dark-torch or unknown.
 
 // A frame names a card when its similarity is at least the model's accept in
-// two frames in a row that agree on it. Printings within its tie of the best
-// are the same picture printed again (reprints): either may lead a frame, so
-// two frames agree when one's best is among the other's tied printings; the
-// page offers the others. The model brings both (TcgCheap.Cards.ScannerModel),
-// measured on real photos of cards and on frames without one.
+// two frames in a row that agree on it. A reprint's picture is a near copy of
+// the original's, and a frame of either leads with one or the other about as
+// often (measured on real photos: half the time the wrong printing), never
+// with another picture. So the printings of a frame are its best and the
+// cards the index holds as near copies of it (sibling, the cosine of their
+// rows) scoring within tie of it in the frame, at most PRINTINGS: two frames
+// agree when they share one, and the page offers them all, each with its
+// price, for the visitor to tell by the set symbol and number. The model
+// brings accept, tie and sibling (TcgCheap.Cards.ScannerModel), measured on
+// real photos of cards and on frames without one.
 // How long the frame shows the found state, and how long the named card must
 // be out of the frame before it may be named again.
 const FOUND_MS = 1200
+// The most printings the page offers: the real one was among the first three
+// of all but 4 in 151 synthetic frames of reprints (the rest had larger families).
+const PRINTINGS = 3
 const REPEAT_MS = 4000
 // At most this many frames a second go to the worker: the phone stays cool.
 const FRAME_MS = 150
@@ -257,6 +265,7 @@ export default {
       this.input = data.input
       this.accept = data.accept
       this.tie = data.tie
+      this.sibling = data.sibling
       if (this.progress) this.progress.value = 100
       this.show()
       if (this.pendingPhoto) this.scanPhoto(this.pendingPhoto)
@@ -437,9 +446,11 @@ export default {
     if (this.stream && this.video.readyState >= 2) this.checkLanguage(best.id, this.video, this.frameInVideo())
   },
 
-  // The best match and the printings of the same picture close behind it.
+  // The best match and the printings of its picture close behind it.
   tied(top) {
-    return top.filter(t => t.score >= top[0].score - this.tie).slice(0, 5)
+    const [best, ...rest] = top
+    const printings = rest.filter(t => t.sibling >= this.sibling && t.score >= best.score - this.tie)
+    return [best, ...printings].slice(0, PRINTINGS)
   },
 
   name(top, source) {
