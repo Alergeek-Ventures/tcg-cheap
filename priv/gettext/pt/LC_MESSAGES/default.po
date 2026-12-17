@@ -4763,6 +4763,31 @@ msgstr "Sem acesso à câmara. Permite-a nas definições ou escolhe uma fotogra
 msgid "Ten obrazek ma kilka wydań. Porównaj symbol zestawu i numer w dolnym rogu karty."
 msgstr "Esta imagem tem várias edições. Compara o símbolo da coleção e o número no canto inferior da carta."
 
+#: lib/tcg_cheap_web/live/scanner_live.ex:237
+#, elixir-autogen, elixir-format
+msgid "Nie znamy jeszcze kodu kreskowego %{ean}."
+msgstr "Ainda não conhecemos o código de barras %{ean}."
+
+#: lib/tcg_cheap_web/live/scanner_live.ex:240
+#, elixir-autogen, elixir-format
+msgid "Znajdź produkt po nazwie"
+msgstr "Procura o produto pelo nome"
+
+#: lib/tcg_cheap_web/live/scanner_live.ex:248
+#, elixir-autogen, elixir-format
+msgid "Skaner nie zna kodu kreskowego %{ean}."
+msgstr "O scanner não conhece o código de barras %{ean}."
+
+#: lib/tcg_cheap_web/live/scanner_live.ex:250
+#, elixir-autogen, elixir-format
+msgid "Wyślij nam ten kod"
+msgstr "Envia-nos este código"
+
+#: lib/tcg_cheap_web/live/scanner_live.ex:155
+#, elixir-autogen, elixir-format
+msgid "Rozpoznano kod kreskowy."
+msgstr "Código de barras reconhecido."
+
 #: lib/tcg_cheap_web/live/scanner_live.ex:160
 #: lib/tcg_cheap_web/live/scanner_live.ex:161
 #, elixir-autogen, elixir-format
@@ -4934,8 +4959,8 @@ msgstr "Está escuro demais. Liga a lanterna."
 
 #: lib/tcg_cheap_web/live/scanner_live.ex:183
 #, elixir-autogen, elixir-format
-msgid "Rozpoznana karta"
-msgstr "Carta reconhecida"
+msgid "Wynik skanowania"
+msgstr "Resultado da leitura"
 
 #: lib/tcg_cheap_web/live/scanner_live.ex:199
 #, elixir-autogen, elixir-format

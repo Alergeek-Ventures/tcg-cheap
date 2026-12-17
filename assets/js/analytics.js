@@ -233,11 +233,22 @@ const initReportForm = () => {
     preview.hidden = !next
   }
   // The photo is drawn after the form opens: one that comes once it closed
-  // again belongs to no report.
+  // again belongs to no report. Its message (which may name a barcode) fills
+  // an empty field; one the visitor left as it was goes with the form.
+  let photoMessage = null
   document.addEventListener("report:photo", ({detail}) => {
     if (!form.matches(":popover-open")) return
     showPhoto(detail.photo)
-    if (detail.message && !form.elements.message.value.trim()) form.elements.message.value = detail.message
+    const field = form.elements.message
+    if (detail.message && !field.value.trim()) {
+      field.value = detail.message
+      photoMessage = detail.message
+    }
+  })
+  form.addEventListener("toggle", event => {
+    if (event.newState !== "closed") return
+    if (photoMessage !== null && form.elements.message.value === photoMessage) form.elements.message.value = ""
+    photoMessage = null
   })
   document.getElementById("report-photo-remove").addEventListener("click", () => showPhoto(null))
   // A photo belongs to the report it was taken for: closing the form drops it.

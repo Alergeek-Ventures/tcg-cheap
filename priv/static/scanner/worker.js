@@ -1,10 +1,12 @@
 // The card scanner's recogniser, a module worker (assets/js/hooks/card_scanner.js
 // starts it). It loads ONNX Runtime Web, the embedding model and the index of
 // every card's embedding once, then names the card in each camera crop it is
-// sent: the crop's embedding against every card's, best first. Nothing leaves
-// the browser.
+// sent: the crop's embedding against every card's, best first. A frame may
+// come with the whole picture too, where it first looks for a product's
+// barcode (zxing-wasm); a barcode found names the box, and the card crop is
+// not embedded. Nothing leaves the browser.
 
-let ort, session, languageSession, meta, index
+let ort, session, languageSession, barcodeReader, meta, index
 
 // The index file: uint32 rows, uint32 dim, float32 scale per row, then int8
 // rows (each row's values divided by its scale and rounded).
@@ -64,6 +66,29 @@ const init = async ({urls, threads}) => {
     .then(buffer => ort.InferenceSession.create(buffer, {executionProviders: ["wasm"]}))
     .then(s => { languageSession = s })
     .catch(() => {})
+  // The barcode reader too: frames bring the whole picture once it is here.
+  // Its own default fetches the .wasm from a CDN, so the page names ours.
+  import(urls.zxing)
+    .then(async zxing => {
+      const wasm = new URL(urls.zxing_wasm, location.href).href
+      await zxing.prepareZXingModule({overrides: {locateFile: (path, prefix) => path.endsWith(".wasm") ? wasm : prefix + path}, fireImmediately: true})
+      barcodeReader = zxing
+      postMessage({type: "barcodes", ok: true})
+    })
+    .catch(() => postMessage({type: "barcodes", ok: false}))
+}
+
+// A retail barcode in the picture (EAN-13, or UPC-A as US boxes print it):
+// its digits, or null. The check digit and zxing's own checks stand behind
+// one reading. A reader that fails leaves the frame to the card model.
+const barcode = async ({pixels, width, height}) => {
+  if (!barcodeReader) return null
+  try {
+    const found = await barcodeReader.readBarcodes(new ImageData(new Uint8ClampedArray(pixels), width, height), {formats: ["EAN13", "UPCA"], maxNumberOfSymbols: 1})
+    return found.find(result => result.isValid)?.text || null
+  } catch (_error) {
+    return null
+  }
 }
 
 // RGBA pixels (width × height) to a normalised CHW float tensor.
@@ -153,7 +178,11 @@ const language = async ({pixels, width, height}) => {
 onmessage = async ({data}) => {
   try {
     if (data.type === "init") await init(data)
-    else if (data.type === "embed") postMessage({type: "embedded", id: data.id, ...(await embed(data))})
+    else if (data.type === "embed") {
+      const code = data.barcode && await barcode(data.barcode)
+      if (code) postMessage({type: "barcode", id: data.id, code})
+      else postMessage({type: "embedded", id: data.id, ...(await embed(data))})
+    }
     else if (data.type === "language") postMessage({type: "language", id: data.id, card: data.card, result: await language(data)})
   } catch (error) {
     postMessage({type: "error", stage: data.type, id: data.id, message: String(error && error.message || error)})

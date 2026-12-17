@@ -82,6 +82,12 @@ server's encoder runs only on the server, to embed the cards' pictures:
   `models/language-classifier.onnx`, a fine-tune of timm's LCNet-050 ImageNet
   weights, copyright 2026 The CardCorpus Authors, under the Apache License 2.0
   (https://huggingface.co/cardcorpus/pokemon-card-scanner).
+- `priv/static/scanner/zxing-3.1.9/` is zxing-wasm 3.1.9's reader
+  (`reader/index.js`, `share.js`, `zxing_reader.wasm`), which reads the
+  barcodes of boxes; copyright (c) 2023 Ze-Zheng Wu, under the MIT License
+  (https://github.com/Sec-ant/zxing-wasm/blob/main/LICENSE). Its WebAssembly is
+  built from zxing-cpp (https://github.com/zxing-cpp/zxing-cpp) and its
+  bindings (`src/cpp/ZXingWasm.cpp`), both under the Apache License 2.0.
 
 Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0
 

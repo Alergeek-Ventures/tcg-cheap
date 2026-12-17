@@ -169,7 +169,7 @@
   .cookie-notice-actions { align-items: stretch; flex-direction: column; gap: 0; margin: 0; }
   #cookie-notice-reject { min-block-size: 2rem; }
   .report:has(~ .cookie-notice:not([hidden])) { display: none; }
-  body:has(.cookie-notice:not([hidden])) .scanner-report { display: none; }
+  body:has(.cookie-notice:not([hidden])) :is(.scanner-report, #scanner-barcode-report) { display: none; }
 }
 /* LiveToast's toasts (flashes and the lost-connection notice), drawn like the cookie notice; Layouts.toast_class/1 keeps the library's layout. */
 .site-toast { --ink: #201d19; --orange: #b54125; background: #fffdf8; border: 1px solid var(--ink); box-shadow: .25rem .25rem 0 var(--ink); color: var(--ink); font: .875rem/1.5 "Azeret Mono", ui-monospace, monospace; gap: .75rem; padding: .875rem 1rem; }
@@ -2037,7 +2037,8 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
 .guide-world .card-scanner[data-state="scanning"][data-hint="dark"] .scanner-status[data-hint="dark"],
 .guide-world .card-scanner[data-state="scanning"][data-hint="dark-torch"] .scanner-status[data-hint="dark-torch"],
 .guide-world .card-scanner[data-state="scanning"][data-hint="unknown"] .scanner-status[data-hint="unknown"],
-.guide-world .card-scanner[data-state="found"] .scanner-status[data-for="found"],
+.guide-world .card-scanner[data-state="found"]:not([data-hint="barcode"]) .scanner-status[data-for="found"]:not([data-hint]),
+.guide-world .card-scanner[data-state="found"][data-hint="barcode"] .scanner-status[data-for="found"][data-hint="barcode"],
 .guide-world .card-scanner[data-state="denied"] .scanner-status[data-for="denied"],
 .guide-world .card-scanner[data-state="unsupported"] .scanner-status[data-for="unsupported"],
 .guide-world .card-scanner[data-state="error"] .scanner-status[data-for="error"] { display: block; }
@@ -2088,6 +2089,15 @@ body:not(:has(#report:not([hidden]))) .scanner-report { display: none; }
 .guide-world .scanner-result { display: grid; gap: .5rem; min-inline-size: 0; }
 .guide-world .scanner-language { background: var(--bench-light); border-inline-start: 3px solid var(--orange); font-size: .875rem; margin: 0; padding: .5rem .75rem; }
 .guide-world .scanner-printings { color: var(--muted); font-size: .875rem; margin: 0; text-wrap: pretty; }
+/* A barcode the guide does not know: the search by name and the report, two 48px buttons. */
+.guide-world .scanner-barcode-unknown { display: grid; font-size: .875rem; gap: .5rem; }
+.guide-world .scanner-barcode-unknown p { margin: 0; text-wrap: pretty; }
+.guide-world .scanner-barcode-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.guide-world .scanner-barcode-actions :is(a, button) { align-items: center; background: none; border: 1px solid var(--rule); color: var(--ink); cursor: pointer; display: inline-flex; font: inherit; min-block-size: 3rem; padding-inline: .75rem; text-decoration: none; }
+.guide-world .scanner-barcode-actions :is(a, button):active { color: var(--orange); }
+@media (hover: hover) and (pointer: fine) { .guide-world .scanner-barcode-actions :is(a, button):hover { border-color: var(--ink); } }
+/* Without the report form (analytics off, cookies rejected) the code has nowhere to go. */
+body:not(:has(#report:not([hidden]))) #scanner-barcode-report { display: none; }
 /* How it works: three short points with a square marker, then the list's search. */
 /* The camera beside a search field: a plain link, 48px square, the same in every bar. */
 .guide-world .scanner-camera { align-items: center; color: var(--ink); display: inline-flex; flex: none; justify-content: center; min-block-size: 3rem; min-inline-size: 3rem; text-decoration: none; }
