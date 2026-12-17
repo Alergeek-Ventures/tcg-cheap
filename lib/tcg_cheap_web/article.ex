@@ -820,7 +820,7 @@ defmodule TcgCheapWeb.Article do
   Poland already had, or nil when the region has neither.
   """
   @spec path(Region.t(), atom()) :: String.t() | nil
-  def path(%Region{} = region, topic), do: Paths.page_path(region, topic)
+  def path(%Region{} = region, topic), do: Paths.page_path(region, {:article, topic})
 
   @doc """
   The page on `topic` in another region whose language is `language`, with
@@ -831,7 +831,7 @@ defmodule TcgCheapWeb.Article do
     Enum.find_value(Region.all(), fn target ->
       with true <- target.code != region.code,
            true <- target.language == language,
-           path when is_binary(path) <- Paths.page_path(target, topic) do
+           path when is_binary(path) <- Paths.page_path(target, {:article, topic}) do
         {target, path}
       end
     end)
@@ -979,7 +979,7 @@ defmodule TcgCheapWeb.Article do
       robots: if(indexed?(region, module.topic()), do: "index, follow", else: "noindex, follow"),
       alternates:
         SEO.alternates(
-          module.topic(),
+          {:article, module.topic()},
           Enum.filter(Region.all(), &indexed?(&1, module.topic()))
         ),
       social_image: SEO.home_image(),

@@ -56,9 +56,21 @@ defmodule TcgCheapWeb.Paths do
   def page_path(%Region{slugs: slugs} = region, {:card, set, card}),
     do: join(region, [slugs.expansions, set, slugs.cards, card])
 
-  # A region's own article where it has one on the topic, else the page it
-  # lists (Poland's three articles), else nil.
-  def page_path(%Region{pages: pages} = region, page) when is_atom(page) do
+  # A built-in page by its atom: the atoms the `page()` type names beside
+  # the clauses above. Where the region lists no page on it, its own article
+  # on the same topic answers (the three Poland pages are articles in the
+  # other regions). Any other article topic goes as `{:article, topic}`
+  # below, so a bare topic atom matches no clause here.
+  def page_path(%Region{pages: pages} = region, page)
+      when page in [
+             :booster_prices,
+             :expensive_cards,
+             :card_value,
+             :graded_cards,
+             :bot,
+             :scanner,
+             :shops
+           ] do
     case pages do
       %{^page => slug} ->
         join(region, [slug])
@@ -71,9 +83,21 @@ defmodule TcgCheapWeb.Paths do
     end
   end
 
-  # The same page by the name a parsed article carries: {:article, :booster_prices}
-  # is the page the atom names in the region, Poland's built-in one included.
-  def page_path(%Region{} = region, {:article, topic}), do: page_path(region, topic)
+  # An article topic, or a built-in page a parsed path named by its topic:
+  # the region's page for it where it lists one (Poland's three), else its
+  # own article on the topic, else nil.
+  def page_path(%Region{pages: pages} = region, {:article, topic}) do
+    case pages do
+      %{^topic => slug} ->
+        join(region, [slug])
+
+      %{} ->
+        case TcgCheapWeb.Article.slug(region, topic) do
+          nil -> nil
+          slug -> join(region, [slug])
+        end
+    end
+  end
 
   # Each segment encoded as a verified route encodes an interpolated one.
   defp join(%Region{code: code}, segments),
