@@ -4765,6 +4765,31 @@ msgstr "Geen toegang tot de camera. Sta die toe in je instellingen of kies een f
 msgid "Ten obrazek ma kilka wydań. Porównaj symbol zestawu i numer w dolnym rogu karty."
 msgstr "Deze afbeelding heeft meerdere uitgaven. Vergelijk het setsymbool en het nummer in de onderhoek van de kaart."
 
+#: lib/tcg_cheap_web/live/scanner_live.ex:237
+#, elixir-autogen, elixir-format
+msgid "Nie znamy jeszcze kodu kreskowego %{ean}."
+msgstr "Streepjescode %{ean} kennen we nog niet."
+
+#: lib/tcg_cheap_web/live/scanner_live.ex:240
+#, elixir-autogen, elixir-format
+msgid "Znajdź produkt po nazwie"
+msgstr "Zoek het product op naam"
+
+#: lib/tcg_cheap_web/live/scanner_live.ex:248
+#, elixir-autogen, elixir-format
+msgid "Skaner nie zna kodu kreskowego %{ean}."
+msgstr "De scanner kent streepjescode %{ean} niet."
+
+#: lib/tcg_cheap_web/live/scanner_live.ex:250
+#, elixir-autogen, elixir-format
+msgid "Wyślij nam ten kod"
+msgstr "Stuur ons deze code"
+
+#: lib/tcg_cheap_web/live/scanner_live.ex:155
+#, elixir-autogen, elixir-format
+msgid "Rozpoznano kod kreskowy."
+msgstr "Streepjescode herkend."
+
 #: lib/tcg_cheap_web/live/scanner_live.ex:160
 #: lib/tcg_cheap_web/live/scanner_live.ex:161
 #, elixir-autogen, elixir-format
@@ -4936,8 +4961,8 @@ msgstr "Te donker. Zet de zaklamp aan."
 
 #: lib/tcg_cheap_web/live/scanner_live.ex:183
 #, elixir-autogen, elixir-format
-msgid "Rozpoznana karta"
-msgstr "Herkende kaart"
+msgid "Wynik skanowania"
+msgstr "Scanresultaat"
 
 #: lib/tcg_cheap_web/live/scanner_live.ex:199
 #, elixir-autogen, elixir-format

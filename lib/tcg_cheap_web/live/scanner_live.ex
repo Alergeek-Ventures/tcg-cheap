@@ -11,7 +11,10 @@ defmodule TcgCheapWeb.ScannerLive do
   report the visitor sends carries the guide frame's picture,
   `TcgCheap.Storage.ReportPhoto`). It names
   a card, or the printings of the same picture, and the page loads their rows
-  through `TcgCheap.Cards.Guide.scanner_rows/2`, as the card list's own.
+  through `TcgCheap.Cards.Guide.scanner_rows/2`, as the card list's own. A
+  box's barcode in the picture names its product instead, shown as the
+  product list's row (`TcgCheap.Sealed.ProductList.by_barcode/3`); a code the
+  guide does not know gets the product search and a report.
   """
 
   use TcgCheapWeb, :live_view
@@ -22,6 +25,7 @@ defmodule TcgCheapWeb.ScannerLive do
 
   alias TcgCheap.Cards.Guide
   alias TcgCheap.Cards.Tcgdex
+  alias TcgCheap.Sealed.{Ean, ProductList}
   alias TcgCheapWeb.{Paths, ScannerAssets, SEO}
 
   # The hook names a card and the printings of the same picture: a handful.
@@ -59,6 +63,21 @@ defmodule TcgCheapWeb.ScannerLive do
     case card_ids(ids) do
       {:ok, ids} -> {:reply, %{"ok" => true}, add_scan(socket, ids)}
       :error -> {:reply, %{"ok" => false}, socket}
+    end
+  end
+
+  # The browser read a box's barcode: its product, or a note that the guide
+  # does not know the code. Like a card, it replaces the sheet's last scan.
+  @impl true
+  def handle_event("barcode", %{"code" => code}, socket)
+      when is_binary(code) and byte_size(code) <= 32 do
+    case Ean.normalize(code) do
+      nil ->
+        {:reply, %{"ok" => false}, socket}
+
+      ean ->
+        product = ProductList.by_barcode(ean, DateTime.utc_now(), socket.assigns.region.market)
+        {:reply, %{"ok" => true}, assign(socket, results: [%{barcode: ean, product: product}])}
     end
   end
 
@@ -131,6 +150,10 @@ defmodule TcgCheapWeb.ScannerLive do
             <p :for={hint <- @hints} class="scanner-status" data-for="scanning" data-hint={hint}>
               {hint_text(hint)}
             </p>
+            <%!-- Found by a box's barcode: the hook says so in the hint. --%>
+            <p class="scanner-status" data-for="found" data-hint="barcode">
+              {gettext("Rozpoznano kod kreskowy.")}
+            </p>
             <%!-- A card long in the frame and never named: the hook attaches what the
                  camera sees to the report form, which this opens with a message. --%>
             <button
@@ -180,7 +203,7 @@ defmodule TcgCheapWeb.ScannerLive do
               <.link id="scanner-home" class="scanner-logo" navigate={Paths.home()}>
                 <img src={~p"/images/tcg-cheap.webp"} alt="TCG Cheap" width="135" height="32" />
               </.link>
-              <h2 id="scanner-found-title" class="sr-only">{gettext("Rozpoznana karta")}</h2>
+              <h2 id="scanner-found-title" class="sr-only">{gettext("Wynik skanowania")}</h2>
               <%!-- Opens the site's report form (the root layout's #report-panel) in
                    place of its floating button, which would cover the sheet. --%>
               <button
@@ -200,7 +223,37 @@ defmodule TcgCheapWeb.ScannerLive do
               </p>
               <ul :if={@results != []} id="scanner-result-list" class="scanner-result-list">
                 <li
-                  :for={entry <- @results}
+                  :for={%{barcode: ean, product: product} <- @results}
+                  id={"scanner-barcode-#{ean}"}
+                  class="scanner-result"
+                >
+                  <ul :if={product} class="guide-products">
+                    <li class="guide-product"><.product_row summary={product} /></li>
+                  </ul>
+                  <%!-- A code no product in the guide has: the visitor finds the box by
+                       its name, or sends the code with the picture it was read in
+                       (the hook attaches it). --%>
+                  <div :if={!product} id="scanner-barcode-unknown" class="scanner-barcode-unknown">
+                    <p>{gettext("Nie znamy jeszcze kodu kreskowego %{ean}.", ean: ean)}</p>
+                    <p class="scanner-barcode-actions">
+                      <.link id="scanner-barcode-search" navigate={Paths.products()}>
+                        {gettext("Znajdź produkt po nazwie")}
+                      </.link>
+                      <button
+                        id="scanner-barcode-report"
+                        type="button"
+                        popovertarget="report-panel"
+                        data-barcode-report
+                        data-ean={ean}
+                        data-message={gettext("Skaner nie zna kodu kreskowego %{ean}.", ean: ean)}
+                      >
+                        {gettext("Wyślij nam ten kod")}
+                      </button>
+                    </p>
+                  </div>
+                </li>
+                <li
+                  :for={%{row: _row} = entry <- @results}
                   id={"scanner-result-#{entry.row.card.id}"}
                   class="scanner-result"
                 >
@@ -265,8 +318,12 @@ defmodule TcgCheapWeb.ScannerLive do
         # its language until the model reads it confidently again (English
         # clears it, see note_language/3).
         language =
-          Enum.find_value(socket.assigns.results, fn entry ->
-            entry.row.card.tcgdex_id == row.card.tcgdex_id && entry.language
+          Enum.find_value(socket.assigns.results, fn
+            %{row: %{card: %{tcgdex_id: id}}, language: language} ->
+              id == row.card.tcgdex_id && language
+
+            _barcode ->
+              nil
           end)
 
         assign(socket, results: [%{row: row, alternatives: alternatives, language: language}])

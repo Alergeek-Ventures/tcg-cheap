@@ -4825,6 +4825,31 @@ msgstr "Ni dostopa do kamere. Dovoli jo v nastavitvah ali izberi fotografijo."
 msgid "Ten obrazek ma kilka wydań. Porównaj symbol zestawu i numer w dolnym rogu karty."
 msgstr "Ta slika ima več izdaj. Primerjaj simbol kompleta in številko v spodnjem kotu karte."
 
+#: lib/tcg_cheap_web/live/scanner_live.ex:237
+#, elixir-autogen, elixir-format
+msgid "Nie znamy jeszcze kodu kreskowego %{ean}."
+msgstr "Črtne kode %{ean} še ne poznamo."
+
+#: lib/tcg_cheap_web/live/scanner_live.ex:240
+#, elixir-autogen, elixir-format
+msgid "Znajdź produkt po nazwie"
+msgstr "Poišči izdelek po imenu"
+
+#: lib/tcg_cheap_web/live/scanner_live.ex:248
+#, elixir-autogen, elixir-format
+msgid "Skaner nie zna kodu kreskowego %{ean}."
+msgstr "Skener ne pozna črtne kode %{ean}."
+
+#: lib/tcg_cheap_web/live/scanner_live.ex:250
+#, elixir-autogen, elixir-format
+msgid "Wyślij nam ten kod"
+msgstr "Pošlji nam to kodo"
+
+#: lib/tcg_cheap_web/live/scanner_live.ex:155
+#, elixir-autogen, elixir-format
+msgid "Rozpoznano kod kreskowy."
+msgstr "Črtna koda prepoznana."
+
 #: lib/tcg_cheap_web/live/scanner_live.ex:160
 #: lib/tcg_cheap_web/live/scanner_live.ex:161
 #, elixir-autogen, elixir-format
@@ -4996,8 +5021,8 @@ msgstr "Pretemno je. Prižgi svetilko."
 
 #: lib/tcg_cheap_web/live/scanner_live.ex:183
 #, elixir-autogen, elixir-format
-msgid "Rozpoznana karta"
-msgstr "Prepoznana karta"
+msgid "Wynik skanowania"
+msgstr "Rezultat skeniranja"
 
 #: lib/tcg_cheap_web/live/scanner_live.ex:199
 #, elixir-autogen, elixir-format

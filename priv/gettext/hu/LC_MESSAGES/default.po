@@ -4757,6 +4757,31 @@ msgstr "A kamerához nincs hozzáférés. Engedélyezd a beállításokban, vagy
 msgid "Ten obrazek ma kilka wydań. Porównaj symbol zestawu i numer w dolnym rogu karty."
 msgstr "Ennek a képnek több kiadása van. Hasonlítsd össze a szett jelét és a számot a kártya alsó sarkában."
 
+#: lib/tcg_cheap_web/live/scanner_live.ex:237
+#, elixir-autogen, elixir-format
+msgid "Nie znamy jeszcze kodu kreskowego %{ean}."
+msgstr "A(z) %{ean} vonalkódot még nem ismerjük."
+
+#: lib/tcg_cheap_web/live/scanner_live.ex:240
+#, elixir-autogen, elixir-format
+msgid "Znajdź produkt po nazwie"
+msgstr "Keresd meg a terméket név szerint"
+
+#: lib/tcg_cheap_web/live/scanner_live.ex:248
+#, elixir-autogen, elixir-format
+msgid "Skaner nie zna kodu kreskowego %{ean}."
+msgstr "A szkenner nem ismeri a(z) %{ean} vonalkódot."
+
+#: lib/tcg_cheap_web/live/scanner_live.ex:250
+#, elixir-autogen, elixir-format
+msgid "Wyślij nam ten kod"
+msgstr "Küldd el nekünk ezt a kódot"
+
+#: lib/tcg_cheap_web/live/scanner_live.ex:155
+#, elixir-autogen, elixir-format
+msgid "Rozpoznano kod kreskowy."
+msgstr "Vonalkód felismerve."
+
 #: lib/tcg_cheap_web/live/scanner_live.ex:160
 #: lib/tcg_cheap_web/live/scanner_live.ex:161
 #, elixir-autogen, elixir-format
@@ -4928,8 +4953,8 @@ msgstr "Túl sötét van. Kapcsold be a zseblámpát."
 
 #: lib/tcg_cheap_web/live/scanner_live.ex:183
 #, elixir-autogen, elixir-format
-msgid "Rozpoznana karta"
-msgstr "Felismert kártya"
+msgid "Wynik skanowania"
+msgstr "Szkennelés eredménye"
 
 #: lib/tcg_cheap_web/live/scanner_live.ex:199
 #, elixir-autogen, elixir-format

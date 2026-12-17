@@ -53,6 +53,33 @@ defmodule TcgCheap.Sealed.ProductList do
     {Summary.list(page.results, now, market), page.more?, page.count || 0}
   end
 
+  @doc """
+  The product a barcode identifies (`Sealed.known_eans/0`), as the list's
+  row, or `nil` for a code no product has. `ean` is a normalized EAN-13
+  (`TcgCheap.Sealed.Ean.normalize/1`).
+  """
+  @spec by_barcode(String.t(), DateTime.t(), Market.t()) :: Summary.t() | nil
+  def by_barcode(ean, %DateTime{} = now, market) do
+    case Map.fetch(Sealed.known_eans(), ean) do
+      {:ok, id} ->
+        [
+          query: [filter: [id: id], select: Summary.fields()],
+          load: [
+            :stored_photo_small_url,
+            :stored_photo_card_url,
+            :stored_photo_page_url,
+            :photo_placeholder
+          ]
+        ]
+        |> Sealed.list_products!()
+        |> Summary.list(now, market)
+        |> List.first()
+
+      :error ->
+        nil
+    end
+  end
+
   defp page_size(%{expansion: id}) when is_integer(id), do: @expansion_page_size
   defp page_size(_filters), do: @page_size
 end

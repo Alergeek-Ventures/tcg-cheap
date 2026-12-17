@@ -4,7 +4,13 @@
 // and shows its row. States, which the page's CSS turns into text and
 // controls: idle, loading, starting, scanning, found, denied, unsupported,
 // error. While scanning, a hint says what the camera sees (data-hint): none,
-// align, glare, hold, dark, dark-torch or unknown.
+// align, glare, hold, dark, dark-torch or unknown; once a barcode is found,
+// barcode.
+
+// A box's barcode names its product instead (the LiveView looks the code up):
+// once the worker can read barcodes, every frame brings the whole picture,
+// and a barcode found wins over the card crop of the same frame. One reading
+// is enough, its check digit stands behind it.
 
 // A frame names a card when its similarity is at least the model's accept in
 // two frames in a row that agree on it. A reprint's picture is a near copy of
@@ -39,6 +45,8 @@ const GLARE_MS = 3000
 // has a margin of its own; frames without a card stay under it 91 times in 100.
 const UNKNOWN_MS = 8000
 const UNKNOWN_MARGIN = 0.14
+// The shares of a photo's centre its crops take, largest first.
+const PHOTO_CROPS = [0.95, 0.8, 0.65, 0.5, 0.4]
 // The longer side of a photo sent with a report, in pixels.
 const REPORT_PHOTO_SIDE = 1600
 // The crop's mean brightness (0-255) under which the hint asks for light.
@@ -48,12 +56,18 @@ const RECENT = 3
 // An empty index (a deploy fills it within a minute) or one replaced while the
 // page loaded it: the page asks this often for the current one.
 const INDEX_RETRY_MS = 10000
+// The longer side of the picture searched for a barcode: a box's barcode held
+// at reading distance keeps over a pixel and a half per bar.
+const BARCODE_SIDE = 1280
+// After a barcode, the card hints keep quiet this long: the frames that miss
+// the barcode while the box turns are no card to align.
+const BARCODE_QUIET_MS = 2000
 
 import {track} from "../analytics"
 
 // What a scanner visit did, for analytics (PostHog through analytics.js):
 // scanner_loaded, scanner_failed, scanner_camera_failed, card_scanned,
-// scanner_card_unknown, scanner_photo_unnamed, scanner_report_opened and, when the camera stops,
+// barcode_scanned, scanner_card_unknown, scanner_photo_unnamed, scanner_report_opened and, when the camera stops,
 // scanner_stopped with the session's totals. TCGdex card ids and scores only.
 const round = (value, digits = 3) => Math.round(value * 10 ** digits) / 10 ** digits
 
@@ -87,6 +101,20 @@ export default {
       this.attachReportPhoto()
     }
     document.getElementById("scanner-report")?.addEventListener("click", this.onReport)
+    // A barcode the guide does not know: its report button in the sheet (the
+    // LiveView renders it) sends the picture the code was read in.
+    this.onBarcodeReport = event => {
+      const button = event.target.closest("[data-barcode-report]")
+      if (!button) return
+      track("scanner_report_opened", {source: "barcode"})
+      // The picture of this row's code only: without it (another code read
+      // since, or none kept), the code goes without a photo, once the click
+      // has opened the form.
+      const shot = this.barcodeShot?.ean === button.dataset.ean ? this.barcodeShot.canvas : null
+      if (shot) this.attachReportPhoto(button.dataset.message, shot)
+      else setTimeout(() => document.dispatchEvent(new CustomEvent("report:photo", {detail: {photo: null, message: button.dataset.message}})))
+    }
+    document.getElementById("scanner-results")?.addEventListener("click", this.onBarcodeReport)
     // Once the form closes, the hint starts over. Opened from the hint, whose
     // button that hides (or a new hint hid while the form was open), the focus
     // goes on to the sheet's report icon.
@@ -97,7 +125,8 @@ export default {
         this.reportFromHint &&
         (!focused || focused === document.body || focused === this.unknown || event.target.contains(focused))
       this.reportFromHint = false
-      this.resetHint()
+      // A barcode still shown as found keeps saying so.
+      if (!(this.found && this.hint === "barcode")) this.resetHint()
       this.show()
       if (refocus) document.getElementById("scanner-report")?.focus()
     }
@@ -117,6 +146,7 @@ export default {
     clearTimeout(this.indexRetry)
     document.removeEventListener("visibilitychange", this.onVisibility)
     document.getElementById("scanner-report")?.removeEventListener("click", this.onReport)
+    document.getElementById("scanner-results")?.removeEventListener("click", this.onBarcodeReport)
     document.getElementById("report-panel")?.removeEventListener("toggle", this.onReportToggle)
     this.stopCamera()
     this.worker?.terminate()
@@ -183,9 +213,10 @@ export default {
   // camera sees), else the last photo the visitor picked, as a JPEG for the
   // report form, which shows it and sends it (and fills in `message` when the
   // visitor has written nothing). Drawing it again drops the photo's metadata.
-  async attachReportPhoto(message) {
-    const live = this.stream && this.video.readyState >= 2
-    const source = live ? this.video : this.lastPhoto && await createImageBitmap(this.lastPhoto).catch(() => null)
+  // A barcode's report brings the picture it was read in (`shot`, a canvas).
+  async attachReportPhoto(message, shot = null) {
+    const live = !shot && this.stream && this.video.readyState >= 2
+    const source = shot || (live ? this.video : this.lastPhoto && await createImageBitmap(this.lastPhoto).catch(() => null))
     if (!source) return
     const region = live ? this.frameInVideo() : {x: 0, y: 0, width: source.width, height: source.height}
     const scale = Math.min(1, REPORT_PHOTO_SIDE / Math.max(region.width, region.height))
@@ -193,7 +224,7 @@ export default {
     canvas.width = Math.round(region.width * scale)
     canvas.height = Math.round(region.height * scale)
     canvas.getContext("2d").drawImage(source, region.x, region.y, region.width, region.height, 0, 0, canvas.width, canvas.height)
-    if (!live) source.close()
+    if (!live && !shot) source.close()
     canvas.toBlob(photo => {
       if (photo) document.dispatchEvent(new CustomEvent("report:photo", {detail: {photo, message}}))
     }, "image/jpeg", 0.85)
@@ -213,6 +244,8 @@ export default {
     this.worker?.terminate()
     this.failed = false
     this.ready = false
+    // The barcode reader: null while it loads, then whether it did.
+    this.barcodes = null
     this.busy = false
     this.photoBusy = false
     this.photoRequest = null
@@ -269,6 +302,18 @@ export default {
       if (this.progress) this.progress.value = 100
       this.show()
       if (this.pendingPhoto) this.scanPhoto(this.pendingPhoto)
+    } else if (data.type === "barcodes") {
+      this.barcodes = data.ok
+      if (this.pendingPhoto && !this.photoBusy) this.scanPhoto(this.pendingPhoto)
+    } else if (data.type === "barcode") {
+      this.busy = false
+      if (data.id === this.photoRequest) {
+        this.photoCrops = []
+        this.nameBarcode(data.code, "photo", this.photoBitmap)
+        this.endPhoto()
+      } else {
+        this.nameBarcode(data.code, "camera", this.stream && this.video.readyState >= 2 ? this.video : null)
+      }
     } else if (data.type === "embedded") {
       this.busy = false
       if (data.id === this.photoRequest) this.onPhoto(data.top)
@@ -321,7 +366,7 @@ export default {
     this.stream = stream
     this.camera = "on"
     // The visit's totals until the camera stops (scanner_stopped).
-    this.session = {started: performance.now(), since: performance.now(), frames: 0, embedMs: 0, named: 0, best: 0, hints: new Set()}
+    this.session = {started: performance.now(), since: performance.now(), frames: 0, embedMs: 0, named: 0, barcodes: 0, best: 0, hints: new Set()}
     this.video.srcObject = this.stream
     await this.video.play().catch(() => {})
     const videoTrack = this.stream.getVideoTracks()[0]
@@ -405,6 +450,7 @@ export default {
       frames: session.frames,
       embed_ms: session.frames ? Math.round(session.embedMs / session.frames) : null,
       cards_named: session.named,
+      barcodes_named: session.barcodes,
       best_score: round(session.best),
       hints: [...session.hints].filter(h => h !== "none"),
     })
@@ -414,9 +460,54 @@ export default {
     const [height, width] = this.input
     const pixels = this.pixels(this.video, this.frameInVideo(), width, height)
     this.brightness = brightness(pixels)
+    const whole = this.barcodePicture(this.video, this.video.videoWidth, this.video.videoHeight)
     this.busy = true
     this.frameSent = performance.now()
-    this.worker.postMessage({type: "embed", id: ++this.requestId, pixels, width, height}, [pixels])
+    this.worker.postMessage({type: "embed", id: ++this.requestId, pixels, width, height, barcode: whole}, whole ? [pixels, whole.pixels] : [pixels])
+  },
+
+  // The whole picture, for the worker to look for a barcode in, once it can.
+  barcodePicture(source, sourceWidth, sourceHeight) {
+    if (this.barcodes !== true || !sourceWidth || !sourceHeight) return null
+    const scale = Math.min(1, BARCODE_SIDE / Math.max(sourceWidth, sourceHeight))
+    const width = Math.max(1, Math.round(sourceWidth * scale)), height = Math.max(1, Math.round(sourceHeight * scale))
+    return {pixels: this.pixels(source, {x: 0, y: 0, width: sourceWidth, height: sourceHeight}, width, height), width, height}
+  },
+
+  // A box's barcode: the LiveView shows its product, or says it does not know
+  // the code. The same code still in the frame stays found, as a card does.
+  // The picture it was read in is kept for a report (`source`, the video or
+  // the photo, drawn at once: the camera moves on).
+  nameBarcode(code, source, picture) {
+    const now = performance.now()
+    this.barcodeAt = now
+    this.previousTied = []
+    this.resetHint()
+    this.hint = "barcode"
+    const id = `ean:${code}`
+    if (this.lastNamed.id === id && now - this.lastNamed.at < REPEAT_MS) {
+      this.lastNamed.at = now
+      return this.showFound()
+    }
+    this.lastNamed = {id, at: now}
+    // Keyed by the code as the page shows it (a UPC-A gains its leading zero).
+    let canvas = null
+    if (picture) {
+      canvas = document.createElement("canvas")
+      canvas.width = picture.videoWidth || picture.width
+      canvas.height = picture.videoHeight || picture.height
+      canvas.getContext("2d").drawImage(picture, 0, 0, canvas.width, canvas.height)
+    }
+    this.barcodeShot = canvas && {ean: code.length === 12 ? `0${code}` : code, canvas}
+    if (this.session && source === "camera") {
+      this.session.barcodes++
+      this.session.since = now
+    }
+    track("barcode_scanned", {ean: code, source})
+    this.pushEvent("barcode", {code})
+    navigator.vibrate?.(30)
+    document.getElementById("scanner-results")?.scrollTo({top: 0})
+    this.showFound()
   },
 
   // A card is named once two frames in a row agree, confidently.
@@ -438,9 +529,8 @@ export default {
       this.lastNamed.at = now
       return this.showFound()
     }
-    this.setHint(best ? best.score : 0, tied.length > 0)
+    if (!(now - this.barcodeAt < BARCODE_QUIET_MS)) this.setHint(best ? best.score : 0, tied.length > 0)
     if (!tied.length || !previous.some(id => tied.includes(id))) return
-    this.lastNamed = {id: best.id, at: now}
     this.name(top, "camera")
     // A frame answered after the camera stopped has no picture left to read.
     if (this.stream && this.video.readyState >= 2) this.checkLanguage(best.id, this.video, this.frameInVideo())
@@ -455,6 +545,8 @@ export default {
 
   name(top, source) {
     const tied = this.tied(top)
+    // A photo's card too: a barcode read again after it is named again.
+    this.lastNamed = {id: top[0].id, at: performance.now()}
     const session = this.session
     track("card_scanned", {
       tcgdex_id: top[0].id,
@@ -500,7 +592,8 @@ export default {
   async scanPhoto(file) {
     if (!file || !this.worker) return
     if (this.failed) this.loadWorker()
-    if (!this.ready || this.photoBusy) { this.pendingPhoto = file; return }
+    // The barcode reader comes just after the card model: a photo waits for it.
+    if (!this.ready || this.photoBusy || this.barcodes === null) { this.pendingPhoto = file; return }
     this.pendingPhoto = null
     this.photoBusy = true
     const bitmap = await createImageBitmap(file).catch(() => null)
@@ -508,7 +601,7 @@ export default {
     this.lastPhoto = file
     this.photoResults = []
     this.photoBest = 0
-    this.photoCrops = [0.95, 0.8, 0.65, 0.5, 0.4].map(share => {
+    this.photoCrops = PHOTO_CROPS.map(share => {
       const h = Math.min(bitmap.height * share, (bitmap.width * share * 88) / 63)
       const w = (h * 63) / 88
       return {x: (bitmap.width - w) / 2, y: (bitmap.height - h) / 2, width: w, height: h}
@@ -518,14 +611,17 @@ export default {
     if (!this.busy) this.nextPhotoCrop()
   },
 
+  // The first crop brings the whole photo, for a barcode in it.
   nextPhotoCrop() {
+    const first = this.photoCrops.length === PHOTO_CROPS.length
     const region = this.photoCrops.shift()
     this.photoRegion = region
     const [height, width] = this.input
     const pixels = this.pixels(this.photoBitmap, region, width, height)
+    const whole = first ? this.barcodePicture(this.photoBitmap, this.photoBitmap.width, this.photoBitmap.height) : null
     this.photoRequest = ++this.requestId
     this.busy = true
-    this.worker.postMessage({type: "embed", id: this.photoRequest, pixels, width, height}, [pixels])
+    this.worker.postMessage({type: "embed", id: this.photoRequest, pixels, width, height, barcode: whole}, whole ? [pixels, whole.pixels] : [pixels])
   },
 
   // As with the camera's frames, two crops must agree on the card: the most
