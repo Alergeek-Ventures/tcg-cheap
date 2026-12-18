@@ -1,6 +1,7 @@
 defmodule TcgCheap.Sealed.Deals do
   @moduledoc """
-  Today's deals as one row for the Polish home page, wherever they are sold.
+  Today's deals in a market as one row for its home page, wherever they are
+  sold.
 
   A shop deal is a product in stock at a good price, furthest under its
   typical shop price (`PriceGuide`). A retail chain's price running today (`RetailDeal`) is a
@@ -8,11 +9,12 @@ defmodule TcgCheap.Sealed.Deals do
   in a physical shop would be, and kept only when it is a good price. A
   chain's deal without its product, or with too few shops to rate it, is
   left out here; the booster price page and the product page still list it.
-  Chain prices never enter a product's verdict.
+  Chain prices never enter a product's verdict. The chains recorded are
+  Poland's, so another market's row holds its shops' deals only.
   """
 
   alias TcgCheap.Sealed
-  alias TcgCheap.Sealed.{Cache, PriceGuide, Shops, Summary}
+  alias TcgCheap.Sealed.{Cache, Market, PriceGuide, Summary}
 
   @shop_deals 10
 
@@ -22,6 +24,9 @@ defmodule TcgCheap.Sealed.Deals do
           product: Sealed.Product.t(),
           price: Decimal.t(),
           typical: Decimal.t(),
+          # How far the price is under `typical`. A shop's delivered price is
+          # measured against a typical price with delivery, like with like; a
+          # chain's shelf price against one has no percent.
           percent: pos_integer() | nil,
           # The typical price carries delivery (only shops abroad have the
           # product): a price in a shop is not "usually" that, so no page says so.
@@ -29,28 +34,38 @@ defmodule TcgCheap.Sealed.Deals do
           photo: String.t() | nil
         }
 
-  @doc "The deals, the biggest discount first. Shared for a few minutes."
-  @spec current() :: [t()]
-  def current, do: Cache.fetch(:deals, &read/0)
+  @doc "The market's deals, the biggest discount first. Shared for a few minutes."
+  @spec current(Market.t()) :: [t()]
+  def current(%Market{} = market),
+    do: Cache.fetch({:deals, market.code}, fn -> read(market) end)
 
   @doc """
-  The Polish sealed market today: how many products are in stock, how many
+  The market's sealed products today: how many are in stock, how many
   of them at a good price, and the summaries of the shop deals, furthest
   under their typical price first (`deals`). Shared for a few minutes.
   """
-  @spec market() :: %{deals: [Summary.t()], in_stock: non_neg_integer(), good: non_neg_integer()}
-  def market, do: Cache.fetch(:sealed_market, &read_market/0)
+  @spec market(Market.t()) :: %{
+          deals: [Summary.t()],
+          in_stock: non_neg_integer(),
+          good: non_neg_integer()
+        }
+  def market(%Market{} = market),
+    do: Cache.fetch({:sealed_market, market.code}, fn -> read_market(market) end)
 
-  defp read_market do
+  defp read_market(market) do
     now = DateTime.utc_now()
 
+    # Read here, not taken from `Stock`'s cached set: the products rated are
+    # then the ones in stock at the moment they are rated.
     offers =
-      Sealed.current_offers(now, :all, select: [:product_id, :price, :market_prices, :in_stock])
+      Sealed.current_offers(now, :all,
+        select: [:product_id, :price, :in_stock | Summary.shop_price_fields(market)]
+      )
       # Unmatched offers (accessories, other games) are no product of ours.
       |> Enum.filter(&(&1.in_stock and not is_nil(&1.product_id)))
-      # Only offers that count in Polish prices: not a shop only listed, nor
-      # a product its shop does not sell to Poland.
-      |> Shops.compared()
+      # Only offers that count in the market's prices: not a shop only listed,
+      # nor a product its shop does not sell to the country.
+      |> Market.compared(market, DateTime.to_date(now))
 
     summaries =
       [
@@ -60,7 +75,7 @@ defmodule TcgCheap.Sealed.Deals do
         ]
       ]
       |> Sealed.list_products!()
-      |> Summary.list(now)
+      |> Summary.list(now, market)
 
     good = Enum.filter(summaries, &(&1.verdict.status == :good))
 
@@ -77,12 +92,14 @@ defmodule TcgCheap.Sealed.Deals do
     %{deals: deals, in_stock: length(summaries), good: length(good)}
   end
 
-  defp read do
+  defp read(market) do
     now = DateTime.utc_now()
-    retail = Sealed.list_current_retail_deals!(DateTime.to_date(now))
-    summaries = retail |> Enum.map(& &1.product_id) |> Enum.reject(&is_nil/1) |> summaries(now)
+    retail = retail_deals(market, DateTime.to_date(now))
 
-    shop_deals = Enum.map(market().deals, &shop_deal/1)
+    summaries =
+      retail |> Enum.map(& &1.product_id) |> Enum.reject(&is_nil/1) |> summaries(now, market)
+
+    shop_deals = Enum.map(market(market).deals, &shop_deal/1)
 
     retail_deals =
       for deal <- retail,
@@ -95,12 +112,16 @@ defmodule TcgCheap.Sealed.Deals do
     |> Enum.sort_by(&(&1.percent || 0), :desc)
   end
 
-  defp summaries([], _now), do: %{}
+  # The chains recorded are Poland's.
+  defp retail_deals(%Market{code: "pl"}, today), do: Sealed.list_current_retail_deals!(today)
+  defp retail_deals(%Market{}, _today), do: []
 
-  defp summaries(ids, now) do
+  defp summaries([], _now, _market), do: %{}
+
+  defp summaries(ids, now, market) do
     [query: [filter: [id: [in: Enum.uniq(ids)]], select: Summary.fields()]]
     |> Sealed.list_products!()
-    |> Summary.list(now)
+    |> Summary.list(now, market)
     |> Map.new(&{&1.product.id, &1})
   end
 
@@ -131,7 +152,10 @@ defmodule TcgCheap.Sealed.Deals do
       price: deal.price,
       typical: verdict.typical,
       delivered?: verdict.typical_with_delivery,
-      percent: PriceGuide.discount_percent(deal.price, verdict.typical)
+      percent:
+        if(!verdict.typical_with_delivery,
+          do: PriceGuide.discount_percent(deal.price, verdict.typical)
+        )
     }
   end
 

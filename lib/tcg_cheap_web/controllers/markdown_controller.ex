@@ -39,9 +39,9 @@ defmodule TcgCheapWeb.MarkdownController do
     SetCanonical
   }
 
-  # The home page: today's deals are Polish shops' and chains'.
+  # The home page, with today's deals in the region's market.
   def home(conn, _params) do
-    deals = if Region.poland?(conn.assigns.region), do: Deals.current(), else: []
+    deals = Deals.current(conn.assigns.region.market)
     seo = SEO.Home.metadata(%{})
 
     send_markdown(conn, seo, PageMarkdown.home(seo, deals, Date.utc_today()))

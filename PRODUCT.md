@@ -63,8 +63,8 @@ as missing.
   at the NBP rate only when the shop states it in another currency) with its
   delivery there, the Cardmarket trend converted at the NBP rate. In a euro region the
   trend is taken as is, without conversion.
-- Not every part exists everywhere yet. Polish only: articles, retail chain
-  deals and today's deals on the home page. Singles from shops, judged against
+- Not every part exists everywhere yet. Polish only: articles and retail chain
+  deals. Singles from shops, judged against
   Cardmarket (see the set pages below), and a set's most valuable cards are in every region where a
   shop selling singles is at home or has a delivery there (shops abroad with
   their delivery, in the region's currency); a region without one gives a
@@ -166,8 +166,8 @@ as missing.
 - The home page (`/pl/`, owner decision, 2026-11-16) leads to the two lists
   rather than being one: first one search across products and cards, their
   first results right under it, narrowed to one kind only when the visitor
-  chooses it; then, in Poland, today's deals in one row, shops' and retail
-  chains' alike (a product furthest under its typical shop price; a chain's
+  chooses it; then today's deals in the region's market in one row, shops' and,
+  in Poland, retail chains' alike (a product furthest under its typical shop price; a chain's
   price only when it is a good price against the same typical price, which
   needs its exact product and enough shops); then the articles, each with a
   cover drawn from what it tells; then the two lists and the newest sets. A

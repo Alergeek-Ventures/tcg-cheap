@@ -95,10 +95,14 @@ defmodule TcgCheap.Sealed.Summary do
   def of(product, offers, usual, {rate, market}, now),
     do: build(product, offers, {rate, market}, usual, {premieres([product]), now})
 
-  # Poland compares the PLN price stored at fetch; another market reads what
-  # the shop charges there, or converts the shop's own price.
-  # Both leave out an offer its shop does not sell to the country.
-  defp shop_price_fields(market) do
+  @doc """
+  The offer fields `Market.compared/3` prices an offer from in the market.
+  Poland compares the PLN price stored at fetch; another market reads what
+  the shop charges there, or converts the shop's own price. Both leave out an
+  offer its shop does not sell to the country.
+  """
+  @spec shop_price_fields(Market.t()) :: [atom()]
+  def shop_price_fields(market) do
     if market == Market.poland(),
       do: [:market_prices],
       else: [:shop_price, :currency, :market_prices]

@@ -130,14 +130,17 @@ defmodule TcgCheap.Sealed.CacheWarmup do
   defp reads do
     shared = [
       fn -> Expansions.latest(1) end,
-      &Deals.current/0,
-      &Deals.market/0,
       &BoosterGuide.guide/0,
       &Cards.Expensive.overview/0,
       &Cards.Value.guide/0,
       # Shared by every market's shops page.
       &ShopDirectory.counts/0
     ]
+
+    # Each region's home page: its deals and its products door's numbers.
+    deals =
+      for market <- Market.all(),
+          do: [fn -> Deals.current(market) end, fn -> Deals.market(market) end]
 
     # The newest sets each region's footer shows, per market.
     newest_sets =
@@ -169,7 +172,8 @@ defmodule TcgCheap.Sealed.CacheWarmup do
           {:ok, market} <- [Market.fetch(region.code)],
           do: fn -> Cards.Graded.graded(market) end
 
-    shared ++ newest_sets ++ banners ++ stock ++ List.flatten(guides) ++ graded
+    shared ++
+      List.flatten(deals) ++ newest_sets ++ banners ++ stock ++ List.flatten(guides) ++ graded
   end
 
   defp read(fun) do

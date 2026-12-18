@@ -63,7 +63,7 @@ defmodule TcgCheapWeb.PageMarkdown do
     ]
   end
 
-  @doc "The home page: how a price is rated, today's deals (Polish) and where to go next."
+  @doc "The home page: how a price is rated, today's deals and where to go next."
   def home(seo, deals, today) do
     page(seo, today, [
       section(gettext("Jak oceniamy cenę"), list(method())),
@@ -99,7 +99,7 @@ defmodule TcgCheapWeb.PageMarkdown do
     where =
       case deal.source do
         {:shop, shop} ->
-          gettext("– %{shop}", shop: OfferComponents.shop_name(%{shop: shop}))
+          gettext("– %{shop}", shop: OfferComponents.priced_shop_name(%{shop: shop}))
 
         {:retail, retail} ->
           "#{RetailDeal.chain_name(retail.chain)}, #{Format.days(retail.starts_on, retail.ends_on)}"
@@ -107,16 +107,19 @@ defmodule TcgCheapWeb.PageMarkdown do
 
     product = link(deal.product.name, Paths.url(Paths.product(deal.product.slug)))
 
-    # A typical price with delivery is no price shops "usually" ask: no claim.
+    percent = if(deal.percent, do: " (−#{deal.percent}%)", else: "")
+
+    # A typical price with delivery is no price shops "usually" ask: the line
+    # keeps its percent and makes no such claim.
     if deal.delivered?,
-      do: "#{product}: #{Format.price(deal.price)} #{where}",
+      do: "#{product}: #{Format.price(deal.price)} #{where}#{percent}",
       else:
         gettext("%{product}: %{price} %{where}, zwykle %{typical} w sklepach%{percent}",
           product: product,
           price: Format.price(deal.price),
           where: where,
           typical: Format.price(deal.typical),
-          percent: if(deal.percent, do: " (−#{deal.percent}%)", else: "")
+          percent: percent
         )
   end
 
