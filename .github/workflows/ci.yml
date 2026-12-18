@@ -20,7 +20,7 @@ concurrency:
 jobs:
   database-image:
     name: Validate database image
-    runs-on: selenge
+    runs-on: selenge-small
     timeout-minutes: 5
     outputs:
       image: ${{ steps.database-image.outputs.image }}
