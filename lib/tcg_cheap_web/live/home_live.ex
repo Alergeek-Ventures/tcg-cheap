@@ -5,8 +5,9 @@ defmodule TcgCheapWeb.HomeLive do
     1. one search across products and cards (`?q=`), its first results right
        here and the whole list one link away; narrowing it to products or
        cards (`?w=produkty`, `?w=karty`) leads to that list, the query with it;
-    2. today's deals in one row, the shops' and the retail chains' alike, the
-       chains' prices rated against the shops' (`TcgCheap.Sealed.Deals`);
+    2. today's deals in the region's market in one row (`TcgCheap.Sealed.Deals`):
+       its shops' and, in Poland, the retail chains' alike, a chain's price
+       rated against the shops';
     3. our articles;
     4. the rest: the two lists' doors and the newest sets.
 
@@ -21,7 +22,7 @@ defmodule TcgCheapWeb.HomeLive do
   import TcgCheapWeb.SiteComponents
 
   alias TcgCheap.Cards
-  alias TcgCheap.Sealed.{BoosterGuide, Deals, Expansions, ProductList, RetailDeal, Shops}
+  alias TcgCheap.Sealed.{BoosterGuide, Deals, Expansions, ProductList, RetailDeal}
 
   alias TcgCheapWeb.Article.Layouts, as: ArticleLayouts
   alias TcgCheapWeb.ArticleComponents
@@ -31,6 +32,7 @@ defmodule TcgCheapWeb.HomeLive do
     Article,
     CardRecords,
     Format,
+    OfferComponents,
     Paths,
     Region,
     RegionText,
@@ -48,19 +50,17 @@ defmodule TcgCheapWeb.HomeLive do
 
   @impl true
   def mount(_params, _session, socket) do
-    # The deals and the products door's numbers are Polish shops' and
-    # chains' prices: other regions have none yet. The cards door counts the
-    # region's singles, where shops sell them.
+    # The deals and the products door's numbers are the region's market's.
+    # The cards door counts the region's singles, where shops sell them.
     region = socket.assigns.region
-    polish? = Region.poland?(region)
     today = Date.utc_today()
 
     {:ok,
      socket
      |> VisitorLocation.assign_location()
      |> assign(
-       deals: if(polish?, do: Deals.current(), else: []),
-       sealed: if(polish?, do: Deals.market()),
+       deals: Deals.current(region.market),
+       sealed: Deals.market(region.market),
        singles: if(Region.singles?(region), do: Cards.SinglesBanner.market(region.market)),
        articles: articles(region),
        sets: news_sets(today)
@@ -503,10 +503,10 @@ defmodule TcgCheapWeb.HomeLive do
               href={Paths.products()}
               text={gettext("Boostery, ETB, boxy, puszki i kolekcje: najtańszy sklep i ocena ceny.")}
             >
-              <:fact :if={@sealed}>
+              <:fact :if={@sealed.in_stock > 0}>
                 {gettext("%{count} w dobrej cenie dziś", count: Format.number(@sealed.good))}
               </:fact>
-              <:fact :if={@sealed}>
+              <:fact :if={@sealed.in_stock > 0}>
                 {ngettext(
                   "%{number} produkt na stanie",
                   "%{number} produkty na stanie",
@@ -607,7 +607,7 @@ defmodule TcgCheapWeb.HomeLive do
       <p class="home-deal-meta">{product_meta(@deal.product)}</p>
       <p class="home-deal-price">
         <strong>{Format.price(@deal.price)}</strong>
-        <span :if={@deal.percent && !@deal.delivered?} class="home-deal-percent">{"−#{@deal.percent}%"}</span>
+        <span :if={@deal.percent} class="home-deal-percent">{"−#{@deal.percent}%"}</span>
       </p>
       <p :if={!@deal.delivered?} class="home-deal-typical">
         {gettext("zwykle %{price} w sklepach", price: Format.price(@deal.typical))}
@@ -799,7 +799,8 @@ defmodule TcgCheapWeb.HomeLive do
   defp retail({:retail, deal}), do: deal
   defp retail({:shop, _shop}), do: nil
 
-  defp shop_name({:shop, shop}), do: Shops.name(shop)
+  # A shop abroad's price includes its delivery, and the name says so.
+  defp shop_name({:shop, shop}), do: OfferComponents.priced_shop_name(%{shop: shop})
 
   attr :id, :string, required: true
   attr :title, :string, required: true
