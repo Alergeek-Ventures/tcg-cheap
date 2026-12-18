@@ -76,3 +76,20 @@ After changing Ash resources, generate migrations and snapshots with
 
 - [PRODUCT.md](PRODUCT.md) — product brief; [DESIGN.md](DESIGN.md) — visual design.
 - [AGENTS.md](AGENTS.md) — instructions for coding agents.
+
+## License
+
+Copyright (C) 2026 Alergeek Ventures
+
+TCG Cheap is free software: you can redistribute it and/or modify it under the
+terms of the GNU Lesser General Public License as published by the Free
+Software Foundation, either version 3 of the License, or (at your option) any
+later version. See [COPYING.LESSER](COPYING.LESSER) and, for the GNU General
+Public License it builds on, [COPYING](COPYING).
+
+TCG Cheap is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
+
+Third-party files keep their own licenses; see
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
