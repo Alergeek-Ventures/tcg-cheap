@@ -8,15 +8,11 @@ defmodule TcgCheap.Sealed do
   longer lists stop counting as soon as the shop is fetched again.
   """
 
-  use Ash.Domain, otp_app: :tcg_cheap, extensions: [AshAi]
+  use Ash.Domain, otp_app: :tcg_cheap, extensions: [AshAi, AshJsonApi.Domain]
 
   alias TcgCheap.Sealed.{AgentTools, Offer, Product, RetailDeal, SuggestedPrice}
 
   @current_for_seconds 3 * 86_400
-
-  @doc "How long after its fetch a shop's offers stay current (`current_offers/3`)."
-  @spec current_for_seconds() :: pos_integer()
-  def current_for_seconds, do: @current_for_seconds
 
   tools do
     tool(:shop_status, AgentTools, :shop_status, annotations: [read_only_hint: true])
@@ -151,6 +147,68 @@ defmodule TcgCheap.Sealed do
     tool :remove_retail_deal, RetailDeal, :destroy do
       description "Removes a recorded retail chain deal (wrong, or withdrawn by the chain)."
       annotations(read_only_hint: false, destructive_hint: true, idempotent_hint: true)
+    end
+  end
+
+  @doc "How long after its fetch a shop's offers stay current (`current_offers/3`)."
+  @spec current_for_seconds() :: pos_integer()
+  def current_for_seconds, do: @current_for_seconds
+
+  json_api do
+    routes do
+      route(AgentTools, :get, "/shops", :shop_status)
+      route(AgentTools, :post, "/shops/:shop/fetches", :enqueue_shop_fetch)
+      route(AgentTools, :get, "/offers/unmatched", :unmatched_offers)
+      route(AgentTools, :get, "/offers/matched", :matched_offers)
+      route(AgentTools, :get, "/offers/held", :held_offers)
+      route(AgentTools, :get, "/offers/decisions", :manual_decisions)
+      route(AgentTools, :get, "/offers/explanation", :explain_match)
+      route(AgentTools, :put, "/offers/:offer_id/product", :assign_offer)
+      route(AgentTools, :put, "/offers/:offer_id/exclusion", :exclude_offer)
+      route(AgentTools, :delete, "/offers/:offer_id/decision", :clear_manual_decision)
+      route(AgentTools, :get, "/products/detail", :product)
+      route(AgentTools, :get, "/products/price_history", :price_history)
+      route(AgentTools, :post, "/products/price_point_removals", :remove_price_points)
+      route(AgentTools, :put, "/products/:product_id/eans", :set_product_eans)
+      route(AgentTools, :put, "/products/:product_id/contents", :set_product_contents)
+      route(AgentTools, :put, "/products/:product_id/photo", :set_product_photo)
+      route(AgentTools, :put, "/expansions/:expansion_id/logo", :set_expansion_logo)
+      route(AgentTools, :post, "/catalogue/imports", :enqueue_catalogue_import)
+      route(AgentTools, :post, "/cards/syncs", :enqueue_card_sync)
+      route(AgentTools, :post, "/exchange_rates/fetches", :enqueue_exchange_rate_fetch)
+      route(AgentTools, :get, "/suggested_prices", :suggested_prices)
+
+      route(
+        AgentTools,
+        :put,
+        "/suggested_prices/:suggested_price_id/decision",
+        :decide_suggested_price
+      )
+
+      route(AgentTools, :post, "/suggested_prices/fetches", :enqueue_suggested_price_fetch)
+
+      base_route "/products", Product do
+        index :search,
+          default_fields: [
+            :id,
+            :slug,
+            :name,
+            :kind,
+            :set_name,
+            :cardmarket_id,
+            :cardmarket_expansion_id,
+            :eans,
+            :available,
+            :lowest_price,
+            :lowest_preorder_price
+          ]
+      end
+
+      base_route "/retail_deals", RetailDeal do
+        index :read
+        post(:record)
+        delete(:destroy)
+      end
     end
   end
 

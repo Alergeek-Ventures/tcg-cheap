@@ -6,9 +6,13 @@ defmodule TcgCheap.Cards.AgentTools do
   unofficial card lists. They store nothing themselves.
   """
 
-  use Ash.Resource, otp_app: :tcg_cheap, domain: TcgCheap.Cards
+  use Ash.Resource, otp_app: :tcg_cheap, domain: TcgCheap.Cards, extensions: [AshJsonApi.Resource]
 
   alias TcgCheap.Cards.AgentTools.{RecordUnofficialCards, Review, SetPullRates}
+
+  json_api do
+    type "card_agent_tool"
+  end
 
   actions do
     action :list_unmatched_card_offers, :map do

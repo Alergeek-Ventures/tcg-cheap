@@ -26,7 +26,8 @@ defmodule TcgCheap.Sealed.RetailDeal do
   use Ash.Resource,
     otp_app: :tcg_cheap,
     domain: TcgCheap.Sealed,
-    data_layer: AshPostgres.DataLayer
+    data_layer: AshPostgres.DataLayer,
+    extensions: [AshJsonApi.Resource]
 
   alias TcgCheap.Sealed.Validations.HttpsUrls
 
@@ -65,6 +66,10 @@ defmodule TcgCheap.Sealed.RetailDeal do
       index [:product_id]
       index [:starts_on]
     end
+  end
+
+  json_api do
+    type "retail_deal"
   end
 
   actions do

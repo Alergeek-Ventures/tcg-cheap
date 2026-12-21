@@ -10,7 +10,7 @@ defmodule TcgCheap.Cards do
   current singles too.
   """
 
-  use Ash.Domain, otp_app: :tcg_cheap, extensions: [AshAi]
+  use Ash.Domain, otp_app: :tcg_cheap, extensions: [AshAi, AshJsonApi.Domain]
 
   alias TcgCheap.Cards.AgentTools
 
@@ -62,6 +62,23 @@ defmodule TcgCheap.Cards do
     tool(:get_report_photo, AgentTools, :get_report_photo,
       annotations: [read_only_hint: true, destructive_hint: false, idempotent_hint: true]
     )
+  end
+
+  json_api do
+    routes do
+      route(AgentTools, :get, "/card_offers/unmatched", :list_unmatched_card_offers)
+      route(AgentTools, :get, "/card_offers/matched", :list_matched_card_offers)
+      route(AgentTools, :get, "/card_offers/decisions", :list_card_decisions)
+      route(AgentTools, :get, "/card_offers/explanation", :explain_card_match)
+      route(AgentTools, :put, "/card_offers/:offer_id/card", :assign_card_offer)
+      route(AgentTools, :put, "/card_offers/:offer_id/exclusion", :exclude_card_offer)
+      route(AgentTools, :delete, "/card_offers/:offer_id/decision", :clear_card_decision)
+      route(AgentTools, :get, "/cards", :search_cards)
+      route(AgentTools, :put, "/card_sets/:set/pull_rates", :set_pull_rates)
+      route(AgentTools, :put, "/card_sets/:set/unofficial_cards", :record_unofficial_set_cards)
+      route(AgentTools, :post, "/scanner/embeddings", :enqueue_scanner_embeddings)
+      route(AgentTools, :get, "/report_photos/:id", :get_report_photo)
+    end
   end
 
   resources do
