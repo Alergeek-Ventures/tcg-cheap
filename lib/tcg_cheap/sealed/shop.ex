@@ -57,7 +57,7 @@ defmodule TcgCheap.Sealed.Shop do
       collection handles; Shoper listings and PrestaShop: the paths of the
       singles listings, each read to its last page (at most 40 pages each,
       `TcgCheap.Sealed.ShopFeed.HtmlListing.read_singles/2`); nopCommerce:
-      `"<category id>:<option id>"`, a singles category and the shop's
+      `"<category page path>:<option id>"`, a singles category page and the shop's
       specification option meaning "In Stock"; Shoptet: category listing
       paths; Chasedex and Pokemonki: not read (the shop's own index
       decides), any list enables singles;
