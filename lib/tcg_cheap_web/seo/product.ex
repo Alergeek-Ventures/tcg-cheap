@@ -192,6 +192,16 @@ defmodule TcgCheapWeb.SEO.Product do
         )
   end
 
+  defp comparison(%{status: status, typical: typical, typical_source: :cardmarket} = verdict)
+       when status in [:good, :normal, :expensive] do
+    label = VerdictComponents.verdict_label(verdict)
+
+    gettext("%{verdict} – ocena względem Cardmarket z wysyłką: %{typical}.",
+      verdict: label,
+      typical: Format.limit_price(typical)
+    )
+  end
+
   defp comparison(_verdict), do: nil
 
   # The answer the product's card shows, for its alt text.

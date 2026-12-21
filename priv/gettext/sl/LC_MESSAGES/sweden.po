@@ -97,11 +97,6 @@ msgstr "Cene so iz javnih seznamov izdelkov in produktnih feedov trgovin, ki jih
 msgid "Dobra cena to najwyżej 95% typowej, normalna najwyżej 110%, powyżej jest drogo. Dobra cena musi też być najwyżej 95% zwykłej ceny produktu z ostatnich %{window} dni i trendu Cardmarket w koronach (po kursach NBP) z przesyłką z Niemiec, gdy są znane."
 msgstr "Dobra cena je največ 95 % tipične, običajna največ 110 %, nad tem je draga. Dobra cena mora biti tudi največ 95 % običajne cene izdelka v zadnjih %{window} dneh in trenda Cardmarket v kronah (preračunanega po tečajih Narodne banke Poljske, NBP) z dostavo iz Nemčije, kadar so podatki znani."
 
-#: lib/tcg_cheap/countries/sweden.ex:218
-#, elixir-autogen, elixir-format
-msgid "Przy mniejszej liczbie sklepów nie ma oceny, a jako kontekst podajemy trend Cardmarket w koronach."
-msgstr "Pri manj trgovinah ocene ni, kot kontekst pa navedemo trend Cardmarket v kronah."
-
 #: lib/tcg_cheap/countries/sweden.ex:72
 #, elixir-autogen, elixir-format
 msgid "Ta lokalizacja jest poza Szwecją. Wpisz miejscowość."
@@ -221,3 +216,8 @@ msgstr "Na Švedskem"
 #, elixir-autogen, elixir-format
 msgid "Liczby to produkty z ostatniego sprawdzenia sklepu; nie wszystkie muszą być dostępne z dostawą do Szwecji."
 msgstr "Številke so izdelki iz zadnjega preverjanja trgovine; vsi morda niso na voljo za dostavo na Švedsko."
+
+#: lib/tcg_cheap/countries/sweden.ex:218
+#, elixir-autogen, elixir-format
+msgid "Przy mniej niż trzech sklepach oceniamy cenę względem trendu Cardmarket z wysyłką w koronach; gdy Cardmarket nie podaje ceny, oceny nie wystawiamy."
+msgstr "Pri manj kot treh trgovinah ceno ocenjujemo glede na trend Cardmarketa z dostavo v kronah; ko Cardmarket ne navaja cene, ocene ne izdamo."

@@ -96,11 +96,6 @@ msgstr "Priserna kommer från butikernas publika produktflöden, som hämtas en 
 msgid "Dobra cena to najwyżej 95% typowej, normalna najwyżej 110%, powyżej jest drogo. Dobra cena musi też być najwyżej 95% zwykłej ceny produktu z ostatnich %{window} dni i trendu Cardmarket w euro z przesyłką z Niemiec, gdy są znane."
 msgstr "Bra pris är högst 95% av det typiska priset, normalt pris högst 110%, över det är det dyrt. Ett bra pris måste också vara högst 95% av produktens vanliga pris de senaste %{window} dagarna och av Cardmarket-trenden i euro med frakt från Tyskland, när de är kända."
 
-#: lib/tcg_cheap/countries/slovenia.ex:206
-#, elixir-autogen, elixir-format
-msgid "Przy mniejszej liczbie sklepów nie ma oceny, a jako kontekst podajemy trend Cardmarket w euro."
-msgstr "Med färre butiker ger vi ingen bedömning och visar i stället Cardmarket-trenden i euro."
-
 #: lib/tcg_cheap/countries/slovenia.ex:70
 #, elixir-autogen, elixir-format
 msgid "Ta lokalizacja jest poza Słowenią. Wpisz miejscowość."
@@ -225,3 +220,8 @@ msgstr "I Slovenien"
 #, elixir-autogen, elixir-format
 msgid "Liczby to produkty z ostatniego sprawdzenia sklepu; nie wszystkie muszą być dostępne z dostawą do Słowenii."
 msgstr "Siffrorna är produkterna från butikens senaste kontroll; alla behöver inte vara tillgängliga för leverans till Slovenien."
+
+#: lib/tcg_cheap/countries/slovenia.ex:206
+#, elixir-autogen, elixir-format
+msgid "Przy mniej niż trzech sklepach oceniamy cenę względem trendu Cardmarket z wysyłką w euro; gdy Cardmarket nie podaje ceny, oceny nie wystawiamy."
+msgstr "Med färre än tre butiker bedömer vi priset mot Cardmarket-trenden med leverans i euro; när Cardmarket inte anger något pris ger vi inget omdöme."

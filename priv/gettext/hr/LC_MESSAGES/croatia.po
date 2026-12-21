@@ -96,11 +96,6 @@ msgstr "Cijene preuzimamo jednom dnevno iz javnih feedova s proizvodima trgovina
 msgid "Dobra cena to najwyżej 95% typowej, normalna najwyżej 110%, powyżej jest drogo. Dobra cena musi też być najwyżej 95% zwykłej ceny produktu z ostatnich %{window} dni i trendu Cardmarket w euro z przesyłką z Niemiec, gdy są znane."
 msgstr "Dobra cijena je barem 5 % niža od tipične, od one koja je u zadnjih %{window} dana obično najjeftinija te od Cardmarket trenda u eurima s dostavom iz Njemačke, ako su ti podaci poznati. Uobičajena cijena je najviše 10 % viša od tipične. Sve više od toga je skupo."
 
-#: lib/tcg_cheap/countries/croatia.ex:207
-#, elixir-autogen, elixir-format
-msgid "Przy mniejszej liczbie sklepów nie ma oceny, a jako kontekst podajemy trend Cardmarket w euro."
-msgstr "Kad je trgovina premalo, ne ocjenjujemo cijenu, a kao kontekst navodimo Cardmarket trend u eurima."
-
 #: lib/tcg_cheap/countries/croatia.ex:71
 #, elixir-autogen, elixir-format
 msgid "Ta lokalizacja jest poza Chorwacją. Wpisz miejscowość."
@@ -225,3 +220,8 @@ msgstr "U Hrvatskoj"
 #, elixir-autogen, elixir-format
 msgid "Liczby to produkty z ostatniego sprawdzenia sklepu; nie wszystkie muszą być dostępne z dostawą do Chorwacji."
 msgstr "Brojke su proizvodi iz posljednje provjere trgovine; ne moraju svi biti dostupni za dostavu u Hrvatsku."
+
+#: lib/tcg_cheap/countries/croatia.ex:207
+#, elixir-autogen, elixir-format
+msgid "Przy mniej niż trzech sklepach oceniamy cenę względem trendu Cardmarket z wysyłką w euro; gdy Cardmarket nie podaje ceny, oceny nie wystawiamy."
+msgstr "S manje od tri trgovine cijenu ocjenjujemo prema trendu Cardmarketa s dostavom u eurima; kada Cardmarket ne navodi cijenu, ne dajemo ocjenu."

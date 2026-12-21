@@ -118,8 +118,9 @@ defmodule TcgCheapWeb.Articles.Netherlands.BoosterPrices do
   defp verdict_blocks(_rows, _verdict), do: []
 
   defp verdict_sentence(verdict) do
-    VerdictComponents.verdict_label(verdict) <>
-      ". " <> typical_sentence(verdict) <> "." <> delivery_note(verdict)
+    sentence = VerdictComponents.verdict_label(verdict) <> ". " <> typical_sentence(verdict)
+    sentence = if String.ends_with?(sentence, "."), do: sentence, else: sentence <> "."
+    sentence <> delivery_note(verdict)
   end
 
   # The median on the basis its shops' prices have, exactly as the product page
@@ -128,23 +129,31 @@ defmodule TcgCheapWeb.Articles.Netherlands.BoosterPrices do
     count = length(verdict.shop_prices)
     typical = Format.limit_price(verdict.typical)
 
-    if verdict.typical_with_delivery,
-      do:
+    cond do
+      verdict.typical_source == :cardmarket ->
+        VerdictComponents.cardmarket_basis_note(verdict)
+
+      verdict.typical_with_delivery ->
         gettext("Typowa cena w sklepach: %{typical} (mediana z %{count} sklepów, z dostawą)",
           typical: typical,
           count: count
-        ),
-      else:
+        )
+
+      true ->
         gettext(
           "Typowa cena w sklepach: %{typical} (mediana cen produktu bez dostawy z %{count} sklepów)",
           typical: typical,
           count: count
         )
+    end
   end
 
   # A delivered price below the good limit is still not rated good when the
   # delivery costs more than the product; the product page says so in the same
   # sentence.
+  defp delivery_note(%{cardmarket_delivery_over_item: true}),
+    do: " " <> VerdictComponents.cardmarket_delivery_over_item_note()
+
   defp delivery_note(%{delivery_over_item: true}),
     do: " " <> VerdictComponents.delivery_over_item_note()
 

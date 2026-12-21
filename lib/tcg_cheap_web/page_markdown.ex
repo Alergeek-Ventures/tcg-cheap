@@ -1019,19 +1019,34 @@ defmodule TcgCheapWeb.PageMarkdown do
     [
       gettext("Ocena: %{verdict}", verdict: VerdictComponents.verdict_label(verdict)),
       verdict.cheapest && cheapest_offer(verdict.cheapest, page.preorder?),
-      verdict.typical_source == :shops && typical_fact(verdict),
+      verdict.typical_source == :shops && typical_fact(verdict)
+    ] ++
+      cardmarket_facts(verdict) ++
+      [
+        verdict.good_max && !verdict.delivery_over_item &&
+          !verdict.cardmarket_delivery_over_item &&
+          gettext("Dobra cena do %{good}, normalna do %{normal}",
+            good: Format.limit_price(verdict.good_max),
+            normal: Format.limit_price(verdict.normal_max)
+          ),
+        past.typical &&
+          gettext("Zwykła cena z ostatnich %{days} dni: %{price}",
+            days: PriceGuide.window_days(),
+            price: Format.limit_price(past.typical)
+          ),
+        page.cardmarket_price && cardmarket_trend_fact(page)
+      ]
+  end
+
+  # The basis of a verdict rated against Cardmarket alone, and why its price
+  # is not rated good when a delivery costs more than the product.
+  defp cardmarket_facts(verdict) do
+    [
+      verdict.typical_source == :cardmarket && verdict.status in [:good, :normal, :expensive] &&
+        VerdictComponents.cardmarket_basis_note(verdict),
       verdict.delivery_over_item && VerdictComponents.delivery_over_item_note(),
-      verdict.good_max && !verdict.delivery_over_item &&
-        gettext("Dobra cena do %{good}, normalna do %{normal}",
-          good: Format.limit_price(verdict.good_max),
-          normal: Format.limit_price(verdict.normal_max)
-        ),
-      past.typical &&
-        gettext("Zwykła cena z ostatnich %{days} dni: %{price}",
-          days: PriceGuide.window_days(),
-          price: Format.limit_price(past.typical)
-        ),
-      page.cardmarket_price && cardmarket_trend_fact(page)
+      verdict.cardmarket_delivery_over_item &&
+        VerdictComponents.cardmarket_delivery_over_item_note()
     ]
   end
 
@@ -1202,7 +1217,13 @@ defmodule TcgCheapWeb.PageMarkdown do
           link(product.name, Paths.url(Paths.product(product.slug))),
           Kinds.label(product.kind),
           cheapest(summary),
-          VerdictComponents.verdict_label(verdict)
+          VerdictComponents.verdict_label(verdict) <>
+            if(
+              verdict.typical_source == :cardmarket &&
+                verdict.status in [:good, :normal, :expensive],
+              do: gettext(" (względem Cardmarket z wysyłką)"),
+              else: ""
+            )
         ]
       end)
     )

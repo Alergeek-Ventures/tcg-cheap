@@ -106,11 +106,20 @@ as missing.
   plus a tracked parcel from Germany, when they are known (the page says which
   one lowered the limit). The limits are rounded down to whole units of the
   region's currency, or 0.10 euro in a euro region and 0.10 pound in the
-  United Kingdom, so a price seen in a physical shop can be judged too. With fewer shops there is no verdict: the
-  list row and the product page say "Za mało sklepów", which opens a short note
-  on why and how many shops have the product now (owner decision,
-  2026-11-16), and the product page gives the Cardmarket trend in the region's
-  currency as context.
+  United Kingdom, so a price seen in a physical shop can be judged too. With fewer than 3 shops the price
+  is instead rated against the Cardmarket trend in the region's currency plus
+  a tracked parcel from Germany, with the same 95%/110% limits and the 30-day
+  bound on a good price, and never rated good when that parcel costs more
+  than the bare Cardmarket price; the product page and the list badge say the
+  verdict is against Cardmarket with delivery and how few shops have the
+  product (owner decision, 2026-12-21). With no Cardmarket price known there
+  is no verdict: the list row and the product page say "Za mało sklepów",
+  which opens a short note on why and how many shops have the product now
+  (owner decision, 2026-11-16), and the product page gives the Cardmarket
+  trend in the region's currency as context. Pre-orders are the exception:
+  before the premiere the Cardmarket trend is rare and unreliable, so a
+  pre-order still needs at least 3 shops for a verdict (owner decision,
+  2026-12-21).
 - History bounds a good price only: the same price against the median
   daily lowest price of the last 30 days (≥ 7 days with stock), shown as one
   line ("Taniej / Tyle co / Drożej niż w ostatnich 30 dniach") and a chart

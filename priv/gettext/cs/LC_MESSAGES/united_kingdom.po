@@ -104,11 +104,6 @@ msgstr "Porovnej ceny Pokémon TCG v obchodech s dopravou do Spojeného královs
 msgid "Przejdź do wersji brytyjskiej"
 msgstr "Přejít na britskou verzi"
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:251
-#, elixir-autogen, elixir-format
-msgid "Przy mniejszej liczbie sklepów nie ma oceny, a jako kontekst podajemy trend Cardmarket w funtach."
-msgstr "Při menším počtu obchodů hodnocení nevydáváme a jako kontext uvádíme trend Cardmarket v librách."
-
 #: lib/tcg_cheap/countries/united_kingdom.ex:73
 #, elixir-autogen, elixir-format
 msgid "Ta lokalizacja jest poza Wielką Brytanią. Wpisz miejscowość."
@@ -229,3 +224,8 @@ msgstr "Nejlevnější nabídku porovnáváme s cenou na Cardmarketu včetně do
 #, elixir-autogen, elixir-format
 msgid "Ceny ze sklepów z zagranicy są z wysyłką do Wielkiej Brytanii."
 msgstr "U zahraničních obchodů je v ceně doprava do Spojeného království."
+
+#: lib/tcg_cheap/countries/united_kingdom.ex:251
+#, elixir-autogen, elixir-format
+msgid "Przy mniej niż trzech sklepach oceniamy cenę względem trendu Cardmarket z wysyłką w funtach; gdy Cardmarket nie podaje ceny, oceny nie wystawiamy."
+msgstr "Při méně než třech obchodech hodnotíme cenu podle trendu Cardmarket s dopravou v librách; když Cardmarket cenu neuvádí, verdikt nevystavujeme."

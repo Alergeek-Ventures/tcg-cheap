@@ -82,11 +82,6 @@ msgstr "Primerjaj cene Pokémon TCG v nizozemskih trgovinah in v trgovinah z dos
 msgid "Przejdź do wersji holenderskiej"
 msgstr "Pojdi na nizozemsko različico"
 
-#: lib/tcg_cheap/countries/netherlands.ex:214
-#, elixir-autogen, elixir-format
-msgid "Przy mniejszej liczbie sklepów nie ma oceny, a jako kontekst podajemy trend Cardmarket w euro."
-msgstr "Pri manj trgovinah ocene ni, kot kontekst pa navedemo trend Cardmarket v evrih."
-
 #: lib/tcg_cheap/countries/netherlands.ex:56
 #, elixir-autogen, elixir-format
 msgid "Wygląda na to, że jesteś w Holandii."
@@ -226,3 +221,8 @@ msgstr "Na Nizozemskem"
 #, elixir-autogen, elixir-format
 msgid "Liczby to produkty z ostatniego sprawdzenia sklepu; nie wszystkie muszą być dostępne z dostawą do Holandii."
 msgstr "Številke so izdelki iz zadnjega preverjanja trgovine; vsi morda niso na voljo za dostavo na Nizozemsko."
+
+#: lib/tcg_cheap/countries/netherlands.ex:214
+#, elixir-autogen, elixir-format
+msgid "Przy mniej niż trzech sklepach oceniamy cenę względem trendu Cardmarket z wysyłką w euro; gdy Cardmarket nie podaje ceny, oceny nie wystawiamy."
+msgstr "Pri manj kot treh trgovinah ceno ocenjujemo glede na trend Cardmarketa z dostavo v evrih; ko Cardmarket ne navaja cene, ocene ne izdamo."

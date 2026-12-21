@@ -206,7 +206,7 @@ defmodule TcgCheap.Countries.Czechia do
       few_shops:
         dgettext(
           "czechia",
-          "Przy mniejszej liczbie sklepów nie ma oceny, a jako kontekst podajemy trend Cardmarket w koronach czeskich."
+          "Przy mniej niż trzech sklepach oceniamy cenę względem trendu Cardmarket z wysyłką w koronach czeskich; gdy Cardmarket nie podaje ceny, oceny nie wystawiamy."
         )
     }
 
