@@ -80,40 +80,6 @@ defmodule TcgCheap.Sealed.Expansions do
     |> Enum.take(count)
   end
 
-  @doc """
-  The English sets, latest release first whether or not in stock (the
-  TCGdex set's `released_on`; sets without one last), with their logo, as
-  the home page announces them. Shared for a few minutes.
-  """
-  @spec latest(pos_integer()) :: [
-          %{
-            id: integer(),
-            name: String.t(),
-            logo_url: String.t() | nil,
-            released_on: Date.t() | nil
-          }
-        ]
-  def latest(count) do
-    :latest_expansions
-    |> Cache.fetch(fn ->
-      expansions =
-        %{query: "", kind: nil, edition: :en, expansion: nil}
-        |> ProductFacets.read(Market.poland())
-        |> Map.fetch!(:expansions)
-
-      released = released_on()
-
-      expansions
-      |> Enum.map(fn expansion ->
-        expansion
-        |> Map.take([:id, :name, :logo_url])
-        |> Map.put(:released_on, released[expansion.id])
-      end)
-      |> Enum.sort_by(&(&1.released_on || ~D[0000-01-01]), {:desc, Date})
-    end)
-    |> Enum.take(count)
-  end
-
   defp read_names do
     catalogue =
       Cards.list_sets!(query: [filter: [language: "en"]])

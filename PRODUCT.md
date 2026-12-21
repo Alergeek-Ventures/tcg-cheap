@@ -176,13 +176,22 @@ as missing.
   missing NBP rate says so instead. The section names the print, the rate and
   the lowest and highest price.
 - The home page (`/pl/`, owner decision, 2026-11-16) leads to the two lists
-  rather than being one: first one search across products and cards, their
-  first results right under it, narrowed to one kind only when the visitor
-  chooses it; then today's deals in the region's market in one row, shops' and,
+  rather than being one, with no heading shown (its `h1` stays in the
+  markup for assistive technology only): in a region with singles shops it
+  opens with the most valuable cards the region's shops have in stock
+  right now that can also be pulled — from sets stating their own odds
+  whose booster a shop of the region sells, dearest Cardmarket trend first
+  as the shops-only card list orders them, narrowed to those sets — the set
+  banner's shape, each card at its cheapest shop price beside its
+  Cardmarket price and what pulling it costs, every card so priced; without
+  such a card in stock, with the search (owner decision, 2026-12-21). Then one search
+  across products and cards, their first results right under it, narrowed
+  to one kind only when the visitor chooses it; then today's deals in the
+  region's market in one row, shops' and,
   in Poland, retail chains' alike (a product furthest under its typical shop price; a chain's
   price only when it is a good price against the same typical price, which
   needs its exact product and enough shops); then the articles, each with a
-  cover drawn from what it tells; then the two lists and the newest sets. A
+  cover drawn from what it tells. A
   deal more than 40% under its reference is skipped as a likely wrong match.
 - The products list lives at `/pl/produkty` (`/hu/termekek`, …), the card
   list's equal; old home links with the list's filters redirect there. The
