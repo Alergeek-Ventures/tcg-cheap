@@ -31,7 +31,7 @@ defmodule TcgCheapWeb.SEO.Cards do
       social_image_alt: if(market, do: RegionText.cards_title(), else: SEO.home_image_alt()),
       alternates: SEO.alternates(:cards),
       robots:
-        if(Enum.any?(~w(q rozszerzenie cena sort), &Map.has_key?(params, &1)),
+        if(Enum.any?(~w(q rozszerzenie cena sort dostepne), &Map.has_key?(params, &1)),
           do: "noindex, follow",
           else: "index, follow"
         ),
@@ -50,8 +50,18 @@ defmodule TcgCheapWeb.SEO.Cards do
   such a count (see `TcgCheapWeb.PageMarkdown`); the others keep the page's
   own Cardmarket sentence.
   """
-  @spec filtered_description(non_neg_integer()) :: String.t()
-  def filtered_description(in_stock), do: SEO.fit_description(in_stock_answer(in_stock))
+  @spec filtered_description(non_neg_integer(), boolean()) :: String.t()
+  def filtered_description(count, shops_only \\ true)
+
+  def filtered_description(in_stock, true),
+    do: SEO.fit_description(in_stock_answer(in_stock))
+
+  def filtered_description(count, false),
+    do:
+      SEO.fit_description([
+        gettext("Karty na liście: %{cards}.", cards: Format.cards(count)),
+        gettext("Cena: trend Cardmarket, bez wysyłki.")
+      ])
 
   # A list without a market of its own still prices each card with the
   # Cardmarket trend, so its description says that too.

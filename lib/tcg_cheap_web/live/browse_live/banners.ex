@@ -119,10 +119,18 @@ defmodule TcgCheapWeb.BrowseLive.Banners do
             )}
           </h1>
           <p id="guide-promise">
-            {if(@filters.mode == :cards,
-              do: RegionText.cards_answer(),
-              else: RegionText.products_promise()
-            )}
+            {cond do
+              @filters.mode != :cards ->
+                RegionText.products_promise()
+
+              # The all-cards scope lists cards no shop has, so its promise
+              # stays neutral; the shops scope keeps the shops' own sentence.
+              Map.get(@filters, :shops_only) ->
+                RegionText.cards_answer()
+
+              true ->
+                gettext("Angielskie karty Pokémon TCG z ceną z Cardmarket.")
+            end}
           </p>
         </div>
       </div>

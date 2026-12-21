@@ -177,11 +177,10 @@ defmodule TcgCheapWeb.PageMarkdown do
   end
 
   @doc """
-  The card list, counted and split as its HTML page does: the counter of the
-  cards shops have in stock (0 when no card is), their table, and under their
-  own heading the cards no shop has. `search` holds the totals `:count` of the
-  cards in shops and `:out_count` of the cards no shop has, the first
-  `:out_cards`, and whether either group continues (`:more?`, `:out_more?`);
+  The card list, counted as its HTML page does: the counter of the cards in
+  the list's scope (`:shops_only` for the cards in shops, else every card),
+  their table in one list, in stock or not. `search` holds the total `:count`
+  and whether the list continues (`:more?`,
   `:set?` for a chosen expansion's list, whose page states the delivery itself,
   `:set_banner` for its banner, `:filtered?` when a search or a chosen
   expansion narrows the list, `:band` for the chosen price band and `:counts`
@@ -189,17 +188,19 @@ defmodule TcgCheapWeb.PageMarkdown do
   (`TcgCheap.Cards.Guide.band_counts/2`).
   """
   def cards(seo, cards, today, search \\ []) do
+    base = ListingComponents.card_groups(Keyword.get(search, :count, 0))
+
     groups =
-      ListingComponents.card_groups(
-        Keyword.get(search, :count, 0),
-        Keyword.get(search, :out_count, 0)
+      Map.put(
+        base,
+        :stock,
+        if(Keyword.get(search, :shops_only, false), do: base.stock, else: :all)
       )
 
-    out_cards = Keyword.get(search, :out_cards, [])
     banner = set_banner(Keyword.get(search, :set_banner))
     seo = filtered_description(seo, groups, Keyword.get(search, :filtered?, false))
 
-    page(seo, today, [banner | cards_groups(cards, out_cards, groups, search, banner != nil)])
+    page(seo, today, [banner | cards_groups(cards, groups, search, banner != nil)])
   end
 
   # A filtered list opens with its own count, as the page's results headline
@@ -208,7 +209,7 @@ defmodule TcgCheapWeb.PageMarkdown do
   defp filtered_description(seo, _groups, false), do: seo
 
   defp filtered_description(seo, groups, true),
-    do: %{seo | description: SEO.Cards.filtered_description(groups.count)}
+    do: %{seo | description: SEO.Cards.filtered_description(groups.count, groups.stock == :in)}
 
   # The chosen set's banner above its card list, as the page states it: the
   # set's best deal, its name over its figures, then the line on delivery.
@@ -238,22 +239,7 @@ defmodule TcgCheapWeb.PageMarkdown do
 
   defp fact_line(%{value: value, label: label}), do: "#{value} #{label}"
 
-  # A search whose every card lacks a shop leads with its counter under the
-  # list's own heading, as the page's results do, then the cards under theirs.
-  # The page states what its prices are there too, and no delivery: no shop
-  # has the card, so there is none to charge.
-  defp cards_groups(_cards, out_cards, %{stock: :out} = groups, search, set_banner?) do
-    [
-      section(gettext("Karty"), [
-        card_counter(groups),
-        cards_intro(set_banner?, false),
-        card_prices(search)
-      ]),
-      cards_out(out_cards, groups, search)
-    ]
-  end
-
-  defp cards_groups(cards, out_cards, groups, search, set_banner?) do
+  defp cards_groups(cards, groups, search, set_banner?) do
     delivery = delivery_note(cards, set_banner?)
 
     [
@@ -262,10 +248,9 @@ defmodule TcgCheapWeb.PageMarkdown do
         cards_intro(set_banner?, not is_nil(delivery)),
         card_prices(search),
         delivery,
-        cards_table(cards),
+        cards_table(cards, Keyword.get(search, :shops_only, false)),
         cut_note(Keyword.get(search, :more?, false), length(cards), groups.count)
-      ]),
-      out_cards != [] && cards_out(out_cards, groups, search)
+      ])
     ]
   end
 
@@ -325,17 +310,6 @@ defmodule TcgCheapWeb.PageMarkdown do
 
   defp card_counter(groups),
     do: ListingComponents.card_count_label(groups.total, groups.stock, groups.main_count)
-
-  # The cards no shop has: their total as the heading, the first page of them
-  # and where that page is cut.
-  defp cards_out(cards, groups, search) do
-    count = if(groups.stock == :out, do: groups.main_count, else: groups.out_count)
-
-    section(gettext("Bez towaru: %{cards}", cards: Format.cards(count)), [
-      cardmarket_cards_table(cards),
-      cut_note(Keyword.get(search, :out_more?, false), length(cards), count)
-    ])
-  end
 
   # Where a list cuts a group at its first page, how many of it it shows.
   defp cut_note(true, loaded, count),
@@ -1189,11 +1163,12 @@ defmodule TcgCheapWeb.PageMarkdown do
   defp stock(%{preorder: true}), do: gettext("przedsprzedaż")
   defp stock(_offer), do: gettext("brak na stanie")
 
-  defp cards_table([]), do: gettext("Brak kart na stanie.")
+  defp cards_table([], true), do: gettext("Brak kart na stanie.")
+  defp cards_table([], false), do: gettext("Brak kart.")
 
   # The page's card row prices a card by its Cardmarket trend alone (see
   # `ListingComponents.card_row/1`): every region's list reads the same here.
-  defp cards_table(cards), do: cardmarket_cards_table(cards)
+  defp cards_table(cards, _shops_only), do: cardmarket_cards_table(cards)
 
   # Cardmarket's trend alone: the column names it, as the page's caption on a
   # price no shop has names it.

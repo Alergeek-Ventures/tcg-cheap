@@ -124,11 +124,11 @@ defmodule TcgCheapWeb.MarkdownController do
     band = band_param(params, region.market)
     name = expansion && Map.get(Expansions.names([expansion]), expansion)
 
-    {cards, more?, count} = cards_on_list(query, expansion, band, region)
-    {out_cards, out_more?, out_count} = cards_off_list(query, expansion, band, region)
+    shops_only = params["dostepne"] == "1" and Region.singles?(region)
+    {cards, more?, count} = cards_on_list(query, expansion, band, shops_only, region)
 
     rate = Market.cardmarket_rate(region.market, Date.utc_today())
-    counts = card_counts(query, expansion, band, count, rate, region.market)
+    counts = card_counts(query, expansion, band, count, rate, region.market, shops_only)
 
     market = if Region.singles?(region), do: Cards.SinglesBanner.market(region.market)
     seo = SEO.Cards.metadata(%{}, market)
@@ -139,12 +139,12 @@ defmodule TcgCheapWeb.MarkdownController do
       PageMarkdown.cards(seo, cards, Date.utc_today(),
         count: count,
         more?: more?,
-        out_cards: out_cards,
-        out_count: out_count,
-        out_more?: out_more?,
         set?: is_binary(name),
         set_banner: set_banner(name, expansion, region),
-        filtered?: Region.singles?(region) and (query != "" or expansion != nil or band != nil),
+        filtered?:
+          Region.singles?(region) and
+            (query != "" or expansion != nil or band != nil or shops_only),
+        shops_only: shops_only,
         band: band,
         counts: counts,
         rate_missing?: band != nil and is_nil(rate)
@@ -156,18 +156,23 @@ defmodule TcgCheapWeb.MarkdownController do
   # first page; the chosen band's own count for the missing-price filter; the
   # filtered list's otherwise. A numeric band's page prints none, so none are
   # read, and without an exchange rate no card has a band to count.
-  defp card_counts(_query, _expansion, {_from, _to}, _count, _rate, _market), do: nil
+  defp card_counts(_query, _expansion, {_from, _to}, _count, _rate, _market, _shops_only),
+    do: nil
 
-  defp card_counts(_query, _expansion, _band, _count, nil, _market), do: nil
+  defp card_counts(_query, _expansion, _band, _count, nil, _market, _shops_only), do: nil
 
-  defp card_counts(_query, _expansion, :missing, count, _rate, _market),
+  defp card_counts(_query, _expansion, :missing, count, _rate, _market, _shops_only),
     do: %{bands: [], missing: count, total: count}
 
-  defp card_counts("", nil, _band, _count, _rate, market),
-    do: Cards.Guide.discovery(market).bands
+  defp card_counts("", nil, _band, _count, _rate, market, shops_only),
+    do: Cards.Guide.discovery(market, shops_only).bands
 
-  defp card_counts(query, expansion, _band, _count, _rate, market),
-    do: Cards.Guide.band_counts(%{query: query, expansion: expansion}, market)
+  defp card_counts(query, expansion, _band, _count, _rate, market, shops_only),
+    do:
+      Cards.Guide.band_counts(
+        %{query: query, expansion: expansion, shops_only: shops_only},
+        market
+      )
 
   # The chosen set's banner above its card list: its figures, the line on
   # delivery and its best deal, from the same set page the HTML list reads.
@@ -183,26 +188,20 @@ defmodule TcgCheapWeb.MarkdownController do
     end
   end
 
-  defp cards_on_list("", nil, nil, region) do
-    %{available: available} = Cards.Guide.discovery(region.market)
+  defp cards_on_list("", nil, nil, shops_only, region) do
+    %{available: available} = Cards.Guide.discovery(region.market, shops_only)
     available
   end
 
-  defp cards_on_list(query, expansion, band, region),
+  defp cards_on_list(query, expansion, band, shops_only, region),
     do:
       Cards.Guide.browse(
-        %{query: query, expansion: expansion, band: band, stock: :in},
-        0,
-        region.market
-      )
-
-  # The list without a search is the in-stock one; no extra query for it.
-  defp cards_off_list("", _expansion, _band, _region), do: {[], false, 0}
-
-  defp cards_off_list(query, expansion, band, region),
-    do:
-      Cards.Guide.browse(
-        %{query: query, expansion: expansion, band: band, stock: :out},
+        %{
+          query: query,
+          expansion: expansion,
+          band: band,
+          shops_only: shops_only
+        },
         0,
         region.market
       )

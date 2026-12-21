@@ -117,6 +117,11 @@ defmodule TcgCheap.Cards.Guide do
   and paged in SQL, each with its cheapest offer and verdict in the market's
   currency. A market where no shop sells singles (`Shops.singles?/1`) lists
   every card of the catalogue instead, with its Cardmarket trend alone.
+
+  Scope: `stock: :in` (or `shops_only: true`) lists only cards a shop of the
+  market has in stock; `shops_only: false` lists every matching card of the
+  catalogue (with its Cardmarket trend where it has one), in stock or not;
+  with neither key the text search's two groups (`:in` then `:out`) remain.
   """
   # Empty discovery only includes in-stock cards, so its other section is
   # necessarily empty. Do not run the catalogue query again to prove that.
@@ -323,9 +328,16 @@ defmodule TcgCheap.Cards.Guide do
     {set.id != set_id, rank, suspect?, ratio && Decimal.to_float(ratio)}
   end
 
-  @doc "How many cards of the market's shops a search finds, in stock or not, in an optional expansion."
-  def count(query, expansion, %Market{} = market),
-    do: Repo.aggregate(browse_query(%{query: query, expansion: expansion}, market), :count)
+  @doc """
+  How many cards of the market's shops a search finds, in stock or not, in an
+  optional expansion. With `shops_only` set, only that scope is counted:
+  the cards in stock when true, every matching card when false.
+  """
+  def count(query, expansion, %Market{} = market, shops_only \\ nil) do
+    filters = %{query: query, expansion: expansion}
+    filters = if is_nil(shops_only), do: filters, else: Map.put(filters, :shops_only, shops_only)
+    Repo.aggregate(browse_query(filters, market), :count)
+  end
 
   @doc """
   The ids of the cards a search finds in an expansion, in stock or not, by
@@ -399,6 +411,11 @@ defmodule TcgCheap.Cards.Guide do
   @shown_below @shown_amount <> " < ?"
   @shown_bucket "width_bucket(" <> @shown_amount <> ", ?::numeric[])"
 
+  # The list's scope as a boolean: only a `shops_only` the caller set, else
+  # the legacy `stock` group, in stock unless it says otherwise.
+  defp shops_scope?(filters),
+    do: Map.get(filters, :shops_only, Map.get(filters, :stock, :in) == :in)
+
   # A price band is in the market's currency while the trend is in euro, so
   # the band compares that shown amount. A card Cardmarket has no price for
   # (or no rate converts today) shows in no band: that is the remainder beside
@@ -471,10 +488,10 @@ defmodule TcgCheap.Cards.Guide do
   @doc """
   How many cards of the list (`browse/3`'s filters) each of the market's price
   bands holds, and how many no band holds: the cards without a Cardmarket
-  price. The bands and that remainder add up to the list's counter, counted in
-  the cards in stock (`:in`), which the counter states whatever the list
-  leads with. Without an exchange rate no amount is known, so no band states
-  a count.
+  price. The bands and that remainder add up to the list's counter, counted
+  in the list's scope (`shops_only`, else the cards in stock), which the
+  counter states whatever the list leads with. Without an exchange rate no
+  amount is known, so no band states a count.
   """
   @spec band_counts(map(), Market.t()) :: %{
           bands: [{Bands.band(), non_neg_integer() | nil}],
@@ -487,7 +504,11 @@ defmodule TcgCheap.Cards.Guide do
     case Market.cardmarket_rate(market, Date.utc_today()) do
       %{rate: rate} ->
         query =
-          filters |> Map.put(:band, nil) |> Map.put_new(:stock, :in) |> browse_query(market)
+          filters
+          |> Map.put(:band, nil)
+          |> Map.put(:shops_only, shops_scope?(filters))
+          |> Map.delete(:stock)
+          |> browse_query(market)
 
         # Each card's band as a column of its own first: a band expression in
         # the GROUP BY would carry a second copy of its parameters, which
@@ -549,8 +570,11 @@ defmodule TcgCheap.Cards.Guide do
   end
 
   # A search also finds the cards no shop stocks (they have pages with the
-  # Cardmarket price), after those in stock; the list without a search holds
-  # only the cards that can be bought now.
+  # Cardmarket price), after those in stock. Without a search, `shops_only`
+  # holds only the cards that can be bought now, while the card list's
+  # default scope (`shops_only: false`) holds every card of the catalogue,
+  # in stock or not; the legacy `stock` groups keep their meaning when no
+  # `shops_only` is set.
   defp offered_cards(filters, words, expansion, market) do
     query =
       from(c in Card,
@@ -562,12 +586,28 @@ defmodule TcgCheap.Cards.Guide do
         on: p.cardmarket_id == c.cardmarket_id,
         where: s.language == "en" and not is_nil(s.cardmarket_expansion_id)
       )
-      |> stock_filter(Map.get(filters, :stock))
 
-    if filters.query == "" do
-      where(query, [_, _, o], not is_nil(o.card_id))
-    else
-      where(query, [c], c.id in subquery(matching_cards(words, expansion)))
+    cond do
+      Map.get(filters, :shops_only) == true ->
+        query = stock_filter(query, :in)
+
+        if filters.query == "",
+          do: query,
+          else: where(query, [c], c.id in subquery(matching_cards(words, expansion)))
+
+      Map.get(filters, :shops_only) == false ->
+        if filters.query == "" and is_nil(expansion),
+          do: query,
+          else: where(query, [c], c.id in subquery(matching_cards(words, expansion)))
+
+      true ->
+        query = stock_filter(query, Map.get(filters, :stock))
+
+        if filters.query == "" do
+          where(query, [_, _, o], not is_nil(o.card_id))
+        else
+          where(query, [c], c.id in subquery(matching_cards(words, expansion)))
+        end
     end
   end
 
@@ -719,14 +759,15 @@ defmodule TcgCheap.Cards.Guide do
 
   @doc """
   The market's card list without a search or an expansion: its first page
-  (the cards in stock, `browse/3`), its expansion filter and the cards each
-  price band and the remainder hold (`band_counts/2`). The same for every
-  visitor of the market, so shared for a few minutes; later pages are read as
-  they are asked for.
+  (`browse/3`), its expansion filter and the cards each price band and the
+  remainder hold (`band_counts/2`). `shops_only` (default true, the cards in
+  stock the banner counts) picks the list's scope; the card list's default
+  asks for false. The same for every visitor of the market, so shared for a
+  few minutes; later pages are read as they are asked for.
   """
-  def discovery(%Market{} = market) do
-    Cache.fetch({:card_discovery, market.code}, fn ->
-      filters = %{query: "", expansion: nil, stock: :in}
+  def discovery(%Market{} = market, shops_only \\ true) do
+    Cache.fetch({:card_discovery, market.code, shops_only}, fn ->
+      filters = %{query: "", expansion: nil, shops_only: shops_only}
 
       %{
         available: browse(filters, 0, market),
@@ -738,15 +779,21 @@ defmodule TcgCheap.Cards.Guide do
 
   @doc """
   The expansions of the cards a search finds, for the list's expansion filter:
-  newest first, each with its logo and the number of its cards in stock; the
-  chosen one stays listed when the search leaves none of it.
+  newest first, each with its logo and the number of its cards in the list's
+  scope; the chosen one stays listed when the search leaves none of it.
   """
   def expansion_facets(filters, %Market{} = market) do
     logos = ExpansionLogo.mirrored_urls()
     # Named per expansion as the product list names it, not after one of its
     # TCGdex sets ("Brilliant Stars", not "Brilliant Stars Trainer Gallery").
     counts =
-      from([c, s] in browse_query(%{filters | expansion: nil} |> Map.put(:stock, :in), market),
+      from(
+        [c, s] in browse_query(
+          %{filters | expansion: nil}
+          |> Map.put(:shops_only, shops_scope?(filters))
+          |> Map.delete(:stock),
+          market
+        ),
         group_by: s.cardmarket_expansion_id,
         order_by: [desc_nulls_last: max(s.released_on)],
         select: %{id: s.cardmarket_expansion_id, count: count(c.id, :distinct)}

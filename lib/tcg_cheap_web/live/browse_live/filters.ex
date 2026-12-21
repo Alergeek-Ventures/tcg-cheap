@@ -72,15 +72,22 @@ defmodule TcgCheapWeb.BrowseLive.Filters do
 
   def base_path(_filters), do: Paths.products()
 
-  # The card list's price band, in the region's currency.
+  # The card list's price band, in the region's currency, and its scope:
+  # only the cards in the region's shops (`dostepne=1`, as the expensive
+  # cards list names the same choice).
   defp card_params(%{mode: :cards} = filters),
-    do: [cena: filters[:band] && Bands.value(filters.band)]
+    do: [
+      cena: filters[:band] && Bands.value(filters.band),
+      dostepne: if(filters[:shops_only], do: "1")
+    ]
 
   defp card_params(_filters), do: []
 
-  @doc "Whether a kind, an edition, an expansion or a price band is chosen."
+  @doc "Whether a kind, an edition, an expansion, a price band or the shops-only scope is chosen."
   def filtered?(filters),
-    do: filters.kind || edition_value(filters) || filters.expansion || filters[:band]
+    do:
+      filters.kind || edition_value(filters) || filters.expansion || filters[:band] ||
+        filters[:shops_only]
 
   attr :filters, :map, required: true
   attr :facets, :map, required: true

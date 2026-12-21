@@ -150,7 +150,10 @@ as missing.
   under the Cardmarket price, with delivery or without it as the card's price
   has it), its cards in stock in the region's shops, the whole set at its
   cards' Cardmarket prices (a sum that needs every card priced) and its most valuable card. Only a normal print's offer
-  is compared with the Cardmarket price, as on the card's page. It also
+  is compared with the Cardmarket price, as on the card's page. Where shops sell singles, the list shows every card of the catalogue by
+  default, in stock or not, dearest first unless another order is chosen, with price bands and counts over the same scope; a
+  "Tylko w sklepach" toggle (`?dostepne=1`) narrows it to the cards those shops have in stock, the counter then saying so, and a search
+  with the toggle on likewise stays with the cards in stock (owner decision, 2026-12-21). It also
   filters by a Cardmarket price band and orders by that price, cheapest or
   dearest first (a search orders by relevance unless another order is
   chosen); each region's own currency sets its bands, and a region that
