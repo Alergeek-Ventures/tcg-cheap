@@ -4422,11 +4422,6 @@ msgstr "Boosters, ETB's, boxen, tins en collecties: de goedkoopste winkel en een
 msgid "Ceny boosterów, ETB i boxów Pokémon TCG"
 msgstr "Prijzen van Pokémon TCG-boosters, ETB's en boxen"
 
-#: lib/tcg_cheap_web/components/verdict_components.ex:57
-#, elixir-autogen, elixir-format
-msgid "Cenę oceniamy, gdy produkt jest na stanie w co najmniej %{minimum} sklepach: dopiero wtedy wiadomo, ile zwykle kosztuje."
-msgstr "We beoordelen de prijs zodra het product bij minstens %{minimum} winkels op voorraad is: pas dan weten we wat het meestal kost."
-
 #: lib/tcg_cheap_web/page_markdown.ex:72
 #, elixir-autogen, elixir-format
 msgid "Gdzie dalej"
@@ -5615,16 +5610,6 @@ msgstr "Bij oudere kaarten mengt de Cardmarket-trend exemplaren in allerlei staa
 msgid "Trend Cardmarket %{trend} + wysyłka %{shipping} (%{source})"
 msgstr "Cardmarket-trend %{trend} + verzending %{shipping} (%{source})"
 
-#: lib/tcg_cheap_web/live/product_live/verdict_block.ex:236
-#, elixir-autogen, elixir-format
-msgid "Tyle sklepów jeszcze go nie ma, więc porównujemy z trendem Cardmarket przeliczonym po kursie NBP."
-msgstr "Zoveel winkels hebben hem nog niet, dus we vergelijken met de Cardmarket-trend, omgerekend tegen de koers van de Poolse centrale bank (NBP)."
-
-#: lib/tcg_cheap_web/live/product_live/verdict_block.ex:234
-#, elixir-autogen, elixir-format
-msgid "Tyle sklepów jeszcze go nie ma, więc porównujemy z trendem Cardmarket."
-msgstr "Zoveel winkels hebben hem nog niet, dus we vergelijken met de Cardmarket-trend."
-
 #: lib/tcg_cheap_web/article_markdown.ex:107
 #: lib/tcg_cheap_web/article_markdown.ex:141
 #, elixir-autogen, elixir-format
@@ -5685,3 +5670,48 @@ msgstr "Geen kaarten."
 #, elixir-autogen, elixir-format
 msgid "Nie ma teraz takiej karty w sklepach."
 msgstr "Zo'n kaart is nu niet in winkels."
+
+#: lib/tcg_cheap_web/page_markdown.ex:1249
+#, elixir-autogen, elixir-format
+msgid " (względem Cardmarket z wysyłką)"
+msgstr " (ten opzichte van Cardmarket met verzending)"
+
+#: lib/tcg_cheap_web/seo/product.ex:199
+#, elixir-autogen, elixir-format
+msgid "%{verdict} – ocena względem Cardmarket z wysyłką: %{typical}."
+msgstr "%{verdict} – beoordeeld ten opzichte van Cardmarket met verzending: %{typical}."
+
+#: lib/tcg_cheap_web/components/verdict_components.ex:60
+#, elixir-autogen, elixir-format
+msgid "Cenę oceniamy, gdy produkt jest w co najmniej %{minimum} sklepach. Przy mniejszej liczbie oceniamy ją względem Cardmarket z wysyłką, ale tutaj Cardmarket nie podaje ceny, więc na razie jej nie oceniamy."
+msgstr "We beoordelen een prijs wanneer hij in minstens %{minimum} winkels ligt. Bij minder winkels beoordelen we hem ten opzichte van Cardmarket met verzending, maar hier geeft Cardmarket geen prijs, dus beoordelen we hem voorlopig niet."
+
+#: lib/tcg_cheap_web/live/product_live/verdict_block.ex:275
+#, elixir-autogen, elixir-format
+msgid "Gdy produkt jest dziś w mniej niż %{minimum} sklepach, oceniamy go względem trendu Cardmarket z wysyłką z Niemiec w euro; dobra cena musi być też o co najmniej 5% niższa od zwykłej ceny z ostatnich %{window} dni, gdy ją znamy. Gdy sama wysyłka z Cardmarket kosztuje więcej niż produkt bez niej, cena nie może być dobra."
+msgstr "Wanneer het product vandaag in minder dan %{minimum} winkels ligt, beoordelen we het ten opzichte van de Cardmarket-trend met verzending uit Duitsland in euro; een goede prijs moet ook minstens 5% onder de gebruikelijke prijs van de afgelopen %{window} dagen liggen, voor zover bekend. Wanneer de verzending van Cardmarket zelf meer kost dan het product zonder verzending, kan de prijs niet goed zijn."
+
+#: lib/tcg_cheap_web/live/product_live/verdict_block.ex:280
+#, elixir-autogen, elixir-format
+msgid "Gdy produkt jest dziś w mniej niż %{minimum} sklepach, oceniamy go względem trendu Cardmarket z wysyłką z Niemiec, przeliczonego po kursie NBP; dobra cena musi być też o co najmniej 5% niższa od zwykłej ceny z ostatnich %{window} dni, gdy ją znamy. Gdy sama wysyłka z Cardmarket kosztuje więcej niż produkt bez niej, cena nie może być dobra."
+msgstr "Wanneer het product vandaag in minder dan %{minimum} winkels ligt, beoordelen we het ten opzichte van de Cardmarket-trend met verzending uit Duitsland omgerekend tegen de NBP-koers; een goede prijs moet ook minstens 5% onder de gebruikelijke prijs van de afgelopen %{window} dagen liggen, voor zover bekend. Wanneer de verzending van Cardmarket zelf meer kost dan het product zonder verzending, kan de prijs niet goed zijn."
+
+#: lib/tcg_cheap_web/live/product_live/verdict_block.ex:484
+#, elixir-autogen, elixir-format
+msgid "Na Cardmarket z wysyłką: %{price}."
+msgstr "Op Cardmarket met verzending: %{price}."
+
+#: lib/tcg_cheap_web/components/verdict_components.ex:124
+#, elixir-autogen, elixir-format
+msgid "Oceniamy względem Cardmarket z wysyłką (%{price}), bo dziś jest tylko w %{shops}."
+msgstr "We beoordelen ten opzichte van Cardmarket met verzending (%{price}), omdat het vandaag alleen bij %{shops} ligt."
+
+#: lib/tcg_cheap_web/components/verdict_components.ex:134
+#, elixir-autogen, elixir-format
+msgid "Sama wysyłka z Cardmarket kosztuje więcej niż produkt bez niej, więc nie oceniamy tej ceny jako dobrej."
+msgstr "De verzending van Cardmarket zelf kost meer dan het product zonder verzending, dus beoordelen we deze prijs niet als goed."
+
+#: lib/tcg_cheap_web/social_image/product.ex:122
+#, elixir-autogen, elixir-format
+msgid "Względem Cardmarket z wysyłką: %{price}"
+msgstr "Ten opzichte van Cardmarket met verzending: %{price}"

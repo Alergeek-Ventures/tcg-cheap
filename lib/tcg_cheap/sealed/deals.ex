@@ -77,7 +77,13 @@ defmodule TcgCheap.Sealed.Deals do
       |> Sealed.list_products!()
       |> Summary.list(now, market)
 
-    good = Enum.filter(summaries, &(&1.verdict.status == :good))
+    # Home deals rank against the shops' typical price only (at least 3
+    # shops); a good price against Cardmarket alone is no home deal.
+    good =
+      Enum.filter(
+        summaries,
+        &(&1.verdict.status == :good and &1.verdict.typical_source == :shops)
+      )
 
     # A good price always has a typical shop price to undercut; one far under
     # it is more often a wrong match than a deal.

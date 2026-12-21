@@ -96,11 +96,6 @@ msgstr "Prijzen komen uit de openbare productfeeds van winkels, één keer per d
 msgid "Dobra cena to najwyżej 95% typowej, normalna najwyżej 110%, powyżej jest drogo. Dobra cena musi też być najwyżej 95% zwykłej ceny produktu z ostatnich %{window} dni i trendu Cardmarket w forintach (po kursach NBP) z przesyłką z Niemiec, gdy są znane."
 msgstr "Een goede prijs is hooguit 95% van de gebruikelijke prijs, normaal hooguit 110%, daarboven is het duur. Een goede prijs moet ook hooguit 95% zijn van wat het product de afgelopen %{window} dagen meestal kostte en van de Cardmarket-trend in forint (tegen NBP-koersen) incl. verzending uit Duitsland, als die bekend zijn."
 
-#: lib/tcg_cheap/countries/hungary.ex:204
-#, elixir-autogen, elixir-format
-msgid "Przy mniejszej liczbie sklepów nie ma oceny, a jako kontekst podajemy trend Cardmarket w forintach."
-msgstr "Bij minder winkels is er geen beoordeling en geven we als context de Cardmarket-trend in forint."
-
 #: lib/tcg_cheap/countries/hungary.ex:68
 #, elixir-autogen, elixir-format
 msgid "Ta lokalizacja jest poza Węgrami. Wpisz miejscowość."
@@ -225,3 +220,8 @@ msgstr "In Hongarije"
 #, elixir-autogen, elixir-format
 msgid "Liczby to produkty z ostatniego sprawdzenia sklepu; nie wszystkie muszą być dostępne z dostawą na Węgry."
 msgstr "De cijfers zijn de producten uit de laatste controle van de winkel; niet allemaal hoeven ze beschikbaar te zijn voor levering naar Hongarije."
+
+#: lib/tcg_cheap/countries/hungary.ex:204
+#, elixir-autogen, elixir-format
+msgid "Przy mniej niż trzech sklepach oceniamy cenę względem trendu Cardmarket z wysyłką w forintach; gdy Cardmarket nie podaje ceny, oceny nie wystawiamy."
+msgstr "Bij minder dan drie winkels beoordelen we de prijs ten opzichte van de Cardmarket-trend met verzending in forint; wanneer Cardmarket geen prijs geeft, geven we geen oordeel."

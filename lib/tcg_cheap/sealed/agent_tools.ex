@@ -192,8 +192,10 @@ defmodule TcgCheap.Sealed.AgentTools do
       item price (the product alone, without delivery; with delivery when only shops abroad
       have it in stock, then `typical_with_delivery` is true, and never good while `delivery_over_item`
       is true, i.e. delivery costs more than the product; the cheapest offer, rated against the
-      limits, counts a shop abroad with delivery), cardmarket (only compared with the Cardmarket
-      trend when fewer than 3 shops have stock, no limits), insufficient_data or out_of_stock; cheapest in-stock offer,
+      limits, counts a shop abroad with delivery), cardmarket (compared with the Cardmarket
+      trend with shipping when fewer than 3 shops have stock and that price is known;
+      `typical_source` is then :cardmarket and `cardmarket_delivery_over_item` caps it at
+      normal when the parcel costs more than the bare trend), insufficient_data or out_of_stock; cheapest in-stock offer,
       `shop_prices`, typical price and its source, price limits; good also needs the price at most
       95% of the 30-day usual price and of the Cardmarket trend with shipping when known,
       `good_limits` has each limit), `past`: the same cheapest price against the 30-day history

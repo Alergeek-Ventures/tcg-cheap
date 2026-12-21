@@ -88,11 +88,6 @@ msgstr "Prices come from the shops' public product lists, fetched once a day, an
 msgid "Dobra cena to najwyżej 95% typowej, normalna najwyżej 110%, powyżej jest drogo. Dobra cena musi też być najwyżej 95% zwykłej ceny produktu z ostatnich %{window} dni i trendu Cardmarket w koronach czeskich (po kursach NBP) z przesyłką z Niemiec, gdy są znane."
 msgstr "A good price is at most 95% of the typical price, a normal one at most 110%, above that it is expensive. A good price must also be at most 95% of the product's usual price over the last %{window} days and of the Cardmarket trend in Czech koruna (at NBP rates) with delivery from Germany, when known."
 
-#: lib/tcg_cheap/countries/czechia.ex:207
-#, elixir-autogen, elixir-format
-msgid "Przy mniejszej liczbie sklepów nie ma oceny, a jako kontekst podajemy trend Cardmarket w koronach czeskich."
-msgstr "With fewer shops there is no verdict; as context we give the Cardmarket trend in Czech koruna."
-
 #: lib/tcg_cheap/countries/czechia.ex:67
 #, elixir-autogen, elixir-format
 msgid "Ta lokalizacja jest poza Czechami. Wpisz miejscowość."
@@ -217,3 +212,8 @@ msgstr "In Czechia"
 #, elixir-autogen, elixir-format
 msgid "Liczby to produkty z ostatniego sprawdzenia sklepu; nie wszystkie muszą być dostępne z dostawą do Czech."
 msgstr "The figures are the products of the shop's latest check; not all of them need be available for delivery to Czechia."
+
+#: lib/tcg_cheap/countries/czechia.ex:207
+#, elixir-autogen, elixir-format
+msgid "Przy mniej niż trzech sklepach oceniamy cenę względem trendu Cardmarket z wysyłką w koronach czeskich; gdy Cardmarket nie podaje ceny, oceny nie wystawiamy."
+msgstr "With fewer than three shops we rate the price against the Cardmarket trend with delivery in Czech koruna; when Cardmarket gives no price, we give no verdict."

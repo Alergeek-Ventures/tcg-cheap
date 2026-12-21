@@ -217,7 +217,7 @@ defmodule TcgCheap.Countries.Sweden do
       few_shops:
         dgettext(
           "sweden",
-          "Przy mniejszej liczbie sklepów nie ma oceny, a jako kontekst podajemy trend Cardmarket w koronach."
+          "Przy mniej niż trzech sklepach oceniamy cenę względem trendu Cardmarket z wysyłką w koronach; gdy Cardmarket nie podaje ceny, oceny nie wystawiamy."
         )
     }
 

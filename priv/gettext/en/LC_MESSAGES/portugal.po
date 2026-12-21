@@ -81,11 +81,6 @@ msgstr "Compare Pokémon TCG prices in shops delivering to Portugal. Find booste
 msgid "Przejdź do wersji portugalskiej"
 msgstr "Switch to the Portuguese version"
 
-#: lib/tcg_cheap/countries/portugal.ex:208
-#, elixir-autogen, elixir-format
-msgid "Przy mniejszej liczbie sklepów nie ma oceny, a jako kontekst podajemy trend Cardmarket w euro."
-msgstr "With fewer shops there is no verdict; as context we give the Cardmarket trend in euros."
-
 #: lib/tcg_cheap/countries/portugal.ex:188
 #, elixir-autogen, elixir-format
 msgid "Cena sklepu z zagranicy to ta, którą sklep podaje kupującym z Portugalii. Ceny w innej walucie niż euro przeliczamy po dziennych kursach NBP. Strona sklepu może być w innym języku."
@@ -225,3 +220,8 @@ msgstr "In Portugal"
 #, elixir-autogen, elixir-format
 msgid "Liczby to produkty z ostatniego sprawdzenia sklepu; nie wszystkie muszą być dostępne z dostawą do Portugalii."
 msgstr "The figures are the products of the shop's latest check; not all of them need be available for delivery to Portugal."
+
+#: lib/tcg_cheap/countries/portugal.ex:208
+#, elixir-autogen, elixir-format
+msgid "Przy mniej niż trzech sklepach oceniamy cenę względem trendu Cardmarket z wysyłką w euro; gdy Cardmarket nie podaje ceny, oceny nie wystawiamy."
+msgstr "With fewer than three shops we rate the price against the Cardmarket trend with delivery in euro; when Cardmarket gives no price, we give no verdict."

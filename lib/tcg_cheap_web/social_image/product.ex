@@ -117,5 +117,10 @@ defmodule TcgCheapWeb.SocialImage.Product do
         gettext("Typowa cena dziś w %{shops}, bez dostawy: %{price}", shops: shops, price: price)
   end
 
+  defp typical_note(%{status: status, typical: %Decimal{} = typical, typical_source: :cardmarket})
+       when status in [:good, :normal, :expensive] do
+    gettext("Względem Cardmarket z wysyłką: %{price}", price: Format.limit_price(typical))
+  end
+
   defp typical_note(_verdict), do: nil
 end

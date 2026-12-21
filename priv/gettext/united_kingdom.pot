@@ -111,11 +111,6 @@ msgstr ""
 msgid "Przejdź do wersji brytyjskiej"
 msgstr ""
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:251
-#, elixir-autogen, elixir-format
-msgid "Przy mniejszej liczbie sklepów nie ma oceny, a jako kontekst podajemy trend Cardmarket w funtach."
-msgstr ""
-
 #: lib/tcg_cheap/countries/united_kingdom.ex:73
 #, elixir-autogen, elixir-format
 msgid "Ta lokalizacja jest poza Wielką Brytanią. Wpisz miejscowość."
@@ -235,4 +230,9 @@ msgstr ""
 #: lib/tcg_cheap/countries/united_kingdom.ex:348
 #, elixir-autogen, elixir-format
 msgid "Ceny ze sklepów z zagranicy są z wysyłką do Wielkiej Brytanii."
+msgstr ""
+
+#: lib/tcg_cheap/countries/united_kingdom.ex:251
+#, elixir-autogen, elixir-format
+msgid "Przy mniej niż trzech sklepach oceniamy cenę względem trendu Cardmarket z wysyłką w funtach; gdy Cardmarket nie podaje ceny, oceny nie wystawiamy."
 msgstr ""

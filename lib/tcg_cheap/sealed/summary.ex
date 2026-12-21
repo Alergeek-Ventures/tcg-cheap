@@ -139,7 +139,9 @@ defmodule TcgCheap.Sealed.Summary do
         PriceGuide.verdict(
           if(preorder?, do: preorders, else: in_stock),
           cardmarket_price,
-          [past: usual, cardmarket: cardmarket_delivered_price],
+          # Pre-orders keep the old rule: before the premiere the Cardmarket
+          # trend is rare and unreliable, so they still need enough shops.
+          [past: usual, cardmarket: cardmarket_delivered_price, stand_in?: not preorder?],
           market
         ),
       preorder?: preorder?,

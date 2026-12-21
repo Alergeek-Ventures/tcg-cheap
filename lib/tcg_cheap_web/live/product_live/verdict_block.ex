@@ -172,6 +172,13 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
       <p :if={@verdict.delivery_over_item} id="verdict-delivery" class="verdict-reason">
         {delivery_over_item_note()}
       </p>
+      <p
+        :if={@verdict.cardmarket_delivery_over_item}
+        id="verdict-cardmarket-delivery"
+        class="verdict-reason"
+      >
+        {cardmarket_delivery_over_item_note()}
+      </p>
       <p :if={@verdict.status == :cardmarket} id="verdict-cardmarket" class="verdict-cardmarket">
         <.cardmarket_price
           price={@verdict.typical}
@@ -229,20 +236,17 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
               "Typowa cena to środek stawki: z każdego sklepu, który ma produkt na stanie, bierzemy cenę samego produktu, bez dostawy; gdy produkt mają tylko sklepy za granicą, bierzemy cenę z dostawą (potrzebujemy co najmniej %{shops}).",
               shops: Format.shops(PriceGuide.min_shops())
             )}
-            <span :if={@verdict.typical_source == :cardmarket} id="verdict-method-cardmarket">
-              {if(euro_region?(),
-                do: gettext("Tyle sklepów jeszcze go nie ma, więc porównujemy z trendem Cardmarket."),
-                else:
-                  gettext(
-                    "Tyle sklepów jeszcze go nie ma, więc porównujemy z trendem Cardmarket przeliczonym po kursie NBP."
-                  )
-              )}
-            </span>
             <span :if={@page.preorder?} id="verdict-method-preorder">
               {gettext(
                 "Gdy żaden sklep nie ma produktu na stanie, liczymy tak samo z ofert przedsprzedaży."
               )}
             </span>
+          </p>
+          <p
+            :if={@verdict.typical_source == :cardmarket and @verdict.typical_with_delivery}
+            id="verdict-method-cardmarket"
+          >
+            {cardmarket_method(@verdict)}
           </p>
           <p>
             {gettext(
@@ -260,6 +264,27 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
       </div>
     </.verdict_panel>
     """
+  end
+
+  # With fewer than the minimum shops the Cardmarket trend with a parcel
+  # stands in for the shops' typical price.
+  defp cardmarket_method(_verdict) do
+    values = [
+      minimum: PriceGuide.min_shops(),
+      window: PriceGuide.window_days()
+    ]
+
+    if euro_region?() do
+      gettext(
+        "Gdy produkt jest dziś w mniej niż %{minimum} sklepach, oceniamy go względem trendu Cardmarket z wysyłką z Niemiec w euro; dobra cena musi być też o co najmniej 5% niższa od zwykłej ceny z ostatnich %{window} dni, gdy ją znamy. Gdy sama wysyłka z Cardmarket kosztuje więcej niż produkt bez niej, cena nie może być dobra.",
+        values
+      )
+    else
+      gettext(
+        "Gdy produkt jest dziś w mniej niż %{minimum} sklepach, oceniamy go względem trendu Cardmarket z wysyłką z Niemiec, przeliczonego po kursie NBP; dobra cena musi być też o co najmniej 5% niższa od zwykłej ceny z ostatnich %{window} dni, gdy ją znamy. Gdy sama wysyłka z Cardmarket kosztuje więcej niż produkt bez niej, cena nie może być dobra.",
+        values
+      )
+    end
   end
 
   # The parcel added to Cardmarket, among the page's prices: in euro in
@@ -280,8 +305,11 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
   # A capped price (delivery over the item) is rated normal at best: no bar
   # and no "good up to" line, which would draw it in the good range.
   defp price_range(%{delivery_over_item: true}), do: nil
+  defp price_range(%{cardmarket_delivery_over_item: true}), do: nil
+  defp price_range(%{good_max: nil}), do: nil
 
-  defp price_range(%{typical_source: :shops, cheapest: %{price: cheapest}} = verdict) do
+  defp price_range(%{typical_source: source, cheapest: %{price: cheapest}} = verdict)
+       when source in [:shops, :cardmarket] do
     good_max = to_float(verdict.good_max)
     normal_max = to_float(verdict.normal_max)
     cheapest = Decimal.to_float(cheapest)
@@ -348,6 +376,10 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
         gettext("Typowa cena dziś w %{shops}, bez dostawy: %{price}", shops: shops, price: price)
   end
 
+  defp reason(%{status: status, typical_source: :cardmarket} = verdict, _past)
+       when status in [:good, :normal, :expensive],
+       do: cardmarket_basis_note(verdict)
+
   # Shown as the Cardmarket price with its logo instead.
   defp reason(%{status: :cardmarket}, _past), do: nil
 
@@ -380,6 +412,24 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
   # Why the good limit is below the shops' one, when the history or
   # Cardmarket lowers it.
   defp good_bound(%{delivery_over_item: true}, _cardmarket), do: nil
+  defp good_bound(%{cardmarket_delivery_over_item: true}, _cardmarket), do: nil
+
+  defp good_bound(
+         %{
+           typical_source: :cardmarket,
+           good_limits: %{cardmarket: limit} = limits,
+           good_max: good_max
+         },
+         _cardmarket
+       ) do
+    if Decimal.compare(good_max, limit) == :lt and same_limit?(limits[:past], good_max) do
+      gettext(
+        "Dobra cena: do %{price}, czyli wyraźnie poniżej zwykłej ceny z ostatnich %{days} dni.",
+        price: Format.limit_price(good_max),
+        days: PriceGuide.window_days()
+      )
+    end
+  end
 
   defp good_bound(%{good_limits: %{shops: shops} = limits, good_max: good_max}, cardmarket) do
     if Decimal.compare(good_max, shops) == :lt do
@@ -422,8 +472,21 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
         days: PriceGuide.window_days()
       )
 
+  defp usual(
+         %{
+           typical: %Decimal{} = typical,
+           typical_source: :cardmarket,
+           typical_with_delivery: false
+         },
+         _past
+       ),
+       do: cardmarket_typical(typical)
+
   defp usual(%{typical: %Decimal{} = typical, typical_source: :cardmarket}, _past),
-    do: cardmarket_typical(typical)
+    do:
+      gettext("Na Cardmarket z wysyłką: %{price}.",
+        price: Format.limit_price(typical)
+      )
 
   defp usual(_verdict, %{last_known: nil}), do: gettext("Nie znamy jeszcze jego ceny.")
   defp usual(_verdict, _past), do: nil

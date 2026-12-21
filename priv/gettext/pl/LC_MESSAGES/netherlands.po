@@ -81,11 +81,6 @@ msgstr ""
 msgid "Przejdź do wersji holenderskiej"
 msgstr ""
 
-#: lib/tcg_cheap/countries/netherlands.ex:214
-#, elixir-autogen, elixir-format
-msgid "Przy mniejszej liczbie sklepów nie ma oceny, a jako kontekst podajemy trend Cardmarket w euro."
-msgstr ""
-
 #: lib/tcg_cheap/countries/netherlands.ex:56
 #, elixir-autogen, elixir-format
 msgid "Wygląda na to, że jesteś w Holandii."
@@ -224,4 +219,9 @@ msgstr ""
 #: lib/tcg_cheap/countries/netherlands.ex:254
 #, elixir-autogen, elixir-format
 msgid "Liczby to produkty z ostatniego sprawdzenia sklepu; nie wszystkie muszą być dostępne z dostawą do Holandii."
+msgstr ""
+
+#: lib/tcg_cheap/countries/netherlands.ex:214
+#, elixir-autogen, elixir-format
+msgid "Przy mniej niż trzech sklepach oceniamy cenę względem trendu Cardmarket z wysyłką w euro; gdy Cardmarket nie podaje ceny, oceny nie wystawiamy."
 msgstr ""

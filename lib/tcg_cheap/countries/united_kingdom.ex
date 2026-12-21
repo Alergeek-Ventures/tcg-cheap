@@ -250,7 +250,7 @@ defmodule TcgCheap.Countries.UnitedKingdom do
       few_shops:
         dgettext(
           "united_kingdom",
-          "Przy mniejszej liczbie sklepów nie ma oceny, a jako kontekst podajemy trend Cardmarket w funtach."
+          "Przy mniej niż trzech sklepach oceniamy cenę względem trendu Cardmarket z wysyłką w funtach; gdy Cardmarket nie podaje ceny, oceny nie wystawiamy."
         )
     }
 

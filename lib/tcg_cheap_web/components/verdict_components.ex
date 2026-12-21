@@ -11,9 +11,8 @@ defmodule TcgCheapWeb.VerdictComponents do
 
   @doc """
   The verdict as a labelled badge; shape and text carry the meaning, not color
-  alone. Fewer than 3 shops is one state, "Za mało sklepów", whether or not
-  Cardmarket has a price: Cardmarket is context on the product page, never a
-  verdict next to real ones.
+  alone. A price rated against Cardmarket alone (fewer than 3 shops) keeps its
+  good/normal/expensive badge; the badge's title names that basis.
   """
   attr :verdict, :map, required: true
   attr :id, :string, default: nil
@@ -23,7 +22,11 @@ defmodule TcgCheapWeb.VerdictComponents do
     assigns = assign(assigns, :status, badge_status(assigns.verdict.status))
 
     ~H"""
-    <span id={@id} class={["verdict-badge", "verdict-#{@status}", @class]}>
+    <span
+      id={@id}
+      class={["verdict-badge", "verdict-#{@status}", @class]}
+      title={badge_title(@verdict)}
+    >
       <.verdict_icon status={@status} />{verdict_label(@verdict)}
     </span>
     """
@@ -54,15 +57,28 @@ defmodule TcgCheapWeb.VerdictComponents do
         <.verdict_icon status={:insufficient_data} />{verdict_label(@verdict)}
       </summary>
       <p class="verdict-tip-body">
-        {gettext(
-          "Cenę oceniamy, gdy produkt jest na stanie w co najmniej %{minimum} sklepach: dopiero wtedy wiadomo, ile zwykle kosztuje.",
-          minimum: TcgCheap.Sealed.PriceGuide.min_shops()
+        <%!-- A pre-order is never rated against Cardmarket; anything else
+        lands here only when Cardmarket has no price. --%>
+        {if(preorder?(@verdict),
+          do:
+            gettext(
+              "Ocenę pokażemy, gdy produkt będzie w przedsprzedaży w co najmniej %{count} sklepach.",
+              count: TcgCheap.Sealed.PriceGuide.min_shops()
+            ),
+          else:
+            gettext(
+              "Cenę oceniamy, gdy produkt jest w co najmniej %{minimum} sklepach. Przy mniejszej liczbie oceniamy ją względem Cardmarket z wysyłką, ale tutaj Cardmarket nie podaje ceny, więc na razie jej nie oceniamy.",
+              minimum: TcgCheap.Sealed.PriceGuide.min_shops()
+            )
         )}
         {few_shops_now(length(@verdict.shop_prices))}
       </p>
     </details>
     """
   end
+
+  defp preorder?(verdict),
+    do: verdict.status == :cardmarket or match?(%{preorder: true}, verdict.cheapest)
 
   defp few_shops_now(0), do: gettext("Teraz nie ma go w żadnym sklepie.")
 
@@ -114,6 +130,31 @@ defmodule TcgCheapWeb.VerdictComponents do
       gettext(
         "Dostawa z zagranicy kosztuje więcej niż sam produkt, więc nie oceniamy tej ceny jako dobrej."
       )
+
+  @doc "Why a price is rated against Cardmarket with delivery: too few shops have the product for their median."
+  @spec cardmarket_basis_note(map()) :: String.t()
+  def cardmarket_basis_note(%{typical: typical, shop_prices: shops}) do
+    gettext("Oceniamy względem Cardmarket z wysyłką (%{price}), bo dziś jest tylko w %{shops}.",
+      price: Format.limit_price(typical),
+      shops: Format.in_shops(length(shops))
+    )
+  end
+
+  @doc "Why a price rated against Cardmarket is not rated good: the parcel costs more than the bare product."
+  @spec cardmarket_delivery_over_item_note() :: String.t()
+  def cardmarket_delivery_over_item_note,
+    do:
+      gettext(
+        "Sama wysyłka z Cardmarket kosztuje więcej niż produkt bez niej, więc nie oceniamy tej ceny jako dobrej."
+      )
+
+  # A verdict against Cardmarket alone says so where the badge is read on its
+  # own (a list row), without crowding the row.
+  defp badge_title(%{typical_source: :cardmarket, status: status} = verdict)
+       when status in [:good, :normal, :expensive],
+       do: cardmarket_basis_note(verdict)
+
+  defp badge_title(_verdict), do: nil
 
   def single_verdict_status(:cheaper), do: :good
   def single_verdict_status(:expensive), do: :expensive
