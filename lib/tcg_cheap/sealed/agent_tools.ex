@@ -9,7 +9,10 @@ defmodule TcgCheap.Sealed.AgentTools do
   is repaired only here, and store nothing themselves.
   """
 
-  use Ash.Resource, otp_app: :tcg_cheap, domain: TcgCheap.Sealed
+  use Ash.Resource,
+    otp_app: :tcg_cheap,
+    domain: TcgCheap.Sealed,
+    extensions: [AshJsonApi.Resource]
 
   alias TcgCheap.Sealed.AgentTools.{
     Decide,
@@ -41,6 +44,10 @@ defmodule TcgCheap.Sealed.AgentTools do
                             |> Decimal.mult(100)
                             |> Decimal.normalize()
                             |> Decimal.to_integer()
+
+  json_api do
+    type "sealed_agent_tool"
+  end
 
   actions do
     action :shop_status, {:array, :map} do

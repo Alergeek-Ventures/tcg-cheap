@@ -22,24 +22,28 @@ config :tcg_cheap, TcgCheapWeb.Endpoint,
 })
 |> Enum.each(fn {resource, resource_config} -> config :tcg_cheap, resource, resource_config end)
 
-# Bearer token for the AI agent MCP endpoint at /mcp (TcgCheapWeb.McpAuth).
-# Without it every MCP request is refused outside development.
-mcp_api_token =
-  case String.trim(System.get_env("MCP_API_TOKEN", "")) do
+# Bearer tokens for the AI agent MCP endpoint at /mcp and for scripts calling
+# the REST API at /api/v1 (both TcgCheapWeb.TokenAuth). Without one, every
+# request to that endpoint is refused outside development.
+bearer_token = fn env_name ->
+  case String.trim(System.get_env(env_name, "")) do
     "" ->
       nil
 
     token when byte_size(token) < 32 ->
       raise """
-      environment variable MCP_API_TOKEN must contain at least 32 bytes.
-      Generate one with `mix phx.gen.secret`, or remove it to disable the MCP endpoint.
+      environment variable #{env_name} must contain at least 32 bytes.
+      Generate one with `mix phx.gen.secret`, or remove it to disable the endpoint.
       """
 
     token ->
       token
   end
+end
 
-config :tcg_cheap, TcgCheapWeb.McpAuth, token: mcp_api_token
+config :tcg_cheap, TcgCheapWeb.TokenAuth,
+  mcp_token: bearer_token.("MCP_API_TOKEN"),
+  api_token: bearer_token.("API_TOKEN")
 
 # The Ed25519 private key that signs requests to Shopify shops
 # (TcgCheap.WebBotAuth): 32 random bytes, base64url without padding, e.g.

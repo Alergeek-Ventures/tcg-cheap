@@ -1,5 +1,10 @@
 import Config
 
+# The REST API at /api/v1 (TcgCheapWeb.ApiRouter) accepts JSON:API bodies whose
+# Content-Type carries parameters such as `charset=utf-8`, which many HTTP
+# clients add; the JSON:API spec would answer them 415.
+config :ash_json_api, allow_all_media_type_params?: true
+
 # Ash behaviours that become the default in its next major version; see
 # https://hexdocs.pm/ash/backwards-compatibility-config.html
 config :ash,

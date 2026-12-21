@@ -17,6 +17,8 @@ TCG Cheap is a Phoenix/Ash application using standard Phoenix LiveView.
 - In development, Tidewave is available at
   `http://localhost:{PORT}/tidewave/mcp` and the buying-guide MCP tools
   (offer matching, barcodes, fetch jobs) at `http://localhost:{PORT}/mcp`.
+  Scripts use the REST API at `http://localhost:{PORT}/api/v1` instead
+  (OpenAPI spec at `/api/v1/open_api`, Bearer `API_TOKEN`); AI agents use MCP.
 - A development server does not run the nightly catalogue import and shop
   fetches by itself, so a new worktree's database has no products. Copy
   another local database's data with `mix dev.seed` (it refuses a database

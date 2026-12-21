@@ -8,7 +8,7 @@ defmodule TcgCheap.Sealed.Product do
     otp_app: :tcg_cheap,
     domain: TcgCheap.Sealed,
     data_layer: AshPostgres.DataLayer,
-    extensions: [AshStorage]
+    extensions: [AshStorage, AshJsonApi.Resource]
 
   alias TcgCheap.Sealed.{Editions, Kinds}
   alias TcgCheap.Sealed.Preparations.{Browse, PhotosMissingVariant}
@@ -49,6 +49,10 @@ defmodule TcgCheap.Sealed.Product do
       variant(:card, {ResizedImage, width: 352}, generate: :eager)
       variant(:page, {ResizedImage, width: 960}, generate: :eager)
     end
+  end
+
+  json_api do
+    type "product"
   end
 
   actions do

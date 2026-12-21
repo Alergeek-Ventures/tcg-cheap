@@ -97,7 +97,20 @@ defmodule TcgCheapWeb.Router do
   # token, no session or cookies. The dev server listens on every interface,
   # so only its loopback requests go without one.
   pipeline :mcp do
-    plug TcgCheapWeb.McpAuth, admit_loopback: Mix.env() == :dev
+    plug TcgCheapWeb.TokenAuth,
+      token: :mcp,
+      realm: "tcg_cheap_mcp",
+      admit_loopback: Mix.env() == :dev
+  end
+
+  # Scripts (the nightly maintenance run): the REST API at /api/v1, generated
+  # by AshJsonApi from the same actions as the MCP tools. Its own token, so
+  # MCP_API_TOKEN and API_TOKEN can be revoked separately.
+  pipeline :rest_api do
+    plug TcgCheapWeb.TokenAuth,
+      token: :api,
+      realm: "tcg_cheap_api",
+      admit_loopback: Mix.env() == :dev
   end
 
   # Poland's home page is the root (`TcgCheapWeb.Paths`).
@@ -247,6 +260,14 @@ defmodule TcgCheapWeb.Router do
         :record_retail_deal,
         :remove_retail_deal
       ]
+  end
+
+  # The REST API for scripts, behind its own bearer token; the OpenAPI spec
+  # it serves (/api/v1/open_api) is behind the same auth.
+  scope "/api/v1" do
+    pipe_through :rest_api
+
+    forward "/", TcgCheapWeb.ApiRouter
   end
 
   scope "/", TcgCheapWeb do

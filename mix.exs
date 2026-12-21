@@ -55,6 +55,8 @@ defmodule TcgCheap.MixProject do
       {:oban, "~> 2.24"},
       {:ash, "~> 3.37"},
       {:ash_ai, "~> 1.4"},
+      {:ash_json_api, "~> 1.8"},
+      {:open_api_spex, "~> 3.16"},
       {:req, "~> 0.7"},
       # The card scanner's embedding model runs on the CPU through ONNX
       # Runtime. "image" already restricts nx to ~> 0.12; ortex 0.1.10 needs
