@@ -24,9 +24,11 @@ defmodule TcgCheapWeb.RegionController do
   @doc """
   Switches to a region and remembers it: to the same page there when it has
   one (`Paths.switch/2`), else to its home page, in the region's own
-  language – a visitor who changes country gets that country's version.
-  Choosing the current region keeps the language and dismisses the region
-  hint.
+  language – a visitor who changes country gets that country's version:
+  their language choice is forgotten (no `lang` cookie), so every region's
+  pages show its own language until they pick one again, however they reach
+  them. Choosing the current region keeps the language and dismisses the
+  region hint.
   """
   def switch(conn, %{"code" => code} = params) do
     case Region.fetch(code) do
@@ -52,7 +54,7 @@ defmodule TcgCheapWeb.RegionController do
   defp put_region_language(conn, region, path) do
     case Paths.parse(path || "/") do
       {:ok, %Region{code: code}, _page} when code == region.code -> conn
-      _other -> Locale.put_language_cookie(conn, region.language)
+      _other -> Locale.forget_language(conn)
     end
   end
 end

@@ -141,6 +141,19 @@ defmodule TcgCheapWeb.Locale do
   def put_language_cookie(conn, language),
     do: put_resp_cookie(conn, @language_cookie, language, cookie_options())
 
+  @doc """
+  Forgets the visitor's language, the cookie and a language still kept in
+  the session (which would become the cookie again): every region shows its
+  own. A region's language is never stored, or it would follow the visitor
+  to the next region's pages.
+  """
+  @spec forget_language(Plug.Conn.t()) :: Plug.Conn.t()
+  def forget_language(conn) do
+    conn
+    |> delete_session(:locale)
+    |> delete_resp_cookie(@language_cookie, cookie_options())
+  end
+
   @doc "Remembers the region the visitor chose, for the root (`TcgCheapWeb.ChosenRegion`) and the region hint."
   @spec put_region_cookie(Plug.Conn.t(), Region.t()) :: Plug.Conn.t()
   def put_region_cookie(conn, region),
