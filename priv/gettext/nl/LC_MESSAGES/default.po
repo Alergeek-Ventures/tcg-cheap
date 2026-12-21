@@ -3090,8 +3090,8 @@ msgstr "Wanneer het loont"
 
 #: lib/tcg_cheap_web/live/card_value_live.ex:522
 #, elixir-autogen, elixir-format
-msgid "Liczymy angielskie karty bez oceny, które co najmniej jeden polski sklep ma dziś na stanie. Każda karta liczy się raz, z ceną najtańszej oferty w polskim sklepie. Sklepy z zagranicy pomijamy, bo ich ceny zawierają wysyłkę."
-msgstr "We tellen Engelse kaarten zonder grading die minstens één Poolse winkel vandaag op voorraad heeft. Elke kaart telt één keer, met de prijs van de goedkoopste aanbieding bij een Poolse winkel. Winkels in het buitenland laten we weg, want hun prijzen zijn incl. verzending."
+msgid "Liczymy angielskie karty bez oceny, które co najmniej jeden polski sklep ma dziś na stanie. Każda karta liczy się raz, z ceną najtańszej oferty w polskim sklepie, bez dostawy. Sklepy z zagranicy pomijamy, bo ich ceny zawierają wysyłkę."
+msgstr "We tellen Engelse kaarten zonder grading die minstens één Poolse winkel vandaag op voorraad heeft. Elke kaart telt één keer, met de prijs van de goedkoopste aanbieding bij een Poolse winkel, zonder verzending. Winkels in het buitenland laten we weg, want hun prijzen zijn incl. verzending."
 
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:601
 #, elixir-autogen, elixir-format

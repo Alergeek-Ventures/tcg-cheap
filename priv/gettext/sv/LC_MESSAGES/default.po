@@ -3090,8 +3090,8 @@ msgstr "När det lönar sig"
 
 #: lib/tcg_cheap_web/live/card_value_live.ex:522
 #, elixir-autogen, elixir-format
-msgid "Liczymy angielskie karty bez oceny, które co najmniej jeden polski sklep ma dziś na stanie. Każda karta liczy się raz, z ceną najtańszej oferty w polskim sklepie. Sklepy z zagranicy pomijamy, bo ich ceny zawierają wysyłkę."
-msgstr "Vi räknar ograderade engelska kort som minst en polsk butik har i lager i dag. Varje kort räknas en gång, med sitt billigaste erbjudande i en polsk butik. Vi utelämnar butiker utomlands, eftersom deras priser inkluderar frakt."
+msgid "Liczymy angielskie karty bez oceny, które co najmniej jeden polski sklep ma dziś na stanie. Każda karta liczy się raz, z ceną najtańszej oferty w polskim sklepie, bez dostawy. Sklepy z zagranicy pomijamy, bo ich ceny zawierają wysyłkę."
+msgstr "Vi räknar ograderade engelska kort som minst en polsk butik har i lager i dag. Varje kort räknas en gång, med sitt billigaste erbjudande i en polsk butik, utan frakt. Vi utelämnar butiker utomlands, eftersom deras priser inkluderar frakt."
 
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:601
 #, elixir-autogen, elixir-format

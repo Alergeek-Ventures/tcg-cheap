@@ -3136,8 +3136,8 @@ msgstr "Kdaj se to splača"
 
 #: lib/tcg_cheap_web/live/card_value_live.ex:522
 #, elixir-autogen, elixir-format
-msgid "Liczymy angielskie karty bez oceny, które co najmniej jeden polski sklep ma dziś na stanie. Każda karta liczy się raz, z ceną najtańszej oferty w polskim sklepie. Sklepy z zagranicy pomijamy, bo ich ceny zawierają wysyłkę."
-msgstr "Štejemo angleške karte brez ocene, ki jih danes ima na zalogi vsaj ena poljska trgovina. Vsaka karta šteje enkrat, s ceno najcenejše ponudbe v poljski trgovini. Tuje trgovine izpustimo, ker njihove cene vključujejo dostavo."
+msgid "Liczymy angielskie karty bez oceny, które co najmniej jeden polski sklep ma dziś na stanie. Każda karta liczy się raz, z ceną najtańszej oferty w polskim sklepie, bez dostawy. Sklepy z zagranicy pomijamy, bo ich ceny zawierają wysyłkę."
+msgstr "Štejemo angleške karte brez ocene, ki jih danes ima na zalogi vsaj ena poljska trgovina. Vsaka karta šteje enkrat, s ceno najcenejše ponudbe v poljski trgovini, brez dostave. Tuje trgovine izpustimo, ker njihove cene vključujejo dostavo."
 
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:601
 #, elixir-autogen, elixir-format
