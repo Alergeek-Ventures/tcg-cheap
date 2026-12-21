@@ -995,27 +995,52 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
 .guide-world .offer-pickup-near { align-items: center; color: var(--ink); display: flex; font-size: .875rem; font-weight: 700; gap: .25rem; }
 
 /* Price history: round złoty gridlines, month ticks and a labelled typical price. */
-.guide-world .price-chart { margin: 0; }
+.guide-world .price-chart { --chart-cardmarket: #3d4a8a; margin: 0; }
 .guide-world .price-chart-legend { display: flex; flex-wrap: wrap; font-size: .875rem; gap: .25rem 1.25rem; list-style: none; margin: 0 0 1rem; padding: 0; }
 .guide-world .price-chart-legend li::before { content: ""; display: inline-block; height: 0; margin-right: .4rem; vertical-align: middle; width: 1.5rem; }
 .guide-world .price-chart-legend .legend-shops::before { border-top: 3px solid var(--ink); }
-.guide-world .price-chart-legend .legend-cardmarket::before { border-top: 3px dotted #3d4a8a; }
+.guide-world .price-chart-legend .legend-cardmarket::before { border-top: 3px solid var(--chart-cardmarket); }
 .guide-world .price-chart-legend .legend-typical::before { border-top: 2px dashed var(--orange); }
-.guide-world .price-chart-frame { column-gap: .5rem; display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); }
-.guide-world .price-chart-scale { color: var(--muted); font-size: .875rem; position: relative; }
-.guide-world .price-chart-scale span { position: absolute; right: 0; top: var(--at); transform: translateY(-50%); white-space: nowrap; }
-.guide-world .price-chart-plot { min-width: 0; position: relative; }
-.guide-world .price-chart svg { background: color-mix(in srgb, var(--paper) 70%, var(--bench)); display: block; height: clamp(12rem, 30vw, 18rem); overflow: visible; width: 100%; }
-.guide-world .price-chart-line { fill: none; stroke: var(--ink); stroke-linejoin: round; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
-.guide-world .price-chart-dot { stroke: var(--ink); stroke-linecap: round; stroke-width: 7; vector-effect: non-scaling-stroke; }
-.guide-world .price-chart-cardmarket { stroke: #3d4a8a; stroke-dasharray: 2 4; stroke-width: 2; }
-.guide-world .price-chart-dot.price-chart-cardmarket { stroke-dasharray: none; stroke-width: 6; }
-.guide-world .price-chart-grid { stroke: var(--ink); stroke-opacity: .12; stroke-width: 1; vector-effect: non-scaling-stroke; }
+/* The scale column is as wide as its longest label: every label sits in the
+   one cell, in flow, and is moved down to its gridline. */
+.guide-world .price-chart-frame { column-gap: .75rem; display: grid; grid-template-columns: max-content minmax(0, 1fr); }
+.guide-world .price-chart-scale { color: var(--muted); display: grid; font-size: .75rem; }
+.guide-world .price-chart-scale span { align-self: start; grid-area: 1 / 1; inset-block-start: var(--at); justify-self: end; position: relative; translate: 0 -50%; white-space: nowrap; }
+.guide-world .price-chart-plot { background: var(--paper); border-block-end: 1px solid var(--ink); min-width: 0; position: relative; touch-action: pan-y; }
+@media (hover: hover) and (pointer: fine) { .guide-world .price-chart-plot { cursor: crosshair; } }
+.guide-world .price-chart svg { display: block; height: clamp(12rem, 32vw, 18rem); overflow: visible; width: 100%; }
+.guide-world .price-chart-grid { stroke: var(--ink); stroke-opacity: .1; stroke-width: 1; vector-effect: non-scaling-stroke; }
 .guide-world .price-chart-grid-month { stroke-dasharray: 3 4; }
+.guide-world .price-chart-area { fill: color-mix(in oklch, var(--ink) 7%, var(--paper)); }
+.guide-world .price-chart-area.price-chart-cardmarket { fill: color-mix(in oklch, var(--chart-cardmarket) 13%, var(--paper)); }
+.guide-world .price-chart-line { fill: none; stroke: var(--ink); stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.guide-world .price-chart-dot { stroke: var(--ink); stroke-linecap: round; stroke-width: 7; vector-effect: non-scaling-stroke; }
+.guide-world .price-chart-end-ring { stroke: var(--paper); stroke-linecap: round; stroke-width: 15; vector-effect: non-scaling-stroke; }
+.guide-world .price-chart-end { stroke: var(--ink); stroke-linecap: round; stroke-width: 9; vector-effect: non-scaling-stroke; }
+.guide-world .price-chart-line.price-chart-cardmarket,
+.guide-world .price-chart-dot.price-chart-cardmarket,
+.guide-world .price-chart-end.price-chart-cardmarket { stroke: var(--chart-cardmarket); }
 .guide-world .price-chart-typical { stroke: var(--orange); stroke-dasharray: 6 5; stroke-width: 2; vector-effect: non-scaling-stroke; }
-.guide-world .price-chart-typical-label { background: var(--paper); color: var(--orange); font-size: .875rem; font-weight: 700; line-height: 1.3; padding: 0 .3rem; left: .25rem; position: absolute; top: var(--at); transform: translateY(-115%); white-space: nowrap; }
-.guide-world .price-chart-axis { color: var(--muted); font-size: .875rem; grid-column: 2; height: 1.75rem; position: relative; }
-.guide-world .price-chart-axis span { left: var(--at); position: absolute; top: .3rem; transform: translateX(-50%); white-space: nowrap; }
+/* The latest price, beside the line's end. */
+.guide-world .price-chart-tag { --tx: calc(-100% - .5rem); --ty: calc(-100% - .45rem); background: var(--ink); color: var(--paper); font: 700 1.0625rem/1.15 "Barlow Condensed", sans-serif; inset-block-start: var(--y); inset-inline-start: var(--x); padding: .1rem .45rem; pointer-events: none; position: absolute; translate: var(--tx) var(--ty); white-space: nowrap; }
+.guide-world .price-chart-tag.is-right { --tx: .5rem; }
+.guide-world .price-chart-tag.is-below { --ty: .45rem; }
+.guide-world .price-chart-tag-cardmarket { background: var(--chart-cardmarket); }
+/* A pointer on the chart: a crosshair on the nearest day and its prices. */
+.guide-world .price-chart-scrub { inset: 0; pointer-events: none; position: absolute; visibility: hidden; }
+.guide-world .price-chart-plot.is-scrubbing .price-chart-scrub { visibility: visible; }
+.guide-world .price-chart-plot.is-scrubbing .price-chart-tag { visibility: hidden; }
+.guide-world .price-chart-crosshair { background: color-mix(in srgb, var(--ink) 45%, transparent); inline-size: 1px; inset-block: 0; inset-inline-start: var(--x); position: absolute; }
+.guide-world .price-chart-marker { background: var(--ink); block-size: .8rem; border: 2px solid var(--paper); border-radius: 50%; inline-size: .8rem; inset-block-start: var(--y); inset-inline-start: var(--x); position: absolute; translate: -50% -50%; }
+.guide-world .price-chart-marker-cardmarket { background: var(--chart-cardmarket); }
+.guide-world .price-chart-tip { background: var(--paper); border: 1px solid var(--ink); box-shadow: .25rem .25rem 0 var(--ink); display: grid; inset-block-start: var(--top, .5rem); inset-inline-start: var(--left, 0); padding: .3rem .6rem .35rem; position: absolute; white-space: nowrap; z-index: 2; }
+.guide-world .price-chart-tip-date { color: var(--muted); font-size: .75rem; }
+.guide-world .price-chart-tip-price { font: 700 1.25rem/1.15 "Barlow Condensed", sans-serif; }
+.guide-world .price-chart-tip-cardmarket { color: var(--chart-cardmarket); }
+.guide-world .price-chart-axis { color: var(--muted); container-type: inline-size; font-size: .75rem; grid-column: 2; height: 1.75rem; position: relative; }
+/* A narrow axis keeps only its first and last day; month gridlines stay. */
+@container (max-width: 20rem) { .guide-world .price-chart-axis span:not(.edge-start, .edge-end) { display: none; } }
+.guide-world .price-chart-axis span { left: var(--at); position: absolute; top: .35rem; transform: translateX(-50%); white-space: nowrap; }
 .guide-world .price-chart-axis .edge-start { transform: none; }
 .guide-world .price-chart-axis .edge-end { transform: translateX(-100%); }
 .guide-world .price-chart figcaption { color: var(--muted); font-size: .875rem; margin-top: .5rem; max-width: 70ch; }
