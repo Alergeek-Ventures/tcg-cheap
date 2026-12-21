@@ -3082,8 +3082,8 @@ msgstr "Mikor éri meg"
 
 #: lib/tcg_cheap_web/live/card_value_live.ex:522
 #, elixir-autogen, elixir-format
-msgid "Liczymy angielskie karty bez oceny, które co najmniej jeden polski sklep ma dziś na stanie. Każda karta liczy się raz, z ceną najtańszej oferty w polskim sklepie. Sklepy z zagranicy pomijamy, bo ich ceny zawierają wysyłkę."
-msgstr "Azokat az angol, nem gradelt kártyákat számoljuk, amelyeket ma legalább egy lengyel bolt raktáron tart. Minden kártya egyszer számít, a legolcsóbb lengyel bolti ajánlat árával. A külföldi boltokat kihagyjuk, mert az áraikban benne van a szállítás."
+msgid "Liczymy angielskie karty bez oceny, które co najmniej jeden polski sklep ma dziś na stanie. Każda karta liczy się raz, z ceną najtańszej oferty w polskim sklepie, bez dostawy. Sklepy z zagranicy pomijamy, bo ich ceny zawierają wysyłkę."
+msgstr "Azokat az angol, nem gradelt kártyákat számoljuk, amelyeket ma legalább egy lengyel bolt raktáron tart. Minden kártya egyszer számít, a legolcsóbb lengyel bolti ajánlat árával, szállítás nélkül. A külföldi boltokat kihagyjuk, mert az áraikban benne van a szállítás."
 
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:601
 #, elixir-autogen, elixir-format

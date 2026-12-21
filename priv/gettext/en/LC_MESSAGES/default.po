@@ -3082,8 +3082,8 @@ msgstr "When it pays off"
 
 #: lib/tcg_cheap_web/live/card_value_live.ex:522
 #, elixir-autogen, elixir-format
-msgid "Liczymy angielskie karty bez oceny, które co najmniej jeden polski sklep ma dziś na stanie. Każda karta liczy się raz, z ceną najtańszej oferty w polskim sklepie. Sklepy z zagranicy pomijamy, bo ich ceny zawierają wysyłkę."
-msgstr "We count ungraded English cards that at least one Polish shop has in stock today. Each card counts once, at its cheapest offer in a Polish shop. We leave out shops abroad, as their prices include delivery."
+msgid "Liczymy angielskie karty bez oceny, które co najmniej jeden polski sklep ma dziś na stanie. Każda karta liczy się raz, z ceną najtańszej oferty w polskim sklepie, bez dostawy. Sklepy z zagranicy pomijamy, bo ich ceny zawierają wysyłkę."
+msgstr "We count ungraded English cards that at least one Polish shop has in stock today. Each card counts once, at its cheapest offer in a Polish shop, without delivery. We leave out shops abroad, as their prices include delivery."
 
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:601
 #, elixir-autogen, elixir-format
