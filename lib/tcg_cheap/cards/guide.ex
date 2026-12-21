@@ -389,8 +389,18 @@ defmodule TcgCheap.Cards.Guide do
         else: catalogue_cards(filters, words, expansion, market)
 
     query
+    |> expansions_filter(Map.get(filters, :expansions))
     |> rarity_filter(Map.get(filters, :rarity))
     |> band_filter(Map.get(filters, :band), market)
+  end
+
+  # A caller narrowing to sets it picked itself (the home page's banner):
+  # the same query and order, with the set list as one more narrowing.
+  defp expansions_filter(query, nil), do: query
+  defp expansions_filter(query, []), do: where(query, false)
+
+  defp expansions_filter(query, ids) do
+    where(query, [_, s, _, _], s.cardmarket_expansion_id in ^ids)
   end
 
   # One rarity, for a list that contrasts cards of the same class.

@@ -2,14 +2,20 @@ defmodule TcgCheapWeb.HomeLive do
   @moduledoc """
   The region's home page, in the order a visitor needs it:
 
+    0. the most valuable in-stock cards that can also be pulled, from sets
+       with their own odds and a buyable booster
+       (`TcgCheap.Sealed.HomeBanner`), in the set banner's shape, where a
+       shop of the region has any such card in stock;
     1. one search across products and cards (`?q=`), its first results right
        here and the whole list one link away; narrowing it to products or
        cards (`?w=produkty`, `?w=karty`) leads to that list, the query with it;
     2. today's deals in the region's market in one row (`TcgCheap.Sealed.Deals`):
        its shops' and, in Poland, the retail chains' alike, a chain's price
        rated against the shops';
-    3. our articles;
-    4. the rest: the two lists' doors and the newest sets.
+    3. our articles.
+
+  The page title is not shown: the banner or the search opens the page, so
+  the `h1` stays in the markup for assistive technology only.
 
   The lists themselves live at `/produkty` and `/karty`.
   """
@@ -18,11 +24,12 @@ defmodule TcgCheapWeb.HomeLive do
 
   use Gettext, backend: TcgCheapWeb.Gettext
 
+  import TcgCheapWeb.BrowseLive.ChaseBanners, only: [set_chase: 1]
   import TcgCheapWeb.ListingComponents
   import TcgCheapWeb.SiteComponents
 
   alias TcgCheap.Cards
-  alias TcgCheap.Sealed.{BoosterGuide, Deals, Expansions, ProductList, RetailDeal}
+  alias TcgCheap.Sealed.{BoosterGuide, Deals, HomeBanner, ProductList, RetailDeal}
 
   alias TcgCheapWeb.Article.Layouts, as: ArticleLayouts
   alias TcgCheapWeb.ArticleComponents
@@ -35,7 +42,6 @@ defmodule TcgCheapWeb.HomeLive do
     OfferComponents,
     Paths,
     Region,
-    RegionText,
     SEO,
     SiteSearch,
     VisitorLocation
@@ -43,27 +49,20 @@ defmodule TcgCheapWeb.HomeLive do
 
   # Each kind's first results: enough to recognise the right one.
   @results 4
-  @sets 6
-  @news_days 120
   # A search narrowed to one kind is its list's own search.
   @lists ~w(produkty karty)
 
   @impl true
   def mount(_params, _session, socket) do
-    # The deals and the products door's numbers are the region's market's.
-    # The cards door counts the region's singles, where shops sell them.
     region = socket.assigns.region
-    today = Date.utc_today()
 
     {:ok,
      socket
      |> VisitorLocation.assign_location()
      |> assign(
        deals: Deals.current(region.market),
-       sealed: Deals.market(region.market),
-       singles: if(Region.singles?(region), do: Cards.SinglesBanner.market(region.market)),
        articles: articles(region),
-       sets: news_sets(today)
+       pull: pull_tile(region)
      )
      |> stream_configure(:found_products, dom_id: &"home-product-#{&1.product.slug}")
      |> stream_configure(:found_cards, dom_id: &"home-card-#{&1.card.id}")}
@@ -156,13 +155,11 @@ defmodule TcgCheapWeb.HomeLive do
     {Enum.take(available ++ unavailable, @results), count + out_count}
   end
 
-  # Sets still to come or out for a few months: news, not the whole catalogue.
-  defp news_sets(today) do
-    since = Date.add(today, -@news_days)
-
-    @sets
-    |> Expansions.latest()
-    |> Enum.filter(&(&1.released_on && Date.compare(&1.released_on, since) != :lt))
+  # The most valuable cards in the region's shops (see
+  # `TcgCheap.Sealed.HomeBanner`), in a region with singles shops; none
+  # there or without a card in stock.
+  defp pull_tile(region) do
+    if Region.singles?(region), do: HomeBanner.read(region.market)
   end
 
   # The region's articles, each with a cover of its own drawn from what it
@@ -382,9 +379,25 @@ defmodule TcgCheapWeb.HomeLive do
           />
         </.site_header>
         <main id="home-main" class="guide-main home-main">
-          <section id="home-intro" class="home-intro" aria-labelledby="guide-title">
-            <h1 id="guide-title">{gettext("Czy to dobra cena?")}</h1>
-            <p id="guide-promise">{RegionText.products_promise()}</p>
+          <h1 id="guide-title" class="sr-only">{gettext("Czy to dobra cena?")}</h1>
+          <section
+            :if={@pull}
+            id="home-pull"
+            class="home-section set-intro"
+            aria-labelledby="home-pull-title"
+          >
+            <h2 id="home-pull-title" class="sr-only">
+              {gettext("Najcenniejsza karta, którą wylosujesz albo kupisz")}
+            </h2>
+            <.set_chase
+              variant={:shops}
+              tops={@pull.tops}
+              top={hd(@pull.tops)}
+              next={tl(@pull.tops)}
+              booster={hd(@pull.tops).booster}
+              count={@pull.count}
+              cards_href={Paths.cards(dostepne: "1")}
+            />
           </section>
           <%!-- The page's own child, so on a phone it stays stuck down the whole page.
                Without LiveView the form still searches: a GET to this page. --%>
@@ -492,70 +505,6 @@ defmodule TcgCheapWeb.HomeLive do
                   >{article.title}</.link>
                 </h3>
                 <p lang={article.lang}>{article.text}</p>
-              </li>
-            </ul>
-          </section>
-
-          <div id="home-doors" class="home-doors">
-            <.door
-              id="home-products"
-              title={gettext("Produkty")}
-              href={Paths.products()}
-              text={gettext("Boostery, ETB, boxy, puszki i kolekcje: najtańszy sklep i ocena ceny.")}
-            >
-              <:fact :if={@sealed.in_stock > 0}>
-                {gettext("%{count} w dobrej cenie dziś", count: Format.number(@sealed.good))}
-              </:fact>
-              <:fact :if={@sealed.in_stock > 0}>
-                {ngettext(
-                  "%{number} produkt na stanie",
-                  "%{number} produkty na stanie",
-                  @sealed.in_stock,
-                  number: Format.number(@sealed.in_stock)
-                )}
-              </:fact>
-            </.door>
-            <.door
-              id="home-cards"
-              title={gettext("Karty")}
-              href={Paths.cards()}
-              text={
-                # Shops' prices only where the region has singles shops.
-                if(@singles,
-                  do: gettext("Angielskie karty: ceny w sklepach i na Cardmarket."),
-                  else: gettext("Angielskie karty: ceny na Cardmarket.")
-                )
-              }
-            >
-              <:fact :if={@singles}>
-                {ngettext(
-                  "%{number} karta na stanie",
-                  "%{number} karty na stanie",
-                  @singles.in_stock,
-                  number: Format.number(@singles.in_stock)
-                )}
-              </:fact>
-            </.door>
-          </div>
-
-          <section
-            :if={@sets != []}
-            id="home-sets"
-            class="home-section"
-            aria-labelledby="home-sets-title"
-          >
-            <div class="home-section-head">
-              <h2 id="home-sets-title">{gettext("Nowe sety")}</h2>
-            </div>
-            <ul class="home-sets">
-              <li :for={set <- @sets} id={"home-set-#{set.id}"}>
-                <.link navigate={SEO.Expansion.path(set.id, set.name)} class="home-set">
-                  <span :if={set.logo_url} class="home-set-logo">
-                    <img src={set.logo_url} alt="" loading="lazy" />
-                  </span>
-                  <span class="home-set-name">{set.name}</span>
-                  <span class="home-set-when">{release_line(set.released_on)}</span>
-                </.link>
               </li>
             </ul>
           </section>
@@ -801,33 +750,4 @@ defmodule TcgCheapWeb.HomeLive do
 
   # A shop abroad's price includes its delivery, and the name says so.
   defp shop_name({:shop, shop}), do: OfferComponents.priced_shop_name(%{shop: shop})
-
-  attr :id, :string, required: true
-  attr :title, :string, required: true
-  attr :href, :string, required: true
-  attr :text, :string, required: true
-  slot :fact
-
-  # A list's door: the whole card leads to the list.
-  defp door(assigns) do
-    ~H"""
-    <section id={@id} class="home-door" aria-labelledby={"#{@id}-title"}>
-      <h2 id={"#{@id}-title"}>
-        <.link navigate={@href} class="home-door-link">{@title}&nbsp;→</.link>
-      </h2>
-      <p class="home-door-text">{@text}</p>
-      <ul :if={@fact != []} class="home-door-facts">
-        <li :for={fact <- @fact}>{render_slot(fact)}</li>
-      </ul>
-    </section>
-    """
-  end
-
-  # A set's release day: still to come, or when it came out.
-  defp release_line(released_on) do
-    case Date.diff(released_on, Date.utc_today()) do
-      days when days >= 0 -> gettext("premiera %{when}", when: Format.days_until(days))
-      _past -> gettext("wydany %{date}", date: Format.date(released_on))
-    end
-  end
 end

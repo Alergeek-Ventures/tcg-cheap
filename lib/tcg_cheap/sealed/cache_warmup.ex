@@ -25,6 +25,7 @@ defmodule TcgCheap.Sealed.CacheWarmup do
     Cache,
     Deals,
     Expansions,
+    HomeBanner,
     Market,
     SetStock,
     ShopDirectory,
@@ -129,7 +130,6 @@ defmodule TcgCheap.Sealed.CacheWarmup do
 
   defp reads do
     shared = [
-      fn -> Expansions.latest(1) end,
       &BoosterGuide.guide/0,
       &Cards.Expensive.overview/0,
       &Cards.Value.guide/0,
@@ -137,19 +137,19 @@ defmodule TcgCheap.Sealed.CacheWarmup do
       &ShopDirectory.counts/0
     ]
 
-    # Each region's home page: its deals and its products door's numbers.
-    deals =
-      for market <- Market.all(),
-          do: [fn -> Deals.current(market) end, fn -> Deals.market(market) end]
+    # Each region's home page and its deals.
+    deals = for market <- Market.all(), do: fn -> Deals.current(market) end
 
     # The newest sets each region's footer shows, per market.
     newest_sets =
       for market <- Market.all(), do: fn -> Expansions.newest(1, market) end
 
+    # The singles banner, and with it the home page's banner of the dearest cards in stock
+    # (`TcgCheap.Sealed.HomeBanner`), read the same way.
     banners =
       for market <- Market.all(),
           Shops.singles?(market),
-          do: fn -> Cards.SinglesBanner.market(market) end
+          do: [fn -> Cards.SinglesBanner.market(market) end, fn -> HomeBanner.read(market) end]
 
     # Each singles market's card list in its default (all cards) scope.
     discoveries =
@@ -181,7 +181,7 @@ defmodule TcgCheap.Sealed.CacheWarmup do
     shared ++
       List.flatten(deals) ++
       newest_sets ++
-      banners ++
+      List.flatten(banners) ++
       discoveries ++
       stock ++
       List.flatten(guides) ++ graded

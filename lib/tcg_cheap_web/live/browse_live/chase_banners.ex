@@ -170,124 +170,384 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
   attr :booster, :map, required: true
   attr :count, :integer, required: true
   attr :cards_href, :string, required: true
+  # `:set_page` is the set's own banner; `:shops` (the home page) shows the
+  # dearest in-stock cards that can also be pulled (their sets state their
+  # own odds and have a buyable booster), across sets: each card's cheapest
+  # shop offer beside its Cardmarket price, and the set in its identity
+  # line, since there is no set logo to name it.
+  attr :variant, :atom, default: :set_page
+  # The home variant rotates through these (the first shown, the rest
+  # hidden); the set page's single card arrives as `top`/`next`.
+  attr :tops, :list, default: []
 
   def set_chase(assigns) do
+    assigns = assign(assigns, :top_booster, Map.get(assigns.top, :booster, assigns.booster))
+
     ~H"""
-    <div
-      id="set-chase"
-      class="set-chase"
-      data-track-context
-      data-track-placement="banner"
-      data-track-card={@top.card.id}
-      data-track-card-name={@top.card.name}
-    >
-      <.link
-        class="set-chase-art"
-        navigate={Paths.localize(@top.path)}
-        data-track="card_clicked"
-        tabindex="-1"
-        aria-hidden="true"
+    <%= if @variant == :shops do %>
+      <div
+        id={"set-chase-#{chase_fingerprint(@tops, @count)}"}
+        class="set-chase"
+        phx-hook=".ChaseRotation"
+        phx-update="ignore"
       >
-        <.chase_art top={@top} hero?={true} />
-      </.link>
-      <div class="set-chase-head">
-        <p class="set-chase-kicker">{gettext("Najcenniejsza karta w secie")}</p>
-        <h2 class="set-chase-name">
-          <.link
-            navigate={Paths.localize(@top.path)}
-            data-track="card_clicked"
-          >{@top.card.name}</.link>
-        </h2>
-        <p class="set-chase-meta">{chase_identity(@top.card)}</p>
-      </div>
-      <div class="set-chase-pair">
-        <.link
-          :if={@top.packs && @booster}
-          id="set-chase-pull"
-          class="set-chase-side set-chase-pull"
-          navigate={Paths.product(@booster.product.slug)}
-        >
-          <.chase_pull_copy top={@top} booster={@booster} />
-        </.link>
-        <p :if={!@top.packs || !@booster} id="set-chase-pull" class="set-chase-side set-chase-pull">
-          <.chase_pull_copy top={@top} booster={@booster} />
-        </p>
-        <span class="set-chase-or" aria-hidden="true">{gettext("albo")}</span>
-        <.link
-          id="set-chase-buy"
-          class="set-chase-side set-chase-buy"
-          navigate={Paths.localize(@top.path)}
-          data-track="card_clicked"
-        >
-          <span class="set-chase-label">{gettext("Kupisz ją za")}</span>
-          <strong>{Format.price(@top.price)}</strong>
-          <span class="set-chase-detail">{chase_source(:cardmarket)}</span>
-        </.link>
-      </div>
-      <div :if={@next != []} class="set-chase-rest">
-        <h3 id="set-chase-next-title" class="set-chase-kicker">
-          {gettext("Kolejne: wylosujesz albo kupisz")}
-        </h3>
-        <ul id="set-chase-next" class="set-chase-more" aria-labelledby="set-chase-next-title">
-          <li
-            :for={top <- @next}
+        <div class="set-chase-slides">
+          <div
+            :for={{top, index} <- Enum.with_index(@tops)}
+            class="set-chase-slide set-chase"
+            hidden={index > 0}
+            inert={index > 0}
             data-track-context
             data-track-placement="banner"
             data-track-card={top.card.id}
             data-track-card-name={top.card.name}
           >
-            <div class="set-chase-mini">
-              <.link
-                class="set-chase-mini-thumb"
-                navigate={Paths.localize(top.path)}
-                data-track="card_clicked"
-                tabindex="-1"
-                aria-hidden="true"
-              >
-                <.chase_art top={top} />
-              </.link>
-              <.link
-                class="set-chase-mini-name"
-                navigate={Paths.localize(top.path)}
-                data-track="card_clicked"
-              >{top.card.name}</.link>
-              <span class="set-chase-mini-meta">{chase_identity(top.card)}</span>
-              <span class="set-chase-chips">
-                <.link
-                  :if={top.packs && @booster}
-                  class="set-chase-chip set-chase-chip-pull"
-                  navigate={Paths.product(@booster.product.slug)}
-                >
-                  <span class="sr-only">{gettext("wylosujesz średnio: ")}</span>{chase_pull_short(top)}
-                </.link>
-                <span
-                  :if={!top.packs || !@booster}
-                  class={[
-                    "set-chase-chip set-chase-chip-pull",
-                    !top.packs && "set-chase-chip-unknown"
-                  ]}
-                >
-                  <span class="sr-only">{gettext("wylosujesz: ")}</span>{chase_pull_short(top)}
-                </span>
-                <.link
-                  class="set-chase-chip set-chase-chip-buy"
-                  navigate={Paths.localize(top.path)}
-                  data-track="card_clicked"
-                >
-                  <span class="sr-only">{gettext("kupisz za ")}</span>{Format.price(top.price)}
-                </.link>
-              </span>
-            </div>
-          </li>
-        </ul>
+            <.chase_main
+              top={top}
+              next={chase_next(@tops, index)}
+              booster={top.booster}
+              variant={:shops}
+              id_suffix={"-#{index}"}
+              eager?={index == 0}
+            />
+          </div>
+        </div>
+        <.chase_foot
+          count={@count}
+          priced?={true}
+          shops?={true}
+          pause?={length(@tops) > 1}
+          href={@cards_href}
+        />
       </div>
-      <.chase_foot count={@count} priced?={true} href={@cards_href} />
-    </div>
+
+      <script :type={Phoenix.LiveView.ColocatedHook} name=".ChaseRotation">
+        export default {
+          mounted() {
+            const root = this.el;
+            const slides = Array.from(root.querySelectorAll(".set-chase-slide"));
+            if (slides.length < 2) return;
+            const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+            const button = root.querySelector(".set-chase-pause");
+            let index = 0;
+            let timer = null;
+            let leaveTimer = null;
+            // An explicit pause outlives a remount (new banner data).
+            const pausedKey = "set-chase-paused";
+            const remember = (value) => {
+              try {
+                if (value) window.sessionStorage.setItem(pausedKey, "1");
+                else window.sessionStorage.removeItem(pausedKey);
+              } catch (_error) {}
+            };
+            let paused = false;
+            try {
+              paused = window.sessionStorage.getItem(pausedKey) === "1";
+            } catch (_error) {}
+            let hovering = root.matches(":hover");
+            let focusing = root.contains(document.activeElement);
+            let leaving = null;
+
+            // Parked slides leave the flow by visibility, not display, so
+            // every slide stays in the one grid cell and the stack keeps
+            // the tallest slide's height; the server's `hidden` is only
+            // the no-JS fallback.
+            const park = (slide) => {
+              slide.removeAttribute("hidden");
+              slide.classList.add("is-off");
+              slide.classList.remove("is-enter", "is-leaving");
+              slide.inert = true;
+              slide.setAttribute("aria-hidden", "true");
+            };
+            const wake = (slide) => {
+              slide.removeAttribute("hidden");
+              slide.classList.remove("is-off");
+              slide.removeAttribute("aria-hidden");
+              slide.inert = false;
+            };
+            const finishLeaving = () => {
+              if (leaveTimer !== null) {
+                window.clearTimeout(leaveTimer);
+                leaveTimer = null;
+              }
+              if (leaving) {
+                park(leaving);
+                leaving = null;
+              }
+            };
+            const show = (n) => {
+              finishLeaving();
+              const current = slides[index];
+              const next = slides[n];
+              slides.forEach((slide, k) => {
+                if (k !== index && k !== n) park(slide);
+              });
+              wake(next);
+              next.classList.add("is-enter");
+              void next.offsetWidth;
+              next.classList.remove("is-enter");
+              // The outgoing slide stops taking focus and clicks at once;
+              // only its fade-out runs on.
+              current.inert = true;
+              current.classList.add("is-leaving");
+              leaving = current;
+              leaveTimer = window.setTimeout(finishLeaving, 450);
+              index = n;
+            };
+            const advance = () => show((index + 1) % slides.length);
+            const stop = () => {
+              if (timer !== null) {
+                window.clearInterval(timer);
+                timer = null;
+              }
+            };
+            const start = () => {
+              if (reduce.matches || paused || hovering || focusing || document.hidden || timer !== null) return;
+              timer = window.setInterval(advance, 7000);
+            };
+            const sync = () => {
+              if (reduce.matches || paused || hovering || focusing || document.hidden) stop();
+              else start();
+              if (button) {
+                button.setAttribute(
+                  "aria-label",
+                  paused ? button.dataset.resumeLabel : button.dataset.pauseLabel
+                );
+                button.toggleAttribute("data-paused", paused);
+              }
+            };
+            slides.forEach((slide, k) => {
+              if (k !== 0) park(slide);
+            });
+            // The rotation runs from here on, so its control shows (CSS
+            // still hides it under reduced motion), paused or not.
+            if (button) button.hidden = false;
+            if (button) {
+              button.addEventListener("click", () => {
+                paused = !paused;
+                remember(paused);
+                sync();
+              });
+            }
+            root.addEventListener("mouseenter", () => { hovering = true; sync(); });
+            root.addEventListener("mouseleave", () => { hovering = false; sync(); });
+            root.addEventListener("focusin", () => { focusing = true; sync(); });
+            root.addEventListener("focusout", (event) => {
+              if (!root.contains(event.relatedTarget)) { focusing = false; sync(); }
+            });
+            document.addEventListener("visibilitychange", sync);
+            if (reduce.addEventListener) reduce.addEventListener("change", sync);
+            // A live navigation away removes the banner: drop the timers and
+            // the listeners outside it.
+            this.cleanup = () => {
+              stop();
+              finishLeaving();
+              document.removeEventListener("visibilitychange", sync);
+              if (reduce.removeEventListener) reduce.removeEventListener("change", sync);
+            };
+            sync();
+          },
+          destroyed() {
+            if (this.cleanup) this.cleanup();
+          },
+        };
+      </script>
+    <% else %>
+      <div
+        id="set-chase"
+        class="set-chase"
+        data-track-context
+        data-track-placement="banner"
+        data-track-card={@top.card.id}
+        data-track-card-name={@top.card.name}
+      >
+        <.chase_main
+          top={@top}
+          next={@next}
+          booster={@top_booster}
+          variant={@variant}
+          id_suffix=""
+          eager?={true}
+        />
+        <.chase_foot count={@count} priced?={true} shops?={false} href={@cards_href} />
+      </div>
+    <% end %>
     """
   end
 
   attr :top, :map, required: true
+  attr :next, :list, required: true
+  attr :booster, :map, required: true
+  attr :variant, :atom, default: :set_page
+  attr :id_suffix, :string, default: ""
+  attr :eager?, :boolean, default: true
+
+  # One card in the banner's shape: its art, name and set line, what pulling
+  # it costs against buying it, and the cards that follow it in `next`.
+  defp chase_main(assigns) do
+    assigns = assign(assigns, :top_booster, Map.get(assigns.top, :booster, assigns.booster))
+
+    ~H"""
+    <.link
+      class="set-chase-art"
+      navigate={Paths.localize(@top.path)}
+      data-track="card_clicked"
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      <.chase_art top={@top} hero?={true} eager?={@eager?} />
+    </.link>
+    <div class="set-chase-head">
+      <p class="set-chase-kicker">
+        {if(@variant == :shops,
+          do: gettext("Najcenniejsza karta, którą wylosujesz albo kupisz"),
+          else: gettext("Najcenniejsza karta w secie")
+        )}
+      </p>
+      <h2 class="set-chase-name">
+        <.link
+          navigate={Paths.localize(@top.path)}
+          data-track="card_clicked"
+        >{@top.card.name}</.link>
+      </h2>
+      <p class="set-chase-meta">
+        <%= if @variant == :shops do %>
+          {@top.expansion_name} · {chase_identity(@top.card)}
+        <% else %>
+          {chase_identity(@top.card)}
+        <% end %>
+      </p>
+    </div>
+    <div class="set-chase-pair">
+      <.link
+        :if={@top.packs && @top_booster}
+        id={"set-chase-pull#{@id_suffix}"}
+        class="set-chase-side set-chase-pull"
+        navigate={Paths.product(@top_booster.product.slug)}
+      >
+        <.chase_pull_copy top={@top} booster={@top_booster} />
+      </.link>
+      <p
+        :if={!@top.packs || !@top_booster}
+        id={"set-chase-pull#{@id_suffix}"}
+        class="set-chase-side set-chase-pull"
+      >
+        <.chase_pull_copy top={@top} booster={@top_booster} />
+      </p>
+      <span class="set-chase-or" aria-hidden="true">{gettext("albo")}</span>
+      <.link
+        id={"set-chase-buy#{@id_suffix}"}
+        class="set-chase-side set-chase-buy"
+        navigate={Paths.localize(@top.path)}
+        data-track="card_clicked"
+      >
+        <span class="set-chase-label">{gettext("Kupisz ją za")}</span>
+        <%= if @variant == :shops do %>
+          <strong>{Format.price(@top.offer.price)}</strong>
+          <%!-- One detail: the pair's subgrid has three rows, and a fourth
+               child would land on the third's row. --%>
+          <span class="set-chase-detail">
+            {gettext("w %{shop}", shop: card_shop_name(@top.offer))}<br />{gettext(
+              "na Cardmarket: %{price}",
+              price: Format.price(@top.price)
+            )}
+          </span>
+        <% else %>
+          <strong>{Format.price(@top.price)}</strong>
+          <span class="set-chase-detail">{chase_source(:cardmarket)}</span>
+        <% end %>
+      </.link>
+    </div>
+    <div :if={@next != []} class="set-chase-rest">
+      <h3 id={"set-chase-next-title#{@id_suffix}"} class="set-chase-kicker">
+        {gettext("Kolejne: wylosujesz albo kupisz")}
+      </h3>
+      <ul
+        id={"set-chase-next#{@id_suffix}"}
+        class="set-chase-more"
+        aria-labelledby={"set-chase-next-title#{@id_suffix}"}
+      >
+        <li
+          :for={top <- @next}
+          data-track-context
+          data-track-placement="banner"
+          data-track-card={top.card.id}
+          data-track-card-name={top.card.name}
+        >
+          <div class="set-chase-mini">
+            <.link
+              class="set-chase-mini-thumb"
+              navigate={Paths.localize(top.path)}
+              data-track="card_clicked"
+              tabindex="-1"
+              aria-hidden="true"
+            >
+              <.chase_art top={top} />
+            </.link>
+            <.link
+              class="set-chase-mini-name"
+              navigate={Paths.localize(top.path)}
+              data-track="card_clicked"
+            >{top.card.name}</.link>
+            <span class="set-chase-mini-meta">{chase_identity(top.card)}</span>
+            <span class="set-chase-chips">
+              <.link
+                :if={top.packs && top_booster(top, @booster)}
+                class="set-chase-chip set-chase-chip-pull"
+                navigate={Paths.product(top_booster(top, @booster).product.slug)}
+              >
+                <span class="sr-only">{gettext("wylosujesz średnio: ")}</span>{chase_pull_short(top)}
+              </.link>
+              <span
+                :if={!top.packs || !top_booster(top, @booster)}
+                class={[
+                  "set-chase-chip set-chase-chip-pull",
+                  !top.packs && "set-chase-chip-unknown"
+                ]}
+              >
+                <span class="sr-only">{gettext("wylosujesz: ")}</span>{chase_pull_short(top)}
+              </span>
+              <.link
+                class="set-chase-chip set-chase-chip-buy"
+                navigate={Paths.localize(top.path)}
+                data-track="card_clicked"
+              >
+                <span class="sr-only">{gettext("kupisz za ")}</span>{if(@variant == :shops,
+                  do: Format.price(top.offer.price),
+                  else: Format.price(top.price)
+                )}
+              </.link>
+            </span>
+          </div>
+        </li>
+      </ul>
+    </div>
+    """
+  end
+
+  # A fingerprint of everything the rotating banner renders (its cards with
+  # their offers, images and boosters, and the footer's count): the ignored
+  # subtree's id, so LiveView replaces it and the rotation hook remounts
+  # when a fetch changed the banner.
+  @doc false
+  def chase_fingerprint(tops, count), do: :erlang.phash2({tops, count})
+
+  # The three cards after `index` in `tops`, wrapping around the list, so a
+  # rotating slide's "Kolejne" are the next three the rotation reaches.
+  @doc false
+  def chase_next(tops, index) do
+    count = length(tops)
+
+    if count <= 1 do
+      []
+    else
+      Enum.map(1..min(3, count - 1), &Enum.at(tops, rem(index + &1, count)))
+    end
+  end
+
+  attr :top, :map, required: true
   attr :hero?, :boolean, default: false
+  attr :eager?, :boolean, default: true
 
   def chase_art(assigns) do
     ~H"""
@@ -302,12 +562,15 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
       alt=""
       width="600"
       height="825"
-      loading={if(@hero?, do: "eager", else: "lazy")}
+      loading={if(@hero? && @eager?, do: "eager", else: "lazy")}
       class={if(@hero?, do: "set-chase-img", else: "set-chase-mini-art")}
     />
     <span
       :if={!@top.image}
-      class={[if(@hero?, do: "set-chase-img", else: "set-chase-mini-art"), "set-chase-noart"]}
+      class={[
+        if(@hero?, do: "set-chase-img", else: "set-chase-mini-art"),
+        "set-chase-noart"
+      ]}
       aria-hidden="true"
     >
       <span class="set-chase-noart-number">{@top.card.number}</span>
@@ -370,20 +633,59 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
 
   def chase_source(:cardmarket), do: gettext("na Cardmarket")
 
+  # The card's own booster where the variant carries one (the home page's
+  # cards come from several sets), else the banner's.
+  @doc false
+  def top_booster(top, fallback), do: Map.get(top, :booster, fallback)
+
   attr :count, :integer, required: true
   attr :priced?, :boolean, required: true
   attr :href, :string, required: true
+  # The shops variant: shop prices are compared prices, with delivery where
+  # a shop abroad is the cheapest, so the footnote does not claim otherwise.
+  attr :shops?, :boolean, default: false
+  attr :pause?, :boolean, default: false
 
   def chase_foot(assigns) do
     ~H"""
     <p class="set-chase-foot">
-      <span :if={@priced?}>{gettext("Ceny bez dostawy, szanse to szacunki.")}</span>
-      <a :if={@count > 0} href={@href}>{ngettext(
-        "Wszystkie karty (%{cards})",
-        "Wszystkie %{cards} karty",
-        @count,
-        cards: Format.number(@count)
+      <span :if={@priced?}>{if(@shops?,
+        do: gettext("Ceny sklepów, szanse to szacunki."),
+        else: gettext("Ceny bez dostawy, szanse to szacunki.")
+      )}</span>
+      <a :if={@count > 0} href={@href}>{if(@shops?,
+        do:
+          ngettext(
+            "Wszystkie karty w sklepach (%{cards})",
+            "Wszystkie %{cards} karty w sklepach",
+            @count,
+            cards: Format.number(@count)
+          ),
+        else:
+          ngettext(
+            "Wszystkie karty (%{cards})",
+            "Wszystkie %{cards} karty",
+            @count,
+            cards: Format.number(@count)
+          )
       )}</a>
+      <button
+        :if={@pause?}
+        type="button"
+        hidden
+        class="set-chase-pause"
+        data-pause-label={gettext("Wstrzymaj rotację kart")}
+        data-resume-label={gettext("Wznów rotację kart")}
+        aria-label={gettext("Wstrzymaj rotację kart")}
+      >
+        <svg class="set-chase-pause-icon" viewBox="0 0 16 16" aria-hidden="true">
+          <rect x="3.5" y="2.5" width="3" height="11" rx="1" />
+          <rect x="9.5" y="2.5" width="3" height="11" rx="1" />
+        </svg>
+        <svg class="set-chase-play-icon" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M5 2.9v10.2a.9.9 0 0 0 1.37.77l8.1-5.1a.9.9 0 0 0 0-1.54l-8.1-5.1A.9.9 0 0 0 5 2.9Z" />
+        </svg>
+      </button>
     </p>
     """
   end

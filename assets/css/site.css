@@ -346,7 +346,7 @@ html:has(.guide-world .site-header) { scroll-padding-block-start: calc(5rem + 1p
 .guide-world #guide-results-title { scroll-margin-block-start: calc(var(--guide-search-gap) + var(--guide-search-size)); }
 /* A set page: the set's logo (or its name without one) centred above the
    most valuable card, then its products, pull rates and cards. */
-.guide-world #set-intro { container: set-intro / inline-size; }
+.guide-world .set-intro { container: set-intro / inline-size; }
 .guide-world .set-title { align-items: center; display: grid; gap: .5rem; grid-template-columns: 3rem minmax(0, 1fr) 3rem; padding-block: clamp(.75rem, .5rem + 1cqi, 1.5rem); }
 .guide-world .set-title h1 { font-size: clamp(2rem, 1.4rem + 2.4vw, 2.75rem); grid-column: 2; justify-self: center; line-height: 1; min-inline-size: 0; overflow-wrap: break-word; text-align: center; }
 .guide-world .set-title .set-close { grid-column: 3; }
@@ -419,8 +419,49 @@ html:has(.guide-world .site-header) { scroll-padding-block-start: calc(5rem + 1p
 .guide-world .set-chase-chip-pull { background: var(--ink); color: var(--bench-light); }
 .guide-world .set-chase-chip-unknown { background: none; box-shadow: inset 0 0 0 1px var(--rule); color: var(--muted); font-weight: 400; }
 
+/* The home variant stacks its rotating slides in one cell, each a banner
+   of its own shape; the stack is as tall as its tallest slide, so swapping
+   slides never moves the page. */
+.guide-world .set-chase-slides { display: grid; grid-column: 1 / -1; }
+.guide-world .set-chase-slide { grid-area: 1 / 1; margin-block-start: 0; }
+/* After the rotation hook initializes, inactive slides leave the stack's
+   flow by visibility, not display, so the stack keeps the tallest slide's
+   height; before it (no JS) the server's `hidden` keeps them out. */
+/* A parked slide already holds the entering state, so waking it fades it in. */
+.guide-world .set-chase-slide.is-off { opacity: 0; transition: none; translate: 0 .5rem; visibility: hidden; }
+.guide-world .set-chase-pause[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .guide-world .set-chase-slide { transition: opacity .4s ease-out, translate .4s ease-out; }
+  .guide-world .set-chase-slide.is-enter { opacity: 0; translate: 0 .5rem; }
+  .guide-world .set-chase-slide.is-leaving { opacity: 0; translate: 0 -.5rem; }
+}
+.guide-world .set-chase-pause { align-items: center; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 999px; color: var(--ink); cursor: pointer; display: inline-grid; flex: none; inline-size: 2rem; justify-items: center; min-block-size: 2rem; padding: 0; position: relative; }
+.guide-world .set-chase-pause::after { content: ""; inset: -.375rem; position: absolute; }
+.guide-world .set-chase-pause svg { block-size: .875rem; fill: currentColor; grid-area: 1 / 1; inline-size: .875rem; }
+.guide-world .set-chase-pause .set-chase-play-icon { translate: .06rem 0; }
+.guide-world .set-chase-pause:not([data-paused]) .set-chase-play-icon, .guide-world .set-chase-pause[data-paused] .set-chase-pause-icon { visibility: hidden; }
+.guide-world .set-chase-pause:active { background: var(--ink); color: var(--paper); scale: .94; }
+.guide-world .set-chase-pause:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .guide-world .set-chase-pause:hover { background: var(--ink); color: var(--paper); } }
+@media (prefers-reduced-motion: no-preference) { .guide-world .set-chase-pause { transition: background-color .15s ease-out, color .15s ease-out, scale .1s ease-out; } }
+@media (prefers-reduced-motion: reduce) { .guide-world .set-chase-pause { display: none; } }
 .guide-world .set-chase-foot { align-items: baseline; color: var(--muted); display: flex; flex-wrap: wrap; font-size: .8rem; gap: .25rem 1rem; grid-column: 1 / -1; justify-content: flex-end; line-height: 1.4; margin: 0; }
 .guide-world .set-chase-foot a { color: var(--ink); font-weight: 600; min-block-size: 1.5rem; text-underline-offset: .2em; }
+/* The home banner's pause button sits on the middle of the footer's text line. */
+.guide-world .set-chase:has(> .set-chase-slides) > .set-chase-foot { align-items: center; }
+.guide-world .set-chase:has(> .set-chase-slides) > .set-chase-foot a { align-items: center; display: inline-flex; }
+/* Narrow home banner: the note and the cards link stacked tight from the
+   start edge, close under the slides, with the pause button beside the pair
+   and centred on it. */
+@container set-intro (inline-size < 52rem) {
+  .guide-world .set-chase:has(> .set-chase-slides) { row-gap: 1rem; }
+  .guide-world .set-chase:has(> .set-chase-slides) > .set-chase-foot { column-gap: .75rem; display: grid; gap: 0 .75rem; grid-template-columns: auto auto; justify-content: start; }
+  .guide-world .set-chase:has(> .set-chase-slides) > .set-chase-foot > :is(span, a) { grid-column: 1; }
+  .guide-world .set-chase:has(> .set-chase-slides) > .set-chase-foot a { min-block-size: 0; }
+  /* the link's tap area grows downwards only, off the note above it */
+  .guide-world .set-chase:has(> .set-chase-slides) > .set-chase-foot a::after { inset: 0 0 min(0px, 100% - 44px); }
+  .guide-world .set-chase:has(> .set-chase-slides) > .set-chase-foot .set-chase-pause { grid-column: 2; grid-row: 1 / span 2; }
+}
 
 .guide-world .set-chase :is(a):focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 .guide-world .set-chase-buy:active { background: var(--bench-light); }
@@ -448,6 +489,7 @@ html:has(.guide-world .site-header) { scroll-padding-block-start: calc(5rem + 1p
      animate translate when this container query first applies. */
   .guide-world .set-chase-art { align-self: end; grid-column: 1; grid-row: 1 / span 3; inline-size: var(--chase-art); inset-inline-start: -1.5rem; margin-block-end: -1.6rem; position: relative; z-index: 1; }
   .guide-world .set-chase:not(.set-chase-empty) > .set-chase-foot { grid-column: 2 / -1; grid-row: 3; }
+  .guide-world .set-chase:has(> .set-chase-slides) > .set-chase-foot { grid-row: auto; }
   /* the singles banner is lower (three numbers beside it), so its card is smaller */
   .guide-world .set-chase:has(.set-chase-facts) { --chase-art: 14rem; }
   .guide-world .set-chase-head { align-self: end; grid-column: 2; grid-row: 1; }
@@ -1804,18 +1846,14 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
 .guide-world .boosters-advice-today { color: var(--muted); display: block; font-size: .875rem; margin-block-start: .375rem; }
 @media (max-width: 36rem) { .guide-world .boosters-verdict { column-gap: .75rem; grid-template-columns: 3.5rem minmax(0, 1fr); } .guide-world .boosters-stamp { block-size: 3.5rem; inline-size: 3.5rem; } .guide-world .boosters-today { padding: .875rem 1rem; } }
 
-/* Home page: one search across products and cards with its first results, today's deals in one
-   row, the articles, then the lists' doors and the newest sets. Same paper, ink and type as the lists. */
+/* Home page: the dearest cards in the region's shops where any are in stock, then one search across
+   products and cards with its first results, today's deals in one row and the articles. Same paper,
+   ink and type as the lists. */
 .guide-world .home-main { --home-gap: clamp(2.5rem, 2rem + 2vw, 3.5rem); display: grid; gap: var(--home-gap); grid-template-columns: minmax(0, 1fr); }
-.guide-world .home-intro { display: grid; gap: .75rem; justify-items: center; text-align: center; }
-.guide-world .home-intro h1 { font-size: clamp(2.25rem, 1.6rem + 3vw, 3.5rem); line-height: 1; }
-.guide-world .home-intro #guide-promise { margin: 0; text-wrap: balance; }
 
 /* The page's full width on every page, and as tall as the lists' own search, with the query and the
    tabs where the lists have theirs, so the bar does not move from page to page. */
 .guide-world .site-search { background: var(--bench-light); border: 1px solid var(--ink); box-shadow: .375rem .375rem 0 var(--ink); display: flex; flex-wrap: wrap; inline-size: 100%; }
-/* The search and its results follow the intro closely, though they are the page's own children. */
-.guide-world .home-main > .site-search { margin-block-start: calc(1.5rem - var(--home-gap)); }
 /* Above every other page's own content, where the home page has it under its title. */
 .guide-world .guide-main > .site-search { margin-block-end: 1.5rem; }
 /* An article opens with its kicker, so it stands as far from the bar as its sections from each other. */
@@ -1985,27 +2023,6 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
 }
 @media (hover: hover) and (pointer: fine) { .guide-world .home-article:hover { border-color: var(--ink); } .guide-world .home-article:hover h3 { color: var(--orange); } }
 
-.guide-world .home-doors { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
-.guide-world .home-door { background: var(--paper); border: 1px solid var(--rule); display: grid; gap: .5rem; padding: 1.25rem; position: relative; }
-.guide-world .home-door h2 { font-size: clamp(1.7rem, 1.4rem + 1.2vw, 2.2rem); line-height: 1; }
-.guide-world .home-door-link { color: inherit; text-decoration: none; }
-.guide-world .home-door-link::after { content: ""; inset: 0; position: absolute; }
-.guide-world .home-door:has(.home-door-link:focus-visible) { outline: 3px solid var(--orange); outline-offset: 2px; }
-.guide-world .home-door-link:focus-visible { outline: none; }
-.guide-world .home-door-text { margin: 0; max-inline-size: 40ch; }
-.guide-world .home-door-facts { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; list-style: none; margin: 0; padding: 0; }
-.guide-world .home-door-facts li { color: var(--muted); font-size: .85rem; }
-.guide-world .home-door:active { background: var(--bench-light); }
-@media (hover: hover) and (pointer: fine) { .guide-world .home-door:hover { border-color: var(--ink); } .guide-world .home-door:hover h2 { color: var(--orange); } }
-
-.guide-world .home-sets { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr)); list-style: none; margin: 0; padding: 1rem 0 0; }
-.guide-world .home-set { align-content: start; background: var(--paper); border: 1px solid var(--rule); color: var(--ink); display: grid; gap: .35rem; min-block-size: 100%; padding: .75rem; text-decoration: none; }
-.guide-world .home-set-logo { align-items: center; display: flex; justify-content: center; min-block-size: 3.5rem; }
-.guide-world .home-set-logo img { block-size: auto; max-block-size: 3.5rem; max-inline-size: 100%; object-fit: contain; }
-.guide-world .home-set-name { font: 700 1.1rem/1.1 "Barlow Condensed", sans-serif; overflow-wrap: break-word; }
-.guide-world .home-set-when { color: var(--muted); font-size: .8rem; }
-.guide-world .home-set:active { background: var(--bench-light); }
-@media (hover: hover) and (pointer: fine) { .guide-world .home-set:hover { border-color: var(--ink); } .guide-world .home-set:hover .home-set-name { color: var(--orange); } }
 
 
 /* The card scanner: the camera in a card-sized guide frame on an ink screen, then the
