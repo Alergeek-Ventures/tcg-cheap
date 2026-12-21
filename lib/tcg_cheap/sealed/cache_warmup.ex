@@ -151,6 +151,12 @@ defmodule TcgCheap.Sealed.CacheWarmup do
           Shops.singles?(market),
           do: fn -> Cards.SinglesBanner.market(market) end
 
+    # Each singles market's card list in its default (all cards) scope.
+    discoveries =
+      for market <- Market.all(),
+          Shops.singles?(market),
+          do: fn -> Cards.Guide.discovery(market, false) end
+
     # Every product page reads each region's stock for its alternates, and the
     # products list's price order reads Poland's too (its own list needs only
     # the stored availability).
@@ -173,7 +179,12 @@ defmodule TcgCheap.Sealed.CacheWarmup do
           do: fn -> Cards.Graded.graded(market) end
 
     shared ++
-      List.flatten(deals) ++ newest_sets ++ banners ++ stock ++ List.flatten(guides) ++ graded
+      List.flatten(deals) ++
+      newest_sets ++
+      banners ++
+      discoveries ++
+      stock ++
+      List.flatten(guides) ++ graded
   end
 
   defp read(fun) do

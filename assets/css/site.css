@@ -503,6 +503,12 @@ html:has(.guide-world .site-header) { scroll-padding-block-start: calc(5rem + 1p
 .guide-world :is(.guide-card-menu, .guide-order-menu) > summary { align-items: center; background: var(--paper); border: 1px solid var(--rule); color: var(--ink); cursor: pointer; display: inline-flex; font: 700 .95rem/1 "Barlow Condensed", sans-serif; gap: .35rem; min-block-size: 3rem; padding-inline: .6rem; position: relative; }
 .guide-world :is(.guide-card-menu, .guide-order-menu):has(.guide-chosen) > summary { background: var(--ink); border-color: var(--ink); color: var(--bench-light); padding-inline-end: 2.4rem; }
 .guide-world :is(.guide-card-menu, .guide-order-menu) > summary:active { background: var(--orange); color: var(--paper); }
+.guide-world .guide-shops-toggle { align-items: center; background: var(--paper); border: 1px solid var(--rule); color: var(--ink); display: inline-flex; font: 700 .95rem/1 "Barlow Condensed", sans-serif; gap: .35rem; min-block-size: 3rem; padding-inline: .6rem; text-decoration: none; }
+.guide-world .guide-shops-toggle[aria-current] { background: var(--ink); border-color: var(--ink); color: var(--bench-light); }
+.guide-world .guide-shops-toggle:active { background: var(--orange); color: var(--paper); }
+@media (hover: hover) and (pointer: fine) {
+  .guide-world .guide-shops-toggle:not(:active):hover { border-color: var(--ink); }
+}
 .guide-world :is(.guide-card-menu, .guide-order-menu) .guide-panel { border-block-start: 1px solid var(--ink); box-shadow: .375rem .375rem 0 var(--ink); inset-block-start: calc(100% + .35rem); inset-inline: 0 auto; max-block-size: min(70dvh, 30rem); padding: .9rem 1rem 1rem; }
 .guide-world .guide-card-menu .guide-panel { inline-size: min(26rem, calc(100vw - 2rem)); }
 .guide-world .guide-order-menu .guide-panel { inline-size: min(18rem, calc(100vw - 2rem)); }
@@ -939,7 +945,6 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
 .guide-world .offers-out { margin-top: .75rem; }
 .guide-world .offers-out summary { font-size: 1rem; }
 .guide-world .offers-out .offer-list { margin-top: .5rem; }
-.guide-world .guide-out-title { font-size: 1.25rem; margin: 1rem 0 .5rem; }
 .guide-world .offers-preorder { margin-top: .75rem; }
 .guide-world .offers-preorder h3 { align-items: center; display: flex; font: inherit; font-size: 1rem; min-height: 3rem; }
 .guide-world .offers-preorder .offer-list { margin-top: .25rem; }

@@ -84,8 +84,6 @@ defmodule TcgCheapWeb.BrowseLive do
      )
      |> stream_configure(:products, dom_id: &"product-#{&1.product.slug}")
      |> stream_configure(:cards, dom_id: &"card-#{&1.card.id}")
-     |> stream_configure(:cards_out, dom_id: &"card-out-#{&1.card.id}")
-     |> stream(:cards_out, [])
      |> stream(:products, [])
      |> stream(:cards, [])}
   end
@@ -166,7 +164,10 @@ defmodule TcgCheapWeb.BrowseLive do
       expansion: expansion,
       edition: if(mode == :products, do: edition_param(params["wersja"], expansion)),
       sort: sort_param(params["sort"]),
-      band: if(mode == :cards, do: Bands.parse(params["cena"], market))
+      band: if(mode == :cards, do: Bands.parse(params["cena"], market)),
+      # Only a region with singles shops has the scope to choose; elsewhere
+      # the list is the whole catalogue whatever the address asks.
+      shops_only: mode == :cards and Shops.singles?(market) and params["dostepne"] == "1"
     }
   end
 
@@ -183,16 +184,19 @@ defmodule TcgCheapWeb.BrowseLive do
       do: %{id: id, name: name, count: 0, logo_url: nil}
   end
 
-  # A filtered list states its own count where the page counts the cards in
-  # shops, as its Markdown twin does; a region without singles shops keeps
-  # the page's own description.
+  # A filtered list states its own count in its own scope, as its Markdown
+  # twin does; a region without singles shops keeps the page's own
+  # description.
   defp filtered_cards_seo(seo, assigns) do
     %{filters: filters, region: region} = assigns
 
     if Region.singles?(region) and
-         (filters.query != "" or filters.band != nil or filters.expansion != nil) do
-      in_stock = if(assigns.cards_stock == :in, do: assigns.cards_main_count, else: 0)
-      %{seo | description: SEO.Cards.filtered_description(in_stock)}
+         (filters.query != "" or filters.band != nil or filters.expansion != nil or
+            filters.shops_only) do
+      %{
+        seo
+        | description: SEO.Cards.filtered_description(assigns.result_count, filters.shops_only)
+      }
     else
       seo
     end
@@ -268,13 +272,13 @@ defmodule TcgCheapWeb.BrowseLive do
   defp card_matches(_filters, _region), do: 0
 
   # Without a search, an expansion, a price band or an order of its own, every
-  # visitor of the region sees the same list.
-  defp card_list(%{query: "", expansion: nil, band: nil, sort: nil}, market),
-    do: Cards.Guide.discovery(market)
+  # visitor of the region sees the same list, in the scope the address chose.
+  defp card_list(%{query: "", expansion: nil, band: nil, sort: nil} = filters, market),
+    do: Cards.Guide.discovery(market, filters.shops_only)
 
   defp card_list(filters, market) do
     %{
-      available: Cards.Guide.browse(Map.put(filters, :stock, :in), 0, market),
+      available: Cards.Guide.browse(filters, 0, market),
       expansions: Cards.Guide.expansion_facets(filters, market)
     }
   end
@@ -286,49 +290,47 @@ defmodule TcgCheapWeb.BrowseLive do
   defp rate_missing?(_filters, market),
     do: is_nil(Market.cardmarket_rate(market, Date.utc_today()))
 
-  # A search that finds this many cards or fewer lists every one of them.
-  @few_results 10
-  defp few_results?(%{query: query}, count), do: query != "" and count <= @few_results
-
-  # The missing-price filter's empty state speaks for every card the search
-  # found; a search that finds nothing makes its claim false.
+  # The missing-price filter's empty state speaks for from the cards the
+  # list's scope found; a search that finds nothing makes its claim false.
   defp cards_found?(%{band: :missing} = filters, groups, market),
-    do:
-      groups.total > 0 or
-        found_cards(filters, market) > 0
+    do: groups.total > 0 or found_cards(filters, market) > 0
 
   defp cards_found?(_filters, _groups, _market), do: true
 
-  # How many cards the search found, in stock or not. Without one, every card
-  # of the market's list is found, which the cached discovery already counts.
-  defp found_cards(%{query: "", expansion: nil}, market),
-    do: Cards.Guide.discovery(market).bands.total || 0
+  # How many cards the scope found. Without a search or an expansion, the
+  # cached discovery of that scope already counts them.
+  defp found_cards(%{query: "", expansion: nil} = filters, market),
+    do: Cards.Guide.discovery(market, filters.shops_only).bands.total || 0
 
   defp found_cards(filters, market),
-    do: Cards.Guide.count(filters.query, filters.expansion, market)
+    do: Cards.Guide.count(filters.query, filters.expansion, market, filters.shops_only)
 
-  # The bands state the cards in stock for the market, not for the chosen band
-  # or order: a list narrowed only by those states the discovered counts, as the
-  # default list does, rather than counting the same cards again.
-  defp band_counts(%{query: "", expansion: nil}, market),
-    do: Cards.Guide.discovery(market).bands
+  # Whether the same search (or set, or the whole list) finds cards outside
+  # the shops scope: counted once, only when that scope came up empty, so
+  # the empty state can offer the wider list instead of claiming no card.
+  defp cards_elsewhere?(filters, market, count) do
+    filters.shops_only && count == 0 &&
+      Cards.Guide.count(filters.query, filters.expansion, market, false) > 0
+  end
+
+  # The bands state the cards of the list's scope for the market, not for the
+  # chosen band or order: a list narrowed only by those states the discovered
+  # counts, as the default list does, rather than counting the same cards again.
+  defp band_counts(%{query: "", expansion: nil} = filters, market),
+    do: Cards.Guide.discovery(market, filters.shops_only).bands
 
   defp band_counts(filters, market), do: Cards.Guide.band_counts(filters, market)
 
   defp list(socket, %{mode: :cards} = filters) do
     market = socket.assigns.region.market
 
-    %{available: {available, more?, count}, expansions: expansions} =
+    %{available: {rows, more?, count}, expansions: expansions} =
       list = card_list(filters, market)
 
-    {unavailable, out_more?, out_count} =
-      Cards.Guide.browse(Map.put(filters, :stock, :out), 0, market)
-
-    groups = card_groups(count, out_count)
-    rows = if groups.stock == :out, do: unavailable, else: available
+    groups = %{total: count}
 
     # The bands and the cards without a Cardmarket price add up to the counter,
-    # which counts the cards in stock whatever the list leads with (the
+    # which counts the list's scope whatever the list leads with (the
     # default list's counts are cached).
     bands = Map.get(list, :bands) || band_counts(filters, market)
 
@@ -343,25 +345,18 @@ defmodule TcgCheapWeb.BrowseLive do
       card_matches: 0,
       other_edition_count: 0,
       form: to_form(%{"q" => filters.query}),
-      result_count: groups.total,
-      cards_stock: groups.stock,
-      cards_main_count: groups.main_count,
-      cards_out_count: groups.out_count,
+      result_count: count,
+      cards_stock: if(filters.shops_only, do: :in, else: :all),
+      cards_main_count: count,
       cards_found?: cards_found?(filters, groups, market),
-      cards_out_loaded: length(unavailable),
-      cards_out_more?: out_more?,
-      cards_out_open?: false,
+      cards_elsewhere?: cards_elsewhere?(filters, market, count),
       loaded: length(rows),
-      more?: if(groups.stock == :out, do: out_more?, else: more?),
+      more?: more?,
       priority_product_id: nil,
       # The line above the rows, as the markdown page states it: where no
       # singles shop is at home, the delivery the shops abroad charge. The
       # market's shops, not the rows', as more pages change no delivery.
-      cards_delivery_note:
-        if(groups.stock == :out,
-          do: nil,
-          else: cards_delivery_note(Enum.map(Shops.singles_shops(market), & &1.key))
-        ),
+      cards_delivery_note: cards_delivery_note(Enum.map(Shops.singles_shops(market), & &1.key)),
       # The chosen set's banner above the list states the prices without
       # delivery, exactly as the markdown page's banner does: it renders for a
       # region whose shops sell singles, on a set with card prices.
@@ -371,7 +366,6 @@ defmodule TcgCheapWeb.BrowseLive do
     )
     |> stream(:products, [], reset: true)
     |> stream(:cards, rows, reset: true)
-    |> stream(:cards_out, if(groups.stock == :out, do: [], else: unavailable), reset: true)
   end
 
   defp list(socket, filters) do
@@ -390,8 +384,8 @@ defmodule TcgCheapWeb.BrowseLive do
     |> assign(:filters, filters)
     |> assign(:facets, facets)
     |> assign(:form, to_form(%{"q" => filters.query}))
-    |> assign(:cards_out_count, 0)
     |> assign(:cards_delivery_note, nil)
+    |> assign(:cards_elsewhere?, false)
     |> assign(:cards_set_banner?, false)
     |> assign(:graded_any, false)
     |> assign(:rate_missing?, false)
@@ -406,7 +400,6 @@ defmodule TcgCheapWeb.BrowseLive do
     |> assign(:loaded, length(summaries))
     |> assign(:more?, more?)
     |> assign(:priority_product_id, first_summary && first_summary.product.id)
-    |> stream(:cards_out, [], reset: true)
     |> stream(:cards, [], reset: true)
     |> stream(:products, summaries, reset: true)
   end
@@ -426,8 +419,6 @@ defmodule TcgCheapWeb.BrowseLive do
     if path == url do
       socket
       |> restore_rows(saved["loaded"], :loaded, :more?, &load_more/1)
-      |> restore_rows(saved["outLoaded"], :cards_out_loaded, :cards_out_more?, &load_more_out/1)
-      |> assign(:cards_out_open?, "guide-cards-out" in open)
     else
       socket
     end
@@ -469,7 +460,7 @@ defmodule TcgCheapWeb.BrowseLive do
   defp track_changes(%{assigns: %{filters: filters}} = socket, previous) do
     changed =
       Enum.filter(
-        [:kind, :edition, :expansion, :band],
+        [:kind, :edition, :expansion, :band, :shops_only],
         &(Map.get(previous, &1) != Map.get(filters, &1))
       )
 
@@ -514,6 +505,7 @@ defmodule TcgCheapWeb.BrowseLive do
   # Events name the edition filter `region`.
   defp event_filter(:edition), do: :region
   defp event_filter(:band), do: :price_band
+  defp event_filter(:shops_only), do: :shops_only
   defp event_filter(filter), do: filter
 
   defp list_properties(%{assigns: assigns}) do
@@ -528,6 +520,7 @@ defmodule TcgCheapWeb.BrowseLive do
       expansion: filters.expansion,
       expansion_name:
         Enum.find_value(facets.expansions, &(&1.id == filters.expansion && &1.name)),
+      shops_only: filters.shops_only,
       result_count: assigns.result_count
     }
   end
@@ -557,11 +550,6 @@ defmodule TcgCheapWeb.BrowseLive do
 
   def handle_event("more", _params, socket), do: {:noreply, socket}
 
-  def handle_event("more_out", _params, %{assigns: %{cards_out_more?: true}} = socket) do
-    socket = load_more_out(socket)
-    {:noreply, track_more_cards(socket, :out, socket.assigns.cards_out_loaded)}
-  end
-
   def handle_event("all-expansions", _params, socket),
     do: {:noreply, assign(socket, :all_expansions?, true)}
 
@@ -576,11 +564,7 @@ defmodule TcgCheapWeb.BrowseLive do
 
   defp load_more(%{assigns: %{filters: %{mode: :cards} = filters}} = socket) do
     {rows, more?, _count} =
-      Cards.Guide.browse(
-        Map.put(filters, :stock, socket.assigns.cards_stock),
-        socket.assigns.loaded,
-        socket.assigns.region.market
-      )
+      Cards.Guide.browse(filters, socket.assigns.loaded, socket.assigns.region.market)
 
     socket
     |> assign(
@@ -604,23 +588,6 @@ defmodule TcgCheapWeb.BrowseLive do
     |> stream(:products, rows)
   end
 
-  defp load_more_out(socket) do
-    {rows, more?, _count} =
-      Cards.Guide.browse(
-        Map.put(socket.assigns.filters, :stock, :out),
-        socket.assigns.cards_out_loaded,
-        socket.assigns.region.market
-      )
-
-    socket
-    |> assign(
-      cards_out_open?: true,
-      cards_out_loaded: socket.assigns.cards_out_loaded + length(rows),
-      cards_out_more?: more?
-    )
-    |> stream(:cards_out, rows)
-  end
-
   # The search field's label: on a set page it filters that set's products and cards.
   defp search_label(:cards, _set_page), do: gettext("Szukaj karty")
   defp search_label(:products, nil), do: gettext("Szukaj produktu")
@@ -629,8 +596,6 @@ defmodule TcgCheapWeb.BrowseLive do
   defp search_placeholder(:cards, _set_page), do: gettext("np. Pikachu")
   defp search_placeholder(:products, nil), do: gettext("np. ETB")
   defp search_placeholder(:products, _set_page), do: gettext("Szukaj w tym secie")
-
-  defp result_label(count, :cards), do: Format.cards(count)
 
   defp result_label(count, :products),
     do: Format.products(count)
@@ -851,6 +816,12 @@ defmodule TcgCheapWeb.BrowseLive do
                 name="rozszerzenie"
                 value={@filters.expansion}
               />
+              <input
+                :if={@filters.mode == :cards and @filters.shops_only}
+                type="hidden"
+                name="dostepne"
+                value="1"
+              />
               <input :if={@filters.kind} type="hidden" name="rodzaj" value={@filters.kind} />
               <input
                 :if={edition_value(@filters)}
@@ -981,11 +952,28 @@ defmodule TcgCheapWeb.BrowseLive do
                     </ul>
                   </nav>
                   <p class="guide-note">
-                    {gettext(
-                      "Przedziały liczą karty na stanie w sklepach. Karty bez ceny Cardmarket są poza przedziałami."
+                    {if(@filters.shops_only,
+                      do:
+                        gettext(
+                          "Przedziały liczą karty na stanie w sklepach. Karty bez ceny Cardmarket są poza przedziałami."
+                        ),
+                      else:
+                        gettext(
+                          "Przedziały liczą wszystkie karty. Karty bez ceny Cardmarket są poza przedziałami."
+                        )
                     )}
                   </p>
                 </.card_menu>
+                <.link
+                  :if={Region.singles?(@region)}
+                  id="guide-shops-only"
+                  class="guide-shops-toggle"
+                  patch={list_path(@filters, shops_only: not @filters.shops_only)}
+                  rel="nofollow"
+                  aria-current={if(@filters.shops_only, do: "true")}
+                >
+                  {gettext("Tylko w sklepach")}
+                </.link>
                 <.order_menu filters={@filters} />
               </div>
               <p
@@ -1020,13 +1008,6 @@ defmodule TcgCheapWeb.BrowseLive do
               >
                 {gettext("Kolejność według ceny z ofert sklepów, które sprawdza ten poradnik.")}
               </p>
-              <h3
-                :if={@filters.mode == :cards && @cards_stock == :out}
-                id="guide-cards-out-title"
-                class="guide-out-title"
-              >
-                {gettext("Bez towaru: %{cards}", cards: result_label(@cards_main_count, :cards))}
-              </h3>
               <ul
                 id="guide-products"
                 class="guide-products"
@@ -1050,8 +1031,16 @@ defmodule TcgCheapWeb.BrowseLive do
                       )}
                     <% @filters.mode == :cards && @filters.band == :missing && @cards_found? -> %>
                       {gettext("Wszystkie karty na tej liście mają cenę Cardmarket.")}
+                    <% @filters.mode == :cards && @filters.band && @filters.band != :missing && !@filters.shops_only -> %>
+                      {gettext("Nie mamy w tym przedziale cenowym żadnej karty.")}
                     <% @filters.mode == :cards && @filters.band && @filters.band != :missing -> %>
                       {gettext("Nie mamy w tym przedziale cenowym karty w sklepach.")}
+                    <% @filters.mode == :cards && @filters.shops_only && @cards_elsewhere? -> %>
+                      {gettext("Nie ma teraz takiej karty w sklepach.")}
+                      <.link
+                        id="guide-empty-all-cards"
+                        patch={list_path(@filters, shops_only: false)}
+                      >{gettext("Pokaż wszystkie karty")}</.link>
                     <% @filters.mode == :cards -> %>
                       {gettext("Nie znaleźliśmy takiej karty. Wpisz angielską nazwę, np. Pikachu.")}
                     <% true -> %>
@@ -1071,6 +1060,7 @@ defmodule TcgCheapWeb.BrowseLive do
                       >{gettext("Pokaż pasujące karty: %{count}", count: @card_matches)}</.link>
                   <% end %>
                   <.link
+                    :if={not (@filters.mode == :cards && @filters.shops_only && @cards_elsewhere?)}
                     id="guide-empty-reset"
                     patch={
                       if(@filters.mode == :cards or is_nil(@set_page),
@@ -1082,7 +1072,8 @@ defmodule TcgCheapWeb.BrowseLive do
                             kind: nil,
                             edition: default_edition(nil),
                             band: nil,
-                            sort: nil
+                            sort: nil,
+                            shops_only: false
                           ),
                         else: list_path(@filters, query: "")
                       )
@@ -1126,54 +1117,6 @@ defmodule TcgCheapWeb.BrowseLive do
                   )}
                 </p>
               </div>
-              <%!-- A search with few results lists the cards no shop has in stock too, under the others. --%>
-              <h3
-                :if={@cards_out_count > 0 && few_results?(@filters, @result_count)}
-                id="guide-cards-out-title"
-                class="guide-out-title"
-              >
-                {gettext("Bez towaru: %{cards}", cards: result_label(@cards_out_count, :cards))}
-              </h3>
-              <ul
-                :if={@cards_out_count > 0 && few_results?(@filters, @result_count)}
-                id="guide-cards-out-list"
-                class="guide-products"
-                phx-update="stream"
-              >
-                <.card_row
-                  :for={{dom_id, row} <- @streams.cards_out}
-                  id={dom_id}
-                  row={row}
-                />
-              </ul>
-              <.offers_disclosure
-                :if={@cards_out_count > 0 && !few_results?(@filters, @result_count)}
-                id="guide-cards-out"
-                open={@cards_out_open?}
-                label={gettext("Bez towaru: %{cards}", cards: result_label(@cards_out_count, :cards))}
-              >
-                <ul id="guide-cards-out-list" class="guide-products" phx-update="stream">
-                  <.card_row
-                    :for={{dom_id, row} <- @streams.cards_out}
-                    id={dom_id}
-                    row={row}
-                  />
-                </ul>
-                <div :if={@cards_out_more?} class="guide-more">
-                  <button
-                    id="guide-more-out"
-                    type="button"
-                    phx-click="more_out"
-                    phx-disable-with={gettext("Wczytuję…")}
-                  >{gettext("Pokaż więcej")}</button>
-                  <p>
-                    {gettext("Pokazano %{loaded} z %{count}.",
-                      loaded: Format.number(@cards_out_loaded),
-                      count: Format.number(@cards_out_count)
-                    )}
-                  </p>
-                </div>
-              </.offers_disclosure>
               <div
                 :if={@filters.mode == :products && @set_cards}
                 id="set-content"

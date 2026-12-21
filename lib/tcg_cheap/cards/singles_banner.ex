@@ -20,10 +20,10 @@ defmodule TcgCheap.Cards.SinglesBanner do
   how many shops sell them. Shared for a few minutes.
 
   The count of the cards in stock and the share undercutting Cardmarket come
-  from the card list's own entries (`TcgCheap.Cards.Guide.discovery/1`): its
-  counter shows the same count, so the fact and the list cannot state numbers
-  read on either side of a fetch. The share is a share of the cards in stock,
-  so the list's count bounds it.
+  from the card list's own entries (`TcgCheap.Cards.Guide.discovery/1`): the
+  shops-only counter of the list shows the same count, so the fact and the
+  list cannot state numbers read on either side of a fetch. The share is a
+  share of the cards in stock, so that count bounds it.
   """
   @spec market(Market.t()) :: map()
   def market(%Market{} = market) do
@@ -112,8 +112,9 @@ defmodule TcgCheap.Cards.SinglesBanner do
     }
   end
 
-  # The card list's count of the cards in stock, from the entry its counter
-  # reads (`Guide.discovery/1`), so both pages state one number.
+  # The card list's count of the cards in stock, from the entry its
+  # shops-only counter reads (`Guide.discovery/1`), so both pages state one
+  # number.
   defp in_stock(market) do
     {_cards, _more, count} = Guide.discovery(market).available
     count

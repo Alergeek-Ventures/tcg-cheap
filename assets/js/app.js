@@ -53,7 +53,6 @@ const saveList = () => {
   history.replaceState({...history.state, guideList: {
     url: location.pathname + location.search,
     loaded: list?.querySelectorAll(".guide-product").length || 0,
-    outLoaded: document.querySelectorAll("#guide-cards-out-list .guide-card").length,
     // A verdict's note is a passing look, not part of where the list was.
     open: [...document.querySelectorAll("main details[open][id]:not(.verdict-tip)")].map(el => el.id),
   }}, "")
@@ -68,7 +67,7 @@ const queueSave = () => {
   requestAnimationFrame(() => { saveQueued = false; if (!leaving && pageIsEntry()) saveList() })
 }
 new MutationObserver(records => {
-  if (records.some(r => r.target.closest?.("#guide-products, #guide-cards-out-list"))) queueSave()
+  if (records.some(r => r.target.closest?.("#guide-products"))) queueSave()
 }).observe(document.documentElement, {childList: true, subtree: true})
 document.addEventListener("toggle", e => e.target.matches?.("main details[id]") && queueSave(), true)
 window.addEventListener("phx:before-navigate", ({detail}) => {
