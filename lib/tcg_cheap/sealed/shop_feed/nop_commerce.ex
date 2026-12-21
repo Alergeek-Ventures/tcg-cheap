@@ -1,16 +1,20 @@
 defmodule TcgCheap.Sealed.ShopFeed.NopCommerce do
   @moduledoc """
-  Reads the singles in stock of a nopCommerce shop from the HTML its category
-  pages load their products with: `/category/products?categoryId=…`, 96
-  products a page, each page to the last one its pager names, at most
-  `max_pages` pages a category.
+  Reads the singles in stock of a nopCommerce shop from its category pages:
+  `/pokemon-cards?pagenumber=…&pagesize=96&specs=…` (the page path is the
+  shop's own), each page to the last one its pager names, at most
+  `max_pages` pages a category. The shop's AJAX endpoint
+  (`/category/products?categoryId=…`) is no longer read with GET: the shop
+  answers it 404 to GET and 400 to a POST without its anti-forgery token,
+  while the category page itself renders the same listing server-side and
+  takes the same parameters (checked 2026-12-20).
 
-  Each of the shop's `singles_categories` is `"<category id>:<option id>"`:
-  a category of single cards and the specification option that the shop's
-  stock filter sends for "In Stock" (`specs`; a shop's own attribute, not
-  part of nopCommerce), so that only cards in stock are read. Every product
-  read is a single without a category (the title names the set), in stock
-  unless its tile is marked `product-item-out-of-stock`.
+  Each of the shop's `singles_categories` is `"<category page path>:<option id>"`:
+  the page of a category of single cards and the specification option that
+  the shop's stock filter sends for "In Stock" (`specs`; a shop's own
+  attribute, not part of nopCommerce), so that only cards in stock are read.
+  Every product read is a single without a category (the title names the
+  set), in stock unless its tile is marked `product-item-out-of-stock`.
 
   A product (`.product-item`) has its id (`data-productid`), title, link on
   the shop's host, thumbnail and its price in the shop's `currency` as the
@@ -27,7 +31,7 @@ defmodule TcgCheap.Sealed.ShopFeed.NopCommerce do
   alias TcgCheap.Sealed.ShopFeed.HtmlListing
 
   @page_size 96
-  @category ~r/\A([0-9]{1,9}):([0-9]{1,9})\z/
+  @category ~r|\A(/[a-z0-9\-/]+):([0-9]{1,9})\z|
   @price ~r/\A£((?:[0-9]{1,3}(?:,[0-9]{3})+)|[0-9]{1,7})\.([0-9]{2})\z/u
   @spaces ~r/[\s\x{a0}]+/u
 
@@ -50,25 +54,26 @@ defmodule TcgCheap.Sealed.ShopFeed.NopCommerce do
 
   defp read_category(shop, category, req_options) do
     case Regex.run(@category, category) do
-      [_, id, in_stock] ->
-        HtmlListing.read(&request(shop, id, in_stock, req_options, &1), shop.max_pages)
+      [_, category_path, in_stock] ->
+        HtmlListing.read(&request(shop, category_path, in_stock, req_options, &1), shop.max_pages)
 
       nil ->
         {:error, :invalid_category}
     end
   end
 
-  defp request(shop, id, in_stock, req_options, number) do
-    params = [categoryId: id, pagenumber: number, pagesize: @page_size, specs: in_stock]
+  defp request(shop, path, in_stock, req_options, number) do
+    params = [pagenumber: number, pagesize: @page_size, specs: in_stock]
 
-    with {:ok, response} <- ShopFeed.get(shop, "/category/products", params, req_options),
+    with {:ok, response} <- ShopFeed.get(shop, path, params, req_options),
          {:ok, document} <- ShopFeed.html(response) do
       page(document)
     end
   end
 
   defp page(document) do
-    products = document |> Floki.find(".product-item") |> Enum.map(&product/1)
+    # The category grid only: the full page may carry other product tiles.
+    products = document |> Floki.find(".products-container .product-item") |> Enum.map(&product/1)
 
     with {:ok, number, last} <- pages(Floki.find(document, ".pager")),
          do: {:ok, %{number: number, last: last, total: nil, products: products}}

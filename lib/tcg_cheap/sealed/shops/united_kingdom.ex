@@ -21,7 +21,7 @@ defmodule TcgCheap.Sealed.Shops.UnitedKingdom do
       name: "Unicorn Cards",
       host: "unicorncards.co.uk",
       source: NopCommerce,
-      singles_categories: ["1:1"],
+      singles_categories: ["/pokemon-cards:1"],
       currency: "GBP",
       singles_only: true,
       country: "GB",
