@@ -4409,7 +4409,7 @@ msgstr "%{count} jó áron ma"
 #: lib/tcg_cheap_web/page_markdown.ex:113
 #, elixir-autogen, elixir-format
 msgid "%{product}: %{price} %{where}, zwykle %{typical} w sklepach%{percent}"
-msgstr "%{product}: %{price} – %{where}, a boltokban általában %{typical}%{percent}"
+msgstr "%{product}: %{price} %{where}, a boltokban általában %{typical}%{percent}"
 
 #: lib/tcg_cheap_web/live/home_live.ex:525
 #, elixir-autogen, elixir-format
