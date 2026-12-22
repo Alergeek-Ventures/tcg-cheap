@@ -331,9 +331,10 @@ defmodule TcgCheap.Sealed.Shops.Portugal do
       free_shipping_from: Decimal.new("120"),
       pickup_city: nil
     },
-    # Its Pokémon category is read from its own listing, sorted by name: the
-    # listing's default order is random. The category holds only Pokémon
-    # products, of several editions named in their titles.
+    # Its Pokémon category is read from its own listing, which holds only
+    # Pokémon products, of several editions named in their titles. The path
+    # asks for name order; since the December 2026 redesign the shop answers
+    # newest first.
     # https://masterpacks.pt/pagina.php?slug=envios&lang=pt and the product
     # pages' JSON-LD (2026-12-07): CTT and DPD to mainland Portugal, 3.90 €
     # ("Portugal Continental - portes normais", orders up to 249.99 €), free
@@ -348,7 +349,7 @@ defmodule TcgCheap.Sealed.Shops.Portugal do
       feed_path: "/pt/categoria/trading-card-games/pokemon-tcg?lang=pt&ordenar=nome_asc",
       currency: "EUR",
       country: "PT",
-      # 9 pages of 177 products in December 2026.
+      # 177 products, 32 a page (6 pages), in December 2026.
       max_pages: 12,
       shipping_from: Decimal.new("3.90"),
       free_shipping_from: Decimal.new("250"),

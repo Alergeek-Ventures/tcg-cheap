@@ -164,8 +164,8 @@ defmodule TcgCheap.Sealed.Shops.Sweden do
       source: Shopify,
       currency: "SEK",
       country: "SE",
-      # 38 pages in November 2026: the shop sells many board games.
-      max_pages: 45,
+      # 55 pages in December 2026: the shop sells many board games.
+      max_pages: 65,
       shipping_from: Decimal.new("49"),
       free_shipping_from: nil,
       pickup_city: "Stockholm"

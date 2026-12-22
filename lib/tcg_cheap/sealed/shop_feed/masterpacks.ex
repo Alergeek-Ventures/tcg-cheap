@@ -2,27 +2,27 @@ defmodule TcgCheap.Sealed.ShopFeed.Masterpacks do
   @moduledoc """
   Reads the category listing of a Masterpacks storefront (a server-rendered
   shop with `product-card` tiles). The shop's `feed_path` is its Pokémon
-  category, sorted by name (`ordenar=nome_asc`): the listing's default order
-  is random, and an order that changes between requests could show a product
-  on two pages and another on none. Page `n` is the same listing with
+  category, newest first: an order that changed between requests could show a
+  product on two pages and another on none. Page `n` is the same listing with
   `pagina=n`.
 
   The pages are read until the distinct product ids read reach the total the
-  listing states ("177 produto(s) encontrado(s)", the whole category on every
-  page): a page must agree with the first on the total and name itself on the
-  pager, the pager's next link must exist until the total is reached, and a
-  short listing (or one whose stated total changes) fails the fetch instead
-  of being stored truncated. The page limit is checked before each request.
+  listing states ("177 produtos", the whole category on every page): a page
+  must agree with the first on the total and name itself on the pager
+  (`nav.mp-pages243`, whose Seguinte link is present until the last page), and
+  a short listing (or one whose stated total changes) fails the fetch
+  instead of being stored truncated. The page limit is checked before each
+  request.
 
   A tile's product id is the digits ending its link, its title the tile's
-  `h3`, its price the selling price (the `product-price-current`, never the
-  crossed-out `product-price-old` a reduced tile shows beside it), its stock
-  the `product-stock-pill` ("N unidades disponíveis", sold out at "0"), and
-  its photo the `img` on the shop's host. A tile marked "Pre-venda" is a
-  pre-order, which is never in stock. A tile whose id, title, link, price or
-  stock cannot be read fails the page, so no product leaves the offers while
-  still counted in the listing's total. Tiles carry no barcode, so no EAN is
-  stored.
+  `h3` link, its price the b in the tile's `mp-facts243` facts, its stock
+  that facts block's Em stock span, and its photo the `img`, whose relative
+  src is resolved against the page's `base` href on the shop's host. A tile
+  without the Em stock span carries only its price in the facts block, no
+  sold-out or pre-order wording, and is not in stock. A tile whose id, title,
+  link, price or stock cannot be read fails the page, so no product leaves
+  the offers while still counted in the listing's total. Tiles carry no
+  barcode, so no EAN is stored.
 
   The category holds only Pokémon products, of several language editions
   named in their titles (the URL's edition segment is not read): the title
@@ -40,7 +40,7 @@ defmodule TcgCheap.Sealed.ShopFeed.Masterpacks do
 
   @spaces ~r/[\s\x{a0}]+/u
   @price ~r/\A([0-9]{1,7}(?:\.[0-9]{3})*),([0-9]{2}) €\z/u
-  @total ~r/\A([0-9]{1,6}) produto\(s\) encontrado\(s\)\z/u
+  @total ~r/\A([0-9]{1,6}) produtos\z/u
   @page ~r/[?&]pagina=([0-9]{1,4})\z/
 
   @impl true
@@ -108,7 +108,10 @@ defmodule TcgCheap.Sealed.ShopFeed.Masterpacks do
   end
 
   defp parse_page(shop, document) do
-    products = document |> Floki.find("article.product-card") |> Enum.map(&product(shop, &1))
+    base = image_base(shop, document)
+
+    products =
+      document |> Floki.find("article.product-card") |> Enum.map(&product(shop, &1, base))
 
     # Every tile of a settled listing is readable; one that is not would be
     # left out of the offers while its id still counted towards the total, so
@@ -132,36 +135,54 @@ defmodule TcgCheap.Sealed.ShopFeed.Masterpacks do
       is_binary(product.price) and is_boolean(product.in_stock)
   end
 
+  # The listing's stated total, in the bold text that names it (177
+  # produtos); other bold texts on the page are not read.
   defp total(document) do
-    text = document |> HtmlListing.first(".category-results-count") |> HtmlListing.text()
+    total =
+      document
+      |> Floki.find("b")
+      |> Enum.find_value(fn node ->
+        text = HtmlListing.text(node)
 
-    with [_, total] <- text && Regex.run(@total, text),
-         {total, ""} <- Integer.parse(total) do
-      {:ok, total}
-    else
-      _ -> {:error, :unrecognised_listing}
+        with text when is_binary(text) <- text,
+             [_, total] <- Regex.run(@total, text),
+             {total, ""} <- Integer.parse(total),
+             do: total
+      end)
+
+    if is_integer(total), do: {:ok, total}, else: {:error, :unrecognised_listing}
+  end
+
+  # The pager names the page after this one (Seguinte with 2/6 on the first
+  # page) or the one before it (Anterior with 5/6 on the last); the page being
+  # read is one before the next link's target, one after the previous one's.
+  # A listing of one page has no pager.
+  defp page_number(document) do
+    links = pager_links(document)
+    next_number = links |> find_link("Seguinte") |> page_link()
+    previous_number = links |> find_link("Anterior") |> page_link()
+
+    cond do
+      is_integer(next_number) -> next_number - 1
+      is_integer(previous_number) -> previous_number + 1
+      true -> nil
     end
   end
 
-  # The page the pager marks as its own, or nil when the listing has no pager.
-  defp page_number(document) do
-    document
-    |> pager_links()
-    |> Enum.filter(&active?/1)
-    |> Enum.find_value(&page(attribute(&1, "href")))
-  end
+  # Whether the pager offers a page after this one: the Seguinte link is
+  # gone on the last page, which keeps only Anterior.
+  defp next?(document),
+    do: not is_nil(document |> pager_links() |> find_link("Seguinte"))
 
-  # Whether the pager offers a page after this one: it ends the listing when
-  # its arrow is gone, not at the highest number it shows (it shows a window,
-  # "5 … 9", so the last page's pager still holds 5..9).
-  defp next?(document), do: document |> pager_links() |> Enum.any?(&(text(&1) == "→"))
+  defp pager_links(document), do: Floki.find(document, "nav.mp-pages243 a")
 
-  defp pager_links(document),
-    do: Floki.find(document, ".category-pagination a.category-page-link")
-
-  defp active?(link), do: link |> class() |> String.split() |> Enum.member?("is-active")
+  defp find_link(links, prefix),
+    do: Enum.find(links, &(text(&1) |> String.starts_with?(prefix)))
 
   defp text(node), do: node |> Floki.text() |> String.replace(@spaces, "") |> String.trim()
+
+  defp page_link(nil), do: nil
+  defp page_link(link), do: page(attribute(link, "href"))
 
   defp page(href) when is_binary(href) do
     with [_, number] <- Regex.run(@page, href),
@@ -176,23 +197,21 @@ defmodule TcgCheap.Sealed.ShopFeed.Masterpacks do
 
   # -- Products --------------------------------------------------------------
 
-  defp product(shop, tile) do
-    link = HtmlListing.first(tile, "a.product-card-link")
-    availability = availability(tile)
+  defp product(shop, tile, base) do
+    link = HtmlListing.first(tile, "a.product-photo")
 
     %{
       id: product_id(link),
-      title: HtmlListing.text(HtmlListing.first(tile, ".product-title")),
+      title: HtmlListing.text(HtmlListing.first(tile, "h3 a")),
       path: product_path(shop, link),
-      image: image(tile),
+      image: image(tile, base),
       price: price(tile),
-      in_stock: availability.in_stock,
-      preorder: availability.preorder
+      in_stock: in_stock(tile)
     }
   end
 
-  # The link is absolute on the shop's host; its last path segment ends with
-  # the product's id.
+  # The link is relative to the shop's host (its last path segment ends with
+  # the product's id), or absolute on that host.
   defp product_id(link) do
     with href when is_binary(href) <- attribute(link, "href"),
          %URI{path: path} <- URI.parse(href),
@@ -206,25 +225,33 @@ defmodule TcgCheap.Sealed.ShopFeed.Masterpacks do
   defp product_path(shop, link) do
     with href when is_binary(href) <- attribute(link, "href"),
          %URI{host: host, path: "/" <> _rest = path} <- URI.parse(href),
-         true <- host == shop.host do
+         true <- is_nil(host) or host == shop.host do
       path
     else
       _ -> nil
     end
   end
 
-  defp image(tile) do
-    src = HtmlListing.attr(tile, "img", "src")
-
-    if is_binary(src) and String.starts_with?(src, "https://"), do: src
+  # Tile photos are written relative to the page's `base` href (/montra/), so
+  # they are made absolute against it on the shop's host.
+  defp image_base(shop, document) do
+    href = document |> HtmlListing.first("base") |> attribute("href")
+    URI.merge("https://#{shop.host}/", href || "/")
   end
 
-  # "4,90 €", "110,90 €": the selling price in euro, the crossed-out price a
-  # reduced tile carries beside it never read. An amount below the shared
-  # token-price minimum ("0,00 €") is no price: `ShopFeed.price/1` rejects it,
-  # so the page fails instead of the offer being dropped later.
+  defp image(tile, base) do
+    case HtmlListing.attr(tile, "img", "src") do
+      src when is_binary(src) and src != "" -> base |> URI.merge(src) |> URI.to_string()
+      _ -> nil
+    end
+  end
+
+  # 4,90 €, 110,90 €: the selling price in euro, in the facts block's bold
+  # text. An amount below the shared token-price minimum (0,00 €) is no
+  # price: ShopFeed.price/1 rejects it, so the page fails instead of the
+  # offer being dropped later.
   defp price(tile) do
-    text = tile |> HtmlListing.first(".product-price-current") |> HtmlListing.text()
+    text = tile |> HtmlListing.first(".mp-facts243 b") |> HtmlListing.text()
 
     with text when is_binary(text) <- text,
          [_, whole, cents] <- Regex.run(@price, text),
@@ -236,35 +263,18 @@ defmodule TcgCheap.Sealed.ShopFeed.Masterpacks do
     end
   end
 
-  # A pre-order is never in stock; a tile sold out says "0 unidades".
-  defp availability(tile) do
-    pill = HtmlListing.first(tile, "span.product-stock-pill")
-    classes = pill |> class() |> String.split()
-    text = if pill, do: HtmlListing.text(pill), else: nil
-
-    cond do
-      is_binary(text) and String.starts_with?(text, "Pre-venda") ->
-        %{in_stock: false, preorder: true}
-
-      "none" in classes ->
-        %{in_stock: false, preorder: false}
-
-      Enum.any?(classes, &(&1 in ["ok", "low"])) ->
-        %{in_stock: true, preorder: false}
-
-      true ->
-        %{in_stock: nil, preorder: false}
+  # In stock is the facts block's "Em stock" span. Without a span the block
+  # holds only the price, and the tile is not in stock; another wording is not
+  # understood (nil), so the page fails.
+  defp in_stock(tile) do
+    case HtmlListing.first(tile, ".mp-facts243 span") do
+      nil -> false
+      span -> if HtmlListing.text(span) == "Em stock", do: true
     end
   end
 
-  defp class(nil), do: ""
-
-  defp class(node) do
-    node |> Floki.attribute("class") |> Enum.join(" ")
-  end
-
   # A tile without its link (or with none of the attributes read) is
-  # unreadable, not a crash: `Floki.attribute/2` has no clause for nil.
+  # unreadable, not a crash: Floki.attribute/2 has no clause for nil.
   defp attribute(nil, _name), do: nil
 
   defp attribute(node, name), do: node |> Floki.attribute(name) |> List.first()
