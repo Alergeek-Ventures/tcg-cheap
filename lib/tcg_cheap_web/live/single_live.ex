@@ -235,7 +235,7 @@ defmodule TcgCheapWeb.SingleLive do
       case offer.variant do
         :normal -> nil
         :reverse -> "reverse holo"
-        :special -> "wzór: #{pattern_label(offer.title)}"
+        :special -> gettext("wzór: %{pattern}", pattern: pattern_label(offer.title))
       end,
       offer.condition && condition(offer.condition),
       offer.grading

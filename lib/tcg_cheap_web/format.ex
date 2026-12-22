@@ -261,8 +261,10 @@ defmodule TcgCheapWeb.Format do
       Decimal.gte?(value, 10_000) ->
         {amount, sign} = about_parts(value, currency, 1_000, 0)
 
-        gettext("ok. %{amount} tys. %{currency}", amount: amount, currency: sign)
-        |> String.trim_trailing()
+        case sign do
+          "" -> gettext("ok. %{amount} tys.", amount: amount)
+          sign -> gettext("ok. %{amount} tys. %{currency}", amount: amount, currency: sign)
+        end
 
       true ->
         about_rounded(value)
@@ -287,7 +289,7 @@ defmodule TcgCheapWeb.Format do
   end
 
   # The pound leads its amount in every language ("£12 thousand"), so it joins
-  # the number and the sentence's own currency placeholder stays empty.
+  # the number and the sentence names no currency of its own.
   defp about_parts(value, "GBP", divisor, places) do
     amount = value |> Decimal.div(divisor) |> Decimal.round(places) |> decimal()
     {"£" <> amount, ""}

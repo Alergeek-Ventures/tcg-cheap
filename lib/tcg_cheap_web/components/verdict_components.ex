@@ -239,6 +239,8 @@ defmodule TcgCheapWeb.VerdictComponents do
     doc: "the shop's delivery, a line under the shop that stays above the link to it"
 
   def verdict_now(assigns) do
+    assigns = assign(assigns, :note, assigns.offer && shop_note(assigns.offer, assigns.card?))
+
     ~H"""
     <div :if={@offer} class="verdict-now">
       <div>
@@ -247,10 +249,7 @@ defmodule TcgCheapWeb.VerdictComponents do
           {if(@preorder?,
             do: gettext("najtaniej w przedsprzedaży:"),
             else: gettext("najtaniej teraz:")
-          )}&nbsp;<strong>{shop_name(@offer)}</strong><span :if={shop_note(@offer, @card?)}>, {shop_note(
-            @offer,
-            @card?
-          )}</span>
+          )}&nbsp;<strong>{shop_name(@offer)}</strong><span :if={@note}>, {@note}</span>
         </p>
         <p :if={@delivery} id={"#{@prefix}-delivery"} class="guide-note verdict-delivery">
           {@delivery}

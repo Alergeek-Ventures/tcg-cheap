@@ -387,7 +387,7 @@ defmodule TcgCheapWeb.HomeLive do
             aria-labelledby="home-pull-title"
           >
             <h2 id="home-pull-title" class="sr-only">
-              {gettext("Najcenniejsza karta, którą wylosujesz albo kupisz")}
+              {gettext("Najcenniejsze karty, które wylosujesz albo kupisz")}
             </h2>
             <.set_chase
               variant={:shops}

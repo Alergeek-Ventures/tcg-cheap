@@ -1042,7 +1042,7 @@ defmodule TcgCheap.Sealed.Shops.Netherlands do
       # 150 € delivery to a pick-up point is free (to an address it stays 10 €).
       "queenofgames" => %{
         shipping_from: Decimal.new("7.50"),
-        free_shipping_from: Decimal.new("150"),
+        free_shipping_from: Decimal.new("150.01"),
         currency: "EUR"
       },
       "rahtech" => %{
