@@ -34,8 +34,8 @@ defmodule TcgCheap.Sealed.ShopFeed.ShoperListing do
 
   The listing price is the current gross price in złoty. A product is in
   stock when its tile offers an add-to-cart button (current themes) or a
-  quantity field (classic themes); "Powiadom mnie o dostępności", "Niedostępny"
-  and "na zamówienie" products are not. Shoper marks no pre-orders on the
+  quantity field (classic themes); "Powiadom mnie o dostępności", "Niedostępny",
+  "Koszyk wyłączony" and "na zamówienie" products are not. Shoper marks no pre-orders on the
   tile: a shop that collects them in a listing of their own names it as
   `preorder_path` (its first page only), and its products are never in
   stock; those still for sale are pre-orders (`preorder`). Links and images are made absolute on the
@@ -236,9 +236,14 @@ defmodule TcgCheap.Sealed.ShopFeed.ShoperListing do
     text = Floki.text(tile)
 
     cond do
-      "1" in Floki.attribute(tile, "buy-button", "is-buyable") -> true
-      String.contains?(text, ["Powiadom mnie o dostępności", "Niedostępny"]) -> false
-      true -> nil
+      "1" in Floki.attribute(tile, "buy-button", "is-buyable") ->
+        true
+
+      String.contains?(text, ["Powiadom mnie o dostępności", "Niedostępny", "Koszyk wyłączony"]) ->
+        false
+
+      true ->
+        nil
     end
   end
 
