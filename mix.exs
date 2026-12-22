@@ -9,7 +9,6 @@ defmodule TcgCheap.MixProject do
       start_permanent: Mix.env() == :prod,
       aliases: aliases(),
       deps: deps(),
-      usage_rules: usage_rules(),
       dialyzer: [plt_core_path: "_build/plts/core", plt_add_apps: [:mix]],
       compilers: [:phoenix_live_view] ++ Mix.compilers(),
       listeners: [Phoenix.CodeReloader],
@@ -37,7 +36,6 @@ defmodule TcgCheap.MixProject do
       {:ash_authentication_phoenix, "~> 2.17"},
       {:ash_authentication, "~> 4.15"},
       {:sourceror, "~> 1.13", only: [:dev, :test]},
-      {:usage_rules, "~> 1.3", only: :dev},
       {:tidewave, "~> 0.9", only: :dev},
       {:credo, "~> 1.7", only: [:dev, :test]},
       {:ash_credo, "~> 0.19", only: [:dev, :test], runtime: false},
@@ -112,7 +110,6 @@ defmodule TcgCheap.MixProject do
     [
       setup: [
         "deps.get",
-        "usage_rules.sync",
         "ash.setup",
         "assets.setup",
         "assets.build"
@@ -129,31 +126,6 @@ defmodule TcgCheap.MixProject do
         "tailwind tcg_cheap_admin --minify",
         "esbuild tcg_cheap --minify",
         "phx.digest"
-      ]
-    ]
-  end
-
-  defp usage_rules do
-    [
-      file: "AGENTS.md",
-      usage_rules: [
-        "phoenix:ecto",
-        "phoenix:html",
-        "phoenix:liveview",
-        {:phoenix, sub_rules: []},
-        {:ash, sub_rules: []},
-        "ash:actions",
-        "ash:authorization",
-        "ash:code_structure",
-        "ash:data_layers",
-        "ash:generating_code",
-        "ash:migrations",
-        "ash:querying_data",
-        "ash:relationships",
-        "ash:testing",
-        {:ash_postgres, sub_rules: []},
-        :elixir,
-        :otp
       ]
     ]
   end
