@@ -2042,3 +2042,43 @@ msgstr "slumpat kort från Night Unison"
 #. contents item
 msgid "Elite Trainer Box z dodatku Phantasmal Flames"
 msgstr "Elite Trainer Box från Phantasmal Flames"
+
+#. promo card
+msgid "losowa (1 z 4: Flareon VMAX, Vaporeon VMAX, Jolteon VMAX, Espeon VMAX – SP4 001–004)"
+msgstr "slumpvis (1 av 4: Flareon VMAX, Vaporeon VMAX, Jolteon VMAX, Espeon VMAX – SP4 001–004)"
+
+#. promo card
+msgid "losowa (1 z 4: Flaaffy, Galarian Articuno, Galarian Zapdos, Galarian Moltres – SWSH 122–125)"
+msgstr "slumpvis (1 av 4: Flaaffy, Galarian Articuno, Galarian Zapdos, Galarian Moltres – SWSH 122–125)"
+
+#. contents item
+msgid "losowa karta trenera holo (1 z 10, w tym ukryta Paldea Student)"
+msgstr "slumpat holokort av typen Tränare (1 av 10, inklusive den hemliga Paldea Student)"
+
+#. contents item
+msgid "losowa zawieszka z ramką na kartę trenera (1 z 10)"
+msgstr "slumpat hänge med en ram för Tränarkort (1 av 10)"
+
+#. contents item
+msgid "sidekick dangler featuring Pikachu"
+msgstr "Pikachu-hänge (sidekick dangler)"
+
+#. booster
+msgid "losowe Azure Shadow (5 kart, co najmniej 10 z każdej podserii)"
+msgstr "Azure Shadow, slumpvis (5 kort, minst 10 från varje delserie)"
+
+#. booster
+msgid "Radiant Energy Vol. 3 (2 losowe karty)"
+msgstr "Radiant Energy Vol. 3 (2 slumpade kort)"
+
+#. contents item
+msgid "Booster Box z dodatku Snow Hazard"
+msgstr "Booster Box från Snow Hazard"
+
+#. contents item
+msgid "Booster Box z dodatku Clay Burst"
+msgstr "Booster Box från Clay Burst"
+
+#. contents item
+msgid "broszura z listą kart Black Bolt/White Flare"
+msgstr "häfte med kortlistan över Black Bolt/White Flare"
