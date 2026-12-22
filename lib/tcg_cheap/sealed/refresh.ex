@@ -285,28 +285,47 @@ defmodule TcgCheap.Sealed.Refresh do
   end
 
   # A fetch also rewrites the barcode of the shop's manually assigned offers,
-  # and those teach barcodes to every shop's matching (`Sealed.known_eans/0`):
-  # when the known barcodes changed, any offer may match differently.
-  defp rematch_after_fetch(shop, now, eans_before) do
-    if Sealed.known_eans() == eans_before, do: {:fetched, shop.key, now}, else: :all
+  # and those teach barcodes to every shop's matching.
+  defp rematch_after_fetch(shop, now, eans_before),
+    do: {:fetched, shop.key, now, changed_eans(eans_before)}
+
+  # A manual write changes the matching of the offer it wrote and, through the
+  # barcodes it taught, moved or took back, of every offer carrying one of them.
+  defp rematch_after_write(%Offer{id: id}, eans_before),
+    do: {:written, [id], changed_eans(eans_before)}
+
+  defp rematch_after_write(_product_or_suggested_price, eans_before),
+    do: {:written, [], changed_eans(eans_before)}
+
+  # The barcodes that identify another product than before, or one no more.
+  # Matching looks up an offer's own barcode only, so no other offer's match
+  # depends on them.
+  defp changed_eans(before) do
+    now = Sealed.known_eans()
+
+    for {ean, _id} <- Map.merge(before, now), Map.get(before, ean) != Map.get(now, ean), do: ean
   end
 
   @doc "How long a transaction that recomputes prices may take."
   def transaction_timeout, do: :timer.minutes(5)
 
   @typedoc """
-  The offers whose match may have changed: all of them, or those one fetch of a
-  shop read.
+  The offers whose match may have changed: all of them, those one fetch of a
+  shop read, or those written by hand; the latter two with every offer carrying
+  a barcode whose product changed.
   """
-  @type rematch :: :all | {:fetched, shop_key :: String.t(), at :: DateTime.t()}
+  @type rematch ::
+          :all
+          | {:fetched, shop_key :: String.t(), at :: DateTime.t(), changed_eans :: [String.t()]}
+          | {:written, offer_ids :: [Ecto.UUID.t()], changed_eans :: [String.t()]}
 
   @doc """
   Re-matches offers and refreshes daily shop prices and product availability.
   Must run inside a transaction; concurrent recomputations are serialized.
 
-  `rematch` names the offers to re-match. A fetch changes only the offers it
-  read, so it passes `{:fetched, shop_key, at}`. `:all` is required whenever
-  the catalogue, a barcode, a manual decision or the matcher itself changed.
+  `rematch` names the offers to re-match. `:all` takes minutes and is required
+  only when the catalogue or the matcher itself changed; a fetch and a manual
+  write name the offers they touched and the barcodes they changed.
   Prices, availability and history always read every current offer.
   """
   @spec recompute(DateTime.t(), rematch()) :: :ok
@@ -379,9 +398,11 @@ defmodule TcgCheap.Sealed.Refresh do
     # The lock comes before the write so simultaneous manual writes cannot
     # deadlock against the offer updates performed by recompute/1.
     with_recompute_lock(fn ->
+      eans = Sealed.known_eans()
+
       case fun.() do
         {:ok, record, _notifications} ->
-          recompute(DateTime.utc_now())
+          recompute(DateTime.utc_now(), rematch_after_write(record, eans))
           {:ok, record}
 
         {:error, error} ->
@@ -472,7 +493,12 @@ defmodule TcgCheap.Sealed.Refresh do
 
   # `upsert_offers/3` stamps every offer a fetch read with that fetch's time.
   defp rematch_filter(:all), do: []
-  defp rematch_filter({:fetched, shop_key, at}), do: [filter: [shop: shop_key, last_seen_at: at]]
+
+  defp rematch_filter({:fetched, shop_key, at, eans}),
+    do: [filter: [or: [[shop: shop_key, last_seen_at: at], [ean: [in: eans]]]]]
+
+  defp rematch_filter({:written, ids, eans}),
+    do: [filter: [or: [[id: [in: ids]], [ean: [in: eans]]]]]
 
   defp record_shop_prices(current, today) do
     previously_priced =
