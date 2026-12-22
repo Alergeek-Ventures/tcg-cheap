@@ -400,7 +400,7 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
     <div class="set-chase-head">
       <p class="set-chase-kicker">
         {if(@variant == :shops,
-          do: gettext("Najcenniejsza karta, którą wylosujesz albo kupisz"),
+          do: gettext("Najcenniejsze karty, które wylosujesz albo kupisz"),
           else: gettext("Najcenniejsza karta w secie")
         )}
       </p>
@@ -448,7 +448,7 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
                child would land on the third's row. --%>
           <span class="set-chase-detail">
             {gettext("w %{shop}", shop: card_shop_name(@top.offer))}<br />{gettext(
-              "na Cardmarket: %{price}",
+              "trend na Cardmarket: %{price}",
               price: Format.price(@top.price)
             )}
           </span>

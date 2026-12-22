@@ -12,35 +12,35 @@ msgstr ""
 "Language: nl\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
-#: lib/tcg_cheap_web/format.ex:384
+#: lib/tcg_cheap_web/format.ex:386
 #, elixir-autogen
 msgid "%{number} dnia"
 msgid_plural "%{number} dni"
 msgstr[0] "%{number} dag"
 msgstr[1] "%{number} dagen"
 
-#: lib/tcg_cheap_web/format.ex:354
+#: lib/tcg_cheap_web/format.ex:356
 #, elixir-autogen
 msgid "%{count} dzień temu"
 msgid_plural "%{count} dni temu"
 msgstr[0] "%{count} dag geleden"
 msgstr[1] "%{count} dagen geleden"
 
-#: lib/tcg_cheap_web/format.ex:374
+#: lib/tcg_cheap_web/format.ex:376
 #, elixir-autogen
 msgid "%{number} oferta"
 msgid_plural "%{number} oferty"
 msgstr[0] "%{number} aanbieding"
 msgstr[1] "%{number} aanbiedingen"
 
-#: lib/tcg_cheap_web/format.ex:369
+#: lib/tcg_cheap_web/format.ex:371
 #, elixir-autogen
 msgid "%{number} produkt"
 msgid_plural "%{number} produkty"
 msgstr[0] "%{number} product"
 msgstr[1] "%{number} producten"
 
-#: lib/tcg_cheap_web/format.ex:390
+#: lib/tcg_cheap_web/format.ex:392
 #, elixir-autogen
 msgid "%{number} produkt w innych wersjach językowych"
 msgid_plural "%{number} produkty w innych wersjach językowych"
@@ -113,13 +113,13 @@ msgstr "Cardmarket (in zł)"
 msgid "Cardmarket nie podaje ceny tego produktu, więc na razie go nie oceniamy."
 msgstr "Cardmarket geeft geen prijs voor dit product, dus we beoordelen het nog niet."
 
-#: lib/tcg_cheap_web/components/verdict_components.ex:390
+#: lib/tcg_cheap_web/components/verdict_components.ex:389
 #, elixir-autogen, elixir-format
 msgid "Cardmarket nie podaje jeszcze ceny tego produktu."
 msgstr "Cardmarket geeft nog geen prijs voor dit product."
 
 #: lib/tcg_cheap_web/components/verdict_components.ex:186
-#: lib/tcg_cheap_web/components/verdict_components.ex:347
+#: lib/tcg_cheap_web/components/verdict_components.ex:346
 #: lib/tcg_cheap_web/live/browse_live.ex:908
 #, elixir-autogen, elixir-format
 msgid "Cena na Cardmarket"
@@ -132,7 +132,7 @@ msgstr "Chinees"
 
 #: lib/tcg_cheap_web/components/article_components.ex:785
 #: lib/tcg_cheap_web/components/offer_components.ex:282
-#: lib/tcg_cheap_web/components/verdict_components.ex:272
+#: lib/tcg_cheap_web/components/verdict_components.ex:271
 #: lib/tcg_cheap_web/live/graded_cards_live.ex:160
 #, elixir-autogen, elixir-format
 msgid "Do sklepu"
@@ -212,7 +212,7 @@ msgstr "We hebben prijzen van %{days} (vanaf %{date}). De grafiek tonen we zodra
 msgid "Miejscowości:"
 msgstr "Plaatsen:"
 
-#: lib/tcg_cheap_web/components/verdict_components.ex:372
+#: lib/tcg_cheap_web/components/verdict_components.ex:371
 #, elixir-autogen, elixir-format
 msgid "Na Cardmarket od %{date}."
 msgstr "Op Cardmarket sinds %{date}."
@@ -372,7 +372,7 @@ msgstr "Op dit moment heeft geen enkele winkel dit product op voorraad."
 msgid "Teraz: %{town}. Zmień albo usuń."
 msgstr "Nu: %{town}. Wijzig of wis."
 
-#: lib/tcg_cheap_web/components/verdict_components.ex:357
+#: lib/tcg_cheap_web/components/verdict_components.ex:356
 #, elixir-autogen, elixir-format
 msgid "Trend:"
 msgstr "Trend:"
@@ -499,8 +499,8 @@ msgstr "gratis verzending"
 msgid "dostawa od %{amount}"
 msgstr "verzending vanaf %{amount}"
 
-#: lib/tcg_cheap_web/format.ex:352
-#: lib/tcg_cheap_web/format.ex:360
+#: lib/tcg_cheap_web/format.ex:354
+#: lib/tcg_cheap_web/format.ex:362
 #, elixir-autogen
 msgid "dziś"
 msgstr "vandaag"
@@ -511,7 +511,7 @@ msgstr "vandaag"
 msgid "koszt dostawy w koszyku"
 msgstr "verzendkosten zie je in de winkelwagen"
 
-#: lib/tcg_cheap_web/components/verdict_components.ex:249
+#: lib/tcg_cheap_web/components/verdict_components.ex:251
 #, elixir-autogen, elixir-format
 msgid "najtaniej teraz:"
 msgstr "nu het goedkoopst bij"
@@ -541,7 +541,7 @@ msgstr "winkellocaties: ©"
 msgid "sprawdzono %{when}"
 msgstr "%{when} gecontroleerd"
 
-#: lib/tcg_cheap_web/format.ex:353
+#: lib/tcg_cheap_web/format.ex:355
 #, elixir-autogen
 msgid "wczoraj"
 msgstr "gisteren"
@@ -576,7 +576,7 @@ msgstr "Groothandel REBEL:"
 msgid "skąd ta cena?"
 msgstr "waar komt deze prijs vandaan?"
 
-#: lib/tcg_cheap_web/components/verdict_components.ex:352
+#: lib/tcg_cheap_web/components/verdict_components.ex:351
 #: lib/tcg_cheap_web/live/product_live.ex:456
 #, elixir-autogen, elixir-format
 msgid "stan na %{date}"
@@ -783,12 +783,12 @@ msgstr "We weten nog niet wat er in dit product zit."
 
 #: lib/tcg_cheap_web/components/contents_components.ex:205
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:51
-#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:566
+#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:577
 #, elixir-autogen, elixir-format
 msgid "brak zdjęcia"
 msgstr "geen afbeelding"
 
-#: lib/tcg_cheap_web/format.ex:415
+#: lib/tcg_cheap_web/format.ex:417
 #, elixir-autogen
 msgid "%{number} sklepie"
 msgid_plural "%{number} sklepach"
@@ -872,7 +872,7 @@ msgstr "We beoordelen de prijs zodra minstens %{count} winkels het product op vo
 msgid "%{offers} na stanie"
 msgstr "%{offers} op voorraad"
 
-#: lib/tcg_cheap_web/components/verdict_components.ex:272
+#: lib/tcg_cheap_web/components/verdict_components.ex:271
 #, elixir-autogen, elixir-format
 msgid "(otwiera się w nowej karcie)"
 msgstr "(opent in een nieuw tabblad)"
@@ -902,7 +902,7 @@ msgid "Za mało sklepów"
 msgstr "Te weinig winkels"
 
 #: lib/tcg_cheap_web/components/listing_components.ex:204
-#: lib/tcg_cheap_web/components/verdict_components.ex:313
+#: lib/tcg_cheap_web/components/verdict_components.ex:312
 #: lib/tcg_cheap_web/live/graded_cards_live.ex:184
 #, elixir-autogen, elixir-format
 msgid "Cena na Cardmarket (bez wysyłki)"
@@ -913,7 +913,7 @@ msgstr "Prijs op Cardmarket (excl. verzending)"
 msgid "na Cardmarket, bez wysyłki"
 msgstr "op Cardmarket, excl. verzending"
 
-#: lib/tcg_cheap_web/components/verdict_components.ex:385
+#: lib/tcg_cheap_web/components/verdict_components.ex:384
 #, elixir-autogen, elixir-format
 msgid "Zobacz na Cardmarket"
 msgstr "Bekijk op Cardmarket"
@@ -932,24 +932,24 @@ msgid_plural "%{number} otwarte paczki"
 msgstr[0] "%{number} pakje geopend"
 msgstr[1] "%{number} pakjes geopend"
 
-#: lib/tcg_cheap_web/format.ex:474
+#: lib/tcg_cheap_web/format.ex:476
 #, elixir-autogen
 msgid "%{count} w każdej paczce"
 msgstr "%{count} in elk pakje"
 
-#: lib/tcg_cheap_web/format.ex:477
+#: lib/tcg_cheap_web/format.ex:479
 #, elixir-autogen
 msgid "%{hits} z %{packs} paczek"
 msgstr "%{hits} van %{packs} pakjes"
 
-#: lib/tcg_cheap_web/format.ex:488
+#: lib/tcg_cheap_web/format.ex:490
 #, elixir-autogen
 msgid "1 na %{number} paczkę"
 msgid_plural "1 na %{number} paczki"
 msgstr[0] "1 op de %{number} booster"
 msgstr[1] "1 op de %{number} boosters"
 
-#: lib/tcg_cheap_web/format.ex:490
+#: lib/tcg_cheap_web/format.ex:492
 #, elixir-autogen
 msgid "1 na %{packs} paczki"
 msgstr "1 op de %{packs} boosters"
@@ -1011,7 +1011,7 @@ msgid "Rzadkość"
 msgstr "Zeldzaamheid"
 
 #: lib/tcg_cheap_web/components/set_components.ex:278
-#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:615
+#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:626
 #: lib/tcg_cheap_web/live/single_live.ex:317
 #, elixir-autogen, elixir-format
 msgid "Rzadkość nieznana"
@@ -1127,21 +1127,21 @@ msgstr "Deze kansen gelden voor een gewoon pakje van %{count} kaarten. In dit pa
 msgid "Te szanse dotyczą zwykłej paczki. W tej paczce jest mniej kart, więc szanse są niższe – o ile, nie wiadomo."
 msgstr "Deze kansen gelden voor een gewoon pakje. In dit pakje zitten minder kaarten, dus de kansen zijn lager – hoeveel lager weten we niet."
 
-#: lib/tcg_cheap_web/format.ex:400
+#: lib/tcg_cheap_web/format.ex:402
 #, elixir-autogen
 msgid "%{number} karta"
 msgid_plural "%{number} karty"
 msgstr[0] "%{number} kaart"
 msgstr[1] "%{number} kaarten"
 
-#: lib/tcg_cheap_web/format.ex:405
+#: lib/tcg_cheap_web/format.ex:407
 #, elixir-autogen
 msgid "%{number} kartę"
 msgid_plural "%{number} karty"
 msgstr[0] "%{number} kaart"
 msgstr[1] "%{number} kaarten"
 
-#: lib/tcg_cheap_web/format.ex:410
+#: lib/tcg_cheap_web/format.ex:412
 #, elixir-autogen
 msgid "%{number} karty"
 msgid_plural "%{number} kart"
@@ -1235,7 +1235,7 @@ msgstr "Annuleren"
 msgid "Przedsprzedaż: %{offers}"
 msgstr "Pre-order: %{offers}"
 
-#: lib/tcg_cheap_web/components/verdict_components.ex:248
+#: lib/tcg_cheap_web/components/verdict_components.ex:250
 #, elixir-autogen, elixir-format
 msgid "najtaniej w przedsprzedaży:"
 msgstr "nu het goedkoopst als pre-order bij"
@@ -1263,7 +1263,7 @@ msgstr "Pre-order: verschijnt %{when} (%{date}), dan versturen de winkels de bes
 msgid "To przedsprzedaż: sklep wyśle produkt po premierze."
 msgstr "Dit is een pre-order: de winkel verstuurt het product na de release."
 
-#: lib/tcg_cheap_web/format.ex:361
+#: lib/tcg_cheap_web/format.ex:363
 #, elixir-autogen
 msgid "jutro"
 msgstr "morgen"
@@ -1273,7 +1273,7 @@ msgstr "morgen"
 msgid "przedsprzedaż · %{when}"
 msgstr "pre-order · %{when}"
 
-#: lib/tcg_cheap_web/format.ex:362
+#: lib/tcg_cheap_web/format.ex:364
 #, elixir-autogen
 msgid "za %{count} dzień"
 msgid_plural "za %{count} dni"
@@ -1353,7 +1353,7 @@ msgstr "willekeurig deck (1 van %{count})"
 msgid "Cena detaliczna sugerowana w katalogu hurtowni REBEL. Sklepy ustalają ceny same, więc nie bierzemy jej pod uwagę w ocenie."
 msgstr "Adviesprijs uit de catalogus van groothandel REBEL. Winkels bepalen hun prijzen zelf, dus we gebruiken hem niet voor de beoordeling."
 
-#: lib/tcg_cheap_web/components/verdict_components.ex:413
+#: lib/tcg_cheap_web/components/verdict_components.ex:412
 #, elixir-autogen, elixir-format
 msgid "Kurs NBP %{rate} zł z %{date}."
 msgstr "NBP-koers %{rate} zł per %{date}."
@@ -1369,7 +1369,7 @@ msgstr "Op deze pagina"
 msgid "To szacunki społeczności"
 msgstr "Dit zijn schattingen van de community"
 
-#: lib/tcg_cheap_web/components/verdict_components.ex:367
+#: lib/tcg_cheap_web/components/verdict_components.ex:366
 #, elixir-autogen, elixir-format
 msgid "Europejska giełda."
 msgstr "Europese marktplaats."
@@ -1455,13 +1455,13 @@ msgid "Pojedynczy booster"
 msgstr "Losse booster"
 
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:94
-#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:621
+#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:632
 #: lib/tcg_cheap_web/page_markdown.ex:102
 #, elixir-autogen, elixir-format
 msgid "– %{shop}"
 msgstr "– %{shop}"
 
-#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:583
+#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:594
 #, elixir-autogen, elixir-format
 msgid "%{packs} po %{price}"
 msgstr "%{packs} à %{price}"
@@ -1482,7 +1482,7 @@ msgstr "Geen Cardmarket-prijs"
 msgid "Cardmarket nie rozdziela edycji. Nie wystawiamy werdyktu dla pierwszej edycji."
 msgstr "Cardmarket maakt geen onderscheid tussen edities. Voor de eerste editie geven we geen oordeel."
 
-#: lib/tcg_cheap_web/components/verdict_components.ex:312
+#: lib/tcg_cheap_web/components/verdict_components.ex:311
 #, elixir-autogen, elixir-format
 msgid "Cena na Cardmarket z wysyłką"
 msgstr "Prijs op Cardmarket incl. verzending"
@@ -1492,7 +1492,7 @@ msgstr "Prijs op Cardmarket incl. verzending"
 msgid "Cena nieznana"
 msgstr "Prijs onbekend"
 
-#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:643
+#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:654
 #, elixir-autogen, elixir-format
 msgid "Ceny bez dostawy, szanse to szacunki."
 msgstr "Prijzen zonder verzendkosten, kansen zijn schattingen."
@@ -1512,18 +1512,18 @@ msgstr "Kaarten"
 msgid "Karty z oceną (PSA, CGC): %{count}"
 msgstr "Gegradeerde kaarten (PSA, CGC): %{count}"
 
-#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:449
+#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:463
 #, elixir-autogen, elixir-format
 msgid "Kolejne: wylosujesz albo kupisz"
 msgstr "Daarna: trekken of kopen"
 
 #: lib/tcg_cheap_web/live/browse_live/banners.ex:336
-#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:430
+#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:444
 #, elixir-autogen, elixir-format
 msgid "Kupisz ją za"
 msgstr "Te koop voor"
 
-#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:390
+#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:404
 #, elixir-autogen, elixir-format
 msgid "Najcenniejsza karta w secie"
 msgstr "Waardevolste kaart van de set"
@@ -1567,7 +1567,7 @@ msgstr "Producten"
 msgid "Reverse holo"
 msgstr "Reverse holo"
 
-#: lib/tcg_cheap_web/components/verdict_components.ex:361
+#: lib/tcg_cheap_web/components/verdict_components.ex:360
 #, elixir-autogen, elixir-format
 msgid "Reverse holo:"
 msgstr "Reverse holo:"
@@ -1599,12 +1599,12 @@ msgstr "Op dit moment heeft geen enkele winkel deze kaart op voorraad."
 msgid "Wróć"
 msgstr "Terug"
 
-#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:588
+#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:599
 #, elixir-autogen, elixir-format
 msgid "Wylosujesz średnio raz na"
 msgstr "Gemiddeld trek je hem eens per"
 
-#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:581
+#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:592
 #, elixir-autogen, elixir-format
 msgid "Wylosujesz średnio za"
 msgstr "Gemiddeld trek je hem voor"
@@ -1629,32 +1629,32 @@ msgstr "Sluit de set en wis de filters"
 msgid "Zwykła / holo"
 msgstr "Normaal / holo"
 
-#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:423
+#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:437
 #, elixir-autogen, elixir-format
 msgid "albo"
 msgstr "of"
 
-#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:598
+#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:609
 #, elixir-autogen, elixir-format
 msgid "booster w przedsprzedaży"
 msgstr "booster als pre-order"
 
-#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:596
+#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:607
 #, elixir-autogen, elixir-format
 msgid "booster w przedsprzedaży, premiera %{date}"
 msgstr "booster als pre-order, release op %{date}"
 
-#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:599
+#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:610
 #, elixir-autogen, elixir-format
 msgid "boostera nie ma teraz na stanie"
 msgstr "de booster is nu niet op voorraad"
 
-#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:501
+#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:515
 #, elixir-autogen, elixir-format
 msgid "kupisz za "
 msgstr "te koop voor "
 
-#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:623
+#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:634
 #, elixir-autogen, elixir-format
 msgid "na Cardmarket"
 msgstr "op Cardmarket"
@@ -1665,62 +1665,62 @@ msgstr "op Cardmarket"
 msgid "na Cardmarket z wysyłką · wszystkie języki i stany kart"
 msgstr "op Cardmarket incl. verzending · alle talen en kaartstaten"
 
-#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:610
+#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:621
 #, elixir-autogen, elixir-format
 msgid "nr %{number} · %{rarity}"
 msgstr "nr. %{number} · %{rarity}"
 
-#: lib/tcg_cheap_web/format.ex:303
+#: lib/tcg_cheap_web/format.ex:305
 #, elixir-autogen
 msgid "ok. %{amount}"
 msgstr "circa %{amount}"
 
-#: lib/tcg_cheap_web/format.ex:275
+#: lib/tcg_cheap_web/format.ex:277
 #, elixir-autogen
 msgid "ok. %{amount} mln zł"
 msgstr "circa %{amount} mln zł"
 
-#: lib/tcg_cheap_web/format.ex:280
+#: lib/tcg_cheap_web/format.ex:282
 #, elixir-autogen
 msgid "ok. %{amount} tys. zł"
 msgstr "circa %{amount} duizend zł"
 
-#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:605
+#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:616
 #, elixir-autogen, elixir-format
 msgid "raz na %{packs}"
 msgstr "eens per %{packs}"
 
-#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:579
-#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:601
+#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:590
+#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:612
 #, elixir-autogen, elixir-format
 msgid "szansy nie znamy"
 msgstr "kans onbekend"
 
-#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:485
+#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:499
 #, elixir-autogen, elixir-format
 msgid "wylosujesz średnio: "
 msgstr "gemiddeld trek je: "
 
-#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:494
+#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:508
 #, elixir-autogen, elixir-format
 msgid "wylosujesz: "
 msgstr "je trekt: "
 
-#: lib/tcg_cheap_web/format.ex:308
+#: lib/tcg_cheap_web/format.ex:310
 #, elixir-autogen
 msgid "%{packs} paczka"
 msgid_plural "%{packs} paczki"
 msgstr[0] "%{packs} pakje"
 msgstr[1] "%{packs} pakjes"
 
-#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:654
+#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:665
 #, elixir-autogen, elixir-format
 msgid "Wszystkie karty (%{cards})"
 msgid_plural "Wszystkie %{cards} karty"
 msgstr[0] "Alle kaarten (%{cards})"
 msgstr[1] "Alle %{cards} kaarten"
 
-#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:578
+#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:589
 #, elixir-autogen, elixir-format
 msgid "Wylosujesz?"
 msgstr "Trek je hem?"
@@ -1889,7 +1889,7 @@ msgstr "Op dit moment heeft geen enkele Poolse winkel een Engelse booster op voo
 msgid "W sieciówkach"
 msgstr "Bij winkelketens"
 
-#: lib/tcg_cheap_web/format.ex:334
+#: lib/tcg_cheap_web/format.ex:336
 #, elixir-autogen
 msgid "od %{day}"
 msgstr "vanaf %{day}"
@@ -3978,21 +3978,21 @@ msgstr "hij duurder uitkomt. Koop ze dan los."
 msgid "wychodzi taniej niż sześć boosterów osobno."
 msgstr "hij goedkoper uitkomt dan zes boosters los."
 
-#: lib/tcg_cheap_web/format.ex:454
+#: lib/tcg_cheap_web/format.ex:456
 #, elixir-autogen
 msgid "%{number} booster"
 msgid_plural "%{number} boostery"
 msgstr[0] "%{number} booster"
 msgstr[1] "%{number} boosters"
 
-#: lib/tcg_cheap_web/format.ex:464
+#: lib/tcg_cheap_web/format.ex:466
 #, elixir-autogen
 msgid "%{number} kolekcję"
 msgid_plural "%{number} kolekcje"
 msgstr[0] "%{number} collectie"
 msgstr[1] "%{number} collecties"
 
-#: lib/tcg_cheap_web/format.ex:459
+#: lib/tcg_cheap_web/format.ex:461
 #, elixir-autogen
 msgid "%{number} puszkę"
 msgid_plural "%{number} puszki"
@@ -4080,8 +4080,8 @@ msgstr "Land"
 msgid "Kraj i język: %{region}, %{language}"
 msgstr "Land en taal: %{region}, %{language}"
 
-#: lib/tcg_cheap_web/components/verdict_components.ex:421
-#: lib/tcg_cheap_web/components/verdict_components.ex:430
+#: lib/tcg_cheap_web/components/verdict_components.ex:420
+#: lib/tcg_cheap_web/components/verdict_components.ex:429
 #, elixir-autogen, elixir-format
 msgid "Kurs %{rate} %{currency} za euro z kursów NBP z %{date}."
 msgstr "Koers %{rate} %{currency} per euro, vastgesteld door de Poolse centrale bank (NBP) op %{date}."
@@ -4099,17 +4099,17 @@ msgstr "Blijf hier"
 #: lib/tcg_cheap_web/format.ex:258
 #, elixir-autogen
 msgid "ok. %{amount} mln %{currency}"
-msgstr "circa %{amount} mln %{currency}"
+msgstr "circa %{currency} %{amount} mln"
 
 #: lib/tcg_cheap_web/format.ex:257
 #, elixir-autogen
 msgid "ok. %{amount} mln"
 msgstr "circa %{amount} mln"
 
-#: lib/tcg_cheap_web/format.ex:264
+#: lib/tcg_cheap_web/format.ex:266
 #, elixir-autogen
 msgid "ok. %{amount} tys. %{currency}"
-msgstr "circa %{amount} duizend %{currency}"
+msgstr "circa %{currency} %{amount} duizend"
 
 #: lib/tcg_cheap_web/components/site_components.ex:315
 #, elixir-autogen, elixir-format
@@ -4554,7 +4554,7 @@ msgstr "vanaf %{price} – %{shop}"
 msgid "Żaden sklep nie ma teraz tej karty."
 msgstr "Geen enkele winkel heeft deze kaart nu op voorraad."
 
-#: lib/tcg_cheap_web/format.ex:449
+#: lib/tcg_cheap_web/format.ex:451
 #, elixir-autogen
 msgid "%{number} sklepu"
 msgid_plural "%{number} sklepów"
@@ -5288,7 +5288,7 @@ msgstr "Verzegeld: %{products} op voorraad."
 msgid "Tabela obejmuje najnowsze sety, których booster nasze sklepy miały lub mają: na stanie, w przedsprzedaży albo w zapisanej historii cen. Set bez boostera w katalogu wypada. Cena to najtańsza oferta boostera: w kraju bez dostawy, z zagranicy z dostawą. Stan z ostatniego sprawdzenia tych sklepów, nie z całego rynku."
 msgstr "De tabel toont de nieuwste sets waarvan onze winkels de booster hadden of hebben: op voorraad, in voorverkoop of in de opgeslagen prijshistorie. Een set zonder booster in de catalogus valt weg. De prijs is het goedkoopste booster-aanbod: in het land zonder levering, uit het buitenland met levering. De voorraad komt uit de laatste controle van die winkels, niet van de hele markt."
 
-#: lib/tcg_cheap_web/format.ex:379
+#: lib/tcg_cheap_web/format.ex:381
 #, elixir-autogen, elixir-format
 msgid "%{number} oferty"
 msgid_plural "%{number} ofert"
@@ -5680,41 +5680,51 @@ msgstr "De verzending van Cardmarket zelf kost meer dan het product zonder verze
 msgid "Względem Cardmarket z wysyłką: %{price}"
 msgstr "Ten opzichte van Cardmarket met verzending: %{price}"
 
-#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:642
+#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:653
 #, elixir-autogen, elixir-format
 msgid "Ceny sklepów, szanse to szacunki."
 msgstr "Prijzen in winkels; kansen zijn schattingen."
 
-#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:389
-#: lib/tcg_cheap_web/live/home_live.ex:390
-#, elixir-autogen, elixir-format
-msgid "Najcenniejsza karta, którą wylosujesz albo kupisz"
-msgstr "Waardevolste kaart om te trekken of te kopen"
-
-#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:666
-#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:668
+#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:677
+#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:679
 #, elixir-autogen, elixir-format
 msgid "Wstrzymaj rotację kart"
 msgstr "Kaartenrotatie pauzeren"
 
-#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:647
+#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:658
 #, elixir-autogen, elixir-format
 msgid "Wszystkie karty w sklepach (%{cards})"
 msgid_plural "Wszystkie %{cards} karty w sklepach"
 msgstr[0] "Alle kaarten in winkels (%{cards})"
 msgstr[1] "Alle %{cards} kaarten in winkels"
 
-#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:667
+#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:678
 #, elixir-autogen, elixir-format
 msgid "Wznów rotację kart"
 msgstr "Kaartenrotatie hervatten"
 
-#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:436
-#, elixir-autogen, elixir-format
-msgid "na Cardmarket: %{price}"
-msgstr "op Cardmarket: %{price}"
-
-#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:436
+#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:450
 #, elixir-autogen, elixir-format
 msgid "w %{shop}"
 msgstr "bij %{shop}"
+
+#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:403
+#: lib/tcg_cheap_web/live/home_live.ex:390
+#, elixir-autogen, elixir-format
+msgid "Najcenniejsze karty, które wylosujesz albo kupisz"
+msgstr "Waardevolste kaarten om te trekken of te kopen"
+
+#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:450
+#, elixir-autogen, elixir-format
+msgid "trend na Cardmarket: %{price}"
+msgstr "Cardmarket-trend: %{price}"
+
+#: lib/tcg_cheap_web/live/single_live.ex:238
+#, elixir-autogen, elixir-format
+msgid "wzór: %{pattern}"
+msgstr "patroon: %{pattern}"
+
+#: lib/tcg_cheap_web/format.ex:265
+#, elixir-autogen, elixir-format
+msgid "ok. %{amount} tys."
+msgstr "circa %{amount} duizend"

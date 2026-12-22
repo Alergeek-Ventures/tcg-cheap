@@ -6,11 +6,14 @@ defmodule TcgCheap.Sealed.HomeBanner do
   of the region sells, dearest Cardmarket trend first. The cards are the
   cards list's own read (`TcgCheap.Cards.Guide.browse/3`, in stock, trend
   descending) narrowed in the query to those sets, each with its cheapest
-  shop offer and what pulling it costs on average, computed as its set
-  page's banner computes it (`TcgCheap.Cards.SetCards.packs/2` over the
-  buyable booster's cheapest price). Shared like the home page's other
-  reads, and reread when a fetch changes them; warmed up at start with the
-  other home entries (`TcgCheap.Sealed.CacheWarmup`).
+  shop offer of the ordinary print and what pulling it costs on average,
+  computed as its set page's banner computes it
+  (`TcgCheap.Cards.SetCards.packs/2` over the buyable booster's
+  cheapest price). The trend beside the offer is the ordinary print's, so a
+  card in stock only as a reverse or a special patterned print is left out.
+  Shared like the home page's other reads, and reread when a fetch changes
+  them; warmed up at start with the other home entries
+  (`TcgCheap.Sealed.CacheWarmup`).
   """
 
   alias TcgCheap.Cards
@@ -23,10 +26,11 @@ defmodule TcgCheap.Sealed.HomeBanner do
 
   @doc """
   The banner's cards for the market, in the shops-only list's order: `tops`
-  holds the first `@shown` in-stock cards, dearest trend first, that belong
+  holds the first `@shown` cards in stock in the ordinary print, dearest
+  trend first, that belong
   to a set with its own pull rates and a buyable booster and whose own
   rarity has a rate — each as the set banner reads a card (`card`, `image`,
-  `path`, `price` its Cardmarket trend) plus its cheapest shop `offer`, its
+  `path`, `price` its Cardmarket trend) plus its cheapest `offer` of that print, its
   `expansion_name`, that set's buyable `booster` and the card's `packs` and
   pull `cost`. `count` is how many cards the shops have in stock in all.
   `nil` when no such card is in stock.
@@ -83,7 +87,7 @@ defmodule TcgCheap.Sealed.HomeBanner do
   # Rows arrive dearest first, already narrowed to qualifying sets; the
   # per-set read is memoized across the rows walked to find them.
   defp banner_tops(rows, boosters, market) do
-    rows = Enum.filter(rows, & &1.offer)
+    rows = Enum.filter(rows, &(&1.offer && &1.offer.variant == :normal))
 
     {picked, _sets} =
       Enum.reduce_while(rows, {[], %{}}, &step(&1, &2, boosters, market))
