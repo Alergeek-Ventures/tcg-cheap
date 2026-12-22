@@ -448,7 +448,8 @@ defmodule TcgCheap.Sealed.AgentTools do
       description """
       Queues a background fetch of one shop's product feed; it upserts the offers, re-matches every
       offer and recomputes prices. Returns the job; `already_queued` is true when a fetch of that
-      shop was already waiting or running. Check shop_status afterwards.
+      shop was already waiting or running. Check shop_status afterwards. A shop abroad needs a recent
+      NBP rate of its currency first (enqueue_exchange_rate_fetch).
       """
 
       argument :shop, :string, allow_nil?: false, description: "The shop key (#{@shops})."

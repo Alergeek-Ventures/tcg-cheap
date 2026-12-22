@@ -53,44 +53,19 @@ defmodule TcgCheapWeb.Router do
   end
 
   @mcp_instructions """
-  TCG Cheap buying guide: a Cardmarket sealed Pokémon catalogue, offers from Polish shops matched
-  to it automatically, and daily prices. Your job is keeping offer matching correct:
-  1. shop_status: are fetches recent, and how much of each shop matches?
-  2. list_unmatched_offers, then explain_match to see why a title does not match.
-  3. If the product is in the catalogue (search_products), assign_offer; if the offer is not a
-     catalogue product (accessory, bundle, other game), exclude_offer. When unsure, leave it:
-     a wrong match poisons the price history.
-  4. list_matched_offers: audit automatic matches; fix a wrong one with assign_offer or exclude_offer.
-  5. list_held_offers: automatic matches far cheaper than other shops, held out of prices. Check
-     the shop's page and photo for the edition, then assign_offer or exclude_offer.
-  6. list_manual_decisions and clear_manual_decision: review or undo manual decisions.
-  list_price_history shows the stored days a wrong match priced; fix the match first (that
-  recomputes today's price at once), then remove_price_points the past days it wrote - each
-  day's whole shop price.
-  Daily English singles workflow: check shop_status singles counts, list_unmatched_card_offers
-  (filter shop/reason/set), explain_card_match, then search_cards. assign_card_offer fixes an exact
-  identity; exclude_card_offer rejects a non-card. Never assign non-English cards to English ones.
-  list_matched_card_offers suspicious=true audits price and variant outliers; special patterned
-  prints have no reference. list_card_decisions and clear_card_decision review and undo decisions.
-  enqueue_card_sync copies the English sets needed by singles matching. Singles decisions never
-  recompute sealed prices. enqueue_scanner_embeddings embeds new cards for the card scanner (also
-  run daily): recognition happens in the visitor's browser, the server only embeds new cards.
-  get_report_photo shows the picture of a card a visitor reported from the scanner.
-  set_product_eans maintains verified barcodes for matching.
-  set_product_contents records what a box holds (items, a fixed deck's cards, sources) for its page.
-  set_product_photo replaces missing, tiny or wrong shop photos with a checked one.
-  set_pull_rates records a set's estimated pull rates for its single booster's page, once
-  enqueue_card_sync (also run daily) has copied the set's cards. record_unofficial_set_cards
-  records a new set's published card list until TCGdex lists the set.
-  set_expansion_logo records a checked logo for an expansion's tile in the public expansion filter.
-  list_suggested_prices shows REBEL's suggested retail prices; decide_suggested_price assigns an
-  unmatched one to its exact product (same number of units) or keeps it unmatched.
-  Retail chains (Lidl, Rossmann, Żabka…) publish no feed: check their leaflets and deal posts,
-  record_retail_deal each Pokémon TCG price with its days and source, list_retail_deals to avoid
-  duplicates and remove_retail_deal a wrong one.
-  Write tools recompute prices at once. enqueue_shop_fetch and enqueue_catalogue_import refresh
-  the data in the background. Shops abroad need their currency's NBP rate from the last week:
-  enqueue_exchange_rate_fetch gets one before such a shop's fetch.
+  TCG Cheap buying guide: a Cardmarket sealed Pokémon catalogue and English singles, shop offers
+  matched to them automatically, and daily prices. Your job is keeping offer matching correct;
+  each tool's description has its own rules.
+  - Sealed: shop_status, then list_unmatched_offers and explain_match. assign_offer the catalogue
+    product (search_products); exclude_offer what is not one (accessory, bundle, other game).
+    Audit list_matched_offers and list_held_offers.
+  - Singles: shop_status, then list_unmatched_card_offers, explain_card_match and search_cards.
+    assign_card_offer the exact card, never an English one to a non-English offer;
+    exclude_card_offer a non-card. Audit list_matched_card_offers with suspicious=true.
+  - When unsure, leave the offer: a wrong match poisons the price history. Fix a wrong match
+    first, then remove_price_points the past days it wrote (list_price_history).
+  - Retail chains (Lidl, Rossmann, Żabka…) publish no feed: check their leaflets and deal posts
+    and record_retail_deal each Pokémon TCG price not yet in list_retail_deals.
   """
 
   # AI agents (see the tools of TcgCheap.Sealed and TcgCheap.Cards): a bearer
