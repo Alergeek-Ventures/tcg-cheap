@@ -580,6 +580,10 @@ msgid "karta z ilustracją z puszki (startery z Hoenn)"
 msgstr "art card van de tin (Hoenn-starters)"
 
 #. contents item
+msgid "karta z ilustracją z puszki (startery z Kalos)"
+msgstr "art card van de tin (Kalos-starters)"
+
+#. contents item
 msgid "karta z ilustracją z puszki (startery z Sinnoh)"
 msgstr "art card van de tin (Sinnoh-starters)"
 
@@ -878,6 +882,10 @@ msgstr "willekeurige kaart uit Evolving Skies"
 #. contents item
 msgid "losowa karta z dodatku Fearless Terastal (w tym 1 holo)"
 msgstr "willekeurige kaart uit Fearless Terastal (waaronder 1 holo)"
+
+#. contents item
+msgid "losowa karta z dodatku Furious Fists"
+msgstr "willekeurige kaart uit Furious Fists"
 
 #. contents item
 msgid "losowa karta z dodatku Fusion Arts"
@@ -1756,8 +1764,16 @@ msgid "trójkątne etui na akcesoria"
 msgstr "driehoekig accessoire-etui"
 
 #. contents item
+msgid "Booster Box z dodatku Ancient Roar"
+msgstr "Ancient Roar Booster Box"
+
+#. contents item
 msgid "Booster Box z dodatku Astral Radiance"
 msgstr "Astral Radiance Booster Box"
+
+#. contents item
+msgid "Booster Box z dodatku Chaos Rising"
+msgstr "Chaos Rising Booster Box"
 
 #. contents item
 msgid "Booster Box z dodatku Chilling Reign"
@@ -1838,6 +1854,14 @@ msgstr "willekeurige kaart uit Dragon Majesty"
 #. contents item
 msgid "losowa karta z dodatku Blade Awakening (w tym 6 holo)"
 msgstr "willekeurige kaart uit Blade Awakening (waaronder 6 holo's)"
+
+#. contents item
+msgid "Sleeved Booster z dodatku Delta Reign"
+msgstr "Delta Reign Sleeved Booster"
+
+#. contents item
+msgid "Sleeved Booster z dodatku Destined Rivals"
+msgstr "Destined Rivals Sleeved Booster"
 
 #. contents item
 msgid "Booster Box z dodatku Destined Rivals"
@@ -1982,6 +2006,10 @@ msgstr "willekeurige kaart uit Guardians Rising"
 #. contents item
 msgid "losowa karta z dodatku Neo Destiny"
 msgstr "willekeurige kaart uit Neo Destiny"
+
+#. contents item
+msgid "losowa karta z dodatku Neo Revelation"
+msgstr "willekeurige kaart uit Neo Revelation"
 
 #. contents item
 msgid "losowa karta z dodatku Roaring Skies"

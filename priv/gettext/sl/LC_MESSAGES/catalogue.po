@@ -580,6 +580,10 @@ msgid "karta z ilustracją z puszki (startery z Hoenn)"
 msgstr "karta z ilustracijo iz tina (starterji iz regije Hoenn)"
 
 #. contents item
+msgid "karta z ilustracją z puszki (startery z Kalos)"
+msgstr "karta z ilustracijo iz tina (starterji iz regije Kalos)"
+
+#. contents item
 msgid "karta z ilustracją z puszki (startery z Sinnoh)"
 msgstr "karta z ilustracijo iz tina (starterji iz regije Sinnoh)"
 
@@ -878,6 +882,10 @@ msgstr "naključna karta iz seta Evolving Skies"
 #. contents item
 msgid "losowa karta z dodatku Fearless Terastal (w tym 1 holo)"
 msgstr "naključna karta iz seta Fearless Terastal (med njimi 1 holo)"
+
+#. contents item
+msgid "losowa karta z dodatku Furious Fists"
+msgstr "naključna karta iz seta Furious Fists"
 
 #. contents item
 msgid "losowa karta z dodatku Fusion Arts"
@@ -1756,8 +1764,16 @@ msgid "trójkątne etui na akcesoria"
 msgstr "trikotni etui za dodatke"
 
 #. contents item
+msgid "Booster Box z dodatku Ancient Roar"
+msgstr "Booster Box iz seta Ancient Roar"
+
+#. contents item
 msgid "Booster Box z dodatku Astral Radiance"
 msgstr "Booster Box iz seta Astral Radiance"
+
+#. contents item
+msgid "Booster Box z dodatku Chaos Rising"
+msgstr "Booster Box iz seta Chaos Rising"
 
 #. contents item
 msgid "Booster Box z dodatku Chilling Reign"
@@ -1838,6 +1854,14 @@ msgstr "naključna karta iz seta Dragon Majesty"
 #. contents item
 msgid "losowa karta z dodatku Blade Awakening (w tym 6 holo)"
 msgstr "naključna karta iz seta Blade Awakening (med njimi 6 holo)"
+
+#. contents item
+msgid "Sleeved Booster z dodatku Delta Reign"
+msgstr "Sleeved Booster iz seta Delta Reign"
+
+#. contents item
+msgid "Sleeved Booster z dodatku Destined Rivals"
+msgstr "Sleeved Booster iz seta Destined Rivals"
 
 #. contents item
 msgid "Booster Box z dodatku Destined Rivals"
@@ -1982,6 +2006,10 @@ msgstr "naključna karta iz seta Guardians Rising"
 #. contents item
 msgid "losowa karta z dodatku Neo Destiny"
 msgstr "naključna karta iz seta Neo Destiny"
+
+#. contents item
+msgid "losowa karta z dodatku Neo Revelation"
+msgstr "naključna karta iz seta Neo Revelation"
 
 #. contents item
 msgid "losowa karta z dodatku Roaring Skies"

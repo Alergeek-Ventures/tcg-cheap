@@ -580,6 +580,10 @@ msgid "karta z ilustracją z puszki (startery z Hoenn)"
 msgstr "carta com a arte do Tin (Pokémon iniciais de Hoenn)"
 
 #. contents item
+msgid "karta z ilustracją z puszki (startery z Kalos)"
+msgstr "carta com a arte do Tin (Pokémon iniciais de Kalos)"
+
+#. contents item
 msgid "karta z ilustracją z puszki (startery z Sinnoh)"
 msgstr "carta com a arte do Tin (Pokémon iniciais de Sinnoh)"
 
@@ -878,6 +882,10 @@ msgstr "carta aleatória da expansão Evolving Skies"
 #. contents item
 msgid "losowa karta z dodatku Fearless Terastal (w tym 1 holo)"
 msgstr "carta aleatória da expansão Fearless Terastal (incluindo 1 holo)"
+
+#. contents item
+msgid "losowa karta z dodatku Furious Fists"
+msgstr "carta aleatória da expansão Furious Fists"
 
 #. contents item
 msgid "losowa karta z dodatku Fusion Arts"
@@ -1756,8 +1764,16 @@ msgid "trójkątne etui na akcesoria"
 msgstr "estojo triangular para acessórios"
 
 #. contents item
+msgid "Booster Box z dodatku Ancient Roar"
+msgstr "Booster Box de Ancient Roar"
+
+#. contents item
 msgid "Booster Box z dodatku Astral Radiance"
 msgstr "Booster Box de Astral Radiance"
+
+#. contents item
+msgid "Booster Box z dodatku Chaos Rising"
+msgstr "Booster Box de Chaos Rising"
 
 #. contents item
 msgid "Booster Box z dodatku Chilling Reign"
@@ -1838,6 +1854,14 @@ msgstr "carta aleatória da expansão Dragon Majesty"
 #. contents item
 msgid "losowa karta z dodatku Blade Awakening (w tym 6 holo)"
 msgstr "carta aleatória da expansão Blade Awakening (incluindo 6 holo)"
+
+#. contents item
+msgid "Sleeved Booster z dodatku Delta Reign"
+msgstr "Sleeved Booster de Delta Reign"
+
+#. contents item
+msgid "Sleeved Booster z dodatku Destined Rivals"
+msgstr "Sleeved Booster de Destined Rivals"
 
 #. contents item
 msgid "Booster Box z dodatku Destined Rivals"
@@ -1982,6 +2006,10 @@ msgstr "carta aleatória da expansão Guardians Rising"
 #. contents item
 msgid "losowa karta z dodatku Neo Destiny"
 msgstr "carta aleatória da expansão Neo Destiny"
+
+#. contents item
+msgid "losowa karta z dodatku Neo Revelation"
+msgstr "carta aleatória da expansão Neo Revelation"
 
 #. contents item
 msgid "losowa karta z dodatku Roaring Skies"

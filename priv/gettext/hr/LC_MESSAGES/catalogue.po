@@ -580,6 +580,10 @@ msgid "karta z ilustracją z puszki (startery z Hoenn)"
 msgstr "ilustracijska karta iz tina (starteri iz regije Hoenn)"
 
 #. contents item
+msgid "karta z ilustracją z puszki (startery z Kalos)"
+msgstr "ilustracijska karta iz tina (starteri iz regije Kalos)"
+
+#. contents item
 msgid "karta z ilustracją z puszki (startery z Sinnoh)"
 msgstr "ilustracijska karta iz tina (starteri iz regije Sinnoh)"
 
@@ -878,6 +882,10 @@ msgstr "nasumična karta iz seta Evolving Skies"
 #. contents item
 msgid "losowa karta z dodatku Fearless Terastal (w tym 1 holo)"
 msgstr "nasumična karta iz seta Fearless Terastal (od toga 1 holo)"
+
+#. contents item
+msgid "losowa karta z dodatku Furious Fists"
+msgstr "nasumična karta iz seta Furious Fists"
 
 #. contents item
 msgid "losowa karta z dodatku Fusion Arts"
@@ -1756,8 +1764,16 @@ msgid "trójkątne etui na akcesoria"
 msgstr "trokutasta futrola za dodatke"
 
 #. contents item
+msgid "Booster Box z dodatku Ancient Roar"
+msgstr "Ancient Roar Booster Box"
+
+#. contents item
 msgid "Booster Box z dodatku Astral Radiance"
 msgstr "Astral Radiance Booster Box"
+
+#. contents item
+msgid "Booster Box z dodatku Chaos Rising"
+msgstr "Chaos Rising Booster Box"
 
 #. contents item
 msgid "Booster Box z dodatku Chilling Reign"
@@ -1838,6 +1854,14 @@ msgstr "nasumična karta iz seta Dragon Majesty"
 #. contents item
 msgid "losowa karta z dodatku Blade Awakening (w tym 6 holo)"
 msgstr "nasumična karta iz seta Blade Awakening (od toga 6 holo)"
+
+#. contents item
+msgid "Sleeved Booster z dodatku Delta Reign"
+msgstr "Delta Reign Sleeved Booster"
+
+#. contents item
+msgid "Sleeved Booster z dodatku Destined Rivals"
+msgstr "Destined Rivals Sleeved Booster"
 
 #. contents item
 msgid "Booster Box z dodatku Destined Rivals"
@@ -1982,6 +2006,10 @@ msgstr "nasumična karta iz seta Guardians Rising"
 #. contents item
 msgid "losowa karta z dodatku Neo Destiny"
 msgstr "nasumična karta iz seta Neo Destiny"
+
+#. contents item
+msgid "losowa karta z dodatku Neo Revelation"
+msgstr "nasumična karta iz seta Neo Revelation"
 
 #. contents item
 msgid "losowa karta z dodatku Roaring Skies"
