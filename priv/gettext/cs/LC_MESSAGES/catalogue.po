@@ -580,6 +580,10 @@ msgid "karta z ilustracją z puszki (startery z Hoenn)"
 msgstr "karta s ilustrací z plechovky (starteři z Hoennu)"
 
 #. contents item
+msgid "karta z ilustracją z puszki (startery z Kalos)"
+msgstr "karta s ilustrací z plechovky (starteři z Kalosu)"
+
+#. contents item
 msgid "karta z ilustracją z puszki (startery z Sinnoh)"
 msgstr "karta s ilustrací z plechovky (starteři z Sinnohu)"
 
@@ -878,6 +882,10 @@ msgstr "náhodná karta ze setu Evolving Skies"
 #. contents item
 msgid "losowa karta z dodatku Fearless Terastal (w tym 1 holo)"
 msgstr "náhodná karta ze setu Fearless Terastal (z toho 1 holo)"
+
+#. contents item
+msgid "losowa karta z dodatku Furious Fists"
+msgstr "náhodná karta ze setu Furious Fists"
 
 #. contents item
 msgid "losowa karta z dodatku Fusion Arts"
@@ -1756,8 +1764,16 @@ msgid "trójkątne etui na akcesoria"
 msgstr "trojúhelníkové pouzdro na doplňky"
 
 #. contents item
+msgid "Booster Box z dodatku Ancient Roar"
+msgstr "Booster Box ze setu Ancient Roar"
+
+#. contents item
 msgid "Booster Box z dodatku Astral Radiance"
 msgstr "Booster Box ze setu Astral Radiance"
+
+#. contents item
+msgid "Booster Box z dodatku Chaos Rising"
+msgstr "Booster Box ze setu Chaos Rising"
 
 #. contents item
 msgid "Booster Box z dodatku Chilling Reign"
@@ -1838,6 +1854,14 @@ msgstr "náhodná karta ze setu Dragon Majesty"
 #. contents item
 msgid "losowa karta z dodatku Blade Awakening (w tym 6 holo)"
 msgstr "náhodná karta ze setu Blade Awakening (z toho 6 holo)"
+
+#. contents item
+msgid "Sleeved Booster z dodatku Delta Reign"
+msgstr "Sleeved Booster ze setu Delta Reign"
+
+#. contents item
+msgid "Sleeved Booster z dodatku Destined Rivals"
+msgstr "Sleeved Booster ze setu Destined Rivals"
 
 #. contents item
 msgid "Booster Box z dodatku Destined Rivals"
@@ -1982,6 +2006,10 @@ msgstr "náhodná karta ze setu Guardians Rising"
 #. contents item
 msgid "losowa karta z dodatku Neo Destiny"
 msgstr "náhodná karta ze setu Neo Destiny"
+
+#. contents item
+msgid "losowa karta z dodatku Neo Revelation"
+msgstr "náhodná karta ze setu Neo Revelation"
 
 #. contents item
 msgid "losowa karta z dodatku Roaring Skies"

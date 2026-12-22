@@ -580,6 +580,10 @@ msgid "karta z ilustracją z puszki (startery z Hoenn)"
 msgstr "illusztrációs kártya a tinből (hoenni kezdő Pokémonok)"
 
 #. contents item
+msgid "karta z ilustracją z puszki (startery z Kalos)"
+msgstr "illusztrációs kártya a tinből (kalosi kezdő Pokémonok)"
+
+#. contents item
 msgid "karta z ilustracją z puszki (startery z Sinnoh)"
 msgstr "illusztrációs kártya a tinből (sinnoh-i kezdő Pokémonok)"
 
@@ -878,6 +882,10 @@ msgstr "véletlenszerű kártya az Evolving Skies szettből"
 #. contents item
 msgid "losowa karta z dodatku Fearless Terastal (w tym 1 holo)"
 msgstr "véletlenszerű kártya a Fearless Terastal szettből (köztük 1 holo)"
+
+#. contents item
+msgid "losowa karta z dodatku Furious Fists"
+msgstr "véletlenszerű kártya a Furious Fists szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Fusion Arts"
@@ -1756,8 +1764,16 @@ msgid "trójkątne etui na akcesoria"
 msgstr "háromszög alakú kiegészítőtartó tok"
 
 #. contents item
+msgid "Booster Box z dodatku Ancient Roar"
+msgstr "Ancient Roar Booster Box"
+
+#. contents item
 msgid "Booster Box z dodatku Astral Radiance"
 msgstr "Astral Radiance Booster Box"
+
+#. contents item
+msgid "Booster Box z dodatku Chaos Rising"
+msgstr "Chaos Rising Booster Box"
 
 #. contents item
 msgid "Booster Box z dodatku Chilling Reign"
@@ -1838,6 +1854,14 @@ msgstr "véletlenszerű kártya a Dragon Majesty szettből"
 #. contents item
 msgid "losowa karta z dodatku Blade Awakening (w tym 6 holo)"
 msgstr "véletlenszerű kártya a Blade Awakening szettből (köztük 6 holo)"
+
+#. contents item
+msgid "Sleeved Booster z dodatku Delta Reign"
+msgstr "Delta Reign Sleeved Booster"
+
+#. contents item
+msgid "Sleeved Booster z dodatku Destined Rivals"
+msgstr "Destined Rivals Sleeved Booster"
 
 #. contents item
 msgid "Booster Box z dodatku Destined Rivals"
@@ -1982,6 +2006,10 @@ msgstr "véletlenszerű kártya a Guardians Rising szettből"
 #. contents item
 msgid "losowa karta z dodatku Neo Destiny"
 msgstr "véletlenszerű kártya a Neo Destiny szettből"
+
+#. contents item
+msgid "losowa karta z dodatku Neo Revelation"
+msgstr "véletlenszerű kártya a Neo Revelation szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Roaring Skies"

@@ -577,6 +577,10 @@ msgid "karta z ilustracją z puszki (startery z Hoenn)"
 msgstr ""
 
 #. contents item
+msgid "karta z ilustracją z puszki (startery z Kalos)"
+msgstr ""
+
+#. contents item
 msgid "karta z ilustracją z puszki (startery z Sinnoh)"
 msgstr ""
 
@@ -874,6 +878,10 @@ msgstr ""
 
 #. contents item
 msgid "losowa karta z dodatku Fearless Terastal (w tym 1 holo)"
+msgstr ""
+
+#. contents item
+msgid "losowa karta z dodatku Furious Fists"
 msgstr ""
 
 #. contents item
@@ -1753,7 +1761,15 @@ msgid "trójkątne etui na akcesoria"
 msgstr ""
 
 #. contents item
+msgid "Booster Box z dodatku Ancient Roar"
+msgstr ""
+
+#. contents item
 msgid "Booster Box z dodatku Astral Radiance"
+msgstr ""
+
+#. contents item
+msgid "Booster Box z dodatku Chaos Rising"
 msgstr ""
 
 #. contents item
@@ -1834,6 +1850,14 @@ msgstr ""
 
 #. contents item
 msgid "losowa karta z dodatku Blade Awakening (w tym 6 holo)"
+msgstr ""
+
+#. contents item
+msgid "Sleeved Booster z dodatku Delta Reign"
+msgstr ""
+
+#. contents item
+msgid "Sleeved Booster z dodatku Destined Rivals"
 msgstr ""
 
 #. contents item
@@ -1978,6 +2002,10 @@ msgstr ""
 
 #. contents item
 msgid "losowa karta z dodatku Neo Destiny"
+msgstr ""
+
+#. contents item
+msgid "losowa karta z dodatku Neo Revelation"
 msgstr ""
 
 #. contents item
