@@ -412,16 +412,7 @@ defmodule TcgCheap.Sealed.Shops.Netherlands do
       key: "oppacards",
       name: "Oppa Cards",
       host: "oppacards.com",
-      source: WooCommerce,
-      category: "46,47,63,48,104",
-      sealed_categories: [
-        "pokemon-booster-box",
-        "pokemon-booster-pack",
-        "pokemon-collection-box",
-        "pokemon-elite-trainer-boxen",
-        "pokemon-tin"
-      ],
-      product_path: @product,
+      source: Shopify,
       currency: "EUR",
       country: "NL",
       max_pages: 10,
@@ -691,19 +682,24 @@ defmodule TcgCheap.Sealed.Shops.Netherlands do
       free_shipping_from: Decimal.new("175"),
       pickup_city: nil
     },
-    # The four shops below are read through their Store API categories
-    # (2026-12-02).
     # https://kaartkamer.nl/ (2026-12-02): "We verzenden uitsluitend binnen
     # Nederland. Standaard verzending kost €6,95 per verzending." Its "RIP
-    # ONLY" boxes are opened on its live stream and not sent sealed.
+    # ONLY" boxes are opened on its live stream and not sent sealed. It sells
+    # only Pokémon, and many of its titles name just the set.
     %Shop{
       key: "kaartkamer",
       name: "KaartKamer",
-      host: "kaartkamer.nl",
-      source: WooCommerce,
-      category: "37,33,32,27,35,34,36",
-      product_path: @product,
-      excluded_title_phrases: ["rip only"],
+      host: "www.kaartkamer.nl",
+      source: Shopify,
+      mixed_listing: false,
+      excluded_title_phrases: [
+        "rip only",
+        "accessoires",
+        "display case",
+        "ultra pro",
+        "strijkkralen",
+        "promo card set"
+      ],
       currency: "EUR",
       country: "NL",
       max_pages: 3,
@@ -711,6 +707,8 @@ defmodule TcgCheap.Sealed.Shops.Netherlands do
       free_shipping_from: nil,
       pickup_city: nil
     },
+    # The three shops below are read through their Store API categories
+    # (2026-12-02).
     # Second-hand products carry "2ehands" in their title; its delivery page
     # is not linked from the shop, so the price stays nil.
     %Shop{
