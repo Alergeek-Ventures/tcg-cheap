@@ -25,7 +25,8 @@ defmodule TcgCheap.Sealed.HomeBanner do
   @shown 10
 
   @doc """
-  The banner's cards for the market, in the shops-only list's order: `tops`
+  The banner's cards for the market, in the shops-only list's order, read page
+  by page until the banner is full or the list ends: `tops`
   holds the first `@shown` cards in stock in the ordinary print, dearest
   trend first, that belong
   to a set with its own pull rates and a buyable booster and whose own
@@ -44,9 +45,7 @@ defmodule TcgCheap.Sealed.HomeBanner do
     boosters = qualifying_boosters(market)
 
     with %{} = boosters when map_size(boosters) > 0 <- boosters,
-         {rows, _more?, _narrowed} =
-           Guide.browse(banner_filters(Map.keys(boosters)), 0, market),
-         [_top | _] = tops <- banner_tops(rows, boosters, market) do
+         [_top | _] = tops <- banner_tops(boosters, market) do
       %{count: Guide.count("", nil, market, true), tops: tops}
     else
       _none -> nil
@@ -86,19 +85,33 @@ defmodule TcgCheap.Sealed.HomeBanner do
   # `SetCards.packs/2` times the booster's cheapest price) and its image.
   # Rows arrive dearest first, already narrowed to qualifying sets; the
   # per-set read is memoized across the rows walked to find them.
-  defp banner_tops(rows, boosters, market) do
-    rows = Enum.filter(rows, &(&1.offer && &1.offer.variant == :normal))
+  defp banner_tops(boosters, market) do
+    filters = banner_filters(Map.keys(boosters))
 
-    {picked, _sets} =
-      Enum.reduce_while(rows, {[], %{}}, &step(&1, &2, boosters, market))
+    0
+    |> walk(filters, {[], %{}}, boosters, market)
+    |> with_images()
+  end
 
-    with_images(picked, rows)
+  # Rows without an ordinary print's offer or a rate are only known once a
+  # page is read, so a short banner reads the next page.
+  defp walk(offset, filters, acc, boosters, market) do
+    {rows, more?, _count} = Guide.browse(filters, offset, market)
+    {picked, _sets} = acc = Enum.reduce_while(rows, acc, &step(&1, &2, boosters, market))
+
+    if more? and length(picked) < @shown,
+      do: walk(offset + length(rows), filters, acc, boosters, market),
+      else: picked
   end
 
   # One row of the walk: a top when its rarity has a rate, halting once the
   # banner is full; the set reads threaded through stay memoized.
-  defp step(%{offer: offer, cardmarket_trend: trend} = row, {picked, sets}, boosters, market)
-       when not is_nil(offer) and not is_nil(trend) do
+  defp step(
+         %{offer: %{variant: :normal}, cardmarket_trend: %Decimal{}} = row,
+         {picked, sets},
+         boosters,
+         market
+       ) do
     case pull_of(row, sets, market) do
       {{_set, packs}, sets} when is_integer(packs) ->
         top = top_of(row, Map.fetch!(boosters, row.set.cardmarket_expansion_id), packs)
@@ -141,6 +154,7 @@ defmodule TcgCheap.Sealed.HomeBanner do
     %{
       card: row.card,
       image: nil,
+      image_sources: Cards.Image.single_sources(row.set, row.card.number),
       path: row.path,
       price: row.cardmarket_trend,
       offer: row.offer,
@@ -151,18 +165,14 @@ defmodule TcgCheap.Sealed.HomeBanner do
     }
   end
 
-  defp with_images(picked, rows) do
-    by_id = Map.new(rows, &{&1.card.id, &1})
-
+  defp with_images(picked) do
     images =
       picked
-      |> Enum.map(fn top ->
-        row = Map.fetch!(by_id, top.card.id)
-        sources = Cards.Image.single_sources(row.set, row.card.number)
-        Map.put(top.card, :image_sources, sources)
-      end)
+      |> Enum.map(&Map.put(&1.card, :image_sources, &1.image_sources))
       |> Guide.images()
 
-    Enum.map(picked, &%{&1 | image: images[&1.card.id]})
+    Enum.map(picked, fn top ->
+      top |> Map.delete(:image_sources) |> Map.put(:image, images[top.card.id])
+    end)
   end
 end

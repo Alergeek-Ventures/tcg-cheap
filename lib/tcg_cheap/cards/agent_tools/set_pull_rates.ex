@@ -12,6 +12,7 @@ defmodule TcgCheap.Cards.AgentTools.SetPullRates do
   alias Ash.Error.Action.InvalidArgument
   alias TcgCheap.Cards
   alias TcgCheap.Sealed.AgentTools.{Json, KnownKeys}
+  alias TcgCheap.Sealed.CacheWarmup
 
   @pull_rates ~w(cards_per_pack rates sources borrowed_from checked_on)
   @rate ~w(rarity per_pack percent card)
@@ -30,6 +31,9 @@ defmodule TcgCheap.Cards.AgentTools.SetPullRates do
          {:ok, set} <- set(input.arguments.set),
          :ok <- matches_cards(input.arguments[:pull_rates], set),
          {:ok, set} <- Cards.set_pull_rates(set, input.arguments[:pull_rates]) do
+      # The home page's banner shows only cards of sets with rates and keeps
+      # what it read for minutes.
+      CacheWarmup.reread_soon()
       {:ok, Json.tcgdex_set(set)}
     end
   end
