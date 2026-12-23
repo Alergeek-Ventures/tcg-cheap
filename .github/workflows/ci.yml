@@ -20,7 +20,7 @@ concurrency:
 jobs:
   database-image:
     name: Validate database image
-    runs-on: selenge-small
+    runs-on: linux-secure-small-x64
     timeout-minutes: 5
     outputs:
       image: ${{ steps.database-image.outputs.image }}
@@ -41,7 +41,7 @@ jobs:
   check:
     name: Mix check
     needs: [database-image]
-    runs-on: selenge
+    runs-on: linux-secure-big-x64
     timeout-minutes: 30
     env:
       MIX_ENV: test
@@ -172,7 +172,7 @@ jobs:
   # job; on main it also warms the layer cache that pull requests restore.
   container:
     name: Build application container
-    runs-on: selenge
+    runs-on: linux-secure-big-x64
     timeout-minutes: 30
     steps:
       - name: Checkout repository
@@ -201,7 +201,7 @@ jobs:
     name: Create Sentry release
     needs: [check]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: selenge
+    runs-on: linux-secure-big-x64
     timeout-minutes: 10
     environment: production
     steps:
@@ -232,7 +232,7 @@ jobs:
     name: Deploy production
     needs: [check, sentry-release]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: selenge
+    runs-on: linux-secure-big-x64
     timeout-minutes: 45
     environment: production
     permissions:
