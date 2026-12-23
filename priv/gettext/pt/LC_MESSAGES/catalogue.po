@@ -872,6 +872,10 @@ msgid "losowa karta z dodatku Destined Rivals"
 msgstr "carta aleatória da expansão Destined Rivals"
 
 #. contents item
+msgid "losowa karta z dodatku Eevee Heroes"
+msgstr "carta aleatória da expansão Eevee Heroes"
+
+#. contents item
 msgid "losowa karta z dodatku Eternal Birth (w tym 1 holo)"
 msgstr "carta aleatória da expansão Eternal Birth (incluindo 1 holo)"
 
@@ -882,6 +886,10 @@ msgstr "carta aleatória da expansão Evolving Skies"
 #. contents item
 msgid "losowa karta z dodatku Fearless Terastal (w tym 1 holo)"
 msgstr "carta aleatória da expansão Fearless Terastal (incluindo 1 holo)"
+
+#. contents item
+msgid "losowa karta z dodatku Flashfire"
+msgstr "carta aleatória da expansão Flashfire"
 
 #. contents item
 msgid "losowa karta z dodatku Furious Fists"
@@ -914,6 +922,10 @@ msgstr "carta aleatória da expansão Incandescent Arcana"
 #. contents item
 msgid "losowa karta z dodatku Inferno X"
 msgstr "carta aleatória da expansão Inferno X"
+
+#. contents item
+msgid "losowa karta z dodatku Jet Black Spirit"
+msgstr "carta aleatória da expansão Jet Black Spirit"
 
 #. contents item
 msgid "losowa karta z dodatku Journey Together"

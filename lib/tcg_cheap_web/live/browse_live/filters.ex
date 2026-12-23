@@ -182,7 +182,7 @@ defmodule TcgCheapWeb.BrowseLive.Filters do
                 aria-current={if(is_nil(@filters.edition), do: "true")}
               >{gettext("Wszystkie")}</.link>
             </li>
-            <li :for={{edition, _count} <- @facets.editions}>
+            <li :for={edition <- shown_editions(@facets.editions, @filters.edition)}>
               <.link
                 id={"region-#{edition}"}
                 patch={list_path(@filters, edition: edition)}
@@ -197,6 +197,13 @@ defmodule TcgCheapWeb.BrowseLive.Filters do
       </div>
     </details>
     """
+  end
+
+  # The chosen edition stays shown when the search finds nothing in it.
+  defp shown_editions(counts, chosen) do
+    for edition <- Editions.all(),
+        edition == chosen or List.keymember?(counts, edition, 0),
+        do: edition
   end
 
   defp shelf_count(counts, shelf) do

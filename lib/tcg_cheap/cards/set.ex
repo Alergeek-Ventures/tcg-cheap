@@ -214,7 +214,7 @@ defmodule TcgCheap.Cards.Set do
   @doc """
   One set per resolved expansion, which names it and gives its logo. An
   expansion holding several (a set and its gallery subset) takes an English
-  one with a name, the shortest.
+  one with a name, the shortest, then the first by TCGdex id.
   """
   @spec by_expansion([t()]) :: %{integer() => t()}
   def by_expansion(sets) do
@@ -223,7 +223,10 @@ defmodule TcgCheap.Cards.Set do
     |> Enum.group_by(& &1.cardmarket_expansion_id)
     |> Map.new(fn {id, sets} ->
       {id,
-       Enum.min_by(sets, &{&1.language != "en", is_nil(&1.name), String.length(&1.name || "")})}
+       Enum.min_by(
+         sets,
+         &{&1.language != "en", is_nil(&1.name), String.length(&1.name || ""), &1.tcgdex_id}
+       )}
     end)
   end
 end
