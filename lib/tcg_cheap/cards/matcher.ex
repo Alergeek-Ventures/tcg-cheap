@@ -597,8 +597,11 @@ defmodule TcgCheap.Cards.Matcher do
   defp variant_without_name(parsed, residual) do
     # Only the remaining print description may identify Energy/Rocket reverse;
     # "Luminous Energy Reverse Holo" must retain its ordinary reverse finish.
+    # "[reverse: ball]" and "[reverse: energy]" name a pattern the same way.
     if Regex.match?(
-         CompiledRegex.get(fn -> ~r/\b(energy reverse|team rocket s reverse)\b/ end),
+         CompiledRegex.get(fn ->
+           ~r/\b(energy reverse|reverse (?:ball|energy)|team rocket s reverse)\b/
+         end),
          residual
        ),
        do: :special,
@@ -617,19 +620,21 @@ defmodule TcgCheap.Cards.Matcher do
   defp print_prefix?(title),
     do: Regex.match?(CompiledRegex.get(fn -> ~r/\bx[A-Z]{2,5}\s+\d/ end), title)
 
-  defp energy_pattern?(title),
+  defp named_reverse?(title),
     do:
       Regex.match?(
-        CompiledRegex.get(fn -> ~r/(?:\(|-\s*)energy reverse(?:\)|\s*-|$)/i end),
+        CompiledRegex.get(fn ->
+          ~r/(?:\(|-\s*)energy reverse(?:\)|\s*-|$)|\[reverse:\s*(?:ball|energy)\]/i
+        end),
         title
       )
 
   defp variant(title, category, text, print_prefix) do
     normalized = Matcher.normalize(title)
-    energy_pattern = energy_pattern?(title)
+    named_reverse = named_reverse?(title)
 
     cond do
-      print_prefix or energy_pattern or Regex.match?(special_regex(), text) ->
+      print_prefix or named_reverse or Regex.match?(special_regex(), text) ->
         :special
 
       reverse?(normalized) ->
