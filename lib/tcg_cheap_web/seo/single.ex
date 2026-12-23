@@ -9,7 +9,17 @@ defmodule TcgCheapWeb.SEO.Single do
   use Gettext, backend: TcgCheapWeb.Gettext
 
   alias TcgCheap.Cards
-  alias TcgCheapWeb.{Format, Paths, Region, RegionText, SEO, SocialImage, VerdictComponents}
+
+  alias TcgCheapWeb.{
+    Format,
+    ListingComponents,
+    Paths,
+    Region,
+    RegionText,
+    SEO,
+    SocialImage,
+    VerdictComponents
+  }
 
   @doc "`page` is `TcgCheap.Cards.Guide.page/4`."
   @spec metadata(map()) :: SEO.t()
@@ -24,12 +34,14 @@ defmodule TcgCheapWeb.SEO.Single do
     singles? = Region.singles?(Region.current())
 
     SEO.compose(
-      # A long name drops the set total ("014/159" → "014") before it drops
-      # "cena karty Pokémon".
+      # A long name drops the set total ("014/159" → "014"), then "Pokémon",
+      # before it drops "cena karty".
       SEO.fit_title([
         RegionText.card_title(card_name),
         gettext("%{card} – cena karty Pokémon", card: card_name),
         gettext("%{card} – cena karty Pokémon", card: short_name),
+        gettext("%{card} – cena karty", card: card_name),
+        gettext("%{card} – cena karty", card: short_name),
         card_name
       ]),
       description,
@@ -72,9 +84,19 @@ defmodule TcgCheapWeb.SEO.Single do
         )
 
       answer ->
+        cheaper = ListingComponents.cheaper_printing_line(page)
+
+        # "From" the answer's price is false for the card when another printing
+        # costs less, so the sentence then names its printing.
+        printed =
+          if cheaper,
+            do: "#{number} (#{ListingComponents.card_variant_label(answer.variant)})",
+            else: number
+
         SEO.fit_description([
-          card_description(page, card.name, number, answer),
+          card_description(page, card.name, printed, answer),
           verdict_sentence(answer.verdict),
+          cheaper && cheaper <> ".",
           gettext("Ceny, stan i warianty karty.")
         ])
 

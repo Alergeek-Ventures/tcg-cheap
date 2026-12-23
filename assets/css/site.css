@@ -742,6 +742,7 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
 .guide-world .verdict-go:hover { background: var(--orange); }
 .guide-world .verdict-go:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
 .guide-world .verdict-reason { margin: 0; max-width: 60ch; }
+.guide-world .verdict-reason a { text-decoration: underline; text-underline-offset: .2em; }
 .guide-world .verdict-price, .guide-world .offer-price strong, .guide-world .guide-product-price strong { white-space: nowrap; }
 .guide-world .verdict-method { font-size: .875rem; }
 .guide-world .verdict-method summary { align-items: center; cursor: pointer; display: inline-flex; gap: .5rem; list-style: none; min-height: 3rem; text-decoration: underline; text-underline-offset: .2rem; }

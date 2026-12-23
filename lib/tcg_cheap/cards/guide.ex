@@ -138,6 +138,9 @@ defmodule TcgCheap.Cards.Guide do
       desc: dynamic([c], fragment("lower(?) = ?", c.name, ^search)),
       desc: dynamic([c], fragment("ltrim(?, '0') = ltrim(?, '0')", c.number, ^search)),
       desc: relevance,
+      # Equal matches, such as a Pokémon's many printings, dearest first, as
+      # the list without a search opens.
+      desc_nulls_last: dynamic([_, _, _, p], p.trend),
       desc_nulls_last: dynamic([_, s], s.released_on),
       asc: dynamic([c], c.number),
       asc: dynamic([c], c.id)
@@ -978,6 +981,26 @@ defmodule TcgCheap.Cards.Guide do
   else the first one.
   """
   def primary(%{answers: answers}), do: Enum.find(answers, & &1.cheapest) || hd(answers)
+
+  @doc """
+  The cheapest in-stock offer of another printing that costs less than the
+  page's answer, nil when the answer is the card's cheapest price. The page
+  judges the answer's printing alone (`primary/1`), so it names this offer
+  beside its verdict.
+  """
+  @spec cheaper_printing(map()) :: map() | nil
+  def cheaper_printing(%{answers: answers} = page) do
+    case primary(page) do
+      %{cheapest: nil} ->
+        nil
+
+      %{cheapest: answer} ->
+        answers
+        |> Enum.map(& &1.cheapest)
+        |> Enum.filter(&(&1 && Decimal.lt?(&1.price, answer.price)))
+        |> Enum.min_by(& &1.price, Decimal, fn -> nil end)
+    end
+  end
 
   @doc """
   A card's page in the market: every current offer of its shops there, each
