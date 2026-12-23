@@ -55,6 +55,7 @@ defmodule TcgCheap.Sealed.Shops.Slovenia do
       name: "Poky Box",
       host: "pokybox.com",
       source: Shopify,
+      path_prefix: "/en-si",
       # Its English products also list other editions, mystery boxes and accessories.
       excluded_phrases: ["italian", "japanese", "chinese", "mystery box", "ultra pro"],
       currency: "EUR",

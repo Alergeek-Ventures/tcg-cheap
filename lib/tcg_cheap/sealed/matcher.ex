@@ -542,6 +542,8 @@ defmodule TcgCheap.Sealed.Matcher do
     "pusta",
     "puste",
     "damaged",
+    # A shop's shelf of dented boxes ("… Booster Box – OUTLET").
+    "outlet",
     "opened",
     "used",
     "bez folii",

@@ -5,7 +5,7 @@ defmodule TcgCheap.Sealed.Shops.UnitedKingdom do
   """
 
   alias TcgCheap.Sealed.Shop
-  alias TcgCheap.Sealed.ShopFeed.{MagicMadhouse, NopCommerce, PrestaShop, WooCommerce}
+  alias TcgCheap.Sealed.ShopFeed.{MagicMadhouse, NopCommerce, PrestaShop, Shopify, WooCommerce}
 
   @root_product ~r|\A/[a-z0-9]+(?:-[a-z0-9]+)*/\z|
   @product ~r|\A/product/[a-z0-9]+(?:-[a-z0-9]+)*/\z|
@@ -168,36 +168,6 @@ defmodule TcgCheap.Sealed.Shops.UnitedKingdom do
       free_shipping_from: Decimal.new("100"),
       pickup_city: "Waterlooville"
     },
-    # Read from its WooCommerce Store API (checked 2026-12-11). It is Elite 4
-    # Collectables Limited, in Royston
-    # (https://elite4collectables.com/terms-and-conditions/). Its sealed
-    # categories hold Pokémon only, other games having their own, so they are
-    # read whole.
-    # https://elite4collectables.com/terms-and-conditions/ (2026-12-11) §9
-    # gives no rate, no free threshold and no collection: the cheapest delivery
-    # stays unknown.
-    %Shop{
-      key: "elite4collectables",
-      name: "Elite 4 Collectables",
-      host: "elite4collectables.com",
-      source: WooCommerce,
-      category: "37,38,39,45,46",
-      sealed_categories: [
-        "booster-boxes-packs",
-        "elite-trainer-boxes",
-        "collection-box",
-        "ultra-premium-collection",
-        "sealed-case"
-      ],
-      excluded_title_phrases: ["chinese", "japanese", "korean"],
-      product_path: @product,
-      currency: "GBP",
-      country: "GB",
-      max_pages: 2,
-      shipping_from: nil,
-      free_shipping_from: nil,
-      pickup_city: nil
-    },
     # Read from the JSON its BigCommerce (Stencil) category pages embed
     # (checked 2026-12-11). It is Magic Madhouse, in Enfield
     # (https://magicmadhouse.co.uk/terms-conditions/). Its sealed ranges also
@@ -273,6 +243,26 @@ defmodule TcgCheap.Sealed.Shops.UnitedKingdom do
       max_pages: 3,
       shipping_from: nil,
       free_shipping_from: Decimal.new("50"),
+      pickup_city: nil
+    },
+    # Read from its Shopify product list (checked 2026-12-23), which also holds
+    # sports cards and other games; the title must name Pokémon. The seller is
+    # HJ Clientkicks LTD, a company registered in the United Kingdom, and
+    # orders are "packed and dispatched from London"; no collection is offered.
+    # https://pluscards.co.uk/policies/shipping-policy (2026-12-23): "Standard
+    # UK Delivery Cost : £5 under £75, free over £75", and no international
+    # delivery.
+    %Shop{
+      key: "pluscards",
+      name: "PlusCards",
+      host: "pluscards.co.uk",
+      source: Shopify,
+      excluded_title_phrases: ["chinese", "japanese", "korean"],
+      currency: "GBP",
+      country: "GB",
+      max_pages: 2,
+      shipping_from: Decimal.new("5"),
+      free_shipping_from: Decimal.new("75"),
       pickup_city: nil
     },
     # Read from its PrestaShop category listing (checked 2026-12-12). Its
