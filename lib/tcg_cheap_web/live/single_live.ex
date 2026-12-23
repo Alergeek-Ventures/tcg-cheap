@@ -14,7 +14,7 @@ defmodule TcgCheapWeb.SingleLive do
 
   alias TcgCheap.Cards
   alias TcgCheap.Cards.{Expensive, History}
-  alias TcgCheap.Sealed.{Market, Matcher, SetPage}
+  alias TcgCheap.Sealed.{Market, SetPage}
 
   alias TcgCheapWeb.{
     Analytics,
@@ -201,27 +201,6 @@ defmodule TcgCheapWeb.SingleLive do
     {:noreply, socket}
   end
 
-  defp pattern_label(title) do
-    text = Matcher.normalize(title)
-
-    Enum.find_value(
-      [
-        {~r/\bmaster\s*ball\b/, "Master Ball"},
-        {~r/\b(poke\s*ball|ball pattern)\b/, "Poké Ball"},
-        {~r/\bquick\s*ball\b/, "Quick Ball"},
-        {~r/\bdusk\s*ball\b/, "Dusk Ball"},
-        {~r/\benergy (reverse|pattern|symbol)\b/, "Energy"},
-        {~r/\b(rocket reverse|team rocket s reverse)\b/, "Team Rocket"},
-        {~r/\b(galaxy|galactic)\b/, "Galaxy"},
-        {~r/\b(cosmos|cosmic)\b/, "Cosmos"}
-      ],
-      card_variant_label(:special),
-      fn {pattern, label} ->
-        if Regex.match?(pattern, text), do: label
-      end
-    )
-  end
-
   defp condition(:mint), do: "Mint"
   defp condition(:near_mint), do: "Near Mint"
   defp condition(:excellent), do: "Excellent"
@@ -235,7 +214,7 @@ defmodule TcgCheapWeb.SingleLive do
       case offer.variant do
         :normal -> nil
         :reverse -> "reverse holo"
-        :special -> gettext("wzór: %{pattern}", pattern: pattern_label(offer.title))
+        :special -> special_print_label(offer.title)
       end,
       offer.condition && condition(offer.condition),
       offer.grading

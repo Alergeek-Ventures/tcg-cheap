@@ -9,12 +9,43 @@ defmodule TcgCheapWeb.ListingComponents do
   import TcgCheapWeb.VerdictComponents
 
   alias TcgCheap.Cards
-  alias TcgCheap.Sealed.{Editions, Kinds}
+  alias TcgCheap.Sealed.{Editions, Kinds, Matcher}
   alias TcgCheapWeb.{Format, Paths}
 
   def card_variant_label(:normal), do: gettext("Zwykła / holo")
   def card_variant_label(:reverse), do: gettext("Reverse holo")
   def card_variant_label(:special), do: gettext("Wzór specjalny")
+
+  @doc """
+  A patterned print by the pattern its offer's title names ("wzór: Poké Ball"),
+  or the general name of such prints when the title names none we know.
+  """
+  @spec special_print_label(String.t()) :: String.t()
+  def special_print_label(title) do
+    case pattern(Matcher.normalize(title)) do
+      nil -> card_variant_label(:special)
+      pattern -> gettext("wzór: %{pattern}", pattern: pattern)
+    end
+  end
+
+  defp pattern(title) do
+    Enum.find_value(
+      [
+        # First, for a card itself called "Quick Ball".
+        {~r/\breverse ball\b/, "Ball"},
+        {~r/\breverse energy\b/, "Energy"},
+        {~r/\bmaster\s*ball\b/, "Master Ball"},
+        {~r/\b(poke\s*ball|ball pattern)\b/, "Poké Ball"},
+        {~r/\bquick\s*ball\b/, "Quick Ball"},
+        {~r/\bdusk\s*ball\b/, "Dusk Ball"},
+        {~r/\benergy (reverse|pattern|symbol)\b/, "Energy"},
+        {~r/\b(rocket reverse|team rocket s reverse)\b/, "Team Rocket"},
+        {~r/\b(galaxy|galactic)\b/, "Galaxy"},
+        {~r/\b(cosmos|cosmic)\b/, "Cosmos"}
+      ],
+      fn {regex, name} -> if Regex.match?(regex, title), do: name end
+    )
+  end
 
   @doc """
   The print and condition an ungraded offer's price is for, as the card pages

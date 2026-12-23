@@ -1387,7 +1387,7 @@ defmodule TcgCheapWeb.PageMarkdown do
           link(card_offer_shop(offer), OfferComponents.offer_url(offer)),
           Format.price(compared[offer.id] || offer.price),
           delivery? && (OfferComponents.card_delivery_line(offer) || ""),
-          ListingComponents.card_variant_label(offer.variant),
+          offer_print(offer),
           offer.grading || (offer.condition && condition(offer.condition)) || "",
           availability(offer, today)
         ]
@@ -1395,6 +1395,11 @@ defmodule TcgCheapWeb.PageMarkdown do
       end)
     )
   end
+
+  defp offer_print(%{variant: :special, title: title}),
+    do: ListingComponents.special_print_label(title)
+
+  defp offer_print(%{variant: variant}), do: ListingComponents.card_variant_label(variant)
 
   defp condition(condition),
     do:
