@@ -983,23 +983,26 @@ defmodule TcgCheap.Cards.Guide do
   def primary(%{answers: answers}), do: Enum.find(answers, & &1.cheapest) || hd(answers)
 
   @doc """
+  The answer of the printing with the card's cheapest in-stock offer, nil when
+  no shop has the card; the page's own answer (`primary/1`) on a tie.
+  """
+  @spec cheapest_answer(map()) :: map() | nil
+  def cheapest_answer(%{answers: answers} = page) do
+    [primary(page) | answers]
+    |> Enum.filter(& &1.cheapest)
+    |> Enum.min_by(& &1.cheapest.price, Decimal, fn -> nil end)
+  end
+
+  @doc """
   The cheapest in-stock offer of another printing that costs less than the
   page's answer, nil when the answer is the card's cheapest price. The page
   judges the answer's printing alone (`primary/1`), so it names this offer
   beside its verdict.
   """
   @spec cheaper_printing(map()) :: map() | nil
-  def cheaper_printing(%{answers: answers} = page) do
-    case primary(page) do
-      %{cheapest: nil} ->
-        nil
-
-      %{cheapest: answer} ->
-        answers
-        |> Enum.map(& &1.cheapest)
-        |> Enum.filter(&(&1 && Decimal.lt?(&1.price, answer.price)))
-        |> Enum.min_by(& &1.price, Decimal, fn -> nil end)
-    end
+  def cheaper_printing(page) do
+    answer = cheapest_answer(page)
+    if answer && answer.variant != primary(page).variant, do: answer.cheapest
   end
 
   @doc """

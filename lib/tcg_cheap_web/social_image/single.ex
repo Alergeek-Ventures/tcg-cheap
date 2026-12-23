@@ -116,13 +116,14 @@ defmodule TcgCheapWeb.SocialImage.Single do
           {nil, gettext("Teraz żaden sklep nie ma tej karty na stanie.")}
       end
 
-    # A card without a shop at home has no delivery in its shop price.
+    # One note, as two would push the answer into the title. A card without a
+    # shop at home has no delivery in its shop price; its shop line says so too.
     notes =
-      [
-        cheapest && page.abroad_only? && gettext("Cena bez dostawy"),
-        ListingComponents.cheaper_printing_line(page)
-      ]
-      |> Enum.filter(&is_binary/1)
+      cond do
+        cheaper = ListingComponents.cheaper_printing_line(page) -> [cheaper]
+        cheapest && page.abroad_only? -> [gettext("Cena bez dostawy")]
+        true -> []
+      end
 
     Answer.stack(badge, price, line, notes, x, width)
   end

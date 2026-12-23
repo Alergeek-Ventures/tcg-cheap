@@ -97,7 +97,7 @@ msgstr ""
 msgid "Brak w sklepach"
 msgstr ""
 
-#: lib/tcg_cheap_web/components/listing_components.ex:142
+#: lib/tcg_cheap_web/components/listing_components.ex:144
 #, elixir-autogen, elixir-format
 msgid "Brak zdjęcia"
 msgstr ""
@@ -900,7 +900,7 @@ msgstr ""
 msgid "Za mało sklepów"
 msgstr ""
 
-#: lib/tcg_cheap_web/components/listing_components.ex:257
+#: lib/tcg_cheap_web/components/listing_components.ex:259
 #: lib/tcg_cheap_web/components/verdict_components.ex:312
 #: lib/tcg_cheap_web/live/graded_cards_live.ex:184
 #, elixir-autogen, elixir-format
@@ -1239,7 +1239,7 @@ msgstr ""
 msgid "najtaniej w przedsprzedaży:"
 msgstr ""
 
-#: lib/tcg_cheap_web/components/listing_components.ex:383
+#: lib/tcg_cheap_web/components/listing_components.ex:385
 #: lib/tcg_cheap_web/components/offer_components.ex:256
 #: lib/tcg_cheap_web/page_markdown.ex:1178
 #: lib/tcg_cheap_web/shops_text.ex:113
@@ -1267,7 +1267,7 @@ msgstr ""
 msgid "jutro"
 msgstr ""
 
-#: lib/tcg_cheap_web/components/listing_components.ex:386
+#: lib/tcg_cheap_web/components/listing_components.ex:388
 #, elixir-autogen
 msgid "przedsprzedaż · %{when}"
 msgstr ""
@@ -1465,7 +1465,7 @@ msgstr ""
 msgid "%{packs} po %{price}"
 msgstr ""
 
-#: lib/tcg_cheap_web/components/listing_components.ex:263
+#: lib/tcg_cheap_web/components/listing_components.ex:265
 #: lib/tcg_cheap_web/components/verdict_components.ex:170
 #: lib/tcg_cheap_web/format.ex:193
 #: lib/tcg_cheap_web/live/graded_cards_live.ex:189
@@ -1659,7 +1659,7 @@ msgid "na Cardmarket"
 msgstr ""
 
 #: lib/tcg_cheap_web/live/single_live.ex:401
-#: lib/tcg_cheap_web/social_image/single.ex:138
+#: lib/tcg_cheap_web/social_image/single.ex:139
 #, elixir-autogen, elixir-format
 msgid "na Cardmarket z wysyłką · wszystkie języki i stany kart"
 msgstr ""
@@ -1747,7 +1747,7 @@ msgstr ""
 msgid "najcenniejsza: %{card}"
 msgstr ""
 
-#: lib/tcg_cheap_web/seo/single.ex:149
+#: lib/tcg_cheap_web/seo/single.ex:147
 #, elixir-autogen, elixir-format
 msgid "Karta Pokémon TCG"
 msgstr ""
@@ -2017,7 +2017,7 @@ msgstr ""
 msgid "Pokaż pasujące karty: %{count}"
 msgstr ""
 
-#: lib/tcg_cheap_web/seo/single.ex:104
+#: lib/tcg_cheap_web/seo/single.ex:102
 #, elixir-autogen, elixir-format
 msgid "%{name} %{number}: brak ofert bez gradingu na stanie w sklepach. Sprawdź referencję Cardmarket i pozostałe oferty."
 msgstr ""
@@ -2172,8 +2172,8 @@ msgstr ""
 msgid "Zdjęcia produktów kopiujemy, zmniejszone, na nasz serwer, żeby nasze strony nie pobierały ich z Twojego. Gdy kopia się nie uda, próbujemy ponownie najwyżej raz na godzinę."
 msgstr ""
 
-#: lib/tcg_cheap_web/seo/single.ex:41
 #: lib/tcg_cheap_web/seo/single.ex:42
+#: lib/tcg_cheap_web/seo/single.ex:43
 #, elixir-autogen, elixir-format
 msgid "%{card} – cena karty Pokémon"
 msgstr ""
@@ -2204,7 +2204,7 @@ msgstr ""
 msgid "%{name} – ceny i oferty"
 msgstr ""
 
-#: lib/tcg_cheap_web/seo/single.ex:100
+#: lib/tcg_cheap_web/seo/single.ex:98
 #, elixir-autogen, elixir-format
 msgid "Ceny, stan i warianty karty."
 msgstr ""
@@ -2820,7 +2820,7 @@ msgstr ""
 msgid "Najdroższe karty Pokémon: rekordy aukcji i ceny dziś"
 msgstr ""
 
-#: lib/tcg_cheap_web/social_image/single.ex:144
+#: lib/tcg_cheap_web/social_image/single.ex:145
 #, elixir-autogen, elixir-format
 msgid "cena na Cardmarket"
 msgstr ""
@@ -4043,7 +4043,7 @@ msgstr ""
 msgid "Kosztuje tyle samo co sam booster (%{single})."
 msgstr ""
 
-#: lib/tcg_cheap_web/seo/single.ex:81
+#: lib/tcg_cheap_web/seo/single.ex:82
 #, elixir-autogen, elixir-format
 msgid "%{name} %{number}: cena na Cardmarket i warianty karty."
 msgstr ""
@@ -4570,7 +4570,7 @@ msgstr ""
 msgid "; trend Cardmarket, bez dostawy: %{price}"
 msgstr ""
 
-#: lib/tcg_cheap_web/social_image/single.ex:122
+#: lib/tcg_cheap_web/social_image/single.ex:124
 #, elixir-autogen, elixir-format
 msgid "Cena bez dostawy"
 msgstr ""
@@ -4616,14 +4616,14 @@ msgstr ""
 msgid "trend na Cardmarket, bez dostawy"
 msgstr ""
 
-#: lib/tcg_cheap_web/seo/single.ex:119
+#: lib/tcg_cheap_web/seo/single.ex:117
 #, elixir-autogen, elixir-format
 msgid "%{name} %{number}: od %{price} bez dostawy."
 msgstr ""
 
 #: lib/tcg_cheap_web/live/single_live.ex:324
 #: lib/tcg_cheap_web/live/single_live.ex:402
-#: lib/tcg_cheap_web/social_image/single.ex:139
+#: lib/tcg_cheap_web/social_image/single.ex:140
 #, elixir-autogen, elixir-format
 msgid "trend na Cardmarket, bez dostawy · wszystkie języki i stany kart"
 msgstr ""
@@ -4663,7 +4663,7 @@ msgstr ""
 msgid "szacunek: paczka kurierska z pełnym ubezpieczeniem"
 msgstr ""
 
-#: lib/tcg_cheap_web/components/listing_components.ex:203
+#: lib/tcg_cheap_web/components/listing_components.ex:205
 #, elixir-autogen, elixir-format
 msgid "%{cards} w sklepach"
 msgstr ""
@@ -5062,7 +5062,7 @@ msgstr ""
 msgid "Sety w sklepach"
 msgstr ""
 
-#: lib/tcg_cheap_web/components/listing_components.ex:355
+#: lib/tcg_cheap_web/components/listing_components.ex:357
 #, elixir-autogen, elixir-format
 msgid "Cardmarket (bez wysyłki): %{price}"
 msgstr ""
@@ -5720,7 +5720,7 @@ msgstr ""
 msgid "trend na Cardmarket: %{price}"
 msgstr ""
 
-#: lib/tcg_cheap_web/components/listing_components.ex:49
+#: lib/tcg_cheap_web/components/listing_components.ex:51
 #, elixir-autogen, elixir-format
 msgid "wzór: %{pattern}"
 msgstr ""
@@ -5730,8 +5730,8 @@ msgstr ""
 msgid "ok. %{amount} tys."
 msgstr ""
 
-#: lib/tcg_cheap_web/seo/single.ex:43
 #: lib/tcg_cheap_web/seo/single.ex:44
+#: lib/tcg_cheap_web/seo/single.ex:45
 #, elixir-autogen, elixir-format
 msgid "%{card} – cena karty"
 msgstr ""

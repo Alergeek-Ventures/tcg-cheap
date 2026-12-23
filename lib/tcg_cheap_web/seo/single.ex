@@ -27,7 +27,8 @@ defmodule TcgCheapWeb.SEO.Single do
     card = page.card
     number = Cards.Guide.printed_number(card)
     canonical = Paths.url(page.path)
-    answer = Enum.find(page.answers, & &1.cheapest)
+    # A search result states the card's lowest price, whichever printing has it.
+    answer = Cards.Guide.cheapest_answer(page)
     description = description(page, answer, number)
     card_name = "#{card.name} #{number} #{page.expansion_name}"
     short_name = "#{card.name} #{card.number} #{page.expansion_name}"
@@ -84,19 +85,16 @@ defmodule TcgCheapWeb.SEO.Single do
         )
 
       answer ->
-        cheaper = ListingComponents.cheaper_printing_line(page)
-
-        # "From" the answer's price is false for the card when another printing
-        # costs less, so the sentence then names its printing.
+        # The price of another printing than the one the page answers with
+        # names its printing.
         printed =
-          if cheaper,
-            do: "#{number} (#{ListingComponents.card_variant_label(answer.variant)})",
-            else: number
+          if answer.variant == Cards.Guide.primary(page).variant,
+            do: number,
+            else: "#{number} (#{ListingComponents.print_label(answer.cheapest)})"
 
         SEO.fit_description([
           card_description(page, card.name, printed, answer),
           verdict_sentence(answer.verdict),
-          cheaper && cheaper <> ".",
           gettext("Ceny, stan i warianty karty.")
         ])
 
@@ -129,7 +127,7 @@ defmodule TcgCheapWeb.SEO.Single do
   # Like a sealed product's: only current, in-stock, ungraded offers at their
   # compared price in the region's currency (a shop only listed has none), and
   # only the answer's variant, so the price range starts at the "od"
-  # price the description and the page's answer state. Without an answer there's no
+  # price the description states. Without an answer there's no
   # Product block, as Google requires offers on one.
   defp product_node(_page, nil, _description, _canonical), do: nil
 
