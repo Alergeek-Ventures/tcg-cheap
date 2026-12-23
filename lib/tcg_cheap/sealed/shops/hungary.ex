@@ -414,8 +414,7 @@ defmodule TcgCheap.Sealed.Shops.Hungary do
       "tcgking" => %{
         shipping_from: Decimal.new("10.95"),
         free_shipping_from: Decimal.new("100"),
-        currency: "EUR",
-        price_currency: "HUF"
+        currency: "EUR"
       },
       "unicorncards" => %{
         shipping_from: Decimal.new("5.90"),

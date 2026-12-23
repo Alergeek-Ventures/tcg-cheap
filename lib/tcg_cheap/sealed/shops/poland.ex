@@ -1841,11 +1841,11 @@ defmodule TcgCheap.Sealed.Shops.Poland do
         currency: "PLN"
       },
       "tcgking" => %{
-        # €10.95, free from €100.
+        # €10.95, free from €100. It charges euros in every country
+        # (2026-12-23).
         shipping_from: Decimal.new("48.10"),
         free_shipping_from: Decimal.new("439"),
-        currency: "PLN",
-        price_currency: "PLN"
+        currency: "PLN"
       },
       # https://reflexshop.hu/szallitasi-informaciok: GLS home delivery, zone 2 (5 190 Ft) for orders
       # under 7 000 Ft, at the NBP rate of 25 November 2026 (HUF 0.011999), rounded up (2026-11-26).

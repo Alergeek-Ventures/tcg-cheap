@@ -368,29 +368,6 @@ defmodule TcgCheap.Sealed.Shops.Sweden do
       free_shipping_from: Decimal.new("2999"),
       pickup_city: nil
     },
-    # A Quickbutik storefront read from its "Sealed produkter" category (one
-    # page of 11 products in December 2026), which holds sealed products only.
-    # The title still decides what is sealed: its first-partner illustration
-    # series names no sealed product and is left out. A Swedish B-stock copy is
-    # marked "B-vara" (also written "bvara"), which the matcher's damaged stems
-    # do not know, so the shop keeps both spellings out by phrase. Delivery: its
-    # terms https://packsonpacks.se/sidor/terms-and-conditions (2026-12-09)
-    # state 1-5 working days with Postnord, no price and no free-delivery
-    # threshold.
-    %Shop{
-      key: "packsonpacks",
-      name: "PacksOnPacks",
-      host: "packsonpacks.se",
-      source: Quickbutik,
-      feed_path: "/sealed-produkter",
-      excluded_title_phrases: ["b vara", "bvara"],
-      currency: "SEK",
-      country: "SE",
-      max_pages: 4,
-      shipping_from: nil,
-      free_shipping_from: nil,
-      pickup_city: nil
-    },
     # Its "alla produkter" listing of the Pokémon category (4 pages of 323
     # products in December 2026) mixes sealed products with single and graded
     # cards, sleeves and binders; the title decides what is sealed, and a
@@ -601,8 +578,7 @@ defmodule TcgCheap.Sealed.Shops.Sweden do
       "tcgking" => %{
         shipping_from: Decimal.new("10.95"),
         free_shipping_from: Decimal.new("100"),
-        currency: "EUR",
-        price_currency: "SEK"
+        currency: "EUR"
       },
       # https://reflexshop.hu/szallitasi-informaciok: GLS home delivery, zone 4 for orders under 7 000 Ft;
       # the rate falls with the order value, and the page names no free delivery (2026-11-26).

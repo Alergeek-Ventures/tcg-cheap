@@ -518,6 +518,8 @@ defmodule TcgCheap.Sealed.Shops.Netherlands do
       # Its bundle plugin: such a product has a disabled button and is bought
       # only inside a bundle, yet the Store API calls it in stock.
       bundle_only_text: "Alleen in bundels verkrijgbaar",
+      # "De boosterbox is licht ingedeukt".
+      excluded_description_phrases: ["ingedeukt"],
       product_path: @product,
       currency: "EUR",
       country: "NL",

@@ -25,6 +25,7 @@ defmodule TcgCheap.Sealed.ShopFeed.Shopify do
   URLs are built from the validated handle; images (the variant's own, else
   the product's) may come from the shop's host or Shopify's CDN; EANs come
   from variant SKUs. See `TcgCheap.Sealed.ShopFeed` for the shared limits.
+  A shop with a `path_prefix` is read under it.
 
   Shopify limits bots that do not sign their requests most strictly (its
   changelog, May 2026): in November 2026 every listing request from production
@@ -106,7 +107,7 @@ defmodule TcgCheap.Sealed.ShopFeed.Shopify do
 
   defp check_currency(shop, req_options) do
     with {:ok, response} <-
-           ShopFeed.get(shop, "/meta.json", [], req_options, @request_opts),
+           get(shop, "/meta.json", [], req_options),
          {:ok, %{"currency" => currency}} when currency == shop.currency <-
            ShopFeed.decode(response) do
       :ok
@@ -135,7 +136,7 @@ defmodule TcgCheap.Sealed.ShopFeed.Shopify do
   defp request(shop, path, req_options, page) do
     params = [limit: @per_page, page: page]
 
-    with {:ok, response} <- ShopFeed.get(shop, path, params, req_options, @request_opts),
+    with {:ok, response} <- get(shop, path, params, req_options),
          {:ok, %{"products" => products}} when is_list(products) <- ShopFeed.decode(response) do
       {:ok, products}
     else
@@ -143,6 +144,9 @@ defmodule TcgCheap.Sealed.ShopFeed.Shopify do
       {:error, reason} -> {:error, reason}
     end
   end
+
+  defp get(shop, path, params, req_options),
+    do: ShopFeed.get(shop, "#{shop.path_prefix}#{path}", params, req_options, @request_opts)
 
   # What each variant costs in the countries the shop prices apart, by
   # variant id and country, as the shop wrote it.
@@ -164,8 +168,7 @@ defmodule TcgCheap.Sealed.ShopFeed.Shopify do
   defp market_pages(shop, {country, currency} = market, req_options, page, prices) do
     params = [limit: @per_page, page: page, country: country]
 
-    with {:ok, response} <-
-           ShopFeed.get(shop, "/products.json", params, req_options, @request_opts),
+    with {:ok, response} <- get(shop, "/products.json", params, req_options),
          :ok <- check_market_currency(response, currency),
          {:ok, %{"products" => products}} when is_list(products) <- ShopFeed.decode(response) do
       prices = Enum.reduce(products, prices, &put_market_prices(&1, market, &2))
@@ -217,7 +220,7 @@ defmodule TcgCheap.Sealed.ShopFeed.Shopify do
       product_offer = %{
         kind: kind,
         title: title,
-        url: "https://#{shop.host}/products/#{handle}",
+        url: "https://#{shop.host}#{shop.path_prefix}/products/#{handle}",
         image_url: image_url(shop, product["images"]),
         image_hosts: image_hosts(shop),
         single?: match?([_], variants),

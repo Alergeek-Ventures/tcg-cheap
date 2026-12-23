@@ -35,7 +35,9 @@ defmodule TcgCheap.Sealed.Shop do
       `singles_markers` (the same kind of values; a shop with them reads its
       whole list for singles, and a product is a single when it says Pokémon
       in its title or vendor and carries one of them; nil to read
-      `singles_categories`);
+      `singles_categories`) and
+      `path_prefix` (the language and country part, such as "/en-si", of a
+      shop that redirects every address without it; nil for none);
     * a product's description, where its reader gets one (WooCommerce Store
       API and export, Shopify, and the product page of a shop that states a
       condition only there): `excluded_description_phrases` (the shop's own
@@ -146,6 +148,7 @@ defmodule TcgCheap.Sealed.Shop do
                 :store_only_term,
                 :product_path,
                 :collection,
+                :path_prefix,
                 :excluded_markers,
                 :excluded_phrases,
                 :excluded_title_phrases,
@@ -191,6 +194,7 @@ defmodule TcgCheap.Sealed.Shop do
           store_only_term: {String.t(), String.t()} | nil,
           product_path: Regex.t() | nil,
           collection: String.t() | nil,
+          path_prefix: String.t() | nil,
           excluded_markers: [String.t()] | nil,
           excluded_phrases: [String.t()] | nil,
           excluded_title_phrases: [String.t()] | nil,

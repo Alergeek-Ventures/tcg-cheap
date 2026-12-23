@@ -9,8 +9,11 @@ defmodule TcgCheap.Sealed.ShopFeed.Guildmage do
 
   A product counts when it is sealed Pokémon
   (`TcgCheap.Sealed.ShopFeed.sealed_pokemon?/2` on its name and the game the
-  card names). It is in stock when its card says "Dostępne N szt." and not when
-  it says "Brak w magazynie". Prices are in złoty; the product id is the number
+  card names). The category lists only products in stock and drops a sold-out one
+  (checked 2026-12-23: every listed product read was `InStock` on its page, every
+  one in the sitemap but not listed was `OutOfStock`), so a card with no stock
+  label is in stock; the shop's former labels, "Dostępne N szt." and "Brak w
+  magazynie", are still read. Prices are in złoty; the product id is the number
   closing the product's slug. Images are the shop's BaseLinker pictures,
   unwrapped from the Next.js image proxy. There is no EAN. See
   `TcgCheap.Sealed.ShopFeed` for the shared limits.
@@ -108,7 +111,7 @@ defmodule TcgCheap.Sealed.ShopFeed.Guildmage do
     chip = product |> Floki.find(".MuiChip-label") |> Floki.text() |> String.trim()
 
     cond do
-      Regex.match?(@available, chip) -> {:ok, true}
+      chip == "" or Regex.match?(@available, chip) -> {:ok, true}
       chip == "Brak w magazynie" -> {:ok, false}
       true -> :error
     end
