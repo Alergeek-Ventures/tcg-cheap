@@ -872,6 +872,10 @@ msgid "losowa karta z dodatku Destined Rivals"
 msgstr "véletlenszerű kártya a Destined Rivals szettből"
 
 #. contents item
+msgid "losowa karta z dodatku Eevee Heroes"
+msgstr "véletlenszerű kártya az Eevee Heroes szettből"
+
+#. contents item
 msgid "losowa karta z dodatku Eternal Birth (w tym 1 holo)"
 msgstr "véletlenszerű kártya az Eternal Birth szettből (köztük 1 holo)"
 
@@ -882,6 +886,10 @@ msgstr "véletlenszerű kártya az Evolving Skies szettből"
 #. contents item
 msgid "losowa karta z dodatku Fearless Terastal (w tym 1 holo)"
 msgstr "véletlenszerű kártya a Fearless Terastal szettből (köztük 1 holo)"
+
+#. contents item
+msgid "losowa karta z dodatku Flashfire"
+msgstr "véletlenszerű kártya a Flashfire szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Furious Fists"
@@ -914,6 +922,10 @@ msgstr "véletlenszerű kártya az Incandescent Arcana szettből"
 #. contents item
 msgid "losowa karta z dodatku Inferno X"
 msgstr "véletlenszerű kártya az Inferno X szettből"
+
+#. contents item
+msgid "losowa karta z dodatku Jet Black Spirit"
+msgstr "véletlenszerű kártya a Jet Black Spirit szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Journey Together"

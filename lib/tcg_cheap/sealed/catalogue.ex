@@ -66,6 +66,10 @@ defmodule TcgCheap.Sealed.Catalogue do
     case: "case display karton"
   }
 
+  # Cardmarket's lowest listing price. The price guide gives it as the trend
+  # of a few sealed products no one sells that cheap, so it is no price.
+  @lowest_listing Decimal.new("0.02")
+
   @doc """
   Catalogue rows ready for `Product.import`, one per included product, given
   the TCGdex set found for expansions (`%{expansion_id => %{language: "en",
@@ -112,13 +116,16 @@ defmodule TcgCheap.Sealed.Catalogue do
         cardmarket_added_on: added_on(product.date_added),
         slug: slug(name, product.id_product),
         search_text: search_text(name, set_name, kind),
-        cardmarket_trend: price && price.trend,
+        cardmarket_trend: price && trend(price.trend),
         cardmarket_low: price && price.low,
         cardmarket_avg: price && price.avg,
         cardmarket_price_updated_on: price && priced_on
       }
     end)
   end
+
+  defp trend(%Decimal{} = trend), do: if(Decimal.gt?(trend, @lowest_listing), do: trend)
+  defp trend(nil), do: nil
 
   defp set_name([name]), do: colon_prefix(name)
 

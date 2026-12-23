@@ -872,6 +872,10 @@ msgid "losowa karta z dodatku Destined Rivals"
 msgstr "willekeurige kaart uit Destined Rivals"
 
 #. contents item
+msgid "losowa karta z dodatku Eevee Heroes"
+msgstr "willekeurige kaart uit Eevee Heroes"
+
+#. contents item
 msgid "losowa karta z dodatku Eternal Birth (w tym 1 holo)"
 msgstr "willekeurige kaart uit Eternal Birth (waaronder 1 holo)"
 
@@ -882,6 +886,10 @@ msgstr "willekeurige kaart uit Evolving Skies"
 #. contents item
 msgid "losowa karta z dodatku Fearless Terastal (w tym 1 holo)"
 msgstr "willekeurige kaart uit Fearless Terastal (waaronder 1 holo)"
+
+#. contents item
+msgid "losowa karta z dodatku Flashfire"
+msgstr "willekeurige kaart uit Flashfire"
 
 #. contents item
 msgid "losowa karta z dodatku Furious Fists"
@@ -914,6 +922,10 @@ msgstr "willekeurige kaart uit Incandescent Arcana"
 #. contents item
 msgid "losowa karta z dodatku Inferno X"
 msgstr "willekeurige kaart uit Inferno X"
+
+#. contents item
+msgid "losowa karta z dodatku Jet Black Spirit"
+msgstr "willekeurige kaart uit Jet Black Spirit"
 
 #. contents item
 msgid "losowa karta z dodatku Journey Together"

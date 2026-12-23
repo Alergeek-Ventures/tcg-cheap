@@ -872,6 +872,10 @@ msgid "losowa karta z dodatku Destined Rivals"
 msgstr "náhodná karta ze setu Destined Rivals"
 
 #. contents item
+msgid "losowa karta z dodatku Eevee Heroes"
+msgstr "náhodná karta ze setu Eevee Heroes"
+
+#. contents item
 msgid "losowa karta z dodatku Eternal Birth (w tym 1 holo)"
 msgstr "náhodná karta ze setu Eternal Birth (z toho 1 holo)"
 
@@ -882,6 +886,10 @@ msgstr "náhodná karta ze setu Evolving Skies"
 #. contents item
 msgid "losowa karta z dodatku Fearless Terastal (w tym 1 holo)"
 msgstr "náhodná karta ze setu Fearless Terastal (z toho 1 holo)"
+
+#. contents item
+msgid "losowa karta z dodatku Flashfire"
+msgstr "náhodná karta ze setu Flashfire"
 
 #. contents item
 msgid "losowa karta z dodatku Furious Fists"
@@ -914,6 +922,10 @@ msgstr "náhodná karta ze setu Incandescent Arcana"
 #. contents item
 msgid "losowa karta z dodatku Inferno X"
 msgstr "náhodná karta ze setu Inferno X"
+
+#. contents item
+msgid "losowa karta z dodatku Jet Black Spirit"
+msgstr "náhodná karta ze setu Jet Black Spirit"
 
 #. contents item
 msgid "losowa karta z dodatku Journey Together"

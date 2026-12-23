@@ -872,6 +872,10 @@ msgid "losowa karta z dodatku Destined Rivals"
 msgstr ""
 
 #. contents item
+msgid "losowa karta z dodatku Eevee Heroes"
+msgstr ""
+
+#. contents item
 msgid "losowa karta z dodatku Eternal Birth (w tym 1 holo)"
 msgstr ""
 
@@ -881,6 +885,10 @@ msgstr ""
 
 #. contents item
 msgid "losowa karta z dodatku Fearless Terastal (w tym 1 holo)"
+msgstr ""
+
+#. contents item
+msgid "losowa karta z dodatku Flashfire"
 msgstr ""
 
 #. contents item
@@ -913,6 +921,10 @@ msgstr ""
 
 #. contents item
 msgid "losowa karta z dodatku Inferno X"
+msgstr ""
+
+#. contents item
+msgid "losowa karta z dodatku Jet Black Spirit"
 msgstr ""
 
 #. contents item
