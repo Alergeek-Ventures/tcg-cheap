@@ -29,14 +29,16 @@ defmodule TcgCheapWeb.ListingComponents do
     if offer && price != Format.price(Cards.Guide.primary(page).cheapest.price),
       do:
         gettext("Taniej w innej wersji (%{print}): %{price} – %{shop}",
-          print: printing_label(offer),
+          print: print_label(offer),
           price: price,
           shop: card_shop_name(offer)
         )
   end
 
-  defp printing_label(%{variant: :special, title: title}), do: special_print_label(title)
-  defp printing_label(%{variant: variant}), do: card_variant_label(variant)
+  @doc "An offer's print: a patterned one by its pattern, another by its variant."
+  @spec print_label(map()) :: String.t()
+  def print_label(%{variant: :special, title: title}), do: special_print_label(title)
+  def print_label(%{variant: variant}), do: card_variant_label(variant)
 
   @doc """
   A patterned print by the pattern its offer's title names ("wzór: Poké Ball"),

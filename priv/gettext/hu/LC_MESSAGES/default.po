@@ -90,7 +90,7 @@ msgstr "Booster Bundle"
 msgid "Brak w sklepach"
 msgstr "Nincs a boltokban"
 
-#: lib/tcg_cheap_web/components/listing_components.ex:142
+#: lib/tcg_cheap_web/components/listing_components.ex:144
 #, elixir-autogen, elixir-format
 msgid "Brak zdjęcia"
 msgstr "Nincs kép"
@@ -893,7 +893,7 @@ msgstr "nincs raktáron, ellenőrizve: %{when}"
 msgid "Za mało sklepów"
 msgstr "Kevés bolt árulja"
 
-#: lib/tcg_cheap_web/components/listing_components.ex:257
+#: lib/tcg_cheap_web/components/listing_components.ex:259
 #: lib/tcg_cheap_web/components/verdict_components.ex:312
 #: lib/tcg_cheap_web/live/graded_cards_live.ex:184
 #, elixir-autogen, elixir-format
@@ -1232,7 +1232,7 @@ msgstr "Előrendelés: %{offers}"
 msgid "najtaniej w przedsprzedaży:"
 msgstr "legolcsóbb előrendelés:"
 
-#: lib/tcg_cheap_web/components/listing_components.ex:383
+#: lib/tcg_cheap_web/components/listing_components.ex:385
 #: lib/tcg_cheap_web/components/offer_components.ex:256
 #: lib/tcg_cheap_web/page_markdown.ex:1178
 #: lib/tcg_cheap_web/shops_text.ex:113
@@ -1260,7 +1260,7 @@ msgstr "Ez előrendelés: a bolt a megjelenés után küldi a terméket."
 msgid "jutro"
 msgstr "holnap"
 
-#: lib/tcg_cheap_web/components/listing_components.ex:386
+#: lib/tcg_cheap_web/components/listing_components.ex:388
 #, elixir-autogen
 msgid "przedsprzedaż · %{when}"
 msgstr "előrendelés · %{when}"
@@ -1458,7 +1458,7 @@ msgstr "– %{shop}"
 msgid "%{packs} po %{price}"
 msgstr "%{packs}, darabja %{price}"
 
-#: lib/tcg_cheap_web/components/listing_components.ex:263
+#: lib/tcg_cheap_web/components/listing_components.ex:265
 #: lib/tcg_cheap_web/components/verdict_components.ex:170
 #: lib/tcg_cheap_web/format.ex:193
 #: lib/tcg_cheap_web/live/graded_cards_live.ex:189
@@ -1652,7 +1652,7 @@ msgid "na Cardmarket"
 msgstr "Cardmarketen"
 
 #: lib/tcg_cheap_web/live/single_live.ex:401
-#: lib/tcg_cheap_web/social_image/single.ex:138
+#: lib/tcg_cheap_web/social_image/single.ex:139
 #, elixir-autogen, elixir-format
 msgid "na Cardmarket z wysyłką · wszystkie języki i stany kart"
 msgstr "Cardmarketen, szállítással · minden nyelv és állapot"
@@ -1740,7 +1740,7 @@ msgstr "Kártyák megtekintése"
 msgid "najcenniejsza: %{card}"
 msgstr "legértékesebb: %{card}"
 
-#: lib/tcg_cheap_web/seo/single.ex:149
+#: lib/tcg_cheap_web/seo/single.ex:147
 #, elixir-autogen, elixir-format
 msgid "Karta Pokémon TCG"
 msgstr "Pokémon TCG kártya"
@@ -2010,7 +2010,7 @@ msgstr "sebzésszámláló"
 msgid "Pokaż pasujące karty: %{count}"
 msgstr "Egyező kártyák mutatása: %{count}"
 
-#: lib/tcg_cheap_web/seo/single.ex:104
+#: lib/tcg_cheap_web/seo/single.ex:102
 #, elixir-autogen, elixir-format
 msgid "%{name} %{number}: brak ofert bez gradingu na stanie w sklepach. Sprawdź referencję Cardmarket i pozostałe oferty."
 msgstr "%{name} %{number}: a boltokban nincs raktáron nem gradelt példány. Nézd meg a Cardmarket-referenciát és a többi ajánlatot."
@@ -2165,8 +2165,8 @@ msgstr "Csak nyilvános terméklistákat olvas (termékfeedet, a bolt API-ját v
 msgid "Zdjęcia produktów kopiujemy, zmniejszone, na nasz serwer, żeby nasze strony nie pobierały ich z Twojego. Gdy kopia się nie uda, próbujemy ponownie najwyżej raz na godzinę."
 msgstr "A termékfotókat kicsinyítve a saját szerverünkre másoljuk, hogy az oldalaink ne a te szerveredről töltsék be őket. Ha a másolás nem sikerül, legfeljebb óránként egyszer próbáljuk újra."
 
-#: lib/tcg_cheap_web/seo/single.ex:41
 #: lib/tcg_cheap_web/seo/single.ex:42
+#: lib/tcg_cheap_web/seo/single.ex:43
 #, elixir-autogen, elixir-format
 msgid "%{card} – cena karty Pokémon"
 msgstr "%{card}: Pokémon-kártya ára"
@@ -2197,7 +2197,7 @@ msgstr "%{name}: ár"
 msgid "%{name} – ceny i oferty"
 msgstr "%{name}: árak és ajánlatok"
 
-#: lib/tcg_cheap_web/seo/single.ex:100
+#: lib/tcg_cheap_web/seo/single.ex:98
 #, elixir-autogen, elixir-format
 msgid "Ceny, stan i warianty karty."
 msgstr "A kártya árai, állapota és változatai."
@@ -2813,7 +2813,7 @@ msgstr "%{expansion}: a legértékesebb kártyák és árak"
 msgid "Najdroższe karty Pokémon: rekordy aukcji i ceny dziś"
 msgstr "A legdrágább Pokémon-kártyák: aukciós rekordok és mai árak"
 
-#: lib/tcg_cheap_web/social_image/single.ex:144
+#: lib/tcg_cheap_web/social_image/single.ex:145
 #, elixir-autogen, elixir-format
 msgid "cena na Cardmarket"
 msgstr "Cardmarket-ár"
@@ -4036,7 +4036,7 @@ msgstr "Ugyanannyiba kerül, mint %{boosters} külön (darabja %{single})."
 msgid "Kosztuje tyle samo co sam booster (%{single})."
 msgstr "Ugyanannyiba kerül, mint maga a booster (%{single})."
 
-#: lib/tcg_cheap_web/seo/single.ex:81
+#: lib/tcg_cheap_web/seo/single.ex:82
 #, elixir-autogen, elixir-format
 msgid "%{name} %{number}: cena na Cardmarket i warianty karty."
 msgstr "%{name} %{number}: Cardmarket-ár és a kártya változatai."
@@ -4563,7 +4563,7 @@ msgstr "A jellemző ár a bolti árak középértéke. Minden boltból, ahol rak
 msgid "; trend Cardmarket, bez dostawy: %{price}"
 msgstr "; Cardmarket-trend, szállítási díj nélkül: %{price}"
 
-#: lib/tcg_cheap_web/social_image/single.ex:122
+#: lib/tcg_cheap_web/social_image/single.ex:124
 #, elixir-autogen, elixir-format
 msgid "Cena bez dostawy"
 msgstr "Ár szállítás nélkül"
@@ -4609,14 +4609,14 @@ msgstr "szállítás"
 msgid "trend na Cardmarket, bez dostawy"
 msgstr "Cardmarket-trend, szállítás nélkül"
 
-#: lib/tcg_cheap_web/seo/single.ex:119
+#: lib/tcg_cheap_web/seo/single.ex:117
 #, elixir-autogen, elixir-format
 msgid "%{name} %{number}: od %{price} bez dostawy."
 msgstr "%{name} %{number}: %{price}-tól szállítás nélkül."
 
 #: lib/tcg_cheap_web/live/single_live.ex:324
 #: lib/tcg_cheap_web/live/single_live.ex:402
-#: lib/tcg_cheap_web/social_image/single.ex:139
+#: lib/tcg_cheap_web/social_image/single.ex:140
 #, elixir-autogen, elixir-format
 msgid "trend na Cardmarket, bez dostawy · wszystkie języki i stany kart"
 msgstr "Cardmarket-trend, szállítási díj nélkül · minden nyelv és állapot"
@@ -4656,7 +4656,7 @@ msgstr "követett csomag"
 msgid "szacunek: paczka kurierska z pełnym ubezpieczeniem"
 msgstr "becslés: teljes biztosítású futárcsomag"
 
-#: lib/tcg_cheap_web/components/listing_components.ex:203
+#: lib/tcg_cheap_web/components/listing_components.ex:205
 #, elixir-autogen, elixir-format
 msgid "%{cards} w sklepach"
 msgstr "%{cards} a boltokban"
@@ -5055,7 +5055,7 @@ msgstr "Boltok és szállítás"
 msgid "Sety w sklepach"
 msgstr "Szettek a boltokban"
 
-#: lib/tcg_cheap_web/components/listing_components.ex:355
+#: lib/tcg_cheap_web/components/listing_components.ex:357
 #, elixir-autogen, elixir-format
 msgid "Cardmarket (bez wysyłki): %{price}"
 msgstr "Cardmarket (szállítás nélkül): %{price}"
@@ -5713,7 +5713,7 @@ msgstr "A legértékesebb kártyák, amiket kihúzhatsz vagy megvehetsz"
 msgid "trend na Cardmarket: %{price}"
 msgstr "Cardmarket-trend: %{price}"
 
-#: lib/tcg_cheap_web/components/listing_components.ex:49
+#: lib/tcg_cheap_web/components/listing_components.ex:51
 #, elixir-autogen, elixir-format
 msgid "wzór: %{pattern}"
 msgstr "minta: %{pattern}"
@@ -5723,8 +5723,8 @@ msgstr "minta: %{pattern}"
 msgid "ok. %{amount} tys."
 msgstr "kb. %{amount} ezer"
 
-#: lib/tcg_cheap_web/seo/single.ex:43
 #: lib/tcg_cheap_web/seo/single.ex:44
+#: lib/tcg_cheap_web/seo/single.ex:45
 #, elixir-autogen, elixir-format
 msgid "%{card} – cena karty"
 msgstr "%{card}: a kártya ára"
