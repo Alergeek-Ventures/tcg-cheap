@@ -17,6 +17,28 @@ defmodule TcgCheapWeb.ListingComponents do
   def card_variant_label(:special), do: gettext("Wzór specjalny")
 
   @doc """
+  The line beside a card's verdict when another printing costs less than the
+  one the verdict is about (`TcgCheap.Cards.Guide.cheaper_printing/1`), nil
+  when none does or both prices read the same.
+  """
+  @spec cheaper_printing_line(map()) :: String.t() | nil
+  def cheaper_printing_line(page) do
+    offer = Cards.Guide.cheaper_printing(page)
+    price = offer && Format.price(offer.price)
+
+    if offer && price != Format.price(Cards.Guide.primary(page).cheapest.price),
+      do:
+        gettext("Taniej w innej wersji (%{print}): %{price} – %{shop}",
+          print: printing_label(offer),
+          price: price,
+          shop: card_shop_name(offer)
+        )
+  end
+
+  defp printing_label(%{variant: :special, title: title}), do: special_print_label(title)
+  defp printing_label(%{variant: variant}), do: card_variant_label(variant)
+
+  @doc """
   A patterned print by the pattern its offer's title names ("wzór: Poké Ball"),
   or the general name of such prints when the title names none we know.
   """

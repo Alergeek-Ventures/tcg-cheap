@@ -447,7 +447,7 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
           <%!-- One detail: the pair's subgrid has three rows, and a fourth
                child would land on the third's row. --%>
           <span class="set-chase-detail">
-            {gettext("w %{shop}", shop: card_shop_name(@top.offer))}<br />{gettext(
+            {gettext("w %{shop}", shop: card_shop_name(@top.offer))},<br />{gettext(
               "trend na Cardmarket: %{price}",
               price: Format.price(@top.price)
             )}

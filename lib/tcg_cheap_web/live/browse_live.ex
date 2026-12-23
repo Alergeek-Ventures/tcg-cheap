@@ -106,7 +106,7 @@ defmodule TcgCheapWeb.BrowseLive do
 
         seo =
           params
-          |> SEO.Cards.metadata(market)
+          |> SEO.Cards.metadata(market, socket.assigns.result_count)
           |> filtered_cards_seo(socket.assigns)
 
         # A chosen expansion's cards open with the same banner as its set page.

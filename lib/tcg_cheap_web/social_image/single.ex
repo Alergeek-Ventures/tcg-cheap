@@ -6,7 +6,16 @@ defmodule TcgCheapWeb.SocialImage.Single do
   use Gettext, backend: TcgCheapWeb.Gettext
 
   alias TcgCheap.Sealed.Market
-  alias TcgCheapWeb.{Format, OfferComponents, Region, SocialImage, VerdictComponents}
+
+  alias TcgCheapWeb.{
+    Format,
+    ListingComponents,
+    OfferComponents,
+    Region,
+    SocialImage,
+    VerdictComponents
+  }
+
   alias TcgCheapWeb.SocialImage.{Answer, Picture, Text}
 
   # Versions hash what a preview draws, as drawn: a price to the unit of the
@@ -25,10 +34,12 @@ defmodule TcgCheapWeb.SocialImage.Single do
         do: {Format.price(cheapest.price), cheapest.shop},
         else: (answer = cardmarket_answer(page)) && elem(answer, 0)
 
-    SocialImage.version(
+    drawn =
       {page.card.name, page.card.number, page.expansion_name, page.image, badge.status,
        badge.label, price, page.abroad_only?}
-    )
+
+    cheaper = ListingComponents.cheaper_printing_line(page)
+    SocialImage.version(if(cheaper, do: {drawn, cheaper}, else: drawn))
   end
 
   @doc """
@@ -107,9 +118,11 @@ defmodule TcgCheapWeb.SocialImage.Single do
 
     # A card without a shop at home has no delivery in its shop price.
     notes =
-      if cheapest && page.abroad_only?,
-        do: [gettext("Cena bez dostawy")],
-        else: []
+      [
+        cheapest && page.abroad_only? && gettext("Cena bez dostawy"),
+        ListingComponents.cheaper_printing_line(page)
+      ]
+      |> Enum.filter(&is_binary/1)
 
     Answer.stack(badge, price, line, notes, x, width)
   end

@@ -56,6 +56,8 @@ defmodule TcgCheapWeb.SingleLive do
            shops?: shops?,
            # The badge its preview draws too (`VerdictComponents.single_badge/1`).
            badge: single_badge(primary),
+           # The verdict is about one printing; a cheaper other one is named.
+           cheaper_line: cheaper_printing_line(page),
            # A card with a shop at home, or none in stock, keeps the delivery in
            # the price it compares; the others are priced without (`Guide.for_card/2`).
            with_delivery?: !page.abroad_only?,
@@ -346,7 +348,7 @@ defmodule TcgCheapWeb.SingleLive do
                   />
                 </span>
               </:header>
-              <p :if={@primary.variant != :normal} class="guide-note">
+              <p :if={@primary.variant != :normal || @cheaper_line} class="guide-note">
                 {card_variant_label(@primary.variant)}
               </p>
               <.verdict_now
@@ -356,6 +358,9 @@ defmodule TcgCheapWeb.SingleLive do
                 delivery={card_delivery_line(@primary.cheapest)}
                 card?
               />
+              <p :if={@cheaper_line} id="single-cheaper-printing" class="verdict-reason">
+                <a href="#single-offers">{@cheaper_line}</a>
+              </p>
               <%!-- No shop delivers it: the Cardmarket trend is the answer, or one calm sentence. --%>
               <div :if={!@primary.cheapest && !@with_delivery? && @trend} id="single-trend">
                 <p class="verdict-price">{Format.price(@trend)}</p>
@@ -400,7 +405,8 @@ defmodule TcgCheapWeb.SingleLive do
               <.old_card_note :if={@old_card? && (@primary.reference || @trend)} />
               <div class="verdict-more">
                 <.verdict_method id="single-method">
-                  <p>{card_method(@with_delivery?)}</p>
+                  <%!-- It explains the cheapest offer's verdict, so not without one. --%>
+                  <p :if={@primary.cheapest}>{card_method(@with_delivery?)}</p>
                   <p>
                     {gettext(
                       "Cardmarket podaje jedną cenę dla wszystkich języków i stanów, więc karta angielska w stanie NM bywa droższa."
@@ -425,7 +431,9 @@ defmodule TcgCheapWeb.SingleLive do
                       "Cardmarket nie rozdziela edycji. Nie wystawiamy werdyktu dla pierwszej edycji."
                     )}
                   </p>
-                  <p>{gettext("Porównujemy karty bez oceny. Sprawdź wariant i stan w sklepie.")}</p>
+                  <p :if={@primary.cheapest}>
+                    {gettext("Porównujemy karty bez oceny. Sprawdź wariant i stan w sklepie.")}
+                  </p>
                   <p :if={@euro_rate && !euro_region?()}>
                     {euro_rate_note(@euro_rate)}
                   </p>

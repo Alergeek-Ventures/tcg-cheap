@@ -131,7 +131,7 @@ defmodule TcgCheapWeb.MarkdownController do
     counts = card_counts(query, expansion, band, count, rate, region.market, shops_only)
 
     market = if Region.singles?(region), do: Cards.SinglesBanner.market(region.market)
-    seo = SEO.Cards.metadata(%{}, market)
+    seo = SEO.Cards.metadata(%{}, market, count)
 
     send_markdown(
       conn,

@@ -13,15 +13,15 @@ defmodule TcgCheapWeb.SEO.Cards do
   @doc """
   `market` is the region's singles market (`TcgCheap.Cards.SinglesBanner.market/1`);
   nil for a chosen expansion's list, which has no market of its own, and in
-  a region without singles shops.
+  a region without singles shops. `count` is the list's own counter.
   """
-  @spec metadata(map(), map() | nil) :: SEO.t()
-  def metadata(params, market) do
+  @spec metadata(map(), map() | nil, non_neg_integer()) :: SEO.t()
+  def metadata(params, market, count) do
     canonical = Paths.url(Paths.cards())
 
     SEO.compose(
       RegionText.cards_title(),
-      SEO.fit_description(answer(market)),
+      SEO.fit_description(answer(market, count)),
       canonical,
       social_image:
         if(market,
@@ -65,12 +65,20 @@ defmodule TcgCheapWeb.SEO.Cards do
 
   # A list without a market of its own still prices each card with the
   # Cardmarket trend, so its description says that too.
-  defp answer(nil),
+  defp answer(nil, _count),
     do:
       [RegionText.cards_answer(), gettext("Cena: trend Cardmarket, bez wysyłki.")]
       |> Enum.filter(&is_binary/1)
 
-  defp answer(market), do: in_stock_answer(market.in_stock)
+  # The list shows every card, so it counts them beside those in stock.
+  defp answer(market, count) do
+    [
+      RegionText.cards_in_stock(Format.cards(market.in_stock)),
+      gettext("Karty na liście: %{cards}.", cards: Format.cards(count)),
+      gettext("Cena: trend Cardmarket, bez wysyłki.")
+    ]
+    |> Enum.filter(&is_binary/1)
+  end
 
   # The page's count of the cards in stock and what its rows price each card
   # with: the Cardmarket trend, as the page states it above the list. The

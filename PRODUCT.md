@@ -149,7 +149,9 @@ as missing.
   Cardmarket price (so a cheap card's shipping never makes a shop price
   look good, owner decision, 2026-12-10), normal up to 110% of the
   reference, expensive above, without the shops' median or "Za mało
-  sklepów". Search
+  sklepów". The verdict is about one print (the normal one when a shop has
+  it); when another print in stock costs less, the page names both prints and
+  that offer. Search
   texts keep their wording. A card search also
   finds cards no shop has in stock, after those that are. Pages state the answer in their first sentence and
   search metadata, so search engines and AI assistants can quote it.
@@ -164,8 +166,8 @@ as missing.
   "Tylko w sklepach" toggle (`?dostepne=1`) narrows it to the cards those shops have in stock, the counter then saying so, and a search
   with the toggle on likewise stays with the cards in stock (owner decision, 2026-12-21). It also
   filters by a Cardmarket price band and orders by that price, cheapest or
-  dearest first (a search orders by relevance unless another order is
-  chosen); each region's own currency sets its bands, and a region that
+  dearest first (a search orders by relevance, equal matches dearest first,
+  unless another order is chosen); each region's own currency sets its bands, and a region that
   defines none offers no price filter. Where the region's shops have graded
   cards, the list links to their page (`/pl/karty-gradowane`, …), which
   prices every slab beside the cheapest ungraded offer of the same print and
