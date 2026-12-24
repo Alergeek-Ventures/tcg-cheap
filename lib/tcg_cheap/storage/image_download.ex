@@ -16,7 +16,10 @@ defmodule TcgCheap.Storage.ImageDownload do
 
   # Object storage that answers 403, not 404, for a key it does not have: a 403
   # there says nothing about the host.
-  @missing_as_403 ["limitlesstcg.nyc3.cdn.digitaloceanspaces.com"]
+  @missing_as_403 [
+    "limitlesstcg.nyc3.cdn.digitaloceanspaces.com",
+    "tcgplayer-cdn.tcgplayer.com"
+  ]
 
   @doc "Hosts whose object storage answers 403 for a missing image."
   @spec missing_as_403_hosts() :: [String.t()]

@@ -120,7 +120,9 @@ defmodule TcgCheap.Sealed.Product do
                     (is_nil(photo_source_url) or photo_source_url != image_url))
              )
 
-      filter expr(is_nil(photo_attempted_at) or photo_attempted_at < ago(1, :hour))
+      # The candidates change with the nightly shop fetch, so a photo that failed
+      # waits a day, as the card scans' mirror does.
+      filter expr(is_nil(photo_attempted_at) or photo_attempted_at < ago(1, :day))
 
       prepare build(
                 sort: [photo_attempted_at: :asc_nils_first, available: :desc],

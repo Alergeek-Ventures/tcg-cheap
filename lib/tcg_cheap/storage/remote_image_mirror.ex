@@ -129,7 +129,7 @@ defmodule TcgCheap.Storage.RemoteImageMirror do
     "limitlesstcg.nyc3.cdn.digitaloceanspaces.com"
   ]
 
-  # Limitless's object storage answers 403, not 404, for a scan it does not
+  # Hosts whose object storage answers 403, not 404, for an image it does not
   # have; elsewhere a 403 is a block (hotlinking, bots) and stays a warning.
   @missing_as_403 Storage.ImageDownload.missing_as_403_hosts()
 
@@ -375,7 +375,7 @@ defmodule TcgCheap.Storage.RemoteImageMirror do
   defp log_missing_source(error, status, image) do
     host = URI.parse(image.source_url).host
 
-    if (status == 404 and host in @scan_hosts) or (status == 403 and host in @missing_as_403) do
+    if host in @scan_hosts and (status == 404 or host in @missing_as_403) do
       Logger.debug("Remote image source missing: http #{status} (#{image.id})")
       "http #{status} #{host}"
     else
