@@ -892,6 +892,10 @@ msgid "losowa karta z dodatku Flashfire"
 msgstr "nasumična karta iz seta Flashfire"
 
 #. contents item
+msgid "losowa karta z dodatku Flowing Fists"
+msgstr "nasumična karta iz seta Flowing Fists"
+
+#. contents item
 msgid "losowa karta z dodatku Furious Fists"
 msgstr "nasumična karta iz seta Furious Fists"
 

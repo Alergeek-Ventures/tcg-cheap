@@ -892,6 +892,10 @@ msgid "losowa karta z dodatku Flashfire"
 msgstr "véletlenszerű kártya a Flashfire szettből"
 
 #. contents item
+msgid "losowa karta z dodatku Flowing Fists"
+msgstr "véletlenszerű kártya a Flowing Fists szettből"
+
+#. contents item
 msgid "losowa karta z dodatku Furious Fists"
 msgstr "véletlenszerű kártya a Furious Fists szettből"
 
