@@ -799,7 +799,7 @@ defmodule TcgCheapWeb.PageMarkdown do
           section(
             gettext("Ceny"),
             list(
-              Enum.map(page.answers, &single_answer(&1, page.abroad_only?)) ++
+              Enum.map(page.answers, &single_answer(&1, page)) ++
                 [delivery_line(page), unoffered_trend(page), old_card_note(page)]
             )
           ),
@@ -1335,11 +1335,15 @@ defmodule TcgCheapWeb.PageMarkdown do
     end
   end
 
-  defp single_answer(answer, abroad_only?) do
+  defp single_answer(answer, page) do
     variant = ListingComponents.card_variant_label(answer.variant)
-    verdict = VerdictComponents.single_verdict_label(answer.verdict)
 
-    if is_nil(answer.cheapest) and abroad_only? do
+    verdict =
+      if Cards.Guide.misread_unknown?(page, answer),
+        do: "",
+        else: " (#{VerdictComponents.single_verdict_label(answer.verdict)})"
+
+    if is_nil(answer.cheapest) and page.abroad_only? do
       # Said once: the verdict is the answer.
       "#{variant}: #{RegionText.card_unavailable()}"
     else
@@ -1352,7 +1356,7 @@ defmodule TcgCheapWeb.PageMarkdown do
             ),
           else: gettext("brak ofert bez gradingu na stanie")
 
-      "#{variant}: #{price}#{reference_note(answer)} (#{verdict})"
+      "#{variant}: #{price}#{reference_note(answer)}#{verdict}"
     end
   end
 
