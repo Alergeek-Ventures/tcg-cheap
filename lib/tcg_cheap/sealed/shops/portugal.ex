@@ -346,7 +346,7 @@ defmodule TcgCheap.Sealed.Shops.Portugal do
       name: "Masterpacks",
       host: "masterpacks.pt",
       source: Masterpacks,
-      feed_path: "/pt/categoria/trading-card-games/pokemon-tcg?lang=pt&ordenar=nome_asc",
+      feed_path: "/pt/categoria/trading-card-games/pokemon-tcg?ordem=nome",
       currency: "EUR",
       country: "PT",
       # 177 products, 32 a page (6 pages), in December 2026.

@@ -2,9 +2,10 @@ defmodule TcgCheap.Sealed.ShopFeed.Masterpacks do
   @moduledoc """
   Reads the category listing of a Masterpacks storefront (a server-rendered
   shop with `product-card` tiles). The shop's `feed_path` is its Pokémon
-  category, newest first: an order that changed between requests could show a
+  category sorted by name: an order that changed between requests could show a
   product on two pages and another on none. Page `n` is the same listing with
-  `pagina=n`.
+  `pagina=n`, except the first: the shop redirects `pagina=1` to the listing
+  itself.
 
   The pages are read until the distinct product ids read reach the total the
   listing states ("177 produtos", the whole category on every page): a page
@@ -99,13 +100,14 @@ defmodule TcgCheap.Sealed.ShopFeed.Masterpacks do
   defp filled?(_page), do: :ok
 
   defp request(shop, req_options, number) do
-    path = "#{shop.feed_path}&pagina=#{number}"
-
-    with {:ok, response} <- ShopFeed.get(shop, path, [], req_options),
+    with {:ok, response} <- ShopFeed.get(shop, page_path(shop, number), [], req_options),
          {:ok, document} <- ShopFeed.html(response) do
       parse_page(shop, document)
     end
   end
+
+  defp page_path(shop, 1), do: shop.feed_path
+  defp page_path(shop, number), do: "#{shop.feed_path}&pagina=#{number}"
 
   defp parse_page(shop, document) do
     base = image_base(shop, document)
