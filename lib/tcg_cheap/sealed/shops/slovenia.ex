@@ -7,7 +7,7 @@ defmodule TcgCheap.Sealed.Shops.Slovenia do
   """
 
   alias TcgCheap.Sealed.Shop
-  alias TcgCheap.Sealed.ShopFeed.{RajZaIgrace, Shopify, TcgPark, ZberiVse}
+  alias TcgCheap.Sealed.ShopFeed.{RajZaIgrace, Shopify, TcgPark, WooCommerce, ZberiVse}
 
   @shops [
     %Shop{
@@ -49,6 +49,22 @@ defmodule TcgCheap.Sealed.Shops.Slovenia do
       shipping_from: Decimal.new("4.99"),
       free_shipping_from: nil,
       pickup_city: nil
+    },
+    %Shop{
+      key: "okamicards",
+      name: "Okami Cards",
+      host: "okami-cards.com",
+      source: WooCommerce,
+      category: "75",
+      product_path: ~r/\A\/products\/[a-z0-9]+(?:-[a-z0-9]+)*\/\z/,
+      currency: "EUR",
+      country: "SI",
+      max_pages: 2,
+      # GLS or its parcel locker, €4 and 22% VAT as its cart totals it
+      # (2026-12-24); its terms name free delivery over €350.
+      shipping_from: Decimal.new("4.88"),
+      free_shipping_from: Decimal.new("350"),
+      pickup_city: "Maribor"
     },
     %Shop{
       key: "pokybox",
