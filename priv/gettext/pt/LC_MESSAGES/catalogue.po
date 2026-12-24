@@ -892,6 +892,10 @@ msgid "losowa karta z dodatku Flashfire"
 msgstr "carta aleatória da expansão Flashfire"
 
 #. contents item
+msgid "losowa karta z dodatku Flowing Fists"
+msgstr "carta aleatória da expansão Flowing Fists"
+
+#. contents item
 msgid "losowa karta z dodatku Furious Fists"
 msgstr "carta aleatória da expansão Furious Fists"
 
