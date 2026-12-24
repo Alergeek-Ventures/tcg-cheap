@@ -59,9 +59,11 @@ defmodule TcgCheapWeb.ListingComponents do
         {~r/\breverse ball\b/, "Ball"},
         {~r/\breverse energy\b/, "Energy"},
         {~r/\bmaster\s*ball\b/, "Master Ball"},
-        {~r/\b(poke\s*ball|ball pattern)\b/, "Poké Ball"},
+        {~r/\bpoke\s*ball\b/, "Poké Ball"},
         {~r/\bquick\s*ball\b/, "Quick Ball"},
         {~r/\bdusk\s*ball\b/, "Dusk Ball"},
+        # A set can have several balls, and the title does not say which.
+        {~r/\bball pattern\b/, "Ball"},
         {~r/\benergy (reverse|pattern|symbol)\b/, "Energy"},
         {~r/\b(rocket reverse|team rocket s reverse)\b/, "Team Rocket"},
         {~r/\b(galaxy|galactic)\b/, "Galaxy"},
