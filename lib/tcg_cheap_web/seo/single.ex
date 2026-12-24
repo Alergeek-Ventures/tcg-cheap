@@ -87,14 +87,16 @@ defmodule TcgCheapWeb.SEO.Single do
       answer ->
         # The price of another printing than the one the page answers with
         # names its printing.
+        other_print? = answer.variant != Cards.Guide.primary(page).variant
+
         printed =
-          if answer.variant == Cards.Guide.primary(page).variant,
-            do: number,
-            else: "#{number} (#{ListingComponents.print_label(answer.cheapest)})"
+          if other_print?,
+            do: "#{number} (#{ListingComponents.print_label(answer.cheapest)})",
+            else: number
 
         SEO.fit_description([
           card_description(page, card.name, printed, answer),
-          verdict_sentence(answer.verdict),
+          verdict_sentence(answer.verdict, other_print?),
           gettext("Ceny, stan i warianty karty.")
         ])
 
@@ -122,7 +124,12 @@ defmodule TcgCheapWeb.SEO.Single do
       else: RegionText.card_description(name, number, price)
   end
 
-  defp verdict_sentence(verdict), do: VerdictComponents.single_verdict_label(verdict) <> "."
+  # A special print has no Cardmarket price of its own; saying so here would
+  # read as the card having none, while its page shows the ordinary print's.
+  defp verdict_sentence(:unknown, true), do: nil
+
+  defp verdict_sentence(verdict, _other_print?),
+    do: VerdictComponents.single_verdict_label(verdict) <> "."
 
   # Like a sealed product's: only current, in-stock, ungraded offers at their
   # compared price in the region's currency (a shop only listed has none), and
