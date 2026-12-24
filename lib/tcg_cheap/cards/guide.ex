@@ -983,6 +983,19 @@ defmodule TcgCheap.Cards.Guide do
   def primary(%{answers: answers}), do: Enum.find(answers, & &1.cheapest) || hd(answers)
 
   @doc """
+  Whether "no Cardmarket price" about this answer would read as the card having
+  none: another printing than the page's answer (`primary/1`) has no reference
+  of its own, while the page's answer shows one.
+  """
+  @spec misread_unknown?(map(), map()) :: boolean()
+  def misread_unknown?(page, answer) do
+    primary = primary(page)
+
+    answer.verdict == :unknown and answer.variant != primary.variant and
+      not is_nil(primary.reference)
+  end
+
+  @doc """
   The answer of the printing with the card's cheapest in-stock offer, nil when
   no shop has the card; the page's own answer (`primary/1`) on a tie.
   """
