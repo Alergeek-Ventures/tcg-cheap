@@ -10,7 +10,10 @@ defmodule TcgCheap.Cards.Sync do
   once, including old releases.
 
   Every set is copied once; sets released in the last half year again once
-  a day, as TCGdex fills in new sets. A set TCGdex fails to return, or
+  a day, as TCGdex fills in new sets. An older set is copied again when
+  TCGdex's set list counts more cards than we hold, as a promo set grows for
+  years; the few sets TCGdex counts more cards for than it lists are copied
+  every day. A set TCGdex fails to return, or
   returns with errors or incomplete cards, keeps its cards and is tried
   again. An unofficial list recorded before TCGdex had the set stays until
   TCGdex lists as many cards, as it adds a new set's cards over days, or
@@ -63,12 +66,15 @@ defmodule TcgCheap.Cards.Sync do
     now = Keyword.get_lazy(opts, :now, &DateTime.utc_now/0)
     deadline = System.monotonic_time(:millisecond) + Keyword.get(opts, :budget_ms, @budget_ms)
 
+    checked_before = DateTime.add(now, -@retry_after_hours, :hour)
+
     due =
       Cards.list_sets_due_for_cards!(
         Date.add(DateTime.to_date(now), -@recent_days),
-        DateTime.add(now, -@retry_after_hours, :hour)
+        checked_before
       )
 
+    due = Enum.uniq_by(due ++ grown_sets(checked_before), & &1.id)
     counts = sync_until(due, deadline, now, %{synced: 0, failed: 0})
 
     cards =
@@ -82,6 +88,35 @@ defmodule TcgCheap.Cards.Sync do
 
     if counts.synced > 0, do: Refresh.rematch_unmatched()
     {:ok, counts |> Map.merge(lookups) |> Map.merge(fixes)}
+  end
+
+  # Copied sets TCGdex's set list counts more cards for than we hold. Without
+  # the list the run goes on with the sets due by their age.
+  defp grown_sets(checked_before) do
+    case Tcgdex.get("en/sets", @set_timeout) do
+      {:ok, %{status: 200, body: listed}} when is_list(listed) ->
+        totals =
+          for %{"id" => id, "cardCount" => %{"total" => total}} when is_integer(total) <- listed,
+              into: %{},
+              do: {id, total}
+
+        [
+          filter: [
+            cardmarket_expansion_id: [is_nil: false],
+            cards_checked_at: [less_than: checked_before]
+          ],
+          load: [:card_count]
+        ]
+        |> then(&Cards.list_english_sets!(query: &1))
+        |> Enum.filter(&(Map.get(totals, &1.tcgdex_id, 0) > &1.card_count))
+
+      other ->
+        Logger.warning(
+          "TCGdex's set list not read: #{other |> inspect() |> String.slice(0, 200)}"
+        )
+
+        []
+    end
   end
 
   # Cards whose id differs from the checked one take it, including cards
