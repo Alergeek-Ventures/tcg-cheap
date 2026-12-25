@@ -99,6 +99,15 @@ defmodule TcgCheapWeb.SEO.Single do
           ),
           gettext("Ceny, stan i warianty karty.")
         ])
+      page.offers == [] ->
+        SEO.fit_description([
+          gettext("%{name} %{number}: cena na Cardmarket i warianty karty.",
+            name: card.name,
+            number: number
+          ),
+          gettext("Teraz żaden sklep nie ma tej karty na stanie.")
+        ])
+
 
       true ->
         gettext(
