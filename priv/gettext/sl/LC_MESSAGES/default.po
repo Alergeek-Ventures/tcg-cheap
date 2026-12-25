@@ -4577,10 +4577,10 @@ msgstr "Cene"
 msgid "Ceny kart Pokémon TCG na Cardmarket"
 msgstr "Cene kart Pokémon TCG na Cardmarketu"
 
-#: lib/tcg_cheap_web/live/single_live.ex:421
+#: lib/tcg_cheap_web/live/single_live.ex:431
 #, elixir-autogen, elixir-format
-msgid "Karta kosztuje w sklepach najwyżej %{price}, a na Cardmarket wysyłka kosztuje więcej niż sama karta, więc to normalna cena."
-msgstr "Karta v trgovinah stane največ %{price}, na Cardmarketu pa dostava stane več kot karta sama, zato je to običajna cena."
+msgid "Najtańsza oferta nie przekracza %{price}, a na Cardmarket wysyłka kosztuje więcej niż sama karta, więc to normalna cena."
+msgstr "Najcenejša ponudba ne presega %{price}, na Cardmarketu pa dostava stane več kot karta sama, zato je to običajna cena."
 
 #: lib/tcg_cheap_web/page_markdown.ex:1381
 #, elixir-autogen
