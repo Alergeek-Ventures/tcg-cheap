@@ -66,6 +66,11 @@ defmodule TcgCheap.Cards.History do
     }
   end
 
+  @doc "The print whose trend `of/5` reads: a patterned print has none of its own."
+  @spec print(atom()) :: :normal | :reverse
+  def print(:reverse), do: :reverse
+  def print(_variant), do: :normal
+
   defp trend(%{trend_holo: holo}, :reverse), do: holo
   defp trend(%{trend: trend}, _variant), do: trend
 end

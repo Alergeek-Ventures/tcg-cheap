@@ -869,7 +869,7 @@ defmodule TcgCheapWeb.PageMarkdown do
   defp history_subtitle(variant) do
     gettext(
       "trend na Cardmarket, bez dostawy · wersja: %{print} · wszystkie języki i stany kart",
-      print: ListingComponents.card_variant_label(variant)
+      print: variant |> Cards.History.print() |> ListingComponents.card_variant_label()
     )
   end
 

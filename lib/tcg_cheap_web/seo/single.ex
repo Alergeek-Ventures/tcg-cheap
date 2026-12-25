@@ -85,10 +85,9 @@ defmodule TcgCheapWeb.SEO.Single do
         )
 
       answer ->
-        # The price of another printing than the one the page answers with
-        # names its printing.
+        # The price of any printing but the normal one names its printing.
         printed =
-          if answer.variant == Cards.Guide.primary(page).variant,
+          if answer.variant == :normal,
             do: number,
             else: "#{number} (#{ListingComponents.print_label(answer.cheapest, card.name)})"
 
@@ -99,6 +98,7 @@ defmodule TcgCheapWeb.SEO.Single do
           ),
           gettext("Ceny, stan i warianty karty.")
         ])
+
       page.offers == [] ->
         SEO.fit_description([
           gettext("%{name} %{number}: cena na Cardmarket i warianty karty.",
@@ -107,7 +107,6 @@ defmodule TcgCheapWeb.SEO.Single do
           ),
           gettext("Teraz żaden sklep nie ma tej karty na stanie.")
         ])
-
 
       true ->
         gettext(
