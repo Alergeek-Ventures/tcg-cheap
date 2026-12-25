@@ -131,11 +131,6 @@ msgstr "Engelska Pokémon TCG-kort i butiker som skickar till Ungern: %{cards} i
 msgid "Brak na stanie w węgierskich sklepach"
 msgstr "Inte i lager i ungerska butiker"
 
-#: lib/tcg_cheap/countries/hungary.ex:123
-#, elixir-autogen, elixir-format
-msgid "Brak w węgierskich sklepach"
-msgstr "Saknas i ungerska butiker"
-
 #: lib/tcg_cheap/countries/hungary.ex:145
 #, elixir-autogen, elixir-format
 msgid "Ceny bez dostawy. Z zagranicy: z wysyłką na Węgry."

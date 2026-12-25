@@ -66,11 +66,6 @@ msgstr "Geen enkele winkel die naar het Verenigd Koninkrijk verzendt heeft de %{
 msgid "Brak na stanie w brytyjskich sklepach"
 msgstr "Niet op voorraad bij Britse winkels"
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:138
-#, elixir-autogen, elixir-format
-msgid "Brak w brytyjskich sklepach"
-msgstr "Geen aanbod bij Britse winkels"
-
 #: lib/tcg_cheap/countries/united_kingdom.ex:142
 #, elixir-autogen, elixir-format
 msgid "Brak w sklepach wysyłających do Wielkiej Brytanii"

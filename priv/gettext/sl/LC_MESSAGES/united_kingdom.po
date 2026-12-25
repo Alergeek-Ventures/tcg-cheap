@@ -67,11 +67,6 @@ msgstr "Boosterja %{expansion} trenutno nima na zalogi nobena trgovina z dostavo
 msgid "Brak na stanie w brytyjskich sklepach"
 msgstr "Ni na zalogi v britanskih trgovinah"
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:138
-#, elixir-autogen, elixir-format
-msgid "Brak w brytyjskich sklepach"
-msgstr "Ni v britanskih trgovinah"
-
 #: lib/tcg_cheap/countries/united_kingdom.ex:142
 #, elixir-autogen, elixir-format
 msgid "Brak w sklepach wysyłających do Wielkiej Brytanii"

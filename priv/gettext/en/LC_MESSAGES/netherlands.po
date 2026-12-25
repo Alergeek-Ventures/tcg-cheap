@@ -131,11 +131,6 @@ msgstr "English Pokémon TCG cards in Dutch shops and in shops delivering to the
 msgid "Brak na stanie w holenderskich sklepach"
 msgstr "Out of stock in Dutch shops"
 
-#: lib/tcg_cheap/countries/netherlands.ex:128
-#, elixir-autogen, elixir-format
-msgid "Brak w holenderskich sklepach"
-msgstr "Not in Dutch shops"
-
 #: lib/tcg_cheap/countries/netherlands.ex:101
 #, elixir-autogen, elixir-format
 msgid "Ceny kart Pokémon TCG w Holandii"

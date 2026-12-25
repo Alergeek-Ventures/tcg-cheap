@@ -66,11 +66,6 @@ msgstr "Ingen butik som skickar till Storbritannien har %{expansion}-boostern i 
 msgid "Brak na stanie w brytyjskich sklepach"
 msgstr "Inte i lager i brittiska butiker"
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:138
-#, elixir-autogen, elixir-format
-msgid "Brak w brytyjskich sklepach"
-msgstr "Saknas i brittiska butiker"
-
 #: lib/tcg_cheap/countries/united_kingdom.ex:142
 #, elixir-autogen, elixir-format
 msgid "Brak w sklepach wysyłających do Wielkiej Brytanii"

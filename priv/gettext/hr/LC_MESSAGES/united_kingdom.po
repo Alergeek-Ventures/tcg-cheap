@@ -66,11 +66,6 @@ msgstr "%{expansion} booster trenutačno nema na stanju nijedna trgovina koja do
 msgid "Brak na stanie w brytyjskich sklepach"
 msgstr "Nema na stanju u britanskim trgovinama"
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:138
-#, elixir-autogen, elixir-format
-msgid "Brak w brytyjskich sklepach"
-msgstr "Nema u britanskim trgovinama"
-
 #: lib/tcg_cheap/countries/united_kingdom.ex:142
 #, elixir-autogen, elixir-format
 msgid "Brak w sklepach wysyłających do Wielkiej Brytanii"

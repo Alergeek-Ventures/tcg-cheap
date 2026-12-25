@@ -66,11 +66,6 @@ msgstr "%{expansion} boostert most az Egyesült Királyságba szállító boltok
 msgid "Brak na stanie w brytyjskich sklepach"
 msgstr "Brit boltokban nincs raktáron"
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:138
-#, elixir-autogen, elixir-format
-msgid "Brak w brytyjskich sklepach"
-msgstr "Brit boltokban nincs"
-
 #: lib/tcg_cheap/countries/united_kingdom.ex:142
 #, elixir-autogen, elixir-format
 msgid "Brak w sklepach wysyłających do Wielkiej Brytanii"

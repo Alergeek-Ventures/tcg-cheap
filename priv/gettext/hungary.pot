@@ -131,11 +131,6 @@ msgstr ""
 msgid "Brak na stanie w węgierskich sklepach"
 msgstr ""
 
-#: lib/tcg_cheap/countries/hungary.ex:123
-#, elixir-autogen, elixir-format
-msgid "Brak w węgierskich sklepach"
-msgstr ""
-
 #: lib/tcg_cheap/countries/hungary.ex:145
 #, elixir-autogen, elixir-format
 msgid "Ceny bez dostawy. Z zagranicy: z wysyłką na Węgry."
