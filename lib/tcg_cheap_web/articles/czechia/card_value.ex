@@ -83,13 +83,13 @@ defmodule TcgCheapWeb.Articles.Czechia.CardValue do
       dearest_max: "Nejdražší",
       max_caption: "jedna karta",
       over_detail: "%{cards} nad %{price}",
-      count: "Karet v datech",
+      count: "Karet skladem",
       count_caption: "anglických karet",
       where_shops: "v českých obchodech",
       where_abroad: "nabízených zahraničními obchody",
       prices_heading: "Kolik karty v Česku stojí",
       prices_basis:
-        "Nejnižší ceny skladem u %{count} anglických karet %{where}; cena skladu, " <>
+        "Nejnižší ceny skladem u %{count} anglických karet %{where}; cena obchodu, " <>
           "ne odhad hodnoty tvojí karty.",
       market_unknown: "bez trendu Cardmarket",
       no_offer: "žádná nabídka obchodu",
@@ -114,8 +114,8 @@ defmodule TcgCheapWeb.Articles.Czechia.CardValue do
           "je s dopravou.",
       good_price:
         "Dobrá cena je aspoň o 5 % nižší než cena Cardmarketu; u karty, kterou prodává " <>
-          "i český obchod, navíc aspoň o 5 % nižší než její cena bez dopravy. U levných " <>
-          "karet, speciálních vzorů, prvních edicí a bez ceny Cardmarketu se cena " <>
+          "i český obchod, navíc aspoň o 5 % nižší než její cena bez dopravy. U " <>
+          "speciálních vzorů, prvních edicí a bez ceny Cardmarketu se cena " <>
           "nehodnotí.",
       scanner: "Kartu pozná i %{link}.",
       scanner_link: "skener kamerou",

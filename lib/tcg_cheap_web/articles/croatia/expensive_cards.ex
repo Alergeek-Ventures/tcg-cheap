@@ -35,17 +35,19 @@ defmodule TcgCheapWeb.Articles.Croatia.ExpensiveCards do
 
   @impl true
   def description(nil) do
-    "Najskuplje Pokémon karte po trendu Cardmarketa, s ponudom trgovina koje " <>
-      "pratimo kad je na stanju."
+    "Najskuplje Pokémon karte od ere Sword & Shield (studeni 2019.) po trendu " <>
+      "Cardmarketa, s ponudom trgovina koje pratimo kad je na stanju."
   end
 
   # The ranking's price is the card's trend on every basis, so the first card's
   # figure is the card's price; the shop offer is a line of its own.
   def description(%{rows: %{cards: [first | _]}}) do
     clip(
-      "Najskuplja karta po trendu Cardmarketa je #{first.name}: #{Format.price(first.price)}. " <>
+      "Najskuplja karta od ere Sword & Shield (studeni 2019.) po trendu Cardmarketa je " <>
+        "#{first.name}: #{Format.price(first.price)}. " <>
         "Uz nju ide najniža ponuda trgovine, ako je na stanju.",
-      "Najskuplja karta po trendu Cardmarketa je #{first.name}: #{Format.price(first.price)}."
+      "Najskuplja karta od ere Sword & Shield (studeni 2019.) po trendu Cardmarketa je " <>
+        "#{first.name}: #{Format.price(first.price)}."
     )
   end
 
@@ -81,14 +83,17 @@ defmodule TcgCheapWeb.Articles.Croatia.ExpensiveCards do
   defp text do
     %{
       lead:
-        "Najskuplja karta po trendu Cardmarketa je %{name} iz seta %{set}: %{price}. " <>
+        "Najskuplja karta od ere Sword & Shield (studeni 2019.) po trendu Cardmarketa je " <>
+          "%{name} iz seta %{set}: %{price}. " <>
           "Najjeftinija ponuda na stanju: %{shop}.",
       lead_no_offer:
-        "Najskuplja karta po trendu Cardmarketa je %{name} iz seta %{set}: %{price}. " <>
+        "Najskuplja karta od ere Sword & Shield (studeni 2019.) po trendu Cardmarketa je " <>
+          "%{name} iz seta %{set}: %{price}. " <>
           "Danas je nema na stanju nijedna trgovina koju pratimo.",
       lead_empty: "Danas nijedna karta u podacima koje pratimo nema trend Cardmarketa.",
       lead_cardmarket:
-        "Najskuplja karta po trendu Cardmarketa je %{name} iz seta %{set}: %{price}. " <>
+        "Najskuplja karta od ere Sword & Shield (studeni 2019.) po trendu Cardmarketa je " <>
+          "%{name} iz seta %{set}: %{price}. " <>
           "Nijedna od tih karata danas nema ponudu u trgovinama koje pratimo.",
       market_unknown: "bez trenda Cardmarketa",
       no_offer: "nema ponude trgovine",
@@ -123,7 +128,8 @@ defmodule TcgCheapWeb.Articles.Croatia.ExpensiveCards do
       read_link: "tekst o provjeri vrijednosti karte",
       reason_heading: "Zašto je popis kratak",
       reason_base:
-        "Popis broji engleske karte po trendu Cardmarketa bez dostave; uz kartu koju " <>
+        "Popis broji engleske karte od ere Sword & Shield (studeni 2019.), od svakog imena " <>
+          "samo najskuplju, po trendu Cardmarketa bez dostave; uz kartu koju " <>
           "trgovina ima na stanju stoji i njezina najjeftinija ponuda.",
       reason_one:
         "Od hrvatskih trgovina koje pratimo pojedinačne karte ima na stanju samo " <>

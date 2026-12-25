@@ -78,8 +78,8 @@ defmodule TcgCheapWeb.Articles.Netherlands.CardValue do
   # The answer before the drawing: three marks name the print, and the card list
   # is where the card's price is.
   defp lead do
-    "Een oude kaart herken je aan haar naam, het set-symbool onderaan en het " <>
-      "kaartnummer ernaast. Daarmee zoek je precies dezelfde druk op in de " <>
+    "Een oude kaart herken je aan haar naam, het set-symbool en het " <>
+      "kaartnummer. Daarmee zoek je precies dezelfde druk op in de " <>
       "kaartenlijst, waar de trend van Cardmarket de prijs is."
   end
 
@@ -101,8 +101,8 @@ defmodule TcgCheapWeb.Articles.Netherlands.CardValue do
       stamp: true,
       callouts: [
         "Naam: bovenaan, in de taal van de druk.",
-        "Set-symbool: onderaan rechts, één per set.",
-        "Kaartnummer: naast het symbool, bijvoorbeeld 4/102.",
+        "Set-symbool: rechtsonder, vóór Expedition (2002) rechts onder de afbeelding; Base Set heeft er geen.",
+        "Kaartnummer: rechtsonder, bijvoorbeeld 4/102.",
         "Uitgave: eerste druk, unlimited of een latere reprint.",
         "Afwerking: holo, reverse holo of gewoon; dat scheelt veel in prijs."
       ]
@@ -120,18 +120,16 @@ defmodule TcgCheapWeb.Articles.Netherlands.CardValue do
       %{
         title: "Kies de set",
         text:
-          "Filter op de set van het set-symbool; dezelfde naam kan in meerdere " <>
-            "sets staan."
+          "Filter op de set van het set-symbool, zonder symbool op Base Set; dezelfde " <>
+            "naam kan in meerdere sets staan."
       },
       %{
         title: "Vergelijk het nummer",
-        text:
-          "Alleen de druk met hetzelfde kaartnummer naast het symbool is dezelfde " <>
-            "kaart."
+        text: "Alleen de druk met hetzelfde kaartnummer is dezelfde kaart."
       },
       %{
         title: "Lees de kaartpagina",
-        text: "Daar staat de goedkoopste aanbieding in voorraad met haar oordeel."
+        text: "Daar staat de goedkoopste aanbieding op voorraad met haar oordeel."
       }
     ]
   end

@@ -47,9 +47,11 @@ defmodule TcgCheapWeb.Articles.Croatia.BoosterPrices do
 
   def description(%{rows: %{cheapest: %{set: set, price: price}}}) do
     clip(
-      "Najniža cijena boostera iz inozemstva je #{Format.price(price)} s dostavom u " <>
+      "Najniža cijena boostera najnovijih setova iz inozemstva je #{Format.price(price)} s " <>
+        "dostavom u " <>
         "Hrvatsku, za set #{set}. Cijene boostera, ETB-ova i kutija.",
-      "Najniža cijena boostera iz inozemstva je #{Format.price(price)} s dostavom u " <>
+      "Najniža cijena boostera najnovijih setova iz inozemstva je #{Format.price(price)} s " <>
+        "dostavom u " <>
         "Hrvatsku, za set #{set}."
     )
   end
@@ -106,8 +108,8 @@ defmodule TcgCheapWeb.Articles.Croatia.BoosterPrices do
           "trgovinama za set %{set}: %{price} bez dostave, u trgovini %{shop}.",
       lead_both:
         "Najniža cijena boostera najnovijih setova koje pratimo danas je u hrvatskim " <>
-          "trgovinama za set %{set}: %{price} bez dostave, u trgovini %{shop}. Za set " <>
-          "%{abroad_set} iz inozemstva stoji od %{abroad_price} s dostavom u Hrvatsku, " <>
+          "trgovinama za set %{set}: %{price} bez dostave, u trgovini %{shop}. Booster iz " <>
+          "seta %{abroad_set} iz inozemstva stoji od %{abroad_price} s dostavom u Hrvatsku, " <>
           "u trgovini %{abroad_shop}.",
       lead_abroad:
         "Najniža cijena s dostavom u Hrvatsku za boostere najnovijih setova koje " <>
@@ -126,8 +128,8 @@ defmodule TcgCheapWeb.Articles.Croatia.BoosterPrices do
       kind_etb: "Boosteri i pribor za igru; što točno, piše na stranici proizvoda.",
       basis_domestic: "bez dostave",
       basis_abroad: "s dostavom u Hrvatsku",
-      in_stock: "%{count} na stanju u Hrvatskoj",
-      in_stock_abroad: "%{count} na stanju"
+      in_stock: "hrvatske trgovine s ponudom: %{n}",
+      in_stock_abroad: "trgovine s ponudom: %{n}"
     }
   end
 end

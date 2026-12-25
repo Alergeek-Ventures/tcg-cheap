@@ -39,7 +39,7 @@ defmodule TcgCheapWeb.Articles.Croatia.BuyingAbroad do
 
   def description(%{rows: %{cheapest: %{delivery: delivery}}}) do
     "Najniža dostava u Hrvatsku iz inozemstva je #{Format.price(delivery)}; izvan EU-a " <>
-      "stavke do 150 € plaćaju carinu od 3 € i naknadu od 2 € po stavci."
+      "plaćaju se PDV od 25 %, naknada od 2 € i carina, do 150 € vrijednosti 3 € po stavci."
   end
 
   def description(_no_shops), do: description(nil)
@@ -65,8 +65,8 @@ defmodule TcgCheapWeb.Articles.Croatia.BuyingAbroad do
   defp text do
     %{
       lead:
-        "Izvan Europske unije stavke do 150 € plaćaju carinu od 3 € i naknadu od 2 € " <>
-          "po stavci; iz Europske unije carine nema.",
+        "Na pošiljke izvan Europske unije plaćaju se PDV od 25 %, naknada od 2 € po stavci i " <>
+          "carina, koja je do 150 € vrijednosti 3 € po stavci; iz Europske unije carine nema.",
       heading: "Dostava iz inozemstva",
       basis: "Niže su trgovine s najnižom cijenom dostave u Hrvatsku.",
       unpriced:
@@ -81,13 +81,14 @@ defmodule TcgCheapWeb.Articles.Croatia.BuyingAbroad do
       stock_caption: "u trgovinama s cijenom dostave",
       customs_heading: "Carina i PDV",
       customs: [
+        "PDV od 25 % plaća se na svaku pošiljku izvan EU-a.",
         "Od 1. srpnja 2026. carina od 3 € broji se po stavci, a ne po pošiljci: pet " <>
           "jednakih boostera je jedna stavka, a booster i podloga za igru dvije. Koliko " <>
           "se stavki broji za više različitih karata, nismo mogli potvrditi. Iznad 150 € " <>
           "carina se računa po podrijetlu, vrsti robe i vrijednosti; fiksna carina " <>
           "vrijedi do 1. srpnja 2028.",
-        "Od 1. studenoga 2026. to je naknada za rukovanje (F00) koju naplaćuje Carinska " <>
-          "uprava, neovisno o vrijednosti pošiljke. Kad pošiljku carini Hrvatska pošta, za " <>
+        "Od 1. studenoga 2026. Carinska uprava naplaćuje naknadu za rukovanje (F00) od 2 € " <>
+          "po stavci, neovisno o vrijednosti pošiljke. Kad pošiljku carini Hrvatska pošta, za " <>
           "pošiljke do 150 € bez IOSS-a naplaćuje i troškove zastupanja od 2,46 €; uz IOSS " <>
           "ih nema."
       ],

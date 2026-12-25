@@ -9,7 +9,7 @@ defmodule TcgCheapWeb.Articles.Poland.BuyingAbroad do
   `TcgCheapWeb.Article.Rows.delivery_abroad/2`; the delivery figures sit in the
   chips above it. The non-EU section carries the customs figures, which are law
   rather than a daily read: the flat 3 EUR duty per item line and its two-year
-  term, the customs debtor, the 23% VAT with IOSS and Poczta Polska's postal
+  term, the 2 EUR handling fee per item line, the customs debtor, the 23% VAT with IOSS and Poczta Polska's postal
   fee, read on the Treasury's and the post's own pages on 12 December 2026 and
   carrying that day in the note.
   """
@@ -41,12 +41,13 @@ defmodule TcgCheapWeb.Articles.Poland.BuyingAbroad do
 
   @impl true
   def description(nil) do
-    "Paczka z UE bez odprawy i cła; spoza UE 3 EUR cła za pozycję do 150 EUR i VAT 23%."
+    "Paczka z UE bez odprawy i cła; spoza UE VAT 23%, od pozycji 2 EUR opłaty i 3 EUR cła " <>
+      "(do 150 EUR)."
   end
 
   def description(%{rows: %{cheapest: %{delivery: delivery}}}) do
-    "Paczka z UE bez odprawy i cła; spoza UE 3 EUR cła za pozycję do 150 EUR " <>
-      "i VAT 23%. Najniższa dostawa z UE: " <> Format.price(delivery) <> "."
+    "Paczka z UE bez odprawy i cła; spoza UE VAT 23%, od pozycji 2 EUR opłaty i 3 EUR cła " <>
+      "(do 150 EUR). Najniższa dostawa z UE: " <> Format.price(delivery) <> "."
   end
 
   def description(_no_shops), do: description(nil)
@@ -96,7 +97,7 @@ defmodule TcgCheapWeb.Articles.Poland.BuyingAbroad do
   defp lead do
     "Paczka z unijnego sklepu nie przechodzi odprawy celnej i nie płaci cła ani " <>
       "VAT-u importowego. Przesyłka spoza UE płaci 3 EUR cła od pozycji towarowej " <>
-      "w przesyłce do 150 EUR oraz 23% VAT."
+      "w przesyłce do 150 EUR, 2 EUR opłaty manipulacyjnej od każdej pozycji oraz 23% VAT."
   end
 
   # The delivery figures belong to the EU shops: a reader sees what an EU parcel
@@ -248,13 +249,18 @@ defmodule TcgCheapWeb.Articles.Poland.BuyingAbroad do
     ]
   end
 
-  # The four figures the paragraphs below explain, side by side: an EU parcel
+  # The figures the paragraphs below explain, side by side: an EU parcel
   # crosses no border, and the rest is what a parcel from outside pays.
   defp customs_compare do
     %{
       columns: ["Z UE", "Spoza UE"],
       rows: [
         ["Cło", "brak", "3 EUR od pozycji towarowej w przesyłce do 150 EUR"],
+        [
+          "Opłata manipulacyjna UE",
+          "brak",
+          "2 EUR od pozycji towarowej, bez względu na wartość, od 1 listopada 2026 r."
+        ],
         ["VAT importowy", "brak", "23%"],
         ["Odprawa celna", "nie przechodzi", "przechodzi każda przesyłka"],
         [
@@ -314,6 +320,8 @@ defmodule TcgCheapWeb.Articles.Poland.BuyingAbroad do
        "https://www.gov.pl/web/kas/zmiany-w-e-commerce-od-1-lipca-2026-r"},
       {"KAS: rozporządzenie (UE) 2026/1022 – cło 3 EUR przez dwa lata",
        "https://www.gov.pl/web/kas/nowe-rozporzadzenie-komisji-ue-20261022-i-aktualizacja-wyjasnien-komisji-europejskiej-dotyczacych-pobierania-tymczasowej-oplaty-celnej-3-eur-od-przesylek-o-niskiej-wartosci"},
+      {"KAS: unijna opłata manipulacyjna 2 EUR od 1 listopada 2026 r.",
+       "https://www.gov.pl/web/kas/nowa-unijna-oplata-manipulacyjna-zwiazana-z-obsluga-zgloszen-celnych-przesylek-w-sprzedazy-na-odleglosc"},
       {"podatki.gov.pl: podstawowa stawka VAT 23%",
        "https://www.podatki.gov.pl/vat/stawki-podatkowe"},
       {"podatki.gov.pl: OSS i IOSS, przesyłki do 150 EUR",

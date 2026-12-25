@@ -52,9 +52,10 @@ defmodule TcgCheapWeb.Articles.Slovenia.BoosterPrices do
 
   def description(%{rows: %{cheapest: %{set: set, price: price}}}) do
     clip(
-      "Najnižja cena z dostavo v Slovenijo je za set #{set} od " <>
+      "Najnižja cena boosterja najnovejših setov z dostavo v Slovenijo je za set #{set} od " <>
         "#{Format.price(price)}. Cene boosterjev po setih in boxov za Slovenijo.",
-      "Najnižja cena z dostavo v Slovenijo je za set #{set} od #{Format.price(price)}."
+      "Najnižja cena boosterja najnovejših setov z dostavo v Slovenijo je za set #{set} od " <>
+        "#{Format.price(price)}."
     )
   end
 
@@ -141,8 +142,8 @@ defmodule TcgCheapWeb.Articles.Slovenia.BoosterPrices do
 
   defp duty do
     "Od 1. julija 2026 do 1. julija 2028 za pošiljko izven EU z vrednostjo do " <>
-      "150 € velja carina 3 € na postavko; od 1. novembra 2026 se doda še " <>
-      "pristojbina Unije za obdelavo 2 € na postavko. Uvozni DDV 22 % se obračuna, " <>
+      "150 € velja carina 3 € na postavko; od 1. novembra 2026 se ne glede na vrednost " <>
+      "plača še pristojbina Unije za obdelavo 2 € na postavko. Uvozni DDV 22 % se obračuna, " <>
       "če trgovina DDV ob nakupu ne obračuna."
   end
 

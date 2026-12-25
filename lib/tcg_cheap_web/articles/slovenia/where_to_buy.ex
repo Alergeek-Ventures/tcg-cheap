@@ -51,9 +51,11 @@ defmodule TcgCheapWeb.Articles.Slovenia.WhereToBuy do
     clip(
       "Zaloga danes: #{rows.stocked} od #{rows.domestic} " <>
         domestic_shops(rows.domestic) <>
-        ". Najnižja cena#{price_place(basis)}: #{product} za #{Format.price(price)} " <>
+        ". Najcenejši booster najnovejših setov#{price_place(basis)}: " <>
+        "#{product} za #{Format.price(price)} " <>
         "(#{Shops.name(shop)}).",
-      "Najnižja cena#{price_place(basis)}: #{product} za #{Format.price(price)}."
+      "Najcenejši booster najnovejših setov#{price_place(basis)}: #{product} za " <>
+        "#{Format.price(price)}."
     )
   end
 
@@ -92,7 +94,9 @@ defmodule TcgCheapWeb.Articles.Slovenia.WhereToBuy do
       lead:
         "Zaloga: %{stocked} od %{domestic} " <>
           domestic_shops(rows.domestic) <>
-          ". Najnižja cena#{price_place(rows.cheapest && rows.cheapest.basis)}: " <>
+          ". Najcenejši booster najnovejših setov" <>
+          price_place(rows.cheapest && rows.cheapest.basis) <>
+          ": " <>
           "%{product} za %{price} (%{basis}).",
       lead_none: lead_none(rows.domestic),
       stocked: "Trgovine z zalogo",
@@ -113,8 +117,8 @@ defmodule TcgCheapWeb.Articles.Slovenia.WhereToBuy do
           "trgovina navede.",
       singles_heading: "Posamezne karte",
       singles_none:
-        "Posameznih kart nima na zalogi nobena slovenska trgovina; pri karti, ki " <>
-          "jo prodaja trgovina v tujini, stran karte pokaže njeno ceno in dostavo.",
+        "V naših podatkih nima posameznih kart na zalogi nobena slovenska trgovina; pri " <>
+          "karti, ki jo prodaja trgovina v tujini, stran karte pokaže njeno ceno in dostavo.",
       singles_one:
         "Posamezne karte ima na zalogi ena slovenska trgovina, %{name}; ceno in " <>
           "oceno vidiš na strani karte.",
@@ -141,8 +145,8 @@ defmodule TcgCheapWeb.Articles.Slovenia.WhereToBuy do
   defp price_place(:abroad), do: " z dostavo v Slovenijo"
   defp price_place(_domestic), do: " v slovenskih trgovinah"
 
-  defp cheapest_label(%{basis: :abroad}), do: "Najnižja cena z dostavo"
-  defp cheapest_label(_offer), do: "Najnižja cena v slovenskih trgovinah"
+  defp cheapest_label(%{basis: :abroad}), do: "Najcenejši booster najnovejših setov z dostavo"
+  defp cheapest_label(_offer), do: "Najcenejši booster najnovejših setov"
 
   # The shop is a detail: the answer keeps the product and its price.
   defp clip(full, shorter) do

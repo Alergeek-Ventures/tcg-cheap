@@ -123,9 +123,9 @@ defmodule TcgCheapWeb.Articles.Hungary.BoosterPrices do
       sets_abroad: "Csak külföldről, Magyarországra szállítással",
       kinds_heading: "Mi van a dobozban",
       kind_booster: "Egy szett kártyáit tartalmazó csomag.",
-      kind_bundle: "Boszterek kartondobozban, egyéb tartozék nélkül.",
+      kind_bundle: "Boosterek kartondobozban, egyéb tartozék nélkül.",
       kind_etb:
-        "Boszterek és játékhoz való kellékek; hogy pontosan mi, azt a termék oldala mondja.",
+        "Boosterek és játékhoz való kellékek; hogy pontosan mi, azt a termék oldala mondja.",
       basis_domestic: "szállítási díj nélkül",
       in_stock: "%{count} raktáron Magyarországon",
       in_stock_abroad: "%{count} raktáron"

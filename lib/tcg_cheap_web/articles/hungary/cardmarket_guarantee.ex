@@ -55,7 +55,7 @@ defmodule TcgCheapWeb.Articles.Hungary.CardmarketGuarantee do
     %{
       figures: [
         %{value: "25 €", label: "e felett kötelező a követett szállítás"},
-        %{value: "2%", label: "az eladó elveszett küldeményeinek aránya"}
+        %{value: "2%", label: "elveszett küldemény felett kötelező a követés"}
       ]
     }
   end

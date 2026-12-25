@@ -41,9 +41,9 @@ defmodule TcgCheapWeb.Articles.Croatia.WhereToBuy do
         rows: %{cheapest: %{product: product, price: price, shop: shop, basis: basis}}
       }) do
     clip(
-      "Najniža cijena#{price_place(basis)}: #{product} za #{Format.price(price)} " <>
+      "Najjeftiniji booster najnovijih setova#{price_place(basis)}: #{product} za #{Format.price(price)} " <>
         "(#{Shops.name(shop)}). Gdje kupiti karte, dostava i pojedinačne karte.",
-      "Najniža cijena#{price_place(basis)}: #{product} za #{Format.price(price)}."
+      "Najjeftiniji booster najnovijih setova#{price_place(basis)}: #{product} za #{Format.price(price)}."
     )
   end
 
@@ -107,17 +107,17 @@ defmodule TcgCheapWeb.Articles.Croatia.WhereToBuy do
     %{
       lead: lead(rows.cheapest),
       lead_none: "Danas nijedna hrvatska trgovina u podacima nema engleski booster na stanju.",
-      stocked: "Trgovine na stanju",
+      stocked: "Trgovine s proizvodima na stanju",
       stocked_value: "%{stocked} od %{domestic}",
       stocked_caption: domestic_shops(rows.domestic),
       largest: "najviše proizvoda: %{names}",
       names_separator: ", ",
       cheapest_label: cheapest_label(rows.cheapest),
       delivery_label: "Dostava od",
-      delivery_caption: "najniža dostava u hrvatskim trgovinama na stanju",
+      delivery_caption: "najniža dostava u hrvatskim trgovinama s proizvodima na stanju",
       free_label: "Besplatno od",
-      free_caption: "najniži prag besplatne dostave u hrvatskim trgovinama na stanju",
-      shops_heading: "Hrvatske trgovine na stanju",
+      free_caption: "najniži prag u hrvatskim trgovinama s proizvodima na stanju",
+      shops_heading: "Hrvatske trgovine s proizvodima na stanju",
       shops_empty_heading: "Hrvatske trgovine",
       shops_empty: "Danas nijedna hrvatska trgovina u podacima nema proizvoda na stanju.",
       shops_basis:
@@ -125,9 +125,8 @@ defmodule TcgCheapWeb.Articles.Croatia.WhereToBuy do
           "trgovina navodi.",
       singles_heading: "Pojedinačne karte",
       singles_none:
-        "Pojedinačne karte nema na stanju nijedna hrvatska trgovina, pa na " <>
-          "stranici karte gore stoji ponuda inozemne trgovine s ocjenom cijene, a " <>
-          "trend Cardmarketa samo kad ponude nema.",
+        "U našim podacima nijedna hrvatska trgovina nema pojedinačne karte na stanju, pa na " <>
+          "stranici karte gore stoji ponuda inozemne trgovine s ocjenom cijene.",
       singles_one:
         "Pojedinačne karte ima na stanju samo jedna hrvatska trgovina, %{name}; " <>
           "cijenu i ocjenu vidiš na stranici karte.",
@@ -156,13 +155,15 @@ defmodule TcgCheapWeb.Articles.Croatia.WhereToBuy do
   # The lead names the comparison the page makes: the lowest Croatian offer
   # whenever a Croatian shop has one, else the lowest with delivery to Croatia.
   defp lead(%{basis: :abroad}),
-    do: "Najniža cijena s dostavom u Hrvatsku: %{product} za %{price}, %{shop}."
+    do:
+      "Najjeftiniji booster najnovijih setova s dostavom u Hrvatsku: %{product} za %{price}, %{shop}."
 
   defp lead(_domestic),
-    do: "Najniža cijena u hrvatskim trgovinama: %{product} za %{price}, %{shop}."
+    do:
+      "Najjeftiniji booster najnovijih setova u hrvatskim trgovinama: %{product} za %{price}, %{shop}."
 
-  defp cheapest_label(%{basis: :abroad}), do: "Najniža cijena s dostavom u Hrvatsku"
-  defp cheapest_label(_offer), do: "Najniža cijena u hrvatskim trgovinama"
+  defp cheapest_label(%{basis: :abroad}), do: "Najniža cijena za najnovije setove, s dostavom"
+  defp cheapest_label(_offer), do: "Najniža cijena za najnovije setove"
 
   # A Croatian count's form follows its last two digits: one (and 21, 31) takes
   # the singular, two to four (and 22, 24) the paucal, the rest the genitive

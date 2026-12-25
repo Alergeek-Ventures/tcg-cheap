@@ -157,6 +157,8 @@ defmodule TcgCheapWeb.Articles.Czechia.BoosterPrices do
             "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R0382"},
            {"Nařízení Komise (EU) 2026/2152: poplatek 2 eura",
             "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R2152"},
+           {"Celní správa: zásilky ze zemí mimo EU, DPH a clo",
+            "https://celnisprava.gov.cz/cz/celni-urad-praha-ruzyne/fyzicke-osoby/postovni-zasilky/prijeti/Stranky/mimo-eu.aspx"},
            {"Bubuobchod: jak poznat falešné Pokémon produkty",
             "https://www.bubuobchod.cz/jak-poznat-falesne-pokemon-produkty"}
          ]}
@@ -202,20 +204,19 @@ defmodule TcgCheapWeb.Articles.Czechia.BoosterPrices do
   # the shops whose prices are on the page can be charged them.
   defp customs(%{eu_only: true}) do
     duty() <>
-      " Od 1. listopadu 2026 se k němu přidává manipulační poplatek EU 2 eura " <>
-      "za položku; obchody, jejichž ceny tu uvádíme, posílají ze zemí EU, takže " <>
+      " Obchody, jejichž ceny tu uvádíme, posílají ze zemí EU, takže " <>
       "se clo ani poplatek neplatí."
   end
 
   defp customs(_data) do
     duty() <>
-      " Od 1. listopadu 2026 se k němu přidává manipulační poplatek EU 2 eura " <>
-      "za položku; některé obchody, jejichž ceny tu uvádíme, posílají ze zemí " <>
+      " Některé obchody, jejichž ceny tu uvádíme, posílají ze zemí " <>
       "mimo EU, u nich se clo nebo poplatek může objevit."
   end
 
   defp duty do
-    "Od 1. července 2026 platí u zásilek ze zemí mimo EU do 150 eur clo 3 eura " <>
-      "za položku, a to do 1. července 2028."
+    "U zásilek ze zemí mimo EU se platí DPH 21 % a od 1. listopadu 2026 i manipulační " <>
+      "poplatek EU 2 eura za položku. Od 1. července 2026 do 1. července 2028 platí u " <>
+      "zásilek do 150 eur také clo 3 eura za položku."
   end
 end

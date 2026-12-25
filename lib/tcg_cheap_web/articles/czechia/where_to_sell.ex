@@ -218,7 +218,7 @@ defmodule TcgCheapWeb.Articles.Czechia.WhereToSell do
 
   defp cards_basis do
     "Cena karty je trend Cardmarket bez dopravy; pod ní je nejlevnější nabídka " <>
-      "skladu se jménem obchodu a údajem o dopravě, pokud ji obchod má. Výkup se " <>
+      "skladem se jménem obchodu a údajem o dopravě, pokud ji obchod má. Výkup se " <>
       "počítá z ceny Cardmarket low, takže nabídnutá částka je jiná."
   end
 

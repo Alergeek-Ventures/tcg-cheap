@@ -84,7 +84,7 @@ defmodule TcgCheapWeb.Articles.Hungary.CardValue do
       dearest_max: "Legdrágább",
       max_caption: "egy kártya",
       over_detail: "%{cards} drágább, mint %{price}",
-      count: "Kártya az adatokban",
+      count: "Raktáron lévő kártya",
       count_caption: "angol kártya",
       where_shops: "magyar boltokban",
       where_abroad: "külföldi boltokban",
@@ -115,7 +115,7 @@ defmodule TcgCheapWeb.Articles.Hungary.CardValue do
           "szállítással.",
       good_price:
         "A jó ár legalább 5%-kal a Cardmarket ára alatt van, magyar ajánlatnál a " <>
-          "szállítás nélküli trend alatt is. Olcsó kártyáknál, különleges mintáknál, " <>
+          "szállítás nélküli trend alatt is. Különleges mintáknál, " <>
           "első kiadásoknál és Cardmarket-ár nélkül nincs ár értékelve.",
       scanner: "A kártyát a %{link} is felismeri.",
       scanner_link: "kártyaszkenner",

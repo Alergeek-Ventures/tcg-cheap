@@ -18,7 +18,7 @@ defmodule TcgCheapWeb.Articles.UnitedKingdom.BuyingSafely do
   @facts_checked_on ~D[2026-12-12]
 
   @description "Three checks before you pay, what eBay and Cardmarket cover, and the " <>
-                 "14 days a shop must take a cancellation a private seller need not."
+                 "14-day right to cancel you get from a shop but not from a private seller."
 
   @impl true
   def topic, do: :buying_safely
@@ -120,9 +120,9 @@ defmodule TcgCheapWeb.Articles.UnitedKingdom.BuyingSafely do
   # The seller matters as much as the platform: the cooling-off period comes
   # with a shop, not with a private person.
   defp sellers_text do
-    "Who sells matters as much as where: a shop must take a cancellation told within " <>
-      "14 days of delivery, and refund within 14 days of getting the card back; a " <>
-      "private seller need not."
+    "If you buy from a shop online, you can cancel within 14 days of delivery, and it " <>
+      "must refund you within 14 days of getting the card back. A private seller doesn't " <>
+      "have to."
   end
 
   defp limits_text do

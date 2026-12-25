@@ -35,8 +35,8 @@ defmodule TcgCheapWeb.Articles.Hungary.BuyingAbroad do
   def description(nil), do: fallback_description()
 
   def description(%{rows: %{cheapest: %{delivery: delivery}}}) do
-    "150 euró alatti, EU-n kívülről rendelt csomagra 3 euró vám és 2 euró kezelési " <>
-      "díj jön; az uniós boltokból nem. A legolcsóbb szállítás " <>
+    "EU-n kívülről rendelt csomagra 27% áfa, tételenként 2 euró kezelési díj és vám jön, " <>
+      "utóbbi 150 euróig 3 euró. A legolcsóbb szállítás " <>
       Format.price(delivery) <> "-tól."
   end
 
@@ -44,7 +44,7 @@ defmodule TcgCheapWeb.Articles.Hungary.BuyingAbroad do
 
   defp fallback_description do
     "Külföldi kártyarendelés 2026-ban: mikor jön rá vám és uniós kezelési díj, és " <>
-      "mennyi a szállítás a guide külföldi boltjaiból."
+      "mennyi a szállítás az útmutató külföldi boltjaiból."
   end
 
   @impl true
@@ -79,9 +79,9 @@ defmodule TcgCheapWeb.Articles.Hungary.BuyingAbroad do
   defp text do
     %{
       lead:
-        "Az EU-n kívülről rendelt, 150 eurónál kisebb értékű csomagra 2026. július 1. " <>
-          "óta tételenként 3 euró átalányvám, november 1. óta pedig tételenként 2 euró " <>
-          "uniós kezelési díj is jön; az uniós boltokból nincs vám.",
+        "Az EU-n kívülről rendelt csomagra 27% áfa és 2026. november 1. óta tételenként 2 euró " <>
+          "uniós kezelési díj jön, 150 euróig pedig július 1. óta tételenként 3 euró " <>
+          "átalányvám is; az uniós boltokból nincs vám.",
       heading: "Szállítás külföldről",
       none: "Ma nincs olyan külföldi bolt, amelynek ismernénk a Magyarországra szállítás díját.",
       cheapest_label: "Legolcsóbb szállítás",
@@ -140,7 +140,9 @@ defmodule TcgCheapWeb.Articles.Hungary.BuyingAbroad do
       {"Európai Bizottság: útmutató a 3 eurós átalányvámhoz",
        "https://taxation-customs.ec.europa.eu/news/guidance-and-legal-text-temporary-flat-fee-low-value-imports-which-will-apply-until-1-july-2028-2026-06-08_en"},
       {"NAV: az új, három eurós vámszabály leggyakoribb kérdései",
-       "https://nav.gov.hu/sajtoszoba/hirek/Az_uj_harom_euros_vamszabaly_leggyakoribb_kerdesei"}
+       "https://nav.gov.hu/sajtoszoba/hirek/Az_uj_harom_euros_vamszabaly_leggyakoribb_kerdesei"},
+      {"Magyar Posta: áfa, vám és uniós kezelési díj az EU-n kívülről érkező küldeményekre",
+       "https://www.posta.hu/vam2021"}
     ]
   end
 end
