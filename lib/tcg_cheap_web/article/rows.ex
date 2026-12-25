@@ -854,14 +854,21 @@ defmodule TcgCheapWeb.Article.Rows do
       offer_price: row.offer.price,
       shop_name: Shops.name(row.offer.shop),
       basis: basis(row.offer.shop, region.market),
-      # An offer the ranking priced at home has no delivery to name; one from
-      # the spread's read says its delivery is paid on the card's page.
-      delivery: Map.get(row, :delivery),
+      # An offer the ranking priced at home has no delivery to name.
+      delivery: example_delivery(row, region),
       cardmarket: row.card.cardmarket_trend,
       image: row.image_large || row.image,
       path: Paths.localize(region, row.card.public_path)
     }
   end
+
+  # The spread's read says only that the delivery is not in the price
+  # (`TcgCheap.Cards.Value`).
+  defp example_delivery(%{delivery: :separate, offer: offer}, region) do
+    if free_delivery?(offer.shop, offer.price, region.market), do: :free, else: :separate
+  end
+
+  defp example_delivery(_row, _region), do: nil
 
   # An example of a market the dearest-cards ranking cannot price: its one
   # price is the shop offer the value read counts, as the chips and the bars

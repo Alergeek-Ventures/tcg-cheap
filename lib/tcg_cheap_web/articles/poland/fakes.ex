@@ -458,6 +458,7 @@ defmodule TcgCheapWeb.Articles.Poland.Fakes do
         Format.price(price) <> " (" <> shop <> offer_delivery(delivery) <> ")"
 
   defp offer_delivery(:included), do: ", z dostawą do Polski"
+  defp offer_delivery(:free), do: ", z darmową dostawą do Polski"
   defp offer_delivery(_separate), do: ", bez dostawy"
 
   defp plain_meta(meta) do
