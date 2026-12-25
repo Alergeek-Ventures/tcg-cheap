@@ -5,7 +5,8 @@ defmodule TcgCheap.Sealed.Refresh do
   their own lock, so they never hold up sealed price recomputations.
 
   The sealed transaction upserts every sealed offer seen and `recompute/2`s: the
-  offers just read are re-matched (manual assignments are kept), automatic
+  offers just read are re-matched (manual assignments are kept), those of a set
+  not released yet become pre-orders, automatic
   matches priced implausibly low are held out of prices (`Plausibility`), today's lowest
   shop price is recorded per product, and each product's availability, lowest
   price (or, with nothing in stock, lowest pre-order price) and image are
@@ -24,6 +25,7 @@ defmodule TcgCheap.Sealed.Refresh do
 
   alias TcgCheap.Sealed.{
     DailyPrice,
+    Expansions,
     FetchFailure,
     FetchJournal,
     Market,
@@ -48,6 +50,10 @@ defmodule TcgCheap.Sealed.Refresh do
   @dropped_min_previous 30
   @dropped_below_percent 30
 
+  # Shops legally sell prerelease boxes about two weeks before a set's release;
+  # an offer for sale earlier than that cannot be shipped yet.
+  @prerelease_days 14
+
   # Matching reads names and set names; availability compares and updates
   # the rest. Kind and edition stay for the product's validations.
   @product_fields [
@@ -55,6 +61,7 @@ defmodule TcgCheap.Sealed.Refresh do
     :set_name,
     :kind,
     :edition,
+    :cardmarket_expansion_id,
     :available,
     :lowest_price,
     :lowest_preorder_price,
@@ -352,6 +359,7 @@ defmodule TcgCheap.Sealed.Refresh do
           :image_url
         ]
       )
+      |> preorder_unreleased(products, today)
       |> hold_implausible(products, today, rate)
       |> Enum.filter(& &1.product_id)
 
@@ -467,6 +475,32 @@ defmodule TcgCheap.Sealed.Refresh do
       # Nothing subscribes to offer notifications; drop them inside the transaction.
       Sealed.match_offer!(offer, id, return_notifications?: true)
     end
+  end
+
+  # An offer in stock of a set released more than `@prerelease_days` from now is
+  # stored as a pre-order, whatever its shop says; returns the current offers as
+  # they now stand. Every fetch stores the shop's own stock again
+  # (`upsert_offers/3`), so from the day that many days are left each shop's
+  # next fetch puts its offers in stock.
+  defp preorder_unreleased(offers, products, today) do
+    unreleased =
+      for {id, released_on} <- Expansions.released_on(),
+          Date.diff(released_on, today) > @prerelease_days,
+          into: MapSet.new(),
+          do: id
+
+    product_ids =
+      for product <- products,
+          MapSet.member?(unreleased, product.cardmarket_expansion_id),
+          into: MapSet.new(),
+          do: product.id
+
+    Enum.map(offers, fn offer ->
+      if offer.in_stock and
+           MapSet.member?(product_ids, offer.product_id || offer.held_product_id),
+         do: Sealed.mark_offer_preorder!(offer, return_notifications?: true) |> elem(0),
+         else: offer
+    end)
   end
 
   # Holds the automatic matches `Plausibility` finds implausibly cheap and

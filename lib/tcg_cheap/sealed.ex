@@ -254,6 +254,7 @@ defmodule TcgCheap.Sealed do
     resource TcgCheap.Sealed.Offer do
       define :match_offer, action: :match, args: [:product_id]
       define :hold_offer, action: :hold, args: [:held_product_id]
+      define :mark_offer_preorder, action: :mark_preorder
       define :assign_offer_manually, action: :assign_manually, args: [:product_id]
       define :exclude_offer_manually, action: :exclude_manually
       define :clear_manual_offer, action: :clear_manual

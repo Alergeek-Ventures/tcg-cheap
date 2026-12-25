@@ -37,7 +37,10 @@ defmodule TcgCheap.Sealed.Expansions do
     # The 2025 World Championships decks, which TCGdex does not list:
     # https://www.pokemon.com/us/pokemon-tcg/product-gallery/2025-pokemon-tcg-world-championships-decks
     # says "Launch: June 05, 2026"; read on 2026-12-13.
-    6454 => ~D[2026-06-05]
+    6454 => ~D[2026-06-05],
+    # https://www.pokemon.com/us/pokemon-tcg/mega-evolution-flowing-fists says
+    # "Release Date February 06, 2027"; read on 2026-12-25.
+    6974 => ~D[2027-02-06]
   }
 
   @doc """
