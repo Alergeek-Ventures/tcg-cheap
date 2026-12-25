@@ -572,6 +572,8 @@ defmodule TcgCheap.Sealed.Shops.Poland do
       host: "mrpuggy.pl",
       source: GoogleFeed,
       feed_path: @shoper_google,
+      # Its sold-out products, a 5 000 zł card too, are at 1 zł (2026-12-25).
+      sold_out_price: Decimal.new(1),
       max_pages: 1,
       # Product page: GLS Automat Paczkowy 9,99 zł, free from 300 zł (2026-11-25).
       shipping_from: Decimal.new("9.99"),
