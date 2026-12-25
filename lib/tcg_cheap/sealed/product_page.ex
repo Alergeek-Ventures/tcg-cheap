@@ -107,13 +107,13 @@ defmodule TcgCheap.Sealed.ProductPage do
         Map.fetch!(boosters, name).cardmarket_expansion_id
       end)
 
-    ids = if english_booster?(product), do: [product.cardmarket_expansion_id | ids], else: ids
+    ids = if set_booster?(product), do: [product.cardmarket_expansion_id | ids], else: ids
 
     Enum.reject(ids, &is_nil/1)
   end
 
   defp sets_shown?(%{product: product, odds_groups: groups}),
-    do: groups != [] or english_booster?(product)
+    do: groups != [] or set_booster?(product)
 
   defp read_page(
          %{product: product, boosters: boosters, odds_groups: groups} = plan,
@@ -309,16 +309,12 @@ defmodule TcgCheap.Sealed.ProductPage do
   end
 
   # Smaller English packs share the set's card pool, but not its standard-pack odds.
-  defp booster_set(
-         %Product{kind: :booster, edition: :en, cardmarket_expansion_id: id} = product,
-         market,
-         context
-       ) do
-    set = Cards.SetCards.read(id, market, context)
-    Map.put(set, :smaller_pack?, smaller_pack?(product, set.standard_pack_size))
+  defp booster_set(product, market, context) do
+    if set_booster?(product) do
+      set = Cards.SetCards.read(product.cardmarket_expansion_id, market, context)
+      Map.put(set, :smaller_pack?, smaller_pack?(product, set.standard_pack_size))
+    end
   end
-
-  defp booster_set(_product, _market, _context), do: nil
 
   defp smaller_pack?(product, standard) do
     size = Product.pack_size(product)
@@ -326,18 +322,36 @@ defmodule TcgCheap.Sealed.ProductPage do
   end
 
   # English odds fit English packs only.
-  defp booster_odds_groups(%Product{edition: :en, contents: %{items: items}}, boosters) do
+  defp booster_odds_groups(%Product{edition: :en, contents: %{items: items}} = product, boosters) do
+    # A booster's contents may name its own set's pack, whose cards the page
+    # already lists (`booster_set/3`).
+    own_set = if set_booster?(product), do: product.cardmarket_expansion_id
+
     items
-    |> Enum.filter(&(&1.type == :booster and Map.has_key?(boosters, &1.name)))
+    |> Enum.filter(fn item ->
+      booster = item.type == :booster && boosters[item.name]
+      booster && (is_nil(own_set) or booster.cardmarket_expansion_id != own_set)
+    end)
     |> Enum.group_by(& &1.name)
     |> Enum.sort_by(&elem(&1, 0))
   end
 
   defp booster_odds_groups(_product, _boosters), do: []
 
-  # A single booster's page shows its own set's cards.
-  defp english_booster?(%Product{kind: :booster, edition: :en}), do: true
-  defp english_booster?(_product), do: false
+  # A single booster's page shows its own set's cards and odds, unless its
+  # recorded contents name another draw, as the 30th Celebration Classic
+  # Collection booster does ("3 losowe karty z Classic Collection"). The set's
+  # pack is recorded as "losowa karta z dodatku <set>" or as that set's booster.
+  defp set_booster?(%Product{kind: :booster, edition: :en, contents: nil}), do: true
+
+  defp set_booster?(%Product{kind: :booster, edition: :en, set_name: name, contents: contents}) do
+    name != nil and
+      Enum.any?(contents.items, fn item ->
+        item.type == :booster or String.contains?(item.name || "", "z dodatku #{name}")
+      end)
+  end
+
+  defp set_booster?(_product), do: false
 
   # Each set's odds across its packs and its cards, so the box's page lists
   # them without a trip to the single booster's page.
