@@ -24,10 +24,13 @@ defmodule TcgCheapWeb.ShopsText do
   region's own (`TcgCheapWeb.RegionText`), in its grammatical form.
   """
   @spec answer(map()) :: String.t()
-  def answer(%{shops: shops, abroad: []}), do: domestic_answer(shops)
-
-  def answer(%{shops: shops, abroad: abroad}),
-    do: domestic_answer(shops) <> " " <> abroad_answer(abroad)
+  def answer(%{shops: shops, abroad: abroad}) do
+    # The page lists a shop with no known delivery apart, not as delivering.
+    case Enum.count(abroad, & &1.delivery) do
+      0 -> domestic_answer(shops)
+      count -> domestic_answer(shops) <> " " <> abroad_answer(count)
+    end
+  end
 
   defp domestic_answer([]), do: RegionText.shops_no_shops()
 
@@ -37,12 +40,14 @@ defmodule TcgCheapWeb.ShopsText do
         RegionText.shops_no_stock()
 
       count ->
-        gettext("Sealed produkty kupisz dziś w %{shops}.", shops: Format.in_shops(count))
+        gettext("%{shops} z sealed produktami na stanie: %{count}.",
+          shops: RegionText.shops_domestic_title(),
+          count: Format.number(count)
+        )
     end
   end
 
-  defp abroad_answer(abroad),
-    do: RegionText.shops_abroad_count(Format.number(length(abroad)))
+  defp abroad_answer(count), do: RegionText.shops_abroad_count(Format.number(count))
 
   @doc "How prices and stock are read, and that delivery terms are recorded by hand."
   @spec basis() :: String.t()

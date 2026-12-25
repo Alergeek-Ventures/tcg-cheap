@@ -5038,10 +5038,10 @@ msgstr "Não sabemos o preço da entrega."
 msgid "Odbiór osobisty: %{city}."
 msgstr "Levantamento em loja: %{city}."
 
-#: lib/tcg_cheap_web/shops_text.ex:40
+#: lib/tcg_cheap_web/shops_text.ex:43
 #, elixir-autogen, elixir-format
-msgid "Sealed produkty kupisz dziś w %{shops}."
-msgstr "Hoje compras produtos selados em %{shops}."
+msgid "%{shops} z sealed produktami na stanie: %{count}."
+msgstr "%{shops} com produtos selados em stock: %{count}."
 
 #: lib/tcg_cheap_web/components/site_components.ex:296
 #: lib/tcg_cheap_web/seo/shops.ex:36

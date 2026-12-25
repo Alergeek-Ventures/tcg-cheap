@@ -5039,9 +5039,9 @@ msgstr ""
 msgid "Odbiór osobisty: %{city}."
 msgstr ""
 
-#: lib/tcg_cheap_web/shops_text.ex:40
+#: lib/tcg_cheap_web/shops_text.ex:43
 #, elixir-autogen, elixir-format
-msgid "Sealed produkty kupisz dziś w %{shops}."
+msgid "%{shops} z sealed produktami na stanie: %{count}."
 msgstr ""
 
 #: lib/tcg_cheap_web/components/site_components.ex:296
