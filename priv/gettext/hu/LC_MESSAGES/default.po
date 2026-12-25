@@ -4940,7 +4940,7 @@ msgstr "Megkaptuk a bejelentést, de a fotót nem."
 #: lib/tcg_cheap_web/live/single_live.ex:158
 #, elixir-autogen, elixir-format
 msgid "Cena sklepu to cena karty bez dostawy, którą sklep podaje kupującym z tego kraju. Dostawę podajemy przy każdej ofercie, bo kupuje się zwykle wiele kart w jednej paczce. Porównujemy ją z ceną na Cardmarket bez wysyłki: dobra cena jest co najmniej 5% niższa, normalna – najwyżej 10% wyższa, wyższa – drogo."
-msgstr "A bolt ára a kártya szállítás nélküli ára, amelyet a bolt az ország vásárlóinak számít fel. A szállítást minden ajánlatnál megadjuk, mert általában sok kártyát vesznek egy csomagban. A Cardmarket szállítás nélküli árával hasonlítjuk össze: a jó ár legalább 5%-kal alacsonyabb, a normál legfeljebb 10%-kal magasabb, e fölött drága."
+msgstr "A bolt ára a kártya szállítás nélküli ára, amelyet a bolt az ország vásárlóinak számít fel. A szállítást minden ajánlatnál megadjuk, mert általában sok kártyát vesznek egy csomagban. A Cardmarket szállítás nélküli árával hasonlítjuk össze: a jó ár legalább 5%-kal alacsonyabb, az átlagos legfeljebb 10%-kal magasabb, e fölött drága."
 
 #: lib/tcg_cheap_web/components/set_components.ex:296
 #, elixir-autogen, elixir-format
@@ -5015,12 +5015,12 @@ msgstr "Ezeknek a boltoknak az összes terméke egy listán van:"
 #: lib/tcg_cheap_web/shops_text.ex:265
 #, elixir-autogen, elixir-format
 msgid "Dostawa od %{price}, darmowa od %{free}."
-msgstr "Szállítás %{price} ártól, %{free} felett ingyenes."
+msgstr "Szállítás %{price}-tól, %{free} felett ingyenes."
 
 #: lib/tcg_cheap_web/shops_text.ex:261
 #, elixir-autogen, elixir-format
 msgid "Dostawa od %{price}."
-msgstr "Szállítás %{price} ártól."
+msgstr "Szállítás %{price}-tól."
 
 #: lib/tcg_cheap_web/shops_text.ex:253
 #, elixir-autogen, elixir-format
@@ -5202,7 +5202,7 @@ msgstr "ismeretlen"
 #: lib/tcg_cheap_web/shops_text.ex:284
 #, elixir-autogen, elixir-format
 msgid "od %{price}, darmowa od %{free}"
-msgstr "%{price} ártól, %{free} felett ingyenes"
+msgstr "%{price}-tól, %{free} felett ingyenes"
 
 #: lib/tcg_cheap_web/shops_text.ex:211
 #: lib/tcg_cheap_web/shops_text.ex:220
@@ -5278,7 +5278,7 @@ msgstr "Bontatlan: raktáron %{products}."
 #: lib/tcg_cheap_web/shops_text.ex:63
 #, elixir-autogen, elixir-format
 msgid "Tabela obejmuje najnowsze sety, których booster nasze sklepy miały lub mają: na stanie, w przedsprzedaży albo w zapisanej historii cen. Set bez boostera w katalogu wypada. Cena to najtańsza oferta boostera: w kraju bez dostawy, z zagranicy z dostawą. Stan z ostatniego sprawdzenia tych sklepów, nie z całego rynku."
-msgstr "A táblázat azokat a legújabb seteket tartalmazza, amelyek boosterje a boltjainkban volt vagy van: raktáron, előrendelésben vagy a tárolt ártörténetben. A katalógusban booster nélküli set kimarad. Az ár a booster legolcsóbb ajánlata: belföldön szállítás nélkül, külföldről szállítással. A készlet e boltok legutóbbi ellenőrzéséből származik, nem az egész piacéból."
+msgstr "A táblázat azokat a legújabb szetteket tartalmazza, amelyek boostere a figyelt boltokban volt vagy van: raktáron, előrendelésben vagy a tárolt ártörténetben. A katalógusban booster nélkül szereplő szettek kimaradnak. Az ár a booster legolcsóbb ajánlata: belföldön szállítás nélkül, külföldről szállítással. A készlet e boltok legutóbbi ellenőrzéséből származik, nem az egész piacéból."
 
 #: lib/tcg_cheap_web/format.ex:381
 #, elixir-autogen, elixir-format
@@ -5524,7 +5524,7 @@ msgstr "Fóliázott doboz egy szett boostereivel. Csak a fő szettekhez jelenik 
 #: lib/tcg_cheap_web/shops_text.ex:67
 #, elixir-autogen, elixir-format
 msgid "Tabela obejmuje najnowsze sety, których booster nasze sklepy miały lub mają: na stanie, w przedsprzedaży albo w zapisanej historii cen. Set bez boostera w katalogu wypada. Cena to najtańsza oferta boostera: w kraju bez dostawy. Stan z ostatniego sprawdzenia tych sklepów, nie z całego rynku."
-msgstr "A táblázat azokat a legújabb seteket tartalmazza, amelyek boosterje a boltjainkban volt vagy van: raktáron, előrendelésben vagy a tárolt ártörténetben. A katalógusban booster nélküli set kimarad. Az ár a booster legolcsóbb ajánlata: belföldön szállítás nélkül. A készlet e boltok legutóbbi ellenőrzéséből származik, nem az egész piacéból."
+msgstr "A táblázat azokat a legújabb szetteket tartalmazza, amelyek boostere a figyelt boltokban volt vagy van: raktáron, előrendelésben vagy a tárolt ártörténetben. A katalógusban booster nélkül szereplő szettek kimaradnak. Az ár a booster legolcsóbb ajánlata: belföldön szállítás nélkül. A készlet e boltok legutóbbi ellenőrzéséből származik, nem az egész piacéból."
 
 #: lib/tcg_cheap_web/shops_text.ex:88
 #, elixir-autogen, elixir-format
@@ -5550,7 +5550,7 @@ msgstr "Az ár a Cardmarket-trend az adott ország pénznemében."
 #: lib/tcg_cheap_web/card_text.ex:36
 #, elixir-autogen, elixir-format
 msgid "Ceny z dziś podajemy dla kart od ery Sword & Shield (od listopada 2019). Przy starszych kartach trend Cardmarket miesza egzemplarze w różnym stanie i z oceną, więc nie mówi, ile kosztuje karta. Przykład z %{date}: zwykły Gengar ze Skyridge miał trend %{trend}, a najtańszy egzemplarz kosztował %{cheapest}."
-msgstr "A mai árakat a Sword & Shield korszaktól (2019 novemberétől) megjelent kártyáknál mutatjuk. A régebbi kártyáknál a Cardmarket-trend különböző állapotú és gradelt példányokat kever, így nem mutatja meg, mennyibe kerül a kártya. Példa a %{date} adatokkal: a Skyridge sima Gengarjának trendje %{trend} volt, a legolcsóbb példány pedig %{cheapest}-ba került."
+msgstr "A mai árakat a Sword & Shield korszaktól (2019 novemberétől) megjelent kártyáknál mutatjuk. A régebbi kártyáknál a Cardmarket-trend különböző állapotú és gradelt példányokat kever, így nem mutatja meg, mennyibe kerül a kártya. Példa (%{date}): a Skyridge sima Gengarjának trendje %{trend} volt, a legolcsóbb példány pedig %{cheapest}-ba került."
 
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:636
 #, elixir-autogen, elixir-format
@@ -5560,7 +5560,7 @@ msgstr "Azokban a boltokban, amelyeket figyelünk, ma ez a legdrágább raktáro
 #: lib/tcg_cheap_web/card_text.ex:24
 #, elixir-autogen, elixir-format
 msgid "Przy starszych kartach trend Cardmarket miesza egzemplarze w różnym stanie i z oceną, więc nie mówi, ile kosztuje karta. Przykład z %{date}: zwykły Gengar ze Skyridge miał trend %{trend}, a najtańszy egzemplarz kosztował %{cheapest}."
-msgstr "A régebbi kártyáknál a Cardmarket-trend különböző állapotú és gradelt példányokat kever, így nem mutatja meg, mennyibe kerül a kártya. Példa a %{date} adatokkal: a Skyridge sima Gengarjának trendje %{trend} volt, a legolcsóbb példány pedig %{cheapest}-ba került."
+msgstr "A régebbi kártyáknál a Cardmarket-trend különböző állapotú és gradelt példányokat kever, így nem mutatja meg, mennyibe kerül a kártya. Példa (%{date}): a Skyridge sima Gengarjának trendje %{trend} volt, a legolcsóbb példány pedig %{cheapest}-ba került."
 
 #: lib/tcg_cheap_web/live/single_live.ex:176
 #, elixir-autogen, elixir-format

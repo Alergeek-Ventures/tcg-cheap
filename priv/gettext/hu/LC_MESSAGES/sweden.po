@@ -154,7 +154,7 @@ msgstr "Szállítási díj nélküli árak, a „szállítással együtt” jel�
 #: lib/tcg_cheap/countries/sweden.ex:145
 #, elixir-autogen, elixir-format
 msgid "Porównujemy najtańszą ofertę z ceną na Cardmarket z wysyłką: według niej sklepy wyceniają karty. Dobra cena jest co najmniej 5% niższa od niej i od samej ceny na Cardmarket bez wysyłki, normalna – najwyżej 10% wyższa od ceny z wysyłką, wyższa – drogo. Ceny szwedzkich sklepów są bez dostawy, zagranicznych – z wysyłką do Szwecji."
-msgstr "A legolcsóbb ajánlatot a Cardmarket szállítással számolt árához mérjük: a boltok ehhez igazítják a kártyák árát. A jó ár legalább 5%-kal alacsonyabb nála és a szállítás nélküli Cardmarket-árnál is, a normál legfeljebb 10%-kal magasabb a szállítással számolt árnál, e fölött drága. A svéd boltok árai szállítási díj nélkül értendők, a külföldieké Svédországba szállítással."
+msgstr "A legolcsóbb ajánlatot a Cardmarket szállítással számolt árához mérjük: a boltok ehhez igazítják a kártyák árát. A jó ár legalább 5%-kal alacsonyabb nála és a szállítás nélküli Cardmarket-árnál is, az átlagos legfeljebb 10%-kal magasabb a szállítással számolt árnál, e fölött drága. A svéd boltok árai szállítási díj nélkül értendők, a külföldieké Svédországba szállítással."
 
 #: lib/tcg_cheap/countries/sweden.ex:274
 #, elixir-autogen, elixir-format

@@ -159,7 +159,7 @@ msgstr "Nincs a Portugáliába szállító boltokban"
 #: lib/tcg_cheap/countries/portugal.ex:139
 #, elixir-autogen, elixir-format
 msgid "Porównujemy najtańszą ofertę z ceną na Cardmarket z wysyłką: według niej sklepy wyceniają karty. Dobra cena jest co najmniej 5% niższa od niej i od samej ceny na Cardmarket bez wysyłki, normalna – najwyżej 10% wyższa od ceny z wysyłką, wyższa – drogo. Ceny portugalskich sklepów są bez dostawy, zagranicznych – z wysyłką do Portugalii."
-msgstr "A legolcsóbb ajánlatot a Cardmarket szállítással számolt árához mérjük: a boltok ehhez igazítják a kártyák árát. A jó ár legalább 5%-kal alacsonyabb nála és a szállítás nélküli Cardmarket-árnál is, a normál legfeljebb 10%-kal magasabb a szállítással számolt árnál, e fölött drága. A portugál boltok árai szállítási díj nélkül értendők, a külföldieké Portugáliába szállítással."
+msgstr "A legolcsóbb ajánlatot a Cardmarket szállítással számolt árához mérjük: a boltok ehhez igazítják a kártyák árát. A jó ár legalább 5%-kal alacsonyabb nála és a szállítás nélküli Cardmarket-árnál is, az átlagos legfeljebb 10%-kal magasabb a szállítással számolt árnál, e fölött drága. A portugál boltok árai szállítási díj nélkül értendők, a külföldieké Portugáliába szállítással."
 
 #: lib/tcg_cheap/countries/portugal.ex:266
 #, elixir-autogen, elixir-format

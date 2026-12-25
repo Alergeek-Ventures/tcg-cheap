@@ -970,7 +970,7 @@ msgstr[3] "1 na %{number} paketke"
 #: lib/tcg_cheap_web/format.ex:492
 #, elixir-autogen
 msgid "1 na %{packs} paczki"
-msgstr "1 na %{packs} paketkov"
+msgstr "1 na %{packs} paketka"
 
 #: lib/tcg_cheap_web/components/site_components.ex:368
 #, elixir-autogen, elixir-format

@@ -225,7 +225,7 @@ msgstr "Az árak a boltok nyilvános termékfeedjeiből származnak, naponta egy
 #: lib/tcg_cheap/countries/united_kingdom.ex:152
 #, elixir-autogen, elixir-format
 msgid "Porównujemy najtańszą ofertę z ceną na Cardmarket z wysyłką: według niej sklepy wyceniają karty. Do ceny na Cardmarket doliczamy tańszą z dwóch przesyłek: krajową Royal Mail albo z Niemiec. Dobra cena jest co najmniej 5% niższa od niej i od samej ceny na Cardmarket bez wysyłki, normalna – najwyżej 10% wyższa od ceny z wysyłką, wyższa – drogo. Ceny brytyjskich sklepów są bez dostawy. Cena Cardmarket jest bez brytyjskich opłat importowych."
-msgstr "A legolcsóbb ajánlatot a Cardmarket szállítással számolt árához mérjük: a boltok ehhez igazítják a kártyák árát. A Cardmarket árához a két szállítás közül az olcsóbbat adjuk hozzá: a brit Royal Mailt vagy a németországit. A jó ár legalább 5%-kal alacsonyabb nála és a szállítás nélküli Cardmarket-árnál is, a normál legfeljebb 10%-kal magasabb a szállítással számolt árnál, e fölött drága. A brit boltok árai szállítási díj nélkül értendők. A Cardmarket ára nem tartalmazza a brit behozatali terheket."
+msgstr "A legolcsóbb ajánlatot a Cardmarket szállítással számolt árához mérjük: a boltok ehhez igazítják a kártyák árát. A Cardmarket árához a két szállítás közül az olcsóbbat adjuk hozzá: a brit Royal Mailt vagy a németországit. A jó ár legalább 5%-kal alacsonyabb nála és a szállítás nélküli Cardmarket-árnál is, az átlagos legfeljebb 10%-kal magasabb a szállítással számolt árnál, e fölött drága. A brit boltok árai szállítási díj nélkül értendők. A Cardmarket ára nem tartalmazza a brit behozatali terheket."
 
 #: lib/tcg_cheap/countries/united_kingdom.ex:348
 #, elixir-autogen, elixir-format

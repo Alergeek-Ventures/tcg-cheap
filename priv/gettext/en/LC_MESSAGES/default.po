@@ -5243,7 +5243,7 @@ msgstr "Not checked yet (%{count})"
 #: lib/tcg_cheap_web/shops_text.ex:322
 #, elixir-autogen, elixir-format
 msgid "Ostatnie sprawdzenie jest stare (%{count})"
-msgstr "Last check is old (%{count})"
+msgstr "Not checked recently (%{count})"
 
 #: lib/tcg_cheap_web/shops_text.ex:314
 #, elixir-autogen, elixir-format

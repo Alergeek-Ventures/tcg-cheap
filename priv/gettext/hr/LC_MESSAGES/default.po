@@ -5248,7 +5248,7 @@ msgstr "posljednja %{date}"
 #: lib/tcg_cheap_web/shops_text.ex:92
 #, elixir-autogen, elixir-format
 msgid "Dziś nie ma go w sklepie w kraju."
-msgstr "Danas ga nema u trgovini u zemlji."
+msgstr "Danas ga nema nijedna domaća trgovina."
 
 #: lib/tcg_cheap_web/shops_text.ex:96
 #, elixir-autogen, elixir-format
@@ -5673,17 +5673,17 @@ msgstr "%{verdict} – ocjena prema Cardmarketu s dostavom: %{typical}."
 #: lib/tcg_cheap_web/components/verdict_components.ex:69
 #, elixir-autogen, elixir-format
 msgid "Cenę oceniamy, gdy produkt jest w co najmniej %{minimum} sklepach. Przy mniejszej liczbie oceniamy ją względem Cardmarket z wysyłką, ale tutaj Cardmarket nie podaje ceny, więc na razie jej nie oceniamy."
-msgstr "Cijenu ocjenjujemo kada je u najmanje %{minimum} trgovina. S manjim brojem ocjenjujemo je prema Cardmarketu s dostavom, ali ovdje Cardmarket ne navodi cijenu, pa je zasad ne ocjenjujemo."
+msgstr "Cijenu ocjenjujemo kada je u najmanje %{minimum} trgovine. S manjim brojem ocjenjujemo je prema Cardmarketu s dostavom, ali ovdje Cardmarket ne navodi cijenu, pa je zasad ne ocjenjujemo."
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:278
 #, elixir-autogen, elixir-format
 msgid "Gdy produkt jest dziś w mniej niż %{minimum} sklepach, oceniamy go względem trendu Cardmarket z wysyłką z Niemiec w euro; dobra cena musi być też o co najmniej 5% niższa od zwykłej ceny z ostatnich %{window} dni, gdy ją znamy. Gdy sama wysyłka z Cardmarket kosztuje więcej niż produkt bez niej, cena nie może być dobra."
-msgstr "Kada je proizvod danas u manje od %{minimum} trgovina, ocjenjujemo ga prema trendu Cardmarketa s dostavom iz Njemačke u eurima; dobra cijena mora biti i barem 5 % niža od uobičajene cijene iz posljednjih %{window} dana, kada je znamo. Kada sama dostava s Cardmarketa košta više od proizvoda bez nje, cijena ne može biti dobra."
+msgstr "Kada je proizvod danas u manje od %{minimum} trgovine, ocjenjujemo ga prema trendu Cardmarketa s dostavom iz Njemačke u eurima; dobra cijena mora biti i barem 5 % niža od uobičajene cijene iz posljednjih %{window} dana, kada je znamo. Kada sama dostava s Cardmarketa košta više od proizvoda bez nje, cijena ne može biti dobra."
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:283
 #, elixir-autogen, elixir-format
 msgid "Gdy produkt jest dziś w mniej niż %{minimum} sklepach, oceniamy go względem trendu Cardmarket z wysyłką z Niemiec, przeliczonego po kursie NBP; dobra cena musi być też o co najmniej 5% niższa od zwykłej ceny z ostatnich %{window} dni, gdy ją znamy. Gdy sama wysyłka z Cardmarket kosztuje więcej niż produkt bez niej, cena nie może być dobra."
-msgstr "Kada je proizvod danas u manje od %{minimum} trgovina, ocjenjujemo ga prema trendu Cardmarketa s dostavom iz Njemačke preračunatog tečajem NBP; dobra cijena mora biti i barem 5 % niža od uobičajene cijene iz posljednjih %{window} dana, kada je znamo. Kada sama dostava s Cardmarketa košta više od proizvoda bez nje, cijena ne može biti dobra."
+msgstr "Kada je proizvod danas u manje od %{minimum} trgovine, ocjenjujemo ga prema trendu Cardmarketa s dostavom iz Njemačke preračunatog tečajem NBP; dobra cijena mora biti i barem 5 % niža od uobičajene cijene iz posljednjih %{window} dana, kada je znamo. Kada sama dostava s Cardmarketa košta više od proizvoda bez nje, cijena ne može biti dobra."
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:487
 #, elixir-autogen, elixir-format

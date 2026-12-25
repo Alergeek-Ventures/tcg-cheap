@@ -32,7 +32,7 @@ msgstr "%{expansion}: porovnej ceny boosterů, ETB, boxů a kolekcí v obchodech
 #: lib/tcg_cheap/countries/united_kingdom.ex:120
 #, elixir-autogen, elixir-format
 msgid "%{name} %{number}: od %{price} w sklepach wysyłających do Wielkiej Brytanii."
-msgstr "%{name} %{number}: od %{price} v obchodech s dopravou do Spojeného království."
+msgstr "%{name} %{number}: od %{price} v obchodech, které doručují do Spojeného království."
 
 #: lib/tcg_cheap/countries/united_kingdom.ex:197
 #, elixir-autogen, elixir-format
