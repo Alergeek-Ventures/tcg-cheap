@@ -9,7 +9,7 @@ defmodule TcgCheapWeb.ListingComponents do
   import TcgCheapWeb.VerdictComponents
 
   alias TcgCheap.Cards
-  alias TcgCheap.Sealed.{Editions, Kinds, Matcher}
+  alias TcgCheap.Sealed.{Editions, Kinds}
   alias TcgCheapWeb.{Format, Paths}
 
   def card_variant_label(:normal), do: gettext("Zwykła / holo")
@@ -29,45 +29,46 @@ defmodule TcgCheapWeb.ListingComponents do
     if offer && price != Format.price(Cards.Guide.primary(page).cheapest.price),
       do:
         gettext("Taniej w innej wersji (%{print}): %{price} – %{shop}",
-          print: print_label(offer),
+          print: print_label(offer, page.card.name),
           price: price,
           shop: card_shop_name(offer)
         )
   end
 
-  @doc "An offer's print: a patterned one by its pattern, another by its variant."
-  @spec print_label(map()) :: String.t()
-  def print_label(%{variant: :special, title: title}), do: special_print_label(title)
-  def print_label(%{variant: variant}), do: card_variant_label(variant)
-
   @doc """
-  A patterned print by the pattern its offer's title names ("wzór: Poké Ball"),
-  or the general name of such prints when the title names none we know.
+  An offer's print of the named card: a patterned one by the pattern its title
+  names ("wzór: Poké Ball"), or by the general name of such prints when the
+  title names none we know; another by its variant.
   """
-  @spec special_print_label(String.t()) :: String.t()
-  def special_print_label(title) do
-    case pattern(Matcher.normalize(title)) do
+  @spec print_label(map(), String.t()) :: String.t()
+  def print_label(%{variant: :special, title: title}, card_name) do
+    case title |> Cards.Matcher.print_words(card_name) |> pattern() do
       nil -> card_variant_label(:special)
       pattern -> gettext("wzór: %{pattern}", pattern: pattern)
     end
   end
 
+  def print_label(%{variant: variant}, _card_name), do: card_variant_label(variant)
+
   defp pattern(title) do
     Enum.find_value(
       [
-        # First, for a card itself called "Quick Ball".
-        {~r/\breverse ball\b/, "Ball"},
-        {~r/\breverse energy\b/, "Energy"},
-        {~r/\bmaster\s*ball\b/, "Master Ball"},
-        {~r/\bpoke\s*ball\b/, "Poké Ball"},
-        {~r/\bquick\s*ball\b/, "Quick Ball"},
-        {~r/\bdusk\s*ball\b/, "Dusk Ball"},
+        {~r/\bmaster\s*ball/, "Master Ball"},
+        {~r/\bpoke\s*ball/, "Poké Ball"},
+        {~r/\bquick\s*ball/, "Quick Ball"},
+        {~r/\bdusk\s*ball/, "Dusk Ball"},
+        {~r/\bfriend\s*ball/, "Friend Ball"},
+        {~r/\blove\s*ball/, "Love Ball"},
         # A set can have several balls, and the title does not say which.
-        {~r/\bball pattern\b/, "Ball"},
-        {~r/\benergy (reverse|pattern|symbol)\b/, "Energy"},
+        {~r/\b(ball pattern|reverse ball)\b/, "Ball"},
+        {~r/\b(energy (reverse|pattern|symbol)|reverse energy)\b/, "Energy"},
         {~r/\b(rocket reverse|team rocket s reverse)\b/, "Team Rocket"},
         {~r/\b(galaxy|galactic)\b/, "Galaxy"},
         {~r/\b(cosmos|cosmic)\b/, "Cosmos"}
+        | for(
+            stamp <- ~w(Charizard Mewtwo Pikachu Snowflake),
+            do: {~r/\b#{stamp} stamp\b/i, "#{stamp} Stamp"}
+          )
       ],
       fn {regex, name} -> if Regex.match?(regex, title), do: name end
     )

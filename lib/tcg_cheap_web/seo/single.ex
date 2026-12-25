@@ -90,7 +90,7 @@ defmodule TcgCheapWeb.SEO.Single do
         printed =
           if answer.variant == Cards.Guide.primary(page).variant,
             do: number,
-            else: "#{number} (#{ListingComponents.print_label(answer.cheapest)})"
+            else: "#{number} (#{ListingComponents.print_label(answer.cheapest, card.name)})"
 
         SEO.fit_description([
           card_description(page, card.name, printed, answer),

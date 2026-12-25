@@ -65,7 +65,7 @@ defmodule TcgCheap.Cards.Matcher do
   defp special_regex,
     do:
       CompiledRegex.get(fn ->
-        ~r/\b((poke|master|quick|dusk)\s*ball|ball pattern|energy\s*(symbol|pattern)|stamped|stamp|cosmos|cosmic holo|galaxy holo|galactic holo|holo energy pattern|rocket reverse|prize pack|pps\s*\d+|pokemon day|snowflake|gamestop|thank you|peelable|top\s*(4|8|16|32|64|128))\b/
+        ~r/\b((poke|master|quick|dusk|friend|love)\s*ball(pattern)?|ball pattern|energy\s*(symbol|pattern)|stamped|stamp|cosmos|cosmic holo|galaxy holo|galactic holo|holo energy pattern|rocket reverse|prize pack|pps\s*\d+|pokemon day|snowflake|gamestop|thank you|peelable|top\s*(4|8|16|32|64|128))\b/
       end)
 
   # Celebrations' Classic Collection is 25 reprints of older cards, and shops
@@ -366,7 +366,7 @@ defmodule TcgCheap.Cards.Matcher do
     parsed =
       case agreed do
         [card] ->
-          residual = String.replace(parsed.normalized_title, Matcher.normalize(card.name), " ")
+          residual = print_words(parsed.title, card.name)
 
           Map.merge(parsed, %{
             not_a_card: Regex.match?(not_card_regex(), residual),
@@ -468,6 +468,19 @@ defmodule TcgCheap.Cards.Matcher do
       nil -> nil
     end
   end
+
+  @doc """
+  The words of a title that describe the print: normalized, without the card's
+  own name, so that a card called "Quick Ball" does not read as the Quick Ball
+  pattern. Only the first mention is the name: "Quick Ball (Quick Ball holo)"
+  is that card in that pattern.
+  """
+  @spec print_words(String.t(), String.t()) :: String.t()
+  def print_words(title, card_name),
+    do:
+      title
+      |> Matcher.normalize()
+      |> String.replace(Matcher.normalize(card_name), " ", global: false)
 
   @doc "Parsed offer attributes, independent of the catalogue."
   def parse(offer) do
