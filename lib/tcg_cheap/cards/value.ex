@@ -8,7 +8,9 @@ defmodule TcgCheap.Cards.Value do
 
   Every card counts once at its cheapest in-stock, ungraded offer in a shop of
   the market, at the price the market compares
-  (`TcgCheap.Cards.Guide.compared_query/2`). A market with no singles shop of
+  (`TcgCheap.Cards.Guide.compared_query/2`). Special prints (a stamp, a ball
+  pattern) do not count: their price is not the card's, and
+  `TcgCheap.Cards.Expensive` leaves them out of the dearest cards too. A market with no singles shop of
   its own has none of its own to read, so there each card counts at the item
   price of the shops abroad that sell it, as its card pages price it too. A
   market where no shop sells singles at all reads no prices: `basis` is
@@ -190,8 +192,8 @@ defmodule TcgCheap.Cards.Value do
       left_join: p in Price,
       on: p.cardmarket_id == c.cardmarket_id,
       where:
-        o.in_stock and is_nil(o.grading) and s.language == "en" and
-          not is_nil(s.cardmarket_expansion_id),
+        o.in_stock and is_nil(o.grading) and o.variant != :special and
+          s.language == "en" and not is_nil(s.cardmarket_expansion_id),
       group_by: c.tcgdex_id,
       select: {c.tcgdex_id, min(o.price), max(p.trend)}
     )
@@ -410,7 +412,10 @@ defmodule TcgCheap.Cards.Value do
       cards
       |> Enum.map(& &1.id)
       |> Guide.current_offers()
-      |> Enum.filter(&(&1.in_stock && is_nil(&1.grading) && MapSet.member?(home, &1.shop)))
+      |> Enum.filter(
+        &(&1.in_stock and is_nil(&1.grading) and &1.variant != :special and
+            MapSet.member?(home, &1.shop))
+      )
       |> Market.compared(market, Date.utc_today())
       |> Enum.group_by(& &1.card_id)
       |> Map.new(fn {id, offers} ->
