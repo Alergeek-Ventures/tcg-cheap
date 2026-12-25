@@ -35,18 +35,18 @@ defmodule TcgCheapWeb.Articles.UnitedKingdom.ExpensiveCards do
 
   @impl true
   def description(nil) do
-    "The dearest Pokémon cards in the UK by Cardmarket's trend in pounds, with the " <>
-      "cheapest in-stock shop offer where a shop has one."
+    "The dearest Pokémon cards since the Sword & Shield era (November 2019) by " <>
+      "Cardmarket's trend in pounds, with the cheapest shop offer in stock."
   end
 
   # The trend is the card's price, so the answer quotes it; the shop offer is
   # the second line and never the answer.
   def description(%{rows: %{cards: [%{price: %Decimal{} = price} = top | _]}}) do
     clip(
-      "The dearest card is #{top.name} at #{Format.price(price)}, its Cardmarket " <>
-        "trend. Each card carries that trend and, where a shop has it, its cheapest " <>
-        "offer in stock.",
-      "The dearest card is #{top.name} at #{Format.price(price)}, its Cardmarket trend."
+      "The dearest card since the Sword & Shield era (November 2019) is #{top.name} at " <>
+        "#{Format.price(price)}, its Cardmarket trend. With the cheapest shop offer, if any.",
+      "The dearest card since the Sword & Shield era (November 2019) is #{top.name} at " <>
+        "#{Format.price(price)}, its Cardmarket trend."
     )
   end
 
@@ -93,14 +93,17 @@ defmodule TcgCheapWeb.Articles.UnitedKingdom.ExpensiveCards do
   defp text do
     %{
       lead:
-        "The dearest card by Cardmarket's trend is %{name} (%{set}): %{price}. " <>
+        "The dearest card since the Sword & Shield era (November 2019) by Cardmarket's trend " <>
+          "is %{name} (%{set}): %{price}. " <>
           "Cheapest offer in stock: %{shop}.",
       lead_no_offer:
-        "The dearest card by Cardmarket's trend is %{name} (%{set}): %{price}. " <>
+        "The dearest card since the Sword & Shield era (November 2019) by Cardmarket's trend " <>
+          "is %{name} (%{set}): %{price}. " <>
           "No shop we check has it in stock today.",
       lead_empty: "No English card in our data has a Cardmarket trend today.",
       lead_cardmarket:
-        "The dearest card by Cardmarket's trend is %{name} (%{set}): %{price}. " <>
+        "The dearest card since the Sword & Shield era (November 2019) by Cardmarket's trend " <>
+          "is %{name} (%{set}): %{price}. " <>
           "No shop we check has one in stock, so the cards carry no offer.",
       market_unknown: "no Cardmarket trend",
       no_offer: "no shop offer",
@@ -135,7 +138,8 @@ defmodule TcgCheapWeb.Articles.UnitedKingdom.ExpensiveCards do
       read_link: "the guide to a card's value",
       reason_heading: "Why the list is short",
       reason_base:
-        "The ranking orders English cards by Cardmarket's trend, without delivery; " <>
+        "The ranking orders English cards since the Sword & Shield era (November 2019), only " <>
+          "the dearest print of each name, by Cardmarket's trend, without delivery; " <>
           "where a shop has the card in stock, its cheapest offer is beside it.",
       reason_one: "One UK shop has single cards in stock: %{name}.",
       reason_none:

@@ -28,9 +28,8 @@ defmodule TcgCheapWeb.Articles.Netherlands.Bulk do
 
   @impl true
   def description(%{total: total, under: under}) when total > 0 do
-    "Geen winkel die we lezen publiceert een bulk-tarief. In de twee laagste banden " <>
-      "telt de kaartenlijst #{Format.cards(total)} met een Cardmarket-trend " <>
-      under <> "."
+    "Geen winkel die we lezen publiceert een bulk-tarief. De twee laagste banden " <>
+      "tellen #{Format.cards(total)} op voorraad met een trend " <> under <> "."
   end
 
   def description(_no_prices) do
@@ -51,7 +50,6 @@ defmodule TcgCheapWeb.Articles.Netherlands.Bulk do
 
     bands =
       lowest_bands
-      |> Enum.with_index()
       |> Enum.map(&band_row(&1, region.market))
 
     ceiling = lowest_bands |> List.last() |> then(&(&1 && elem(&1, 1)))
@@ -73,7 +71,9 @@ defmodule TcgCheapWeb.Articles.Netherlands.Bulk do
     }
   end
 
-  defp band_row({{_from, _to} = band, index}, market) do
+  # The link opens the list with its in-stock filter on, so it shows the cards
+  # counted here.
+  defp band_row({_from, _to} = band, market) do
     {_cards, _more, count} =
       Guide.browse(%{query: "", stock: :in, expansion: nil, band: band}, 0, market)
 
@@ -81,7 +81,7 @@ defmodule TcgCheapWeb.Articles.Netherlands.Bulk do
       label: label(band),
       from: elem(band, 0),
       to: elem(band, 1),
-      path: Paths.cards_in_band(index),
+      path: Paths.cards(cena: Bands.value(band), dostepne: "1"),
       count: count
     }
   end
@@ -198,7 +198,7 @@ defmodule TcgCheapWeb.Articles.Netherlands.Bulk do
       "betaalt, publiceert geen winkel die we lezen. Welke kaarten er te weinig " <>
       "waard zijn om apart te verkopen, zie je op de " <>
       link_or_text("kaartenlijst", data.cards_path) <>
-      ". In de twee laagste banden staat vandaag geen kaart met een " <>
+      ". In de twee laagste banden staat vandaag geen kaart op voorraad met een " <>
       "Cardmarket-trend."
   end
 
@@ -207,7 +207,7 @@ defmodule TcgCheapWeb.Articles.Netherlands.Bulk do
       "betaalt, publiceert geen winkel die we lezen. Welke kaarten er te weinig " <>
       "waard zijn om apart te verkopen, zie je op de " <>
       link_or_text("kaartenlijst", data.cards_path) <>
-      ": de twee laagste banden tellen #{Format.cards(total)} met een " <>
+      ": de twee laagste banden tellen #{Format.cards(total)} op voorraad met een " <>
       "Cardmarket-trend " <>
       under <> "."
   end
@@ -223,7 +223,7 @@ defmodule TcgCheapWeb.Articles.Netherlands.Bulk do
         %{
           label: ArticleText.link(band.label, band.path),
           value: Format.number(band.count),
-          caption: "kaarten met een trend",
+          caption: "op voorraad, met een trend",
           detail: nil
         }
       end)

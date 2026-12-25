@@ -220,17 +220,16 @@ defmodule TcgCheapWeb.Articles.Poland.CardLanguages do
              [
                "Gdzie kupisz",
                "W polskich sklepach i w sklepach z zagranicy, które wysyłają do Polski.",
-               "Na osobnym rynku, w innych opakowaniach. Oferty pokazujemy tu tylko " <>
-                 "jako przykład."
+               "Też w części polskich sklepów, w innych opakowaniach."
              ],
              [
                "Ceny u nas",
                "We wszystkich zestawieniach, razem z ofertami sklepów.",
-               "Tylko japoński booster, w parze z angielskim wyżej. W zestawieniach go nie ma."
+               "Na liście produktów, po wybraniu wersji japońskiej."
              ],
              [
                "Język na turnieju",
-               "Dozwolony w Europie. Karty z polskich sklepów są po angielsku.",
+               "Dozwolony w Europie.",
                "Mają inny rewers, więc regulamin uznaje je za oznaczone. Nie zagrasz " <>
                  "nimi na żadnym turnieju Play! Pokémon."
              ]

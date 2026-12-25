@@ -117,7 +117,7 @@ defmodule TcgCheapWeb.Articles.Sweden.CardValue do
       dearest_max: "Dyraste",
       max_caption: "ett kort",
       over_detail: "%{cards} över %{price}",
-      count: "Kort i listan",
+      count: "Kort i lager",
       count_caption: "engelska kort i lager i dag",
       where_shops: "hos svenska butiker",
       where_abroad: "hos butiker utomlands",
@@ -143,7 +143,7 @@ defmodule TcgCheapWeb.Articles.Sweden.CardValue do
       good_price:
         "Ett bra pris är minst 5 % lägre än Cardmarket-priset; när en svensk butik också " <>
           "säljer kortet är priset med frakt, och butikens pris ska dessutom vara minst " <>
-          "5 % lägre än trenden utan frakt. Billiga kort, specialmönster, " <>
+          "5 % lägre än trenden utan frakt. Specialmönster, " <>
           "första upplagor och kort utan trend får ingen prisbedömning. Butikens pris är " <>
           "ett begärt pris, inte ett slutpris.",
       delivery_included: "med frakt till Sverige",

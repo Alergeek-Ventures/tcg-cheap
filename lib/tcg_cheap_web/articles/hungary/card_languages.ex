@@ -180,7 +180,7 @@ defmodule TcgCheapWeb.Articles.Hungary.CardLanguages do
     [
       {:h2, "Amit ne higgy el"},
       {:p,
-       "A japán felirat nem hamisítványjel: a japán kiadás hivatalos, mint az angol. " <>
+       "A japán felirat nem hamisítványjel: a japán kiadás ugyanolyan hivatalos, mint az angol. " <>
          "A hamis kártya jeleit a " <>
          link_if(fakes_path, "hamis kártyákról szóló cikkünk") <> " mutatja."}
     ]

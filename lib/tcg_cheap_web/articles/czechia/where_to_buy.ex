@@ -47,9 +47,9 @@ defmodule TcgCheapWeb.Articles.Czechia.WhereToBuy do
         rows: %{cheapest: %{product: product, price: price, shop: shop, basis: basis}}
       }) do
     clip(
-      "Nejnižší cena#{price_place(basis)}: #{product} za #{Format.price(price)} " <>
+      "Nejlevnější booster nejnovějších setů#{price_place(basis)}: #{product} za #{Format.price(price)} " <>
         "(#{Shops.name(shop)}). Kde karty koupit, doprava a kusové karty.",
-      "Nejnižší cena#{price_place(basis)}: #{product} za #{Format.price(price)}."
+      "Nejlevnější booster nejnovějších setů#{price_place(basis)}: #{product} za #{Format.price(price)}."
     )
   end
 
@@ -116,8 +116,8 @@ defmodule TcgCheapWeb.Articles.Czechia.WhereToBuy do
           "kterou obchod uvádí.",
       singles_heading: "Kusové karty",
       singles_none:
-        "Kusové karty nemá skladem žádný český obchod; u karty, kterou prodává " <>
-          "obchod v zahraničí, ukáže její stránka jeho cenu a dopravu.",
+        "V našich datech nemá kusové karty skladem žádný český obchod; u karty, kterou " <>
+          "prodává obchod v zahraničí, ukáže její stránka jeho cenu a dopravu.",
       singles_one:
         "Kusové karty má skladem jediný český obchod, %{name}; cenu a hodnocení " <>
           "vidíš na stránce karty.",
@@ -153,13 +153,15 @@ defmodule TcgCheapWeb.Articles.Czechia.WhereToBuy do
   # the sentence names that comparison; an offer abroad is the lowest with
   # delivery to Czechia.
   defp offer_sentence(%{basis: :abroad}),
-    do: "nejnižší cena s dopravou do Česka: %{product} za %{price} (%{basis})."
+    do:
+      "nejlevnější booster nejnovějších setů s dopravou do Česka: %{product} za %{price} (%{basis})."
 
   defp offer_sentence(_domestic),
-    do: "nejnižší cena v českých obchodech: %{product} za %{price} (%{basis})."
+    do:
+      "nejlevnější booster nejnovějších setů v českých obchodech: %{product} za %{price} (%{basis})."
 
-  defp cheapest_label(%{basis: :abroad}), do: "Nejnižší cena s dopravou do Česka"
-  defp cheapest_label(_offer), do: "Nejnižší cena v českých obchodech"
+  defp cheapest_label(%{basis: :abroad}), do: "Nejnižší cena za nejnovější sety s dopravou"
+  defp cheapest_label(_offer), do: "Nejnižší cena za nejnovější sety"
 
   defp abroad_shops(1), do: "zahraniční obchod"
   defp abroad_shops(count) when count in 2..4, do: "zahraniční obchody"
@@ -215,7 +217,7 @@ defmodule TcgCheapWeb.Articles.Czechia.WhereToBuy do
          ) <>
          " pozná z obalu a QR kódu: originální booster je naplněný až po okraj, " <>
          "falešný je volný, a po rozbalení má originál nahoře QR kód pro Pokémon " <>
-         "TCG Online."},
+         "TCG Live, u starších boosterů pro Pokémon TCG Online."},
       {:note, "Ověřeno " <> Format.date(data.facts_checked_on) <> "."}
     ]
   end

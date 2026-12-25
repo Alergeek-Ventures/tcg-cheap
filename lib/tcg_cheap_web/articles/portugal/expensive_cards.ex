@@ -26,8 +26,8 @@ defmodule TcgCheapWeb.Articles.Portugal.ExpensiveCards do
   # The rule every description must keep.
   @description_limit 160
 
-  @description "As cartas Pokémon mais caras pela tendência do Cardmarket, com a " <>
-                 "oferta mais barata em stock, quando existe."
+  @description "As cartas Pokémon mais caras desde a era Sword & Shield (novembro de " <>
+                 "2019) pela tendência do Cardmarket, com a oferta mais barata em stock."
 
   @impl true
   def topic, do: :expensive_cards
@@ -45,9 +45,10 @@ defmodule TcgCheapWeb.Articles.Portugal.ExpensiveCards do
   # its figure: a shop offer stays the line under it.
   def description(%{rows: %{basis: :shops, cards: [%{price: %Decimal{} = price} = first | _]}}) do
     clip(
-      "A carta mais cara pela tendência do Cardmarket é #{first.name}, por " <>
-        "#{Format.price(price)}, com a oferta da loja, quando existe.",
-      "A carta mais cara pela tendência do Cardmarket custa hoje #{Format.price(price)}."
+      "A carta mais cara desde a era Sword & Shield (novembro de 2019), pela tendência do " <>
+        "Cardmarket, é #{first.name}, por #{Format.price(price)}.",
+      "A carta mais cara desde a era Sword & Shield (novembro de 2019), pela tendência do " <>
+        "Cardmarket, custa hoje #{Format.price(price)}."
     )
   end
 
@@ -83,15 +84,15 @@ defmodule TcgCheapWeb.Articles.Portugal.ExpensiveCards do
   defp text do
     %{
       lead:
-        "A carta mais cara pela tendência do Cardmarket é %{name}, da expansão " <>
-          "%{set}: %{price}. A oferta mais barata em stock: %{shop}.",
+        "A carta mais cara desde a era Sword & Shield (novembro de 2019), pela tendência do " <>
+          "Cardmarket, é %{name}, da expansão %{set}: %{price}. A oferta mais barata em stock: %{shop}.",
       lead_no_offer:
-        "A carta mais cara pela tendência do Cardmarket é %{name}, da expansão " <>
-          "%{set}: %{price}. Hoje nenhuma loja a tem em stock.",
+        "A carta mais cara desde a era Sword & Shield (novembro de 2019), pela tendência do " <>
+          "Cardmarket, é %{name}, da expansão %{set}: %{price}. Hoje nenhuma loja a tem em stock.",
       lead_empty: "Hoje nenhuma carta em inglês tem tendência do Cardmarket nos nossos dados.",
       lead_cardmarket:
-        "A carta mais cara pela tendência do Cardmarket é %{name}, da expansão " <>
-          "%{set}: %{price}. Nenhuma loja que acompanhamos a tem hoje em stock, por isso " <>
+        "A carta mais cara desde a era Sword & Shield (novembro de 2019), pela tendência do " <>
+          "Cardmarket, é %{name}, da expansão %{set}: %{price}. Nenhuma loja que acompanhamos a tem hoje em stock, por isso " <>
           "as cartas ficam sem oferta ao lado.",
       market_unknown: "sem tendência do Cardmarket",
       no_offer: "sem oferta de loja",
@@ -127,7 +128,8 @@ defmodule TcgCheapWeb.Articles.Portugal.ExpensiveCards do
       read_link: "Como saber quanto vale a tua carta Pokémon",
       reason_heading: "Porque é que a lista é curta",
       reason_base:
-        "A lista ordena as cartas em inglês pela tendência do Cardmarket, sem portes; " <>
+        "A lista ordena as cartas em inglês desde a era Sword & Shield (novembro de 2019), " <>
+          "de cada nome só a mais cara, pela tendência do Cardmarket, sem portes; " <>
           "numa carta que uma loja tem em stock mostra também a oferta mais barata.",
       reason_one:
         "Das lojas portuguesas que seguimos, só uma tem cartas individuais em " <>

@@ -77,7 +77,7 @@ defmodule TcgCheapWeb.Articles.Croatia.CardValue do
       dearest_max: "Najskuplja",
       max_caption: "jedna karta",
       over_detail: "%{cards} iznad %{price}",
-      count: "Karata u podacima",
+      count: "Karata na stanju",
       count_caption: "engleskih karata",
       where_shops: "u hrvatskim trgovinama",
       where_abroad: "u trgovinama iz inozemstva",
@@ -128,13 +128,13 @@ defmodule TcgCheapWeb.Articles.Croatia.CardValue do
   # with delivery beside the offer.
   defp good_price(:shops) do
     "Dobra cijena je najmanje 5 % niža od trenda Cardmarketa bez dostave, i kad " <>
-      "stranica karte uz ponudu pokazuje cijenu s dostavom. Jeftine karte, posebni " <>
+      "stranica karte uz ponudu pokazuje cijenu s dostavom. Posebni " <>
       "uzorci, prva izdanja i karte bez trenda ne dobivaju ocjenu cijene."
   end
 
   defp good_price(_abroad) do
     "Dobra cijena je najmanje 5 % niža od trenda Cardmarketa, koji je bez dostave, " <>
-      "kao i cijena ponude. Jeftine karte, posebni uzorci, prva izdanja i karte bez " <>
+      "kao i cijena ponude. Posebni uzorci, prva izdanja i karte bez " <>
       "trenda ne dobivaju ocjenu cijene."
   end
 

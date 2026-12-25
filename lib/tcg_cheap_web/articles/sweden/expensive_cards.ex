@@ -31,8 +31,8 @@ defmodule TcgCheapWeb.Articles.Sweden.ExpensiveCards do
 
   @impl true
   def description(_data) do
-    "De dyraste ograderade Pokémonkorten enligt Cardmarkets trend i kronor; under " <>
-      "kortet står butikens billigaste erbjudande när butiken har det."
+    "De dyraste ograderade Pokémonkorten sedan Sword & Shield-eran (november 2019) " <>
+      "enligt Cardmarkets trend, med butikens billigaste erbjudande när det finns."
   end
 
   @impl true
@@ -56,11 +56,11 @@ defmodule TcgCheapWeb.Articles.Sweden.ExpensiveCards do
   defp text do
     %{
       lead:
-        "Det dyraste ograderade engelska kortet enligt Cardmarkets trend är %{name} från " <>
-          "%{set}: %{price}. Billigaste erbjudandet i lager: %{shop}.",
+        "Det dyraste ograderade engelska kortet sedan Sword & Shield-eran (november 2019) är " <>
+          "enligt Cardmarkets trend %{name} från %{set}: %{price}. Billigaste erbjudandet i lager: %{shop}.",
       lead_no_offer:
-        "Det dyraste ograderade engelska kortet enligt Cardmarkets trend är %{name} från " <>
-          "%{set}: %{price}. I dag har ingen av butikerna vi följer det i lager.",
+        "Det dyraste ograderade engelska kortet sedan Sword & Shield-eran (november 2019) är " <>
+          "enligt Cardmarkets trend %{name} från %{set}: %{price}. I dag har ingen av butikerna vi följer det i lager.",
       lead_empty: "I dag finns inga kortpriser att visa.",
       lead_cardmarket:
         "Ingen av butikerna vi följer har något ograderat Pokémonkort i lager, så listan " <>
@@ -99,7 +99,8 @@ defmodule TcgCheapWeb.Articles.Sweden.ExpensiveCards do
       read_link: "Vad är ditt Pokémonkort värt?",
       reason_heading: "Varför listan är kort",
       reason_base:
-        "Listan rangordnar engelska ograderade kort efter Cardmarkets trend utan frakt; " <>
+        "Listan rangordnar engelska ograderade kort sedan Sword & Shield-eran (november " <>
+          "2019), av varje namn bara det dyraste, efter Cardmarkets trend utan frakt; " <>
           "har en butik kortet i lager står dess billigaste erbjudande under trenden.",
       reason_one: "Bara en av de svenska butikerna vi följer har löskort i lager: %{name}.",
       reason_none:

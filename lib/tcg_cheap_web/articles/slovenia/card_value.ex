@@ -76,7 +76,7 @@ defmodule TcgCheapWeb.Articles.Slovenia.CardValue do
       dearest_max: "Najdražja",
       max_caption: "ena karta",
       over_detail: "%{cards} nad %{price}",
-      count: "Karet v podatkih",
+      count: "Kart na zalogi",
       count_caption: "angleških kart",
       where_shops: "v slovenskih trgovinah",
       where_abroad: "v ponudbi trgovin v tujini",
@@ -115,13 +115,13 @@ defmodule TcgCheapWeb.Articles.Slovenia.CardValue do
   defp good_price(:shops) do
     "Dobra cena je vsaj 5 % nižja od cene na Cardmarketu; kadar karto prodaja tudi " <>
       "slovenska trgovina, tudi vsaj 5 % nižja od cene na Cardmarketu brez dostave. Pri " <>
-      "poceni kartah, posebnih vzorcih, prvih izdajah in kartah brez cene na Cardmarketu " <>
+      "posebnih vzorcih, prvih izdajah in kartah brez cene na Cardmarketu " <>
       "se cena ne oceni."
   end
 
   defp good_price(_abroad) do
     "Dobra cena je vsaj 5 % nižja od cene na Cardmarketu, ki je brez dostave, " <>
-      "enako kot cena ponudbe. Pri poceni kartah, posebnih vzorcih, prvih izdajah in " <>
+      "enako kot cena ponudbe. Pri posebnih vzorcih, prvih izdajah in " <>
       "kartah brez cene na Cardmarketu se cena ne oceni."
   end
 end

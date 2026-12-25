@@ -40,18 +40,18 @@ defmodule TcgCheapWeb.Articles.Portugal.BoosterPrices do
 
   def description(%{rows: %{cheapest: %{basis: :domestic, set: set, price: price}}}) do
     clip(
-      "O booster mais barato numa loja portuguesa é hoje o de #{set}: " <>
+      "O booster mais barato das expansões recentes numa loja portuguesa é hoje o de #{set}: " <>
         "#{Format.price(price)} sem portes. Preços por expansão e por formato.",
-      "O booster mais barato numa loja portuguesa é hoje o de #{set}: " <>
+      "O booster mais barato das expansões recentes numa loja portuguesa é hoje o de #{set}: " <>
         "#{Format.price(price)} sem portes."
     )
   end
 
   def description(%{rows: %{cheapest: %{set: set, price: price}}}) do
     clip(
-      "O booster mais barato para Portugal é hoje o de #{set}: " <>
+      "O booster mais barato das expansões recentes para Portugal é hoje o de #{set}: " <>
         "#{Format.price(price)} com o envio. Preços por expansão e por formato.",
-      "O booster mais barato para Portugal é hoje o de #{set}: " <>
+      "O booster mais barato das expansões recentes para Portugal é hoje o de #{set}: " <>
         "#{Format.price(price)} com o envio."
     )
   end
@@ -120,7 +120,7 @@ defmodule TcgCheapWeb.Articles.Portugal.BoosterPrices do
           "para Portugal incluído. Uma pré-venda não conta como stock.",
       sets_abroad: "Só do estrangeiro, com envio para Portugal",
       kinds_heading: "O que vem na caixa",
-      kind_booster: "Um pacote com cartas de um set.",
+      kind_booster: "Uma saqueta com cartas de uma expansão.",
       kind_bundle: "Boosters numa caixa de cartão, sem extras.",
       kind_etb: "Boosters e acessórios de jogo; o que exatamente, diz a página do produto.",
       basis_domestic: "sem portes",

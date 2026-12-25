@@ -54,7 +54,7 @@ defmodule TcgCheapWeb.Articles.Poland.Bulk do
     "Card Gallery płaci " <>
       Format.price(@bulk_rate) <>
       " za kartę w bulku. Dwa najniższe przedziały cenowe, z trendem Cardmarket " <>
-      under <> ", liczą dziś " <> Format.cards_held(total) <> "."
+      under <> ", liczą dziś " <> Format.cards_held(total) <> " na stanie."
   end
 
   def description(_no_prices) do
@@ -71,7 +71,6 @@ defmodule TcgCheapWeb.Articles.Poland.Bulk do
       region.market
       |> Bands.all()
       |> Enum.take(2)
-      |> Enum.with_index()
       |> Enum.map(&band_read(&1, region.market))
       |> Enum.unzip()
 
@@ -98,8 +97,9 @@ defmodule TcgCheapWeb.Articles.Poland.Bulk do
 
   # One browse per band, for both its count and its cards: the tiles and the
   # opening mosaic never show different cards from the number sentence, and
-  # the band is not read twice.
-  defp band_read({{_from, _to} = band, index}, market) do
+  # the band is not read twice. The link opens the list with its in-stock
+  # filter on, so it shows the cards counted here.
+  defp band_read({_from, _to} = band, market) do
     {cards, _more, count} =
       Guide.browse(%{query: "", stock: :in, expansion: nil, band: band}, 0, market)
 
@@ -107,7 +107,7 @@ defmodule TcgCheapWeb.Articles.Poland.Bulk do
        label: label(band),
        from: elem(band, 0),
        to: elem(band, 1),
-       path: Paths.cards_in_band(index),
+       path: Paths.cards(cena: Bands.value(band), dostepne: "1"),
        count: count
      }, bulk_cards(cards)}
   end
@@ -211,7 +211,7 @@ defmodule TcgCheapWeb.Articles.Poland.Bulk do
     "Skup Card Gallery płaci za bulk " <>
       Format.price(@bulk_rate) <>
       " od karty. Dwa najniższe przedziały cenowe, z trendem Cardmarket " <>
-      under <> ", liczą dziś " <> Format.cards_held(total) <> "."
+      under <> ", liczą dziś " <> Format.cards_held(total) <> " na stanie."
   end
 
   # The opening figure: the band's cards themselves, drawn from the

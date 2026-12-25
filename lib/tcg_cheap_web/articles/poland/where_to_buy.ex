@@ -135,7 +135,8 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
   end
 
   defp lead(_rows) do
-    "Boostery i boxy kupisz w sklepach, pojedyncze karty na Allegro i Cardmarkecie. " <>
+    "Boostery i boxy kupisz w sklepach, pojedyncze karty w części sklepów, na Allegro i " <>
+      "Cardmarkecie. " <>
       "Zanim zapłacisz, sprawdź sprzedawcę, cenę z dostawą i termin wysyłki."
   end
 
@@ -183,11 +184,11 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
   # the booster box, with their own packaging photos and today's prices. The
   # draft drew the same table on the site; the page shows the products
   # themselves instead of a screenshot of another page.
-  defp opening(%{tiles: []}) do
+  defp opening(%{products: []}) do
     [{:p, "Dziś nie mamy cen produktów z najnowszego zestawu."}]
   end
 
-  defp opening(%{tiles: tiles, newest: newest}) do
+  defp opening(%{products: tiles, newest: newest}) do
     [
       {:products, Enum.map(tiles, &product_tile/1)},
       {:caption,
@@ -226,7 +227,7 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
         icon: :shop,
         name: "Sklep internetowy",
         key: "**Boostery, boxy i ETB na stanie, z wysyłką po Polsce**",
-        line: "Pojedynczych kart jest tu mało: sklepy sprzedają głównie boostery i boxy.",
+        line: "Część sklepów sprzedaje też pojedyncze karty.",
         fact: shops_fact(rows, paths)
       },
       %{
@@ -609,7 +610,7 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
   # The price per booster of every kind whose contents the catalogue knows, as
   # one sentence under the chase comparison: a section of its own drew bars for
   # numbers the catalogue does not have yet, so the sentence carries them.
-  defp booster_sentence(%{tiles: tiles}, paths) do
+  defp booster_sentence(%{products: tiles}, paths) do
     priced = Enum.filter(tiles, &(&1.boosters && &1.boosters > 0))
 
     case per_booster_text(priced) do

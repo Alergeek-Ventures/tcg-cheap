@@ -79,8 +79,9 @@ defmodule TcgCheapWeb.Articles.Portugal.WhereToBuy do
       lead:
         "Hoje há produtos em stock em %{stocked} de %{domestic} " <>
           domestic_shops(rows.domestic) <>
-          "; a oferta mais barata #{price_place(rows.cheapest && rows.cheapest.basis)} " <>
-          "é %{product}, por %{price} (%{basis}).",
+          "; o booster mais barato das expansões recentes " <>
+          price_place(rows.cheapest && rows.cheapest.basis) <>
+          " é %{product}, por %{price} (%{basis}).",
       lead_none: lead_none(rows.domestic),
       stocked: "Lojas com stock",
       stocked_value: "%{stocked} de %{domestic}",
@@ -100,8 +101,8 @@ defmodule TcgCheapWeb.Articles.Portugal.WhereToBuy do
           "a loja indica.",
       singles_heading: "Cartas individuais",
       singles_none:
-        "Nenhuma loja portuguesa tem cartas individuais em stock; numa carta que uma " <>
-          "loja estrangeira venda, a página da carta mostra o preço dessa loja e o envio.",
+        "Nos nossos dados, nenhuma loja portuguesa tem cartas individuais em stock; numa " <>
+          "carta que uma loja estrangeira venda, a página da carta mostra o preço dessa loja e o envio.",
       singles_one:
         "As cartas individuais estão em stock numa só loja portuguesa, %{name}; " <>
           "o preço vê-se na página da carta.",
@@ -128,8 +129,10 @@ defmodule TcgCheapWeb.Articles.Portugal.WhereToBuy do
   defp price_place(:abroad), do: "com envio para Portugal"
   defp price_place(_domestic), do: "nas lojas portuguesas"
 
-  defp cheapest_label(%{basis: :abroad}), do: "Booster mais barato com envio"
-  defp cheapest_label(_offer), do: "Booster mais barato nas lojas portuguesas"
+  defp cheapest_label(%{basis: :abroad}),
+    do: "Booster mais barato das expansões recentes, com envio"
+
+  defp cheapest_label(_offer), do: "Booster mais barato das expansões recentes"
 
   # A counted noun takes the form its number governs: one shop is a singular,
   # two or more the plural, and the verb and the possessive follow the count.

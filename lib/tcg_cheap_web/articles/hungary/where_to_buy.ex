@@ -58,8 +58,8 @@ defmodule TcgCheapWeb.Articles.Hungary.WhereToBuy do
 
   # The page prints the lowest Hungarian offer whenever a Hungarian shop has
   # one; an offer abroad is the lowest with delivery to Hungary.
-  defp price_lead(:abroad), do: "A legolcsóbb ajánlat külföldről"
-  defp price_lead(_domestic), do: "A legolcsóbb magyar ajánlat"
+  defp price_lead(:abroad), do: "A legolcsóbb booster a legújabb szettekben külföldről"
+  defp price_lead(_domestic), do: "A legolcsóbb booster a legújabb szettekben magyar boltban"
 
   @impl true
   def updated_on(%{today: today}), do: today
@@ -104,7 +104,7 @@ defmodule TcgCheapWeb.Articles.Hungary.WhereToBuy do
           "szállítási díja.",
       singles_heading: "Single kártyák",
       singles_none:
-        "Single kártyát egyik magyar bolt sem tart raktáron; ha külföldi bolt " <>
+        "Az adatainkban egyik magyar boltnál sincs raktáron single kártya; ha külföldi bolt " <>
           "árulja a kártyát, az oldalán az ára és a szállítási díja szerepel.",
       singles_one:
         "Single kártyát egyetlen magyar bolt tart raktáron, %{name}; az árat a " <>
@@ -150,13 +150,17 @@ defmodule TcgCheapWeb.Articles.Hungary.WhereToBuy do
         " A %{domestic} figyelt magyar bolt közül %{stocked} boltban van raktáron Pokémon termék."
 
   defp offer_sentence(%{basis: :abroad}),
-    do: "A legolcsóbb ajánlat külföldről ma: %{product} (angol kiadás), %{price} (%{basis})."
+    do:
+      "A legolcsóbb booster a legújabb szettekben külföldről ma: %{product} (angol kiadás), " <>
+        "%{price} (%{basis})."
 
   defp offer_sentence(_domestic),
-    do: "A legolcsóbb magyar ajánlat ma: %{product} (angol kiadás), %{price} (%{basis})."
+    do:
+      "A legolcsóbb booster a legújabb szettekben magyar boltban ma: %{product} (angol " <>
+        "kiadás), %{price} (%{basis})."
 
-  defp cheapest_label(%{basis: :abroad}), do: "Legolcsóbb ajánlat külföldről"
-  defp cheapest_label(_offer), do: "Legolcsóbb magyar ajánlat"
+  defp cheapest_label(%{basis: :abroad}), do: "Legolcsóbb külföldről a legújabb szettekben"
+  defp cheapest_label(_offer), do: "Legolcsóbb a legújabb szettekben"
 
   defp lead_none(0),
     do: "Ma még egyetlen figyelt magyar boltban sincs raktáron angol booster."

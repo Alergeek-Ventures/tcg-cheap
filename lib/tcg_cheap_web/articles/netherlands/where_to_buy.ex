@@ -40,10 +40,9 @@ defmodule TcgCheapWeb.Articles.Netherlands.WhereToBuy do
       })
       when is_binary(shop) do
     clip(
-      "De laagste prijs #{price_place(basis)} is vandaag #{product}: " <>
-        "#{Format.price(price)} #{basis(basis)} bij #{Shops.name(shop)}. " <>
-        "Nederlandse winkels, hun verzendkosten en voorraad.",
-      "De laagste prijs #{price_place(basis)} is vandaag #{product}: " <>
+      "De goedkoopste booster van de nieuwste sets #{price_place(basis)} is vandaag #{product}: " <>
+        "#{Format.price(price)} #{basis(basis)} bij #{Shops.name(shop)}.",
+      "De goedkoopste booster van de nieuwste sets #{price_place(basis)} is vandaag #{product}: " <>
         "#{Format.price(price)}."
     )
   end
@@ -101,8 +100,9 @@ defmodule TcgCheapWeb.Articles.Netherlands.WhereToBuy do
   defp text(rows) do
     %{
       lead:
-        "De laagste prijs #{price_place(rows.cheapest && rows.cheapest.basis)} is " <>
-          "vandaag %{product}: %{price} (%{basis}). Hieronder de Nederlandse winkels " <>
+        "De goedkoopste booster van de nieuwste sets " <>
+          price_place(rows.cheapest && rows.cheapest.basis) <>
+          " is vandaag %{product}: %{price} (%{basis}). Hieronder de Nederlandse winkels " <>
           "met sealed producten of losse kaarten en hun verzendkosten.",
       lead_none:
         "Vandaag heeft geen Nederlandse winkel in onze lijst een Engelse booster op voorraad.",
@@ -124,7 +124,7 @@ defmodule TcgCheapWeb.Articles.Netherlands.WhereToBuy do
         "%{shops}, gesorteerd op aantal producten op voorraad; het bedrag is de " <>
           "laagste verzendkosten die de winkel noemt.",
       singles_heading: "Losse kaarten",
-      singles_none: "Losse kaarten verkoopt geen Nederlandse winkel in onze lijst op voorraad.",
+      singles_none: "In onze gegevens heeft geen Nederlandse winkel losse kaarten op voorraad.",
       singles_one:
         "Losse kaarten heeft één Nederlandse winkel op voorraad, %{name}; prijs " <>
           "en oordeel staan op de kaartpagina.",
@@ -195,8 +195,8 @@ defmodule TcgCheapWeb.Articles.Netherlands.WhereToBuy do
   defp price_place(:abroad), do: "met verzending naar Nederland"
   defp price_place(_domestic), do: "in Nederlandse winkels"
 
-  defp cheapest_label(%{basis: :abroad}), do: "Laagste prijs met verzending"
-  defp cheapest_label(_offer), do: "Laagste prijs in Nederlandse winkels"
+  defp cheapest_label(%{basis: :abroad}), do: "Laagste prijs van de nieuwste sets, met verzending"
+  defp cheapest_label(_offer), do: "Laagste prijs van de nieuwste sets"
 
   # The shop is a detail: the answer keeps the product and its price.
   defp clip(full, shorter) do

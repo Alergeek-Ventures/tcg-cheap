@@ -33,8 +33,8 @@ defmodule TcgCheapWeb.Articles.Czechia.ExpensiveCards do
   # The rule every description must keep.
   @description_limit 160
 
-  @description "Nejdražší Pokémon karty podle trendu Cardmarketu: ceny, edice a " <>
-                 "obchody, které je mají skladem."
+  @description "Nejdražší Pokémon karty od éry Sword & Shield (listopad 2019) podle " <>
+                 "trendu Cardmarketu: ceny, edice a obchody, které je mají skladem."
 
   @impl true
   def description(nil), do: @description
@@ -43,8 +43,8 @@ defmodule TcgCheapWeb.Articles.Czechia.ExpensiveCards do
   # basis: a shop offer sits beside it and is no part of it.
   def description(%{rows: %{cards: [%{price: %Decimal{} = price} = first | _]}}) do
     full =
-      "Nejdražší karta podle trendu Cardmarketu je #{first.name} za " <>
-        "#{Format.price(price)}. Žebříček karet s cenami a edicemi."
+      "Nejdražší karta od éry Sword & Shield (listopad 2019) je podle trendu Cardmarketu " <>
+        "#{first.name} za #{Format.price(price)}. Žebříček karet s cenami a edicemi."
 
     if String.length(full) <= @description_limit, do: full, else: @description
   end
@@ -70,14 +70,17 @@ defmodule TcgCheapWeb.Articles.Czechia.ExpensiveCards do
   defp text do
     %{
       lead:
-        "Nejdražší karta podle trendu Cardmarket je %{name} z edice %{set}: %{price}. " <>
+        "Nejdražší karta od éry Sword & Shield (listopad 2019) je podle trendu Cardmarket " <>
+          "%{name} z edice %{set}: %{price}. " <>
           "Nejlevnější nabídka skladem: %{shop}.",
       lead_no_offer:
-        "Nejdražší karta podle trendu Cardmarket je %{name} z edice %{set}: %{price}. " <>
+        "Nejdražší karta od éry Sword & Shield (listopad 2019) je podle trendu Cardmarket " <>
+          "%{name} z edice %{set}: %{price}. " <>
           "Dnes ji nemá skladem žádný sledovaný obchod.",
       lead_empty: "Dnes nemá v našich datech trend žádná anglická karta.",
       lead_cardmarket:
-        "Nejdražší karta podle trendu Cardmarket je %{name} z edice %{set}: %{price}. " <>
+        "Nejdražší karta od éry Sword & Shield (listopad 2019) je podle trendu Cardmarket " <>
+          "%{name} z edice %{set}: %{price}. " <>
           "Žádný sledovaný obchod ji dnes nemá skladem, proto u karet není nabídka.",
       market_unknown: "bez trendu Cardmarket",
       no_offer: "žádná nabídka obchodu",
@@ -110,11 +113,12 @@ defmodule TcgCheapWeb.Articles.Czechia.ExpensiveCards do
       read_link: "článek o zjištění ceny",
       reason_heading: "Proč je žebříček krátký",
       reason_base:
-        "Žebříček řadí anglické karty podle trendu Cardmarket bez dopravy; " <>
+        "Žebříček řadí anglické karty od éry Sword & Shield (listopad 2019), od každého " <>
+          "jména jen nejdražší, podle trendu Cardmarket bez dopravy; " <>
           "u karty, kterou obchod má skladem, uvádí i jeho nejlevnější nabídku.",
       reason_one: "Kusové karty z českých obchodů má skladem jediný obchod, %{name}.",
       reason_none:
-        "Kusové karty z českých obchodů nemá skladem žádný; u karet je proto jen " <>
+        "V našich datech nemá kusové karty skladem žádný český obchod; u karet je proto jen " <>
           "trend Cardmarketu.",
       reason_many: "Z českých obchodů %{verb} kusové karty skladem %{shops} (%{names}).",
       reason_verbs: ["má", "mají", "má"]

@@ -73,7 +73,7 @@ defmodule TcgCheapWeb.Articles.Portugal.CardValue do
       dearest_max: "A mais cara",
       max_caption: "entre as cartas em stock",
       over_detail: "%{cards} acima de %{price}",
-      count: "Cartas nos dados",
+      count: "Cartas em stock",
       count_caption: "cartas em inglês",
       where_shops: "à venda em lojas portuguesas",
       where_abroad: "à venda em lojas estrangeiras",
@@ -122,13 +122,13 @@ defmodule TcgCheapWeb.Articles.Portugal.CardValue do
   defp good_price(:shops) do
     "Um bom preço é pelo menos 5 % abaixo da referência do Cardmarket; quando a " <>
       "carta também é vendida por uma loja portuguesa, é ainda pelo menos 5 % abaixo " <>
-      "do preço da carta sem envio. Cartas baratas, padrões especiais, primeiras " <>
+      "do preço da carta sem envio. Padrões especiais, primeiras " <>
       "edições e cartas sem preço do Cardmarket não têm avaliação de preço."
   end
 
   defp good_price(_abroad) do
     "Um bom preço é pelo menos 5 % abaixo do preço do Cardmarket, que é sem " <>
-      "envio, tal como o preço da oferta. Cartas baratas, padrões especiais, " <>
+      "envio, tal como o preço da oferta. Padrões especiais, " <>
       "primeiras edições e cartas sem preço do Cardmarket não têm avaliação de preço."
   end
 end

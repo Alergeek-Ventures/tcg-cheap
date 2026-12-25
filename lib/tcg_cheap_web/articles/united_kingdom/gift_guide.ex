@@ -129,13 +129,24 @@ defmodule TcgCheapWeb.Articles.UnitedKingdom.GiftGuide do
   defp featured_pick(picks, shown) do
     # A tile is a picture first: a pick whose photo the catalogue stores beats
     # a cheaper one the shop never photographed. A pick another product of the
-    # same budget beats on both boosters and price is never recommended.
-    pool = reject_dominated(picks)
-    with_photo = Enum.filter(pool, & &1.image)
-    pool = if with_photo == [], do: pool, else: with_photo
+    # same budget beats on both boosters and price is never recommended, and one
+    # whose contents nobody recorded only when the budget holds nothing else.
+    pool =
+      picks
+      |> reject_dominated()
+      |> prefer(& &1.contents?)
+      |> prefer(& &1.image)
+
     sorted = Enum.sort_by(pool, & &1.price, {:desc, Decimal})
 
     Enum.find(sorted, &(not MapSet.member?(shown, &1.id))) || List.first(sorted)
+  end
+
+  defp prefer(picks, fun) do
+    case Enum.filter(picks, fun) do
+      [] -> picks
+      preferred -> preferred
+    end
   end
 
   # At least as many boosters for at most the same money: recommending the
@@ -161,6 +172,7 @@ defmodule TcgCheapWeb.Articles.UnitedKingdom.GiftGuide do
       path: Paths.page_path(region, {:product, pick.product.slug}),
       type: pick.type,
       packs: pick.packs,
+      contents?: match?(%{items: [_ | _]}, pick.product.contents),
       price: pick.delivered,
       item_price: pick.price,
       shop: pick.shop_name,

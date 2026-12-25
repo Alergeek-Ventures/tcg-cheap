@@ -36,16 +36,16 @@ defmodule TcgCheapWeb.Articles.Slovenia.ExpensiveCards do
 
   @impl true
   def description(nil) do
-    "Najdražje Pokémon karte po trendu Cardmarket v naših podatkih: cena vsake " <>
-      "karte in najcenejša ponudba trgovine, kadar jo ima."
+    "Najdražje Pokémon karte od ere Sword & Shield (november 2019) po trendu " <>
+      "Cardmarket: cena vsake karte in najcenejša ponudba trgovine, kadar jo ima."
   end
 
   # The first card's price is its trend, so the answer quotes the trend; the
   # shop and its offer are the tile's second line.
   def description(%{rows: %{cards: [%{price: %Decimal{} = price} = first | _]}}) do
     text =
-      "Najdražja karta po trendu Cardmarket je #{first.name}: #{Format.price(price)}. " <>
-        "Seznam najdražjih kart; kjer trgovina karto ima, je pod ceno njena ponudba."
+      "Najdražja karta od ere Sword & Shield (november 2019) po trendu Cardmarket je " <>
+        "#{first.name}: #{Format.price(price)}. Kjer trgovina karto ima, je pod ceno njena ponudba."
 
     if String.length(text) <= @description_limit, do: text, else: description(nil)
   end
@@ -72,10 +72,12 @@ defmodule TcgCheapWeb.Articles.Slovenia.ExpensiveCards do
   defp text do
     %{
       lead:
-        "Najdražja karta po trendu Cardmarket je %{name} iz seta %{set}: %{price}. " <>
+        "Najdražja karta od ere Sword & Shield (november 2019) po trendu Cardmarket je " <>
+          "%{name} iz seta %{set}: %{price}. " <>
           "Najcenejša ponudba na zalogi: %{shop}.",
       lead_no_offer:
-        "Najdražja karta po trendu Cardmarket je %{name} iz seta %{set}: %{price}. " <>
+        "Najdražja karta od ere Sword & Shield (november 2019) po trendu Cardmarket je " <>
+          "%{name} iz seta %{set}: %{price}. " <>
           "Danes je nima na zalogi nobena od trgovin, ki jih spremljamo.",
       lead_empty: "Danes v naših podatkih nima trenda nobena angleška karta.",
       lead_cardmarket:
@@ -89,9 +91,9 @@ defmodule TcgCheapWeb.Articles.Slovenia.ExpensiveCards do
       dearest: "Najvišji trend",
       singles: "Trgovine s posameznimi kartami",
       singles_caption: "na zalogi od %{shops} spremljanih trgovin v Sloveniji",
-      graded: "Ponudbe v ohišju",
+      graded: "Ponudbe ocenjenih kart",
       graded_caption: nil,
-      raw: "Ponudbe brez ohišja",
+      raw: "Ponudbe neocenjenih kart",
       raw_caption: nil,
       delivery_domestic: "Pod trendom je najcenejša ponudba slovenske trgovine, brez dostave.",
       delivery_mixed:
@@ -113,14 +115,15 @@ defmodule TcgCheapWeb.Articles.Slovenia.ExpensiveCards do
       read_link: "članek o vrednosti karte",
       reason_heading: "Zakaj je seznam kratek",
       reason_base:
-        "Seznam razvrsti angleške karte po trendu Cardmarket brez dostave in pod trend " <>
+        "Seznam razvrsti angleške karte od ere Sword & Shield (november 2019), od vsakega " <>
+          "imena le najdražjo, po trendu Cardmarket brez dostave in pod trend " <>
           "vsake karte postavi najcenejšo ponudbo trgovine, ki jo ima na zalogi.",
       reason_one:
         "Posamezne karte iz slovenskih trgovin ima na zalogi le ena trgovina, " <>
           "%{name}.",
       reason_none:
-        "Posameznih kart nima na zalogi nobena od slovenskih trgovin, ki jih " <>
-          "spremljamo; ponudbe na seznamu so iz tujine.",
+        "V naših podatkih nima posameznih kart na zalogi nobena slovenska trgovina; " <>
+          "ponudbe na seznamu so iz tujine.",
       reason_many:
         "Posamezne karte iz slovenskih trgovin %{verb} na zalogi %{shops} " <>
           "(%{names}).",
