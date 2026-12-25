@@ -207,6 +207,10 @@ defmodule TcgCheap.Cards.Set do
     has_many :cards, TcgCheap.Cards.Card, destination_attribute: :tcgdex_set_id, public?: true
   end
 
+  aggregates do
+    count :card_count, :cards
+  end
+
   identities do
     identity :tcgdex_id, [:language, :tcgdex_id]
   end
