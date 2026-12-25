@@ -428,7 +428,7 @@ defmodule TcgCheapWeb.SingleLive do
                   </p>
                   <p :if={@primary.verdict == :pennies && @with_delivery?}>
                     {gettext(
-                      "Karta kosztuje w sklepach najwyżej %{price}, a na Cardmarket wysyłka kosztuje więcej niż sama karta, więc to normalna cena.",
+                      "Najtańsza oferta nie przekracza %{price}, a na Cardmarket wysyłka kosztuje więcej niż sama karta, więc to normalna cena.",
                       price: Format.limit_price(@page.pennies_max)
                     )}
                   </p>
