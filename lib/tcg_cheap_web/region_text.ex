@@ -59,14 +59,8 @@ defmodule TcgCheapWeb.RegionText do
   @doc "The card list's search answer with the number of cards in stock."
   @callback cards_in_stock(cards :: String.t()) :: String.t()
 
-  @doc "A card page's verdict when no shop has the card in stock."
+  @doc "A card page's verdict when no shop, at home or delivering from abroad, has the card in stock."
   @callback card_unavailable() :: String.t()
-
-  @doc """
-  The same where no shop selling singles is at home (`Region.own_singles?/1`):
-  the card is in no shop that delivers to the country.
-  """
-  @callback card_unavailable_delivering() :: String.t()
 
   @doc "The same for screen readers, under the verdict."
   @callback card_unavailable_note() :: String.t()
@@ -158,8 +152,6 @@ defmodule TcgCheapWeb.RegionText do
   @doc "Said over an empty stock table where no shop in the country has anything in stock."
   @callback shops_none_in_stock() :: String.t()
 
-  @optional_callbacks card_unavailable_delivering: 0
-
   defp country, do: Region.current().country
   defp singles?, do: Region.singles?(Region.current())
   defp own_singles?, do: Region.own_singles?(Region.current())
@@ -204,13 +196,7 @@ defmodule TcgCheapWeb.RegionText do
   def card_description(name, number, price), do: country().card_description(name, number, price)
   def cards_in_stock(cards), do: country().cards_in_stock(cards)
 
-  def card_unavailable,
-    do:
-      if(own_singles?(),
-        do: country().card_unavailable(),
-        else: country().card_unavailable_delivering()
-      )
-
+  def card_unavailable, do: country().card_unavailable()
   def card_unavailable_note, do: country().card_unavailable_note()
   def card_method, do: country().card_method()
 

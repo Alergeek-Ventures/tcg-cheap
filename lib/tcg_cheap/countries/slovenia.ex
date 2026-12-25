@@ -122,10 +122,7 @@ defmodule TcgCheap.Countries.Slovenia do
       )
 
   @impl TcgCheapWeb.RegionText
-  def card_unavailable, do: dgettext("slovenia", "Brak w słoweńskich sklepach")
-
-  @impl TcgCheapWeb.RegionText
-  def card_unavailable_delivering,
+  def card_unavailable,
     do: dgettext("slovenia", "Brak w sklepach wysyłających do Słowenii")
 
   @impl TcgCheapWeb.RegionText

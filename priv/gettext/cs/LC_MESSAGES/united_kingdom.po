@@ -59,11 +59,6 @@ msgstr "Booster %{expansion} teď nemá skladem žádný obchod s dopravou do Sp
 msgid "Brak na stanie w brytyjskich sklepach"
 msgstr "Skladem v britských obchodech není"
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:138
-#, elixir-autogen, elixir-format
-msgid "Brak w brytyjskich sklepach"
-msgstr "Není v britských obchodech"
-
 #: lib/tcg_cheap/countries/united_kingdom.ex:142
 #, elixir-autogen, elixir-format
 msgid "Brak w sklepach wysyłających do Wielkiej Brytanii"

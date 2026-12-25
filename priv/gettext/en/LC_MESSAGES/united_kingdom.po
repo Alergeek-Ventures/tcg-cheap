@@ -66,11 +66,6 @@ msgstr "No shop delivering to the UK has the %{expansion} booster pack in stock 
 msgid "Brak na stanie w brytyjskich sklepach"
 msgstr "Out of stock in UK shops"
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:138
-#, elixir-autogen, elixir-format
-msgid "Brak w brytyjskich sklepach"
-msgstr "Not in UK shops"
-
 #: lib/tcg_cheap/countries/united_kingdom.ex:142
 #, elixir-autogen, elixir-format
 msgid "Brak w sklepach wysyłających do Wielkiej Brytanii"

@@ -65,11 +65,6 @@ msgstr "Neste momento, nenhuma loja que envia para o Reino Unido tem o booster %
 msgid "Brak na stanie w brytyjskich sklepach"
 msgstr "Sem stock nas lojas britânicas"
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:138
-#, elixir-autogen, elixir-format
-msgid "Brak w brytyjskich sklepach"
-msgstr "Indisponível nas lojas britânicas"
-
 #: lib/tcg_cheap/countries/united_kingdom.ex:142
 #, elixir-autogen, elixir-format
 msgid "Brak w sklepach wysyłających do Wielkiej Brytanii"
