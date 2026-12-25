@@ -799,8 +799,8 @@ defmodule TcgCheapWeb.PageMarkdown do
           section(
             gettext("Ceny"),
             list(
-              Enum.map(page.answers, &single_answer(&1, page)) ++
-                [delivery_line(page), unoffered_trend(page), old_card_note(page)]
+              Enum.flat_map(page.answers, &single_answers(&1, page)) ++
+                [unoffered_trend(page), old_card_note(page)]
             )
           ),
         else: section("Cardmarket", [cardmarket_trend(page), old_card_note(page)])
@@ -905,13 +905,6 @@ defmodule TcgCheapWeb.PageMarkdown do
   # Where no shop delivers the card, its Cardmarket trend is the answer.
   defp unoffered_trend(page) do
     if unoffered_trend?(page), do: cardmarket_trend(page)
-  end
-
-  # Where the card has no shop at home, its prices have no delivery in them:
-  # the cheapest shop's delivery follows.
-  defp delivery_line(page) do
-    cheapest = page.answers |> Enum.find_value(& &1.cheapest)
-    cheapest && OfferComponents.card_delivery_line(cheapest)
   end
 
   # A card nobody sells is said once, in its answer, not again as an empty table.
@@ -1335,9 +1328,41 @@ defmodule TcgCheapWeb.PageMarkdown do
     end
   end
 
-  defp single_answer(answer, page) do
-    variant = ListingComponents.card_variant_label(answer.variant)
+  # The page's own answer is followed by its shop's delivery, which the price
+  # may not include.
+  defp single_answers(answer, page) do
+    [first | others] =
+      for {print, cheapest} <- cheapest_by_print(answer, page),
+          do: single_answer(%{answer | cheapest: cheapest}, print, page)
 
+    [first, answer == Cards.Guide.primary(page) && delivery_line(answer.cheapest) | others]
+  end
+
+  # Patterned prints are one variant, but each pattern has a price of its own.
+  defp cheapest_by_print(%{variant: :special, cheapest: %{}}, page) do
+    offers =
+      for offer <- page.offers,
+          offer.variant == :special and offer.in_stock and is_nil(offer.grading),
+          price = page.compared[offer.id],
+          do: %{offer | price: price}
+
+    offers
+    |> Enum.sort_by(& &1.price, Decimal)
+    |> Enum.map(&{ListingComponents.print_label(&1, page.card.name), &1})
+    |> Enum.uniq_by(&elem(&1, 0))
+  end
+
+  defp cheapest_by_print(answer, _page),
+    do: [{ListingComponents.card_variant_label(answer.variant), answer.cheapest}]
+
+  defp delivery_line(nil), do: nil
+
+  defp delivery_line(offer) do
+    line = OfferComponents.card_delivery_line(offer)
+    line && "#{Shops.name(offer.shop)}: #{line}"
+  end
+
+  defp single_answer(answer, variant, page) do
     verdict =
       if Cards.Guide.misread_unknown?(page, answer),
         do: "",
@@ -1391,7 +1416,7 @@ defmodule TcgCheapWeb.PageMarkdown do
           link(card_offer_shop(offer), OfferComponents.offer_url(offer)),
           Format.price(compared[offer.id] || offer.price),
           delivery? && (OfferComponents.card_delivery_line(offer) || ""),
-          ListingComponents.print_label(offer),
+          ListingComponents.print_label(offer, page.card.name),
           offer.grading || (offer.condition && condition(offer.condition)) || "",
           availability(offer, today)
         ]
