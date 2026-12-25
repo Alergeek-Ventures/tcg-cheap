@@ -49,7 +49,7 @@ defmodule TcgCheapWeb.SEO.ExpensiveCards do
       ),
       case overview.highlights do
         [top | _] ->
-          gettext("Najdroższa karta dziś na Cardmarket: %{card}, %{value}.",
+          gettext("Najdroższa dziś od ery Sword & Shield: %{card}, %{value}.",
             card: top.card.name,
             value: Format.whole_price(top.value)
           )

@@ -2421,13 +2421,13 @@ msgstr "The most expensive English-language Pokémon card. The star next to its 
 
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:223
 #, elixir-autogen, elixir-format
-msgid "Najdroższa karta dziś"
-msgstr "Most expensive card today"
+msgid "Najdroższa dziś od ery Sword & Shield"
+msgstr "Most expensive today since the Sword & Shield era"
 
 #: lib/tcg_cheap_web/seo/expensive_cards.ex:52
 #, elixir-autogen, elixir-format
-msgid "Najdroższa karta dziś na Cardmarket: %{card}, %{value}."
-msgstr "The most expensive card today on Cardmarket: %{card}, %{value}."
+msgid "Najdroższa dziś od ery Sword & Shield: %{card}, %{value}."
+msgstr "Most expensive today since the Sword & Shield era: %{card}, %{value}."
 
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:747
 #, elixir-autogen, elixir-format
@@ -2493,10 +2493,10 @@ msgstr "The most expensive cards in Polish shops"
 msgid "Najdroższe karty z cenami w polskich sklepach"
 msgstr "The most expensive cards with prices in Polish shops"
 
-#: lib/tcg_cheap_web/live/expensive_cards_live.ex:369
+#: lib/tcg_cheap_web/live/expensive_cards_live.ex:370
 #, elixir-autogen, elixir-format
-msgid "Najdroższe karty, jakie można dziś kupić, pochodzą z 30th Celebration – jubileuszowego rozszerzenia na 30-lecie Pokémonów, które 16 września 2026 roku jako pierwsze w historii wyszło tego samego dnia po japońsku i po angielsku. Na oficjalnej liście kart ich nie było. Trzy sekretne Mew – czerwony, zielony i niebieski, oznaczone literami R, G i B – wypadły z pierwszych paczek, zanim ktokolwiek o nich usłyszał."
-msgstr "The most expensive cards you can buy today come from 30th Celebration – the anniversary set for Pokémon's 30th birthday, which on 16 September 2026 became the first ever released on the same day in Japanese and English. They were not on the official card list. Three secret Mew – red, green and blue, marked with the letters R, G and B – turned up in the first packs before anyone had heard of them."
+msgid "Najdroższe dziś karty od ery Sword & Shield pochodzą z 30th Celebration – jubileuszowego rozszerzenia na 30-lecie Pokémonów, które 16 września 2026 roku jako pierwsze w historii wyszło tego samego dnia po japońsku i po angielsku. Na oficjalnej liście kart ich nie było. Trzy sekretne Mew – czerwony, zielony i niebieski, oznaczone literami R, G i B – wypadły z pierwszych paczek, zanim ktokolwiek o nich usłyszał."
+msgstr "Today's most expensive cards from the Sword & Shield era on come from 30th Celebration – the anniversary set for Pokémon's 30th birthday, which on 16 September 2026 became the first ever released on the same day in Japanese and English. They were not on the official card list. Three secret Mew – red, green and blue, marked with the letters R, G and B – turned up in the first packs before anyone had heard of them."
 
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:198
 #, elixir-autogen, elixir-format
@@ -2675,8 +2675,8 @@ msgstr "In Polish shops we show the lowest in-stock price of the card's regular 
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:404
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:1031
 #, elixir-autogen, elixir-format
-msgid "W sklepach od %{price}"
-msgstr "In shops from %{price}"
+msgid "W polskich sklepach od %{price}"
+msgstr "In Polish shops from %{price}"
 
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:933
 #, elixir-autogen, elixir-format

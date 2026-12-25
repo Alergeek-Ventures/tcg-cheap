@@ -220,7 +220,7 @@ defmodule TcgCheapWeb.ExpensiveCardsLive do
                 <.stat
                   :if={@top}
                   id="stat-today"
-                  label={gettext("Najdroższa karta dziś")}
+                  label={gettext("Najdroższa dziś od ery Sword & Shield")}
                   to={Decimal.to_float(@top.value)}
                   decimals={0}
                   suffix={" " <> Format.currency_symbol()}
@@ -367,7 +367,7 @@ defmodule TcgCheapWeb.ExpensiveCardsLive do
                   <h2 id="mew-title">{gettext("Trzy Mew, których nie było na liście")}</h2>
                   <p>
                     {gettext(
-                      "Najdroższe karty, jakie można dziś kupić, pochodzą z 30th Celebration – jubileuszowego rozszerzenia na 30-lecie Pokémonów, które 16 września 2026 roku jako pierwsze w historii wyszło tego samego dnia po japońsku i po angielsku. Na oficjalnej liście kart ich nie było. Trzy sekretne Mew – czerwony, zielony i niebieski, oznaczone literami R, G i B – wypadły z pierwszych paczek, zanim ktokolwiek o nich usłyszał."
+                      "Najdroższe dziś karty od ery Sword & Shield pochodzą z 30th Celebration – jubileuszowego rozszerzenia na 30-lecie Pokémonów, które 16 września 2026 roku jako pierwsze w historii wyszło tego samego dnia po japońsku i po angielsku. Na oficjalnej liście kart ich nie było. Trzy sekretne Mew – czerwony, zielony i niebieski, oznaczone literami R, G i B – wypadły z pierwszych paczek, zanim ktokolwiek o nich usłyszał."
                     )
                     |> glue_short_words()}
                   </p>
@@ -401,7 +401,7 @@ defmodule TcgCheapWeb.ExpensiveCardsLive do
                       <strong :if={row.value}>{Format.whole_price(row.value)}</strong>
                       <span class={["expensive-stock", !row.offer && "expensive-stock-none"]}>
                         <%= if row.offer do %>
-                          {gettext("W sklepach od %{price}",
+                          {gettext("W polskich sklepach od %{price}",
                             price: Format.whole_price(row.offer.price)
                           )}
                         <% else %>
@@ -1028,9 +1028,9 @@ defmodule TcgCheapWeb.ExpensiveCardsLive do
         class={["expensive-stock", !@row.offer && "expensive-stock-none"]}
       >
         <%= if @row.offer do %>
-          {gettext("W sklepach od %{price}", price: Format.whole_price(@row.offer.price))}
+          {gettext("W polskich sklepach od %{price}", price: Format.whole_price(@row.offer.price))}
         <% else %>
-          {gettext("Brak w sklepach")}
+          {gettext("Brak w polskich sklepach")}
         <% end %>
       </span>
     </.link>
