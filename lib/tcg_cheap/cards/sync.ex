@@ -243,6 +243,7 @@ defmodule TcgCheap.Cards.Sync do
          {:ok, cards} <- fetch_cards(set.tcgdex_id),
          cards = Enum.map(cards, &subset_rarity(&1, set)),
          :ok <- replaces_unofficial(set, cards, now),
+         :ok <- grows(set, cards),
          {:ok, _set} <- Cards.record_set_cards(set, cards, metadata) do
       :ok
     else
@@ -272,6 +273,13 @@ defmodule TcgCheap.Cards.Sync do
       do: :ok,
       else: {:error, {:fewer_than_unofficial, length(cards), unofficial}}
   end
+
+  # A set copied again because it grew (`grown_sets/1` loads its count) must not
+  # lose cards to a short answer.
+  defp grows(%{card_count: held}, cards) when is_integer(held) and length(cards) < held,
+    do: {:error, {:fewer_than_held, length(cards), held}}
+
+  defp grows(_set, _cards), do: :ok
 
   # TCGdex filters ids by substring, so cards of other sets are dropped. A
   # response with errors or an incomplete card of the set may lack cards, so
