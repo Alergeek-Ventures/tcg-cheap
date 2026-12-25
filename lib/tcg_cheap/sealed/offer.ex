@@ -86,6 +86,12 @@ defmodule TcgCheap.Sealed.Offer do
       change set_attribute(:product_id, nil)
     end
 
+    update :mark_preorder do
+      description "An offer for sale before its product's set can be shipped is a pre-order."
+      change set_attribute(:in_stock, false)
+      change set_attribute(:preorder, true)
+    end
+
     update :assign_manually do
       accept [:product_id]
       change set_attribute(:manual?, true)

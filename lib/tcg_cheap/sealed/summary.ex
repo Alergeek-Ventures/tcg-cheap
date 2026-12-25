@@ -7,9 +7,8 @@ defmodule TcgCheap.Sealed.Summary do
   are in the market's currency.
   """
 
-  alias TcgCheap.Cards
   alias TcgCheap.Sealed
-  alias TcgCheap.Sealed.{Market, PriceGuide, Product}
+  alias TcgCheap.Sealed.{Expansions, Market, PriceGuide, Product}
 
   @type t :: %{
           product: Product.t(),
@@ -65,7 +64,8 @@ defmodule TcgCheap.Sealed.Summary do
       |> price_histories(market, since)
       |> Enum.group_by(& &1.product_id)
 
-    premieres = premieres(products)
+    # The street date every shop ships pre-orders on.
+    premieres = Expansions.released_on()
 
     Enum.map(products, fn product ->
       usual = PriceGuide.usual(Map.get(histories, product.id, []), today)
@@ -93,7 +93,7 @@ defmodule TcgCheap.Sealed.Summary do
         ) ::
           t()
   def of(product, offers, usual, {rate, market}, now),
-    do: build(product, offers, {rate, market}, usual, {premieres([product]), now})
+    do: build(product, offers, {rate, market}, usual, {Expansions.released_on(), now})
 
   @doc """
   The offer fields `Market.compared/3` prices an offer from in the market.
@@ -150,25 +150,6 @@ defmodule TcgCheap.Sealed.Summary do
       cardmarket_price: cardmarket_price,
       cardmarket_delivered_price: cardmarket_delivered_price
     }
-  end
-
-  # The release day of each product's expansion (its set's `released_on`):
-  # the street date every shop ships pre-orders on.
-  defp premieres(products) do
-    case products |> Enum.map(& &1.cardmarket_expansion_id) |> Enum.reject(&is_nil/1) do
-      [] ->
-        %{}
-
-      ids ->
-        Cards.list_sets!(
-          query: [
-            filter: [cardmarket_expansion_id: [in: Enum.uniq(ids)]],
-            select: [:cardmarket_expansion_id, :language, :name, :released_on]
-          ]
-        )
-        |> Cards.Set.by_expansion()
-        |> Map.new(fn {id, set} -> {id, set.released_on} end)
-    end
   end
 
   # A premiere still to come (or today), with the days left in Poland.
