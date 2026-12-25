@@ -1654,11 +1654,6 @@ msgstr "boostern finns inte i lager just nu"
 msgid "kupisz za "
 msgstr "finns för "
 
-#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:634
-#, elixir-autogen, elixir-format
-msgid "na Cardmarket"
-msgstr "på Cardmarket"
-
 #: lib/tcg_cheap_web/live/single_live.ex:401
 #: lib/tcg_cheap_web/social_image/single.ex:139
 #, elixir-autogen, elixir-format

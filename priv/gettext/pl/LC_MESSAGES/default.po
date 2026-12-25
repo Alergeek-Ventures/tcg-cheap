@@ -1661,11 +1661,6 @@ msgstr "boostera nie ma teraz na stanie"
 msgid "kupisz za "
 msgstr "kupisz za "
 
-#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:634
-#, elixir-autogen, elixir-format
-msgid "na Cardmarket"
-msgstr "na Cardmarket"
-
 #: lib/tcg_cheap_web/live/single_live.ex:401
 #: lib/tcg_cheap_web/social_image/single.ex:139
 #, elixir-autogen, elixir-format

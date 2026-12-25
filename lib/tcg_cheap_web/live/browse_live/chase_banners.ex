@@ -441,8 +441,8 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
         navigate={Paths.localize(@top.path)}
         data-track="card_clicked"
       >
-        <span class="set-chase-label">{gettext("Kupisz ją za")}</span>
         <%= if @variant == :shops do %>
+          <span class="set-chase-label">{gettext("Kupisz ją za")}</span>
           <strong>{Format.price(@top.offer.price)}</strong>
           <%!-- One detail: the pair's subgrid has three rows, and a fourth
                child would land on the third's row. --%>
@@ -453,8 +453,9 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
             )}
           </span>
         <% else %>
+          <%!-- An average of sales, not an offer to buy at. --%>
+          <span class="set-chase-label">{gettext("Trend Cardmarket")}</span>
           <strong>{Format.price(@top.price)}</strong>
-          <span class="set-chase-detail">{chase_source(:cardmarket)}</span>
         <% end %>
       </.link>
     </div>
@@ -512,10 +513,11 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
                 navigate={Paths.localize(top.path)}
                 data-track="card_clicked"
               >
-                <span class="sr-only">{gettext("kupisz za ")}</span>{if(@variant == :shops,
-                  do: Format.price(top.offer.price),
-                  else: Format.price(top.price)
-                )}
+                <%= if @variant == :shops do %>
+                  <span class="sr-only">{gettext("kupisz za ")}</span>{Format.price(top.offer.price)}
+                <% else %>
+                  {gettext("trend na Cardmarket: %{price}", price: Format.price(top.price))}
+                <% end %>
               </.link>
             </span>
           </div>
@@ -630,8 +632,6 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
   @doc false
   def chase_source({:shop, offer}),
     do: glue_short_words(gettext("– %{shop}", shop: card_shop_name(offer)))
-
-  def chase_source(:cardmarket), do: gettext("na Cardmarket")
 
   # The card's own booster where the variant carries one (the home page's
   # cards come from several sets), else the banner's.

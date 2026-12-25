@@ -1646,11 +1646,6 @@ msgstr "the booster is currently out of stock"
 msgid "kupisz za "
 msgstr "buy for "
 
-#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:634
-#, elixir-autogen, elixir-format
-msgid "na Cardmarket"
-msgstr "on Cardmarket"
-
 #: lib/tcg_cheap_web/live/single_live.ex:401
 #: lib/tcg_cheap_web/social_image/single.ex:139
 #, elixir-autogen, elixir-format
