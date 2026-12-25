@@ -1,7 +1,7 @@
 defmodule TcgCheap.Cards.CheckedCardmarketIds do
   @moduledoc """
-  Cardmarket product ids checked by hand for cards TCGdex links wrongly,
-  from `priv/cardmarket/card_ids.tsv`: a TCGdex card id, the Cardmarket
+  Cardmarket product ids checked by hand for cards TCGdex links wrongly or
+  not at all, from `priv/cardmarket/card_ids.tsv`: a TCGdex card id, the Cardmarket
   product it is (empty when no product can be told apart) and the evidence.
 
   TCGdex gives some printings of a set one id (a common and its secret rare,
@@ -10,7 +10,9 @@ defmodule TcgCheap.Cards.CheckedCardmarketIds do
   was checked on 2026-11-12 against Cardmarket's singles catalogue (a
   product's name carries the card's attacks), the Cardmarket link and price
   Limitless TCG shows for each card number, and pokemontcg.io's Cardmarket
-  prices. `TcgCheap.Cards.Sync` applies it over TCGdex's answers.
+  prices. The Hidden Fates Shiny Vault and four older promo sets, whose cards
+  TCGdex gives almost no ids, were added the same way on 2026-12-25.
+  `TcgCheap.Cards.Sync` applies it over TCGdex's answers.
   """
 
   @path Path.expand("../../../priv/cardmarket/card_ids.tsv", __DIR__)
