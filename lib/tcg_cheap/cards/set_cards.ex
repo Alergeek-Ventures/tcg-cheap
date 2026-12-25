@@ -107,7 +107,8 @@ defmodule TcgCheap.Cards.SetCards do
           image: Map.fetch!(images, card.id),
           path: card.public_path,
           packs: packs,
-          cost: if(packs && cheapest, do: Decimal.mult(cheapest.price, packs))
+          # Without delivery, as the card's own price: packs share a parcel.
+          cost: if(packs && cheapest, do: Decimal.mult(cheapest.item_price, packs))
         }
       end)
 
