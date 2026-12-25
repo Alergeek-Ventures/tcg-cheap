@@ -12,8 +12,7 @@ defmodule TcgCheapWeb.SocialImage.Single do
     ListingComponents,
     OfferComponents,
     Region,
-    SocialImage,
-    VerdictComponents
+    SocialImage
   }
 
   alias TcgCheapWeb.SocialImage.{Answer, Picture, Text}
@@ -25,9 +24,8 @@ defmodule TcgCheapWeb.SocialImage.Single do
   @doc "A version of what the preview shows (`TcgCheap.Cards.Guide.page/4`)."
   @spec version(map()) :: String.t()
   def version(page) do
-    answer = answer_row(page)
-    %{cheapest: cheapest} = answer
-    badge = VerdictComponents.single_badge(answer)
+    %{cheapest: cheapest} = answer_row(page)
+    badge = ListingComponents.card_badge(page)
 
     price =
       if cheapest,
@@ -96,12 +94,10 @@ defmodule TcgCheapWeb.SocialImage.Single do
     do: Enum.find(page.answers, & &1.cheapest) || hd(page.answers)
 
   defp answer(page, x, width) do
-    row = answer_row(page)
-    %{cheapest: cheapest} = row
+    %{cheapest: cheapest} = answer_row(page)
 
-    # The badge the card's page shows, worded by the page itself
-    # (`VerdictComponents.single_badge/1`).
-    badge = VerdictComponents.single_badge(row)
+    # The badge the card's page shows, worded by the page itself.
+    badge = ListingComponents.card_badge(page)
 
     {price, line} =
       case {cheapest, cardmarket_answer(page)} do

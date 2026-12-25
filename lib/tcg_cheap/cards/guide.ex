@@ -984,16 +984,11 @@ defmodule TcgCheap.Cards.Guide do
 
   @doc """
   Whether "no Cardmarket price" about this answer would read as the card having
-  none: another printing than the page's answer (`primary/1`) has no reference
-  of its own, while the page's answer shows one.
+  none: the answer is not judged, while Cardmarket prices a print of the card.
   """
   @spec misread_unknown?(map(), map()) :: boolean()
-  def misread_unknown?(page, answer) do
-    primary = primary(page)
-
-    answer.verdict == :unknown and answer.variant != primary.variant and
-      not is_nil(primary.reference)
-  end
+  def misread_unknown?(page, answer),
+    do: answer.verdict == :unknown and Enum.any?(page.answers, & &1.reference)
 
   @doc """
   The answer of the printing with the card's cheapest in-stock offer, nil when

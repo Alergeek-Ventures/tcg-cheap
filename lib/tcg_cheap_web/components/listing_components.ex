@@ -50,6 +50,21 @@ defmodule TcgCheapWeb.ListingComponents do
 
   def print_label(%{variant: variant}, _card_name), do: card_variant_label(variant)
 
+  @doc """
+  The badge of a card's page and of its link preview: the verdict of the page's
+  answer (`TcgCheapWeb.VerdictComponents.single_badge/1`), or its print where
+  "no Cardmarket price" would read as the card having none.
+  """
+  @spec card_badge(map()) :: %{status: atom(), label: String.t()}
+  def card_badge(page) do
+    answer = Cards.Guide.primary(page)
+    badge = single_badge(answer)
+
+    if Cards.Guide.misread_unknown?(page, answer),
+      do: %{badge | label: print_label(answer.cheapest, page.card.name)},
+      else: badge
+  end
+
   defp pattern(title) do
     Enum.find_value(
       [

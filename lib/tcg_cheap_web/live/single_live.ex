@@ -54,8 +54,11 @@ defmodule TcgCheapWeb.SingleLive do
            primary: primary,
            page: page,
            shops?: shops?,
-           # The badge its preview draws too (`VerdictComponents.single_badge/1`).
-           badge: single_badge(primary),
+           # The badge its preview draws too.
+           badge: card_badge(page),
+           # The answer's print, unless the badge itself names it.
+           print:
+             if(!Cards.Guide.misread_unknown?(page, primary), do: primary_print(primary, card)),
            # The verdict is about one printing; a cheaper other one is named.
            cheaper_line: cheaper_printing_line(page),
            # A card with a shop at home, or none in stock, keeps the delivery in
@@ -108,6 +111,9 @@ defmodule TcgCheapWeb.SingleLive do
       {:noreply, push_navigate(socket, to: socket.assigns.page.path)}
     end
   end
+
+  defp primary_print(%{cheapest: %{} = offer}, card), do: print_label(offer, card.name)
+  defp primary_print(%{variant: variant}, _card), do: card_variant_label(variant)
 
   # Once per visit to the page: a reconnect mounts it again.
   defp track_view(socket, page, primary) do
@@ -311,8 +317,8 @@ defmodule TcgCheapWeb.SingleLive do
                   {@badge.label}<.verdict_icon status={@badge.status} />
                 </span>
               </:header>
-              <p :if={@primary.variant != :normal} class="guide-note">
-                {card_variant_label(@primary.variant)}
+              <p :if={@print && @primary.variant != :normal} class="guide-note">
+                {@print}
               </p>
               <p :if={@trend} class="verdict-cardmarket">
                 <.cardmarket_price
@@ -348,8 +354,11 @@ defmodule TcgCheapWeb.SingleLive do
                   />
                 </span>
               </:header>
-              <p :if={@primary.variant != :normal || @cheaper_line} class="guide-note">
-                {card_variant_label(@primary.variant)}
+              <p
+                :if={@print && (@primary.variant != :normal || @cheaper_line)}
+                class="guide-note"
+              >
+                {@print}
               </p>
               <.verdict_now
                 :if={@primary.cheapest}
@@ -536,7 +545,7 @@ defmodule TcgCheapWeb.SingleLive do
               <p>
                 {gettext(
                   "trend na Cardmarket, bez dostawy · wersja: %{print} · wszystkie języki i stany kart",
-                  print: card_variant_label(@primary.variant)
+                  print: @primary.variant |> History.print() |> card_variant_label()
                 )}
               </p>
             </div>
