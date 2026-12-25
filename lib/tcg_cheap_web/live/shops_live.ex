@@ -164,7 +164,7 @@ defmodule TcgCheapWeb.ShopsLive do
                       >
                         <.set_offer :if={set.domestic} offer={set.domestic} />
                         <span :if={!set.domestic} class="shops-meta">
-                          {ShopsText.set_domestic_absent()}
+                          {ShopsText.set_absent()}
                         </span>
                       </td>
                       <td
@@ -173,7 +173,7 @@ defmodule TcgCheapWeb.ShopsLive do
                       >
                         <.set_offer :if={set.abroad} offer={set.abroad} abroad />
                         <span :if={!set.abroad} class="shops-meta">
-                          {ShopsText.set_abroad_absent()}
+                          {ShopsText.set_absent()}
                         </span>
                       </td>
                       <td

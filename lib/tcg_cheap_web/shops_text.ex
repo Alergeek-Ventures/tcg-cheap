@@ -63,17 +63,11 @@ defmodule TcgCheapWeb.ShopsText do
   the set's own price.
   """
   @spec set_stock_note() :: String.t()
-  def set_stock_note do
-    if RegionText.delivers_abroad?(:sealed) do
+  def set_stock_note,
+    do:
       gettext(
-        "Tabela obejmuje najnowsze sety, których booster nasze sklepy miały lub mają: na stanie, w przedsprzedaży albo w zapisanej historii cen. Set bez boostera w katalogu wypada. Cena to najtańsza oferta boostera: w kraju bez dostawy, z zagranicy z dostawą. Stan z ostatniego sprawdzenia tych sklepów, nie z całego rynku."
+        "Tabela obejmuje najnowsze sety, których booster śledzone sklepy miały lub mają: na stanie, w przedsprzedaży albo w zapisanej historii cen. Pomijamy sety, które nie mają boostera w katalogu. Cena to najtańsza oferta boostera. Stan z ostatniego sprawdzenia tych sklepów, nie z całego rynku."
       )
-    else
-      gettext(
-        "Tabela obejmuje najnowsze sety, których booster nasze sklepy miały lub mają: na stanie, w przedsprzedaży albo w zapisanej historii cen. Set bez boostera w katalogu wypada. Cena to najtańsza oferta boostera: w kraju bez dostawy. Stan z ostatniego sprawdzenia tych sklepów, nie z całego rynku."
-      )
-    end
-  end
 
   @doc "A set's premiere day, said under its name while the set is still to come."
   @spec set_release(map()) :: String.t()
@@ -92,13 +86,9 @@ defmodule TcgCheapWeb.ShopsText do
   @spec set_abroad_short() :: String.t()
   def set_abroad_short, do: gettext("Z zagranicy")
 
-  @doc "A set's cell where no shop at home has its booster today."
-  @spec set_domestic_absent() :: String.t()
-  def set_domestic_absent, do: gettext("Dziś nie ma go w sklepie w kraju.")
-
-  @doc "A set's cell where no shop abroad has its booster today."
-  @spec set_abroad_absent() :: String.t()
-  def set_abroad_absent, do: gettext("Dziś nie ma go w sklepie za granicą.")
+  @doc "A set's cell where none of the column's shops has its booster today."
+  @spec set_absent() :: String.t()
+  def set_absent, do: gettext("brak na stanie")
 
   @doc "An offer's shop, and abroad where that shop ships from: \"Bulbazard, z Czech\"."
   @spec set_shop(map()) :: String.t()

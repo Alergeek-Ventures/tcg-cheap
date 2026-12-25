@@ -5216,16 +5216,6 @@ msgstr "ofertas, nada em stock"
 msgid "ostatnie %{date}"
 msgstr "última %{date}"
 
-#: lib/tcg_cheap_web/shops_text.ex:92
-#, elixir-autogen, elixir-format
-msgid "Dziś nie ma go w sklepie w kraju."
-msgstr "Hoje não está numa loja no país."
-
-#: lib/tcg_cheap_web/shops_text.ex:96
-#, elixir-autogen, elixir-format
-msgid "Dziś nie ma go w sklepie za granicą."
-msgstr "Hoje não está numa loja no estrangeiro."
-
 #: lib/tcg_cheap_web/shops_text.ex:125
 #, elixir-autogen, elixir-format
 msgid "Dziś nie ma go w żadnym sklepie, który sprawdzamy."
@@ -5276,10 +5266,10 @@ msgstr "Lançamento em %{date}; ainda não nas lojas."
 msgid "Sealed: na stanie %{products}."
 msgstr "Selada: %{products} em stock."
 
-#: lib/tcg_cheap_web/shops_text.ex:63
+#: lib/tcg_cheap_web/shops_text.ex:69
 #, elixir-autogen, elixir-format
-msgid "Tabela obejmuje najnowsze sety, których booster nasze sklepy miały lub mają: na stanie, w przedsprzedaży albo w zapisanej historii cen. Set bez boostera w katalogu wypada. Cena to najtańsza oferta boostera: w kraju bez dostawy, z zagranicy z dostawą. Stan z ostatniego sprawdzenia tych sklepów, nie z całego rynku."
-msgstr "A tabela inclui as expansões mais recentes cujo booster as nossas lojas tiveram ou têm: em stock, em pré-venda ou no histórico de preços guardado. Uma expansão sem booster no catálogo fica de fora. O preço é a oferta mais barata do booster: no país sem entrega, do estrangeiro com entrega. O stock vem da última verificação dessas lojas, não do mercado inteiro."
+msgid "Tabela obejmuje najnowsze sety, których booster śledzone sklepy miały lub mają: na stanie, w przedsprzedaży albo w zapisanej historii cen. Pomijamy sety, które nie mają boostera w katalogu. Cena to najtańsza oferta boostera. Stan z ostatniego sprawdzenia tych sklepów, nie z całego rynku."
+msgstr "A tabela inclui as expansões mais recentes cujo booster as lojas que seguimos tiveram ou têm: em stock, em pré-venda ou no histórico de preços guardado. Deixamos de fora as expansões sem booster no catálogo. O preço é a oferta mais barata do booster. O stock vem da última verificação dessas lojas, não do mercado inteiro."
 
 #: lib/tcg_cheap_web/format.ex:381
 #, elixir-autogen, elixir-format
@@ -5521,11 +5511,6 @@ msgstr "Item"
 #, elixir-autogen, elixir-format
 msgid "Zafoliowany karton z boosterami jednego setu. Wychodzi tylko do zwykłych setów, sety specjalne go nie mają. Do niektórych setów jest też Enhanced Booster Display z dodatkową kartą promo."
 msgstr "Uma caixa selada com boosters de uma expansão. Só sai para as expansões principais; as especiais não têm. Algumas expansões também recebem um Enhanced Booster Display com um cartão promocional extra."
-
-#: lib/tcg_cheap_web/shops_text.ex:67
-#, elixir-autogen, elixir-format
-msgid "Tabela obejmuje najnowsze sety, których booster nasze sklepy miały lub mają: na stanie, w przedsprzedaży albo w zapisanej historii cen. Set bez boostera w katalogu wypada. Cena to najtańsza oferta boostera: w kraju bez dostawy. Stan z ostatniego sprawdzenia tych sklepów, nie z całego rynku."
-msgstr "A tabela inclui as expansões mais recentes cujo booster as nossas lojas tiveram ou têm: em stock, em pré-venda ou no histórico de preços guardado. Uma expansão sem booster no catálogo fica de fora. O preço é a oferta mais barata do booster: no país sem entrega. O stock vem da última verificação dessas lojas, não do mercado inteiro."
 
 #: lib/tcg_cheap_web/shops_text.ex:88
 #, elixir-autogen, elixir-format
