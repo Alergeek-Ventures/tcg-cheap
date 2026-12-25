@@ -5240,16 +5240,6 @@ msgstr ""
 msgid "ostatnie %{date}"
 msgstr ""
 
-#: lib/tcg_cheap_web/shops_text.ex:92
-#, elixir-autogen, elixir-format
-msgid "Dziś nie ma go w sklepie w kraju."
-msgstr ""
-
-#: lib/tcg_cheap_web/shops_text.ex:96
-#, elixir-autogen, elixir-format
-msgid "Dziś nie ma go w sklepie za granicą."
-msgstr ""
-
 #: lib/tcg_cheap_web/shops_text.ex:125
 #, elixir-autogen, elixir-format
 msgid "Dziś nie ma go w żadnym sklepie, który sprawdzamy."
@@ -5300,9 +5290,9 @@ msgstr ""
 msgid "Sealed: na stanie %{products}."
 msgstr ""
 
-#: lib/tcg_cheap_web/shops_text.ex:63
+#: lib/tcg_cheap_web/shops_text.ex:69
 #, elixir-autogen, elixir-format
-msgid "Tabela obejmuje najnowsze sety, których booster nasze sklepy miały lub mają: na stanie, w przedsprzedaży albo w zapisanej historii cen. Set bez boostera w katalogu wypada. Cena to najtańsza oferta boostera: w kraju bez dostawy, z zagranicy z dostawą. Stan z ostatniego sprawdzenia tych sklepów, nie z całego rynku."
+msgid "Tabela obejmuje najnowsze sety, których booster śledzone sklepy miały lub mają: na stanie, w przedsprzedaży albo w zapisanej historii cen. Pomijamy sety, które nie mają boostera w katalogu. Cena to najtańsza oferta boostera. Stan z ostatniego sprawdzenia tych sklepów, nie z całego rynku."
 msgstr ""
 
 #: lib/tcg_cheap_web/format.ex:381
@@ -5546,11 +5536,6 @@ msgstr "Pozycja"
 #, elixir-autogen, elixir-format
 msgid "Zafoliowany karton z boosterami jednego setu. Wychodzi tylko do zwykłych setów, sety specjalne go nie mają. Do niektórych setów jest też Enhanced Booster Display z dodatkową kartą promo."
 msgstr "Zafoliowany karton z boosterami jednego setu. Wychodzi tylko do zwykłych setów, sety specjalne go nie mają. Do niektórych setów jest też Enhanced Booster Display z dodatkową kartą promo."
-
-#: lib/tcg_cheap_web/shops_text.ex:67
-#, elixir-autogen, elixir-format
-msgid "Tabela obejmuje najnowsze sety, których booster nasze sklepy miały lub mają: na stanie, w przedsprzedaży albo w zapisanej historii cen. Set bez boostera w katalogu wypada. Cena to najtańsza oferta boostera: w kraju bez dostawy. Stan z ostatniego sprawdzenia tych sklepów, nie z całego rynku."
-msgstr ""
 
 #: lib/tcg_cheap_web/shops_text.ex:88
 #, elixir-autogen, elixir-format
