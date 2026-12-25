@@ -290,6 +290,28 @@ defmodule TcgCheap.Sealed.Shops.UnitedKingdom do
       shipping_from: Decimal.new("3.95"),
       free_shipping_from: nil,
       pickup_city: nil
+    },
+    # Read from its WooCommerce Store API (checked 2026-12-25). Its Pokémon
+    # range is split by kind; the graded cards, singles and accessories have
+    # categories of their own, and a title naming another edition is left out.
+    # It is WrightyTCG, company no. 16851461, in Newcastle upon Tyne; no
+    # collection is offered.
+    # https://wrightytcg.com/ (2026-12-25): "UK delivery is £3.49 by Royal Mail
+    # Tracked 48 and free over £50."
+    %Shop{
+      key: "wrightytcg",
+      name: "WrightyTCG",
+      host: "wrightytcg.com",
+      source: WooCommerce,
+      category: "1535,1536,1537,1538,1539,1540",
+      excluded_title_phrases: ["chinese", "japanese", "korean"],
+      product_path: @product,
+      currency: "GBP",
+      country: "GB",
+      max_pages: 3,
+      shipping_from: Decimal.new("3.49"),
+      free_shipping_from: Decimal.new("50"),
+      pickup_city: nil
     }
   ]
 
