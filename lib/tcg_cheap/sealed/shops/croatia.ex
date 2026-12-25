@@ -138,7 +138,7 @@ defmodule TcgCheap.Sealed.Shops.Croatia do
     # s.r.o., Senec) running this Croatian storefront. Cloudflare fronts it.
     %Shop{
       key: "rajzaigracke",
-      name: "Raj za igrače",
+      name: "Rajzaigracke.hr",
       host: "www.rajzaigracke.hr",
       source: RajZaIgrace,
       feed_path: "/pokemon-c23238",

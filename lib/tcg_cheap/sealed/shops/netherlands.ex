@@ -575,7 +575,7 @@ defmodule TcgCheap.Sealed.Shops.Netherlands do
     },
     %Shop{
       key: "pokemagic",
-      name: "PokeMagic",
+      name: "PokeMagic.nl",
       host: "pokemagic.nl",
       source: WooCommerce,
       # The Scarlet & Violet, Mega Evolution and Sword & Shield series (about
