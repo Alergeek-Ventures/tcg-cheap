@@ -2123,3 +2123,23 @@ msgstr ""
 #. contents item
 msgid "broszura z listą kart Black Bolt/White Flare"
 msgstr ""
+
+#. contents item
+msgid "Vivid Portrayals (Indigo) (5 kart)"
+msgstr ""
+
+#. contents item
+msgid "Black Bolt (5 kart)"
+msgstr ""
+
+#. contents item
+msgid "White Flare (5 kart)"
+msgstr ""
+
+#. contents item
+msgid "losowa karta z dodatku Legendary Heartbeat (w tym 1 holo)"
+msgstr ""
+
+#. contents item
+msgid "Booster Box z dodatku Future Flash"
+msgstr ""

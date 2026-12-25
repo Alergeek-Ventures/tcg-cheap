@@ -2126,3 +2126,23 @@ msgstr "Booster Box ze setu Clay Burst"
 #. contents item
 msgid "broszura z listą kart Black Bolt/White Flare"
 msgstr "brožura se seznamem karet Black Bolt/White Flare"
+
+#. contents item
+msgid "Vivid Portrayals (Indigo) (5 kart)"
+msgstr "Vivid Portrayals (Indigo) (5 karet)"
+
+#. contents item
+msgid "Black Bolt (5 kart)"
+msgstr "Black Bolt (5 karet)"
+
+#. contents item
+msgid "White Flare (5 kart)"
+msgstr "White Flare (5 karet)"
+
+#. contents item
+msgid "losowa karta z dodatku Legendary Heartbeat (w tym 1 holo)"
+msgstr "náhodná karta ze setu Legendary Heartbeat (z toho 1 holo)"
+
+#. contents item
+msgid "Booster Box z dodatku Future Flash"
+msgstr "Booster Box ze setu Future Flash"
