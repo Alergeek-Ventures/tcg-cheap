@@ -119,9 +119,10 @@ defmodule TcgCheapWeb.Article.Layouts do
   page.
   """
   @type card_row :: %{
-          # A shop abroad's offer says whether delivery is already in it; a
-          # row priced at home, and a value example, carries none.
-          optional(:delivery) => :included | :separate | nil,
+          # A shop abroad's offer says whether delivery is already in it, free
+          # at that price or paid on top; a row priced at home, and a value
+          # example, carries none.
+          optional(:delivery) => :included | :free | :separate | nil,
           # The cheapest in-stock offer of the market's shops, printed under
           # the price with its shop and basis.
           optional(:offer_price) => Decimal.t() | nil,
@@ -619,7 +620,7 @@ defmodule TcgCheapWeb.Article.Layouts do
       offers == [] -> nil
       Enum.all?(offers, &(&1.basis == :domestic)) -> text.delivery_domestic
       Enum.any?(offers, &(&1.basis == :domestic)) -> text.delivery_mixed
-      Enum.all?(offers, &(&1[:delivery] == :separate)) -> text.delivery_abroad
+      Enum.all?(offers, &(&1[:delivery] in [:free, :separate])) -> text.delivery_abroad
       true -> Map.get(text, :delivery_labeled) || text.delivery_abroad
     end
   end
@@ -1294,6 +1295,7 @@ defmodule TcgCheapWeb.Article.Layouts do
   defp basis_phrase(row, text) do
     case row[:delivery] do
       :included -> Map.get(text, :delivery_included)
+      :free -> gettext("darmowa dostawa")
       :separate -> Map.get(text, :delivery_separate)
       _none -> domestic_phrase(row, text)
     end

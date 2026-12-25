@@ -919,18 +919,30 @@ defmodule TcgCheapWeb.Article.Rows do
 
   # A shop abroad's price carries its delivery only when a shop at home stocks
   # the same card; otherwise it is the item price and the card's page prints
-  # the delivery beside it (`TcgCheap.Cards.Guide.compared_query/2`).
+  # the delivery beside it (`TcgCheap.Cards.Guide.compared_query/2`), free
+  # from the shop's own order value.
   defp delivery(%{shop: nil}, _region), do: nil
 
-  defp delivery(%{shop: shop, home: home}, %TcgCheapWeb.Region{} = region) do
+  defp delivery(%{shop: shop, home: home, offer_price: price}, %TcgCheapWeb.Region{} = region) do
     cond do
       Market.domestic?(shop, region.market) -> nil
       home == true -> :included
+      free_delivery?(shop, price, region.market) -> :free
       true -> :separate
     end
   end
 
   defp delivery(_row, _region), do: nil
+
+  defp free_delivery?(shop, price, market) do
+    free_from =
+      shop
+      |> Shops.fetch()
+      |> Market.terms(market)
+      |> Market.free_delivery_from(market, Date.utc_today())
+
+    free_from != nil and Decimal.gte?(price, free_from)
+  end
 
   defp basis(nil, _market), do: nil
 
