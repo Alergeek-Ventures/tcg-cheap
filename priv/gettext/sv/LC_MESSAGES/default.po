@@ -5040,10 +5040,10 @@ msgstr "Vi känner inte till leveranspriset."
 msgid "Odbiór osobisty: %{city}."
 msgstr "Hämta i butik: %{city}."
 
-#: lib/tcg_cheap_web/shops_text.ex:40
+#: lib/tcg_cheap_web/shops_text.ex:43
 #, elixir-autogen, elixir-format
-msgid "Sealed produkty kupisz dziś w %{shops}."
-msgstr "Förseglade produkter köper du i dag hos %{shops}."
+msgid "%{shops} z sealed produktami na stanie: %{count}."
+msgstr "%{shops} med förseglade produkter i lager: %{count}."
 
 #: lib/tcg_cheap_web/components/site_components.ex:296
 #: lib/tcg_cheap_web/seo/shops.ex:36
