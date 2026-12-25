@@ -953,7 +953,7 @@ msgstr[2] "1 z %{number} boosterů"
 #: lib/tcg_cheap_web/format.ex:492
 #, elixir-autogen
 msgid "1 na %{packs} paczki"
-msgstr "1 z %{packs} boosterů"
+msgstr "1 z %{packs} boosteru"
 
 #: lib/tcg_cheap_web/components/site_components.ex:368
 #, elixir-autogen, elixir-format
@@ -5673,7 +5673,7 @@ msgstr "%{verdict} – hodnocení podle Cardmarket s dopravou: %{typical}."
 #: lib/tcg_cheap_web/components/verdict_components.ex:69
 #, elixir-autogen, elixir-format
 msgid "Cenę oceniamy, gdy produkt jest w co najmniej %{minimum} sklepach. Przy mniejszej liczbie oceniamy ją względem Cardmarket z wysyłką, ale tutaj Cardmarket nie podaje ceny, więc na razie jej nie oceniamy."
-msgstr "Cenu hodnotíme, když je alespoň v %{minimum} obchodech. Při menším počtu ji hodnotíme podle Cardmarket s dopravou, ale tady Cardmarket cenu neuvádí, takže ji zatím nehodnotíme."
+msgstr "Cenu hodnotíme, když je alespoň ve %{minimum} obchodech. Při menším počtu ji hodnotíme podle Cardmarket s dopravou, ale tady Cardmarket cenu neuvádí, takže ji zatím nehodnotíme."
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:278
 #, elixir-autogen, elixir-format

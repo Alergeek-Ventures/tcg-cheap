@@ -159,7 +159,7 @@ msgstr "Nincs a Szlovéniába szállító boltokban"
 #: lib/tcg_cheap/countries/slovenia.ex:137
 #, elixir-autogen, elixir-format
 msgid "Porównujemy najtańszą ofertę z ceną na Cardmarket z wysyłką: według niej sklepy wyceniają karty. Dobra cena jest co najmniej 5% niższa od niej i od samej ceny na Cardmarket bez wysyłki, normalna – najwyżej 10% wyższa od ceny z wysyłką, wyższa – drogo. Ceny słoweńskich sklepów są bez dostawy, zagranicznych – z wysyłką do Słowenii."
-msgstr "A legolcsóbb ajánlatot a Cardmarket szállítással számolt árához mérjük: a boltok ehhez igazítják a kártyák árát. A jó ár legalább 5%-kal alacsonyabb nála és a szállítás nélküli Cardmarket-árnál is, a normál legfeljebb 10%-kal magasabb a szállítással számolt árnál, e fölött drága. A szlovén boltok árai szállítási díj nélkül értendők, a külföldieké Szlovéniába szállítással."
+msgstr "A legolcsóbb ajánlatot a Cardmarket szállítással számolt árához mérjük: a boltok ehhez igazítják a kártyák árát. A jó ár legalább 5%-kal alacsonyabb nála és a szállítás nélküli Cardmarket-árnál is, az átlagos legfeljebb 10%-kal magasabb a szállítással számolt árnál, e fölött drága. A szlovén boltok árai szállítási díj nélkül értendők, a külföldieké Szlovéniába szállítással."
 
 #: lib/tcg_cheap/countries/slovenia.ex:262
 #, elixir-autogen, elixir-format

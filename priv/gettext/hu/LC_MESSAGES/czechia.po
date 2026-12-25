@@ -86,7 +86,7 @@ msgstr "Az árak a boltok nyilvános termékfeedjeiből származnak, naponta egy
 #: lib/tcg_cheap/countries/czechia.ex:201
 #, elixir-autogen, elixir-format
 msgid "Dobra cena to najwyżej 95% typowej, normalna najwyżej 110%, powyżej jest drogo. Dobra cena musi też być najwyżej 95% zwykłej ceny produktu z ostatnich %{window} dni i trendu Cardmarket w koronach czeskich (po kursach NBP) z przesyłką z Niemiec, gdy są znane."
-msgstr "A jó ár legfeljebb a tipikus ár 95%-a, a normál legfeljebb 110%-a, afölött drága. A jó árnak emellett legfeljebb a termék elmúlt %{window} napi szokásos árának és a Cardmarket-trendnek a 95%-a kell lennie cseh koronában (NBP-árfolyamon), németországi szállítással, ha ezek ismertek."
+msgstr "A jó ár legfeljebb a tipikus ár 95%-a, az átlagos legfeljebb 110%-a, afölött drága. A jó árnak emellett legfeljebb a termék elmúlt %{window} napi szokásos árának és a Cardmarket-trendnek a 95%-a kell lennie cseh koronában (NBP-árfolyamon), németországi szállítással, ha ezek ismertek."
 
 #: lib/tcg_cheap/countries/czechia.ex:67
 #, elixir-autogen, elixir-format
@@ -151,7 +151,7 @@ msgstr "Szállítási díj nélküli árak, a „szállítással együtt” jel�
 #: lib/tcg_cheap/countries/czechia.ex:134
 #, elixir-autogen, elixir-format
 msgid "Porównujemy najtańszą ofertę z ceną na Cardmarket z wysyłką: według niej sklepy wyceniają karty. Dobra cena jest co najmniej 5% niższa od niej i od samej ceny na Cardmarket bez wysyłki, normalna – najwyżej 10% wyższa od ceny z wysyłką, wyższa – drogo. Ceny czeskich sklepów są bez dostawy, zagranicznych – z wysyłką do Czech."
-msgstr "A legolcsóbb ajánlatot a Cardmarket szállítással számolt árához mérjük: a boltok ehhez igazítják a kártyák árát. A jó ár legalább 5%-kal alacsonyabb nála és a szállítás nélküli Cardmarket-árnál is, a normál legfeljebb 10%-kal magasabb a szállítással számolt árnál, e fölött drága. A cseh boltok árai szállítási díj nélkül értendők, a külföldieké Csehországba szállítással."
+msgstr "A legolcsóbb ajánlatot a Cardmarket szállítással számolt árához mérjük: a boltok ehhez igazítják a kártyák árát. A jó ár legalább 5%-kal alacsonyabb nála és a szállítás nélküli Cardmarket-árnál is, az átlagos legfeljebb 10%-kal magasabb a szállítással számolt árnál, e fölött drága. A cseh boltok árai szállítási díj nélkül értendők, a külföldieké Csehországba szállítással."
 
 #: lib/tcg_cheap/countries/czechia.ex:263
 #, elixir-autogen, elixir-format

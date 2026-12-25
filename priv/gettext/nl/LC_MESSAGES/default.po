@@ -5286,7 +5286,7 @@ msgstr "Verzegeld: %{products} op voorraad."
 #: lib/tcg_cheap_web/shops_text.ex:63
 #, elixir-autogen, elixir-format
 msgid "Tabela obejmuje najnowsze sety, których booster nasze sklepy miały lub mają: na stanie, w przedsprzedaży albo w zapisanej historii cen. Set bez boostera w katalogu wypada. Cena to najtańsza oferta boostera: w kraju bez dostawy, z zagranicy z dostawą. Stan z ostatniego sprawdzenia tych sklepów, nie z całego rynku."
-msgstr "De tabel toont de nieuwste sets waarvan onze winkels de booster hadden of hebben: op voorraad, in voorverkoop of in de opgeslagen prijshistorie. Een set zonder booster in de catalogus valt weg. De prijs is het goedkoopste booster-aanbod: in het land zonder levering, uit het buitenland met levering. De voorraad komt uit de laatste controle van die winkels, niet van de hele markt."
+msgstr "De tabel toont de nieuwste sets waarvan onze winkels de booster hadden of hebben: op voorraad, in pre-order of in de opgeslagen prijshistorie. Een set zonder booster in de catalogus valt weg. De prijs is het goedkoopste booster-aanbod: in het land zonder verzendkosten, uit het buitenland met verzendkosten. De voorraad komt uit de laatste controle van die winkels, niet van de hele markt."
 
 #: lib/tcg_cheap_web/format.ex:381
 #, elixir-autogen, elixir-format
@@ -5532,7 +5532,7 @@ msgstr "Een verzegelde doos met boosters van één set. Hij verschijnt alleen vo
 #: lib/tcg_cheap_web/shops_text.ex:67
 #, elixir-autogen, elixir-format
 msgid "Tabela obejmuje najnowsze sety, których booster nasze sklepy miały lub mają: na stanie, w przedsprzedaży albo w zapisanej historii cen. Set bez boostera w katalogu wypada. Cena to najtańsza oferta boostera: w kraju bez dostawy. Stan z ostatniego sprawdzenia tych sklepów, nie z całego rynku."
-msgstr "De tabel toont de nieuwste sets waarvan onze winkels de booster hadden of hebben: op voorraad, in voorverkoop of in de opgeslagen prijshistorie. Een set zonder booster in de catalogus valt weg. De prijs is het goedkoopste booster-aanbod: in het land zonder levering. De voorraad komt uit de laatste controle van die winkels, niet van de hele markt."
+msgstr "De tabel toont de nieuwste sets waarvan onze winkels de booster hadden of hebben: op voorraad, in pre-order of in de opgeslagen prijshistorie. Een set zonder booster in de catalogus valt weg. De prijs is het goedkoopste booster-aanbod: in het land zonder verzendkosten. De voorraad komt uit de laatste controle van die winkels, niet van de hele markt."
 
 #: lib/tcg_cheap_web/shops_text.ex:88
 #, elixir-autogen, elixir-format
