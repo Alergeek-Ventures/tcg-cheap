@@ -5,7 +5,10 @@ defmodule TcgCheap.Cards.SetSync do
   set released in the last half year, to the Cardmarket expansion of its
   first cards: TCGdex gives a card's Cardmarket product id, and the
   Cardmarket singles catalogue gives that product's expansion. Sets TCGdex
-  has no Cardmarket ids for (older Japanese sets, promos) stay unresolved.
+  has no Cardmarket ids for (older Japanese sets) stay unresolved, unless
+  their expansion was checked by hand (`TcgCheap.Cards.CheckedSetExpansions`):
+  a checked expansion wins over both derived ones below, and a set stored
+  with another one is due whatever its age.
 
   English sets are also reconciled against exact, unambiguous sealed booster
   names on every run. This repairs historical wrong Cardmarket product ids
@@ -21,7 +24,7 @@ defmodule TcgCheap.Cards.SetSync do
   """
 
   alias TcgCheap.Cards
-  alias TcgCheap.Cards.Tcgdex
+  alias TcgCheap.Cards.{CheckedSetExpansions, Tcgdex}
   alias TcgCheap.Pricing.CardmarketBulk.Adapter
   alias TcgCheap.Sealed.{Editions, Matcher}
 
@@ -45,7 +48,7 @@ defmodule TcgCheap.Cards.SetSync do
 
     with {:ok, listed} <- list_sets(),
          # TCGdex lists sets oldest first.
-         due = listed |> Enum.filter(&due?(Map.get(known, &1), now)) |> Enum.reverse(),
+         due = listed |> Enum.filter(&due?(&1, Map.get(known, &1), now)) |> Enum.reverse(),
          {:ok, expansions} <- expansions(due, request_options) do
       checked = resolve_until(due, deadline, expansions)
 
@@ -64,6 +67,7 @@ defmodule TcgCheap.Cards.SetSync do
   defp remap_sets(expansions) do
     changes =
       for set <- Cards.list_english_sets!(),
+          CheckedSetExpansions.fetch(set.tcgdex_id) == :error,
           [id] <- [Map.get(expansions, booster_name(set))],
           id != set.cardmarket_expansion_id,
           do: {set, id}
@@ -135,14 +139,24 @@ defmodule TcgCheap.Cards.SetSync do
     end)
   end
 
-  defp due?(nil, _now), do: true
+  defp due?(_listed, nil, _now), do: true
 
-  defp due?(%{cardmarket_expansion_id: nil, released_on: %Date{} = released} = set, now) do
+  defp due?({language, id}, set, now) do
+    case checked_expansion(language, id) do
+      {:ok, expansion} -> set.cardmarket_expansion_id != expansion
+      :error -> retry?(set, now)
+    end
+  end
+
+  defp retry?(%{cardmarket_expansion_id: nil, released_on: %Date{} = released} = set, now) do
     Date.diff(DateTime.to_date(now), released) <= @recent_days and
       DateTime.diff(now, set.checked_at, :hour) >= @retry_after_hours
   end
 
-  defp due?(_set, _now), do: false
+  defp retry?(_set, _now), do: false
+
+  defp checked_expansion("en", id), do: CheckedSetExpansions.fetch(id)
+  defp checked_expansion(_language, _id), do: :error
 
   # Cardmarket product id => expansion id, only needed when a set is due.
   defp expansions([], _request_options), do: {:ok, %{}}
@@ -157,7 +171,7 @@ defmodule TcgCheap.Cards.SetSync do
   defp resolve({language, id}, expansions) do
     with {:ok, %{"cards" => cards} = set} when is_list(cards) <-
            get("#{language}/sets/#{Tcgdex.segment(id)}"),
-         {:ok, expansion} <- expansion(cards, language, expansions) do
+         {:ok, expansion} <- checked_or_derived(cards, language, id, expansions) do
       Cards.record_set(%{
         language: language,
         tcgdex_id: id,
@@ -167,6 +181,11 @@ defmodule TcgCheap.Cards.SetSync do
         released_on: date(set["releaseDate"])
       })
     end
+  end
+
+  # A checked expansion needs no card requests.
+  defp checked_or_derived(cards, language, id, expansions) do
+    with :error <- checked_expansion(language, id), do: expansion(cards, language, expansions)
   end
 
   # The expansion of the first sampled card Cardmarket knows; :error when

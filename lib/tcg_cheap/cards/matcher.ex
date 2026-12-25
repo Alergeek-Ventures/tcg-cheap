@@ -537,7 +537,7 @@ defmodule TcgCheap.Cards.Matcher do
         explicit =
           Regex.scan(
             CompiledRegex.get(fn ->
-              ~r/(?:\[|\(|(?:language|jezyk|wersja)\s*:?\s*)(PL|DE|FR|IT|ES|PT|EN)(?:\]|\)|\b)|\b(PL|DE|FR|IT|ES|PT|EN)\s*$/i
+              ~r/(?:\[|\(|(?:language|jezyk|wersja)\s*:?\s*)(PL|DE|FR|IT|ES|PT|NL|EN)(?:\]|\)|\b)|\b(PL|DE|FR|IT|ES|PT|EN)\s*$/i
             end),
             value
           )
