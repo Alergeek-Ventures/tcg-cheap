@@ -595,7 +595,7 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
         <strong>{Format.about(@top.cost)}</strong>
         <span class="set-chase-detail">{gettext("%{packs} po %{price}",
           packs: Format.packs(@top.packs),
-          price: Format.price(@booster.verdict.cheapest.price)
+          price: Format.price(@booster.verdict.cheapest.item_price)
         )}</span>
       <% true -> %>
         <span class="set-chase-label">{gettext("Wylosujesz średnio raz na")}</span>

@@ -160,7 +160,7 @@ defmodule TcgCheap.Sealed.HomeBanner do
       offer: row.offer,
       expansion_name: row.expansion_name,
       packs: packs,
-      cost: Decimal.mult(booster.verdict.cheapest.price, packs),
+      cost: Decimal.mult(booster.verdict.cheapest.item_price, packs),
       booster: booster
     }
   end
