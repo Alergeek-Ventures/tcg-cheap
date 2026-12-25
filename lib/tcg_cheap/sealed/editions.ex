@@ -330,6 +330,14 @@ defmodule TcgCheap.Sealed.Editions do
     # on 2023-03-17 (Bulbapedia "Shining Pokémon Poké Ball Gift Box (ATCG)",
     # checked on 2026-12-04).
     6369 => :zh,
+    # "Card Display Set Gift Box Gengar" and its case, as the Eevee and Charizard
+    # boxes above: Cardmarket offers it in Simplified Chinese only (checked on
+    # 2026-12-25).
+    6350 => :zh,
+    # "CMTC: Winning Partners": the two-card theme pack and its gift boxes, a
+    # Simplified Chinese release of 2027-01-15 (pokemon.cn/tcg/product/22427.html,
+    # checked on 2026-12-25). The code has no digit and no leading "CS".
+    7023 => :zh,
     # Terastal Starter Sets Skeledirge ex and Mewtwo ex (Japan, 2023-09-22; also
     # Traditional Chinese) and the Eevee Heroes VMAX Special Set with its promo
     # card pack (Japan, 2021-05-28; also Korean), none printed in English
@@ -380,6 +388,11 @@ defmodule TcgCheap.Sealed.Editions do
     # Pokémon Center Yokohama Special Box (2018), sold only at Pokémon Center
     # Yokohama and Pokémon Center Online (pokemon.co.jp), checked on 2026-11-09
     575_116 => :ja,
+    # Japan Post Stamp Box (2021-08-25): stamps, two promo cards and a family
+    # deck set of the Japanese game, sold by Japan Post
+    # (post.japanpost.jp/kitte/collection/archive/2021/0825_01), filed with the
+    # English Pokémon Products; checked on 2026-12-25
+    580_605 => :ja,
     # 25th Anniversary Collection (S8a): the Booster, Booster Box, Special Set and
     # Special Set Bundle Box are the Japanese products released on 2021-10-22
     # (pokemon-card.com/ex/25th/products, checked on 2026-12-13). The six Premium
