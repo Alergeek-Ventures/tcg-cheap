@@ -19,7 +19,8 @@ defmodule TcgCheap.Sealed.ShopFeed.GoogleFeed do
   days, while stock ships in one or more, so such a product is a pre-order.
   An "in stock" product whose `g:product_type` names a pre-order (Shoper
   shops file them under "Przedsprzedaże", read like a title by
-  `TcgCheap.Sealed.Matcher.preorder_title?/1`) is a pre-order too. Links and images must be on the shop's
+  `TcgCheap.Sealed.Matcher.preorder_title?/1`) is a pre-order too. A sold-out
+  product at the shop's `sold_out_price` is not read. Links and images must be on the shop's
   host; EANs come from `g:gtin`. See `TcgCheap.Sealed.ShopFeed` for the shared limits.
   """
 
@@ -104,20 +105,22 @@ defmodule TcgCheap.Sealed.ShopFeed.GoogleFeed do
              XmlRecords.text(entry, ["g:shipping", "g:max_handling_time"]),
              category
            ) do
-      {:ok,
-       [
-         %{
-           kind: kind,
-           category: category && String.slice(category, 0, 300),
-           shop_product_id: id,
-           title: title,
-           url: text.("link"),
-           image_url: ShopFeed.image_url(text.("g:image_link"), ShopFeed.image_hosts(shop)),
-           ean: Ean.normalize(text.("g:gtin")),
-           price: lower(sale_price, price)
-         }
-         |> Map.merge(availability)
-       ]}
+      price = lower(sale_price, price)
+
+      offer =
+        %{
+          kind: kind,
+          category: category && String.slice(category, 0, 300),
+          shop_product_id: id,
+          title: title,
+          url: text.("link"),
+          image_url: ShopFeed.image_url(text.("g:image_link"), ShopFeed.image_hosts(shop)),
+          ean: Ean.normalize(text.("g:gtin")),
+          price: price
+        }
+        |> Map.merge(availability)
+
+      if unpriced?(offer, shop), do: :ignore, else: {:ok, [offer]}
     else
       _ -> :invalid
     end
@@ -131,6 +134,14 @@ defmodule TcgCheap.Sealed.ShopFeed.GoogleFeed do
   end
 
   defp price(_value, _currency, _kind), do: :error
+
+  # A sold-out product at the shop's placeholder price has no price to show.
+  defp unpriced?(%{in_stock: false, preorder: false, price: price}, %Shop{
+         sold_out_price: %Decimal{} = placeholder
+       }),
+       do: Decimal.eq?(price, placeholder)
+
+  defp unpriced?(_offer, _shop), do: false
 
   # A "sale" price above the regular one is not a sale.
   defp lower(nil, price), do: price
