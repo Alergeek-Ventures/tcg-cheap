@@ -565,7 +565,7 @@ defmodule TcgCheap.Cards.Matcher do
       |> then(
         &Regex.replace(
           CompiledRegex.get(fn ->
-            ~r/[\[(](?:PL|JP|JAP|CN|KOR|DE|FR|IT|ES|PT|EN)[\])]|\b(?:PL|JP|JAP|CN|KOR|DE|FR|IT|ES|PT|EN)\s*$/i
+            ~r/[\[(](?:PL|JP|JAP|CN|KOR|DE|FR|IT|ES|PT|NL|EN)[\])]|\b(?:PL|JP|JAP|CN|KOR|DE|FR|IT|ES|PT|EN)\s*$/i
           end),
           &1,
           ""
@@ -810,7 +810,8 @@ defmodule TcgCheap.Cards.Matcher do
       # "XY 146" may still be the XY base set's card; the name decides.
       promo != [] or coded != [] ->
         Enum.map(promo, &{&1, :promo}) ++
-          Enum.map(coded -- promo, &{&1, :abbreviation})
+          Enum.map(coded -- promo, &{&1, :abbreviation}) ++
+          gallery_sets(parsed, coded, sets -- coded)
 
       Map.has_key?(@promo_sets, parsed.code) ->
         []
@@ -887,7 +888,7 @@ defmodule TcgCheap.Cards.Matcher do
     if suffix do
       for parent <- named,
           subset <- sets,
-          subset.id == parent.id <> suffix,
+          subset.id == subset_id(parent.id, suffix),
           do: {subset, :gallery}
     else
       []
@@ -896,7 +897,12 @@ defmodule TcgCheap.Cards.Matcher do
 
   defp gallery_suffix("gg" <> digits), do: if(digits_only?(digits), do: "gg")
   defp gallery_suffix("tg" <> digits), do: if(digits_only?(digits), do: "tg")
+  defp gallery_suffix("sv" <> digits), do: if(digits_only?(digits), do: "sv")
   defp gallery_suffix(_number), do: nil
+
+  # TCGdex names a subset after its parent, except Hidden Fates' Shiny Vault.
+  defp subset_id("sm115", "sv"), do: "sma"
+  defp subset_id(parent, suffix), do: parent <> suffix
 
   defp digits_only?(text), do: Regex.match?(CompiledRegex.get(fn -> ~r/^\d+$/ end), text)
 
@@ -982,7 +988,7 @@ defmodule TcgCheap.Cards.Matcher do
   # Gallery and Classic Collection numbers live under their parent set label.
   defp related_set?(id, evidence) do
     id == evidence or
-      Enum.any?(["tg", "gg", "sv", "-c"], &String.starts_with?(id, evidence <> &1))
+      Enum.any?(["tg", "gg", "sv", "-c"], &String.starts_with?(id, subset_id(evidence, &1)))
   end
 
   # This known combined category means either release, not two conflicting
