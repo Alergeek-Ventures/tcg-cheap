@@ -148,6 +148,15 @@ defmodule TcgCheapWeb.VerdictComponents do
         "Sama wysyłka z Cardmarket kosztuje więcej niż produkt bez niej, więc nie oceniamy tej ceny jako dobrej."
       )
 
+  @doc "Why a verdict is held at normal, one reason of the two; nil when it is not."
+  @spec capped_note(map()) :: String.t() | nil
+  def capped_note(%{delivery_over_item: true}), do: delivery_over_item_note()
+
+  def capped_note(%{cardmarket_delivery_over_item: true}),
+    do: cardmarket_delivery_over_item_note()
+
+  def capped_note(_verdict), do: nil
+
   # A verdict against Cardmarket alone says so where the badge is read on its
   # own (a list row), without crowding the row.
   defp badge_title(%{typical_source: :cardmarket, status: status} = verdict)

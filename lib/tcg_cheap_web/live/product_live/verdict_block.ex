@@ -134,7 +134,8 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
         verdict: verdict,
         past: past,
         range: price_range(verdict),
-        reason: reason(verdict, past),
+        reason: reason(verdict, past, assigns.page.offers),
+        capped: capped_note(verdict),
         good_bound: good_bound(verdict, assigns.page.cardmarket_delivered_price)
       )
 
@@ -169,16 +170,7 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
       </div>
       <p :if={@reason} id="verdict-reason" class="verdict-reason">{@reason}</p>
       <p :if={@good_bound} id="verdict-good-bound" class="verdict-reason">{@good_bound}</p>
-      <p :if={@verdict.delivery_over_item} id="verdict-delivery" class="verdict-reason">
-        {delivery_over_item_note()}
-      </p>
-      <p
-        :if={@verdict.cardmarket_delivery_over_item}
-        id="verdict-cardmarket-delivery"
-        class="verdict-reason"
-      >
-        {cardmarket_delivery_over_item_note()}
-      </p>
+      <p :if={@capped} id="verdict-delivery" class="verdict-reason">{@capped}</p>
       <p :if={@verdict.status == :cardmarket} id="verdict-cardmarket" class="verdict-cardmarket">
         <.cardmarket_price
           price={@verdict.typical}
@@ -365,7 +357,7 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
     end
   end
 
-  defp reason(%{status: status, typical_source: :shops} = verdict, _past)
+  defp reason(%{status: status, typical_source: :shops} = verdict, _past, _offers)
        when status in [:good, :normal, :expensive] do
     shops = Format.in_shops(length(verdict.shop_prices))
     price = Format.limit_price(verdict.typical)
@@ -376,24 +368,24 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
         gettext("Typowa cena dziś w %{shops}, bez dostawy: %{price}", shops: shops, price: price)
   end
 
-  defp reason(%{status: status, typical_source: :cardmarket} = verdict, _past)
+  defp reason(%{status: status, typical_source: :cardmarket} = verdict, _past, _offers)
        when status in [:good, :normal, :expensive],
        do: cardmarket_basis_note(verdict)
 
   # Shown as the Cardmarket price with its logo instead.
-  defp reason(%{status: :cardmarket}, _past), do: nil
+  defp reason(%{status: :cardmarket}, _past, _offers), do: nil
 
-  defp reason(%{status: :insufficient_data} = verdict, _past) do
+  defp reason(%{status: :insufficient_data} = verdict, _past, _offers) do
     today_missing(verdict) <>
       " " <>
       gettext("Cardmarket nie podaje ceny tego produktu, więc na razie go nie oceniamy.")
   end
 
-  defp reason(%{status: :out_of_stock} = verdict, past) do
+  defp reason(%{status: :out_of_stock} = verdict, past, offers) do
     [
       gettext("Teraz żaden sklep nie ma tego produktu na stanie."),
       last_known(past),
-      usual(verdict, past)
+      usual(verdict, past) || unknown_price(past, offers)
     ]
     |> Enum.reject(&is_nil/1)
     |> Enum.join(" ")
@@ -488,8 +480,11 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
         price: Format.limit_price(typical)
       )
 
-  defp usual(_verdict, %{last_known: nil}), do: gettext("Nie znamy jeszcze jego ceny.")
   defp usual(_verdict, _past), do: nil
+
+  # A sold-out offer still shows its price.
+  defp unknown_price(%{last_known: nil}, []), do: gettext("Nie znamy jeszcze jego ceny.")
+  defp unknown_price(_past, _offers), do: nil
 
   defp cardmarket_typical(typical),
     do:

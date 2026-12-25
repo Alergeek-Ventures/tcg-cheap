@@ -1037,9 +1037,7 @@ defmodule TcgCheapWeb.PageMarkdown do
     [
       verdict.typical_source == :cardmarket && verdict.status in [:good, :normal, :expensive] &&
         VerdictComponents.cardmarket_basis_note(verdict),
-      verdict.delivery_over_item && VerdictComponents.delivery_over_item_note(),
-      verdict.cardmarket_delivery_over_item &&
-        VerdictComponents.cardmarket_delivery_over_item_note()
+      VerdictComponents.capped_note(verdict)
     ]
   end
 
