@@ -1100,6 +1100,10 @@ msgid "losowa karta z dodatku Storm Emeralda"
 msgstr "véletlenszerű kártya a Storm Emeralda szettből"
 
 #. contents item
+msgid "losowa karta z dodatku Sun & Moon"
+msgstr "véletlenszerű kártya a Sun & Moon szettből"
+
+#. contents item
 msgid "losowa karta z dodatku Super Electric Breaker"
 msgstr "véletlenszerű kártya a Super Electric Breaker szettből"
 

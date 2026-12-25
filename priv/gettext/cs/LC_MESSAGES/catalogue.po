@@ -1100,6 +1100,10 @@ msgid "losowa karta z dodatku Storm Emeralda"
 msgstr "náhodná karta ze setu Storm Emeralda"
 
 #. contents item
+msgid "losowa karta z dodatku Sun & Moon"
+msgstr "náhodná karta ze setu Sun & Moon"
+
+#. contents item
 msgid "losowa karta z dodatku Super Electric Breaker"
 msgstr "náhodná karta ze setu Super Electric Breaker"
 
