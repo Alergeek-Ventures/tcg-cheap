@@ -37,10 +37,10 @@ defmodule TcgCheapWeb.Articles.Hungary.BoosterPrices do
 
   def description(%{cheapest: %{set: set, price: price, shop: shop, basis: basis}}) do
     clip(
-      "#{price_lead(basis)} #{set} szettből angol kiadásban #{Format.price(price)} " <>
+      "#{price_lead(basis)}: #{set}, angol kiadás, #{Format.price(price)} " <>
         "(#{basis_words(basis)}), #{Shops.name(shop)} kínálatában. Boosterek ára " <>
         "szettenként, Bundle-, ETB- és Booster Box-árak.",
-      "#{price_lead(basis)} #{set} szettből angol kiadásban #{Format.price(price)} " <>
+      "#{price_lead(basis)}: #{set}, angol kiadás, #{Format.price(price)} " <>
         "(#{basis_words(basis)})."
     )
   end
@@ -50,8 +50,8 @@ defmodule TcgCheapWeb.Articles.Hungary.BoosterPrices do
       "a Booster Bundle, az Elite Trainer Box és a Booster Box."
   end
 
-  defp price_lead(:domestic), do: "A legolcsóbb booster a legújabb szettekben"
-  defp price_lead(_abroad), do: "A legolcsóbb külföldi ajánlat a legújabb szettekben"
+  defp price_lead(:domestic), do: "A legolcsóbb booster a legújabb szettek közül"
+  defp price_lead(_abroad), do: "A legolcsóbb külföldi booster a legújabb szettek közül"
 
   # The set and the price stay; a longer answer drops the general clause.
   defp clip(full, shorter) do
@@ -115,7 +115,7 @@ defmodule TcgCheapWeb.Articles.Hungary.BoosterPrices do
           "szállítással %{abroad_price}, %{abroad_shop} kínálatában.",
       lead_none: "Ma egyik figyelt boltban sincs raktáron angol booster.",
       cheapest_label: cheapest_label(rows.cheapest),
-      sets_heading: "Booster ára szettenként",
+      sets_heading: "A legújabb szettek boosterárai",
       sets_basis:
         "Raktáron lévő ajánlatok: magyar boltban szállítási díj nélkül, külföldön a " <>
           "Magyarországra szállítással. Az előrendelés nem raktárkészlet, ezért nem " <>

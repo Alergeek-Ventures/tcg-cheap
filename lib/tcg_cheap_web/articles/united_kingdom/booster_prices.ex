@@ -128,7 +128,7 @@ defmodule TcgCheapWeb.Articles.UnitedKingdom.BoosterPrices do
         "No shop we check has a loose booster in stock today. When stock returns, the " <>
           "price is here.",
       cheapest_label: cheapest_label(rows.cheapest),
-      sets_heading: "What a loose booster costs per set",
+      sets_heading: "What a loose booster of the newest sets costs",
       sets_basis:
         "One loose booster of each set: a UK shop's lowest price without delivery, or " <>
           "a shop abroad's with delivery to the UK. Each bar names the shop it prices.",

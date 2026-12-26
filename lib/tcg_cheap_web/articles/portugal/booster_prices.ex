@@ -114,7 +114,7 @@ defmodule TcgCheapWeb.Articles.Portugal.BoosterPrices do
       lead_none:
         "Hoje não há boosters em inglês em stock para Portugal. Os preços voltam quando as lojas tiverem stock.",
       cheapest_label: cheapest_label(rows.cheapest),
-      sets_heading: "Preços por expansão",
+      sets_heading: "Preços das expansões mais recentes",
       sets_basis:
         "Preços em stock: loja portuguesa sem portes, loja estrangeira com o envio " <>
           "para Portugal incluído. Uma pré-venda não conta como stock.",
