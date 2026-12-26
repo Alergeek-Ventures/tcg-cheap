@@ -119,11 +119,11 @@ defmodule TcgCheapWeb.Articles.Czechia.WhereToBuy do
         "V našich datech nemá kusové karty skladem žádný český obchod; u karty, kterou " <>
           "prodává obchod v zahraničí, ukáže její stránka jeho cenu a dopravu.",
       singles_one:
-        "Kusové karty má skladem jediný český obchod, %{name}; cenu a hodnocení " <>
-          "vidíš na stránce karty.",
+        "Kusové karty má skladem jediný český obchod, %{name}" <>
+          singles_abroad(rows.abroad_shops) <> "; cenu a hodnocení vidíš na stránce karty.",
       singles_many:
-        "Kusové karty mají skladem %{names}; cenu a hodnocení vidíš na stránce " <>
-          "karty.",
+        "Kusové karty mají skladem %{names}" <>
+          singles_abroad(rows.abroad_shops) <> "; cenu a hodnocení vidíš na stránce karty.",
       abroad_heading: "Zahraniční obchody",
       abroad_none: abroad_none(rows.abroad_total),
       abroad_basis:
@@ -132,7 +132,9 @@ defmodule TcgCheapWeb.Articles.Czechia.WhereToBuy do
           " %{count} " <>
           abroad_shops(rows.abroad) <> "; níže ty s nejnižší cenou dopravy.",
       abroad_unpriced: abroad_unpriced(rows.unpriced_abroad),
-      abroad_note: "posílá do Česka",
+      # https://unicorncards.co.uk/international_shipping (2026-12-26): VAT and
+      # import duties are prepaid on orders to the EU.
+      shop_notes: %{"unicorncards" => "DPH a clo v ceně"},
       basis_domestic: "bez dopravy",
       basis_abroad: "s dopravou do Česka",
       in_stock: "%{count} skladem",
@@ -172,6 +174,15 @@ defmodule TcgCheapWeb.Articles.Czechia.WhereToBuy do
 
   # "Uvádí" is the verb for one shop and for five and more; two to four take
   # the plural.
+  # The shops abroad read for single cards alone, named beside the Czech ones.
+  defp singles_abroad(shops) do
+    case for(%{singles_only?: true, name: name} <- shops, do: name) do
+      [] -> ""
+      [name] -> ", ze zahraničí je prodává " <> name
+      names -> ", ze zahraničí je prodávají " <> Enum.join(names, ", ")
+    end
+  end
+
   defp abroad_uvadi(count) when count in 2..4, do: "uvádějí"
   defp abroad_uvadi(_count), do: "uvádí"
 

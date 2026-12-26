@@ -129,7 +129,9 @@ defmodule TcgCheapWeb.Articles.Slovenia.WhereToBuy do
       abroad_none: abroad_none(rows.abroad_total),
       abroad_basis: abroad_basis(rows.abroad),
       abroad_unpriced: abroad_unpriced(rows.unpriced_abroad),
-      abroad_note: "pošilja v Slovenijo",
+      # https://unicorncards.co.uk/international_shipping (2026-12-26): VAT and
+      # import duties are prepaid on orders to the EU.
+      shop_notes: %{"unicorncards" => "DDV in carina vključena"},
       basis_domestic: "brez dostave",
       basis_abroad: "z dostavo v Slovenijo",
       in_stock: "izdelkov na zalogi: %{count}",
