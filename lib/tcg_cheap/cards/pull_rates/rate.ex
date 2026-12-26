@@ -89,13 +89,15 @@ defmodule TcgCheap.Cards.PullRates.Rate do
   end
 
   @doc """
-  The average packs per hit: the stated "1 in N", else worked out from the
-  chance in percent, which its source rounds.
+  The average packs per hit: the stated "1 in N" or the hits counted in a
+  number of packs, else worked out from the chance in percent, which its
+  source rounds.
   """
   @spec packs(t()) :: Decimal.t()
   def packs(rate) do
     case odds(rate) do
       {:one_in, packs, _about?} -> packs
+      {:hits, _percent, hits, packs} -> Decimal.div(packs, hits)
       _odds -> Decimal.div(100, percent(rate))
     end
   end
