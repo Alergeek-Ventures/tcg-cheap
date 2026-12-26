@@ -18,7 +18,7 @@ defmodule TcgCheap.Cards.Refresh do
     * `rematch_all/0` re-matches every offer, after matcher changes.
   """
   alias TcgCheap.Cards
-  alias TcgCheap.Cards.{Matcher, Offer}
+  alias TcgCheap.Cards.{Matcher, Offer, Reference}
   alias TcgCheap.Repo
   alias TcgCheap.Sealed
 
@@ -132,6 +132,7 @@ defmodule TcgCheap.Cards.Refresh do
 
     parsed
     |> Map.take([:variant, :language, :condition, :grading])
+    |> Map.update!(:variant, &Reference.print(&1, index.cards[id]))
     |> Map.merge(%{card_id: id, match_note: note, match_set_ids: Enum.map(parsed.sets, & &1.id)})
   end
 

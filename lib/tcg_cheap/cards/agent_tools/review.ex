@@ -349,9 +349,15 @@ defmodule TcgCheap.Cards.AgentTools.Review do
       end
 
     case Ash.read_one(query, domain: Cards) do
-      {:ok, nil} -> invalid(:card, "no synced English card with this id")
-      {:ok, card} -> {:ok, Map.put(args, :card_id, card.id)}
-      {:error, error} -> {:error, error}
+      {:ok, nil} ->
+        invalid(:card, "no synced English card with this id")
+
+      {:ok, card} ->
+        print = Reference.print(args.variant, card)
+        {:ok, Map.merge(args, %{card_id: card.id, variant: print})}
+
+      {:error, error} ->
+        {:error, error}
     end
   end
 

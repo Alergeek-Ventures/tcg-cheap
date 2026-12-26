@@ -17,6 +17,17 @@ defmodule TcgCheap.Cards.Reference do
           | :insured_courier_estimate
   @type tier :: {Decimal.t(), Decimal.t(), method()}
 
+  @doc """
+  The print an offer of the card is stored and priced as. A card printed only
+  as a reverse holo has one print, `:normal`, whatever a shop's title calls it,
+  and its price is `trend`: Cardmarket's lowest price and averages of such cards
+  agree with it, while `trend_holo` can be far below the lowest copy on sale.
+  """
+  @spec print(atom(), %{:variants => [String.t()] | nil, optional(any()) => any()} | nil) ::
+          atom()
+  def print(:reverse, %{variants: ["reverse"]}), do: :normal
+  def print(variant, _card), do: variant
+
   @doc "The first published shipping tier whose maximum covers the trend."
   @spec shipping_tier(Decimal.t(), Market.t()) :: tier() | nil
   def shipping_tier(trend, %Market{} = market) do
