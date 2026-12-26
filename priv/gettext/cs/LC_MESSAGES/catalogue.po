@@ -2260,11 +2260,11 @@ msgid "dodatkowa paczka z 1 losową kartą (1 z 40)"
 msgstr "balíček navíc s 1 náhodnou kartou (1 ze 40)"
 
 #. contents item
-msgid "dodatkowa paczka z 1 losową kartą (1 ze 38)"
+msgid "dodatkowa paczka z 1 losową kartą (1 z 38)"
 msgstr "balíček navíc s 1 náhodnou kartou (1 ze 38)"
 
 #. contents item
-msgid "dodatkowa paczka z 1 losową kartą (1 ze 31)"
+msgid "dodatkowa paczka z 1 losową kartą (1 z 31)"
 msgstr "balíček navíc s 1 náhodnou kartou (1 ze 31)"
 
 #. contents item
