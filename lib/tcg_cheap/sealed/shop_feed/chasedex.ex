@@ -230,7 +230,7 @@ defmodule TcgCheap.Sealed.ShopFeed.Chasedex do
     with true <- Regex.match?(@slug, slug),
          [card, variant, status] <- String.split(text, " · "),
          {:ok, price} <- price(status),
-         {:ok, title} <- ShopFeed.title("#{card} (#{variant})"),
+         {:ok, title} <- ShopFeed.title("#{card} (#{print(variant, slug)})"),
          {:ok, category} <- ShopFeed.title(set_name),
          url = "https://#{shop.host}/kort/#{slug}",
          {:ok, _uri} <- ShopFeed.https_url(url, [shop.host]) do
@@ -256,6 +256,17 @@ defmodule TcgCheap.Sealed.ShopFeed.Chasedex do
   end
 
   defp normalize(_shop, _product, _prices), do: :invalid
+
+  # The list calls the energy print a plain "Reverse holo" and the Team Rocket
+  # one "R-symbol"; the slug tells both apart, and the title gets the words the
+  # matcher knows them by.
+  defp print(variant, slug) do
+    cond do
+      String.ends_with?(slug, "-reverse-energisymbol") -> "Reverse holo, energy symbol"
+      String.ends_with?(slug, "-reverse-r-symbol") -> "Rocket reverse"
+      true -> variant
+    end
+  end
 
   # The price the set page's data gives a card must be the listed one for its
   # variant to be this card's. A price the shop wrote wrongly for a country is
