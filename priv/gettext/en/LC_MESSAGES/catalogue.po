@@ -2150,3 +2150,99 @@ msgstr "random card from Legendary Heartbeat (including 1 holo)"
 #. contents item
 msgid "Booster Box z dodatku Future Flash"
 msgstr "Future Flash Booster Box"
+
+#. booster
+msgid "Black Bolt (jumbo, 20 kart)"
+msgstr "Black Bolt (jumbo, 20 cards)"
+
+#. booster
+msgid "White Flare (jumbo, 20 kart)"
+msgstr "White Flare (jumbo, 20 cards)"
+
+#. booster
+msgid "Stellar Crystal (jumbo, 20 kart)"
+msgstr "Stellar Crystal (jumbo, 20 cards)"
+
+#. booster
+msgid "Vivid Portrayals: Obsidian (jumbo, 25 kart)"
+msgstr "Vivid Portrayals: Obsidian (jumbo, 25 cards)"
+
+#. deck
+msgid "Rayquaza (30 kart, wersja portugalska)"
+msgstr "Rayquaza (30 cards, Portuguese version)"
+
+#. promo card
+msgid "losowa (1 z 4: Quaquaval, Pawmot, Hawlucha, Revavroom – SVP 005–008)"
+msgstr "random (1 of 4: Quaquaval, Pawmot, Hawlucha, Revavroom – SVP 005–008)"
+
+#. promo card
+msgid "losowa (1 z 4: Serperior, Barbaracle, Tyrantrum, Doublade – MEP 064–067)"
+msgstr "random (1 of 4: Serperior, Barbaracle, Tyrantrum, Doublade – MEP 064–067)"
+
+#. contents item
+msgid "fun pack (3 karty)"
+msgstr "fun pack (3 cards)"
+
+#. contents item
+msgid "ilustrowana książeczka"
+msgstr "illustrated booklet"
+
+#. contents item
+msgid "lista kart"
+msgstr "card list"
+
+#. contents item
+msgid "losowa karta holo z dodatku Black Bolt (1 z 78)"
+msgstr "random holo card from Black Bolt (1 of 78)"
+
+#. contents item
+msgid "losowa karta z dodatku Black Bolt (w tym 1 holo)"
+msgstr "random card from Black Bolt (including 1 holo)"
+
+#. contents item
+msgid "losowa karta z dodatku Black Bolt (w tym 7 holo)"
+msgstr "random card from Black Bolt (including 7 holos)"
+
+#. contents item
+msgid "losowa karta holo z dodatku White Flare (1 z 78)"
+msgstr "random holo card from White Flare (1 of 78)"
+
+#. contents item
+msgid "losowa karta z dodatku White Flare (w tym 1 holo)"
+msgstr "random card from White Flare (including 1 holo)"
+
+#. contents item
+msgid "losowa karta z dodatku White Flare (w tym 7 holo)"
+msgstr "random card from White Flare (including 7 holos)"
+
+#. contents item
+msgid "losowa karta z dodatku Trick or Trade 2022"
+msgstr "random card from Trick or Trade 2022"
+
+#. contents item
+msgid "losowa karta z 10-kartowego zestawu Meowth's Little Tricks"
+msgstr "random card from the 10-card Meowth's Little Tricks set"
+
+#. contents item
+msgid "losowa karta ze stemplem Play! Pokémon"
+msgstr "random card with a Play! Pokémon stamp"
+
+#. contents item
+msgid "losowy metalowy magnes-puzzle z Pokémonem (1 z 78)"
+msgstr "random metal Pokémon puzzle magnet (1 of 78)"
+
+#. contents item
+msgid "metalowy magnes z motywem Sylveon (pasuje do puszki)"
+msgstr "metal Sylveon magnet (matches the tin)"
+
+#. contents item
+msgid "pudełko na matę"
+msgstr "playmat box"
+
+#. contents item
+msgid "ramka do ekspozycji monet z przezroczystą osłoną"
+msgstr "coin display frame with a clear cover"
+
+#. contents item
+msgid "zawieszka z Pikachu i Glaceonem"
+msgstr "Pikachu and Glaceon charm"
