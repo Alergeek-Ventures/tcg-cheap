@@ -16,6 +16,10 @@ defmodule TcgCheapWeb.Articles.Poland.Fakes do
   card backs are the real comparison the schematic cannot give, and the seized
   counterfeit stands beside our own picture of the genuine card with the same
   artwork. The page never says the service endorses or works with the guide.
+  A genuine card cut off-centre at the factory (a miscut) is not a
+  counterfeit: the paragraph under the comparison says so beside the uneven
+  frame the drawings name, with CGC's definition and TCGplayer's note on what
+  collectors pay, both read on 26 December 2026.
   The worked example is a card of ours with the trend and the cheapest shop
   offer this render read; the shops' asking price is today's, from
   TcgCheapWeb.Article.Rows.booster_prices/1 for the region's market.
@@ -31,6 +35,7 @@ defmodule TcgCheapWeb.Articles.Poland.Fakes do
   # price it reads every day.
   @facts_checked_on ~D[2026-12-12]
   @edge_checked_on ~D[2026-12-13]
+  @miscut_checked_on ~D[2026-12-26]
 
   # The seizing service's own report, published on 4 November 2026: the two
   # photographs the page shows come from it.
@@ -93,7 +98,8 @@ defmodule TcgCheapWeb.Articles.Poland.Fakes do
       scanner_path: value.scanner_path,
       buying_safely_path: Paths.page_path(region, {:article, :buying_safely}),
       facts_checked_on: @facts_checked_on,
-      edge_checked_on: @edge_checked_on
+      edge_checked_on: @edge_checked_on,
+      miscut_checked_on: @miscut_checked_on
     }
   end
 
@@ -150,7 +156,8 @@ defmodule TcgCheapWeb.Articles.Poland.Fakes do
       {:compare, comparison()},
       {:p,
        "Sam akcent niczego nie dowodzi: podróbka też może mieć „Pokémon” z " <>
-         "akcentem. Obejrzyj więc ramkę, symbole energii, kolory, krój pisma i rewers."}
+         "akcentem. Obejrzyj więc ramkę, symbole energii, kolory, krój pisma i rewers."},
+      {:p, miscut_text()}
     ] ++
       edge_section(data) ++
       [
@@ -193,6 +200,19 @@ defmodule TcgCheapWeb.Articles.Poland.Fakes do
         "Krój pisma: inny niż na oryginale."
       ]
     }
+  end
+
+  # The uneven frame the drawings name is a counterfeit's sign only beside the
+  # others: a genuine card cut off-centre at the factory has one too. CGC
+  # defines the error and calls it the one collectors send in most; TCGplayer
+  # says a slight one is sometimes worth more and a severe one is where the
+  # money is, so the sentence says "bywa", not a rule.
+  defp miscut_text do
+    "Nierówna ramka sama też nie przesądza: oryginał bywa krzywo docięty w fabryce. " <>
+      "Taki błąd cięcia (miscut) to nie podróbka, a kolekcjonerzy często go cenią: " <>
+      "wyraźny miscut, na którym widać fragment sąsiedniej karty, bywa wart dużo " <>
+      "więcej niż zwykły egzemplarz. Krzywo dociętą kartę oceniaj więc po " <>
+      "pozostałych punktach, nie po samej ramce."
   end
 
   # The three differences the first drawing numbers, each marked on the same
@@ -527,10 +547,13 @@ defmodule TcgCheapWeb.Articles.Poland.Fakes do
 
   # The light test's day stands beside the other checks' day: the two were
   # read separately and the page has one note for both.
-  defp facts_note(%{facts_checked_on: facts_on, edge_checked_on: edge_on}) do
+  defp facts_note(data) do
     Format.sentence(
       "Rady sprawdzone " <>
-        Format.date(facts_on) <> ", a bok karty, rewers i światło " <> Format.date(edge_on) <> "."
+        Format.date(data.facts_checked_on) <>
+        ", bok karty, rewers i światło " <>
+        Format.date(data.edge_checked_on) <>
+        ", a błąd cięcia " <> Format.date(data.miscut_checked_on) <> "."
     )
   end
 
@@ -541,6 +564,10 @@ defmodule TcgCheapWeb.Articles.Poland.Fakes do
        "https://support.pokemon.com/hc/en-us/articles/360002068953-Did-I-purchase-fake-or-counterfeit-cards"},
       {"Bulbapedia: podrobiona karta (bok karty i rewers)",
        "https://bulbapedia.bulbagarden.net/wiki/Counterfeit_card"},
+      {"CGC: rodzaje błędów na kartach (miscut)",
+       "https://www.cgccards.com/news/article/9851/error-card-types"},
+      {"TCGplayer: czym są krzywo docięte karty Pokémon i ile są warte",
+       "https://www.tcgplayer.com/content/article/What-are-Miscut-Pok%C3%A9mon-Cards/a1f779ed-4fe0-4ef7-902c-7c5313ae783a"},
       {"Douane (holenderska służba celna): 1,7 mln podrobionych kart Pokémon, " <>
          "komunikat z 4 listopada 2026, czytany 13 grudnia 2026", @douane_url}
     ]
