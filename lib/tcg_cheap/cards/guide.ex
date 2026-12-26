@@ -1239,25 +1239,10 @@ defmodule TcgCheap.Cards.Guide do
     from([o] in query, left_join: h in subquery(homes), on: h.card_id == o.card_id)
   end
 
-  # Whether any of a card's offers is a shop's at home; Poland counts a shop no
-  # longer configured as its own (`counted/2`).
+  # Whether any of a card's offers is a shop's at home.
   defp at_home_any(market) do
     at_home = Enum.filter(Shops.keys(), &Market.domestic?(&1, market))
-
-    if market.code == "pl" do
-      dynamic(
-        [i],
-        fragment(
-          "bool_or(? = ANY(?) OR ? <> ALL(?))",
-          i.shop,
-          type(^at_home, {:array, :string}),
-          i.shop,
-          type(^Shops.keys(), {:array, :string})
-        )
-      )
-    else
-      dynamic([i], fragment("bool_or(? = ANY(?))", i.shop, type(^at_home, {:array, :string})))
-    end
+    dynamic([i], fragment("bool_or(? = ANY(?))", i.shop, type(^at_home, {:array, :string})))
   end
 
   defp counted_in_stock?(offer), do: offer.in_stock and is_nil(offer.grading)
@@ -1284,10 +1269,8 @@ defmodule TcgCheap.Cards.Guide do
     end
   end
 
-  # A shop no longer configured has only Polish offers left, which Poland
-  # still counts as its own (`Market.terms/2`).
-  defp counted(%Market{code: "pl"}, keys),
-    do: dynamic([o], o.shop in ^keys or o.shop not in ^Shops.keys())
+  # Poland's prices are the offers' own (`price`), so it needs no `shop_price`.
+  defp counted(%Market{code: "pl"}, keys), do: dynamic([o], o.shop in ^keys)
 
   defp counted(_market, keys), do: dynamic([o], o.shop in ^keys and not is_nil(o.shop_price))
 

@@ -957,8 +957,7 @@ defmodule TcgCheapWeb.Article.Rows do
 
   defp basis(nil, _market), do: nil
 
-  # The same predicate the pricing uses (`Market.domestic?/2`): a shop removed
-  # from the configuration keeps its Polish offers priced as domestic ones.
+  # The same predicate the pricing uses (`Market.domestic?/2`).
   defp basis(shop, %Market{} = market) do
     if Market.domestic?(shop, market), do: :domestic, else: :abroad
   end
