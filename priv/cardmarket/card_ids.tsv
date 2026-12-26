@@ -1,4 +1,4 @@
-# TCGdex card id	Cardmarket product id (empty: none can be told apart)	evidence (checked 2026-11-12; basep, bwp, dpp, np and sma 2026-12-25)
+# TCGdex card id	Cardmarket product id (empty: none can be told apart)	evidence (checked 2026-11-12; basep, bwp, dpp, np and sma 2026-12-25; gym1, gym2, bog, sm115 and single cards of other sets 2026-12-26)
 2021swsh-1		McDonald's holo and non-holo are separate Cardmarket products that nothing tells apart
 2021swsh-10		McDonald's holo and non-holo are separate Cardmarket products that nothing tells apart
 2021swsh-11		McDonald's holo and non-holo are separate Cardmarket products that nothing tells apart
@@ -113,6 +113,9 @@ basep-6	275425	Only product of this name and attacks in expansion 1607; Limitles
 basep-7	275426	Only product of this name and attacks in expansion 1607; Limitless €12.35 equals its 24 Dec trend.
 basep-8	275427	Limitless €10.50 equals product 275427 only (24 Dec trend; others: 275428 €58.90).
 basep-9	275428	Limitless €58.90 equals product 275428 only (24 Dec trend; others: 275427 €10.50).
+bog-4	275414	Limitless €68.17 equals product 275414 only (26 Dec trend; others: 280570 €92.58, 362862 €90.46).
+bog-5	275415	Limitless €19.13 equals product 275415 only (26 Dec trend; others: 280571 €61.88, 362863 €71.49).
+bog-9	275419	Limitless €258.40 equals product 275419 only (26 Dec trend; others: 280575 €75.31, 362867 no trend).
 bw1-1	279739	Attacks Tackle|Vine Whip match; trend equals Limitless 0.29.
 bw1-11	279749	Attacks Mega Drain|Pin Missile match; trend equals Limitless 0.24.
 bw1-113	279851	Ultra Rare; 279851 trend 62.48 equals Limitless; 279764 is the Rare no. 26.
@@ -514,7 +517,9 @@ col1-SL6	279638	Limitless links this card number to the Cardmarket product price
 col1-SL7	279637	Limitless links this number to the Cardmarket product priced €405.53, which is 279637
 col1-SL8	279633	Limitless links this number to the Cardmarket product priced €108, which is 279633
 dp2-58	277687	Attacks Wild Spores/Extend Fungus match; Limitless price equals trend.
+dp2-91	277720	Only product of this name and attacks in expansion 1556; Limitless €0.30 equals its 25 Dec trend.
 dp2-92	277721	Attacks Scratch/Mushroom Tackle match Paras 277721; Limitless 0.14 equals trend.
+dp3-97	277850	Only product of this name and attacks in expansion 1557; Limitless €0.28 equals its 25 Dec trend.
 dp4-3	277905	Attacks Reach Over/Darkness Pursuit match; Limitless 14.95 equals trend.
 dp4-4	277906	Attacks Darkness Roar/Sleep Hole match 277906; Limitless price equals trend.
 dp4-6	277908	Porygon-Z attacks Conversion/Tri Attack match; Limitless equals trend.
@@ -868,6 +873,8 @@ ecard3-7	275265	Limitless V2-SK7 price equals 275265; 275248 is holo H06
 ecard3-72	275331	attacks Teary Eyes, Quick Turn name Cardmarket product "Ledyba [Teary Eyes | Quick Turn]"; TCGdex gave "Ledyba [Gnaw | Slam]"
 ecard3-73	275330	attacks Gnaw, Slam name Cardmarket product "Ledyba [Gnaw | Slam]"; TCGdex gave "Ledyba [Teary Eyes | Quick Turn]"
 ecard3-8	275266	Limitless V2-SK8 price equals 275266; 275249 is holo H07
+ecard3-81	275339	Only product of this name and attacks in expansion 1538; Limitless €10.43 equals its 26 Dec trend.
+ecard3-82	275340	Only product of this name and attacks in expansion 1538; Limitless €10.69 equals its 26 Dec trend.
 ecard3-85	275344	attacks Surprise Attack name Cardmarket product "Pineco [Surprise Attack]"; TCGdex gave "Pineco [Double-edge]"
 ecard3-86	275343	attacks Double-edge name Cardmarket product "Pineco [Double-edge]"; TCGdex gave "Pineco [Surprise Attack]"
 ecard3-9	275267	Limitless V2-SK9 price equals 275267; attacks Spinning Blow | Scatterbomb
@@ -943,6 +950,8 @@ ex15-31	277236	Tackle|Reverse Thrust matches; trend 0.67 equals Limitless.
 ex15-37	277242	Ram|Extra Ball matches; trend 1.15 equals Limitless.
 ex15-42	277247	Bite|Sonic Noise matches; trend 1.82 equals Limitless.
 ex15-50	277255	Sleepy Ball attack matches; trend 0.1 equals Limitless.
+ex15-56	277261	Only product of this name and attacks in expansion 1553; Limitless €0.59 equals its 26 Dec trend.
+ex15-57	277262	Only product of this name and attacks in expansion 1553; Limitless €0.50 equals its 26 Dec trend.
 ex15-68	277273	Gnaw|Dig matches; trend 0.32 equals Limitless.
 ex15-69	277274	Quick Bind attack matches; trend 0.33 equals Limitless.
 ex2-1	275778	Attacks match; trend equals Limitless price. 881759 is an empty duplicate with no prices.
@@ -1177,6 +1186,270 @@ g1-RC32	288541	Trend 130.78 equals Limitless price; RC21 keeps 288530.
 g1-RC5	288514	Charizard Recall/Combustion Blast attacks; trend 38.34 equals Limitless price.
 g1-RC6	288515	Trend 74.14 equals Limitless price.
 g1-RC9	288518	Trend 7.11 equals Limitless V2 price; 288465 belongs to g1-27.
+gym1-1	274137	Only product of this name and attacks in expansion 1529; Limitless €14.62 equals its 26 Dec trend.
+gym1-10	274146	Only product of this name and attacks in expansion 1529; Limitless €14.60 equals its 25 Dec trend.
+gym1-100	274236	Limitless €5.68 equals product 274236 only (26 Dec trend; others: 274152 €31.64).
+gym1-101	274237	Limitless €10.84 equals product 274237 only (26 Dec trend; others: 274153 €24.04).
+gym1-102	274238	Limitless €6.04 equals product 274238 only (26 Dec trend; others: 274154 €30.04).
+gym1-103	274239	Only product of this name in expansion 1529; Limitless €13.20 equals its 25 Dec trend.
+gym1-104	274240	Only product of this name in expansion 1529; Limitless €14.01 equals its 26 Dec trend.
+gym1-105	274241	Only product of this name in expansion 1529; Limitless €1.12 equals its 26 Dec trend.
+gym1-106	274242	Only product of this name in expansion 1529; Limitless €1.99 equals its 26 Dec trend.
+gym1-107	274243	Only product of this name in expansion 1529; Limitless €1.88 equals its 25 Dec trend.
+gym1-108	274244	Only product of this name in expansion 1529; Limitless €1.20 equals its 26 Dec trend.
+gym1-109	274245	Only product of this name in expansion 1529; Limitless €2.82 equals its 25 Dec trend.
+gym1-11	274147	Only product of this name and attacks in expansion 1529; Limitless €101.38 equals its 26 Dec trend.
+gym1-110	274246	Only product of this name in expansion 1529; Limitless €1.56 equals its 26 Dec trend.
+gym1-111	274247	Only product of this name in expansion 1529; Limitless €4.52 equals its 26 Dec trend.
+gym1-112	274248	Only product of this name in expansion 1529; Limitless €2.10 equals its 25 Dec trend.
+gym1-113	274249	Only product of this name in expansion 1529; Limitless €4.84 equals its 26 Dec trend.
+gym1-114	274250	Only product of this name in expansion 1529; Limitless €8.40 equals its 26 Dec trend.
+gym1-115	274251	Only product of this name in expansion 1529; Limitless €1.62 equals its 26 Dec trend.
+gym1-116	274252	Only product of this name in expansion 1529; Limitless €15.89 equals its 26 Dec trend.
+gym1-117	274253	Only product of this name in expansion 1529; Limitless €3.86 equals its 26 Dec trend.
+gym1-118	274254	Only product of this name in expansion 1529; Limitless €2.74 equals its 26 Dec trend.
+gym1-119	274255	Only product of this name in expansion 1529; Limitless €4.71 equals its 25 Dec trend.
+gym1-12	274148	Only product of this name and attacks in expansion 1529; Limitless €86.60 equals its 26 Dec trend.
+gym1-120	274256	Only product of this name in expansion 1529; Limitless €0.72 equals its 26 Dec trend.
+gym1-121	274257	Only product of this name in expansion 1529; Limitless €0.55 equals its 26 Dec trend.
+gym1-122	274258	Only product of this name in expansion 1529; Limitless €0.80 equals its 26 Dec trend.
+gym1-123	274259	Only product of this name in expansion 1529; Limitless €2.48 equals its 26 Dec trend.
+gym1-124	274260	Only product of this name in expansion 1529; Limitless €1.14 equals its 26 Dec trend.
+gym1-125	274261	Only product of this name in expansion 1529; Limitless €0.62 equals its 26 Dec trend.
+gym1-126	274262	Only product of this name in expansion 1529; Limitless €1.70 equals its 26 Dec trend.
+gym1-127	274263	Only product of this name in expansion 1529; Limitless €0.40 equals its 26 Dec trend.
+gym1-128	274264	Only product of this name in expansion 1529; Limitless €1.74 equals its 26 Dec trend.
+gym1-129	274265	Only product of this name in expansion 1529; Limitless €1.13 equals its 26 Dec trend.
+gym1-13	274149	Only product of this name and attacks in expansion 1529; Limitless €63.16 equals its 25 Dec trend.
+gym1-130	274266	Only product of this name in expansion 1529; Limitless €1.12 equals its 26 Dec trend.
+gym1-131	274267	Only product of this name in expansion 1529; Limitless €1.13 equals its 26 Dec trend.
+gym1-132	274268	Only product of this name in expansion 1529; Limitless €0.76 equals its 26 Dec trend.
+gym1-14	274150	Only product of this name and attacks in expansion 1529; Limitless €82.24 equals its 26 Dec trend.
+gym1-15	274151	Limitless €37.56 equals product 274151 only (26 Dec trend; others: 274234 €5.53).
+gym1-16	274152	Limitless €31.64 equals product 274152 only (26 Dec trend; others: 274236 €5.68).
+gym1-17	274153	Limitless €24.04 equals product 274153 only (26 Dec trend; others: 274237 €10.84).
+gym1-18	274154	Limitless €30.04 equals product 274154 only (26 Dec trend; others: 274238 €6.04).
+gym1-19	274155	Only product of this name in expansion 1529; Limitless €31.48 equals its 26 Dec trend.
+gym1-2	274138	Only product of this name and attacks in expansion 1529; Limitless €32.71 equals its 25 Dec trend.
+gym1-20	274156	Only product of this name and attacks in expansion 1529; Limitless €14.04 equals its 25 Dec trend.
+gym1-21	274157	Only product of this name and attacks in expansion 1529; Limitless €7.35 equals its 26 Dec trend.
+gym1-22	274158	Only product of this name and attacks in expansion 1529; Limitless €9.19 equals its 26 Dec trend.
+gym1-23	274159	Only product of this name and attacks in expansion 1529; Limitless €14.13 equals its 26 Dec trend.
+gym1-24	274160	Only product of this name and attacks in expansion 1529; Limitless €14.42 equals its 26 Dec trend.
+gym1-25	274161	Only product of this name and attacks in expansion 1529; Limitless €15.02 equals its 26 Dec trend.
+gym1-26	274162	Only product of this name and attacks in expansion 1529; Limitless €12.69 equals its 25 Dec trend.
+gym1-27	274163	Only product of this name and attacks in expansion 1529; Limitless €8.13 equals its 26 Dec trend.
+gym1-28	274164	Only product of this name and attacks in expansion 1529; Limitless €13.27 equals its 25 Dec trend.
+gym1-29	274165	Only product of this name and attacks in expansion 1529; Limitless €12.01 equals its 26 Dec trend.
+gym1-3	274139	Only product of this name and attacks in expansion 1529; Limitless €43.64 equals its 25 Dec trend.
+gym1-30	274166	Only product of this name and attacks in expansion 1529; Limitless €8.25 equals its 26 Dec trend.
+gym1-31	274167	Only product of this name and attacks in expansion 1529; Limitless €17.19 equals its 25 Dec trend.
+gym1-32	274168	Only product of this name and attacks in expansion 1529; Limitless €11.76 equals its 26 Dec trend.
+gym1-33	274169	Only product of this name and attacks in expansion 1529; Limitless €52.84 equals its 26 Dec trend.
+gym1-34	274170	Only product of this name and attacks in expansion 1529; Limitless €8.70 equals its 26 Dec trend.
+gym1-35	274171	Only product of this name and attacks in expansion 1529; Limitless €5.75 equals its 26 Dec trend.
+gym1-36	274172	Only product of this name and attacks in expansion 1529; Limitless €3.27 equals its 26 Dec trend.
+gym1-37	274173	Only product of this name and attacks in expansion 1529; Limitless €4.08 equals its 25 Dec trend.
+gym1-38	274174	Only product of this name and attacks in expansion 1529; Limitless €3.01 equals its 25 Dec trend.
+gym1-39	274175	Only product of this name and attacks in expansion 1529; Limitless €3.23 equals its 26 Dec trend.
+gym1-4	274140	Only product of this name and attacks in expansion 1529; Limitless €59.18 equals its 26 Dec trend.
+gym1-40	274176	Only product of this name and attacks in expansion 1529; Limitless €1.90 equals its 26 Dec trend.
+gym1-41	274177	Only product of this name and attacks in expansion 1529; Limitless €2.58 equals its 26 Dec trend.
+gym1-42	274178	Only product of this name and attacks in expansion 1529; Limitless €10.06 equals its 25 Dec trend.
+gym1-43	274179	Only product of this name and attacks in expansion 1529; Limitless €3.33 equals its 26 Dec trend.
+gym1-44	274180	Only product of this name and attacks in expansion 1529; Limitless €2.80 equals its 25 Dec trend.
+gym1-45	274181	Only product of this name and attacks in expansion 1529; Limitless €3.50 equals its 26 Dec trend.
+gym1-46	274182	Only product of this name and attacks in expansion 1529; Limitless €3.24 equals its 26 Dec trend.
+gym1-47	274183	Only product of this name and attacks in expansion 1529; Limitless €5.32 equals its 26 Dec trend.
+gym1-48	274184	Only product of this name and attacks in expansion 1529; Limitless €5.34 equals its 26 Dec trend.
+gym1-49	274185	Only product of this name and attacks in expansion 1529; Limitless €2.65 equals its 26 Dec trend.
+gym1-5	274141	Only product of this name and attacks in expansion 1529; Limitless €0.02 equals its 26 Dec trend.
+gym1-50	274186	Only product of this name and attacks in expansion 1529; Limitless €2.14 equals its 26 Dec trend.
+gym1-51	274187	Only product of this name and attacks in expansion 1529; Limitless €2.07 equals its 25 Dec trend.
+gym1-52	274188	Only product of this name and attacks in expansion 1529; Limitless €1.03 equals its 25 Dec trend.
+gym1-53	274189	Only product of this name and attacks in expansion 1529; Limitless €1.84 equals its 26 Dec trend.
+gym1-54	274190	Only product of this name and attacks in expansion 1529; Limitless €8.10 equals its 25 Dec trend.
+gym1-55	274191	Only product of this name and attacks in expansion 1529; Limitless €3.70 equals its 25 Dec trend.
+gym1-56	274192	Only product of this name and attacks in expansion 1529; Limitless €2.78 equals its 25 Dec trend.
+gym1-57	274193	Only product of this name and attacks in expansion 1529; Limitless €3.41 equals its 25 Dec trend.
+gym1-58	274194	Only product of this name and attacks in expansion 1529; Limitless €18.43 equals its 26 Dec trend.
+gym1-59	274195	Only product of this name and attacks in expansion 1529; Limitless €4.35 equals its 25 Dec trend.
+gym1-6	274142	Only product of this name and attacks in expansion 1529; Limitless €30.36 equals its 26 Dec trend.
+gym1-60	274196	Only product of this name and attacks in expansion 1529; Limitless €3.69 equals its 25 Dec trend.
+gym1-61	274197	Only product of this name and attacks in expansion 1529; Limitless €6.63 equals its 25 Dec trend.
+gym1-62	274198	Only product of this name and attacks in expansion 1529; Limitless €3.11 equals its 25 Dec trend.
+gym1-63	274199	Only product of this name and attacks in expansion 1529; Limitless €1.28 equals its 26 Dec trend.
+gym1-64	274200	Only product of this name and attacks in expansion 1529; Limitless €1.93 equals its 25 Dec trend.
+gym1-65	274201	Only product of this name and attacks in expansion 1529; Limitless €3.20 equals its 26 Dec trend.
+gym1-66	274202	Only product of this name and attacks in expansion 1529; Limitless €0.52 equals its 25 Dec trend.
+gym1-67	274203	Only product of this name and attacks in expansion 1529; Limitless €0.63 equals its 25 Dec trend.
+gym1-68	274204	Only product of this name and attacks in expansion 1529; Limitless €2.50 equals its 26 Dec trend.
+gym1-69	274205	Only product of this name and attacks in expansion 1529; Limitless €0.98 equals its 26 Dec trend.
+gym1-7	274143	Only product of this name and attacks in expansion 1529; Limitless €46.29 equals its 25 Dec trend.
+gym1-70	274206	Only product of this name and attacks in expansion 1529; Limitless €0.86 equals its 25 Dec trend.
+gym1-71	274207	Only product of this name and attacks in expansion 1529; Limitless €1.13 equals its 25 Dec trend.
+gym1-72	274208	Only product of this name and attacks in expansion 1529; Limitless €3.97 equals its 26 Dec trend.
+gym1-73	274209	Only product of this name and attacks in expansion 1529; Limitless €1.72 equals its 25 Dec trend.
+gym1-74	274210	Only product of this name and attacks in expansion 1529; Limitless €1.11 equals its 25 Dec trend.
+gym1-75	274211	Only product of this name and attacks in expansion 1529; Limitless €1.24 equals its 26 Dec trend.
+gym1-76	274212	Only product of this name and attacks in expansion 1529; Limitless €1.11 equals its 25 Dec trend.
+gym1-77	274213	Only product of this name and attacks in expansion 1529; Limitless €0.92 equals its 26 Dec trend.
+gym1-78	274214	Only product of this name and attacks in expansion 1529; Limitless €0.84 equals its 26 Dec trend.
+gym1-79	274215	Only product of this name and attacks in expansion 1529; Limitless €1.05 equals its 26 Dec trend.
+gym1-8	274144	Only product of this name and attacks in expansion 1529; Limitless €40.07 equals its 26 Dec trend.
+gym1-80	274216	Only product of this name and attacks in expansion 1529; Limitless €1.24 equals its 26 Dec trend.
+gym1-81	274217	Only product of this name and attacks in expansion 1529; Limitless €7.13 equals its 26 Dec trend.
+gym1-82	274218	Only product of this name and attacks in expansion 1529; Limitless €0.87 equals its 26 Dec trend.
+gym1-83	274219	Only product of this name and attacks in expansion 1529; Limitless €1.07 equals its 26 Dec trend.
+gym1-84	274220	Only product of this name and attacks in expansion 1529; Limitless €0.99 equals its 25 Dec trend.
+gym1-85	274221	Only product of this name and attacks in expansion 1529; Limitless €0.97 equals its 25 Dec trend.
+gym1-86	274222	Only product of this name and attacks in expansion 1529; Limitless €0.94 equals its 25 Dec trend.
+gym1-87	274223	Only product of this name and attacks in expansion 1529; Limitless €2.14 equals its 25 Dec trend.
+gym1-88	274224	Only product of this name and attacks in expansion 1529; Limitless €2.49 equals its 25 Dec trend.
+gym1-89	274225	Only product of this name and attacks in expansion 1529; Limitless €1.46 equals its 26 Dec trend.
+gym1-9	274145	Limitless €32.58 equals product 274145 only (25 Dec trend; others: 275575 €24.64).
+gym1-90	274226	Only product of this name and attacks in expansion 1529; Limitless €0.99 equals its 26 Dec trend.
+gym1-91	274227	Only product of this name and attacks in expansion 1529; Limitless €0.92 equals its 26 Dec trend.
+gym1-92	274228	Only product of this name and attacks in expansion 1529; Limitless €1.88 equals its 26 Dec trend.
+gym1-93	274229	Only product of this name and attacks in expansion 1529; Limitless €4.62 equals its 25 Dec trend.
+gym1-94	274230	Only product of this name and attacks in expansion 1529; Limitless €1.08 equals its 25 Dec trend.
+gym1-95	274231	Only product of this name and attacks in expansion 1529; Limitless €4.62 equals its 25 Dec trend.
+gym1-96	274232	Only product of this name and attacks in expansion 1529; Limitless €1.31 equals its 26 Dec trend.
+gym1-97	274233	Only product of this name in expansion 1529; Limitless €18.84 equals its 25 Dec trend.
+gym1-98	274234	Limitless €5.53 equals product 274234 only (26 Dec trend; others: 274151 €37.56).
+gym1-99	274235	Only product of this name in expansion 1529; Limitless €10.07 equals its 26 Dec trend.
+gym2-1	274269	Only product of this name and attacks in expansion 1530; Limitless €64.73 equals its 26 Dec trend.
+gym2-10	274278	Only product of this name and attacks in expansion 1530; Limitless €54.13 equals its 25 Dec trend.
+gym2-100	274368	Limitless €5.78 equals product 274368 only (25 Dec trend; others: 274285 €39.74).
+gym2-101	274369	Only product of this name in expansion 1530; Limitless €7.86 equals its 25 Dec trend.
+gym2-102	274370	Only product of this name in expansion 1530; Limitless €9.54 equals its 25 Dec trend.
+gym2-103	274371	Only product of this name in expansion 1530; Limitless €21.38 equals its 25 Dec trend.
+gym2-104	274372	Limitless €11.79 equals product 274372 only (25 Dec trend; others: 274286 €90.46).
+gym2-105	274373	Only product of this name in expansion 1530; Limitless €13.74 equals its 25 Dec trend.
+gym2-106	274374	Limitless €5.37 equals product 274374 only (25 Dec trend; others: 274287 €34.27).
+gym2-107	274375	Only product of this name in expansion 1530; Limitless €5.84 equals its 25 Dec trend.
+gym2-108	274376	Only product of this name in expansion 1530; Limitless €13.95 equals its 25 Dec trend.
+gym2-109	274377	Only product of this name in expansion 1530; Limitless €7.28 equals its 25 Dec trend.
+gym2-11	274279	Only product of this name and attacks in expansion 1530; Limitless €83.10 equals its 25 Dec trend.
+gym2-110	274378	Limitless €8.32 equals product 274378 only (25 Dec trend; others: 274288 €28.58).
+gym2-111	274379	Only product of this name in expansion 1530; Limitless €7.08 equals its 25 Dec trend.
+gym2-112	274380	Only product of this name in expansion 1530; Limitless €4.99 equals its 25 Dec trend.
+gym2-113	274381	Only product of this name in expansion 1530; Limitless €1.33 equals its 25 Dec trend.
+gym2-114	274382	Only product of this name in expansion 1530; Limitless €1.72 equals its 25 Dec trend.
+gym2-115	274383	Only product of this name in expansion 1530; Limitless €4.06 equals its 25 Dec trend.
+gym2-116	274384	Only product of this name in expansion 1530; Limitless €3.20 equals its 25 Dec trend.
+gym2-117	274385	Only product of this name in expansion 1530; Limitless €3.64 equals its 25 Dec trend.
+gym2-118	274386	Only product of this name in expansion 1530; Limitless €43.59 equals its 25 Dec trend.
+gym2-119	274387	Only product of this name in expansion 1530; Limitless €2.81 equals its 25 Dec trend.
+gym2-12	274280	Only product of this name and attacks in expansion 1530; Limitless €49.37 equals its 26 Dec trend.
+gym2-120	274388	Only product of this name in expansion 1530; Limitless €5.41 equals its 25 Dec trend.
+gym2-121	274389	Only product of this name in expansion 1530; Limitless €6.16 equals its 26 Dec trend.
+gym2-122	274390	Only product of this name in expansion 1530; Limitless €2.06 equals its 26 Dec trend.
+gym2-123	274391	Only product of this name in expansion 1530; Limitless €2.18 equals its 26 Dec trend.
+gym2-124	274392	Only product of this name in expansion 1530; Limitless €1.39 equals its 26 Dec trend.
+gym2-125	274393	Only product of this name in expansion 1530; Limitless €1.50 equals its 26 Dec trend.
+gym2-126	274394	Only product of this name in expansion 1530; Limitless €1.31 equals its 26 Dec trend.
+gym2-127	274395	Only product of this name in expansion 1530; Limitless €1.55 equals its 25 Dec trend.
+gym2-128	274396	Only product of this name in expansion 1530; Limitless €1.12 equals its 26 Dec trend.
+gym2-129	274397	Only product of this name in expansion 1530; Limitless €1.17 equals its 25 Dec trend.
+gym2-13	274281	Only product of this name and attacks in expansion 1530; Limitless €238.27 equals its 26 Dec trend.
+gym2-130	274398	Only product of this name in expansion 1530; Limitless €1.91 equals its 25 Dec trend.
+gym2-131	274399	Only product of this name in expansion 1530; Limitless €0.88 equals its 25 Dec trend.
+gym2-132	274400	Only product of this name in expansion 1530; Limitless €1.69 equals its 25 Dec trend.
+gym2-14	274282	Only product of this name and attacks in expansion 1530; Limitless €6.02 equals its 26 Dec trend.
+gym2-15	274283	Only product of this name and attacks in expansion 1530; Limitless €66.73 equals its 25 Dec trend.
+gym2-16	274284	Only product of this name and attacks in expansion 1530; Limitless €72.67 equals its 26 Dec trend.
+gym2-17	274285	Limitless €39.74 equals product 274285 only (26 Dec trend; others: 274368 €6.99).
+gym2-18	274286	Limitless €90.46 equals product 274286 only (26 Dec trend; others: 274372 €11.49).
+gym2-19	274287	Limitless €34.27 equals product 274287 only (26 Dec trend; others: 274374 €4.86).
+gym2-2	274270	Only product of this name and attacks in expansion 1530; Limitless €345.32 equals its 26 Dec trend.
+gym2-20	274288	Limitless €28.58 equals product 274288 only (26 Dec trend; others: 274378 €12.13).
+gym2-21	274289	Only product of this name and attacks in expansion 1530; Limitless €21.59 equals its 26 Dec trend.
+gym2-22	274290	Only product of this name and attacks in expansion 1530; Limitless €7.39 equals its 25 Dec trend.
+gym2-23	274291	Only product of this name and attacks in expansion 1530; Limitless €19.48 equals its 25 Dec trend.
+gym2-24	274292	Only product of this name and attacks in expansion 1530; Limitless €12.00 equals its 25 Dec trend.
+gym2-25	274293	Only product of this name and attacks in expansion 1530; Limitless €19.59 equals its 25 Dec trend.
+gym2-26	274294	Only product of this name and attacks in expansion 1530; Limitless €10.31 equals its 25 Dec trend.
+gym2-27	274295	Only product of this name and attacks in expansion 1530; Limitless €7.56 equals its 26 Dec trend.
+gym2-28	274296	Only product of this name and attacks in expansion 1530; Limitless €34.62 equals its 25 Dec trend.
+gym2-29	274297	Only product of this name and attacks in expansion 1530; Limitless €135.73 equals its 25 Dec trend.
+gym2-3	274271	Only product of this name and attacks in expansion 1530; Limitless €54.73 equals its 26 Dec trend.
+gym2-30	274298	Only product of this name and attacks in expansion 1530; Limitless €7.14 equals its 25 Dec trend.
+gym2-31	274299	Only product of this name and attacks in expansion 1530; Limitless €6.74 equals its 25 Dec trend.
+gym2-32	274300	Only product of this name and attacks in expansion 1530; Limitless €3.19 equals its 25 Dec trend.
+gym2-33	274301	Only product of this name and attacks in expansion 1530; Limitless €2.13 equals its 25 Dec trend.
+gym2-34	274302	Only product of this name and attacks in expansion 1530; Limitless €3.61 equals its 25 Dec trend.
+gym2-35	274303	Only product of this name and attacks in expansion 1530; Limitless €4.15 equals its 25 Dec trend.
+gym2-36	274304	Only product of this name and attacks in expansion 1530; Limitless €4.17 equals its 25 Dec trend.
+gym2-37	274305	Only product of this name and attacks in expansion 1530; Limitless €5.77 equals its 25 Dec trend.
+gym2-38	274306	Only product of this name and attacks in expansion 1530; Limitless €9.27 equals its 25 Dec trend.
+gym2-39	274307	Only product of this name and attacks in expansion 1530; Limitless €10.41 equals its 25 Dec trend.
+gym2-4	274272	Only product of this name and attacks in expansion 1530; Limitless €163.96 equals its 26 Dec trend.
+gym2-40	274308	Only product of this name and attacks in expansion 1530; Limitless €7.50 equals its 25 Dec trend.
+gym2-41	274309	Only product of this name and attacks in expansion 1530; Limitless €12.80 equals its 25 Dec trend.
+gym2-42	274310	Only product of this name and attacks in expansion 1530; Limitless €2.98 equals its 25 Dec trend.
+gym2-43	274311	Only product of this name and attacks in expansion 1530; Limitless €13.24 equals its 25 Dec trend.
+gym2-44	274312	Only product of this name and attacks in expansion 1530; Limitless €2.09 equals its 25 Dec trend.
+gym2-45	274313	Only product of this name and attacks in expansion 1530; Limitless €1.70 equals its 25 Dec trend.
+gym2-46	274314	Only product of this name and attacks in expansion 1530; Limitless €2.48 equals its 25 Dec trend.
+gym2-47	274315	Only product of this name and attacks in expansion 1530; Limitless €1.81 equals its 25 Dec trend.
+gym2-48	274316	Only product of this name and attacks in expansion 1530; Limitless €2.17 equals its 25 Dec trend.
+gym2-49	274317	Only product of this name and attacks in expansion 1530; Limitless €2.85 equals its 26 Dec trend.
+gym2-5	274273	Only product of this name and attacks in expansion 1530; Limitless €108.27 equals its 26 Dec trend.
+gym2-50	274318	Only product of this name and attacks in expansion 1530; Limitless €3.52 equals its 25 Dec trend.
+gym2-51	274319	Only product of this name and attacks in expansion 1530; Limitless €15.91 equals its 25 Dec trend.
+gym2-52	274320	Only product of this name and attacks in expansion 1530; Limitless €3.46 equals its 25 Dec trend.
+gym2-53	274321	Only product of this name and attacks in expansion 1530; Limitless €2.24 equals its 25 Dec trend.
+gym2-54	274322	Only product of this name and attacks in expansion 1530; Limitless €4.97 equals its 25 Dec trend.
+gym2-55	274323	Only product of this name and attacks in expansion 1530; Limitless €9.46 equals its 25 Dec trend.
+gym2-56	274324	Only product of this name and attacks in expansion 1530; Limitless €7.94 equals its 25 Dec trend.
+gym2-57	274325	Only product of this name and attacks in expansion 1530; Limitless €2.13 equals its 25 Dec trend.
+gym2-58	274326	Only product of this name and attacks in expansion 1530; Limitless €4.93 equals its 25 Dec trend.
+gym2-59	274327	Only product of this name and attacks in expansion 1530; Limitless €4.00 equals its 25 Dec trend.
+gym2-6	274274	Only product of this name and attacks in expansion 1530; Limitless €38.11 equals its 26 Dec trend.
+gym2-60	274328	Only product of this name and attacks in expansion 1530; Limitless €8.65 equals its 25 Dec trend.
+gym2-61	274329	Only product of this name and attacks in expansion 1530; Limitless €1.07 equals its 26 Dec trend.
+gym2-62	274330	Only product of this name and attacks in expansion 1530; Limitless €2.10 equals its 25 Dec trend.
+gym2-63	274331	Only product of this name and attacks in expansion 1530; Limitless €1.90 equals its 25 Dec trend.
+gym2-64	274332	Only product of this name and attacks in expansion 1530; Limitless €1.50 equals its 26 Dec trend.
+gym2-65	274333	Only product of this name and attacks in expansion 1530; Limitless €1.32 equals its 26 Dec trend.
+gym2-66	274334	Only product of this name and attacks in expansion 1530; Limitless €3.77 equals its 25 Dec trend.
+gym2-67	274335	Only product of this name and attacks in expansion 1530; Limitless €1.54 equals its 25 Dec trend.
+gym2-68	274336	Only product of this name and attacks in expansion 1530; Limitless €2.11 equals its 26 Dec trend.
+gym2-69	274337	Only product of this name and attacks in expansion 1530; Limitless €3.90 equals its 26 Dec trend.
+gym2-7	274275	Only product of this name and attacks in expansion 1530; Limitless €0.02 equals its 26 Dec trend.
+gym2-70	274338	Only product of this name and attacks in expansion 1530; Limitless €2.44 equals its 26 Dec trend.
+gym2-71	274339	Only product of this name and attacks in expansion 1530; Limitless €1.31 equals its 25 Dec trend.
+gym2-72	274340	Only product of this name and attacks in expansion 1530; Limitless €1.48 equals its 25 Dec trend.
+gym2-73	274341	Only product of this name and attacks in expansion 1530; Limitless €3.46 equals its 25 Dec trend.
+gym2-74	274342	Only product of this name and attacks in expansion 1530; Limitless €2.42 equals its 25 Dec trend.
+gym2-75	274343	Only product of this name and attacks in expansion 1530; Limitless €0.96 equals its 26 Dec trend.
+gym2-76	274344	Only product of this name and attacks in expansion 1530; Limitless €1.66 equals its 26 Dec trend.
+gym2-77	274345	Only product of this name and attacks in expansion 1530; Limitless €2.22 equals its 25 Dec trend.
+gym2-78	274346	Only product of this name and attacks in expansion 1530; Limitless €1.48 equals its 26 Dec trend.
+gym2-79	274347	Only product of this name and attacks in expansion 1530; Limitless €1.28 equals its 25 Dec trend.
+gym2-8	274276	Only product of this name and attacks in expansion 1530; Limitless €33.56 equals its 26 Dec trend.
+gym2-80	274348	Only product of this name and attacks in expansion 1530; Limitless €2.24 equals its 26 Dec trend.
+gym2-81	274349	Only product of this name and attacks in expansion 1530; Limitless €1.77 equals its 26 Dec trend.
+gym2-82	274350	Only product of this name and attacks in expansion 1530; Limitless €1.17 equals its 26 Dec trend.
+gym2-83	274351	Only product of this name and attacks in expansion 1530; Limitless €1.07 equals its 26 Dec trend.
+gym2-84	274352	Only product of this name and attacks in expansion 1530; Limitless €10.50 equals its 25 Dec trend.
+gym2-85	274353	Only product of this name and attacks in expansion 1530; Limitless €1.25 equals its 26 Dec trend.
+gym2-86	274354	Only product of this name and attacks in expansion 1530; Limitless €1.94 equals its 25 Dec trend.
+gym2-87	274355	Only product of this name and attacks in expansion 1530; Limitless €1.63 equals its 25 Dec trend.
+gym2-88	274356	Only product of this name and attacks in expansion 1530; Limitless €3.06 equals its 25 Dec trend.
+gym2-89	274357	Only product of this name and attacks in expansion 1530; Limitless €1.71 equals its 26 Dec trend.
+gym2-9	274277	Only product of this name and attacks in expansion 1530; Limitless €479.46 equals its 25 Dec trend.
+gym2-90	274358	Only product of this name and attacks in expansion 1530; Limitless €14.26 equals its 25 Dec trend.
+gym2-91	274359	Only product of this name and attacks in expansion 1530; Limitless €1.13 equals its 26 Dec trend.
+gym2-92	274360	Only product of this name and attacks in expansion 1530; Limitless €1.68 equals its 25 Dec trend.
+gym2-93	274361	Only product of this name and attacks in expansion 1530; Limitless €1.70 equals its 25 Dec trend.
+gym2-94	274362	Only product of this name and attacks in expansion 1530; Limitless €2.79 equals its 25 Dec trend.
+gym2-95	274363	Only product of this name and attacks in expansion 1530; Limitless €1.32 equals its 26 Dec trend.
+gym2-96	274364	Only product of this name and attacks in expansion 1530; Limitless €4.34 equals its 26 Dec trend.
+gym2-97	274365	Only product of this name and attacks in expansion 1530; Limitless €6.16 equals its 25 Dec trend.
+gym2-98	274366	Only product of this name and attacks in expansion 1530; Limitless €1.95 equals its 26 Dec trend.
+gym2-99	274367	Only product of this name and attacks in expansion 1530; Limitless €3.37 equals its 25 Dec trend.
 hgss1-105	279077	Attacks Conductivity/Lightning Crush match Prime product; trend equals Limitless 16.74
 hgss1-106	279078	Attacks Blissful Nurse/Strength match; trend equals Limitless 11.50
 hgss1-108	279080	Attacks Rain Dance/Hydro Crunch match; trend equals Limitless 48.53
@@ -1219,12 +1492,16 @@ hgss4-26	279556	Attacks Vital Throw/Hundred Furious Punches match; trend equals 
 hgss4-3	279533	Attacks Future Sight/Leaf Bind match; trend equals Limitless 9.08
 hgss4-34	279564	Attacks Rollout/Lightning Strike match; trend equals Limitless 0.19
 hgss4-54	279584	Attacks Shoot Through/U-turn match; trend equals Limitless 0.10
+hgss4-69	279599	Only product of this name and attacks in expansion 1569; Limitless €0.23 equals its 25 Dec trend.
+hgss4-70	279600	Only product of this name and attacks in expansion 1569; Limitless €0.26 equals its 25 Dec trend.
 hgss4-92	279622	Attacks Forest Breath/Time Circle match; trend equals Limitless 343.36
 hgss4-93	279623	Attacks Energymite/Gigashock match; trend equals Limitless 53.94
 hgss4-95	279625	Attacks Fighting Tag/Crushing Punch/Champ Buster match; trend equals Limitless 52.50
 hgss4-98	279628	Attacks Insight/Linear Attack/Sonicboom match; trend equals Limitless 35.36
 hgss4-99	279629	Limitless slug Top; trend equals 108.05
 lc-29		Limitless slug is Venusaur-LC18 (wrong card), two identical-name products with no way to tell which is Mewtwo 29.
+lc-82	274847	Only product of this name and attacks in expansion 1535; Limitless €0.54 equals its 26 Dec trend.
+lc-83	274848	Only product of this name and attacks in expansion 1535; Limitless €0.22 equals its 26 Dec trend.
 me02.5-175	869786	Four identical-attack products; only 869786 (exp 6395) trend 0.03 equals Limitless; others 0.14-0.15; set expansion unclear
 me06-090	918918	Name differs (Adventuring Lantern) but trend 0.02 equals Limitless price; no sibling conflict.
 me06-094	918923	Lava Tube [Left] trend 0.36 equals Limitless 0.36 for no. 094; distinct from 095.
@@ -1458,6 +1735,11 @@ sm10-114	372404	Grandiose Fangs attack matches; trend 0.12 equals Limitless.
 sm10-130	370790	Trend 33.8 equals Limitless V1 UNB130.
 sm10-154	372442	Digicharge/Sharp Point attacks match; trend equals Limitless 0.10.
 sm10-155	372443	Quick Draw/Ram attacks match; trend 0.25 equals Limitless.
+sm10-174	372459	Only product of this name in expansion 2437; Limitless €0.14 equals its 26 Dec trend.
+sm10-175	372460	Limitless €0.24 equals product 372460 only (26 Dec trend; others: 372496 €68.17).
+sm10-177	372462	Limitless €0.17 equals product 372462 only (26 Dec trend; others: 372492 €29.62).
+sm10-178	372463	Only product of this name in expansion 2437; Limitless €0.30 equals its 26 Dec trend.
+sm10-184	372468	Limitless €0.75 equals product 372468 only (26 Dec trend; others: 372494 €64.81).
 sm10-191	372473	Trend 29.47 equals Limitless V2 UNB191; pokemontcg.io 16 is above regular V1.
 sm10-192	372474	Trend 32 equals Limitless V3 UNB192; pokemontcg.io 62 confirms secret printing.
 sm10-196	372478	Trend 40.33 equals Limitless V2 UNB196.
@@ -1468,6 +1750,9 @@ sm10-200	372482	Trend 69.55 equals Limitless V2 UNB200.
 sm10-201	372483	Trend 436.7 equals Limitless V3 UNB201; pokemontcg.io 232 confirms secret.
 sm10-204	372486	Trend 66.71 equals Limitless V2 UNB204; pokemontcg.io 59.6 agrees.
 sm10-205	372487	Trend 1020 equals Limitless V3 UNB205; pokemontcg.io 297 confirms secret.
+sm10-209	372496	Limitless €69.51 equals product 372496 only (25 Dec trend; others: 372460 €0.24).
+sm10-211	372492	Limitless €29.62 equals product 372492 only (26 Dec trend; others: 372462 €0.17).
+sm10-213	372494	Limitless €60.79 equals product 372494 only (25 Dec trend; others: 372468 €0.75).
 sm10-26	372318	Singe attack matches; trend equals Limitless 0.07.
 sm10-27	372319	Caturday/Big Bite attacks match; trend 0.12 equals Limitless.
 sm10-36	372327	Round 'n' Round/Watering attacks match; trend equals Limitless 0.11.
@@ -1496,7 +1781,11 @@ sm11-151	388552	Hurricane Charge|Dragon Impact matches 388552; trend 6.36 equals
 sm11-152	388547	GX attacks match; trend 10.67 equals Limitless V1 price.
 sm11-167	388622	Lazy Howl|Hang Down matches; trend equals Limitless.
 sm11-168	388627	Scratch|Boundless Power matches; trend 0.18 equals Limitless.
+sm11-188	388727	Limitless €0.12 equals product 388727 only (26 Dec trend; others: 388942 €36.67).
+sm11-202	388797	Limitless €0.69 equals product 388797 only (26 Dec trend; others: 388962 €178.17).
 sm11-218	388877	Four+ same-name products; 388877 equals Limitless 220.88 (V3 slug); current 849811 differs.
+sm11-231	388942	Limitless €33.19 equals product 388942 only (25 Dec trend; others: 388727 €0.12).
+sm11-235	388962	Limitless €177.49 equals product 388962 only (25 Dec trend; others: 388797 €0.69).
 sm11-27	387967	Trend 0.22 equals Limitless V1 price for no. 27; identical attacks.
 sm11-28	387972	Trend 0.37 equals Limitless V2 price for no. 28.
 sm11-33	387997	Live Coal attack matches; trend equals Limitless.
@@ -1516,13 +1805,36 @@ sm115-25	394767	attacks Wrap name Cardmarket product "Ekans [Wrap]"; TCGdex gave
 sm115-26	394722	attacks Tail Whap name Cardmarket product "Ekans [Tail Whap]"; TCGdex gave "Ekans [Wrap]"
 sm115-38	394597	Lead|Pound matches; trend equals Limitless.
 sm115-39	394652	Pound|Moon Dance matches; trend 0.16 equals Limitless.
+sm115-45	394572	Only product of this name and attacks in expansion 2514; Limitless €0.19 equals its 25 Dec trend.
 sm115-48	396647	attacks Curiosity, Spin Tackle name Cardmarket product "Eevee [Curiosity | Spin Tackle]"; TCGdex gave "Eevee [Gnaw]"
 sm115-49	394587	attacks Gnaw name Cardmarket product "Eevee [Gnaw]"; TCGdex gave "Eevee [Curiosity | Spin Tackle]"
+sm115-51	394807	Only product of this name in expansion 2514; Limitless €0.16 equals its 26 Dec trend.
+sm115-52	396657	Only product of this name in expansion 2514; Limitless €0.13 equals its 26 Dec trend.
+sm115-53	394632	Only product of this name in expansion 2514; Limitless €0.09 equals its 26 Dec trend.
+sm115-54	394582	Only product of this name in expansion 2514; Limitless €0.07 equals its 26 Dec trend.
+sm115-55	394742	Only product of this name in expansion 2514; Limitless €0.42 equals its 25 Dec trend.
+sm115-56	394617	Only product of this name in expansion 2514; Limitless €0.25 equals its 25 Dec trend.
+sm115-57	394717	Limitless €0.10 equals product 394717 only (26 Dec trend; others: 396677 €4.42).
+sm115-59	394627	Only product of this name in expansion 2514; Limitless €0.13 equals its 26 Dec trend.
+sm115-60	394622	Only product of this name in expansion 2514; Limitless €0.10 equals its 26 Dec trend.
+sm115-61	394577	Only product of this name in expansion 2514; Limitless €0.06 equals its 26 Dec trend.
+sm115-62	394752	Only product of this name in expansion 2514; Limitless €0.06 equals its 26 Dec trend.
+sm115-63	396662	Only product of this name in expansion 2514; Limitless €0.24 equals its 26 Dec trend.
+sm115-65	396667	Only product of this name in expansion 2514; Limitless €0.07 equals its 25 Dec trend.
+sm115-67	396677	Limitless €4.42 equals product 396677 only (26 Dec trend; others: 394717 €0.10).
 sm115-9	394737	attacks Flamethrower, Flare Blitz GX name Cardmarket product "Charizard GX [Flamethrower | Flare Blitz GX]"; TCGdex gave "Charizard GX [Wing Attack | Crimson St
 sm12-115	408224	Trend 0.87 equals Limitless price; pokemontcg.io 1.01 close; 398554 is the secret rare.
 sm12-139	408344	Trend 1.01 equals Limitless; pokemontcg.io 0.98; 398559 is the secret.
 sm12-142	408359	Limitless links this number to the Cardmarket product priced €2.77, which is 408359
 sm12-176	408504	Trend 0.76 equals Limitless; pokemontcg.io 0.66; 398519 is the secret.
+sm12-195	408584	Limitless €0.19 equals product 408584 only (26 Dec trend; others: 410659 €7.57).
+sm12-196	408589	Limitless €0.28 equals product 408589 only (26 Dec trend; others: 408744 €85.07).
+sm12-197	408594	Limitless €0.45 equals product 408594 only (26 Dec trend; others: 410664 €21.50).
+sm12-200	408599	Limitless €0.19 equals product 408599 only (26 Dec trend; others: 408754 €47.41).
+sm12-201	408604	Limitless €0.22 equals product 408604 only (26 Dec trend; others: 408759 €65.29).
+sm12-230	408744	Limitless €85.07 equals product 408744 only (26 Dec trend; others: 408589 €0.28).
+sm12-232	408754	Limitless €47.41 equals product 408754 only (26 Dec trend; others: 408599 €0.19).
+sm12-233	408759	Limitless €65.29 equals product 408759 only (26 Dec trend; others: 408604 €0.22).
 sm12-237	398524	Secret rare; trend 13.23 equals Limitless V2 price; same name/attacks as the cheap print.
 sm12-238	398529	Secret rare; trend 18.71 equals Limitless V2 price.
 sm12-239	398504	Secret rare; trend 40.35 equals Limitless V2 price.
@@ -1535,6 +1847,8 @@ sm12-245	398514	Secret rare; trend 46.76 equals Limitless V2 price.
 sm12-246	398554	Secret rare; trend 8.27 equals Limitless V2 price.
 sm12-247	398559	Secret rare; trend 18.30 equals Limitless V2 price.
 sm12-248	398519	Secret rare; trend 8.46 equals Limitless V2 price.
+sm12-266	410659	Limitless €7.57 equals product 410659 only (26 Dec trend; others: 408584 €0.19).
+sm12-267	410664	Limitless €21.50 equals product 410664 only (26 Dec trend; others: 408594 €0.45).
 sm12-29	407794	Trend 0.11 equals Limitless V1; pokemontcg.io 0.08; 398524 is the secret.
 sm12-44	407869	Trend 0.35 equals Limitless V1; pokemontcg.io 0.18; 398529 is the secret.
 sm12-54	407919	Trend 0.13 equals Limitless V1 common; 398504 is the secret.
@@ -1616,6 +1930,10 @@ sm7-11	361258	Hang Down/Harden attacks match; equals Limitless.
 sm7-116	361355	Bawl/Pound attacks match; equals Limitless.
 sm7-117	361356	Wail attack matches; equals Limitless 0.90.
 sm7-12	361259	Stampede attack matches; equals Limitless 0.08.
+sm7-126	361364	Limitless €0.12 equals product 361364 only (26 Dec trend; others: 361399 €15.84).
+sm7-145	360407	Limitless €1.42 equals product 360407 only (26 Dec trend; others: 361402 €35.92, 371635 €0.86).
+sm7-162	361399	Limitless €15.84 equals product 361399 only (26 Dec trend; others: 361364 €0.12).
+sm7-165	361402	Limitless €35.92 equals product 361402 only (26 Dec trend; others: 360407 €1.42, 371635 €0.86).
 sm7-25	361273	attacks Ember name Cardmarket product "Torchic [Ember | CES]"; TCGdex gave "Torchic [Peck | Live Coal]"
 sm7-26	361272	attacks Peck, Live Coal name Cardmarket product "Torchic [Peck | Live Coal]"; TCGdex gave "Torchic [Ember | CES]"
 sm7-30	361277	Captivating Salsa/Heat Blast attacks match; equals Limitless.
@@ -1637,6 +1955,8 @@ sm7.5-34	363506	Wrap attack matches; equals Limitless.
 sm7.5-35	363507	Tail Whap attack matches 363507, equals Limitless 0.34; 888626 has no trend.
 sm7.5-56	363528	attacks Collect, Peck name Cardmarket product "Swablu [Collect | Peck]"; TCGdex gave "Swablu [Sing]"
 sm7.5-57	363527	attacks Sing name Cardmarket product "Swablu [Sing]"; TCGdex gave "Swablu [Collect | Peck]"
+sm7.5-58	363529	Limitless €0.40 equals product 363529 only (26 Dec trend; others: 363540 €51.60).
+sm7.5-69	363540	Limitless €51.60 equals product 363540 only (26 Dec trend; others: 363529 €0.40).
 sm8-105	365742	Attacks Peck, Pin Missile match 365742; trend equals Limitless 0.13.
 sm8-11	365578	Multiply attack matches; trend equals Limitless 0.10.
 sm8-114	365751	Submerge, Bite match; trend equals Limitless.
@@ -1649,6 +1969,8 @@ sm8-161	365797	Unit Color I, Tongue Smack match; trend equals Limitless 0.28.
 sm8-162	365798	Unit Color 3, Gentle Slap match 365798; trend equals Limitless.
 sm8-163	365799	Peck Off matches; trend equals Limitless 0.09.
 sm8-164	365800	Send Back, Peck match 365800; trend equals Limitless 0.05.
+sm8-188	365822	Limitless €0.82 equals product 365822 only (26 Dec trend; others: 365846 €158.35, 426051 €36.92, 451213 €11.63, 451218 €7.81, 451223 €12.34, 451233 €25.08, 927059 no trend).
+sm8-213	365846	Limitless €158.35 equals product 365846 only (26 Dec trend; others: 365822 €0.82, 426051 €36.92, 451213 €11.63, 451218 €7.81, 451223 €12.34, 451233 €25.08, 927059 no trend).
 sm8-23	365663	attacks Ram name Cardmarket product "Wurmple [Ram]"; TCGdex gave "Wurmple [Poison Sting]"
 sm8-24	365616	attacks Poison Sting name Cardmarket product "Wurmple [Poison Sting]"; TCGdex gave "Wurmple [Ram]"
 sm8-39	365679	Smokescreen matches; trend equals Limitless 0.15.
@@ -1674,12 +1996,22 @@ sm9-117	369045	Defensive Scales, Rain Splash match 369045; trend equals Limitles
 sm9-12	368945	Ember matches 368945; trend equals Limitless 0.49.
 sm9-121	369048	Collect, Gust match; trend equals Limitless.
 sm9-122	369049	Quick Attack matches 369049; trend equals Limitless 0.07.
+sm9-127	369054	Only product of this name and attacks in expansion 2407; Limitless €0.36 equals its 25 Dec trend.
+sm9-133	369060	Limitless €0.72 equals product 369060 only (26 Dec trend; others: 407029 no trend).
+sm9-135	369062	Limitless €0.18 equals product 369062 only (26 Dec trend; others: 369097 €66.10).
+sm9-140	368074	Limitless €0.73 equals product 368074 only (26 Dec trend; others: 369099 €82.62).
+sm9-154	369079	Limitless €0.16 equals product 369079 only (26 Dec trend; others: 369106 €78.87).
+sm9-172	369097	Limitless €66.10 equals product 369097 only (26 Dec trend; others: 369062 €0.18).
+sm9-174	369099	Limitless €82.62 equals product 369099 only (26 Dec trend; others: 368074 €0.73).
+sm9-181	369106	Limitless €78.87 equals product 369106 only (26 Dec trend; others: 369079 €0.16).
 sm9-2	368935	Tangle Drag, Bug Bite match; trend equals Limitless.
 sm9-22	368954	Floating Shell, Water Gun match; trend equals Limitless 1.31.
 sm9-23	368955	Tackle, Rain Splash match 368955; trend equals Limitless 0.85.
 sm9-3	368936	Reckless Charge matches 368936; trend equals Limitless 0.11.
 sm9-34	368965	Self-Destruct matches; trend equals Limitless 0.16.
 sm9-35	368966	Charge, Smash Bomb match 368966; trend equals Limitless 0.31.
+sm9-54	368984	Only product of this name and attacks in expansion 2407; Limitless €0.21 equals its 26 Dec trend.
+sm9-57	368987	Only product of this name and attacks in expansion 2407; Limitless €0.10 equals its 26 Dec trend.
 sma-SV1	396692	Only product of this name and attacks in expansion 2514; Limitless €6.40, its trend €6.82 on 25 Dec (not the same day).
 sma-SV10	396737	Only product of this name and attacks in expansion 2514; Limitless €11.93 equals its 25 Dec trend.
 sma-SV11	396742	Only product of this name and attacks in expansion 2514; Limitless €3.52 equals its 25 Dec trend.
@@ -2270,6 +2602,7 @@ xy11-25	291617	Limitless links this card number to the Cardmarket product priced
 xy11-26	290990	Limitless links this number to the Cardmarket product priced €3.38, which is 290990
 xy11-34	291569	Attacks Mega Boost|Crabhammer match 291569; trend equals Limitless 0.26.
 xy11-35	291531	BREAK Lock On attack matches; trend equals Limitless 5.87.
+xy11-43	291536	Only product of this name and attacks in expansion 1716; Limitless €0.16 equals its 26 Dec trend.
 xy11-65	291634	Attacks match three Yveltal printings; 291634 trend equals Limitless 0.80 (pokemontcg.io 4.03 matches 295222 though).
 xy11-66	291480	BREAK Baleful Night attack matches; trend equals Limitless 7.39.
 xy11-81	291643	Attacks Geomancy|Rainbow Spear; 291643 equals Limitless 0.74, close to pokemontcg.io 0.66.
@@ -2398,6 +2731,7 @@ xy5-59	273590	Attacks Charge/Bite match; trend equals Limitless 0.23.
 xy5-60	273591	Attack Thunder Fang matches 273591; trend 0.87 equals Limitless.
 xy5-63	273594	Attacks Gnaw/Buzz Flip match; trend equals Limitless 0.15.
 xy5-64	273595	Attack Thrash matches 273595; trend 1.38 equals Limitless.
+xy5-66	273597	Only product of this name and attacks in expansion 1585; Limitless €0.24 equals its 25 Dec trend.
 xy5-68	273599	Attacks Double Kick/Poison Fang match; trend equals Limitless 1.19.
 xy5-69	273600	Attacks Poison Jab/Dynamite Punch match 273600; trend 11.74 equals Limitless.
 xy5-70	273601	Attack Lost in the Waves matches; trend equals Limitless 0.36.

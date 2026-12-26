@@ -11,7 +11,9 @@ defmodule TcgCheap.Cards.CheckedCardmarketIds do
   product's name carries the card's attacks), the Cardmarket link and price
   Limitless TCG shows for each card number, and pokemontcg.io's Cardmarket
   prices. The Hidden Fates Shiny Vault and four older promo sets, whose cards
-  TCGdex gives almost no ids, were added the same way on 2026-12-25.
+  TCGdex gives almost no ids, were added the same way on 2026-12-25, and both Gym
+  sets, Best of Game and the remaining cards without an id in sets that have
+  them on 2026-12-26.
   `TcgCheap.Cards.Sync` applies it over TCGdex's answers.
   """
 
