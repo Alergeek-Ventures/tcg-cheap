@@ -207,6 +207,11 @@ msgstr "Bara din webbläsare kommer ihåg platsen, vi sparar den inte. Avstånde
 msgid "Mamy ceny z %{days} (od %{date}). Wykres pokażemy, gdy będzie ich co najmniej %{minimum}."
 msgstr "Vi har priser för %{days} (sedan %{date}). Vi visar ett diagram när vi har priser för minst %{minimum} dagar."
 
+#: lib/tcg_cheap_web/components/price_chart.ex:37
+#, elixir-autogen, elixir-format
+msgid "Mamy ceny z %{days}. Wykres pokażemy, gdy będzie ich co najmniej %{minimum}."
+msgstr "Vi har priser för %{days}. Vi visar ett diagram när vi har priser för minst %{minimum} dagar."
+
 #: lib/tcg_cheap_web/visitor_location.ex:305
 #, elixir-autogen, elixir-format
 msgid "Miejscowości:"
@@ -597,23 +602,31 @@ msgstr "samlarpärm"
 #: lib/tcg_cheap_web/components/contents_components.ex:34
 #, elixir-autogen, elixir-format
 msgid "booster"
-msgstr "booster"
+msgid_plural "boostery"
+msgstr[0] "booster"
+msgstr[1] "boosters"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:37
 #, elixir-autogen, elixir-format
 msgid "booster %{set}"
-msgstr "booster från %{set}"
+msgid_plural "boostery %{set}"
+msgstr[0] "booster från %{set}"
+msgstr[1] "boosters från %{set}"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:44
 #: lib/tcg_cheap_web/live/booster_price_live.ex:752
 #, elixir-autogen, elixir-format
 msgid "duża karta"
-msgstr "jumbokort"
+msgid_plural "duże karty"
+msgstr[0] "jumbokort"
+msgstr[1] "jumbokort"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:47
 #, elixir-autogen, elixir-format
 msgid "duża karta %{card}"
-msgstr "jumbokortet %{card}"
+msgid_plural "duże karty %{card}"
+msgstr[0] "jumbokortet %{card}"
+msgstr[1] "jumbokort %{card}"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:82
 #, elixir-autogen, elixir-format
@@ -623,22 +636,30 @@ msgstr "figur"
 #: lib/tcg_cheap_web/components/contents_components.ex:49
 #, elixir-autogen, elixir-format
 msgid "karta"
-msgstr "kort"
+msgid_plural "karty"
+msgstr[0] "kort"
+msgstr[1] "kort"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:52
 #, elixir-autogen, elixir-format
 msgid "karta %{card}"
-msgstr "kortet %{card}"
+msgid_plural "karty %{card}"
+msgstr[0] "kortet %{card}"
+msgstr[1] "kort %{card}"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:39
 #, elixir-autogen, elixir-format
 msgid "karta promo"
-msgstr "promokort"
+msgid_plural "karty promo"
+msgstr[0] "promokort"
+msgstr[1] "promokort"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:42
 #, elixir-autogen, elixir-format
 msgid "karta promo %{card}"
-msgstr "promokortet %{card}"
+msgid_plural "karty promo %{card}"
+msgstr[0] "promokortet %{card}"
+msgstr[1] "promokort %{card}"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:79
 #: lib/tcg_cheap_web/components/contents_components.ex:442
@@ -659,7 +680,9 @@ msgstr "kortskydd"
 #: lib/tcg_cheap_web/components/contents_components.ex:69
 #, elixir-autogen, elixir-format
 msgid "kość do gry"
-msgstr "tärning"
+msgid_plural "kości do gry"
+msgstr[0] "tärning"
+msgstr[1] "tärningar"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:84
 #, elixir-autogen, elixir-format
@@ -669,7 +692,9 @@ msgstr "spelmatta"
 #: lib/tcg_cheap_web/components/contents_components.ex:72
 #, elixir-autogen, elixir-format
 msgid "moneta"
-msgstr "mynt"
+msgid_plural "monety"
+msgstr[0] "mynt"
+msgstr[1] "mynt"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:80
 #, elixir-autogen, elixir-format
@@ -2886,11 +2911,6 @@ msgstr "i %{shops}"
 msgid "%{percent} wszystkich"
 msgstr "%{percent} av alla"
 
-#: lib/tcg_cheap_web/live/card_value_live.ex:474
-#, elixir-autogen, elixir-format
-msgid "(cennik z listopada 2026). Do tego wysyłka w obie strony i miesiące czekania: na najtańszą ocenę CGC podaje około 150 dni roboczych."
-msgstr "(prislista från november 2026). Lägg till frakt åt båda hållen och månader av väntan: för den billigaste graderingen anger CGC ungefär 150 arbetsdagar."
-
 #: lib/tcg_cheap_web/social_image/card_value.ex:66
 #, elixir-autogen, elixir-format
 msgid "1 na %{count}"
@@ -3341,11 +3361,6 @@ msgstr "under %{price}"
 #, elixir-autogen, elixir-format
 msgid "rekordy opisujemy tutaj"
 msgstr "rekorden beskriver vi här"
-
-#: lib/tcg_cheap_web/live/card_value_live.ex:470
-#, elixir-autogen, elixir-format
-msgid "w CGC najtaniej 17 dolarów za kartę przy 25 kartach naraz albo 20 dolarów za jedną"
-msgstr "hos CGC från 17 dollar per kort vid 25 kort samtidigt, eller 20 dollar för ett"
 
 #: lib/tcg_cheap_web/live/booster_price_live.ex:564
 #, elixir-autogen, elixir-format
@@ -4450,6 +4465,11 @@ msgstr "Sök bland"
 #, elixir-autogen, elixir-format
 msgid "Teraz jest w %{shops}."
 msgstr "Just nu finns den i %{shops}."
+
+#: lib/tcg_cheap_web/components/verdict_components.ex:86
+#, elixir-autogen, elixir-format
+msgid "Teraz jest w przedsprzedaży w %{shops}."
+msgstr "Just nu kan den förbokas i %{shops}."
 
 #: lib/tcg_cheap_web/components/verdict_components.ex:83
 #, elixir-autogen, elixir-format
@@ -5705,6 +5725,16 @@ msgstr "Cardmarket-trend: %{price}"
 #, elixir-autogen, elixir-format
 msgid "wzór: %{pattern}"
 msgstr "mönster: %{pattern}"
+
+#: lib/tcg_cheap_web/components/listing_components.ex:50
+#, elixir-autogen, elixir-format
+msgid "stempel: %{stamp}"
+msgstr "stämpel: %{stamp}"
+
+#: lib/tcg_cheap_web/components/listing_components.ex:51
+#, elixir-autogen, elixir-format
+msgid "ze stemplem"
+msgstr "med stämpel"
 
 #: lib/tcg_cheap_web/format.ex:265
 #, elixir-autogen, elixir-format

@@ -749,7 +749,10 @@ defmodule TcgCheapWeb.BoosterPriceLive do
   end
 
   defp card_note(%{set: set}), do: set
-  defp card_note(%{item: %{type: :oversize_card}}), do: gettext("duża karta")
+
+  defp card_note(%{item: %{type: :oversize_card} = item}),
+    do: contents_item_label(%{item | name: nil, quantity: 1})
+
   defp card_note(_card), do: nil
 
   defp card_picture(%{image: image}) when is_binary(image), do: Cards.Image.thumbnail_url(image)
