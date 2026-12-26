@@ -593,7 +593,7 @@ defmodule TcgCheapWeb.PageMarkdown do
           "Firma gradingowa ocenia stan karty w skali od 1 do 10 i zamyka ją w plastikowym etui z etykietą (slab).",
           "Firmy: PSA, CGC, Beckett, TAG, SGC (USA), ACE, MGC (Wielka Brytania), PCA (Francja), AP Grading (Niemcy).",
           "Warto przy kartach wartych setki albo tysiące złotych, w idealnym stanie, na sprzedaż. Nie warto przy kartach za kilka złotych, ze śladami gry albo do grania.",
-          "Koszt: w CGC najtaniej 17 dolarów za kartę przy 25 kartach naraz albo 20 dolarów za jedną (cennik z listopada 2026), do tego wysyłka i około 150 dni roboczych czekania."
+          "Koszt i czas oczekiwania: #{link("przewodnik po gradingu", url_for(Paths.url(Paths.page({:article, :grading}))))}."
         ])
       ),
       section(
