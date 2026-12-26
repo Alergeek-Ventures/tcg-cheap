@@ -79,10 +79,7 @@ defmodule TcgCheapWeb.SEO.Single do
     cond do
       not Region.singles?(Region.current()) ->
         # Without singles shops the page shows Cardmarket's price alone.
-        gettext("%{name} %{number}: cena na Cardmarket i warianty karty.",
-          name: card.name,
-          number: number
-        )
+        unoffered_card(page, number)
 
       answer ->
         # The price of any printing but the normal one names its printing.
@@ -99,23 +96,42 @@ defmodule TcgCheapWeb.SEO.Single do
           gettext("Ceny, stan i warianty karty.")
         ])
 
-      page.offers == [] ->
-        SEO.fit_description([
-          gettext("%{name} %{number}: cena na Cardmarket i warianty karty.",
-            name: card.name,
-            number: number
-          ),
-          gettext("Teraz żaden sklep nie ma tej karty na stanie.")
-        ])
-
-      true ->
+      # Only graded copies are in stock.
+      Enum.any?(page.offers, & &1.in_stock) and cardmarket_price?(page) ->
         gettext(
           "%{name} %{number}: brak ofert bez gradingu na stanie w sklepach. Sprawdź referencję Cardmarket i pozostałe oferty.",
           name: card.name,
           number: number
         )
+
+      Enum.any?(page.offers, & &1.in_stock) ->
+        SEO.fit_description([
+          "#{card.name} #{number}, #{page.expansion_name}.",
+          gettext("Karty z oceną (PSA, CGC): %{count}",
+            count: Enum.count(page.offers, & &1.in_stock)
+          ) <> "."
+        ])
+
+      true ->
+        SEO.fit_description([
+          unoffered_card(page, number),
+          gettext("Teraz żaden sklep nie ma tej karty na stanie.")
+        ])
     end
   end
+
+  # A card without a Cardmarket price promises none.
+  defp unoffered_card(page, number) do
+    if cardmarket_price?(page),
+      do:
+        gettext("%{name} %{number}: cena na Cardmarket i warianty karty.",
+          name: page.card.name,
+          number: number
+        ),
+      else: "#{page.card.name} #{number}, #{page.expansion_name}."
+  end
+
+  defp cardmarket_price?(page), do: Enum.any?(page.answers, & &1.reference)
 
   # A card no shop at home sells is priced without delivery: no "delivering
   # to <country>" where shops at home sell singles.
