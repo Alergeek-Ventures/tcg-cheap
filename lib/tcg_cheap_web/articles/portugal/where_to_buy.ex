@@ -114,8 +114,8 @@ defmodule TcgCheapWeb.Articles.Portugal.WhereToBuy do
       abroad_basis: abroad_basis(rows.abroad),
       abroad_unpriced: abroad_unpriced(rows.unpriced_abroad),
       # https://unicorncards.co.uk/international_shipping (2026-12-26): VAT and
-      # import duties are prepaid on orders to the EU.
-      shop_notes: %{"unicorncards" => "IVA e direitos aduaneiros incluídos"},
+      # import duties are prepaid on orders to the EU (IOSS, so up to 150 EUR).
+      shop_notes: %{"unicorncards" => "IVA e direitos aduaneiros incluídos até 150 €"},
       basis_domestic: "sem portes",
       basis_abroad: "com envio para Portugal",
       in_stock: "produtos em stock: %{count}",
@@ -161,6 +161,10 @@ defmodule TcgCheapWeb.Articles.Portugal.WhereToBuy do
     do:
       "Hoje nenhuma das %{shops} lojas portuguesas que acompanhamos tem boosters em " <>
         "inglês em stock. Os preços voltam quando as lojas tiverem stock."
+
+  defp abroad_basis(1) do
+    "Conhecemos o preço do envio para Portugal de 1 loja estrangeira, indicada abaixo."
+  end
 
   defp abroad_basis(count) do
     "Conhecemos o preço do envio para Portugal de %{count} " <>

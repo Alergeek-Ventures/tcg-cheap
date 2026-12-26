@@ -112,7 +112,7 @@ defmodule TcgCheapWeb.Articles.UnitedKingdom.ExpensiveCards do
       cards_prices: "The whole list is in %{cards}.",
       dearest: "Dearest card",
       singles: "Single-card shops",
-      singles_caption: "of %{shops} UK shops have singles in stock",
+      singles_caption: "with singles in stock, out of %{shops} in the UK",
       graded: "Graded",
       graded_caption: "offers in a slab",
       raw: "Raw",

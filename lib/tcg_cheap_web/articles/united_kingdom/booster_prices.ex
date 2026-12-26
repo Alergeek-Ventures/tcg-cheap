@@ -35,15 +35,15 @@ defmodule TcgCheapWeb.Articles.UnitedKingdom.BoosterPrices do
 
   @impl true
   def description(nil) do
-    "What a Pokémon booster costs in the UK today: the cheapest loose booster of each " <>
-      "set, and the newest set's Booster Bundle, Elite Trainer Box and Booster Box."
+    "What a Pokémon booster costs in the UK today: the cheapest of the newest " <>
+      "sets, and the latest set's Booster Bundle, Elite Trainer Box and Booster Box."
   end
 
   def description(%{rows: %{cheapest: %{basis: :domestic} = offer}}) do
     clip(
       "The cheapest loose booster of the newest sets we price is " <>
         "#{Format.price(offer.price)} at #{Shops.name(offer.shop)}, without delivery. " <>
-        "Every set's price is on the page.",
+        "The page has the price of each.",
       "The cheapest loose booster of the newest sets we price is " <>
         "#{Format.price(offer.price)}, without delivery."
     )
@@ -52,16 +52,16 @@ defmodule TcgCheapWeb.Articles.UnitedKingdom.BoosterPrices do
   def description(%{rows: %{cheapest: %{basis: :abroad} = offer, sets: sets}}) do
     clip(
       "The cheapest loose booster of #{set_scope(sets)} is #{Format.price(offer.price)} " <>
-        "at #{Shops.name(offer.shop)}, from abroad with delivery to the UK. Every " <>
-        "set's price is on the page.",
+        "at #{Shops.name(offer.shop)}, from abroad with delivery to the UK. The page " <>
+        "has the price of each.",
       "The cheapest loose booster of #{set_scope(sets)} is #{Format.price(offer.price)}, " <>
         "from abroad with delivery to the UK."
     )
   end
 
   def description(_no_offers) do
-    "What a Pokémon booster costs in the UK today: the cheapest loose booster of each " <>
-      "set, and the newest set's Booster Bundle, Elite Trainer Box and Booster Box."
+    "What a Pokémon booster costs in the UK today: the cheapest of the newest " <>
+      "sets, and the latest set's Booster Bundle, Elite Trainer Box and Booster Box."
   end
 
   # The price stays; a longer answer drops the shop and the general clause.

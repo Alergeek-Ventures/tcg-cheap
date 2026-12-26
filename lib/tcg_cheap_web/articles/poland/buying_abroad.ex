@@ -236,9 +236,9 @@ defmodule TcgCheapWeb.Articles.Poland.BuyingAbroad do
   end
 
   # https://unicorncards.co.uk/international_shipping (2026-12-26): orders to
-  # the EU come with VAT and duties prepaid, so the rules below add nothing.
+  # the EU come with VAT and duties prepaid (IOSS, so up to 150 EUR).
   defp delivered_from(%{key: "unicorncards"} = row),
-    do: Countries.fetch!(row.country).shipped_from() <> " · VAT i cło w cenie"
+    do: Countries.fetch!(row.country).shipped_from() <> " · VAT i cło w cenie do 150 €"
 
   defp delivered_from(row), do: Countries.fetch!(row.country).shipped_from()
 

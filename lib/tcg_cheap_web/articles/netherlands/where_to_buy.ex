@@ -140,8 +140,8 @@ defmodule TcgCheapWeb.Articles.Netherlands.WhereToBuy do
           abroad_shops(rows.abroad) <> " met bekende verzendkosten; hieronder staan de laagste.",
       abroad_unpriced: abroad_unpriced(rows.unpriced_abroad),
       # https://unicorncards.co.uk/international_shipping (2026-12-26): VAT and
-      # import duties are prepaid on orders to the EU.
-      shop_notes: %{"unicorncards" => "btw en invoerrechten inbegrepen"},
+      # import duties are prepaid on orders to the EU (IOSS, so up to 150 EUR).
+      shop_notes: %{"unicorncards" => "btw en invoerrechten inbegrepen tot € 150"},
       basis_domestic: "zonder verzending",
       basis_abroad: "met verzending naar Nederland",
       in_stock: "Producten op voorraad: %{count}",

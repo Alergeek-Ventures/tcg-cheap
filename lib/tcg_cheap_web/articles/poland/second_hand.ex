@@ -161,8 +161,9 @@ defmodule TcgCheapWeb.Articles.Poland.SecondHand do
       %{
         title: "Dobra cena",
         text:
-          "To 5% poniżej ceny sklepu albo trendu, a 10% powyżej to już drogo. Trend " <>
-            "nie uwzględnia stanu, więc karta gorsza niż NM powinna kosztować mniej."
+          "Co najmniej 5% poniżej trendu z wysyłką i bez niej, a ponad 10% powyżej trendu " <>
+            "z wysyłką to już drogo. Trend nie uwzględnia stanu, więc karta gorsza niż NM " <>
+            "powinna kosztować mniej."
       }
     ]
   end

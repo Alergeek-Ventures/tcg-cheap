@@ -117,8 +117,8 @@ defmodule TcgCheapWeb.Articles.Hungary.WhereToBuy do
       abroad_basis: "%{count} külföldi bolt szállítási díját ismerjük; alább a legolcsóbbak.",
       abroad_unpriced: abroad_unpriced(rows.unpriced_abroad),
       # https://unicorncards.co.uk/international_shipping (2026-12-26): VAT and
-      # import duties are prepaid on orders to the EU.
-      shop_notes: %{"unicorncards" => "áfa és vám az árban"},
+      # import duties are prepaid on orders to the EU (IOSS, so up to 150 EUR).
+      shop_notes: %{"unicorncards" => "áfa és vám az árban 150 euróig"},
       basis_domestic: "szállítási díj nélkül",
       in_stock: "%{count} termék raktáron",
       free_from: " · ingyenes szállítás %{price} felett",

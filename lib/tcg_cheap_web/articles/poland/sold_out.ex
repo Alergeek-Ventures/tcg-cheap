@@ -77,7 +77,8 @@ defmodule TcgCheapWeb.Articles.Poland.SoldOut do
   end
 
   def description(data) do
-    sets(data.domestic_count) <>
+    "Wśród najnowszych: " <>
+      sets(data.domestic_count) <>
       " " <>
       have(data.domestic_count) <>
       " dziś booster w polskim sklepie. Ceny w tych sklepach, sklepy z towarem " <>
@@ -382,7 +383,7 @@ defmodule TcgCheapWeb.Articles.Poland.SoldOut do
 
   defp count_chip(count) do
     %{
-      label: "Zestawy z boosterem",
+      label: "Najnowsze zestawy w ofercie",
       value: Format.number(count),
       caption:
         plural(count, [
@@ -589,7 +590,7 @@ defmodule TcgCheapWeb.Articles.Poland.SoldOut do
   defp in_stock?(_offer), do: false
 
   defp method do
-    "Lista obejmuje zestawy po premierze, także te bez boostera w polskim " <>
+    "Lista obejmuje najnowsze zestawy po premierze, także te bez boostera w polskim " <>
       "sklepie; ceny i stany są z tego samego dnia. Cena polskiego sklepu " <>
       "jest bez dostawy, a cena z zagranicy – z dostawą do Polski. Daty przy " <>
       "zestawach to ostatni dzień, w którym booster był w polskim sklepie."
