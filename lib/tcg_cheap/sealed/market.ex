@@ -116,8 +116,7 @@ defmodule TcgCheap.Sealed.Market do
     end
   end
 
-  # A shop no longer configured has only Polish offers left.
-  def terms(:error, %__MODULE__{code: "pl"}), do: :domestic
+  # A shop no longer configured: its last offers stay current for some days.
   def terms(:error, _market), do: :absent
 
   @doc "Whether the shop's offers are priced as the market's own, without delivery (`terms/2`)."
