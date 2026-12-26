@@ -45,27 +45,30 @@ defmodule TcgCheap.Cards.Matcher do
   # dash belongs to PSA, CGC, BGS and Beckett only: "TAG - 1/181" is a tag-team
   # label and "ACE - 8/122" a name. Graded slabs are also written out of ten
   # ("PSA 10/10", "BGS - 9.5/10"), and a grade never ends in a printed fraction:
-  # "TAG 1/181" is a card number.
+  # "TAG 1/181" is a card number. Cardmarket's service is named in full: the
+  # marketplace's name alone is no grade.
   defp grading_regex,
     do:
       CompiledRegex.get(fn ->
-        ~r/\b(?:(PSA|CGC|BGS|Beckett)\s*(?:(?:pristine|gem\s*mint|mint|perfect|black\s*label)\s*)?[-\x{2013}]?\s*(10|[1-9](?:[.,]5)?)(?:\s*\/\s*10)?(?![\d\/]|[.,]\d)|(ACE|TAG)\s*(?:(?:pristine|gem\s*mint|mint|perfect|black\s*label)\s*)?(10|[1-9](?:[.,]5)?)\b(?!\s*\/))/iu
+        ~r/\b(?:(PSA|CGC|BGS|Beckett|Cardmarket\s+Grading)\s*(?:(?:pristine|gem\s*mint|mint|perfect|black\s*label)\s*)?[-\x{2013}]?\s*(10|[1-9](?:[.,]5)?)(?:\s*\/\s*10)?(?![\d\/]|[.,]\d)|(ACE|TAG)\s*(?:(?:pristine|gem\s*mint|mint|perfect|black\s*label)\s*)?(10|[1-9](?:[.,]5)?)\b(?!\s*\/))/iu
       end)
 
   defp not_card_regex,
     do:
       CompiledRegex.get(fn ->
-        ~r/\b(deck|talia|lot|bundle|zestaw|koszulki|sleeves|booster|box|display|jumbo|oversize|proxy|replika|random|losow\w*|nahodn\w*|poskozen\w*|damaged|rip (?:and )?ship|portfolio|binder|album|toploader|playmat|komplet|pakiet)\b/u
+        ~r/\b(deck|talia|lot|bundle|zestaw|koszulki|sleeves|booster|box|display|jumbo|oversized?|proxy|replika|random|losow\w*|nahodn\w*|poskozen\w*|damaged|rip (?:and )?ship|portfolio|binder|album|toploader|playmat|komplet|pakiet)\b/u
       end)
 
   # Patterned and stamped printings, including the stamped promos of Play!
   # Pokémon prize packs ("PPS7"), Pokémon Day, holiday calendars
-  # ("Snowflake"), store events ("GameStop", "Thank you"), tournament
-  # placements ("TOP 32") and Pokémon GO's peelable Ditto.
+  # ("Snowflake"), stores and store events ("GameStop", "EB Games", "Pokemon
+  # Center", "Thank you"), a region ("Southeast Asia Promo"), tournament
+  # placements ("TOP 32"), the decks' and blisters' cracked ice foil and
+  # Pokémon GO's peelable Ditto.
   defp special_regex,
     do:
       CompiledRegex.get(fn ->
-        ~r/\b((poke|master|quick|dusk|friend|love)\s*ball(pattern)?|ball pattern|energy\s*(symbol|pattern)|stamped|stamp|cosmos|cosmic holo|galaxy holo|galactic holo|holo energy pattern|rocket reverse|prize pack|pps\s*\d+|pokemon day|snowflake|gamestop|thank you|peelable|top\s*(4|8|16|32|64|128))\b/
+        ~r/\b((poke|master|quick|dusk|friend|love)\s*ball(pattern)?|ball pattern|energy\s*(symbol|pattern)|stamped|stamp|cosmos|cosmic holo|galaxy holo|galactic holo|holo energy pattern|rocket reverse|prize pack|pps\s*\d+|pokemon day|snowflake|gamestop|eb games|pokemon center|southeast asia|cracked ice|thank you|peelable|top\s*(4|8|16|32|64|128))\b/
       end)
 
   # Celebrations' Classic Collection is 25 reprints of older cards, and shops
