@@ -104,7 +104,7 @@ defmodule TcgCheapWeb.Articles.UnitedKingdom.ExpensiveCards do
       lead_cardmarket:
         "The dearest card since the Sword & Shield era (November 2019) by Cardmarket's trend " <>
           "is %{name} (%{set}): %{price}. " <>
-          "No shop we check has one in stock, so the cards carry no offer.",
+          "No shop we check has one in stock, so no shop price is shown.",
       market_unknown: "no Cardmarket trend",
       no_offer: "no shop offer",
       photo_missing: "No image",
@@ -112,7 +112,7 @@ defmodule TcgCheapWeb.Articles.UnitedKingdom.ExpensiveCards do
       cards_prices: "The whole list is in %{cards}.",
       dearest: "Dearest card",
       singles: "Single-card shops",
-      singles_caption: "in stock of %{shops} UK shops",
+      singles_caption: "of %{shops} UK shops have singles in stock",
       graded: "Graded",
       graded_caption: "offers in a slab",
       raw: "Raw",

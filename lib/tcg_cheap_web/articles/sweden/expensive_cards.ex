@@ -32,7 +32,7 @@ defmodule TcgCheapWeb.Articles.Sweden.ExpensiveCards do
   @impl true
   def description(_data) do
     "De dyraste ograderade Pokémonkorten sedan Sword & Shield-eran (november 2019) " <>
-      "enligt Cardmarkets trend, med butikens billigaste erbjudande när det finns."
+      "enligt Cardmarkets trend, med butikernas billigaste erbjudande när det finns."
   end
 
   @impl true
@@ -107,7 +107,7 @@ defmodule TcgCheapWeb.Articles.Sweden.ExpensiveCards do
         "Ingen av de svenska butikerna vi följer har löskort i lager; därför står " <>
           "bara Cardmarkets trend vid korten.",
       reason_many:
-        "%{shops} av de svenska butikerna vi följer %{verb} löskort i lager: " <>
+        "%{count} av de svenska butikerna vi följer %{verb} löskort i lager: " <>
           "%{names}.",
       reason_verbs: ["har", "har", "har"]
     }
