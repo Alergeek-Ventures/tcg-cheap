@@ -21,11 +21,11 @@ defmodule TcgCheapWeb.PriceChart do
   """
   @spec few_days_note([Date.t()]) :: String.t()
   def few_days_note(dates) do
-    first = Enum.min(dates, Date)
+    {first, last} = Enum.min_max(dates, Date)
     days = length(dates)
 
     # Today's price may not be recorded yet.
-    if Date.diff(Date.utc_today(), first) <= days,
+    if Date.diff(last, first) == days - 1 and Date.diff(Date.utc_today(), last) <= 1,
       do:
         gettext(
           "Mamy ceny z %{days} (od %{date}). Wykres pokażemy, gdy będzie ich co najmniej %{minimum}.",
