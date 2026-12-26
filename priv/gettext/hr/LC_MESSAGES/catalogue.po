@@ -2150,3 +2150,99 @@ msgstr "nasumična karta iz seta Legendary Heartbeat (od toga 1 holo)"
 #. contents item
 msgid "Booster Box z dodatku Future Flash"
 msgstr "Future Flash Booster Box"
+
+#. booster
+msgid "Black Bolt (jumbo, 20 kart)"
+msgstr "Black Bolt (jumbo, 20 karata)"
+
+#. booster
+msgid "White Flare (jumbo, 20 kart)"
+msgstr "White Flare (jumbo, 20 karata)"
+
+#. booster
+msgid "Stellar Crystal (jumbo, 20 kart)"
+msgstr "Stellar Crystal (jumbo, 20 karata)"
+
+#. booster
+msgid "Vivid Portrayals: Obsidian (jumbo, 25 kart)"
+msgstr "Vivid Portrayals: Obsidian (jumbo, 25 karata)"
+
+#. deck
+msgid "Rayquaza (30 kart, wersja portugalska)"
+msgstr "Rayquaza (30 karata, portugalska verzija)"
+
+#. promo card
+msgid "losowa (1 z 4: Quaquaval, Pawmot, Hawlucha, Revavroom – SVP 005–008)"
+msgstr "nasumična (1 od 4: Quaquaval, Pawmot, Hawlucha, Revavroom – SVP 005–008)"
+
+#. promo card
+msgid "losowa (1 z 4: Serperior, Barbaracle, Tyrantrum, Doublade – MEP 064–067)"
+msgstr "nasumična (1 od 4: Serperior, Barbaracle, Tyrantrum, Doublade – MEP 064–067)"
+
+#. contents item
+msgid "fun pack (3 karty)"
+msgstr "fun pack (3 karte)"
+
+#. contents item
+msgid "ilustrowana książeczka"
+msgstr "ilustrirana knjižica"
+
+#. contents item
+msgid "lista kart"
+msgstr "popis karata"
+
+#. contents item
+msgid "losowa karta holo z dodatku Black Bolt (1 z 78)"
+msgstr "nasumična holo karta iz seta Black Bolt (1 od 78)"
+
+#. contents item
+msgid "losowa karta z dodatku Black Bolt (w tym 1 holo)"
+msgstr "nasumična karta iz seta Black Bolt (od toga 1 holo)"
+
+#. contents item
+msgid "losowa karta z dodatku Black Bolt (w tym 7 holo)"
+msgstr "nasumična karta iz seta Black Bolt (od toga 7 holo)"
+
+#. contents item
+msgid "losowa karta holo z dodatku White Flare (1 z 78)"
+msgstr "nasumična holo karta iz seta White Flare (1 od 78)"
+
+#. contents item
+msgid "losowa karta z dodatku White Flare (w tym 1 holo)"
+msgstr "nasumična karta iz seta White Flare (od toga 1 holo)"
+
+#. contents item
+msgid "losowa karta z dodatku White Flare (w tym 7 holo)"
+msgstr "nasumična karta iz seta White Flare (od toga 7 holo)"
+
+#. contents item
+msgid "losowa karta z dodatku Trick or Trade 2022"
+msgstr "nasumična karta iz seta Trick or Trade 2022"
+
+#. contents item
+msgid "losowa karta z 10-kartowego zestawu Meowth's Little Tricks"
+msgstr "nasumična karta iz kompleta od 10 karata Meowth's Little Tricks"
+
+#. contents item
+msgid "losowa karta ze stemplem Play! Pokémon"
+msgstr "nasumična karta s pečatom Play! Pokémon"
+
+#. contents item
+msgid "losowy metalowy magnes-puzzle z Pokémonem (1 z 78)"
+msgstr "nasumični metalni puzzle magnet s Pokémonom (1 od 78)"
+
+#. contents item
+msgid "metalowy magnes z motywem Sylveon (pasuje do puszki)"
+msgstr "metalni magnet s motivom Sylveona (pristaje uz tin)"
+
+#. contents item
+msgid "pudełko na matę"
+msgstr "kutija za podlogu za igru"
+
+#. contents item
+msgid "ramka do ekspozycji monet z przezroczystą osłoną"
+msgstr "okvir za izlaganje novčića s prozirnim poklopcem"
+
+#. contents item
+msgid "zawieszka z Pikachu i Glaceonem"
+msgstr "privjesak s Pikachuom i Glaceonom"

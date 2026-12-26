@@ -2150,3 +2150,99 @@ msgstr "véletlenszerű kártya a Legendary Heartbeat szettből (köztük 1 holo
 #. contents item
 msgid "Booster Box z dodatku Future Flash"
 msgstr "Future Flash Booster Box"
+
+#. booster
+msgid "Black Bolt (jumbo, 20 kart)"
+msgstr "Black Bolt (jumbo, 20 lapos)"
+
+#. booster
+msgid "White Flare (jumbo, 20 kart)"
+msgstr "White Flare (jumbo, 20 lapos)"
+
+#. booster
+msgid "Stellar Crystal (jumbo, 20 kart)"
+msgstr "Stellar Crystal (jumbo, 20 lapos)"
+
+#. booster
+msgid "Vivid Portrayals: Obsidian (jumbo, 25 kart)"
+msgstr "Vivid Portrayals: Obsidian (jumbo, 25 lapos)"
+
+#. deck
+msgid "Rayquaza (30 kart, wersja portugalska)"
+msgstr "Rayquaza (30 lapos, portugál nyelvű)"
+
+#. promo card
+msgid "losowa (1 z 4: Quaquaval, Pawmot, Hawlucha, Revavroom – SVP 005–008)"
+msgstr "véletlenszerű (4 közül 1: Quaquaval, Pawmot, Hawlucha, Revavroom – SVP 005–008)"
+
+#. promo card
+msgid "losowa (1 z 4: Serperior, Barbaracle, Tyrantrum, Doublade – MEP 064–067)"
+msgstr "véletlenszerű (4 közül 1: Serperior, Barbaracle, Tyrantrum, Doublade – MEP 064–067)"
+
+#. contents item
+msgid "fun pack (3 karty)"
+msgstr "fun pack (3 lapos)"
+
+#. contents item
+msgid "ilustrowana książeczka"
+msgstr "illusztrált füzet"
+
+#. contents item
+msgid "lista kart"
+msgstr "kártyalista"
+
+#. contents item
+msgid "losowa karta holo z dodatku Black Bolt (1 z 78)"
+msgstr "véletlenszerű holo kártya a Black Bolt szettből (78 közül 1)"
+
+#. contents item
+msgid "losowa karta z dodatku Black Bolt (w tym 1 holo)"
+msgstr "véletlenszerű kártya a Black Bolt szettből (köztük 1 holo)"
+
+#. contents item
+msgid "losowa karta z dodatku Black Bolt (w tym 7 holo)"
+msgstr "véletlenszerű kártya a Black Bolt szettből (köztük 7 holo)"
+
+#. contents item
+msgid "losowa karta holo z dodatku White Flare (1 z 78)"
+msgstr "véletlenszerű holo kártya a White Flare szettből (78 közül 1)"
+
+#. contents item
+msgid "losowa karta z dodatku White Flare (w tym 1 holo)"
+msgstr "véletlenszerű kártya a White Flare szettből (köztük 1 holo)"
+
+#. contents item
+msgid "losowa karta z dodatku White Flare (w tym 7 holo)"
+msgstr "véletlenszerű kártya a White Flare szettből (köztük 7 holo)"
+
+#. contents item
+msgid "losowa karta z dodatku Trick or Trade 2022"
+msgstr "véletlenszerű kártya a Trick or Trade 2022 szettből"
+
+#. contents item
+msgid "losowa karta z 10-kartowego zestawu Meowth's Little Tricks"
+msgstr "véletlenszerű kártya a 10 lapos Meowth's Little Tricks készletből"
+
+#. contents item
+msgid "losowa karta ze stemplem Play! Pokémon"
+msgstr "véletlenszerű kártya Play! Pokémon pecséttel"
+
+#. contents item
+msgid "losowy metalowy magnes-puzzle z Pokémonem (1 z 78)"
+msgstr "véletlenszerű fém puzzle-mágnes Pokémonnal (78 közül 1)"
+
+#. contents item
+msgid "metalowy magnes z motywem Sylveon (pasuje do puszki)"
+msgstr "Sylveon mintás fém mágnes (illik a tinhez)"
+
+#. contents item
+msgid "pudełko na matę"
+msgstr "játékszőnyeg-tartó doboz"
+
+#. contents item
+msgid "ramka do ekspozycji monet z przezroczystą osłoną"
+msgstr "érme-bemutatókeret átlátszó fedéllel"
+
+#. contents item
+msgid "zawieszka z Pikachu i Glaceonem"
+msgstr "Pikachu és Glaceon mintás függő"
