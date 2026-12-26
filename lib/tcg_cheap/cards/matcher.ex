@@ -830,7 +830,7 @@ defmodule TcgCheap.Cards.Matcher do
   defp several_promos?(title) do
     # "DP 103/130" is a set's code and number, not a promo's.
     CompiledRegex.get(fn ->
-      ~r/\b(?:#{@promo_prefixes})(?:(?:-EN-)?\d{1,3}a?\b|\s+\d{1,3}a?\b(?!\s*\/))/i
+      ~r/\b(?!(?:DP|BW|HGSS)\d\b)(?:#{@promo_prefixes})(?:(?:-EN-)?\d{1,3}a?\b|\s+\d{1,3}a?\b(?!\s*\/\s*\d))/i
     end)
     |> Regex.scan(title)
     |> Enum.uniq()
