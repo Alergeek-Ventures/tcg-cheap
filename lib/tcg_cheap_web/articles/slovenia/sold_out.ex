@@ -53,13 +53,14 @@ defmodule TcgCheapWeb.Articles.Slovenia.SoldOut do
 
   def description(%{domestic_count: 0} = data) do
     "Danes nobena slovenska trgovina ne prodaja boosterja; " <>
-      sets(data.abroad_only) <>
+      newest_sets(data.abroad_only) <>
       " ga " <>
       have(data.abroad_only) <> " le v tujini, z dostavo v Slovenijo."
   end
 
   def description(%{abroad_only: abroad} = data) when abroad > 0 do
     newest_sets(data.count) <>
+      " v ponudbi: " <>
       sets(data.domestic_count) <>
       " " <>
       have(data.domestic_count) <>
@@ -69,9 +70,8 @@ defmodule TcgCheapWeb.Articles.Slovenia.SoldOut do
 
   def description(data) do
     newest_sets(data.count) <>
-      sets(data.domestic_count) <>
       " " <>
-      have(data.domestic_count) <>
+      have(data.count) <>
       " danes booster v slovenski trgovini. Cene, trgovine z zalogo in najnovejši set."
   end
 
@@ -150,15 +150,18 @@ defmodule TcgCheapWeb.Articles.Slovenia.SoldOut do
       cond do
         data.domestic_count == 0 ->
           "Danes nobena slovenska trgovina ne prodaja boosterja; " <>
-            sets(data.abroad_only) <>
+            newest_sets(data.abroad_only) <>
             " ga " <>
             have(data.abroad_only) <> " le v tujini, z dostavo v Slovenijo."
 
         data.domestic_count == data.count ->
-          sets(data.count) <> " " <> have(data.count) <> " danes booster v slovenski trgovini."
+          newest_sets(data.count) <>
+            " " <> have(data.count) <> " danes booster v slovenski trgovini."
 
         data.abroad_only > 0 ->
-          sets(data.domestic_count) <>
+          newest_sets(data.count) <>
+            " v ponudbi: " <>
+            sets(data.domestic_count) <>
             " " <>
             have(data.domestic_count) <>
             " danes booster v slovenski trgovini; " <>
@@ -166,11 +169,13 @@ defmodule TcgCheapWeb.Articles.Slovenia.SoldOut do
             " ga " <> have(data.abroad_only) <> " le v tujini, z dostavo v Slovenijo."
 
         true ->
-          sets(data.domestic_count) <>
+          newest_sets(data.count) <>
+            " v ponudbi: " <>
+            sets(data.domestic_count) <>
             " " <> have(data.domestic_count) <> " danes booster v slovenski trgovini."
       end
 
-    newest_sets(data.count) <> first <> " " <> promise(data)
+    first <> " " <> promise(data)
   end
 
   defp promise(%{domestic_count: 0, tiles: []}) do
@@ -460,12 +465,11 @@ defmodule TcgCheapWeb.Articles.Slovenia.SoldOut do
 
   defp plural(count, forms), do: ArticleText.plural(count, forms)
 
-  # The read stops at the newest sets (BoosterGuide), so the counts after
-  # this say which sets they are about.
+  # The read stops at the newest sets (BoosterGuide), so the first count of a
+  # sentence says which sets it is about.
   defp newest_sets(count) do
     "#{Format.number(count)} " <>
-      plural(count, ["najnovejših setov", "najnovejši set", "najnovejša seta", "najnovejši seti"]) <>
-      " v ponudbi: "
+      plural(count, ["najnovejših setov", "najnovejši set", "najnovejša seta", "najnovejši seti"])
   end
 
   defp sets(1), do: "en set"
