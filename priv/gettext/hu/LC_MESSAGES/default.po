@@ -199,6 +199,11 @@ msgstr "A helyedet csak a böngésződ jegyzi meg, mi nem tároljuk. A távolsá
 msgid "Mamy ceny z %{days} (od %{date}). Wykres pokażemy, gdy będzie ich co najmniej %{minimum}."
 msgstr "%{days}nyi adatunk van (%{date} óta). A grafikont akkor mutatjuk, ha legalább %{minimum} nap adatai összegyűlnek."
 
+#: lib/tcg_cheap_web/components/price_chart.ex:37
+#, elixir-autogen, elixir-format
+msgid "Mamy ceny z %{days}. Wykres pokażemy, gdy będzie ich co najmniej %{minimum}."
+msgstr "%{days}nyi adatunk van. A grafikont akkor mutatjuk, ha legalább %{minimum} nap adatai összegyűlnek."
+
 #: lib/tcg_cheap_web/visitor_location.ex:305
 #, elixir-autogen, elixir-format
 msgid "Miejscowości:"
@@ -589,23 +594,31 @@ msgstr "gyűjtőmappa"
 #: lib/tcg_cheap_web/components/contents_components.ex:34
 #, elixir-autogen, elixir-format
 msgid "booster"
-msgstr "booster"
+msgid_plural "boostery"
+msgstr[0] "booster"
+msgstr[1] "booster"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:37
 #, elixir-autogen, elixir-format
 msgid "booster %{set}"
-msgstr "%{set} booster"
+msgid_plural "boostery %{set}"
+msgstr[0] "%{set} booster"
+msgstr[1] "%{set} booster"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:44
 #: lib/tcg_cheap_web/live/booster_price_live.ex:752
 #, elixir-autogen, elixir-format
 msgid "duża karta"
-msgstr "jumbo kártya"
+msgid_plural "duże karty"
+msgstr[0] "jumbo kártya"
+msgstr[1] "jumbo kártya"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:47
 #, elixir-autogen, elixir-format
 msgid "duża karta %{card}"
-msgstr "%{card} jumbo kártya"
+msgid_plural "duże karty %{card}"
+msgstr[0] "%{card} jumbo kártya"
+msgstr[1] "%{card} jumbo kártya"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:82
 #, elixir-autogen, elixir-format
@@ -615,22 +628,30 @@ msgstr "figura"
 #: lib/tcg_cheap_web/components/contents_components.ex:49
 #, elixir-autogen, elixir-format
 msgid "karta"
-msgstr "kártya"
+msgid_plural "karty"
+msgstr[0] "kártya"
+msgstr[1] "kártya"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:52
 #, elixir-autogen, elixir-format
 msgid "karta %{card}"
-msgstr "%{card} kártya"
+msgid_plural "karty %{card}"
+msgstr[0] "%{card} kártya"
+msgstr[1] "%{card} kártya"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:39
 #, elixir-autogen, elixir-format
 msgid "karta promo"
-msgstr "promo kártya"
+msgid_plural "karty promo"
+msgstr[0] "promo kártya"
+msgstr[1] "promo kártya"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:42
 #, elixir-autogen, elixir-format
 msgid "karta promo %{card}"
-msgstr "%{card} promo kártya"
+msgid_plural "karty promo %{card}"
+msgstr[0] "%{card} promo kártya"
+msgstr[1] "%{card} promo kártya"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:79
 #: lib/tcg_cheap_web/components/contents_components.ex:442
@@ -651,7 +672,9 @@ msgstr "kártyavédő fólia"
 #: lib/tcg_cheap_web/components/contents_components.ex:69
 #, elixir-autogen, elixir-format
 msgid "kość do gry"
-msgstr "dobókocka"
+msgid_plural "kości do gry"
+msgstr[0] "dobókocka"
+msgstr[1] "dobókocka"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:84
 #, elixir-autogen, elixir-format
@@ -661,7 +684,9 @@ msgstr "játékszőnyeg"
 #: lib/tcg_cheap_web/components/contents_components.ex:72
 #, elixir-autogen, elixir-format
 msgid "moneta"
-msgstr "érme"
+msgid_plural "monety"
+msgstr[0] "érme"
+msgstr[1] "érme"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:80
 #, elixir-autogen, elixir-format
@@ -2878,11 +2903,6 @@ msgstr "%{shops}"
 msgid "%{percent} wszystkich"
 msgstr "%{percent} az összesből"
 
-#: lib/tcg_cheap_web/live/card_value_live.ex:474
-#, elixir-autogen, elixir-format
-msgid "(cennik z listopada 2026). Do tego wysyłka w obie strony i miesiące czekania: na najtańszą ocenę CGC podaje około 150 dni roboczych."
-msgstr "(2026. novemberi árlista). Ehhez jön az oda-vissza szállítás és a hónapokig tartó várakozás: a legolcsóbb bevizsgálásra a CGC kb. 150 munkanapot ad meg."
-
 #: lib/tcg_cheap_web/social_image/card_value.ex:66
 #, elixir-autogen, elixir-format
 msgid "1 na %{count}"
@@ -3333,11 +3353,6 @@ msgstr "%{price} alatt"
 #, elixir-autogen, elixir-format
 msgid "rekordy opisujemy tutaj"
 msgstr "a rekordokról itt írunk"
-
-#: lib/tcg_cheap_web/live/card_value_live.ex:470
-#, elixir-autogen, elixir-format
-msgid "w CGC najtaniej 17 dolarów za kartę przy 25 kartach naraz albo 20 dolarów za jedną"
-msgstr "a CGC-nél legolcsóbban 17 dollár kártyánként, ha egyszerre 25 kártyát küldesz, vagy 20 dollár egyetlen kártyáért"
 
 #: lib/tcg_cheap_web/live/booster_price_live.ex:564
 #, elixir-autogen, elixir-format
@@ -4442,6 +4457,11 @@ msgstr "Keresés itt"
 #, elixir-autogen, elixir-format
 msgid "Teraz jest w %{shops}."
 msgstr "Most %{shops} kapható."
+
+#: lib/tcg_cheap_web/components/verdict_components.ex:86
+#, elixir-autogen, elixir-format
+msgid "Teraz jest w przedsprzedaży w %{shops}."
+msgstr "Most %{shops} rendelhető elő."
 
 #: lib/tcg_cheap_web/components/verdict_components.ex:83
 #, elixir-autogen, elixir-format
@@ -5697,6 +5717,16 @@ msgstr "Cardmarket-trend: %{price}"
 #, elixir-autogen, elixir-format
 msgid "wzór: %{pattern}"
 msgstr "minta: %{pattern}"
+
+#: lib/tcg_cheap_web/components/listing_components.ex:50
+#, elixir-autogen, elixir-format
+msgid "stempel: %{stamp}"
+msgstr "pecsét: %{stamp}"
+
+#: lib/tcg_cheap_web/components/listing_components.ex:51
+#, elixir-autogen, elixir-format
+msgid "ze stemplem"
+msgstr "pecséttel"
 
 #: lib/tcg_cheap_web/format.ex:265
 #, elixir-autogen, elixir-format

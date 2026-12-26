@@ -217,6 +217,11 @@ msgstr "Lokacijo si zapomni le tvoj brskalnik; ne shranjujemo je. Razdalje raču
 msgid "Mamy ceny z %{days} (od %{date}). Wykres pokażemy, gdy będzie ich co najmniej %{minimum}."
 msgstr "Imamo cene za %{days} (od %{date}). Graf bomo prikazali, ko jih bo vsaj %{minimum}."
 
+#: lib/tcg_cheap_web/components/price_chart.ex:37
+#, elixir-autogen, elixir-format
+msgid "Mamy ceny z %{days}. Wykres pokażemy, gdy będzie ich co najmniej %{minimum}."
+msgstr "Imamo cene za %{days}. Graf bomo prikazali, ko jih bo vsaj %{minimum}."
+
 #: lib/tcg_cheap_web/visitor_location.ex:305
 #, elixir-autogen, elixir-format
 msgid "Miejscowości:"
@@ -607,23 +612,39 @@ msgstr "album"
 #: lib/tcg_cheap_web/components/contents_components.ex:34
 #, elixir-autogen, elixir-format
 msgid "booster"
-msgstr "booster"
+msgid_plural "boostery"
+msgstr[0] "boosterjev"
+msgstr[1] "booster"
+msgstr[2] "boosterja"
+msgstr[3] "boosterji"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:37
 #, elixir-autogen, elixir-format
 msgid "booster %{set}"
-msgstr "booster %{set}"
+msgid_plural "boostery %{set}"
+msgstr[0] "boosterjev %{set}"
+msgstr[1] "booster %{set}"
+msgstr[2] "boosterja %{set}"
+msgstr[3] "boosterji %{set}"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:44
 #: lib/tcg_cheap_web/live/booster_price_live.ex:752
 #, elixir-autogen, elixir-format
 msgid "duża karta"
-msgstr "velika karta"
+msgid_plural "duże karty"
+msgstr[0] "velikih kart"
+msgstr[1] "velika karta"
+msgstr[2] "veliki karti"
+msgstr[3] "velike karte"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:47
 #, elixir-autogen, elixir-format
 msgid "duża karta %{card}"
-msgstr "velika karta %{card}"
+msgid_plural "duże karty %{card}"
+msgstr[0] "velikih kart %{card}"
+msgstr[1] "velika karta %{card}"
+msgstr[2] "veliki karti %{card}"
+msgstr[3] "velike karte %{card}"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:82
 #, elixir-autogen, elixir-format
@@ -633,22 +654,38 @@ msgstr "figurica"
 #: lib/tcg_cheap_web/components/contents_components.ex:49
 #, elixir-autogen, elixir-format
 msgid "karta"
-msgstr "karta"
+msgid_plural "karty"
+msgstr[0] "kart"
+msgstr[1] "karta"
+msgstr[2] "karti"
+msgstr[3] "karte"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:52
 #, elixir-autogen, elixir-format
 msgid "karta %{card}"
-msgstr "karta %{card}"
+msgid_plural "karty %{card}"
+msgstr[0] "kart %{card}"
+msgstr[1] "karta %{card}"
+msgstr[2] "karti %{card}"
+msgstr[3] "karte %{card}"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:39
 #, elixir-autogen, elixir-format
 msgid "karta promo"
-msgstr "promo karta"
+msgid_plural "karty promo"
+msgstr[0] "promo kart"
+msgstr[1] "promo karta"
+msgstr[2] "promo karti"
+msgstr[3] "promo karte"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:42
 #, elixir-autogen, elixir-format
 msgid "karta promo %{card}"
-msgstr "promo karta %{card}"
+msgid_plural "karty promo %{card}"
+msgstr[0] "promo kart %{card}"
+msgstr[1] "promo karta %{card}"
+msgstr[2] "promo karti %{card}"
+msgstr[3] "promo karte %{card}"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:79
 #: lib/tcg_cheap_web/components/contents_components.ex:442
@@ -669,7 +706,11 @@ msgstr "ovitki za karte"
 #: lib/tcg_cheap_web/components/contents_components.ex:69
 #, elixir-autogen, elixir-format
 msgid "kość do gry"
-msgstr "igralna kocka"
+msgid_plural "kości do gry"
+msgstr[0] "igralnih kock"
+msgstr[1] "igralna kocka"
+msgstr[2] "igralni kocki"
+msgstr[3] "igralne kocke"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:84
 #, elixir-autogen, elixir-format
@@ -679,7 +720,11 @@ msgstr "igralna podloga"
 #: lib/tcg_cheap_web/components/contents_components.ex:72
 #, elixir-autogen, elixir-format
 msgid "moneta"
-msgstr "kovanec"
+msgid_plural "monety"
+msgstr[0] "kovancev"
+msgstr[1] "kovanec"
+msgstr[2] "kovanca"
+msgstr[3] "kovanci"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:80
 #, elixir-autogen, elixir-format
@@ -2932,11 +2977,6 @@ msgstr "v %{shops}"
 msgid "%{percent} wszystkich"
 msgstr "%{percent} vseh"
 
-#: lib/tcg_cheap_web/live/card_value_live.ex:474
-#, elixir-autogen, elixir-format
-msgid "(cennik z listopada 2026). Do tego wysyłka w obie strony i miesiące czekania: na najtańszą ocenę CGC podaje około 150 dni roboczych."
-msgstr "(cenik iz novembra 2026). K temu dostava v obe smeri in meseci čakanja: za najcenejšo oceno CGC podaja približno 150 delovnih dni."
-
 #: lib/tcg_cheap_web/social_image/card_value.ex:66
 #, elixir-autogen, elixir-format
 msgid "1 na %{count}"
@@ -3387,11 +3427,6 @@ msgstr "pod %{price}"
 #, elixir-autogen, elixir-format
 msgid "rekordy opisujemy tutaj"
 msgstr "rekorde opisujemo tukaj"
-
-#: lib/tcg_cheap_web/live/card_value_live.ex:470
-#, elixir-autogen, elixir-format
-msgid "w CGC najtaniej 17 dolarów za kartę przy 25 kartach naraz albo 20 dolarów za jedną"
-msgstr "pri CGC najceneje 17 dolarjev za karto pri 25 kartah hkrati ali 20 dolarjev za eno"
 
 #: lib/tcg_cheap_web/live/booster_price_live.ex:564
 #, elixir-autogen, elixir-format
@@ -4508,6 +4543,11 @@ msgstr "Išči v"
 #, elixir-autogen, elixir-format
 msgid "Teraz jest w %{shops}."
 msgstr "Zdaj je v %{shops}."
+
+#: lib/tcg_cheap_web/components/verdict_components.ex:86
+#, elixir-autogen, elixir-format
+msgid "Teraz jest w przedsprzedaży w %{shops}."
+msgstr "Zdaj je v prednaročilu v %{shops}."
 
 #: lib/tcg_cheap_web/components/verdict_components.ex:83
 #, elixir-autogen, elixir-format
@@ -5769,6 +5809,16 @@ msgstr "trend na Cardmarketu: %{price}"
 #, elixir-autogen, elixir-format
 msgid "wzór: %{pattern}"
 msgstr "vzorec: %{pattern}"
+
+#: lib/tcg_cheap_web/components/listing_components.ex:50
+#, elixir-autogen, elixir-format
+msgid "stempel: %{stamp}"
+msgstr "žig: %{stamp}"
+
+#: lib/tcg_cheap_web/components/listing_components.ex:51
+#, elixir-autogen, elixir-format
+msgid "ze stemplem"
+msgstr "z žigom"
 
 #: lib/tcg_cheap_web/format.ex:265
 #, elixir-autogen, elixir-format

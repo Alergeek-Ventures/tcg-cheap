@@ -204,6 +204,11 @@ msgstr "Lokalizację pamięta tylko Twoja przeglądarka; nie zapisujemy jej. Odl
 msgid "Mamy ceny z %{days} (od %{date}). Wykres pokażemy, gdy będzie ich co najmniej %{minimum}."
 msgstr "Mamy ceny z %{days} (od %{date}). Wykres pokażemy, gdy będzie ich co najmniej %{minimum}."
 
+#: lib/tcg_cheap_web/components/price_chart.ex:37
+#, elixir-autogen, elixir-format
+msgid "Mamy ceny z %{days}. Wykres pokażemy, gdy będzie ich co najmniej %{minimum}."
+msgstr "Mamy ceny z %{days}. Wykres pokażemy, gdy będzie ich co najmniej %{minimum}."
+
 #: lib/tcg_cheap_web/visitor_location.ex:305
 #, elixir-autogen, elixir-format
 msgid "Miejscowości:"
@@ -594,23 +599,35 @@ msgstr "album"
 #: lib/tcg_cheap_web/components/contents_components.ex:34
 #, elixir-autogen, elixir-format
 msgid "booster"
-msgstr "booster"
+msgid_plural "boostery"
+msgstr[0] "booster"
+msgstr[1] "boostery"
+msgstr[2] "boosterów"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:37
 #, elixir-autogen, elixir-format
 msgid "booster %{set}"
-msgstr "booster %{set}"
+msgid_plural "boostery %{set}"
+msgstr[0] "booster %{set}"
+msgstr[1] "boostery %{set}"
+msgstr[2] "boosterów %{set}"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:44
 #: lib/tcg_cheap_web/live/booster_price_live.ex:752
 #, elixir-autogen, elixir-format
 msgid "duża karta"
-msgstr "duża karta"
+msgid_plural "duże karty"
+msgstr[0] "duża karta"
+msgstr[1] "duże karty"
+msgstr[2] "dużych kart"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:47
 #, elixir-autogen, elixir-format
 msgid "duża karta %{card}"
-msgstr "duża karta %{card}"
+msgid_plural "duże karty %{card}"
+msgstr[0] "duża karta %{card}"
+msgstr[1] "duże karty %{card}"
+msgstr[2] "dużych kart %{card}"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:82
 #, elixir-autogen, elixir-format
@@ -620,22 +637,34 @@ msgstr "figurka"
 #: lib/tcg_cheap_web/components/contents_components.ex:49
 #, elixir-autogen, elixir-format
 msgid "karta"
-msgstr "karta"
+msgid_plural "karty"
+msgstr[0] "karta"
+msgstr[1] "karty"
+msgstr[2] "kart"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:52
 #, elixir-autogen, elixir-format
 msgid "karta %{card}"
-msgstr "karta %{card}"
+msgid_plural "karty %{card}"
+msgstr[0] "karta %{card}"
+msgstr[1] "karty %{card}"
+msgstr[2] "kart %{card}"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:39
 #, elixir-autogen, elixir-format
 msgid "karta promo"
-msgstr "karta promo"
+msgid_plural "karty promo"
+msgstr[0] "karta promo"
+msgstr[1] "karty promo"
+msgstr[2] "kart promo"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:42
 #, elixir-autogen, elixir-format
 msgid "karta promo %{card}"
-msgstr "karta promo %{card}"
+msgid_plural "karty promo %{card}"
+msgstr[0] "karta promo %{card}"
+msgstr[1] "karty promo %{card}"
+msgstr[2] "kart promo %{card}"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:79
 #: lib/tcg_cheap_web/components/contents_components.ex:442
@@ -656,7 +685,10 @@ msgstr "koszulki na karty"
 #: lib/tcg_cheap_web/components/contents_components.ex:69
 #, elixir-autogen, elixir-format
 msgid "kość do gry"
-msgstr "kość do gry"
+msgid_plural "kości do gry"
+msgstr[0] "kość do gry"
+msgstr[1] "kości do gry"
+msgstr[2] "kości do gry"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:84
 #, elixir-autogen, elixir-format
@@ -666,7 +698,10 @@ msgstr "mata do gry"
 #: lib/tcg_cheap_web/components/contents_components.ex:72
 #, elixir-autogen, elixir-format
 msgid "moneta"
-msgstr "moneta"
+msgid_plural "monety"
+msgstr[0] "moneta"
+msgstr[1] "monety"
+msgstr[2] "monet"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:80
 #, elixir-autogen, elixir-format
@@ -2901,11 +2936,6 @@ msgstr "w %{shops}"
 msgid "%{percent} wszystkich"
 msgstr "%{percent} wszystkich"
 
-#: lib/tcg_cheap_web/live/card_value_live.ex:474
-#, elixir-autogen, elixir-format
-msgid "(cennik z listopada 2026). Do tego wysyłka w obie strony i miesiące czekania: na najtańszą ocenę CGC podaje około 150 dni roboczych."
-msgstr "(cennik z listopada 2026). Do tego wysyłka w obie strony i miesiące czekania: na najtańszą ocenę CGC podaje około 150 dni roboczych."
-
 #: lib/tcg_cheap_web/social_image/card_value.ex:66
 #, elixir-autogen, elixir-format
 msgid "1 na %{count}"
@@ -3356,11 +3386,6 @@ msgstr "poniżej %{price}"
 #, elixir-autogen, elixir-format
 msgid "rekordy opisujemy tutaj"
 msgstr "rekordy opisujemy tutaj"
-
-#: lib/tcg_cheap_web/live/card_value_live.ex:470
-#, elixir-autogen, elixir-format
-msgid "w CGC najtaniej 17 dolarów za kartę przy 25 kartach naraz albo 20 dolarów za jedną"
-msgstr "w CGC najtaniej 17 dolarów za kartę przy 25 kartach naraz albo 20 dolarów za jedną"
 
 #: lib/tcg_cheap_web/live/booster_price_live.ex:564
 #, elixir-autogen, elixir-format
@@ -4471,6 +4496,11 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "Teraz jest w %{shops}."
 msgstr ""
+
+#: lib/tcg_cheap_web/components/verdict_components.ex:86
+#, elixir-autogen, elixir-format
+msgid "Teraz jest w przedsprzedaży w %{shops}."
+msgstr "Teraz jest w przedsprzedaży w %{shops}."
 
 #: lib/tcg_cheap_web/components/verdict_components.ex:83
 #, elixir-autogen, elixir-format
@@ -5729,6 +5759,16 @@ msgstr "trend na Cardmarket: %{price}"
 #, elixir-autogen, elixir-format
 msgid "wzór: %{pattern}"
 msgstr "wzór: %{pattern}"
+
+#: lib/tcg_cheap_web/components/listing_components.ex:50
+#, elixir-autogen, elixir-format
+msgid "stempel: %{stamp}"
+msgstr "stempel: %{stamp}"
+
+#: lib/tcg_cheap_web/components/listing_components.ex:51
+#, elixir-autogen, elixir-format
+msgid "ze stemplem"
+msgstr "ze stemplem"
 
 #: lib/tcg_cheap_web/format.ex:265
 #, elixir-autogen, elixir-format

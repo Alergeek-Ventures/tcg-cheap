@@ -31,25 +31,29 @@ defmodule TcgCheapWeb.ContentsComponents do
   What a sealed product's contents item is called, in a sentence. A recorded
   name is shown in the page language (`TcgCheapWeb.Format.recorded/1`).
   """
-  def contents_item_label(%{type: :booster, name: nil}), do: gettext("booster")
+  def contents_item_label(%{type: :booster, name: nil, quantity: count}),
+    do: ngettext("booster", "boostery", count)
 
-  def contents_item_label(%{type: :booster, name: set}),
-    do: gettext("booster %{set}", set: Format.recorded(set))
+  def contents_item_label(%{type: :booster, name: set, quantity: count}),
+    do: ngettext("booster %{set}", "boostery %{set}", count, set: Format.recorded(set))
 
-  def contents_item_label(%{type: :promo_card, name: nil}), do: gettext("karta promo")
+  def contents_item_label(%{type: :promo_card, name: nil, quantity: count}),
+    do: ngettext("karta promo", "karty promo", count)
 
-  def contents_item_label(%{type: :promo_card, name: card}),
-    do: gettext("karta promo %{card}", card: Format.recorded(card))
+  def contents_item_label(%{type: :promo_card, name: card, quantity: count}),
+    do: ngettext("karta promo %{card}", "karty promo %{card}", count, card: Format.recorded(card))
 
-  def contents_item_label(%{type: :oversize_card, name: nil}), do: gettext("duża karta")
+  def contents_item_label(%{type: :oversize_card, name: nil, quantity: count}),
+    do: ngettext("duża karta", "duże karty", count)
 
-  def contents_item_label(%{type: :oversize_card, name: card}),
-    do: gettext("duża karta %{card}", card: Format.recorded(card))
+  def contents_item_label(%{type: :oversize_card, name: card, quantity: count}),
+    do: ngettext("duża karta %{card}", "duże karty %{card}", count, card: Format.recorded(card))
 
-  def contents_item_label(%{type: :card, name: nil}), do: gettext("karta")
+  def contents_item_label(%{type: :card, name: nil, quantity: count}),
+    do: ngettext("karta", "karty", count)
 
-  def contents_item_label(%{type: :card, name: card}),
-    do: gettext("karta %{card}", card: Format.recorded(card))
+  def contents_item_label(%{type: :card, name: card, quantity: count}),
+    do: ngettext("karta %{card}", "karty %{card}", count, card: Format.recorded(card))
 
   def contents_item_label(%{type: :deck, variants: [_ | _] = variants}),
     do: gettext("talia losowa (1 z %{count})", count: length(variants))
@@ -66,10 +70,16 @@ defmodule TcgCheapWeb.ContentsComponents do
 
   def contents_item_label(%{type: :energy_cards, quantity: 1}), do: gettext("karta energii")
   def contents_item_label(%{type: :energy_cards}), do: gettext("karty energii")
-  def contents_item_label(%{type: :dice}), do: gettext("kość do gry")
+
+  def contents_item_label(%{type: :dice, quantity: count}),
+    do: ngettext("kość do gry", "kości do gry", count)
+
   # Dice in elite trainer boxes, tokens in decks.
   def contents_item_label(%{type: :damage_counters}), do: gettext("znaczniki obrażeń")
-  def contents_item_label(%{type: :coin}), do: gettext("moneta")
+
+  def contents_item_label(%{type: :coin, quantity: count}),
+    do: ngettext("moneta", "monety", count)
+
   def contents_item_label(%{type: :condition_markers}), do: gettext("znaczniki stanów")
   def contents_item_label(%{type: :deck_box}), do: gettext("pudełko na talię")
   def contents_item_label(%{type: :storage_box}), do: gettext("pudełko na karty")
