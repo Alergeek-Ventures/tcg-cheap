@@ -12,9 +12,10 @@ defmodule TcgCheap.Cards.Image do
 
   @host "assets.tcgdex.net"
   @limitless "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci"
-  # TCGdex lacks some Sword & Shield and Scarlet & Violet promos (Special
-  # Delivery Bidoof SWSH177, Pikachu with Grey Felt Hat SVP 085) and Limitless
-  # TCG has no scan of them; pokemontcg.io has them.
+  # TCGdex lacks some Sword & Shield, Scarlet & Violet and Black & White promos
+  # (Special Delivery Bidoof SWSH177, Pikachu with Grey Felt Hat SVP 085,
+  # Tornadus-EX BW96) and Limitless TCG has no scan of them; pokemontcg.io has
+  # them.
   @pokemontcg "https://images.pokemontcg.io"
   # Limitless TCG's file names: a set's own code and three-digit number, the
   # Galarian Gallery's unpadded GG number, and the classic collections' CC
@@ -58,7 +59,7 @@ defmodule TcgCheap.Cards.Image do
     "030" => "CC30"
   }
   @limitless_scan ~r"\Ahttps://limitlesstcg\.nyc3\.cdn\.digitaloceanspaces\.com/tpci/(?:([A-Z0-9]+)/\1_(?:\d{3,}|[A-Z])|CRZ/CRZ_GG[1-9]\d?|30C/30C_CC[1-9]\d?|CEL/CEL_CC[1-9]\d?)_R_EN_LG\.png\z"
-  @pokemontcg_scan ~r"\Ahttps://images\.pokemontcg\.io/(?:swshp/SWSH\d{3}|svp/[1-9]\d{0,2})_hires\.png\z"
+  @pokemontcg_scan ~r"\Ahttps://images\.pokemontcg\.io/(?:swshp/SWSH\d{3}|svp/[1-9]\d{0,2}|bwp/BW\d{2,3})_hires\.png\z"
   @qualified_path ~r{/((?:high|low)\.(?:png|jpg|webp))$}
   @known_extension ~r/\.[A-Za-z0-9]+$/
   @image_extension ~r/\.(?:png|jpg|webp)$/
@@ -68,7 +69,7 @@ defmodule TcgCheap.Cards.Image do
   @doc """
   A catalogue card's image sources, best first: the card in its set's TCGdex
   card image directory, then Limitless TCG's scan, then pokemontcg.io's scan
-  of a Sword & Shield or Scarlet & Violet promo. Pages show the first one
+  of a Sword & Shield, Scarlet & Violet or Black & White promo. Pages show the first one
   mirrored; TCGdex lacks the images of some sets (Shining Legends, MEP Black
   Star Promos, a new set not listed yet) and of some cards (SVP 175). A set
   with an unofficial card list has Limitless TCG's scans once its official
@@ -133,6 +134,11 @@ defmodule TcgCheap.Cards.Image do
       do: card_source_url("#{@pokemontcg}/svp/#{String.to_integer(number)}_hires.png")
   end
 
+  defp pokemontcg_scan(%{tcgdex_id: "bwp"}, "BW" <> digits = number) do
+    if Regex.match?(~r/\A\d{2,3}\z/, digits),
+      do: card_source_url("#{@pokemontcg}/bwp/#{number}_hires.png")
+  end
+
   defp pokemontcg_scan(_set, _number), do: nil
 
   @doc "30th Classic Collection's Limitless TCG scan codes by TCGdex card number."
@@ -147,7 +153,7 @@ defmodule TcgCheap.Cards.Image do
   @spec thumbnail_url(term()) :: String.t() | nil
   def thumbnail_url(url), do: local_url(card_source_url(url), "thumbnail")
 
-  @doc "Canonical remote source of a card image: a TCGdex card, a Limitless TCG scan or pokemontcg.io's scan of a Sword & Shield or Scarlet & Violet promo."
+  @doc "Canonical remote source of a card image: a TCGdex card, a Limitless TCG scan or pokemontcg.io's scan of a promo."
   @spec card_source_url(term()) :: String.t() | nil
   def card_source_url(url) when is_binary(url) do
     if Regex.match?(@limitless_scan, url) or Regex.match?(@pokemontcg_scan, url),

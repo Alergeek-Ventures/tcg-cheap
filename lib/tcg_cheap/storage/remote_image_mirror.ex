@@ -52,7 +52,8 @@ defmodule TcgCheap.Storage.RemoteImageMirror do
       JOIN sealed_tcgdex_sets s ON c.tcgdex_set_id = s.id
       WHERE s.language = 'en'
         AND ((s.tcgdex_id = 'swshp' AND c.number ~ '^SWSH[0-9]{3}$')
-          OR (s.tcgdex_id = 'svp' AND c.number ~ '^[0-9]{3}$' AND c.number <> '000'))
+          OR (s.tcgdex_id = 'svp' AND c.number ~ '^[0-9]{3}$' AND c.number <> '000')
+          OR (s.tcgdex_id = 'bwp' AND c.number ~ '^BW[0-9]{2,3}$'))
         -- Promos TCGdex has no image of, as for Limitless above.
         AND (s.card_images_url IS NULL OR EXISTS (
           SELECT 1 FROM storage_remote_images r
