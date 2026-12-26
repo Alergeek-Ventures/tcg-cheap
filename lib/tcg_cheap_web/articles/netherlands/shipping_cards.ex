@@ -41,7 +41,7 @@ defmodule TcgCheapWeb.Articles.Netherlands.ShippingCards do
   end
 
   def description(%{delivery_from: %Decimal{} = price}) do
-    "Nederlandse winkels met voorraad verzenden vanaf #{Format.price(price)}. " <>
+    "Nederlandse winkels met sealed op voorraad verzenden vanaf #{Format.price(price)}. " <>
       "Zo lees je de verzendkosten en de gratis drempel."
   end
 
@@ -118,12 +118,12 @@ defmodule TcgCheapWeb.Articles.Netherlands.ShippingCards do
       chip(
         "Verzending vanaf",
         price_chip(data.delivery_from),
-        "laagste bij Nederlandse winkels met voorraad"
+        "laagste bij Nederlandse winkels met sealed op voorraad"
       ),
       chip(
         "Gratis vanaf",
         price_chip(data.free_from),
-        "laagste drempel bij Nederlandse winkels met voorraad"
+        "laagste drempel bij Nederlandse winkels met sealed op voorraad"
       ),
       chip(
         "Nederlandse winkels",
