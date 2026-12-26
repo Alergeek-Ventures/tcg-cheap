@@ -215,6 +215,10 @@ defmodule TcgCheap.Cards.Set do
     identity :tcgdex_id, [:language, :tcgdex_id]
   end
 
+  @doc ~S'Whether the set is a "… Black Star Promos" one: its cards were given out apart, never in boosters.'
+  @spec promo?(t()) :: boolean()
+  def promo?(%{name: name}), do: is_binary(name) and String.ends_with?(name, "Black Star Promos")
+
   @doc """
   One set per resolved expansion, which names it and gives its logo. An
   expansion holding several (a set and its gallery subset) takes an English

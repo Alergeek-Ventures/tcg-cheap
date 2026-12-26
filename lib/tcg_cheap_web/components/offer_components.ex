@@ -58,6 +58,10 @@ defmodule TcgCheapWeb.OfferComponents do
     if item_price?(offer), do: gettext("bez dostawy"), else: delivered_term(offer)
   end
 
+  @doc "Whether a card's price has no delivery in it: a shop at home's, or a shop abroad's item price."
+  @spec bare_card_price?(map()) :: boolean()
+  def bare_card_price?(offer), do: item_price?(offer) or is_nil(delivered_term(offer))
+
   @doc """
   The shop of a card in a list, `card_row_note/1` after it: "Chasedex · ze
   Szwecji", "Bangerpack, z wysyłką ze Szwecji".

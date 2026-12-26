@@ -89,12 +89,14 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
           navigate={Paths.product(@booster.product.slug)}
         >
           <%= if @cheapest do %>
-            <span class="set-chase-label">{gettext("Kupisz za")}</span>
+            <span class="set-chase-label">{if(@booster.preorder?,
+              do: String.capitalize(gettext("przedsprzedaż")),
+              else: gettext("Kupisz za")
+            )}</span>
             <strong>{Format.price(@cheapest.price)}</strong>
             <span class="set-chase-detail">{gettext("– %{shop}", shop: priced_shop_name(@cheapest))
             |> glue_short_words()}</span>
           <% else %>
-            <span class="set-chase-label">{gettext("Kupisz za")}</span>
             <strong class="set-chase-unknown">{gettext("brak na stanie")}</strong>
           <% end %>
         </.link>
@@ -144,7 +146,9 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
       shop_count && {Format.number(shop_count), booster_shops_label(booster, shop_count)}
       | Enum.map(
           cardmarket,
-          &{Format.price(&1.price), gettext("%{kind} na Cardmarket", kind: Kinds.label(&1.kind))}
+          &{Format.price(&1.price),
+           gettext("%{kind} na Cardmarket", kind: Kinds.label(&1.kind)) <>
+             ", " <> gettext("bez dostawy")}
         )
     ]
     |> Enum.filter(& &1)
@@ -179,6 +183,10 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
   # The home variant rotates through these (the first shown, the rest
   # hidden); the set page's single card arrives as `top`/`next`.
   attr :tops, :list, default: []
+
+  attr :pulled?, :boolean,
+    default: true,
+    doc: "the set's cards come in boosters, not a promo set's (`SetCards.read/3`)"
 
   def set_chase(assigns) do
     assigns = assign(assigns, :top_booster, Map.get(assigns.top, :booster, assigns.booster))
@@ -216,6 +224,7 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
           count={@count}
           priced?={true}
           shops?={true}
+          delivery?={not Enum.all?(@tops, &bare_card_price?(&1.offer))}
           pause?={length(@tops) > 1}
           href={@cards_href}
         />
@@ -366,10 +375,11 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
           next={@next}
           booster={@top_booster}
           variant={@variant}
+          pulled?={@pulled?}
           id_suffix=""
           eager?={true}
         />
-        <.chase_foot count={@count} priced?={true} shops?={false} href={@cards_href} />
+        <.chase_foot count={@count} priced?={true} pulled?={@pulled?} href={@cards_href} />
       </div>
     <% end %>
     """
@@ -379,11 +389,13 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
   attr :next, :list, required: true
   attr :booster, :map, required: true
   attr :variant, :atom, default: :set_page
+  attr :pulled?, :boolean, default: true
   attr :id_suffix, :string, default: ""
   attr :eager?, :boolean, default: true
 
   # One card in the banner's shape: its art, name and set line, what pulling
-  # it costs against buying it, and the cards that follow it in `next`.
+  # it costs against buying it (buying it alone where no booster holds it), and
+  # the cards that follow it in `next`.
   defp chase_main(assigns) do
     assigns = assign(assigns, :top_booster, Map.get(assigns.top, :booster, assigns.booster))
 
@@ -420,7 +432,7 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
     </div>
     <div class="set-chase-pair">
       <.link
-        :if={@top.packs && @top_booster}
+        :if={@pulled? && @top.packs && @top_booster}
         id={"set-chase-pull#{@id_suffix}"}
         class="set-chase-side set-chase-pull"
         navigate={Paths.product(@top_booster.product.slug)}
@@ -428,13 +440,13 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
         <.chase_pull_copy top={@top} booster={@top_booster} />
       </.link>
       <p
-        :if={!@top.packs || !@top_booster}
+        :if={@pulled? && (!@top.packs || !@top_booster)}
         id={"set-chase-pull#{@id_suffix}"}
         class="set-chase-side set-chase-pull"
       >
         <.chase_pull_copy top={@top} booster={@top_booster} />
       </p>
-      <span class="set-chase-or" aria-hidden="true">{gettext("albo")}</span>
+      <span :if={@pulled?} class="set-chase-or" aria-hidden="true">{gettext("albo")}</span>
       <.link
         id={"set-chase-buy#{@id_suffix}"}
         class="set-chase-side set-chase-buy"
@@ -461,7 +473,7 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
     </div>
     <div :if={@next != []} class="set-chase-rest">
       <h3 id={"set-chase-next-title#{@id_suffix}"} class="set-chase-kicker">
-        {gettext("Kolejne: wylosujesz albo kupisz")}
+        {if(@pulled?, do: gettext("Kolejne: wylosujesz albo kupisz"), else: gettext("Inne karty"))}
       </h3>
       <ul
         id={"set-chase-next#{@id_suffix}"}
@@ -493,14 +505,14 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
             <span class="set-chase-mini-meta">{chase_identity(top.card)}</span>
             <span class="set-chase-chips">
               <.link
-                :if={top.packs && top_booster(top, @booster)}
+                :if={@pulled? && top.packs && top_booster(top, @booster)}
                 class="set-chase-chip set-chase-chip-pull"
                 navigate={Paths.product(top_booster(top, @booster).product.slug)}
               >
                 <span class="sr-only">{gettext("wylosujesz średnio: ")}</span>{chase_pull_short(top)}
               </.link>
               <span
-                :if={!top.packs || !top_booster(top, @booster)}
+                :if={@pulled? && (!top.packs || !top_booster(top, @booster))}
                 class={[
                   "set-chase-chip set-chase-chip-pull",
                   !top.packs && "set-chase-chip-unknown"
@@ -641,18 +653,23 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
   attr :count, :integer, required: true
   attr :priced?, :boolean, required: true
   attr :href, :string, required: true
-  # The shops variant: shop prices are compared prices, with delivery where
-  # a shop abroad is the cheapest, so the footnote does not claim otherwise.
   attr :shops?, :boolean, default: false
+  attr :pulled?, :boolean, default: true, doc: "chances are shown above"
+
+  attr :delivery?, :boolean,
+    default: false,
+    doc: "a price above holds a shop abroad's delivery, so the footnote does not deny it"
+
   attr :pause?, :boolean, default: false
 
   def chase_foot(assigns) do
     ~H"""
     <p class="set-chase-foot">
-      <span :if={@priced?}>{if(@shops?,
-        do: gettext("Ceny sklepów, szanse to szacunki."),
-        else: gettext("Ceny bez dostawy, szanse to szacunki.")
-      )}</span>
+      <span :if={@priced?}>{cond do
+        !@pulled? -> gettext("Ceny bez dostawy.")
+        @delivery? -> gettext("Ceny sklepów, szanse to szacunki.")
+        true -> gettext("Ceny bez dostawy, szanse to szacunki.")
+      end}</span>
       <a :if={@count > 0} href={@href}>{if(@shops?,
         do:
           ngettext(

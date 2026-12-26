@@ -14,8 +14,9 @@ defmodule TcgCheap.Cards.SetCards do
 
   @doc """
   The expansion's pull rates and cards by rarity (`pull_rates` and `rarities`,
-  see `odds/2`), with the cards per standard pack, its logo and the day the
-  newest card price is from.
+  see `odds/2`), with the cards per standard pack, its logo, the day the
+  newest card price is from and whether it is a promo set (`promo?`), whose
+  cards no booster holds.
   """
   @spec read(integer() | nil, Market.t(), map()) :: map()
   def read(id, %Market{} = market), do: read(id, market, Guide.context(market))
@@ -186,6 +187,7 @@ defmodule TcgCheap.Cards.SetCards do
      %{
        pull_rates: pull_rates(pull_rates, rarities),
        rarities: rarities,
+       promo?: sets != [] and Enum.all?(sets, &Set.promo?/1),
        cards_source_url: Enum.find_value(sets, & &1.cards_source_url),
        priced_on: priced_on(cards)
      }}

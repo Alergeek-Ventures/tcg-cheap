@@ -597,6 +597,11 @@ defmodule TcgCheapWeb.BrowseLive do
   defp search_placeholder(:products, nil), do: gettext("np. ETB")
   defp search_placeholder(:products, _set_page), do: gettext("Szukaj w tym secie")
 
+  # Whether the products list is searched or filtered: a set without products
+  # has nothing to say "nothing found" about.
+  defp narrowed?(%{query: query, kind: kind, expansion: expansion} = filters),
+    do: query != "" or kind != nil or edition_value(filters) != nil or is_nil(expansion)
+
   defp result_label(count, :products),
     do: Format.products(count)
 
@@ -1020,7 +1025,7 @@ defmodule TcgCheapWeb.BrowseLive do
                   class={[
                     "guide-empty hidden",
                     (@filters.mode == :cards or
-                       (@result_count == 0 and (is_nil(@set_card_count) or @set_card_count == 0))) &&
+                       (narrowed?(@filters) and @result_count == 0 and (@set_card_count || 0) == 0)) &&
                       "only:block"
                   ]}
                 >
@@ -1123,6 +1128,7 @@ defmodule TcgCheapWeb.BrowseLive do
                 class="guide-set"
               >
                 <.pull_rates
+                  :if={!@set_cards.promo?}
                   pull_rates={@set_cards.pull_rates}
                   standard_pack_size={@set_cards.standard_pack_size}
                 />
@@ -1131,6 +1137,7 @@ defmodule TcgCheapWeb.BrowseLive do
                   cards_source_url={@set_cards.cards_source_url}
                   priced_on={@set_cards.priced_on}
                   logo_url={@set_cards.logo_url}
+                  pulled?={!@set_cards.promo?}
                   query={@filters.query}
                   total={@set_page.set.card_count}
                 />
