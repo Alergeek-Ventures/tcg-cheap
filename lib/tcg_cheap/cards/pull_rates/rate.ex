@@ -88,6 +88,18 @@ defmodule TcgCheap.Cards.PullRates.Rate do
     end
   end
 
+  @doc """
+  The average packs per hit: the stated "1 in N", else worked out from the
+  chance in percent, which its source rounds.
+  """
+  @spec packs(t()) :: Decimal.t()
+  def packs(rate) do
+    case odds(rate) do
+      {:one_in, packs, _about?} -> packs
+      _odds -> Decimal.div(100, percent(rate))
+    end
+  end
+
   @doc "Chance of at least one hit across independent standard packs, or a guaranteed rarity."
   @spec across_packs(t(), pos_integer()) :: :guaranteed | float() | nil
   def across_packs(rate, count) when is_integer(count) and count > 0 do

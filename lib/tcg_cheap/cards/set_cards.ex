@@ -168,8 +168,8 @@ defmodule TcgCheap.Cards.SetCards do
     if row do
       count = if row.rate.card, do: 1, else: length(Enum.at(set.rarities, group).cards)
 
-      Decimal.new(100)
-      |> Decimal.div(Rate.percent(row.rate))
+      row.rate
+      |> Rate.packs()
       |> Decimal.mult(count)
       |> Decimal.round(0)
       |> Decimal.to_integer()
