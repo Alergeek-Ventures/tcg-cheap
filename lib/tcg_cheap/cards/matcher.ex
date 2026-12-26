@@ -173,8 +173,28 @@ defmodule TcgCheap.Cards.Matcher do
 
   # Black Star Promo numbers carry the era prefix instead of a set code. "XY"
   # alone is also the XY base set's abbreviation, so a promo prefix names its
-  # promo set explicitly, and only when no total is printed.
-  @promo_sets %{"svp" => "svp", "swsh" => "swshp", "sm" => "smp", "xy" => "xyp", "mep" => "mep"}
+  # promo set explicitly, and only when no total is printed. "DP" is likewise
+  # Diamond & Pearl's abbreviation.
+  @promo_sets %{
+    "svp" => "svp",
+    "swsh" => "swshp",
+    "sm" => "smp",
+    "xy" => "xyp",
+    "mep" => "mep",
+    "dp" => "dpp",
+    "bw" => "bwp",
+    "hgss" => "hgssp"
+  }
+  @promo_prefixes @promo_sets |> Map.keys() |> Enum.join("|")
+
+  # Cardmarket's codes of the promo sets TCGdex gives no abbreviation:
+  # "(DPPR 53)", "(WP 32)", "(NP 012)".
+  @promo_abbreviations %{"dpp" => "DPPR", "basep" => "WP", "np" => "NP"}
+
+  # The sets whose cards shops number "SV064" without naming the set: the
+  # Scarlet & Violet promos and the two Shiny Vaults.
+  @sv_number_sets ~w(svp sma swsh4.5sv)
+
   # English promo set labels. A bare "SvP Promo" is left out: it also labels
   # Japanese "053/SV-P" numbering.
   defp promo_labels,
@@ -185,7 +205,9 @@ defmodule TcgCheap.Cards.Matcher do
           {"swshp", ~r/\b(?:sword (?:and )?shield(?: black star)?|swsh black star) promos?\b/},
           {"smp", ~r/\b(?:sun (?:and )?moon(?: black star)?|sm black star) promos?\b/},
           {"xyp", ~r/\bxy(?: black star)? promos?\b/},
-          {"mep", ~r/\b(?:mega evolution|mep)(?: black star)? promos?\b/}
+          {"mep", ~r/\b(?:mega evolution|mep)(?: black star)? promos?\b/},
+          {"basep", ~r/\b(?:wizards|wotc)(?: black star)? promos?\b/},
+          {"np", ~r/\bnintendo(?: black star)? promos?\b/}
         ]
       end)
 
@@ -208,6 +230,8 @@ defmodule TcgCheap.Cards.Matcher do
   end
 
   defp set_index(set) do
+    abbreviation = set.abbreviation || Map.get(@promo_abbreviations, set.tcgdex_id)
+
     %{
       id: set.tcgdex_id,
       name: set.name,
@@ -219,8 +243,8 @@ defmodule TcgCheap.Cards.Matcher do
             "(?= |$)(?! (?:s|promo|promos|black star)(?: |$))"
         ),
       base_abbreviation:
-        set.abbreviation && set.abbreviation |> String.downcase() |> String.split(":") |> hd(),
-      abbreviation: set.abbreviation && String.downcase(set.abbreviation),
+        abbreviation && abbreviation |> String.downcase() |> String.split(":") |> hd(),
+      abbreviation: abbreviation && String.downcase(abbreviation),
       total: set.official_card_count,
       cards: Enum.group_by(set.cards, &set_number(set.tcgdex_id, &1.number))
     }
@@ -231,8 +255,9 @@ defmodule TcgCheap.Cards.Matcher do
   defp set_number("30th-c", tcgdex_number),
     do: Map.get(@classic_collection_printed, tcgdex_number)
 
-  # TCGdex numbers SWSH, SM and XY promos "SWSH001"; the offer's promo prefix
-  # already chose the set, so look its cards up by the digits alone.
+  # TCGdex numbers most promos with their prefix ("SWSH001", "DP45"); the
+  # offer's promo prefix already chose the set, so look its cards up by the
+  # digits alone.
   defp set_number(set_id, value) do
     if set_id in Map.values(@promo_sets),
       do: String.replace(number(value), CompiledRegex.get(fn -> ~r/^[a-z]+(?=\d)/ end), ""),
@@ -343,8 +368,8 @@ defmodule TcgCheap.Cards.Matcher do
     title_decided =
       Enum.any?(agreed, fn card ->
         title_set?(card.why) and
-          Enum.all?(named ++ promo_labels, &related_set?(card.set, &1.id)) and
-          category_lets_title_decide?(category, card, index)
+          title_labels_agree?(named ++ promo_labels, card, index) and
+          no_rival?(category, card, index)
       end)
 
     # Check every independent label against the final identity, not the union
@@ -490,7 +515,17 @@ defmodule TcgCheap.Cards.Matcher do
     normalized_title = Matcher.normalize(title)
     # A slab grade is not a collector number, even when it happens to name
     # an existing card in the set (e.g. Alakazam PSA 1, Base Set).
-    identity_title = Regex.replace(grading_regex(), title, " ")
+    # Nor is a Pokémon's level ("Chimchar Lv.8 DP02", "Arceus LV.X").
+    identity_title =
+      grading_regex()
+      |> Regex.replace(title, " ")
+      |> then(
+        &Regex.replace(
+          CompiledRegex.get(fn -> ~r/\bLv\.?\s*(?:\d{1,3}|X)\b/i end),
+          &1,
+          " "
+        )
+      )
 
     fraction =
       Regex.run(
@@ -498,6 +533,7 @@ defmodule TcgCheap.Cards.Matcher do
         identity_title
       )
 
+    fraction = if promo_number?(fraction), do: nil, else: fraction
     {code, code_number} = code_number(identity_title, fraction)
     fraction = if pikachu_place?(code, code_number, fraction), do: nil, else: fraction
     {num, total} = printed_number(fraction, code_number, identity_title)
@@ -681,11 +717,12 @@ defmodule TcgCheap.Cards.Matcher do
 
   # Promo cards print no total, so next to a printed fraction a compact
   # "SWSH06" is the set's label ("SWSH06: Chilling Reign"), not a promo number.
-  # A card's mechanic is not a set code ("Armarouge EX 125 SVP").
+  # A card's mechanic is not a set code ("Armarouge EX 125 SVP"). A subset's
+  # full abbreviation reads as its parent's: "SHF:SV SV045" is "SHF SV045".
   defp set_code_number(title, fraction) do
     case Regex.run(
            CompiledRegex.get(fn ->
-             ~r/\b(?!(?:EX|GX)\b)([Xx]?(?=[A-Z0-9]{0,4}[A-Z])[A-Z0-9]{2,5})\s+((?:TG|GG|SV)?\d{1,4})\b/
+             ~r/\b(?!(?:EX|GX)\b)([Xx]?(?=[A-Z0-9]{0,4}[A-Z])[A-Z0-9]{2,5})(?::[A-Z]{2})?\s+((?:TG|GG|SV)?\d{1,4})\b/
            end),
            title
          ) do
@@ -727,12 +764,22 @@ defmodule TcgCheap.Cards.Matcher do
     end
   end
 
+  # Promo cards print no total, so one a shop adds ("BW86/101") says nothing.
+  defp promo_number?([_, number, _total]),
+    do:
+      Regex.match?(
+        CompiledRegex.get(fn -> ~r/^(?:#{@promo_prefixes})\d{1,3}a?$/i end),
+        number
+      )
+
+  defp promo_number?(nil), do: false
+
   # "SVP-EN-144" is an English promo number too; "XY67a" an alternate print.
   # A following number makes it a set code instead ("sm9 013").
   defp compact_promo(title) do
     case Regex.run(
            CompiledRegex.get(fn ->
-             ~r/\b(SVP|SWSH|SM|XY|MEP)(?:-EN-)?(\d{1,3}a?)\b(?!\s*\d)/i
+             ~r/\b(#{@promo_prefixes})(?:-EN-)?(\d{1,3}a?)\b(?!\s*\d)/i
            end),
            title
          ) do
@@ -769,7 +816,7 @@ defmodule TcgCheap.Cards.Matcher do
   defp pikachu_place?(_code, _code_number, _fraction), do: false
 
   defp several_promos?(title) do
-    CompiledRegex.get(fn -> ~r/\b(?:SVP|SWSH|SM|XY|MEP)(?:\s*|-EN-)\d{1,3}a?\b/i end)
+    CompiledRegex.get(fn -> ~r/\b(?:#{@promo_prefixes})(?:\s*|-EN-)\d{1,3}a?\b/i end)
     |> Regex.scan(title)
     |> Enum.uniq()
     |> length() > 1
@@ -833,13 +880,26 @@ defmodule TcgCheap.Cards.Matcher do
         named |> Enum.map(&{&1, :name}) |> most_specific_tagged()
 
       category != [] ->
-        category_candidates(parsed, category, sets)
+        with_sv_number_sets(category_candidates(parsed, category, sets), parsed, sets)
 
       promo_labels != [] ->
         Enum.map(promo_labels, &{&1, :promo_label})
 
       true ->
-        total_sets(parsed.total, sets)
+        with_sv_number_sets(total_sets(parsed.total, sets), parsed, sets)
+    end
+  end
+
+  # No two of these sets hold one name at one number, so the name decides, and
+  # a card two of them held would stay ambiguous. Only three digits count:
+  # "sv9 129" is a Japanese set's code and its card's number.
+  defp with_sv_number_sets(tagged, parsed, sets) do
+    if gallery_suffix(parsed.number) == "sv" and
+         Regex.match?(CompiledRegex.get(fn -> ~r/\bSV\d{3}\b/ end), parsed.title) do
+      numbered = for set <- sets, set.id in @sv_number_sets, do: {set, :sv_number}
+      Enum.uniq_by(numbered ++ tagged, fn {set, _why} -> set.id end)
+    else
+      tagged
     end
   end
 
@@ -908,7 +968,8 @@ defmodule TcgCheap.Cards.Matcher do
 
   # A set the title names carries the title's authority; one taken from the
   # shop's category only describes where the shop filed the offer.
-  defp title_set?(why), do: why in [:abbreviation, :promo, :promo_label, :name, :gallery]
+  defp title_set?(why),
+    do: why in [:abbreviation, :promo, :promo_label, :sv_number, :name, :gallery]
 
   defp title_named_sets(parsed, sets) do
     # Keep independent set evidence, even when a different set has a longer name.
@@ -932,25 +993,33 @@ defmodule TcgCheap.Cards.Matcher do
     Enum.uniq_by(named ++ coded, & &1.id) |> most_specific_sets()
   end
 
-  # A category set that names the card's own set agrees with the title. A set
-  # naming another one vetoes while it, or a subset filed under it, could be the
-  # same card: the same name at the same number. Every category set has to agree
-  # or be unable to be the card; one agreeing leaf cannot overrule another set.
-  defp category_lets_title_decide?(category, card, index) do
-    category == [] or
-      Enum.all?(category, fn set ->
-        related_set?(card.set, set.id) or not category_holds?(set, card, index.sets)
-      end)
+  # A promo number names the card, and a set beside it ("SM213 - Black Star
+  # Promo - Hidden Fates") is the release the promo came with, unless that set
+  # could be the same card. Any other label has to be the card's own set.
+  defp title_labels_agree?(labels, %{why: :promo} = card, index),
+    do: no_rival?(labels, card, index)
+
+  defp title_labels_agree?(labels, card, _index),
+    do: Enum.all?(labels, &related_set?(card.set, &1.id))
+
+  # A set that is the card's own agrees with the title. Another one vetoes
+  # while it, or a subset filed under it, could be the same card: the same name
+  # at the same number. Every set has to agree or be unable to be the card; one
+  # agreeing set cannot overrule another.
+  defp no_rival?(sets, card, index) do
+    Enum.all?(sets, fn set ->
+      related_set?(card.set, set.id) or not holds_card?(set, card, index.sets)
+    end)
   end
 
   # The number is the key the card was found by: a Classic Collection card is
   # filed under the number printed on the original card.
-  defp category_holds?(category_set, card, sets) do
+  defp holds_card?(rival, card, sets) do
     name = identity_name(card.name)
     key = set_number(card.set, card.number)
 
     sets
-    |> Enum.filter(&related_set?(&1.id, category_set.id))
+    |> Enum.filter(&related_set?(&1.id, rival.id))
     |> Enum.any?(fn set ->
       set.cards
       |> Map.get(key, [])
@@ -1056,9 +1125,13 @@ defmodule TcgCheap.Cards.Matcher do
 
   defp card_candidates(sets, parsed, extensions) do
     for {set, why} <- sets,
-        card <- Map.get(set.cards, parsed.number, []),
+        card <- Map.get(set.cards, card_key(set, parsed.number), []),
         do: card_candidate(set, card, why, parsed, extensions)
   end
+
+  # Scarlet & Violet promos are numbered by the digits alone.
+  defp card_key(%{id: "svp"}, "sv" <> digits), do: digits
+  defp card_key(_set, number), do: number
 
   defp card_candidate(set, card, why, parsed, extensions) do
     %{
@@ -1110,7 +1183,7 @@ defmodule TcgCheap.Cards.Matcher do
     name
     |> Matcher.normalize()
     |> String.replace(
-      CompiledRegex.get(fn -> ~r/\b(basic|ex|gx|v|vmax|vstar|delta|species)\b/ end),
+      CompiledRegex.get(fn -> ~r/\b(basic|ex|gx|v|vmax|vstar|lv x|delta|species)\b/ end),
       " "
     )
     |> String.split()
