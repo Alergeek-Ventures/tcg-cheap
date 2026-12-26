@@ -5613,7 +5613,7 @@ msgstr "Sem cartas."
 #: lib/tcg_cheap_web/live/browse_live.ex:1039
 #, elixir-autogen, elixir-format
 msgid "Nie ma teraz takiej karty w sklepach."
-msgstr "Não há agora tal carta nas lojas."
+msgstr "Neste momento, nenhuma loja tem esta carta."
 
 #: lib/tcg_cheap_web/page_markdown.ex:1224
 #, elixir-autogen, elixir-format
@@ -5628,7 +5628,7 @@ msgstr "%{verdict} – avaliação em função do Cardmarket com entrega: %{typi
 #: lib/tcg_cheap_web/components/verdict_components.ex:69
 #, elixir-autogen, elixir-format
 msgid "Cenę oceniamy, gdy produkt jest w co najmniej %{minimum} sklepach. Przy mniejszej liczbie oceniamy ją względem Cardmarket z wysyłką, ale tutaj Cardmarket nie podaje ceny, więc na razie jej nie oceniamy."
-msgstr "Avaliamos um preço quando ele está em pelo menos %{minimum} lojas. Com menos lojas, avaliamo-lo em função do Cardmarket com entrega, mas aqui o Cardmarket não indica preço, por isso ainda não o avaliamos."
+msgstr "Avaliamos um preço quando o produto está em pelo menos %{minimum} lojas. Com menos lojas, avaliamo-lo em função do Cardmarket com entrega, mas aqui o Cardmarket não indica preço, por isso ainda não o avaliamos."
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:278
 #, elixir-autogen, elixir-format

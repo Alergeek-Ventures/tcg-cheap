@@ -5692,7 +5692,7 @@ msgstr "%{verdict} – ocena glede na Cardmarket z dostavo: %{typical}."
 #: lib/tcg_cheap_web/components/verdict_components.ex:69
 #, elixir-autogen, elixir-format
 msgid "Cenę oceniamy, gdy produkt jest w co najmniej %{minimum} sklepach. Przy mniejszej liczbie oceniamy ją względem Cardmarket z wysyłką, ale tutaj Cardmarket nie podaje ceny, więc na razie jej nie oceniamy."
-msgstr "Ceno ocenimo, ko je na voljo v vsaj %{minimum} trgovinah. Pri manjšem številu jo ocenimo glede na Cardmarket z dostavo, a tukaj Cardmarket ne navaja cene, zato je za zdaj ne ocenimo."
+msgstr "Ceno ocenimo, ko je izdelek na voljo v vsaj %{minimum} trgovinah. Pri manjšem številu jo ocenimo glede na Cardmarket z dostavo, a tukaj Cardmarket ne navaja cene, zato je za zdaj ne ocenimo."
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:278
 #, elixir-autogen, elixir-format

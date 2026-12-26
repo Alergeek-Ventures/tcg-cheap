@@ -5622,7 +5622,7 @@ msgstr "%{verdict} – a Cardmarket szállításos árához mérve: %{typical}."
 #: lib/tcg_cheap_web/components/verdict_components.ex:69
 #, elixir-autogen, elixir-format
 msgid "Cenę oceniamy, gdy produkt jest w co najmniej %{minimum} sklepach. Przy mniejszej liczbie oceniamy ją względem Cardmarket z wysyłką, ale tutaj Cardmarket nie podaje ceny, więc na razie jej nie oceniamy."
-msgstr "Akkor értékelünk egy árat, ha legalább %{minimum} boltban kapható. Kevesebb bolt esetén a Cardmarket szállításos árához mérjük, de itt a Cardmarket nem ad meg árat, ezért egyelőre nem értékeljük."
+msgstr "Akkor értékelünk egy árat, ha a termék legalább %{minimum} boltban kapható. Kevesebb bolt esetén a Cardmarket szállításos árához mérjük, de itt a Cardmarket nem ad meg árat, ezért egyelőre nem értékeljük."
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:278
 #, elixir-autogen, elixir-format

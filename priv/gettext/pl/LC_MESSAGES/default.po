@@ -5258,7 +5258,7 @@ msgstr ""
 #: lib/tcg_cheap_web/shops_text.ex:322
 #, elixir-autogen, elixir-format
 msgid "Ostatnie sprawdzenie jest stare (%{count})"
-msgstr ""
+msgstr "Dawno niesprawdzane (%{count})"
 
 #: lib/tcg_cheap_web/shops_text.ex:314
 #, elixir-autogen, elixir-format

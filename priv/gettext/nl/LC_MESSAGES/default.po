@@ -4537,7 +4537,7 @@ msgstr "Variant"
 #: lib/tcg_cheap_web/page_markdown.ex:1353
 #, elixir-autogen
 msgid "brak ofert bez gradingu na stanie"
-msgstr "geen ongegradede aanbiedingen op voorraad"
+msgstr "geen niet-gegradeerde aanbiedingen op voorraad"
 
 #: lib/tcg_cheap_web/page_markdown.ex:1349
 #, elixir-autogen
@@ -5271,7 +5271,7 @@ msgstr "Verzegeld: %{products} op voorraad."
 #: lib/tcg_cheap_web/shops_text.ex:69
 #, elixir-autogen, elixir-format
 msgid "Tabela obejmuje najnowsze sety, których booster śledzone sklepy miały lub mają: na stanie, w przedsprzedaży albo w zapisanej historii cen. Pomijamy sety, które nie mają boostera w katalogu. Cena to najtańsza oferta boostera. Stan z ostatniego sprawdzenia tych sklepów, nie z całego rynku."
-msgstr "De tabel toont de nieuwste sets waarvan de winkels die we volgen de booster hadden of hebben: op voorraad, in pre-order of in de opgeslagen prijshistorie. Sets zonder booster in de catalogus laten we weg. De prijs is het goedkoopste booster-aanbod. De voorraad komt uit de laatste controle van die winkels, niet van de hele markt."
+msgstr "De tabel toont de nieuwste sets waarvan de winkels die we volgen de booster hadden of hebben: op voorraad, als pre-order of in de opgeslagen prijsgeschiedenis. Sets zonder booster in de catalogus laten we weg. De prijs is het goedkoopste booster-aanbod. De voorraad komt uit de laatste controle van die winkels, niet van de hele markt."
 
 #: lib/tcg_cheap_web/format.ex:381
 #, elixir-autogen, elixir-format
@@ -5630,7 +5630,7 @@ msgstr "%{verdict} – beoordeeld ten opzichte van Cardmarket met verzending: %{
 #: lib/tcg_cheap_web/components/verdict_components.ex:69
 #, elixir-autogen, elixir-format
 msgid "Cenę oceniamy, gdy produkt jest w co najmniej %{minimum} sklepach. Przy mniejszej liczbie oceniamy ją względem Cardmarket z wysyłką, ale tutaj Cardmarket nie podaje ceny, więc na razie jej nie oceniamy."
-msgstr "We beoordelen een prijs wanneer hij in minstens %{minimum} winkels ligt. Bij minder winkels beoordelen we hem ten opzichte van Cardmarket met verzending, maar hier geeft Cardmarket geen prijs, dus beoordelen we hem voorlopig niet."
+msgstr "We beoordelen een prijs wanneer het product in minstens %{minimum} winkels ligt. Bij minder winkels beoordelen we hem ten opzichte van Cardmarket met verzending, maar hier geeft Cardmarket geen prijs, dus beoordelen we hem voorlopig niet."
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:278
 #, elixir-autogen, elixir-format
