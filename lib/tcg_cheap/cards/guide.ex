@@ -130,12 +130,13 @@ defmodule TcgCheap.Cards.Guide do
   def browse(filters, offset, %Market{} = market) do
     query = browse_query(filters, market)
     search = String.downcase(filters.query)
+    names = apostrophe_spellings(search)
     relevance = relevance(filters.query)
 
     order = [
-      desc: dynamic([_, s], fragment("lower(?) = ?", s.name, ^search)),
+      desc: dynamic([_, s], fragment("lower(?) = ANY(?)", s.name, ^names)),
       desc: dynamic([_, _, o], not is_nil(o.card_id)),
-      desc: dynamic([c], fragment("lower(?) = ?", c.name, ^search)),
+      desc: dynamic([c], fragment("lower(?) = ANY(?)", c.name, ^names)),
       desc: dynamic([c], fragment("ltrim(?, '0') = ltrim(?, '0')", c.number, ^search)),
       desc: relevance,
       # Equal matches, such as a Pokémon's many printings, dearest first, as
@@ -365,9 +366,9 @@ defmodule TcgCheap.Cards.Guide do
         [c, s],
         ^score +
           fragment(
-            "CASE WHEN lower(?) = ? OR ltrim(?, '0') = ? OR lower(?) = ? OR ? = ANY(regexp_split_to_array(lower(?), '[^[:alnum:]]+')) THEN 1 ELSE 0 END",
+            "CASE WHEN lower(?) = ANY(?) OR ltrim(?, '0') = ? OR lower(?) = ? OR ? = ANY(regexp_split_to_array(lower(?), '[^[:alnum:]]+')) THEN 1 ELSE 0 END",
             c.name,
-            ^word,
+            ^apostrophe_spellings(word),
             c.number,
             ^number,
             s.abbreviation,
@@ -714,12 +715,13 @@ defmodule TcgCheap.Cards.Guide do
   defp text_filter(query, word) do
     escaped = String.replace(word, ~r/[\\%_]/, fn char -> "\\" <> char end)
     pattern = "%" <> escaped <> "%"
+    names = apostrophe_spellings(pattern)
     number = String.trim_leading(word, "0")
 
     sets =
       from(s in Set,
         where:
-          ilike(s.name, ^pattern) or ilike(s.abbreviation, ^pattern) or
+          fragment("? ILIKE ANY(?)", s.name, ^names) or ilike(s.abbreviation, ^pattern) or
             ilike(s.tcgdex_id, ^pattern),
         select: s.id
       )
@@ -727,11 +729,17 @@ defmodule TcgCheap.Cards.Guide do
     where(
       query,
       [c],
-      ilike(c.name, ^pattern) or ilike(c.number, ^pattern) or
+      fragment("? ILIKE ANY(?)", c.name, ^names) or ilike(c.number, ^pattern) or
         fragment("ltrim(?, '0') = ?", c.number, ^number) or
         fragment("? = ANY(ARRAY(?))", c.tcgdex_set_id, subquery(sets))
     )
   end
+
+  # Names are stored with either apostrophe ("Erika's", "Erika’s") and typed
+  # with either. A name is compared with both spellings, as a rewritten column
+  # would not use the names' trigram index.
+  defp apostrophe_spellings(text),
+    do: Enum.uniq(for mark <- ["'", "’"], do: String.replace(text, ["'", "’"], mark))
 
   # A misspelt card name, within one edit of a name word's start ("meoth"
   # finds Meowth), through the names' ParadeDB index.
