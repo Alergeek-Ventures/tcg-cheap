@@ -3040,6 +3040,11 @@ msgstr "Kolik stojí karta Pokémon?"
 msgid "Ile to kosztuje:"
 msgstr "Kolik to stojí:"
 
+#: lib/tcg_cheap_web/live/card_value_live.ex:466
+#, elixir-autogen, elixir-format
+msgid "przewodnik po gradingu"
+msgstr "průvodce gradingem"
+
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:348
 #, elixir-autogen, elixir-format
 msgid "Jak działa ocena i kiedy się opłaca"
