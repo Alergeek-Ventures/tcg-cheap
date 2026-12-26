@@ -11,10 +11,12 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
   a tin, a collection or an Elite Trainer Box of a recent set, in stock at a
   Polish shop, within the budget, carrying a card as well as boosters, and one
   the guide does not call expensive today. Of those the closest to the budget
-  from below wins, never a gift a smaller budget already shows. Money left
-  over buys at most two loose boosters of the newest regular set at the same
-  shop, so one gift never means two parcels. A budget no box fits (the 50 zł
-  one) is those boosters instead, at most three. Each budget is a tile: the
+  from below wins, as long as the whole gift holds more than the smaller
+  budget's: no fewer boosters, no fewer certain cards, and more of one of them.
+  Money left over buys at most two loose boosters of a regular set at the same
+  shop, so one gift never means two parcels. A budget no box fits is those
+  boosters instead, at most three, and one with nothing better than the smaller
+  budget's gift says so and points to that gift. Each budget is a tile: the
   photos of what it buys, the contents in a child's words, one sentence about
   what makes it safe, and the total with its shop. The budgets are this
   article's own constant and the prose reads them back rather than repeating
@@ -174,7 +176,7 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
   end
 
   # The three budgets, one safe gift each: a box of a recent set with a card
-  # that is certain inside, the money left spent on the newest set's loose
+  # that is certain inside, the money left spent on a regular set's loose
   # boosters at the same shop, or those boosters alone when no box fits.
   defp gift_rows(guide, region) do
     set = regular_set(guide)
@@ -197,41 +199,57 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
     end)
   end
 
-  # A budget's gift, then the next budget above it: the larger one never shows
-  # a product the smaller one already covers, so each budget buys more.
-  defp build_gifts(_guide, _set, _region, [], _floor), do: []
+  # A budget's gift, then the next budget above it: `lower` is the last gift
+  # shown, and a larger budget shows only a gift that holds more than it.
+  defp build_gifts(_guide, _set, _region, [], _lower), do: []
 
-  defp build_gifts(guide, set, region, [value | rest], floor) do
+  defp build_gifts(guide, set, region, [value | rest], lower) do
     budget = Decimal.new(value)
 
-    gift =
-      case best_gift(guide, budget, floor) do
-        nil -> booster_gift(set, budget, region)
-        row -> product_gift(set, row, budget, region)
-      end
+    case best_gift(guide, set, budget, region, lower) do
+      nil ->
+        [empty_gift(budget, set, lower) | build_gifts(guide, set, region, rest, lower)]
 
-    [gift | build_gifts(guide, set, region, rest, next_floor(gift, floor))]
+      gift ->
+        [gift | build_gifts(guide, set, region, rest, gift)]
+    end
   end
-
-  # The next budget's floor is this gift's total; a budget with nothing in
-  # stock leaves the floor where it was.
-  defp next_floor(%{items: items}, _floor), do: amount(items)
-  defp next_floor(_empty, floor), do: floor
 
   # The safe gift closest to the budget from below: a blister, a tin, a
   # collection or an Elite Trainer Box of a recent set, in stock at a Polish
   # shop, with a card as well as boosters, at a price the guide does not call
-  # expensive. A price the guide has no verdict for is allowed.
-  defp best_gift(guide, budget, floor) do
+  # expensive (a price the guide has no verdict for is allowed), or else loose
+  # boosters. The dearest box can hold less than the smaller budget's gift, so
+  # the first one that holds more wins. Nil when none does.
+  defp best_gift(guide, set, budget, region, lower) do
     names = MapSet.new(guide.sets, & &1.name)
+    floor = lower && amount(lower.items)
 
     guide.by_type
     |> Map.values()
     |> List.flatten()
     |> Enum.uniq_by(& &1.product.id)
     |> Enum.filter(&safe_gift?(&1, names, budget, floor))
-    |> Enum.reduce(nil, &closer(&1, &2, guide))
+    |> Enum.sort(&before?(&1, &2, guide))
+    |> Stream.map(&product_gift(set, &1, budget, region))
+    |> Stream.concat(List.wrap(booster_gift(set, budget, region)))
+    |> Enum.find(&holds_more?(&1, lower))
   end
+
+  # More for more money: no fewer boosters, no fewer certain cards, and more of
+  # one of them.
+  defp holds_more?(_gift, nil), do: true
+
+  defp holds_more?(gift, lower) do
+    {boosters, cards} = holds(gift)
+    {lower_boosters, lower_cards} = holds(lower)
+
+    boosters >= lower_boosters and cards >= lower_cards and
+      boosters + cards > lower_boosters + lower_cards
+  end
+
+  defp holds(%{items: items}),
+    do: {Enum.sum_by(items, & &1.boosters), Enum.sum_by(items, & &1.cards)}
 
   defp safe_gift?(row, names, budget, floor) do
     safe_kind?(row) and cheap_enough?(row.domestic && row.domestic.price, budget, floor) and
@@ -255,19 +273,21 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
     row.verdict.status != :expensive and MapSet.member?(names, row.product.set_name)
   end
 
-  # The dearest price wins; on one price the kind a parent reaches for first,
-  # then the newer set.
-  defp closer(row, nil, _guide), do: row
-
-  defp closer(row, best, guide) do
-    cond do
-      Decimal.gt?(row.domestic.price, best.domestic.price) -> row
-      Decimal.lt?(row.domestic.price, best.domestic.price) -> best
-      type_rank(row.type) < type_rank(best.type) -> row
-      type_rank(row.type) > type_rank(best.type) -> best
-      newer?(guide, row, best) -> row
-      true -> best
+  # The dearest price comes first; on one price the kind a parent reaches for
+  # first, then the newer set.
+  defp before?(row, other, guide) do
+    case Decimal.compare(row.domestic.price, other.domestic.price) do
+      :gt -> true
+      :lt -> false
+      :eq -> before_at_price?(row, other, guide)
     end
+  end
+
+  defp before_at_price?(row, other, guide) do
+    rank = type_rank(row.type)
+    other_rank = type_rank(other.type)
+
+    rank < other_rank or (rank == other_rank and not newer?(guide, other, row))
   end
 
   defp type_rank(type) when type in @blister_types, do: 0
@@ -282,7 +302,7 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
   end
 
   # A box and, when the money still buys them at that shop, at most two of the
-  # newest regular set's loose boosters: one gift, one parcel.
+  # regular set's loose boosters: one gift, one parcel.
   defp product_gift(set, row, budget, region) do
     item = product_item(row, region)
     left = Decimal.sub(budget, item.price)
@@ -291,13 +311,13 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
     gift(budget, row.domestic.shop, [item | List.wrap(extra)], row.type)
   end
 
-  # No box fits: the newest regular set's loose boosters, at most three, from
-  # the cheapest Polish shop that has them.
-  defp booster_gift(nil, budget, _region), do: empty_gift(budget, nil)
+  # No box fits: the regular set's loose boosters, at most three, from the
+  # cheapest Polish shop that has them. Nil when the budget buys none.
+  defp booster_gift(nil, _budget, _region), do: nil
 
   defp booster_gift(set, budget, region) do
     case booster_item(set, set.booster.domestic.shop, budget, 3, region) do
-      nil -> empty_gift(budget, set)
+      nil -> nil
       item -> gift(budget, item.shop_key, [item], :boosters)
     end
   end
@@ -318,6 +338,8 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
             %{
               type: :booster,
               count: count,
+              boosters: count,
+              cards: 0,
               set: set.name,
               name: set.booster.product.name,
               product_id: set.booster.product.id,
@@ -364,6 +386,7 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
       shop: Shops.name(row.domestic.shop),
       boosters: row.boosters,
       cards: card_groups |> Enum.map(&elem(&1, 1)) |> Enum.sum(),
+      promo_only?: match?([{:promo_card, _count}], card_groups),
       card_texts: Enum.map(card_groups, fn {type, count} -> card_text(type, count) end),
       card_words: Enum.map(card_groups, fn {type, count} -> card_lead_word(type, count) end),
       others:
@@ -384,17 +407,31 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
   defp card_rank(:card), do: 2
   defp card_rank(_type), do: 3
 
-  # A recorded extra in the words a child cares about: its name up to the
-  # measurements the shop adds, and its count when there is more than one.
-  defp short_other(%{name: name} = item) when is_binary(name) do
-    name = name |> String.split(",") |> hd() |> String.trim() |> Format.recorded()
+  # The extras a child cares about, by type whether or not the record names
+  # them, so two tiles holding the same coin both say so. Leaflets, dividers,
+  # markers and the code card are left to the product page.
+  @tile_extras [
+    :coin,
+    :sleeves,
+    :dice,
+    :deck,
+    :deck_box,
+    :storage_box,
+    :binder,
+    :playmat,
+    :figure,
+    :pin,
+    :sticker
+  ]
 
-    case quantity(item) do
-      1 -> name
-      count -> Format.number(count) <> " × " <> name
-    end
-  end
+  # The size a record adds to a poster's name: ", około 68 × 99 cm" or
+  # " (ok. 68 × 99 cm)". Nothing else of a name is cut.
+  @measurements ~r/,? \(?(około|ok\.) \d+ × \d+ cm\)?$/u
 
+  defp short_other(%{type: :other, name: name} = item) when is_binary(name),
+    do: item |> contents_item() |> String.replace(@measurements, "")
+
+  defp short_other(%{type: type} = item) when type in @tile_extras, do: contents_item(item)
   defp short_other(_item), do: nil
 
   defp gift(budget, shop_key, items, shape) do
@@ -426,7 +463,7 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
   end
 
   defp what([product | extras]) do
-    sentence_start(link(product.path, noun(product.type))) <>
+    link(product.path, sentence_start(noun(product))) <>
       ": " <> contents(product) <> extras_text(extras)
   end
 
@@ -445,13 +482,16 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
   defp container_text(type) when type in @tin_types, do: "metalowe pudełko na karty"
   defp container_text(_type), do: nil
 
-  defp noun(type) when type in @blister_types, do: "Blister"
-  defp noun(type) when type in @tin_types, do: "Puszka"
+  # What the product is. The catalogue files a Tech Sticker Collection under
+  # blisters, so a blister is one only when its name says so.
+  defp noun(%{type: type} = product) when type in @blister_types,
+    do: if(blister?(product), do: "blister", else: "zestaw kolekcjonerski")
 
-  defp noun(type) when type in [:collection, :elite_trainer_box, :pokemon_center_etb],
-    do: "Pudełko"
+  defp noun(%{type: type}) when type in @tin_types, do: "puszka"
+  defp noun(%{type: :collection}), do: "zestaw kolekcjonerski"
+  defp noun(%{type: type}) when type in [:elite_trainer_box, :pokemon_center_etb], do: "pudełko"
 
-  defp noun(_type), do: "Zestaw"
+  defp blister?(%{name: name}), do: name =~ ~r/blister/i
 
   defp booster_words(1), do: "booster"
   defp booster_words(2), do: "dwa boostery"
@@ -471,15 +511,13 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
     do: booster_words(item.count) <> " " <> item.set
 
   defp lead_phrase([product | extras]) do
-    String.downcase(noun(product.type)) <>
-      " z " <> boosters_with(product.boosters) <> cards_with(product) <> extras_lead(extras)
+    noun(product) <>
+      " z " <>
+      join_last([boosters_with(product.boosters) | product.card_words]) <> extras_lead(extras)
   end
 
   defp boosters_with(1), do: "boosterem"
   defp boosters_with(count), do: Format.number(count) <> " boosterami"
-
-  defp cards_with(%{card_words: []}), do: ""
-  defp cards_with(%{card_words: words}), do: " i " <> Enum.join(words, " i ")
 
   defp extras_lead([]), do: ""
 
@@ -503,25 +541,38 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
 
   defp card_forms(_type), do: ["kartą", "kartami", "kartami"]
 
-  defp safety(:boosters, _items), do: "Jest co otwierać, a karty są z najnowszego zestawu."
+  # Why the gift cannot disappoint. Only a tin and an Elite Trainer Box leave
+  # something to keep cards in.
+  defp safety(:boosters, _items), do: "Jest co otwierać, a karty są z bieżącego zestawu."
 
-  defp safety(type, [product | _items]) when type in @blister_types do
-    if product.cards > 1 do
-      "Karty promo są pewne, więc nawet pechowe boostery nie zepsują prezentu."
-    else
-      "Jedna karta jest pewna, więc nawet pechowe boostery nie zepsują prezentu."
-    end
-  end
+  defp safety(type, _items)
+       when type in @tin_types or type in [:elite_trainer_box, :pokemon_center_etb],
+       do: "Po otwarciu zostaje pudełko, w którym dziecko trzyma karty."
+
+  defp safety(_type, [%{cards: 1} | _items]),
+    do: "Jedna karta jest pewna, więc nawet pechowe boostery nie zepsują prezentu."
+
+  defp safety(_type, [%{promo_only?: true} | _items]),
+    do: "Karty promo są pewne, więc nawet pechowe boostery nie zepsują prezentu."
 
   defp safety(_type, _items),
-    do: "Po otwarciu zostaje pudełko, w którym dziecko trzyma karty."
+    do: "Karty spoza boosterów są pewne, więc nawet pechowe boostery nie zepsują prezentu."
 
-  defp empty_gift(budget, set) do
+  # A budget without a gift of its own: the smaller budget's gift when there is
+  # one, else the nearest booster.
+  defp empty_gift(budget, set, lower) do
     %{
       budget: budget,
       label: "Do " <> Format.shop_price(budget),
-      empty: nearest_sentence(set)
+      empty: if(lower, do: lower_sentence(lower), else: nearest_sentence(set))
     }
+  end
+
+  defp lower_sentence(lower) do
+    "W tej cenie nie mamy dziś lepszej propozycji niż prezent do " <>
+      Format.shop_price(lower.budget) <>
+      ": żaden, który moglibyśmy polecić, nie daje więcej boosterów lub pewnych " <>
+      "kart bez straty na jednych albo drugich. Wybierz tamten."
   end
 
   defp nearest_sentence(nil) do
@@ -529,7 +580,7 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
   end
 
   defp nearest_sentence(set) do
-    "Dziś żaden zestaw z kartą i boosterami nie mieści się w tej cenie; " <>
+    "Nie mamy dziś do polecenia zestawu z kartą i boosterami w tej cenie; " <>
       "najbliżej jest booster " <>
       set.name <>
       " za " <>
@@ -663,10 +714,11 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
 
   # The cheapest product of the kind that a Polish shop has in stock, whose
   # contents the catalogue records and whose picture exists. A deck that is
-  # not a League deck comes before one that is.
+  # not a League deck comes before one that is, and a sticker collection the
+  # catalogue files under blisters does not stand for a blister.
   defp pick_kind(summaries, kind) do
     summaries
-    |> Enum.filter(&(&1.product.kind == kind))
+    |> Enum.filter(&(&1.product.kind == kind and (kind != :blister or blister?(&1.product))))
     |> Enum.sort_by(fn row -> {league_deck?(row.product), price(row)} end)
     |> List.first()
   end
@@ -690,25 +742,42 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
   defp kind_title(:blister), do: "Blister"
   defp kind_title(:elite_trainer_box), do: "Elite Trainer Box (ETB)"
   defp kind_title(:tin), do: "Puszka (tin)"
-  defp kind_title(:collection), do: "Pudełko kolekcjonerskie"
+  defp kind_title(:collection), do: "Zestaw kolekcjonerski"
   defp kind_title(:deck), do: "Gotowa talia"
 
-  # One sentence on what a child does with that kind of product. The deck's
-  # sentence says whether the example is a tournament deck for an older child.
+  # One sentence on what a child does with that kind of product, naming a promo
+  # card or sleeves only when the product's recorded contents hold them. The
+  # deck's sentence says whether the example is a tournament deck for an older
+  # child.
   defp kind_text(:booster, _product),
     do: "Dziecko otwiera opakowanie samo, a karty od razu trafiają do kolekcji."
 
-  defp kind_text(:blister, _product),
-    do: "Dziecko otwiera boostery, a kartę promo odkłada od razu do kolekcji."
+  defp kind_text(:blister, product) do
+    case held(product, :promo_card) do
+      0 -> "Dziecko otwiera boostery, a karty od razu trafiają do kolekcji."
+      1 -> "Dziecko otwiera boostery, a kartę promo odkłada od razu do kolekcji."
+      _many -> "Dziecko otwiera boostery, a karty promo odkłada od razu do kolekcji."
+    end
+  end
 
-  defp kind_text(:elite_trainer_box, _product),
-    do: "Po otwarciu dziecko ma gdzie trzymać karty i czym je zabezpieczyć."
+  defp kind_text(:elite_trainer_box, product) do
+    case held(product, :sleeves) do
+      0 -> "Po otwarciu dziecko ma gdzie trzymać karty."
+      _sleeves -> "Po otwarciu dziecko ma gdzie trzymać karty i czym je zabezpieczyć."
+    end
+  end
 
-  defp kind_text(:tin, _product),
-    do: "Po otwarciu puszka zostaje dziecku na karty, a karta promo jest pewna."
+  defp kind_text(:tin, product) do
+    "Po otwarciu puszka zostaje dziecku na karty" <>
+      case held(product, :promo_card) do
+        0 -> "."
+        1 -> ", a karta promo jest pewna."
+        _many -> ", a karty promo są pewne."
+      end
+  end
 
   defp kind_text(:collection, _product),
-    do: "Karty i dodatki z pudełka trafiają do kolekcji dziecka."
+    do: "Karty z zestawu trafiają do kolekcji dziecka."
 
   defp kind_text(:deck, product) do
     if league_deck?(product) do
@@ -718,6 +787,10 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
       "Dwie takie talie wystarczą, żeby zagrać i nauczyć się zasad."
     end
   end
+
+  # How many of one type the recorded contents hold.
+  defp held(%{contents: %{items: items}}, type),
+    do: items |> Enum.filter(&(&1.type == type)) |> Enum.sum_by(& &1.quantity)
 
   # What a child uses to keep the cards or to play: the sleeves, a box, dice or
   # a deck, the first of these the contents record.
@@ -736,6 +809,7 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
       case kind do
         :blister -> "W tym blistrze: "
         :tin -> "W tej puszce: "
+        :collection -> "W tym zestawie: "
         _box -> "W tym pudełku: "
       end
 
@@ -762,13 +836,14 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
 
   defp short_contents(items) do
     boosters = Enum.filter(items, &(&1.type == :booster))
-    cards = Enum.filter(items, &(&1.type in [:promo_card, :oversize_card, :card]))
+    cards = Enum.filter(items, &card?/1)
 
     gear =
       Enum.find_value(@gear_types, fn type -> Enum.find(items, &(&1.type == type)) end)
 
     shown =
-      [booster_phrase(boosters), cards_phrase(cards), gear && contents_item(gear)]
+      [booster_phrase(boosters), card_phrases(cards), gear && contents_item(gear)]
+      |> List.flatten()
       |> Enum.reject(&is_nil/1)
 
     cond do
@@ -789,42 +864,49 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
 
   defp booster_phrase([]), do: nil
 
-  defp booster_phrase([one]), do: contents_item(one)
-
+  # Boosters of several sets are counted together, without a set's name.
   defp booster_phrase(boosters) do
-    contents_item(%{
-      type: :booster,
-      quantity: boosters |> Enum.map(& &1.quantity) |> Enum.sum(),
-      name: hd(boosters).name
-    })
+    name =
+      case Enum.uniq_by(boosters, & &1.name) do
+        [%{name: name}] -> name
+        _several_sets -> nil
+      end
+
+    contents_item(%{type: :booster, quantity: Enum.sum_by(boosters, & &1.quantity), name: name})
   end
 
-  defp cards_phrase([]), do: nil
+  # One phrase per type of card: a box can hold a promo card and the oversize
+  # print of the same card, which only their types tell apart.
+  defp card_phrases(cards) do
+    cards
+    |> Enum.group_by(& &1.type)
+    |> Enum.sort_by(fn {type, _group} -> card_rank(type) end)
+    |> Enum.map(fn {type, group} -> cards_phrase(type, group) end)
+  end
 
-  defp cards_phrase(cards) do
+  defp cards_phrase(_type, [card]), do: contents_item(card)
+
+  defp cards_phrase(type, cards) do
     names = Enum.map(cards, &named_single/1)
-    total = cards |> Enum.map(& &1.quantity) |> Enum.sum()
+    total = Enum.sum_by(cards, & &1.quantity)
+    count = card_text(type, total)
 
     cond do
-      total == 1 ->
-        contents_item(hd(cards))
+      not Enum.all?(names) -> count
+      match?([_same], Enum.uniq(names)) -> count <> " " <> hd(names)
+      true -> count <> " (" <> join_last(repeated_once(names)) <> ")"
+    end
+  end
 
-      Enum.all?(names) ->
-        Format.number(total) <>
-          " " <>
-          plural(total, contents_forms(hd(cards).type)) <> ": " <> join_last(names)
+  # "2 × Pikachu" for a name that repeats beside other ones.
+  defp repeated_once(names) do
+    counts = Enum.frequencies(names)
 
-      true ->
-        cards
-        |> Enum.group_by(& &1.type)
-        |> Enum.map(fn {type, group} ->
-          contents_item(%{
-            type: type,
-            quantity: group |> Enum.map(& &1.quantity) |> Enum.sum(),
-            name: nil
-          })
-        end)
-        |> join_last()
+    for name <- Enum.uniq(names) do
+      case counts[name] do
+        1 -> name
+        count -> Format.number(count) <> " × " <> name
+      end
     end
   end
 
@@ -841,8 +923,14 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
   defp contents_item(%{type: :other} = item),
     do: plural(item.quantity, ["element", "elementy", "elementów"])
 
+  # An accessory's recorded name is a note about it ("Tech sticker sheet
+  # (Gothita, …)"), so only a booster, a card and a deck are named.
+  @named_types [:booster, :promo_card, :oversize_card, :card, :deck]
+
   defp contents_item(item) do
-    name = if item.name, do: " " <> Format.recorded(item.name), else: ""
+    name =
+      if item.type in @named_types and item.name, do: " " <> Format.recorded(item.name), else: ""
+
     count = if item.quantity == 1, do: "", else: Format.number(item.quantity) <> " "
 
     count <> plural(item.quantity, contents_forms(item.type)) <> name
