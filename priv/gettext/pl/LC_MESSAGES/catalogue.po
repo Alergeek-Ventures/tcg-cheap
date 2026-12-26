@@ -1637,27 +1637,27 @@ msgstr ""
 
 #. promo card
 msgid "losowa karta First Partner (1 z 9: startery z Hoenn, Kalos i Paldei)"
-msgstr ""
+msgstr "First Partner, losowa (1 z 9: startery z Hoenn, Kalos i Paldei)"
 
 #. promo card
 msgid "losowa karta First Partner (1 z 9: startery z Johto, Unovy i Galaru)"
-msgstr ""
+msgstr "First Partner, losowa (1 z 9: startery z Johto, Unovy i Galaru)"
 
 #. promo card
 msgid "losowa karta First Partner (1 z 9: startery z Kanto, Sinnoh i Aloli)"
-msgstr ""
+msgstr "First Partner, losowa (1 z 9: startery z Kanto, Sinnoh i Aloli)"
 
 #. promo card
 msgid "losowa karta holo z dodatku Stellar Crystal (1 z 30)"
-msgstr ""
+msgstr "holo z dodatku Stellar Crystal, losowa (1 z 30)"
 
 #. promo card
 msgid "losowa karta legendarnego lub mitycznego Pokémona (holo)"
-msgstr ""
+msgstr "legendarnego lub mitycznego Pokémona, losowa (holo)"
 
 #. promo card
 msgid "losowa karta Pikachu (holo)"
-msgstr ""
+msgstr "Pikachu, losowa (holo)"
 
 #. promo card
 msgid "losowa: Sprigatito, Fuecoco, Quaxly, Ralts lub Riolu"
@@ -2245,4 +2245,56 @@ msgstr ""
 
 #. contents item
 msgid "zawieszka z Pikachu i Glaceonem"
+msgstr ""
+
+#. deck
+msgid "losowa talia (60 kart)"
+msgstr "losowa (60 kart)"
+
+#. deck
+msgid "losowa talia (60 kart, co najmniej 1 karta Pokémon V)"
+msgstr "losowa (60 kart, co najmniej 1 karta Pokémon V)"
+
+#. contents item
+msgid "dodatkowa paczka z 1 losową kartą (1 z 40)"
+msgstr ""
+
+#. contents item
+msgid "dodatkowa paczka z 1 losową kartą (1 z 38)"
+msgstr ""
+
+#. contents item
+msgid "dodatkowa paczka z 1 losową kartą (1 z 31)"
+msgstr ""
+
+#. contents item
+msgid "znacznik GX"
+msgstr ""
+
+#. contents item
+msgid "losowy metalowy magnes z motywem Paldei (1 z 62)"
+msgstr ""
+
+#. contents item
+msgid "losowy metalowy magnes-puzzle z Pokémonem (1 z 151)"
+msgstr ""
+
+#. booster
+msgid "Eternal Birth, Miracle Journey, Fearless Terastal lub Bonus Round (5 kart)"
+msgstr ""
+
+#. booster
+msgid "Bonus Round, Dark Crystal Blaze lub True Mystery (20 kart)"
+msgstr ""
+
+#. booster
+msgid "Collect 151 Surprise lub Collect 151 Gathering (20 kart)"
+msgstr ""
+
+#. booster
+msgid "Travel Special Pack (2 losowe karty)"
+msgstr ""
+
+#. booster
+msgid "Blade Awakening (20 kart)"
 msgstr ""

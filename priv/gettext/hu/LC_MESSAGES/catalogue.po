@@ -2246,3 +2246,55 @@ msgstr "érme-bemutatókeret átlátszó fedéllel"
 #. contents item
 msgid "zawieszka z Pikachu i Glaceonem"
 msgstr "Pikachu és Glaceon mintás függő"
+
+#. deck
+msgid "losowa talia (60 kart)"
+msgstr "véletlenszerű (60 lapos)"
+
+#. deck
+msgid "losowa talia (60 kart, co najmniej 1 karta Pokémon V)"
+msgstr "véletlenszerű (60 lapos, legalább 1 Pokémon V kártyával)"
+
+#. contents item
+msgid "dodatkowa paczka z 1 losową kartą (1 z 40)"
+msgstr "extra csomag 1 véletlenszerű kártyával (40 közül 1)"
+
+#. contents item
+msgid "dodatkowa paczka z 1 losową kartą (1 z 38)"
+msgstr "extra csomag 1 véletlenszerű kártyával (38 közül 1)"
+
+#. contents item
+msgid "dodatkowa paczka z 1 losową kartą (1 z 31)"
+msgstr "extra csomag 1 véletlenszerű kártyával (31 közül 1)"
+
+#. contents item
+msgid "znacznik GX"
+msgstr "GX-jelölő"
+
+#. contents item
+msgid "losowy metalowy magnes z motywem Paldei (1 z 62)"
+msgstr "véletlenszerű Paldea mintás fém mágnes (62 közül 1)"
+
+#. contents item
+msgid "losowy metalowy magnes-puzzle z Pokémonem (1 z 151)"
+msgstr "véletlenszerű fém puzzle-mágnes Pokémonnal (151 közül 1)"
+
+#. booster
+msgid "Eternal Birth, Miracle Journey, Fearless Terastal lub Bonus Round (5 kart)"
+msgstr "Eternal Birth, Miracle Journey, Fearless Terastal vagy Bonus Round (5 lapos)"
+
+#. booster
+msgid "Bonus Round, Dark Crystal Blaze lub True Mystery (20 kart)"
+msgstr "Bonus Round, Dark Crystal Blaze vagy True Mystery (20 lapos)"
+
+#. booster
+msgid "Collect 151 Surprise lub Collect 151 Gathering (20 kart)"
+msgstr "Collect 151 Surprise vagy Collect 151 Gathering (20 lapos)"
+
+#. booster
+msgid "Travel Special Pack (2 losowe karty)"
+msgstr "Travel Special Pack (2 véletlenszerű lappal)"
+
+#. booster
+msgid "Blade Awakening (20 kart)"
+msgstr "Blade Awakening (20 lapos)"

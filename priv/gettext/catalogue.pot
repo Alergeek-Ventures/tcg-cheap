@@ -2243,3 +2243,55 @@ msgstr ""
 #. contents item
 msgid "zawieszka z Pikachu i Glaceonem"
 msgstr ""
+
+#. deck
+msgid "losowa talia (60 kart)"
+msgstr ""
+
+#. deck
+msgid "losowa talia (60 kart, co najmniej 1 karta Pokémon V)"
+msgstr ""
+
+#. contents item
+msgid "dodatkowa paczka z 1 losową kartą (1 z 40)"
+msgstr ""
+
+#. contents item
+msgid "dodatkowa paczka z 1 losową kartą (1 z 38)"
+msgstr ""
+
+#. contents item
+msgid "dodatkowa paczka z 1 losową kartą (1 z 31)"
+msgstr ""
+
+#. contents item
+msgid "znacznik GX"
+msgstr ""
+
+#. contents item
+msgid "losowy metalowy magnes z motywem Paldei (1 z 62)"
+msgstr ""
+
+#. contents item
+msgid "losowy metalowy magnes-puzzle z Pokémonem (1 z 151)"
+msgstr ""
+
+#. booster
+msgid "Eternal Birth, Miracle Journey, Fearless Terastal lub Bonus Round (5 kart)"
+msgstr ""
+
+#. booster
+msgid "Bonus Round, Dark Crystal Blaze lub True Mystery (20 kart)"
+msgstr ""
+
+#. booster
+msgid "Collect 151 Surprise lub Collect 151 Gathering (20 kart)"
+msgstr ""
+
+#. booster
+msgid "Travel Special Pack (2 losowe karty)"
+msgstr ""
+
+#. booster
+msgid "Blade Awakening (20 kart)"
+msgstr ""

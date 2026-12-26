@@ -2246,3 +2246,55 @@ msgstr "okvir za izlaganje novčića s prozirnim poklopcem"
 #. contents item
 msgid "zawieszka z Pikachu i Glaceonem"
 msgstr "privjesak s Pikachuom i Glaceonom"
+
+#. deck
+msgid "losowa talia (60 kart)"
+msgstr "(nasumični, 60 karata)"
+
+#. deck
+msgid "losowa talia (60 kart, co najmniej 1 karta Pokémon V)"
+msgstr "(nasumični, 60 karata, najmanje 1 Pokémon V karta)"
+
+#. contents item
+msgid "dodatkowa paczka z 1 losową kartą (1 z 40)"
+msgstr "dodatni paket s 1 nasumičnom kartom (1 od 40)"
+
+#. contents item
+msgid "dodatkowa paczka z 1 losową kartą (1 z 38)"
+msgstr "dodatni paket s 1 nasumičnom kartom (1 od 38)"
+
+#. contents item
+msgid "dodatkowa paczka z 1 losową kartą (1 z 31)"
+msgstr "dodatni paket s 1 nasumičnom kartom (1 od 31)"
+
+#. contents item
+msgid "znacznik GX"
+msgstr "oznaka GX"
+
+#. contents item
+msgid "losowy metalowy magnes z motywem Paldei (1 z 62)"
+msgstr "nasumični metalni magnet s motivom Paldee (1 od 62)"
+
+#. contents item
+msgid "losowy metalowy magnes-puzzle z Pokémonem (1 z 151)"
+msgstr "nasumični metalni puzzle magnet s Pokémonom (1 od 151)"
+
+#. booster
+msgid "Eternal Birth, Miracle Journey, Fearless Terastal lub Bonus Round (5 kart)"
+msgstr "Eternal Birth, Miracle Journey, Fearless Terastal ili Bonus Round (5 karata)"
+
+#. booster
+msgid "Bonus Round, Dark Crystal Blaze lub True Mystery (20 kart)"
+msgstr "Bonus Round, Dark Crystal Blaze ili True Mystery (20 karata)"
+
+#. booster
+msgid "Collect 151 Surprise lub Collect 151 Gathering (20 kart)"
+msgstr "Collect 151 Surprise ili Collect 151 Gathering (20 karata)"
+
+#. booster
+msgid "Travel Special Pack (2 losowe karty)"
+msgstr "Travel Special Pack (2 nasumične karte)"
+
+#. booster
+msgid "Blade Awakening (20 kart)"
+msgstr "Blade Awakening (20 karata)"

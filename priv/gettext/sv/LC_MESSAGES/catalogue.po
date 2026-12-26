@@ -2246,3 +2246,55 @@ msgstr "displayram för mynt med genomskinligt skydd"
 #. contents item
 msgid "zawieszka z Pikachu i Glaceonem"
 msgstr "hänge med Pikachu och Glaceon"
+
+#. deck
+msgid "losowa talia (60 kart)"
+msgstr "(slumpat, 60 kort)"
+
+#. deck
+msgid "losowa talia (60 kart, co najmniej 1 karta Pokémon V)"
+msgstr "(slumpat, 60 kort, minst 1 Pokémon V-kort)"
+
+#. contents item
+msgid "dodatkowa paczka z 1 losową kartą (1 z 40)"
+msgstr "extra paket med 1 slumpat kort (1 av 40)"
+
+#. contents item
+msgid "dodatkowa paczka z 1 losową kartą (1 z 38)"
+msgstr "extra paket med 1 slumpat kort (1 av 38)"
+
+#. contents item
+msgid "dodatkowa paczka z 1 losową kartą (1 z 31)"
+msgstr "extra paket med 1 slumpat kort (1 av 31)"
+
+#. contents item
+msgid "znacznik GX"
+msgstr "GX-markör"
+
+#. contents item
+msgid "losowy metalowy magnes z motywem Paldei (1 z 62)"
+msgstr "slumpad metallmagnet med Paldea-motiv (1 av 62)"
+
+#. contents item
+msgid "losowy metalowy magnes-puzzle z Pokémonem (1 z 151)"
+msgstr "slumpad pusselmagnet i metall med en Pokémon (1 av 151)"
+
+#. booster
+msgid "Eternal Birth, Miracle Journey, Fearless Terastal lub Bonus Round (5 kart)"
+msgstr "Eternal Birth, Miracle Journey, Fearless Terastal eller Bonus Round (5 kort)"
+
+#. booster
+msgid "Bonus Round, Dark Crystal Blaze lub True Mystery (20 kart)"
+msgstr "Bonus Round, Dark Crystal Blaze eller True Mystery (20 kort)"
+
+#. booster
+msgid "Collect 151 Surprise lub Collect 151 Gathering (20 kart)"
+msgstr "Collect 151 Surprise eller Collect 151 Gathering (20 kort)"
+
+#. booster
+msgid "Travel Special Pack (2 losowe karty)"
+msgstr "Travel Special Pack (2 slumpade kort)"
+
+#. booster
+msgid "Blade Awakening (20 kart)"
+msgstr "Blade Awakening (20 kort)"
