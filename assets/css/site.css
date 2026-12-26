@@ -497,8 +497,9 @@ html:has(.guide-world .site-header) { scroll-padding-block-start: calc(5rem + 1p
   /* the dark block runs on under the card; the part beside it is as wide as the light one */
   .guide-world .set-chase-pull { grid-column: 1 / span 2; }
   .guide-world .set-chase-buy { grid-column: 3; }
+  .guide-world .set-chase-buy:only-child { grid-column: 1 / -1; }
   /* the dark block's text starts in line with the card's name */
-  .guide-world .set-chase-pull { padding-inline-start: calc(14rem + 1.25rem); }
+  .guide-world :is(.set-chase-pull, .set-chase-buy:only-child) { padding-inline-start: calc(14rem + 1.25rem); }
   .guide-world .set-chase-or { grid-column: 3; grid-row: 1; inset-inline-start: 0; translate: calc(-50% - .25rem) -50%; }
   .guide-world .set-chase-rest { align-self: stretch; grid-column: 3; grid-row: 1 / span 2; grid-template-rows: auto 1fr; }
   .guide-world .set-chase-more { grid-auto-rows: 1fr; grid-template-columns: minmax(0, 1fr); }
