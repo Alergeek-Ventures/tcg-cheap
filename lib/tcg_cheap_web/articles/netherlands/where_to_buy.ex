@@ -113,9 +113,9 @@ defmodule TcgCheapWeb.Articles.Netherlands.WhereToBuy do
       names_separator: ", ",
       cheapest_label: cheapest_label(rows.cheapest),
       delivery_label: "Verzending vanaf",
-      delivery_caption: "laagste bij Nederlandse winkels met voorraad",
+      delivery_caption: "laagste bij Nederlandse winkels met sealed op voorraad",
       free_label: "Gratis vanaf",
-      free_caption: "laagste drempel bij Nederlandse winkels met voorraad",
+      free_caption: "laagste drempel bij Nederlandse winkels met sealed op voorraad",
       shops_heading: "Nederlandse winkels met voorraad",
       shops_empty_heading: "Nederlandse winkels",
       shops_empty:
@@ -139,7 +139,9 @@ defmodule TcgCheapWeb.Articles.Netherlands.WhereToBuy do
           " ook %{count} " <>
           abroad_shops(rows.abroad) <> " met bekende verzendkosten; hieronder staan de laagste.",
       abroad_unpriced: abroad_unpriced(rows.unpriced_abroad),
-      abroad_note: "levert aan Nederland",
+      # https://unicorncards.co.uk/international_shipping (2026-12-26): VAT and
+      # import duties are prepaid on orders to the EU.
+      shop_notes: %{"unicorncards" => "btw en invoerrechten inbegrepen"},
       basis_domestic: "zonder verzending",
       basis_abroad: "met verzending naar Nederland",
       in_stock: "Producten op voorraad: %{count}",

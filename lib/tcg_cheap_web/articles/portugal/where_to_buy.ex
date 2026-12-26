@@ -113,7 +113,9 @@ defmodule TcgCheapWeb.Articles.Portugal.WhereToBuy do
       abroad_none: abroad_none(rows.abroad_total),
       abroad_basis: abroad_basis(rows.abroad),
       abroad_unpriced: abroad_unpriced(rows.unpriced_abroad),
-      abroad_note: "envia para Portugal",
+      # https://unicorncards.co.uk/international_shipping (2026-12-26): VAT and
+      # import duties are prepaid on orders to the EU.
+      shop_notes: %{"unicorncards" => "IVA e direitos aduaneiros incluídos"},
       basis_domestic: "sem portes",
       basis_abroad: "com envio para Portugal",
       in_stock: "produtos em stock: %{count}",
@@ -161,10 +163,8 @@ defmodule TcgCheapWeb.Articles.Portugal.WhereToBuy do
         "inglês em stock. Os preços voltam quando as lojas tiverem stock."
 
   defp abroad_basis(count) do
-    "Também " <>
-      abroad_verb(count) <>
-      " para Portugal %{count} " <>
-      abroad_shops(count) <> " com o preço do envio; abaixo as que têm o envio mais barato."
+    "Conhecemos o preço do envio para Portugal de %{count} " <>
+      abroad_shops(count) <> "; abaixo as que têm o envio mais barato."
   end
 
   defp abroad_none(count) do

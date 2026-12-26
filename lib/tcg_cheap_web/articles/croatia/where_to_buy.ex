@@ -141,7 +141,9 @@ defmodule TcgCheapWeb.Articles.Croatia.WhereToBuy do
           " %{count} " <>
           abroad_shops(rows.abroad) <> "; niže su one s najnižom dostavom.",
       abroad_unpriced: abroad_unpriced(rows.unpriced_abroad),
-      abroad_note: "šalje u Hrvatsku",
+      # https://unicorncards.co.uk/international_shipping (2026-12-26): VAT and
+      # import duties are prepaid on orders to the EU.
+      shop_notes: %{"unicorncards" => "PDV i carina uključeni"},
       basis_domestic: "bez dostave",
       basis_abroad: "s dostavom u Hrvatsku",
       in_stock: "%{count} na stanju",
@@ -203,7 +205,7 @@ defmodule TcgCheapWeb.Articles.Croatia.WhereToBuy do
           "ne znamo, pa njihove cijene ne računamo."
 
       :many ->
-        "U Hrvatsku šalju i %{count} trgovina iz inozemstva; cijenu njihove dostave " <>
+        "U Hrvatsku šalje i %{count} trgovina iz inozemstva; cijenu njihove dostave " <>
           "ne znamo, pa njihove cijene ne računamo."
     end
   end
@@ -218,8 +220,8 @@ defmodule TcgCheapWeb.Articles.Croatia.WhereToBuy do
 
   defp abroad_send(count) do
     case count_form(count) do
-      :one -> "objavljuje"
-      _few_or_many -> "objavljuju"
+      :few -> "objavljuju"
+      _one_or_many -> "objavljuje"
     end
   end
 

@@ -121,7 +121,7 @@ defmodule TcgCheapWeb.Articles.Poland.BuyingAbroad do
       label: "Najniższa dostawa",
       value: Format.price(row.delivery),
       caption: row.name,
-      detail: delivered_from(row.country)
+      detail: delivered_from(row)
     }
   end
 
@@ -228,14 +228,19 @@ defmodule TcgCheapWeb.Articles.Poland.BuyingAbroad do
            key: row.key,
            name: row.name,
            url: row.url,
-           note: delivered_from(row.country),
+           note: delivered_from(row),
            delivery: Format.price(row.delivery)
          }
        end), %{more: @shops_more}}
     ]
   end
 
-  defp delivered_from(country), do: Countries.fetch!(country).shipped_from()
+  # https://unicorncards.co.uk/international_shipping (2026-12-26): orders to
+  # the EU come with VAT and duties prepaid, so the rules below add nothing.
+  defp delivered_from(%{key: "unicorncards"} = row),
+    do: Countries.fetch!(row.country).shipped_from() <> " · VAT i cło w cenie"
+
+  defp delivered_from(row), do: Countries.fetch!(row.country).shipped_from()
 
   # The customs rules, for parcels from outside the EU only: the flat duty and
   # what an item line is, then the three questions a buyer asks, each answered

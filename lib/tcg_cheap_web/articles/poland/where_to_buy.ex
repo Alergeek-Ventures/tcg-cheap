@@ -34,6 +34,11 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
   # shop outside them is an import, and the list says so at its row.
   @eu_countries ~w(AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE)
 
+  # Shops outside the EU whose price holds the VAT and the duty: orders to the
+  # EU "delivered with VAT and Import Duties prepaid under the IOSS scheme"
+  # (https://unicorncards.co.uk/international_shipping, 2026-12-26).
+  @import_prepaid ["unicorncards"]
+
   @events_locator "https://events.pokemon.com/EventLocator/"
 
   @impl true
@@ -64,6 +69,7 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
       chase: Rows.newest_chase(region),
       retail: Rows.retail_deals(region),
       cards_in_stock: cards_in_stock(region.market),
+      basket: basket(region.market, rows.shops),
       premiere: premiere(region),
       paths: %{
         cardmarket: Paths.page_path(region, {:article, :cardmarket_guarantee}),
@@ -97,6 +103,21 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
     count
   end
 
+  # The basket's booster: the cheapest one in a Polish shop whose delivery is
+  # known, so its sum always has a total. nil when no such shop has one.
+  defp basket(market, shops) do
+    delivered = for %{delivery_from: %Decimal{}} = shop <- shops, into: %{}, do: {shop.key, shop}
+
+    offers =
+      for booster <- BoosterGuide.guide(market).boosters,
+          offer <- booster.verdict.shop_prices,
+          shop = delivered[offer.shop] do
+        %{product: booster.product.name, price: offer.price, shop: shop}
+      end
+
+    Enum.min_by(offers, & &1.price, Decimal, fn -> nil end)
+  end
+
   defp newest_booster(region) do
     region.market |> BoosterGuide.guide() |> Map.get(:boosters, []) |> List.first()
   end
@@ -110,7 +131,7 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
       places_section(data),
       stock_section(rows, data.paths),
       chase_section(data.chase, data.paths, data.prices),
-      offer_section(rows),
+      offer_section(data),
       unknown_shop_section(),
       return_section(),
       preorder_section(data),
@@ -361,9 +382,10 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
   end
 
   # A shop outside the EU sends a parcel through customs: the row says which
-  # one, and the figure names the duty and the VAT it brings.
+  # one, and the figure names the duty and the VAT it brings, unless the shop
+  # has them in its price.
   defp import_sentence(shops, paths) do
-    if Enum.any?(shops, &(&1.country not in @eu_countries)) do
+    if Enum.any?(shops, &(&1.country not in @eu_countries and &1.key not in @import_prepaid)) do
       " Do zamówienia ze sklepu spoza UE doliczysz " <>
         ArticleText.link("cło i VAT", paths.abroad) <> "."
     else
@@ -439,7 +461,7 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
                icon: :abroad,
                name: row.name,
                url: row.url,
-               line: import_line(row.country),
+               line: import_line(row),
                cells: [delivery_cell(row.delivery)]
              }
            end)
@@ -448,8 +470,9 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
     ]
   end
 
-  defp import_line(country) when country in @eu_countries, do: nil
-  defp import_line(_country), do: "spoza UE: cło i VAT"
+  defp import_line(%{country: country}) when country in @eu_countries, do: nil
+  defp import_line(%{key: key}) when key in @import_prepaid, do: "VAT i cło w cenie"
+  defp import_line(_shop), do: "spoza UE: cło i VAT"
 
   defp more_shops(0, _paths), do: nil
 
@@ -657,7 +680,7 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
   end
 
   # 4. How to compare an offer: four steps and the basket they add up to.
-  defp offer_section(rows) do
+  defp offer_section(%{rows: rows, basket: basket}) do
     [
       {:h2, "Jak porównać ofertę, żeby nie przepłacić na dostawie"},
       {:marks,
@@ -683,76 +706,49 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
                "porównuj tej ceny z towarem na stanie."
          }
        ]}
-    ] ++ basket_blocks(rows) ++ delivery_lessons(rows)
+    ] ++ basket_blocks(basket, rows.today) ++ delivery_lessons(basket)
   end
 
-  # The basket as the sum a reader pays: the cheapest product, its own shop's
-  # delivery and the total. A delivery the read does not have stays a named
-  # line without a number, and the total then says so instead of guessing.
-  defp basket_blocks(%{cheapest: nil}), do: []
+  # The basket as the sum a reader pays: the booster, its own shop's delivery
+  # and the total.
+  defp basket_blocks(nil, _today), do: []
 
-  # A shop abroad's price already holds its delivery to Poland, so a basket of
-  # its price and a home shop's delivery would count the delivery twice.
-  defp basket_blocks(%{cheapest: %{basis: :abroad}}), do: []
-
-  defp basket_blocks(rows) do
-    cheapest = rows.cheapest
-    shop = Enum.find(rows.shops, &(&1.key == cheapest.shop))
-    delivery = shop && shop.delivery_from
-
+  defp basket_blocks(%{product: product, price: price, shop: shop}, today) do
     [
       {:basket,
        %{
          rows: [
            %{
-             label: "Najtańszy produkt",
-             value: Format.price(cheapest.price),
-             note: "#{cheapest.product} — #{shop_name(cheapest, shop)}"
+             label: "Booster",
+             value: Format.price(price),
+             note: "#{product} — #{shop.name}"
            },
-           %{label: "Dostawa", value: delivery_value(delivery), note: delivery_note(delivery)}
+           %{
+             label: "Dostawa",
+             value: Format.price(shop.delivery_from),
+             note: "najtańsza wysyłka z cennika sklepu"
+           }
          ],
-         total: %{label: "Razem", value: total_value(cheapest.price, delivery)},
-         caption: "Ceny z #{Format.date(rows.today)}; dostawa według cennika sklepu."
+         total: %{label: "Razem", value: Format.price(Decimal.add(price, shop.delivery_from))},
+         caption:
+           "Ceny z #{Format.date(today)}: najtańszy nowy booster w sklepie, którego dostawę znamy."
        }}
     ]
   end
 
-  defp shop_name(_cheapest, %{name: name}) when is_binary(name), do: name
-  defp shop_name(cheapest, _unknown), do: Shops.name(cheapest.shop)
-
-  defp delivery_value(%Decimal{} = price), do: Format.price(price)
-  defp delivery_value(_unknown), do: "nie znamy"
-
-  defp delivery_note(%Decimal{}), do: "najtańsza wysyłka z cennika sklepu"
-  defp delivery_note(_unknown), do: "sklep nie podał dziś ceny wysyłki"
-
-  defp total_value(price, %Decimal{} = delivery),
-    do: Format.price(Decimal.add(price, delivery))
-
-  defp total_value(_price, _unknown), do: "bez dostawy"
-
   # The basket's payoff, and only when the arithmetic earns it: a delivery
   # above half the product's price doubles what one booster costs.
-  defp delivery_lessons(%{cheapest: nil}), do: []
+  defp delivery_lessons(nil), do: []
 
-  defp delivery_lessons(rows) do
-    cheapest = rows.cheapest
-    shop = Enum.find(rows.shops, &(&1.key == cheapest.shop))
-
-    case shop && shop.delivery_from do
-      %Decimal{} = delivery ->
-        if Decimal.compare(delivery, Decimal.div(cheapest.price, 2)) == :gt do
-          [
-            {:p,
-             "W tym koszyku sama dostawa kosztuje ponad pół boostera. Pojedynczy booster kup " <>
-               "więc na miejscu, a przez internet zamawiaj tyle, żeby dobić do darmowej dostawy."}
-          ]
-        else
-          []
-        end
-
-      _unknown ->
-        []
+  defp delivery_lessons(%{price: price, shop: %{delivery_from: delivery}}) do
+    if Decimal.compare(delivery, Decimal.div(price, 2)) == :gt do
+      [
+        {:p,
+         "W tym koszyku sama dostawa kosztuje ponad pół boostera. Pojedynczy booster kup " <>
+           "więc na miejscu, a przez internet zamawiaj tyle, żeby dobić do darmowej dostawy."}
+      ]
+    else
+      []
     end
   end
 
