@@ -117,7 +117,7 @@ defmodule TcgCheapWeb.Articles.Croatia.BoosterPrices do
           "inozemstva stoji od %{price}, u trgovini %{shop}.",
       lead_none: "Danas nijedna trgovina iz popisa nema engleski booster na stanju.",
       cheapest_label: cheapest_label(rows.cheapest),
-      sets_heading: "Cijene boostera po setu",
+      sets_heading: "Cijene boostera najnovijih setova",
       sets_basis:
         "Cijene na stanju: hrvatske trgovine bez dostave, inozemne s dostavom u Hrvatsku. " <>
           "Prednarudžba nije na stanju, pa nije ni na popisu.",

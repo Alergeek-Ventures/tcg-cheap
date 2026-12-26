@@ -196,7 +196,7 @@ defmodule TcgCheapWeb.Articles.Netherlands.BoosterPrices do
           "hem niet.",
       lead_none: "Vandaag heeft geen winkel die we volgen een Engelse booster op voorraad.",
       cheapest_label: cheapest_label(rows.cheapest),
-      sets_heading: "Prijs per set",
+      sets_heading: "Prijzen van de nieuwste sets",
       sets_basis:
         "Prijzen van vandaag: bij een Nederlandse winkel zonder verzending; uit het " <>
           "buitenland met verzending naar Nederland. Elke balk noemt de winkel en de " <>

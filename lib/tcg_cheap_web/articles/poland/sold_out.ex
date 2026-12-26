@@ -608,7 +608,7 @@ defmodule TcgCheapWeb.Articles.Poland.SoldOut do
     [
       {:h2, "Daty wydania"},
       {:p,
-       "Daty wydania pochodzą z katalogu: najnowszy zestaw w ofercie to #{newest_name} " <>
+       "Daty wydania pochodzą z katalogu: najnowszy zestaw na tej stronie to #{newest_name} " <>
          "(#{Format.date(newest_day)}), najstarszy – #{oldest_name} " <>
          "(#{Format.date(oldest_day)})."}
     ]

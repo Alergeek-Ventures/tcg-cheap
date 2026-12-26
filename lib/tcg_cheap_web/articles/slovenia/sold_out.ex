@@ -59,7 +59,8 @@ defmodule TcgCheapWeb.Articles.Slovenia.SoldOut do
   end
 
   def description(%{abroad_only: abroad} = data) when abroad > 0 do
-    sets(data.domestic_count) <>
+    newest_sets(data.count) <>
+      sets(data.domestic_count) <>
       " " <>
       have(data.domestic_count) <>
       " booster v slovenski trgovini; " <>
@@ -67,7 +68,8 @@ defmodule TcgCheapWeb.Articles.Slovenia.SoldOut do
   end
 
   def description(data) do
-    sets(data.domestic_count) <>
+    newest_sets(data.count) <>
+      sets(data.domestic_count) <>
       " " <>
       have(data.domestic_count) <>
       " danes booster v slovenski trgovini. Cene, trgovine z zalogo in najnovejši set."
@@ -168,7 +170,7 @@ defmodule TcgCheapWeb.Articles.Slovenia.SoldOut do
             " " <> have(data.domestic_count) <> " danes booster v slovenski trgovini."
       end
 
-    first <> " " <> promise(data)
+    newest_sets(data.count) <> first <> " " <> promise(data)
   end
 
   defp promise(%{domestic_count: 0, tiles: []}) do
@@ -203,7 +205,7 @@ defmodule TcgCheapWeb.Articles.Slovenia.SoldOut do
 
   defp count_chip(count) do
     %{
-      label: "Seti z boosterjem",
+      label: "Najnovejši seti",
       value: Format.number(count),
       caption:
         plural(count, [
@@ -394,9 +396,9 @@ defmodule TcgCheapWeb.Articles.Slovenia.SoldOut do
   defp tile_basis(_domestic), do: "brez dostave"
 
   defp method do
-    "Stran pokaže le sete, katerih booster je danes v ponudbi pri trgovinah, ki jih " <>
-      "beremo. Setov, ki jih danes nima nobena od teh " <>
-      "trgovin, ne more pokazati, prav tako ne, kdaj so iz ponudbe izginili."
+    "Stran pokaže največ 12 najnovejših setov, katerih booster je danes v ponudbi pri " <>
+      "trgovinah, ki jih beremo. Starejših setov in setov, ki jih danes nima nobena od " <>
+      "teh trgovin, ne pokaže, prav tako ne, kdaj so iz ponudbe izginili."
   end
 
   defp dates_section(%{dates: []}), do: nil
@@ -412,7 +414,7 @@ defmodule TcgCheapWeb.Articles.Slovenia.SoldOut do
     [
       {:h2, "Datumi izida"},
       {:p,
-       "Datumi izida so iz kataloga: najnovejši set v ponudbi je #{newest_name} " <>
+       "Datumi izida so iz kataloga: najnovejši set na tej strani je #{newest_name} " <>
          "(#{Format.date(newest_day)}), najstarejši #{oldest_name} " <>
          "(#{Format.date(oldest_day)})."}
     ]
@@ -457,6 +459,14 @@ defmodule TcgCheapWeb.Articles.Slovenia.SoldOut do
   end
 
   defp plural(count, forms), do: ArticleText.plural(count, forms)
+
+  # The read stops at the newest sets (BoosterGuide), so the counts after
+  # this say which sets they are about.
+  defp newest_sets(count) do
+    "#{Format.number(count)} " <>
+      plural(count, ["najnovejših setov", "najnovejši set", "najnovejša seta", "najnovejši seti"]) <>
+      " v ponudbi: "
+  end
 
   defp sets(1), do: "en set"
   defp sets(2), do: "dva seta"
