@@ -37,14 +37,19 @@ defmodule TcgCheapWeb.ListingComponents do
 
   @doc """
   An offer's print of the named card: a patterned one by the pattern its title
-  names ("wzór: Poké Ball"), or by the general name of such prints when the
-  title names none we know; another by its variant.
+  names ("wzór: Poké Ball"), a stamped one by its stamp ("stempel: Pikachu", or
+  "ze stemplem" when the title does not say whose), or by the general name of
+  such prints when the title names none we know; another by its variant.
   """
   @spec print_label(map(), String.t()) :: String.t()
   def print_label(%{variant: :special, title: title}, card_name) do
-    case title |> Cards.Matcher.print_words(card_name) |> pattern() do
-      nil -> card_variant_label(:special)
-      pattern -> gettext("wzór: %{pattern}", pattern: pattern)
+    words = Cards.Matcher.print_words(title, card_name)
+
+    cond do
+      pattern = pattern(words) -> gettext("wzór: %{pattern}", pattern: pattern)
+      stamp = stamp(words) -> gettext("stempel: %{stamp}", stamp: stamp)
+      words =~ ~r/\bstamp(ed)?\b/ -> gettext("ze stemplem")
+      true -> card_variant_label(:special)
     end
   end
 
@@ -80,14 +85,18 @@ defmodule TcgCheapWeb.ListingComponents do
         {~r/\b(rocket reverse|team rocket s reverse)\b/, "Team Rocket"},
         {~r/\b(galaxy|galactic)\b/, "Galaxy"},
         {~r/\b(cosmos|cosmic)\b/, "Cosmos"}
-        | for(
-            stamp <- ~w(Charizard Mewtwo Pikachu Snowflake),
-            do: {~r/\b#{stamp} stamp\b/i, "#{stamp} Stamp"}
-          )
       ],
       fn {regex, name} -> if Regex.match?(regex, title), do: name end
     )
   end
+
+  # What a stamp shows, where the title says it before the word "stamp".
+  defp stamp(title),
+    do:
+      Enum.find(
+        ~w(Charizard Mewtwo Pikachu Snowflake),
+        &String.contains?(title, String.downcase(&1) <> " stamp")
+      )
 
   @doc """
   The print and condition an ungraded offer's price is for, as the card pages
