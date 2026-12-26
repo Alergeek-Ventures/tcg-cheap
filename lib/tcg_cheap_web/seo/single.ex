@@ -96,21 +96,16 @@ defmodule TcgCheapWeb.SEO.Single do
           gettext("Ceny, stan i warianty karty.")
         ])
 
-      # Only graded copies are in stock.
-      Enum.any?(page.offers, & &1.in_stock) and cardmarket_price?(page) ->
-        gettext(
-          "%{name} %{number}: brak ofert bez gradingu na stanie w sklepach. Sprawdź referencję Cardmarket i pozostałe oferty.",
-          name: card.name,
-          number: number
-        )
-
-      Enum.any?(page.offers, & &1.in_stock) ->
+      # A shop whose delivery price here is unknown has it: its offer is on the
+      # page but gives no answer, and the page's badge says the same.
+      Enum.any?(page.offers, &(&1.in_stock and is_nil(&1.grading))) ->
         SEO.fit_description([
-          "#{card.name} #{number}, #{page.expansion_name}.",
-          gettext("Karty z oceną (PSA, CGC): %{count}",
-            count: Enum.count(page.offers, & &1.in_stock)
-          ) <> "."
+          unoffered_card(page, number),
+          RegionText.card_unavailable() <> "."
         ])
+
+      graded_in_stock(page) > 0 ->
+        graded_description(page, number)
 
       true ->
         SEO.fit_description([
@@ -119,6 +114,25 @@ defmodule TcgCheapWeb.SEO.Single do
         ])
     end
   end
+
+  # Only graded copies are in stock.
+  defp graded_description(page, number) do
+    if cardmarket_price?(page),
+      do:
+        gettext(
+          "%{name} %{number}: brak ofert bez gradingu na stanie w sklepach. Sprawdź referencję Cardmarket i pozostałe oferty.",
+          name: page.card.name,
+          number: number
+        ),
+      else:
+        SEO.fit_description([
+          "#{page.card.name} #{number}, #{page.expansion_name}.",
+          gettext("Karty z oceną (PSA, CGC): %{count}", count: graded_in_stock(page)) <> "."
+        ])
+  end
+
+  defp graded_in_stock(page),
+    do: Enum.count(page.offers, &(&1.in_stock and not is_nil(&1.grading)))
 
   # A card without a Cardmarket price promises none.
   defp unoffered_card(page, number) do
