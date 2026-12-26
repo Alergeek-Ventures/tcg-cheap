@@ -1513,7 +1513,7 @@ msgstr "Journey Together Build & Battle"
 
 #. deck
 msgid "losowa talia (60 kart, co najmniej 2 karty Pokémon ex)"
-msgstr "véletlenszerű (60 lapos, legalább 2 Pokémon ex kártyával)"
+msgstr "véletlenszerű 60 lapos (legalább 2 Pokémon ex kártyával)"
 
 #. deck
 msgid "Ondřej Škubal — ADP (60 kart)"
@@ -2249,11 +2249,11 @@ msgstr "Pikachu és Glaceon mintás függő"
 
 #. deck
 msgid "losowa talia (60 kart)"
-msgstr "véletlenszerű (60 lapos)"
+msgstr "véletlenszerű 60 lapos"
 
 #. deck
 msgid "losowa talia (60 kart, co najmniej 1 karta Pokémon V)"
-msgstr "véletlenszerű (60 lapos, legalább 1 Pokémon V kártyával)"
+msgstr "véletlenszerű 60 lapos (legalább 1 Pokémon V kártyával)"
 
 #. contents item
 msgid "dodatkowa paczka z 1 losową kartą (1 z 40)"

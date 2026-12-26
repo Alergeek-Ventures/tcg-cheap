@@ -1629,23 +1629,23 @@ msgstr "nasumična (1 od 4: Moltres, Lucario, Liepard, Bibarel – SWSH 185–18
 
 #. promo card
 msgid "losowa First Partner (3 z 9: MEP 046–054)"
-msgstr "nasumična First Partner (3 od 9: MEP 046–054)"
+msgstr "First Partner (nasumično 3 od 9: MEP 046–054)"
 
 #. promo card
 msgid "losowa First Partner (3 z 9: MEP 055–063)"
-msgstr "nasumična First Partner (3 od 9: MEP 055–063)"
+msgstr "First Partner (nasumično 3 od 9: MEP 055–063)"
 
 #. promo card
 msgid "losowa karta First Partner (1 z 9: startery z Hoenn, Kalos i Paldei)"
-msgstr "nasumična First Partner (1 od 9: starteri iz regija Hoenn, Kalos i Paldea)"
+msgstr "First Partner (nasumično 1 od 9: starteri iz regija Hoenn, Kalos i Paldea)"
 
 #. promo card
 msgid "losowa karta First Partner (1 z 9: startery z Johto, Unovy i Galaru)"
-msgstr "nasumična First Partner (1 od 9: starteri iz regija Johto, Unova i Galar)"
+msgstr "First Partner (nasumično 1 od 9: starteri iz regija Johto, Unova i Galar)"
 
 #. promo card
 msgid "losowa karta First Partner (1 z 9: startery z Kanto, Sinnoh i Aloli)"
-msgstr "nasumična First Partner (1 od 9: starteri iz regija Kanto, Sinnoh i Alola)"
+msgstr "First Partner (nasumično 1 od 9: starteri iz regija Kanto, Sinnoh i Alola)"
 
 #. promo card
 msgid "losowa karta holo z dodatku Stellar Crystal (1 z 30)"
@@ -1689,7 +1689,7 @@ msgstr "Squirtle (holo, uzorak Poké Ball; 1 od 99 s uzorkom Master Ball)"
 
 #. promo card
 msgid "Stamped promo card (Sprigatito, Fuecoco or Quaxly, one at random)"
-msgstr "sa žigom (Sprigatito, Fuecoco ili Quaxly, jedna nasumično)"
+msgstr "s pečatom (Sprigatito, Fuecoco ili Quaxly, jedna nasumično)"
 
 #. promo card
 msgid "Stellar Tera foil promo (random: Eevee or an Eeveelution ex, 1 of 9)"

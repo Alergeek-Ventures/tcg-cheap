@@ -1629,35 +1629,35 @@ msgstr "naključna (1 od 4: Moltres, Lucario, Liepard, Bibarel – SWSH 185–18
 
 #. promo card
 msgid "losowa First Partner (3 z 9: MEP 046–054)"
-msgstr "naključne First Partner (3 od 9: MEP 046–054)"
+msgstr "First Partner (naključno 3 od 9: MEP 046–054)"
 
 #. promo card
 msgid "losowa First Partner (3 z 9: MEP 055–063)"
-msgstr "naključne First Partner (3 od 9: MEP 055–063)"
+msgstr "First Partner (naključno 3 od 9: MEP 055–063)"
 
 #. promo card
 msgid "losowa karta First Partner (1 z 9: startery z Hoenn, Kalos i Paldei)"
-msgstr "naključna karta First Partner (1 od 9: starterji iz regij Hoenn, Kalos in Paldea)"
+msgstr "First Partner (naključno 1 od 9: starterji iz regij Hoenn, Kalos in Paldea)"
 
 #. promo card
 msgid "losowa karta First Partner (1 z 9: startery z Johto, Unovy i Galaru)"
-msgstr "naključna karta First Partner (1 od 9: starterji iz regij Johto, Unova in Galar)"
+msgstr "First Partner (naključno 1 od 9: starterji iz regij Johto, Unova in Galar)"
 
 #. promo card
 msgid "losowa karta First Partner (1 z 9: startery z Kanto, Sinnoh i Aloli)"
-msgstr "naključna karta First Partner (1 od 9: starterji iz regij Kanto, Sinnoh in Alola)"
+msgstr "First Partner (naključno 1 od 9: starterji iz regij Kanto, Sinnoh in Alola)"
 
 #. promo card
 msgid "losowa karta holo z dodatku Stellar Crystal (1 z 30)"
-msgstr "naključna karta holo iz seta Stellar Crystal (1 od 30)"
+msgstr "holo iz seta Stellar Crystal (naključno 1 od 30)"
 
 #. promo card
 msgid "losowa karta legendarnego lub mitycznego Pokémona (holo)"
-msgstr "naključna karta legendarnega ali mitičnega Pokémona (holo)"
+msgstr "legendarnega ali mitičnega Pokémona (holo, naključno)"
 
 #. promo card
 msgid "losowa karta Pikachu (holo)"
-msgstr "naključna karta Pikachu (holo)"
+msgstr "Pikachu (holo, naključno)"
 
 #. promo card
 msgid "losowa: Sprigatito, Fuecoco, Quaxly, Ralts lub Riolu"

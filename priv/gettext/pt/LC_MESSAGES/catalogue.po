@@ -1629,23 +1629,23 @@ msgstr "aleatória (1 de 4: Moltres, Lucario, Liepard, Bibarel – SWSH 185–18
 
 #. promo card
 msgid "losowa First Partner (3 z 9: MEP 046–054)"
-msgstr "First Partner aleatória (3 de 9: MEP 046–054)"
+msgstr "First Partner (ao acaso, 3 de 9: MEP 046–054)"
 
 #. promo card
 msgid "losowa First Partner (3 z 9: MEP 055–063)"
-msgstr "First Partner aleatória (3 de 9: MEP 055–063)"
+msgstr "First Partner (ao acaso, 3 de 9: MEP 055–063)"
 
 #. promo card
 msgid "losowa karta First Partner (1 z 9: startery z Hoenn, Kalos i Paldei)"
-msgstr "First Partner aleatória (1 de 9: Pokémon iniciais de Hoenn, Kalos e Paldea)"
+msgstr "First Partner (ao acaso, 1 de 9: Pokémon iniciais de Hoenn, Kalos e Paldea)"
 
 #. promo card
 msgid "losowa karta First Partner (1 z 9: startery z Johto, Unovy i Galaru)"
-msgstr "First Partner aleatória (1 de 9: Pokémon iniciais de Johto, Unova e Galar)"
+msgstr "First Partner (ao acaso, 1 de 9: Pokémon iniciais de Johto, Unova e Galar)"
 
 #. promo card
 msgid "losowa karta First Partner (1 z 9: startery z Kanto, Sinnoh i Aloli)"
-msgstr "First Partner aleatória (1 de 9: Pokémon iniciais de Kanto, Sinnoh e Alola)"
+msgstr "First Partner (ao acaso, 1 de 9: Pokémon iniciais de Kanto, Sinnoh e Alola)"
 
 #. promo card
 msgid "losowa karta holo z dodatku Stellar Crystal (1 z 30)"
