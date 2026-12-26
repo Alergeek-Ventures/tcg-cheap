@@ -22,8 +22,6 @@ defmodule TcgCheapWeb.CardValueLive do
 
   # The guide answers with the first few cards; the card list has the rest.
   @shown 5
-  # CGC's own price list, for the cheapest grading fee the guide names.
-  @cgc_fees "https://www.cgccards.com/submit/services-fees/cgc-grading/"
 
   @impl true
   def mount(_params, _session, socket) do
@@ -83,8 +81,6 @@ defmodule TcgCheapWeb.CardValueLive do
 
   @impl true
   def render(assigns) do
-    assigns = assign(assigns, cgc_fees: @cgc_fees)
-
     ~H"""
     <Layouts.app flash={@flash}>
       <SEO.sync seo={@seo} />
@@ -466,15 +462,7 @@ defmodule TcgCheapWeb.CardValueLive do
                 </div>
                 <p>
                   {gettext("Ile to kosztuje:")}
-                  <a href={@cgc_fees} rel="noopener nofollow" target="_blank">
-                    {gettext(
-                      "w CGC najtaniej 17 dolarów za kartę przy 25 kartach naraz albo 20 dolarów za jedną"
-                    )}
-                  </a>
-                  {gettext(
-                    "(cennik z listopada 2026). Do tego wysyłka w obie strony i miesiące czekania: na najtańszą ocenę CGC podaje około 150 dni roboczych."
-                  )
-                  |> glue_short_words()}
+                  <.link navigate={Paths.page({:article, :grading})}>przewodnik po gradingu</.link>.
                 </p>
               </section>
 
