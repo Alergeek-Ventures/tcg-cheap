@@ -9,11 +9,12 @@ defmodule TcgCheap.Sealed.ShopFeed.ShopRenter do
   (`.product-snapshot`) and its cart link, which carries the product's
   data: `data-product-id`, `data-name`, `data-price-without-currency` (the
   price a buyer pays, in whole forints for a shop in HUF) and `data-currency`,
-  which must be the shop's `currency`. A product is in stock when that link adds it to the
-  cart; for a product that cannot be bought the shop turns the link into a
-  waiting-list request (`notify-request`: "Értesítés"). A pre-order (its
+  which must be the shop's `currency`. A product is in stock when that link
+  adds it to the cart; for a product that cannot be bought the shop turns the
+  link into a waiting-list request (`notify-request`: "Értesítés"). A pre-order (its
   badge or title, `TcgCheap.Sealed.Matcher.preorder_title?/1`) is never in
-  stock. A shop that states a pre-order in a product's description alone (its
+  stock, and one that cannot be ordered is no pre-order. A shop that states a
+  pre-order in a product's description alone (its
   `preorder_description_phrases`, or a damaged copy in its
   `excluded_description_phrases`) has the page of each of its in-stock sealed
   products read, one request each, and the description read by
@@ -165,6 +166,7 @@ defmodule TcgCheap.Sealed.ShopFeed.ShopRenter do
     cart = HtmlListing.first(card, "a[data-product-id]")
     title = cart && Floki.attribute(cart, "data-name") |> List.first()
     badges = card |> Floki.find(".product_badges") |> HtmlListing.text() || ""
+    orderable = cart != nil and not notify_request?(cart)
     preorder = Matcher.preorder_title?("#{title} #{badges}")
 
     %{
@@ -173,8 +175,9 @@ defmodule TcgCheap.Sealed.ShopFeed.ShopRenter do
       path: card |> HtmlListing.attr("h2 a[href], h3 a[href]", "href") |> shop_path(shop),
       image: image(card),
       price: cart && price(shop, cart),
-      in_stock: cart != nil and not notify_request?(cart) and not preorder,
-      preorder: preorder
+      in_stock: orderable and not preorder,
+      # The badge stays on a pre-order that closed.
+      preorder: orderable and preorder
     }
   end
 

@@ -10,7 +10,8 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerce do
   its title names a sealed product (`TcgCheap.Sealed.Matcher.sealed_title?/1`).
   A product whose own categories name a pre-order (name or slug, read like a
   title by `TcgCheap.Sealed.Matcher.preorder_title?/1`) is a pre-order offer
-  (`preorder`), not in stock, and so is a product whose button text is the
+  (`preorder`), not in stock, unless it is out of stock: such a pre-order has
+  closed. Not in stock either is a product whose button text is the
   shop's `bundle_only_text`. A product the shop's `store_only_term` marks
   is neither in stock nor a pre-order, and a sealed product or single whose variants' prices differ
   is not read (see `price_range?/1`). A sealed product whose permalink slug holds one
@@ -299,9 +300,11 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerce do
          {:ok, price} <- price(product["prices"], shop.currency, kind) do
       store_only = mark == :store_only or store_only?(shop, product["attributes"])
 
+      # An open pre-order is in stock or on backorder; one that is out of stock
+      # has closed, though its title and category stay.
       preorder =
         (Matcher.preorder_title?(title) or preorder_category?(product["categories"]) or
-           mark == :preorder) and not store_only
+           mark == :preorder) and product["is_in_stock"] == true and not store_only
 
       {:ok,
        %{
