@@ -71,7 +71,7 @@ defmodule TcgCheapWeb.VerdictComponents do
               minimum: TcgCheap.Sealed.PriceGuide.min_shops()
             )
         )}
-        {few_shops_now(length(@verdict.shop_prices))}
+        {few_shops_now(length(@verdict.shop_prices), preorder?(@verdict))}
       </p>
     </details>
     """
@@ -80,9 +80,12 @@ defmodule TcgCheapWeb.VerdictComponents do
   defp preorder?(verdict),
     do: verdict.status == :cardmarket or match?(%{preorder: true}, verdict.cheapest)
 
-  defp few_shops_now(0), do: gettext("Teraz nie ma go w żadnym sklepie.")
+  defp few_shops_now(0, _preorder?), do: gettext("Teraz nie ma go w żadnym sklepie.")
 
-  defp few_shops_now(count),
+  defp few_shops_now(count, true),
+    do: gettext("Teraz jest w przedsprzedaży w %{shops}.", shops: Format.in_shops(count))
+
+  defp few_shops_now(count, false),
     do: gettext("Teraz jest w %{shops}.", shops: Format.in_shops(count))
 
   @doc "The drawn mark of a verdict: down for good, equals for normal, up for expensive."
@@ -148,12 +151,20 @@ defmodule TcgCheapWeb.VerdictComponents do
         "Sama wysyłka z Cardmarket kosztuje więcej niż produkt bez niej, więc nie oceniamy tej ceny jako dobrej."
       )
 
-  @doc "Why a verdict is held at normal, one reason of the two; nil when it is not."
+  @doc """
+  Why a verdict is held at normal, one reason of the two; nil when it is not:
+  a price above the good limit would not be rated good anyway.
+  """
   @spec capped_note(map()) :: String.t() | nil
-  def capped_note(%{delivery_over_item: true}), do: delivery_over_item_note()
-
-  def capped_note(%{cardmarket_delivery_over_item: true}),
-    do: cardmarket_delivery_over_item_note()
+  def capped_note(%{status: :normal, cheapest: %{price: price}, good_max: good_max} = verdict)
+      when not is_nil(good_max) do
+    cond do
+      Decimal.gt?(price, good_max) -> nil
+      verdict.delivery_over_item -> delivery_over_item_note()
+      verdict.cardmarket_delivery_over_item -> cardmarket_delivery_over_item_note()
+      true -> nil
+    end
+  end
 
   def capped_note(_verdict), do: nil
 
