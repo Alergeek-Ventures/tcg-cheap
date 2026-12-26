@@ -61,14 +61,13 @@ defmodule TcgCheap.Cards.Matcher do
 
   # Patterned and stamped printings, including the stamped promos of Play!
   # Pokémon prize packs ("PPS7"), Pokémon Day, holiday calendars
-  # ("Snowflake"), stores and store events ("GameStop", "EB Games", "Pokemon
-  # Center", "Thank you"), a region ("Southeast Asia Promo"), tournament
+  # ("Snowflake"), store events ("GameStop", "Thank you"), tournament
   # placements ("TOP 32"), the decks' and blisters' cracked ice foil and
   # Pokémon GO's peelable Ditto.
   defp special_regex,
     do:
       CompiledRegex.get(fn ->
-        ~r/\b((poke|master|quick|dusk|friend|love)\s*ball(pattern)?|ball pattern|energy\s*(symbol|pattern)|stamped|stamp|cosmos|cosmic holo|galaxy holo|galactic holo|holo energy pattern|rocket reverse|prize pack|pps\s*\d+|pokemon day|snowflake|gamestop|eb games|pokemon center|southeast asia|cracked ice|thank you|peelable|top\s*(4|8|16|32|64|128))\b/
+        ~r/\b((poke|master|quick|dusk|friend|love)\s*ball(pattern)?|ball pattern|energy\s*(symbol|pattern)|stamped|stamp|cosmos|cosmic holo|galaxy holo|galactic holo|holo energy pattern|rocket reverse|prize pack|pps\s*\d+|pokemon day|snowflake|gamestop|cracked ice|thank you|peelable|top\s*(4|8|16|32|64|128))\b/
       end)
 
   # Celebrations' Classic Collection is 25 reprints of older cards, and shops
@@ -371,7 +370,7 @@ defmodule TcgCheap.Cards.Matcher do
     title_decided =
       Enum.any?(agreed, fn card ->
         title_set?(card.why) and
-          title_labels_agree?(named ++ promo_labels, card, index) and
+          title_labels_agree?(named ++ promo_labels, card, parsed, index) and
           no_rival?(category, card, index)
       end)
 
@@ -520,15 +519,7 @@ defmodule TcgCheap.Cards.Matcher do
     # an existing card in the set (e.g. Alakazam PSA 1, Base Set).
     # Nor is a Pokémon's level ("Chimchar Lv.8 DP02", "Arceus LV.X").
     identity_title =
-      grading_regex()
-      |> Regex.replace(title, " ")
-      |> then(
-        &Regex.replace(
-          CompiledRegex.get(fn -> ~r/\bLv\.?\s*(?:\d{1,3}|X)\b/i end),
-          &1,
-          " "
-        )
-      )
+      grading_regex() |> Regex.replace(title, " ") |> without_level()
 
     fraction =
       Regex.run(
@@ -568,6 +559,14 @@ defmodule TcgCheap.Cards.Matcher do
       not_a_card: Regex.match?(not_card_regex(), normalized_title)
     }
   end
+
+  defp without_level(title),
+    do:
+      Regex.replace(
+        CompiledRegex.get(fn -> ~r/\bLv\.?\s*(?:\d{1,3}|X)\b/i end),
+        title,
+        " "
+      )
 
   defp language(title, category) do
     # Short language codes are evidence only as labels or terminal markers.
@@ -686,7 +685,7 @@ defmodule TcgCheap.Cards.Matcher do
     named_reverse = named_reverse?(title)
 
     cond do
-      print_prefix or named_reverse or Regex.match?(special_regex(), text) ->
+      print_prefix or named_reverse or special_print?(text, normalized) ->
         :special
 
       reverse?(normalized) ->
@@ -705,6 +704,15 @@ defmodule TcgCheap.Cards.Matcher do
         :normal
     end
   end
+
+  # A shop or a region names a print in the title; in a category it is a shelf.
+  defp special_print?(text, title),
+    do:
+      Regex.match?(special_regex(), text) or
+        Regex.match?(
+          CompiledRegex.get(fn -> ~r/\b(eb games|pokemon center|southeast asia)\b/ end),
+          title
+        )
 
   defp reverse?(text),
     do: Regex.match?(CompiledRegex.get(fn -> ~r/\b(reverse|rev holo|rh)\b/ end), text)
@@ -778,11 +786,12 @@ defmodule TcgCheap.Cards.Matcher do
   defp promo_number?(nil), do: false
 
   # "SVP-EN-144" is an English promo number too; "XY67a" an alternate print.
-  # A following number makes it a set code instead ("sm9 013").
+  # A following number makes it a set code instead ("sm9 013"), and so does a
+  # single digit after DP, BW or HGSS, whose promos print two ("DP1", "DP01").
   defp compact_promo(title) do
     case Regex.run(
            CompiledRegex.get(fn ->
-             ~r/\b(#{@promo_prefixes})(?:-EN-)?(\d{1,3}a?)\b(?!\s*\d)/i
+             ~r/\b(?!(?:DP|BW|HGSS)\d\b)(#{@promo_prefixes})(?:-EN-)?(\d{1,3}a?)\b(?!\s*\d)/i
            end),
            title
          ) do
@@ -819,7 +828,10 @@ defmodule TcgCheap.Cards.Matcher do
   defp pikachu_place?(_code, _code_number, _fraction), do: false
 
   defp several_promos?(title) do
-    CompiledRegex.get(fn -> ~r/\b(?:#{@promo_prefixes})(?:\s*|-EN-)\d{1,3}a?\b/i end)
+    # "DP 103/130" is a set's code and number, not a promo's.
+    CompiledRegex.get(fn ->
+      ~r/\b(?:#{@promo_prefixes})(?:(?:-EN-)?\d{1,3}a?\b|\s+\d{1,3}a?\b(?!\s*\/))/i
+    end)
     |> Regex.scan(title)
     |> Enum.uniq()
     |> length() > 1
@@ -863,7 +875,7 @@ defmodule TcgCheap.Cards.Matcher do
           Enum.map(coded -- promo, &{&1, :abbreviation}) ++
           gallery_sets(parsed, coded, sets -- coded)
 
-      Map.has_key?(@promo_sets, parsed.code) ->
+      is_nil(parsed.total) and Map.has_key?(@promo_sets, parsed.code) ->
         []
 
       true ->
@@ -895,11 +907,13 @@ defmodule TcgCheap.Cards.Matcher do
 
   # No two of these sets hold one name at one number, so the name decides, and
   # a card two of them held would stay ambiguous. Only three digits count:
-  # "sv9 129" is a Japanese set's code and its card's number.
+  # "sv9 129" is a Japanese set's code and its card's number. Beside a total
+  # ("SV112/SV122") the number is no promo's.
   defp with_sv_number_sets(tagged, parsed, sets) do
     if gallery_suffix(parsed.number) == "sv" and
          Regex.match?(CompiledRegex.get(fn -> ~r/\bSV\d{3}\b/ end), parsed.title) do
-      numbered = for set <- sets, set.id in @sv_number_sets, do: {set, :sv_number}
+      ids = if parsed.total, do: @sv_number_sets -- ["svp"], else: @sv_number_sets
+      numbered = for set <- sets, set.id in ids, do: {set, :sv_number}
       Enum.uniq_by(numbered ++ tagged, fn {set, _why} -> set.id end)
     else
       tagged
@@ -934,7 +948,7 @@ defmodule TcgCheap.Cards.Matcher do
   defp promo_label_sets(%{total: nil} = parsed, sets) do
     ids = for {id, regex} <- promo_labels(), Regex.match?(regex, parsed.text), do: id
 
-    if length(Regex.scan(CompiledRegex.get(fn -> ~r/\d+/ end), parsed.title)) == 1,
+    if length(Regex.scan(CompiledRegex.get(fn -> ~r/\d+/ end), without_level(parsed.title))) == 1,
       do: Enum.filter(sets, &(&1.id in ids)),
       else: []
   end
@@ -998,12 +1012,18 @@ defmodule TcgCheap.Cards.Matcher do
 
   # A promo number names the card, and a set beside it ("SM213 - Black Star
   # Promo - Hidden Fates") is the release the promo came with, unless that set
-  # could be the same card. Any other label has to be the card's own set.
-  defp title_labels_agree?(labels, %{why: :promo} = card, index),
-    do: no_rival?(labels, card, index)
+  # could be the same card. That takes the word promo or a number of three
+  # characters: "SM4 Crimson Invasion" is that set's code. Any other label has
+  # to be the card's own set.
+  defp title_labels_agree?(labels, card, parsed, index) do
+    Enum.all?(labels, &related_set?(card.set, &1.id)) or
+      (card.why == :promo and promo_form?(parsed) and no_rival?(labels, card, index))
+  end
 
-  defp title_labels_agree?(labels, card, _index),
-    do: Enum.all?(labels, &related_set?(card.set, &1.id))
+  defp promo_form?(parsed),
+    do:
+      String.length(parsed.number_evidence.code) >= 3 or
+        Regex.match?(CompiledRegex.get(fn -> ~r/\bpromos?\b/ end), parsed.normalized_title)
 
   # A set that is the card's own agrees with the title. Another one vetoes
   # while it, or a subset filed under it, could be the same card: the same name
@@ -1145,7 +1165,7 @@ defmodule TcgCheap.Cards.Matcher do
       set: set.id,
       variants: Map.get(card, :variants) || [],
       why: why,
-      name_agrees: name_agrees?(card.name, parsed, extensions),
+      name_agrees: name_agrees?(card.name, title_in_set(set, parsed), extensions),
       variant_agrees:
         parsed.variant != :reverse or Map.get(card, :variants, []) in [nil, []] or
           "reverse" in card.variants,
@@ -1153,9 +1173,16 @@ defmodule TcgCheap.Cards.Matcher do
     }
   end
 
-  defp name_agrees?(name, parsed, name_extensions) do
+  # TCGdex names the Diamond & Pearl promos without their "LV.X"; elsewhere it
+  # tells two cards of one set apart.
+  defp title_in_set(%{id: "dpp"}, parsed),
+    do: String.replace(parsed.identity_title, CompiledRegex.get(fn -> ~r/\blv x\b/ end), " ")
+
+  defp title_in_set(_set, parsed), do: parsed.identity_title
+
+  defp name_agrees?(name, identity_title, name_extensions) do
     normalized = identity_name(name)
-    title = normalize_identity(parsed.identity_title)
+    title = normalize_identity(identity_title)
     extensions = Map.get(name_extensions, normalized, [])
 
     normalized != "" and contains_name?(title, normalized) and
@@ -1186,7 +1213,7 @@ defmodule TcgCheap.Cards.Matcher do
     name
     |> Matcher.normalize()
     |> String.replace(
-      CompiledRegex.get(fn -> ~r/\b(basic|ex|gx|v|vmax|vstar|lv x|delta|species)\b/ end),
+      CompiledRegex.get(fn -> ~r/\b(basic|ex|gx|v|vmax|vstar|delta|species)\b/ end),
       " "
     )
     |> String.split()
