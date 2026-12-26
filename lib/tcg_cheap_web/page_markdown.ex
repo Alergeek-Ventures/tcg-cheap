@@ -846,12 +846,7 @@ defmodule TcgCheapWeb.PageMarkdown do
 
   defp history_sentence(%{points: points} = history) do
     if length(points) < PriceChart.min_days() do
-      gettext(
-        "Mamy ceny z %{days} (od %{date}). Wykres pokażemy, gdy będzie ich co najmniej %{minimum}.",
-        days: Format.days(length(points)),
-        date: Format.date(history.first),
-        minimum: PriceChart.min_days()
-      )
+      points |> Enum.map(&elem(&1, 0)) |> PriceChart.few_days_note()
     else
       gettext(
         "Ceny z %{days} (od %{first} do %{last}): najniżej %{low}, najwyżej %{high}.",
@@ -881,15 +876,17 @@ defmodule TcgCheapWeb.PageMarkdown do
     end
   end
 
-  # The page's Cardmarket figures: each answer's reference where the answer
-  # writes it, and the card's own trend where the page states it. A page that
-  # writes neither talks about no trend: the sentence that says Cardmarket has
-  # no price for it states no figure.
-  defp cardmarket_shown?(%{answers: answers, abroad_only?: abroad_only?} = page) do
+  # The Cardmarket figures the card's page shows: its answer's reference, and
+  # the card's own trend where the page states it. A page that shows neither
+  # talks about no trend: the sentence that says Cardmarket has no price for it
+  # states no figure.
+  defp cardmarket_shown?(%{abroad_only?: abroad_only?} = page) do
     trend? = not is_nil(Market.in_market(page.price && page.price.trend, page.rate, page.market))
 
     if singles?() do
-      Enum.any?(answers, &(&1.reference && (&1.cheapest || !abroad_only?))) or
+      answer = Cards.Guide.primary(page)
+
+      (answer.reference != nil and (answer.cheapest != nil or not abroad_only?)) or
         (unoffered_trend?(page) and trend?)
     else
       trend?
@@ -1359,8 +1356,9 @@ defmodule TcgCheapWeb.PageMarkdown do
   end
 
   defp single_answer(answer, variant, page) do
+    # Without an offer the price already says so.
     verdict =
-      if Cards.Guide.misread_unknown?(page, answer),
+      if is_nil(answer.cheapest) or Cards.Guide.misread_unknown?(page, answer),
         do: "",
         else: " (#{VerdictComponents.single_verdict_label(answer.verdict)})"
 
