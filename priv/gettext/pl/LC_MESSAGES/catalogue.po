@@ -1629,23 +1629,23 @@ msgstr ""
 
 #. promo card
 msgid "losowa First Partner (3 z 9: MEP 046–054)"
-msgstr ""
+msgstr "First Partner (losowo 3 z 9: MEP 046–054)"
 
 #. promo card
 msgid "losowa First Partner (3 z 9: MEP 055–063)"
-msgstr ""
+msgstr "First Partner (losowo 3 z 9: MEP 055–063)"
 
 #. promo card
 msgid "losowa karta First Partner (1 z 9: startery z Hoenn, Kalos i Paldei)"
-msgstr "First Partner, losowa (1 z 9: startery z Hoenn, Kalos i Paldei)"
+msgstr "First Partner (losowo 1 z 9: startery z Hoenn, Kalos i Paldei)"
 
 #. promo card
 msgid "losowa karta First Partner (1 z 9: startery z Johto, Unovy i Galaru)"
-msgstr "First Partner, losowa (1 z 9: startery z Johto, Unovy i Galaru)"
+msgstr "First Partner (losowo 1 z 9: startery z Johto, Unovy i Galaru)"
 
 #. promo card
 msgid "losowa karta First Partner (1 z 9: startery z Kanto, Sinnoh i Aloli)"
-msgstr "First Partner, losowa (1 z 9: startery z Kanto, Sinnoh i Aloli)"
+msgstr "First Partner (losowo 1 z 9: startery z Kanto, Sinnoh i Aloli)"
 
 #. promo card
 msgid "losowa karta holo z dodatku Stellar Crystal (1 z 30)"

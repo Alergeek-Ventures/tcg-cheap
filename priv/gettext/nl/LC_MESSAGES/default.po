@@ -3015,6 +3015,11 @@ msgstr "Wat kost een Pokémon-kaart?"
 msgid "Ile to kosztuje:"
 msgstr "Wat het kost:"
 
+#: lib/tcg_cheap_web/live/card_value_live.ex:466
+#, elixir-autogen, elixir-format
+msgid "przewodnik po gradingu"
+msgstr "gids over grading"
+
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:348
 #, elixir-autogen, elixir-format
 msgid "Jak działa ocena i kiedy się opłaca"
@@ -4469,7 +4474,7 @@ msgstr "Op dit moment ligt het bij %{shops}."
 #: lib/tcg_cheap_web/components/verdict_components.ex:86
 #, elixir-autogen, elixir-format
 msgid "Teraz jest w przedsprzedaży w %{shops}."
-msgstr "Op dit moment is het een pre-order bij %{shops}."
+msgstr "Op dit moment is het te pre-orderen bij %{shops}."
 
 #: lib/tcg_cheap_web/components/verdict_components.ex:83
 #, elixir-autogen, elixir-format

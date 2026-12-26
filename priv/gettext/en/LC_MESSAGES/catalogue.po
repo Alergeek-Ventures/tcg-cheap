@@ -1513,7 +1513,7 @@ msgstr "Journey Together Build & Battle"
 
 #. deck
 msgid "losowa talia (60 kart, co najmniej 2 karty Pokémon ex)"
-msgstr "random (60 cards, at least 2 Pokémon ex)"
+msgstr "random 60-card (at least 2 Pokémon ex)"
 
 #. deck
 msgid "Ondřej Škubal — ADP (60 kart)"
@@ -2249,11 +2249,11 @@ msgstr "Pikachu and Glaceon charm"
 
 #. deck
 msgid "losowa talia (60 kart)"
-msgstr "random (60 cards)"
+msgstr "random 60-card"
 
 #. deck
 msgid "losowa talia (60 kart, co najmniej 1 karta Pokémon V)"
-msgstr "random (60 cards, at least 1 Pokémon V)"
+msgstr "random 60-card (at least 1 Pokémon V)"
 
 #. contents item
 msgid "dodatkowa paczka z 1 losową kartą (1 z 40)"

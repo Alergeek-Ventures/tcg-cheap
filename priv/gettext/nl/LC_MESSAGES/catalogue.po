@@ -1513,7 +1513,7 @@ msgstr "Journey Together Build & Battle"
 
 #. deck
 msgid "losowa talia (60 kart, co najmniej 2 karty Pokémon ex)"
-msgstr "willekeurig (60 kaarten, minstens 2 Pokémon ex-kaarten)"
+msgstr "willekeurig 60-kaarten (minstens 2 Pokémon ex-kaarten)"
 
 #. deck
 msgid "Ondřej Škubal — ADP (60 kart)"
@@ -1629,35 +1629,35 @@ msgstr "willekeurig (1 van 4: Moltres, Lucario, Liepard, Bibarel – SWSH 185–
 
 #. promo card
 msgid "losowa First Partner (3 z 9: MEP 046–054)"
-msgstr "willekeurige First Partner (3 van 9: MEP 046–054)"
+msgstr "First Partner (willekeurig, 3 van 9: MEP 046–054)"
 
 #. promo card
 msgid "losowa First Partner (3 z 9: MEP 055–063)"
-msgstr "willekeurige First Partner (3 van 9: MEP 055–063)"
+msgstr "First Partner (willekeurig, 3 van 9: MEP 055–063)"
 
 #. promo card
 msgid "losowa karta First Partner (1 z 9: startery z Hoenn, Kalos i Paldei)"
-msgstr "willekeurige First Partner-kaart (1 van 9: starters uit Hoenn, Kalos en Paldea)"
+msgstr "First Partner (willekeurig, 1 van 9: starters uit Hoenn, Kalos en Paldea)"
 
 #. promo card
 msgid "losowa karta First Partner (1 z 9: startery z Johto, Unovy i Galaru)"
-msgstr "willekeurige First Partner-kaart (1 van 9: starters uit Johto, Unova en Galar)"
+msgstr "First Partner (willekeurig, 1 van 9: starters uit Johto, Unova en Galar)"
 
 #. promo card
 msgid "losowa karta First Partner (1 z 9: startery z Kanto, Sinnoh i Aloli)"
-msgstr "willekeurige First Partner-kaart (1 van 9: starters uit Kanto, Sinnoh en Alola)"
+msgstr "First Partner (willekeurig, 1 van 9: starters uit Kanto, Sinnoh en Alola)"
 
 #. promo card
 msgid "losowa karta holo z dodatku Stellar Crystal (1 z 30)"
-msgstr "willekeurige holokaart uit Stellar Crystal (1 van 30)"
+msgstr "holo uit Stellar Crystal (willekeurig, 1 van 30)"
 
 #. promo card
 msgid "losowa karta legendarnego lub mitycznego Pokémona (holo)"
-msgstr "willekeurige kaart van een legendarische of mythische Pokémon (holo)"
+msgstr "van een legendarische of mythische Pokémon (holo, willekeurig)"
 
 #. promo card
 msgid "losowa karta Pikachu (holo)"
-msgstr "willekeurige Pikachu-kaart (holo)"
+msgstr "Pikachu (holo, willekeurig)"
 
 #. promo card
 msgid "losowa: Sprigatito, Fuecoco, Quaxly, Ralts lub Riolu"
@@ -2249,11 +2249,11 @@ msgstr "hanger met Pikachu en Glaceon"
 
 #. deck
 msgid "losowa talia (60 kart)"
-msgstr "willekeurig (60 kaarten)"
+msgstr "willekeurig 60-kaarten"
 
 #. deck
 msgid "losowa talia (60 kart, co najmniej 1 karta Pokémon V)"
-msgstr "willekeurig (60 kaarten, minstens 1 Pokémon V-kaart)"
+msgstr "willekeurig 60-kaarten (minstens 1 Pokémon V-kaart)"
 
 #. contents item
 msgid "dodatkowa paczka z 1 losową kartą (1 z 40)"
