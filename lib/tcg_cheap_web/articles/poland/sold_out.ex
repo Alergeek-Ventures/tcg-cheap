@@ -5,7 +5,7 @@ defmodule TcgCheapWeb.Articles.Poland.SoldOut do
   whose booster no Polish shop has today (each with the shop abroad that has
   it, or the last day a shop we read had it), the newest set's products with a
   stored photo, the Polish shops that have stock, and the release dates of the
-  newest and oldest set still in offer.
+  newest and oldest set the page counts.
 
   Every figure is today's. Which sets the page counts, lists, prices and dates
   comes from one read, `TcgCheap.Sealed.SetStock.stock/1` for the region's
@@ -139,7 +139,7 @@ defmodule TcgCheapWeb.Articles.Poland.SoldOut do
       why_section(data),
       what_to_do(data),
       {:p, links(data)},
-      {:note, method(data)},
+      {:note, method()},
       {:h2, "Źródła"},
       {:sources, sources()}
     ]
@@ -160,7 +160,7 @@ defmodule TcgCheapWeb.Articles.Poland.SoldOut do
       shops_section(data),
       dates_section(data),
       {:p, links(data)},
-      {:note, method(data)},
+      {:note, method()},
       {:h2, "Źródła"},
       {:sources, sources()}
     ]
@@ -254,7 +254,7 @@ defmodule TcgCheapWeb.Articles.Poland.SoldOut do
   end
 
   defp promise(%{domestic_count: 0}) do
-    "Poniżej produkty najnowszego zestawu z ceną z dostawą do Polski."
+    "Poniżej produkty najnowszego zestawu."
   end
 
   defp promise(%{tiles: []}) do
@@ -636,13 +636,11 @@ defmodule TcgCheapWeb.Articles.Poland.SoldOut do
   defp in_stock?(%{preorder?: false}), do: true
   defp in_stock?(_offer), do: false
 
-  defp method(data) do
-    note =
-      "Lista obejmuje najnowsze zestawy po premierze, także te bez boostera w polskim " <>
-        "sklepie; ceny i stany są z tego samego dnia. Cena polskiego sklepu " <>
-        "jest bez dostawy, a cena z zagranicy – z dostawą do Polski."
-
-    if data.sold_out_dated?, do: note <> " " <> dates_note(), else: note
+  # The note on dates stands above the rows that carry one, not here again.
+  defp method do
+    "Lista obejmuje najnowsze zestawy po premierze, także te bez boostera w polskim " <>
+      "sklepie; ceny i stany są z tego samego dnia. Cena polskiego sklepu " <>
+      "jest bez dostawy, a cena z zagranicy – z dostawą do Polski."
   end
 
   defp dates_section(%{dates: []}), do: nil
