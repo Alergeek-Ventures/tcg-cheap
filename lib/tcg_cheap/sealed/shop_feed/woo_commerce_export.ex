@@ -28,8 +28,9 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerceExport do
   is `stock_status`: `instock` is in stock, `outofstock` and `onbackorder` are
   not, and any other value makes the row malformed. A row the shop marks not
   `purchasable` stays an offer, out of stock, as the Store API reader keeps it.
-  A title or category naming a pre-order is a pre-order, not in stock. EANs come
-  from `sku`, images from `image`.
+  A title or category naming a pre-order is a pre-order, not in stock, unless
+  the product is `outofstock`: such a pre-order has closed. EANs come from
+  `sku`, images from `image`.
 
   Only rows under the `sealed_paths` are validated: a malformed row of another
   game is left out, not counted. Of those, a malformed row makes the fetch fail
@@ -304,6 +305,10 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerceExport do
     do: {:ok, false}
 
   defp stock(_product), do: :error
+
+  # A pre-order that is out of stock has closed, though its title and category
+  # stay.
+  defp preorder?(%{"stock_status" => "outofstock"}, _title, _mark), do: false
 
   defp preorder?(product, title, mark) do
     Matcher.preorder_title?(title) or preorder_category?(product["categories"]) or
