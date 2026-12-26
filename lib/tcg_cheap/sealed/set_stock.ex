@@ -61,6 +61,7 @@ defmodule TcgCheap.Sealed.SetStock do
   @type row :: %{
           id: integer(),
           name: String.t(),
+          booster_slug: String.t(),
           released_on: Date.t() | nil,
           domestic: offer() | nil,
           abroad: offer() | nil,
@@ -210,6 +211,7 @@ defmodule TcgCheap.Sealed.SetStock do
     %{
       id: booster.cardmarket_expansion_id,
       name: booster.set_name,
+      booster_slug: booster.slug,
       released_on: booster.released_on,
       domestic: domestic,
       abroad: abroad,
