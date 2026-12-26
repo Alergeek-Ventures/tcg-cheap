@@ -220,7 +220,7 @@ msgstr "Prices come from the shops' public product feeds, fetched once a night, 
 #: lib/tcg_cheap/countries/united_kingdom.ex:152
 #, elixir-autogen, elixir-format
 msgid "Porównujemy najtańszą ofertę z ceną na Cardmarket z wysyłką: według niej sklepy wyceniają karty. Do ceny na Cardmarket doliczamy tańszą z dwóch przesyłek: krajową Royal Mail albo z Niemiec. Dobra cena jest co najmniej 5% niższa od niej i od samej ceny na Cardmarket bez wysyłki, normalna – najwyżej 10% wyższa od ceny z wysyłką, wyższa – drogo. Ceny brytyjskich sklepów są bez dostawy. Cena Cardmarket jest bez brytyjskich opłat importowych."
-msgstr "We compare the cheapest offer with the Cardmarket price including delivery, because shops price cards by it. To the Cardmarket price we add the cheaper of two deliveries: Royal Mail in the UK, or from Germany. A good price is at least 5% below it and below the Cardmarket price without delivery. A normal price is at most 10% above the price with delivery. Above that it is expensive. Prices in UK shops exclude delivery. The Cardmarket price is without UK import charges."
+msgstr "We compare the cheapest offer with the Cardmarket price including delivery, because shops price cards by it. To the Cardmarket price we add the cheaper of two deliveries: Royal Mail in the UK, or from Germany. A good price is at least 5% below both it and the Cardmarket price without delivery. A normal price is at most 10% above the price with delivery. Above that it is expensive. Prices in UK shops exclude delivery. The Cardmarket price is without UK import charges."
 
 #: lib/tcg_cheap/countries/united_kingdom.ex:348
 #, elixir-autogen, elixir-format

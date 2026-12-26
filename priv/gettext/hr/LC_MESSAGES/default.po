@@ -5653,7 +5653,7 @@ msgstr "%{verdict} – ocjena prema Cardmarketu s dostavom: %{typical}."
 #: lib/tcg_cheap_web/components/verdict_components.ex:69
 #, elixir-autogen, elixir-format
 msgid "Cenę oceniamy, gdy produkt jest w co najmniej %{minimum} sklepach. Przy mniejszej liczbie oceniamy ją względem Cardmarket z wysyłką, ale tutaj Cardmarket nie podaje ceny, więc na razie jej nie oceniamy."
-msgstr "Cijenu ocjenjujemo kada je u najmanje %{minimum} trgovine. S manjim brojem ocjenjujemo je prema Cardmarketu s dostavom, ali ovdje Cardmarket ne navodi cijenu, pa je zasad ne ocjenjujemo."
+msgstr "Cijenu ocjenjujemo kada je proizvod u najmanje %{minimum} trgovine. S manjim brojem ocjenjujemo je prema Cardmarketu s dostavom, ali ovdje Cardmarket ne navodi cijenu, pa je zasad ne ocjenjujemo."
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:278
 #, elixir-autogen, elixir-format
@@ -5712,7 +5712,7 @@ msgstr "Nastavi rotaciju karata"
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:450
 #, elixir-autogen, elixir-format
 msgid "w %{shop}"
-msgstr "u %{shop}"
+msgstr "u trgovini %{shop}"
 
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:403
 #: lib/tcg_cheap_web/live/home_live.ex:390

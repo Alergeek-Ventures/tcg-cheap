@@ -154,7 +154,7 @@ msgstr "Geen aanbod bij winkels die naar Portugal verzenden"
 #: lib/tcg_cheap/countries/portugal.ex:139
 #, elixir-autogen, elixir-format
 msgid "Porównujemy najtańszą ofertę z ceną na Cardmarket z wysyłką: według niej sklepy wyceniają karty. Dobra cena jest co najmniej 5% niższa od niej i od samej ceny na Cardmarket bez wysyłki, normalna – najwyżej 10% wyższa od ceny z wysyłką, wyższa – drogo. Ceny portugalskich sklepów są bez dostawy, zagranicznych – z wysyłką do Portugalii."
-msgstr "We vergelijken de goedkoopste aanbieding met de Cardmarket-prijs incl. verzending: daarop baseren winkels hun kaartprijzen. Een goede prijs ligt minstens 5% eronder en onder de Cardmarket-prijs zonder verzending, normaal is hooguit 10% boven de prijs incl. verzending, hoger is duur. Prijzen van Portugese winkels zijn zonder verzending, die van buitenlandse winkels incl. verzending naar Portugal."
+msgstr "We vergelijken de goedkoopste aanbieding met de Cardmarket-prijs incl. verzending: daarop baseren winkels hun kaartprijzen. Een goede prijs ligt minstens 5% onder die prijs én minstens 5% onder de Cardmarket-prijs zonder verzending, normaal is hooguit 10% boven de prijs incl. verzending, hoger is duur. Prijzen van Portugese winkels zijn zonder verzending, die van buitenlandse winkels incl. verzending naar Portugal."
 
 #: lib/tcg_cheap/countries/portugal.ex:266
 #, elixir-autogen, elixir-format

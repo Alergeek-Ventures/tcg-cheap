@@ -154,7 +154,7 @@ msgstr "Priser utan frakt, utom de som är märkta ”med frakt”."
 #: lib/tcg_cheap/countries/netherlands.ex:141
 #, elixir-autogen, elixir-format
 msgid "Porównujemy najtańszą ofertę z ceną na Cardmarket z wysyłką: według niej sklepy wyceniają karty. Dobra cena jest co najmniej 5% niższa od niej i od samej ceny na Cardmarket bez wysyłki, normalna – najwyżej 10% wyższa od ceny z wysyłką, wyższa – drogo. Ceny holenderskich sklepów są bez dostawy, zagranicznych – z wysyłką do Holandii."
-msgstr "Vi jämför det billigaste erbjudandet med priset på Cardmarket inklusive frakt: butikerna sätter kortpriser efter det. Ett bra pris ligger minst 5 % under det och under Cardmarket-priset utan frakt, normalt högst 10 % över priset med frakt, högre är dyrt. Nederländska butikers priser är utan frakt, utländska butikers med frakt till Nederländerna."
+msgstr "Vi jämför det billigaste erbjudandet med priset på Cardmarket inklusive frakt: butikerna sätter kortpriser efter det. Ett bra pris ligger minst 5 % under både det och Cardmarket-priset utan frakt, normalt högst 10 % över priset med frakt, högre är dyrt. Nederländska butikers priser är utan frakt, utländska butikers med frakt till Nederländerna."
 
 #: lib/tcg_cheap/countries/netherlands.ex:272
 #, elixir-autogen, elixir-format
@@ -199,7 +199,7 @@ msgstr "Utländska butiker som levererar till Nederländerna: %{count}."
 #: lib/tcg_cheap/countries/netherlands.ex:241
 #, elixir-autogen, elixir-format
 msgid "W sklepie w Holandii (cena bez dostawy, sklep)"
-msgstr "Hos en butik i Nederländerna (varupris utan leverans, butik)"
+msgstr "Hos en butik i Nederländerna (varupris utan frakt, butik)"
 
 #: lib/tcg_cheap/countries/netherlands.ex:268
 #, elixir-autogen, elixir-format
@@ -219,4 +219,4 @@ msgstr "Siffrorna är produkterna från butikens senaste kontroll; alla behöver
 #: lib/tcg_cheap/countries/netherlands.ex:214
 #, elixir-autogen, elixir-format
 msgid "Przy mniej niż trzech sklepach oceniamy cenę względem trendu Cardmarket z wysyłką w euro; gdy Cardmarket nie podaje ceny, oceny nie wystawiamy."
-msgstr "Med färre än tre butiker bedömer vi priset mot Cardmarket-trenden med leverans i euro; när Cardmarket inte anger något pris ger vi inget omdöme."
+msgstr "Med färre än tre butiker bedömer vi priset mot Cardmarket-trenden med frakt i euro; när Cardmarket inte anger något pris ger vi inget omdöme."

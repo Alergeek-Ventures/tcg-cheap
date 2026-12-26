@@ -130,7 +130,7 @@ msgstr "Prijzen zonder verzending, behalve die met «incl. verzending»."
 #: lib/tcg_cheap/countries/poland.ex:155
 #, elixir-autogen
 msgid "Porównujemy najtańszą ofertę z ceną na Cardmarket z wysyłką: według niej sklepy wyceniają karty. Dobra cena jest co najmniej 5% niższa od niej i od samej ceny na Cardmarket bez wysyłki, normalna – najwyżej 10% wyższa od ceny z wysyłką, wyższa – drogo. Ceny polskich sklepów są bez dostawy, zagranicznych z wysyłką."
-msgstr "We vergelijken de goedkoopste aanbieding met de Cardmarket-prijs incl. verzending: daarop baseren winkels hun kaartprijzen. Een goede prijs ligt minstens 5% eronder en onder de Cardmarket-prijs zonder verzending, normaal is hooguit 10% boven de prijs incl. verzending, hoger is duur. Prijzen van Poolse winkels zijn zonder verzending, die van buitenlandse winkels incl. verzending."
+msgstr "We vergelijken de goedkoopste aanbieding met de Cardmarket-prijs incl. verzending: daarop baseren winkels hun kaartprijzen. Een goede prijs ligt minstens 5% onder die prijs én minstens 5% onder de Cardmarket-prijs zonder verzending, normaal is hooguit 10% boven de prijs incl. verzending, hoger is duur. Prijzen van Poolse winkels zijn zonder verzending, die van buitenlandse winkels incl. verzending."
 
 #: lib/tcg_cheap/countries/poland.ex:266
 #, elixir-autogen, elixir-format

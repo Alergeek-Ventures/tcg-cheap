@@ -189,7 +189,7 @@ msgstr "I Storbritannien"
 #: lib/tcg_cheap/countries/united_kingdom.ex:281
 #, elixir-autogen, elixir-format
 msgid "W sklepie w Wielkiej Brytanii (cena bez dostawy, sklep)"
-msgstr "Hos en butik i Storbritannien (varupris utan leverans, butik)"
+msgstr "Hos en butik i Storbritannien (varupris utan frakt, butik)"
 
 #: lib/tcg_cheap/countries/united_kingdom.ex:325
 #, elixir-autogen, elixir-format
@@ -220,7 +220,7 @@ msgstr "Priserna kommer från butikernas publika produktflöden, som hämtas en 
 #: lib/tcg_cheap/countries/united_kingdom.ex:152
 #, elixir-autogen, elixir-format
 msgid "Porównujemy najtańszą ofertę z ceną na Cardmarket z wysyłką: według niej sklepy wyceniają karty. Do ceny na Cardmarket doliczamy tańszą z dwóch przesyłek: krajową Royal Mail albo z Niemiec. Dobra cena jest co najmniej 5% niższa od niej i od samej ceny na Cardmarket bez wysyłki, normalna – najwyżej 10% wyższa od ceny z wysyłką, wyższa – drogo. Ceny brytyjskich sklepów są bez dostawy. Cena Cardmarket jest bez brytyjskich opłat importowych."
-msgstr "Vi jämför det billigaste erbjudandet med priset på Cardmarket inklusive frakt: butikerna sätter kortpriser efter det. Till Cardmarket-priset lägger vi den billigare av två leveranser: brittiska Royal Mail eller från Tyskland. Ett bra pris ligger minst 5 % under det och under Cardmarket-priset utan frakt, normalt högst 10 % över priset med frakt. Allt däröver är dyrt. Brittiska butikers priser är utan frakt. Cardmarkets pris är utan brittiska importavgifter."
+msgstr "Vi jämför det billigaste erbjudandet med priset på Cardmarket inklusive frakt: butikerna sätter kortpriser efter det. Till Cardmarket-priset lägger vi den billigare av två leveranser: brittiska Royal Mail eller från Tyskland. Ett bra pris ligger minst 5 % under både det och Cardmarket-priset utan frakt, normalt högst 10 % över priset med frakt. Allt däröver är dyrt. Brittiska butikers priser är utan frakt. Cardmarkets pris är utan brittiska importavgifter."
 
 #: lib/tcg_cheap/countries/united_kingdom.ex:348
 #, elixir-autogen, elixir-format
@@ -230,4 +230,4 @@ msgstr "Priser från butiker utomlands inkluderar frakt till Storbritannien."
 #: lib/tcg_cheap/countries/united_kingdom.ex:251
 #, elixir-autogen, elixir-format
 msgid "Przy mniej niż trzech sklepach oceniamy cenę względem trendu Cardmarket z wysyłką w funtach; gdy Cardmarket nie podaje ceny, oceny nie wystawiamy."
-msgstr "Med färre än tre butiker bedömer vi priset mot Cardmarket-trenden med leverans i pund; när Cardmarket inte anger något pris ger vi inget omdöme."
+msgstr "Med färre än tre butiker bedömer vi priset mot Cardmarket-trenden med frakt i pund; när Cardmarket inte anger något pris ger vi inget omdöme."

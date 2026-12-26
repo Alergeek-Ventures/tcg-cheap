@@ -130,7 +130,7 @@ msgstr "Priser utan frakt, utom de som är märkta ”med frakt”."
 #: lib/tcg_cheap/countries/poland.ex:155
 #, elixir-autogen
 msgid "Porównujemy najtańszą ofertę z ceną na Cardmarket z wysyłką: według niej sklepy wyceniają karty. Dobra cena jest co najmniej 5% niższa od niej i od samej ceny na Cardmarket bez wysyłki, normalna – najwyżej 10% wyższa od ceny z wysyłką, wyższa – drogo. Ceny polskich sklepów są bez dostawy, zagranicznych z wysyłką."
-msgstr "Vi jämför det billigaste erbjudandet med priset på Cardmarket inklusive frakt: butikerna sätter kortpriser efter det. Ett bra pris ligger minst 5 % under det och under Cardmarket-priset utan frakt, normalt högst 10 % över priset med frakt, högre är dyrt. Polska butikers priser är utan frakt, butiker utomlands har frakten inräknad."
+msgstr "Vi jämför det billigaste erbjudandet med priset på Cardmarket inklusive frakt: butikerna sätter kortpriser efter det. Ett bra pris ligger minst 5 % under både det och Cardmarket-priset utan frakt, normalt högst 10 % över priset med frakt, högre är dyrt. Polska butikers priser är utan frakt, butiker utomlands har frakten inräknad."
 
 #: lib/tcg_cheap/countries/poland.ex:266
 #, elixir-autogen, elixir-format
@@ -175,7 +175,7 @@ msgstr "Utländska butiker som levererar till Polen: %{count}."
 #: lib/tcg_cheap/countries/poland.ex:236
 #, elixir-autogen, elixir-format
 msgid "W sklepie w Polsce (cena bez dostawy, sklep)"
-msgstr "Hos en butik i Polen (varupris utan leverans, butik)"
+msgstr "Hos en butik i Polen (varupris utan frakt, butik)"
 
 #: lib/tcg_cheap/countries/poland.ex:262
 #, elixir-autogen, elixir-format

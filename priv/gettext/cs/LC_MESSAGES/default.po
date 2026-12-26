@@ -449,7 +449,7 @@ msgstr "Zavřít"
 #: lib/tcg_cheap/sealed/kinds.ex:94
 #, elixir-autogen, elixir-format
 msgid "Zestaw kart"
-msgstr "Set karet"
+msgstr "Sada karet"
 
 #: lib/tcg_cheap/sealed/kinds.ex:80
 #, elixir-autogen, elixir-format
@@ -5653,7 +5653,7 @@ msgstr "%{verdict} – hodnocení podle Cardmarket s dopravou: %{typical}."
 #: lib/tcg_cheap_web/components/verdict_components.ex:69
 #, elixir-autogen, elixir-format
 msgid "Cenę oceniamy, gdy produkt jest w co najmniej %{minimum} sklepach. Przy mniejszej liczbie oceniamy ją względem Cardmarket z wysyłką, ale tutaj Cardmarket nie podaje ceny, więc na razie jej nie oceniamy."
-msgstr "Cenu hodnotíme, když je alespoň ve %{minimum} obchodech. Při menším počtu ji hodnotíme podle Cardmarket s dopravou, ale tady Cardmarket cenu neuvádí, takže ji zatím nehodnotíme."
+msgstr "Cenu hodnotíme, když je produkt alespoň ve %{minimum} obchodech. Při menším počtu ji hodnotíme podle Cardmarket s dopravou, ale tady Cardmarket cenu neuvádí, takže ji zatím nehodnotíme."
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:278
 #, elixir-autogen, elixir-format
@@ -5712,7 +5712,7 @@ msgstr "Obnovit rotaci karet"
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:450
 #, elixir-autogen, elixir-format
 msgid "w %{shop}"
-msgstr "v %{shop}"
+msgstr "v obchodě %{shop}"
 
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:403
 #: lib/tcg_cheap_web/live/home_live.ex:390

@@ -2001,7 +2001,7 @@ msgstr "energikort"
 #: lib/tcg_cheap_web/components/contents_components.ex:441
 #, elixir-autogen, elixir-format
 msgid "karta z kodem do Pokémon TCG Online lub Live"
-msgstr "Kodkort till Pokémon TCG Online eller Live"
+msgstr "kodkort till Pokémon TCG Online eller Live"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:71
 #, elixir-autogen, elixir-format
@@ -4413,7 +4413,7 @@ msgstr "Så kollar du på några minuter vad ditt kort är värt."
 #: lib/tcg_cheap_web/seo/products.ex:21
 #, elixir-autogen, elixir-format
 msgid "Najniższa cena i ocena każdego produktu, z historią cen."
-msgstr "Lägsta pris och betyg för varje produkt, med prishistorik."
+msgstr "Lägsta pris och prisbedömning för varje produkt, med prishistorik."
 
 #: lib/tcg_cheap_web/live/home_live.ex:326
 #, elixir-autogen, elixir-format
@@ -5061,7 +5061,7 @@ msgstr "Set i butikerna"
 #: lib/tcg_cheap_web/components/listing_components.ex:357
 #, elixir-autogen, elixir-format
 msgid "Cardmarket (bez wysyłki): %{price}"
-msgstr "Cardmarket (utan leverans): %{price}"
+msgstr "Cardmarket (utan frakt): %{price}"
 
 #: lib/tcg_cheap_web/shops_text.ex:51
 #, elixir-autogen, elixir-format
@@ -5620,47 +5620,47 @@ msgstr "Inget sådant kort finns i butikerna just nu."
 #: lib/tcg_cheap_web/page_markdown.ex:1224
 #, elixir-autogen, elixir-format
 msgid " (względem Cardmarket z wysyłką)"
-msgstr " (mot Cardmarket med leverans)"
+msgstr " (mot Cardmarket med frakt)"
 
 #: lib/tcg_cheap_web/seo/product.ex:199
 #, elixir-autogen, elixir-format
 msgid "%{verdict} – ocena względem Cardmarket z wysyłką: %{typical}."
-msgstr "%{verdict} – bedömd mot Cardmarket med leverans: %{typical}."
+msgstr "%{verdict} – bedömd mot Cardmarket med frakt: %{typical}."
 
 #: lib/tcg_cheap_web/components/verdict_components.ex:69
 #, elixir-autogen, elixir-format
 msgid "Cenę oceniamy, gdy produkt jest w co najmniej %{minimum} sklepach. Przy mniejszej liczbie oceniamy ją względem Cardmarket z wysyłką, ale tutaj Cardmarket nie podaje ceny, więc na razie jej nie oceniamy."
-msgstr "Vi bedömer ett pris när det finns i minst %{minimum} butiker. Med färre butiker bedömer vi det mot Cardmarket med leverans, men här anger Cardmarket inget pris, så vi bedömer det inte ännu."
+msgstr "Vi bedömer ett pris när produkten finns i minst %{minimum} butiker. Med färre butiker bedömer vi det mot Cardmarket med frakt, men här anger Cardmarket inget pris, så vi bedömer det inte ännu."
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:278
 #, elixir-autogen, elixir-format
 msgid "Gdy produkt jest dziś w mniej niż %{minimum} sklepach, oceniamy go względem trendu Cardmarket z wysyłką z Niemiec w euro; dobra cena musi być też o co najmniej 5% niższa od zwykłej ceny z ostatnich %{window} dni, gdy ją znamy. Gdy sama wysyłka z Cardmarket kosztuje więcej niż produkt bez niej, cena nie może być dobra."
-msgstr "När produkten i dag finns i färre än %{minimum} butiker bedömer vi den mot Cardmarket-trenden med leverans från Tyskland i euro; ett bra pris måste också vara minst 5 % lägre än det vanliga priset de senaste %{window} dagarna, när vi känner till det. När själva Cardmarket-leveransen kostar mer än produkten utan den kan priset inte vara bra."
+msgstr "När produkten i dag finns i färre än %{minimum} butiker bedömer vi den mot Cardmarket-trenden med frakt från Tyskland i euro; ett bra pris måste också vara minst 5 % lägre än det vanliga priset de senaste %{window} dagarna, när vi känner till det. När själva Cardmarket-frakten kostar mer än produkten utan den kan priset inte vara bra."
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:283
 #, elixir-autogen, elixir-format
 msgid "Gdy produkt jest dziś w mniej niż %{minimum} sklepach, oceniamy go względem trendu Cardmarket z wysyłką z Niemiec, przeliczonego po kursie NBP; dobra cena musi być też o co najmniej 5% niższa od zwykłej ceny z ostatnich %{window} dni, gdy ją znamy. Gdy sama wysyłka z Cardmarket kosztuje więcej niż produkt bez niej, cena nie może być dobra."
-msgstr "När produkten i dag finns i färre än %{minimum} butiker bedömer vi den mot Cardmarket-trenden med leverans från Tyskland omräknad efter NBP-kursen; ett bra pris måste också vara minst 5 % lägre än det vanliga priset de senaste %{window} dagarna, när vi känner till det. När själva Cardmarket-leveransen kostar mer än produkten utan den kan priset inte vara bra."
+msgstr "När produkten i dag finns i färre än %{minimum} butiker bedömer vi den mot Cardmarket-trenden med frakt från Tyskland omräknad efter NBP-kursen; ett bra pris måste också vara minst 5 % lägre än det vanliga priset de senaste %{window} dagarna, när vi känner till det. När själva Cardmarket-frakten kostar mer än produkten utan den kan priset inte vara bra."
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:487
 #, elixir-autogen, elixir-format
 msgid "Na Cardmarket z wysyłką: %{price}."
-msgstr "På Cardmarket med leverans: %{price}."
+msgstr "På Cardmarket med frakt: %{price}."
 
 #: lib/tcg_cheap_web/components/verdict_components.ex:137
 #, elixir-autogen, elixir-format
 msgid "Oceniamy względem Cardmarket z wysyłką (%{price}), bo dziś jest tylko w %{shops}."
-msgstr "Vi bedömer mot Cardmarket med leverans (%{price}), eftersom den i dag bara finns i %{shops}."
+msgstr "Vi bedömer mot Cardmarket med frakt (%{price}), eftersom den i dag bara finns i %{shops}."
 
 #: lib/tcg_cheap_web/components/verdict_components.ex:147
 #, elixir-autogen, elixir-format
 msgid "Sama wysyłka z Cardmarket kosztuje więcej niż produkt bez niej, więc nie oceniamy tej ceny jako dobrej."
-msgstr "Själva Cardmarket-leveransen kostar mer än produkten utan den, så vi bedömer inte det här priset som bra."
+msgstr "Själva Cardmarket-frakten kostar mer än produkten utan den, så vi bedömer inte det här priset som bra."
 
 #: lib/tcg_cheap_web/social_image/product.ex:122
 #, elixir-autogen, elixir-format
 msgid "Względem Cardmarket z wysyłką: %{price}"
-msgstr "Mot Cardmarket med leverans: %{price}"
+msgstr "Mot Cardmarket med frakt: %{price}"
 
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:653
 #, elixir-autogen, elixir-format
