@@ -2246,3 +2246,55 @@ msgstr "moldura de exposição para moedas com cobertura transparente"
 #. contents item
 msgid "zawieszka z Pikachu i Glaceonem"
 msgstr "pendente com Pikachu e Glaceon"
+
+#. deck
+msgid "losowa talia (60 kart)"
+msgstr "aleatório (60 cartas)"
+
+#. deck
+msgid "losowa talia (60 kart, co najmniej 1 karta Pokémon V)"
+msgstr "aleatório (60 cartas, pelo menos 1 Pokémon V)"
+
+#. contents item
+msgid "dodatkowa paczka z 1 losową kartą (1 z 40)"
+msgstr "pacote extra com 1 carta aleatória (1 de 40)"
+
+#. contents item
+msgid "dodatkowa paczka z 1 losową kartą (1 z 38)"
+msgstr "pacote extra com 1 carta aleatória (1 de 38)"
+
+#. contents item
+msgid "dodatkowa paczka z 1 losową kartą (1 z 31)"
+msgstr "pacote extra com 1 carta aleatória (1 de 31)"
+
+#. contents item
+msgid "znacznik GX"
+msgstr "marcador GX"
+
+#. contents item
+msgid "losowy metalowy magnes z motywem Paldei (1 z 62)"
+msgstr "íman de metal com motivo de Paldea, aleatório (1 de 62)"
+
+#. contents item
+msgid "losowy metalowy magnes-puzzle z Pokémonem (1 z 151)"
+msgstr "íman puzzle de metal com um Pokémon, aleatório (1 de 151)"
+
+#. booster
+msgid "Eternal Birth, Miracle Journey, Fearless Terastal lub Bonus Round (5 kart)"
+msgstr "Eternal Birth, Miracle Journey, Fearless Terastal ou Bonus Round (5 cartas)"
+
+#. booster
+msgid "Bonus Round, Dark Crystal Blaze lub True Mystery (20 kart)"
+msgstr "Bonus Round, Dark Crystal Blaze ou True Mystery (20 cartas)"
+
+#. booster
+msgid "Collect 151 Surprise lub Collect 151 Gathering (20 kart)"
+msgstr "Collect 151 Surprise ou Collect 151 Gathering (20 cartas)"
+
+#. booster
+msgid "Travel Special Pack (2 losowe karty)"
+msgstr "Travel Special Pack (2 cartas aleatórias)"
+
+#. booster
+msgid "Blade Awakening (20 kart)"
+msgstr "Blade Awakening (20 cartas)"

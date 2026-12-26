@@ -2246,3 +2246,55 @@ msgstr "rámeček k vystavení mincí s průhledným krytem"
 #. contents item
 msgid "zawieszka z Pikachu i Glaceonem"
 msgstr "přívěsek s Pikachu a Glaceonem"
+
+#. deck
+msgid "losowa talia (60 kart)"
+msgstr "(náhodný, 60 karet)"
+
+#. deck
+msgid "losowa talia (60 kart, co najmniej 1 karta Pokémon V)"
+msgstr "(náhodný, 60 karet, alespoň 1 karta Pokémon V)"
+
+#. contents item
+msgid "dodatkowa paczka z 1 losową kartą (1 z 40)"
+msgstr "balíček navíc s 1 náhodnou kartou (1 ze 40)"
+
+#. contents item
+msgid "dodatkowa paczka z 1 losową kartą (1 z 38)"
+msgstr "balíček navíc s 1 náhodnou kartou (1 z 38)"
+
+#. contents item
+msgid "dodatkowa paczka z 1 losową kartą (1 z 31)"
+msgstr "balíček navíc s 1 náhodnou kartou (1 z 31)"
+
+#. contents item
+msgid "znacznik GX"
+msgstr "žeton GX"
+
+#. contents item
+msgid "losowy metalowy magnes z motywem Paldei (1 z 62)"
+msgstr "náhodný kovový magnet s motivem Paldey (1 ze 62)"
+
+#. contents item
+msgid "losowy metalowy magnes-puzzle z Pokémonem (1 z 151)"
+msgstr "náhodný kovový puzzle magnet s Pokémonem (1 ze 151)"
+
+#. booster
+msgid "Eternal Birth, Miracle Journey, Fearless Terastal lub Bonus Round (5 kart)"
+msgstr "Eternal Birth, Miracle Journey, Fearless Terastal nebo Bonus Round (5 karet)"
+
+#. booster
+msgid "Bonus Round, Dark Crystal Blaze lub True Mystery (20 kart)"
+msgstr "Bonus Round, Dark Crystal Blaze nebo True Mystery (20 karet)"
+
+#. booster
+msgid "Collect 151 Surprise lub Collect 151 Gathering (20 kart)"
+msgstr "Collect 151 Surprise nebo Collect 151 Gathering (20 karet)"
+
+#. booster
+msgid "Travel Special Pack (2 losowe karty)"
+msgstr "Travel Special Pack (2 náhodné karty)"
+
+#. booster
+msgid "Blade Awakening (20 kart)"
+msgstr "Blade Awakening (20 karet)"
