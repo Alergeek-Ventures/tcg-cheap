@@ -183,11 +183,15 @@ defmodule TcgCheapWeb.SetComponents do
   attr :priced_on, Date, default: nil
   attr :logo_url, :string, default: nil
 
+  attr :pulled?, :boolean,
+    default: true,
+    doc: "the cards come in boosters, not a promo set's (`SetCards.read/3`)"
+
   def set_cards(%{rarities: []} = assigns) do
     ~H"""
     <section id="product-cards" class="product-section" aria-labelledby="product-cards-title">
       <div class="product-section-heading">
-        <h2 id="product-cards-title">{gettext("Karty do zdobycia")}</h2>
+        <h2 id="product-cards-title">{cards_title(@pulled?)}</h2>
       </div>
       <p id="cards-unknown" class="guide-note">
         {if(@query == "",
@@ -204,7 +208,7 @@ defmodule TcgCheapWeb.SetComponents do
     <section id="product-cards" class="product-section" aria-labelledby="product-cards-title">
       <div class="product-section-heading set-cards-heading">
         <h2 id="product-cards-title">
-          {gettext("Karty do zdobycia")}
+          {cards_title(@pulled?)}
           <span class="heading-count">
             {if(@query == "",
               do: set_card_count(@rarities),
@@ -224,6 +228,9 @@ defmodule TcgCheapWeb.SetComponents do
     </section>
     """
   end
+
+  defp cards_title(true), do: gettext("Karty do zdobycia")
+  defp cards_title(false), do: gettext("Karty")
 
   @doc ~S'"Matching: 3 of 10" for a search in a set.'
   def matching_cards(rarities, total),

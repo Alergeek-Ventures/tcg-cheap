@@ -76,6 +76,7 @@ defmodule TcgCheapWeb.BrowseLive.Banners do
           <.set_chase
             top={hd(@top_cards)}
             next={tl(@top_cards)}
+            pulled?={!@page.set.promo?}
             booster={@page.booster}
             count={@card_count}
             cards_href={@cards_href}
