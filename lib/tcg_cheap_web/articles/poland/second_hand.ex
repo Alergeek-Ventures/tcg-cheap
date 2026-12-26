@@ -149,12 +149,14 @@ defmodule TcgCheapWeb.Articles.Poland.SecondHand do
       %{
         title: "Znajdź kartę i jej trend",
         text:
-          "Wpisz nazwę w wyszukiwarkę albo zeskanuj kartę. Trend bez dostawy jest na " <>
-            "górze jej strony."
+          "Wpisz nazwę w wyszukiwarkę albo zeskanuj kartę. Na górze jej strony jest " <>
+            "trend z Cardmarketu, zwykle z wysyłką."
       },
       %{
         title: "Porównaj ze sklepami",
-        text: "Ceny sklepów na stronie karty są bez dostawy, więc dolicz wysyłkę do obu stron."
+        text:
+          "Ceny polskich sklepów są bez dostawy. Przy sklepie z zagranicy sprawdź, czy " <>
+            "dostawa jest już w cenie."
       },
       %{
         title: "Dobra cena",
@@ -389,8 +391,8 @@ defmodule TcgCheapWeb.Articles.Poland.SecondHand do
     "**Vinted** przyjmuje zwrot, gdy przedmiot znacznie różni się od opisu; wysyłkę " <>
       "zwrotną płacisz ty. **Na grupie** płać dopiero po obejrzeniu karty i sprawdzeniu " <>
       "sprzedawcy. **Sklep** odpowiada przez 2 lata za " <>
-      "niezgodność towaru z umową. Na **Cardmarkecie** 14 dni na odstąpienie od otrzymania " <>
-      "masz tylko wtedy, gdy sprzedaje firma, a ty albo sprzedawca jesteście z UE. Ceny " <>
+      "niezgodność towaru z umową. Na **Cardmarkecie** 14 dni od otrzymania na odstąpienie " <>
+      "od umowy masz tylko wtedy, gdy sprzedaje firma, a ty albo sprzedawca jesteście z UE. Ceny " <>
       "porównasz w " <>
       link(data.where_to_buy_path, "przewodniku po sklepach") <>
       ", a ochronę na Cardmarkecie opisuje " <>
@@ -474,7 +476,7 @@ defmodule TcgCheapWeb.Articles.Poland.SecondHand do
       [
         "Zwrot bez podania przyczyny",
         "**Nie** — to nie zakup konsumencki",
-        "**Tak** — 14 dni na odstąpienie od otrzymania"
+        "**Tak** — 14 dni od otrzymania na odstąpienie od umowy"
       ],
       [
         "Kto płaci za odesłanie",

@@ -524,8 +524,8 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
        %{src: "/images/brands/cardmarket.png", name: "Cardmarket"}},
       {:steps, cardmarket_steps()},
       {:p,
-       "Kupujący ma 14 dni na odstąpienie od otrzymania tylko wtedy, gdy sprzedaje " <>
-         "firma, a kupujący albo sprzedawca jest z UE; prywatnego sprzedawcy to nie " <>
+       "Kupujący ma 14 dni od otrzymania na odstąpienie od umowy tylko wtedy, gdy " <>
+         "sprzedaje firma, a kupujący albo sprzedawca jest z UE; prywatnego sprzedawcy to nie " <>
          "dotyczy. Kiedy dostaniesz pieniądze i co zrobić, " <>
          "gdy paczka zginie, opisuje " <>
          link_or_text("przewodnik po Cardmarkecie", data.paths.guarantee) <> "."}

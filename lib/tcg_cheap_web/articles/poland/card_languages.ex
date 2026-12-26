@@ -65,7 +65,7 @@ defmodule TcgCheapWeb.Articles.Poland.CardLanguages do
   def description(nil), do: @description
 
   def description(%{cheapest: %{price: price, shop: shop, basis: basis}}) do
-    "Do gry kupuj angielskie karty. Najtańszy booster" <>
+    "Do gry kupuj angielskie karty. Najtańszy angielski booster z nowych zestawów" <>
       scope(basis) <>
       " kosztuje dziś " <>
       Format.price(price) <>

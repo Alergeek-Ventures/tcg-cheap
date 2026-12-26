@@ -237,7 +237,7 @@ defmodule TcgCheapWeb.Articles.Poland.CardmarketGuarantee do
           tone: :right,
           lines: [
             %{label: "Czego możesz żądać", text: "Zwrotu całej ceny, gdy odeślesz zakup."},
-            %{label: "W jakim czasie", text: "14 dni na odstąpienie od otrzymania."},
+            %{label: "W jakim czasie", text: "14 dni od otrzymania na odstąpienie od umowy."},
             %{label: "Kto płaci za odesłanie", text: "Ty."},
             %{
               label: "Kiedy przysługuje",
