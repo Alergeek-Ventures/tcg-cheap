@@ -462,7 +462,9 @@ defmodule TcgCheapWeb.CardValueLive do
                 </div>
                 <p>
                   {gettext("Ile to kosztuje:")}
-                  <.link navigate={Paths.page({:article, :grading})}>przewodnik po gradingu</.link>.
+                  <.link navigate={Paths.page({:article, :grading})}>
+                    {gettext("przewodnik po gradingu")}
+                  </.link>.
                 </p>
               </section>
 
