@@ -2,7 +2,7 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
   @moduledoc """
   Poland's "Co kupić dziecku, które zbiera karty Pokémon, za 50, 100 albo
   200 zł": one safe gift for each budget — something a child opens, with a
-  card that is certain inside, and the money left spent on the newest set's
+  card that is certain inside, and the money left spent on a regular set's
   boosters at the same shop.
 
   Every price and product comes at render time from
@@ -65,6 +65,9 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
     "Co kupić dziecku, które zbiera karty Pokémon, za " <>
       budgets_list() <> ": boostery i pudełka z polskich sklepów, ceny bez dostawy."
   end
+
+  # Without a regular set's booster in a Polish shop the page shows no gifts.
+  def description(%{booster: nil}), do: description(nil)
 
   def description(%{budgets: budgets}) do
     case budgets_line(budgets) do
@@ -220,16 +223,16 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
   # shop, with a card as well as boosters, at a price the guide does not call
   # expensive (a price the guide has no verdict for is allowed), or else loose
   # boosters. The dearest box can hold less than the smaller budget's gift, so
-  # the first one that holds more wins. Nil when none does.
+  # the first one that holds more wins: also a cheaper box, when the boosters
+  # the larger budget adds to it make the difference. Nil when none does.
   defp best_gift(guide, set, budget, region, lower) do
     names = MapSet.new(guide.sets, & &1.name)
-    floor = lower && amount(lower.items)
 
     guide.by_type
     |> Map.values()
     |> List.flatten()
     |> Enum.uniq_by(& &1.product.id)
-    |> Enum.filter(&safe_gift?(&1, names, budget, floor))
+    |> Enum.filter(&safe_gift?(&1, names, budget))
     |> Enum.sort(&before?(&1, &2, guide))
     |> Stream.map(&product_gift(set, &1, budget, region))
     |> Stream.concat(List.wrap(booster_gift(set, budget, region)))
@@ -251,8 +254,8 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
   defp holds(%{items: items}),
     do: {Enum.sum_by(items, & &1.boosters), Enum.sum_by(items, & &1.cards)}
 
-  defp safe_gift?(row, names, budget, floor) do
-    safe_kind?(row) and cheap_enough?(row.domestic && row.domestic.price, budget, floor) and
+  defp safe_gift?(row, names, budget) do
+    safe_kind?(row) and cheap_enough?(row.domestic && row.domestic.price, budget) and
       recent_set?(row, names)
   end
 
@@ -262,11 +265,8 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
       Enum.any?(List.wrap(row.items), &card?/1)
   end
 
-  defp cheap_enough?(nil, _budget, _floor), do: false
-
-  defp cheap_enough?(price, budget, floor) do
-    Decimal.lte?(price, budget) and (floor == nil or Decimal.gt?(price, floor))
-  end
+  defp cheap_enough?(nil, _budget), do: false
+  defp cheap_enough?(price, budget), do: Decimal.lte?(price, budget)
 
   # A set the guide knows, at a price it does not call expensive today.
   defp recent_set?(row, names) do
@@ -392,6 +392,7 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
       others:
         items
         |> Enum.reject(&(&1.type == :booster or card?(&1)))
+        |> counted_by_type()
         |> Enum.map(&short_other/1)
         |> Enum.reject(&is_nil/1)
     }
@@ -427,6 +428,24 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
   # The size a record adds to a poster's name: ", około 68 × 99 cm" or
   # " (ok. 68 × 99 cm)". Nothing else of a name is cut.
   @measurements ~r/,? \(?(około|ok\.) \d+ × \d+ cm\)?$/u
+
+  # Several records of one kind of extra (three figures, each with its name)
+  # are one count on a tile, which does not name them.
+  defp counted_by_type(items) do
+    totals =
+      for %{type: type} = item <- items, type in @tile_extras, reduce: %{} do
+        totals -> Map.update(totals, type, quantity(item), &(&1 + quantity(item)))
+      end
+
+    items
+    |> Enum.uniq_by(fn item -> if is_map_key(totals, item.type), do: item.type, else: item end)
+    |> Enum.map(fn item ->
+      case Map.fetch(totals, item.type) do
+        {:ok, total} -> %{item | quantity: total}
+        :error -> item
+      end
+    end)
+  end
 
   defp short_other(%{type: :other, name: name} = item) when is_binary(name),
     do: item |> contents_item() |> String.replace(@measurements, "")
