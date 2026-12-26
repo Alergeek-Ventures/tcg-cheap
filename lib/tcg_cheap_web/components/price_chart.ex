@@ -15,6 +15,32 @@ defmodule TcgCheapWeb.PriceChart do
   def min_days, do: @min_chart_days
 
   @doc """
+  How many days have a price while they are too few for a chart. The first one
+  is named only when no day is missing since: "2 days (since 12 November)" in
+  late December reads as a mistake.
+  """
+  @spec few_days_note([Date.t()]) :: String.t()
+  def few_days_note(dates) do
+    first = Enum.min(dates, Date)
+    days = length(dates)
+
+    # Today's price may not be recorded yet.
+    if Date.diff(Date.utc_today(), first) <= days,
+      do:
+        gettext(
+          "Mamy ceny z %{days} (od %{date}). Wykres pokażemy, gdy będzie ich co najmniej %{minimum}.",
+          days: Format.days(days),
+          date: Format.date(first),
+          minimum: min_days()
+        ),
+      else:
+        gettext("Mamy ceny z %{days}. Wykres pokażemy, gdy będzie ich co najmniej %{minimum}.",
+          days: Format.days(days),
+          minimum: min_days()
+        )
+  end
+
+  @doc """
   A server-rendered chart of daily prices in the region's currency; days
   without a value are gaps. Each series is `%{key, label, class, points:
   [{date, price}]}`.
@@ -43,12 +69,7 @@ defmodule TcgCheapWeb.PriceChart do
           </p>
         <% @chart.few_days -> %>
           <p id={"#{@id}-few-days"} class="guide-note">
-            {gettext(
-              "Mamy ceny z %{days} (od %{date}). Wykres pokażemy, gdy będzie ich co najmniej %{minimum}.",
-              days: Format.days(elem(@chart.few_days, 0)),
-              date: Format.date(elem(@chart.few_days, 1)),
-              minimum: @min_days
-            )}
+            {few_days_note(@chart.few_days)}
           </p>
         <% true -> %>
           <ul class="price-chart-legend" aria-hidden="true">
@@ -272,7 +293,7 @@ defmodule TcgCheapWeb.PriceChart do
         %{empty?: true, few_days: nil}
 
       length(dates) < @min_chart_days ->
-        %{empty?: false, few_days: {length(dates), Enum.min(dates, Date)}}
+        %{empty?: false, few_days: dates}
 
       true ->
         # A history shorter than the window starts at its first day, so its

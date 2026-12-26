@@ -1044,10 +1044,16 @@ defmodule TcgCheap.Cards.Guide do
     compared = for {offer, _item, %Decimal{} = price} <- priced, do: %{offer | price: price}
     context = market |> context(today) |> for_card(Enum.filter(compared, &counted_in_stock?/1))
 
+    # A card printed only as a reverse holo is one print, and its price is
+    # `trend`: Cardmarket's lowest price and averages of such cards agree with
+    # it, while `trend_holo` can be far below the lowest copy on sale.
     variants =
       Enum.uniq(
         [:normal | Enum.map(offers, & &1.variant)] ++
-          if("reverse" in card.variants, do: [:reverse], else: [])
+          if("reverse" in card.variants and card.variants != ["reverse"],
+            do: [:reverse],
+            else: []
+          )
       )
 
     answers =

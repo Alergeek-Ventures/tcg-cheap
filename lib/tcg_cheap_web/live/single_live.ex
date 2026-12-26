@@ -414,8 +414,10 @@ defmodule TcgCheapWeb.SingleLive do
               <.old_card_note :if={@old_card? && (@primary.reference || @trend)} />
               <div class="verdict-more">
                 <.verdict_method id="single-method">
-                  <%!-- It explains the cheapest offer's verdict, so not without one. --%>
-                  <p :if={@primary.cheapest}>{card_method(@with_delivery?)}</p>
+                  <%!-- It explains the cheapest offer's comparison, so not without one. --%>
+                  <p :if={@primary.cheapest && @primary.verdict != :unknown}>
+                    {card_method(@with_delivery?)}
+                  </p>
                   <p>
                     {gettext(
                       "Cardmarket podaje jedną cenę dla wszystkich języków i stanów, więc karta angielska w stanie NM bywa droższa."
@@ -569,12 +571,7 @@ defmodule TcgCheapWeb.SingleLive do
               id="single-history-start"
               class="guide-note"
             >
-              {gettext(
-                "Mamy ceny z %{days} (od %{date}). Wykres pokażemy, gdy będzie ich co najmniej %{minimum}.",
-                days: Format.days(length(@history.points)),
-                date: Format.date(@history.first),
-                minimum: min_days()
-              )}
+              {@history.points |> Enum.map(&elem(&1, 0)) |> few_days_note()}
             </p>
             <div
               :if={@euro_rate != nil && length(@history.points) >= min_days()}
