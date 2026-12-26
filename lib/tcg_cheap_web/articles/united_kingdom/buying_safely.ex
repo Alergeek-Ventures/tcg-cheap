@@ -3,7 +3,7 @@ defmodule TcgCheapWeb.Articles.UnitedKingdom.BuyingSafely do
   The United Kingdom: "Buying Pokémon cards safely in the UK" - three checks
   before a payment, what eBay's Money Back Guarantee and Cardmarket's Trustee
   Service cover, and the one right that separates a shop from a private seller:
-  14 days to cancel a card.
+  14 days to cancel an online order.
 
   The page reads no market data: a shop's stock and its delivery answer the
   buying guide's question, not this one. The two platforms' rules, GOV.UK's
@@ -44,8 +44,8 @@ defmodule TcgCheapWeb.Articles.UnitedKingdom.BuyingSafely do
   def cover(_data) do
     %{
       figures: [
-        %{value: "14 days", label: "to cancel a card with a shop"},
-        %{value: "30 days", label: "to report a parcel to eBay"}
+        %{value: "14 days", label: "to cancel an online shop order"},
+        %{value: "30 days", label: "to report a missing parcel to eBay"}
       ]
     }
   end

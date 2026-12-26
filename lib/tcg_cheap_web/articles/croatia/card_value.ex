@@ -21,6 +21,7 @@ defmodule TcgCheapWeb.Articles.Croatia.CardValue do
   use TcgCheapWeb.Article
 
   alias TcgCheapWeb.Article.{Layouts, Rows}
+  alias TcgCheapWeb.ArticleText
 
   @impl true
   def topic, do: :card_value
@@ -138,20 +139,16 @@ defmodule TcgCheapWeb.Articles.Croatia.CardValue do
       "trenda ne dobivaju ocjenu cijene."
   end
 
-  # The count's noun agrees with the number: one card, two to four cards, five
-  # and more cards; the price sentence follows the same number.
+  # The count's noun agrees with the number; a single card has no numeral.
   defp prices_basis(%{count: 1}) do
     "Cijena na stanju za jednu englesku kartu %{where}; cijena trgovine bez dostave, " <>
       "ne procjena tvoje karte."
   end
 
-  defp prices_basis(%{count: count}) when count in 2..4 do
-    "Cijene na stanju za %{count} engleske karte %{where}; cijena trgovine bez " <>
-      "dostave, ne procjena tvoje karte."
-  end
+  defp prices_basis(%{count: count}) do
+    cards = ArticleText.plural(count, ["englesku kartu", "engleske karte", "engleskih karata"])
 
-  defp prices_basis(_spread) do
-    "Cijene na stanju za %{count} engleskih karata %{where}; cijena trgovine bez " <>
+    "Cijene na stanju za %{count} #{cards} %{where}; cijena trgovine bez " <>
       "dostave, ne procjena tvoje karte."
   end
 end
