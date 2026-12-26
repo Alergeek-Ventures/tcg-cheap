@@ -1092,7 +1092,7 @@ defmodule TcgCheapWeb.ExpensiveCardsLive do
             data-track-placement="expensive_movers"
           >
             <span class="expensive-mover-name">
-              {row.card.name} <span>{row.card.expansion_name}</span>
+              {row.card.name} <span>{row.card.number} · {row.card.expansion_name}</span>
             </span>
             <span class="expensive-mover-price">{Format.whole_price(row.value)}</span>
             <span class="expensive-mover-track">
