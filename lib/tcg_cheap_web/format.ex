@@ -487,11 +487,18 @@ defmodule TcgCheapWeb.Format do
 
     if Decimal.integer?(packs) do
       count = Decimal.to_integer(packs)
-      ngettext("1 na %{number} paczkę", "1 na %{number} paczki", count, number: number(count))
+
+      # "1 na 1 paczkę" is every pack.
+      if count == 1,
+        do: gettext("%{count} w każdej paczce", count: 1),
+        else: one_in_packs(count)
     else
       gettext("1 na %{packs} paczki", packs: decimal(packs))
     end
   end
+
+  defp one_in_packs(count),
+    do: ngettext("1 na %{number} paczkę", "1 na %{number} paczki", count, number: number(count))
 
   @doc ~S'A decimal in the page language, grouped: "1,3" in Polish, "1.3" in English, "1 081".'
   @spec decimal(Decimal.t()) :: String.t()
