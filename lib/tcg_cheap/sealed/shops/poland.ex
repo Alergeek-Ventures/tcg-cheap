@@ -897,6 +897,7 @@ defmodule TcgCheap.Sealed.Shops.Poland do
       host: "www.tcglove.pl",
       source: GoogleFeed,
       feed_path: @shoper_google,
+      sold_out_price: Decimal.new(1),
       max_pages: 1,
       shipping_from: Decimal.new("15"),
       free_shipping_from: Decimal.new("500"),
