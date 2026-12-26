@@ -186,7 +186,9 @@ defmodule TcgCheapWeb.Article.Rows do
       cards: Enum.map(priciest.cards, &card_row(&1, region, collisions)),
       graded: graded.graded,
       raw: graded.raw,
-      shops_total: length(directory.shops),
+      # A shop not read for days shows no offers, so it is none of the shops
+      # the page has prices from.
+      shops_total: Enum.count(directory.shops, &(:current in [&1.sealed_read, &1.singles_read])),
       singles_shops: Enum.map(singles, & &1.name),
       cards_path: Paths.page_path(region, :cards),
       card_value_path: Article.path(region, :card_value)
@@ -491,6 +493,7 @@ defmodule TcgCheapWeb.Article.Rows do
       name: shop.name,
       url: shop.url,
       country: shop.country,
+      singles_only?: shop.singles_only?,
       delivery: shop.delivery.shipping_from,
       free_from: shop.delivery.free_shipping_from,
       stock: shop.sealed.in_stock + shop.singles.in_stock
@@ -903,6 +906,7 @@ defmodule TcgCheapWeb.Article.Rows do
       name: shop.name,
       url: shop.url,
       country: shop.country,
+      singles_only?: shop.singles_only?,
       delivery: shop.delivery.shipping_from
     }
   end
