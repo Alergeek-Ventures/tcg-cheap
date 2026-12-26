@@ -52,8 +52,8 @@ defmodule TcgCheapWeb.Articles.Slovenia.SoldOut do
   end
 
   def description(%{domestic_count: 0} = data) do
-    "Danes nobena slovenska trgovina ne prodaja boosterja; " <>
-      newest_sets(data.abroad_only) <>
+    "Najnovejši seti v ponudbi: danes nobena slovenska trgovina ne prodaja boosterja; " <>
+      sets(data.abroad_only) <>
       " ga " <>
       have(data.abroad_only) <> " le v tujini, z dostavo v Slovenijo."
   end
@@ -69,7 +69,8 @@ defmodule TcgCheapWeb.Articles.Slovenia.SoldOut do
   end
 
   def description(data) do
-    newest_sets(data.count) <>
+    "Najnovejši seti v ponudbi: " <>
+      sets(data.count) <>
       " " <>
       have(data.count) <>
       " danes booster v slovenski trgovini. Cene, trgovine z zalogo in najnovejši set."
@@ -149,14 +150,14 @@ defmodule TcgCheapWeb.Articles.Slovenia.SoldOut do
     first =
       cond do
         data.domestic_count == 0 ->
-          "Danes nobena slovenska trgovina ne prodaja boosterja; " <>
-            newest_sets(data.abroad_only) <>
+          "Najnovejši seti v ponudbi: danes nobena slovenska trgovina ne prodaja boosterja; " <>
+            sets(data.abroad_only) <>
             " ga " <>
             have(data.abroad_only) <> " le v tujini, z dostavo v Slovenijo."
 
         data.domestic_count == data.count ->
-          newest_sets(data.count) <>
-            " " <> have(data.count) <> " danes booster v slovenski trgovini."
+          "Najnovejši seti v ponudbi: " <>
+            sets(data.count) <> " " <> have(data.count) <> " danes booster v slovenski trgovini."
 
         data.abroad_only > 0 ->
           newest_sets(data.count) <>

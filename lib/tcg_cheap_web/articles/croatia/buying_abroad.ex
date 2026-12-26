@@ -102,8 +102,8 @@ defmodule TcgCheapWeb.Articles.Croatia.BuyingAbroad do
       basis_abroad: "s dostavom u Hrvatsku",
       shops_more: "Prikaži ostale trgovine (%{count})",
       # https://unicorncards.co.uk/international_shipping (2026-12-26): VAT and
-      # import duties are prepaid on orders to the EU.
-      shop_notes: %{"unicorncards" => "PDV i carina uključeni"},
+      # import duties are prepaid on orders to the EU (IOSS, so up to 150 EUR).
+      shop_notes: %{"unicorncards" => "PDV i carina uključeni do 150 €"},
       none: "Danas nijedna trgovina iz inozemstva ne objavljuje cijenu dostave u Hrvatsku."
     }
   end

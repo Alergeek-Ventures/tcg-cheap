@@ -93,8 +93,8 @@ defmodule TcgCheapWeb.Articles.Hungary.BuyingAbroad do
       stock_caption: "termék és kártya a szállítást megadó boltokban",
       shops_more: "További %{count} bolt megjelenítése",
       # https://unicorncards.co.uk/international_shipping (2026-12-26): VAT and
-      # import duties are prepaid on orders to the EU.
-      shop_notes: %{"unicorncards" => "áfa és vám az árban"},
+      # import duties are prepaid on orders to the EU (IOSS, so up to 150 EUR).
+      shop_notes: %{"unicorncards" => "áfa és vám az árban 150 euróig"},
       customs_heading: "Vám és kezelési díj",
       customs: [
         "A 3 euró nem csomagonként, hanem tételenként számít: a Bizottság példája " <>

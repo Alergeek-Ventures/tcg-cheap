@@ -34,7 +34,8 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
   # shop outside them is an import, and the list says so at its row.
   @eu_countries ~w(AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE)
 
-  # Shops outside the EU whose price holds the VAT and the duty: orders to the
+  # Shops outside the EU whose price holds the VAT and the duty, up to the
+  # 150 EUR IOSS covers: orders to the
   # EU "delivered with VAT and Import Duties prepaid under the IOSS scheme"
   # (https://unicorncards.co.uk/international_shipping, 2026-12-26).
   @import_prepaid ["unicorncards"]
@@ -471,7 +472,7 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
   end
 
   defp import_line(%{country: country}) when country in @eu_countries, do: nil
-  defp import_line(%{key: key}) when key in @import_prepaid, do: "VAT i cło w cenie"
+  defp import_line(%{key: key}) when key in @import_prepaid, do: "VAT i cło w cenie do 150 €"
   defp import_line(_shop), do: "spoza UE: cło i VAT"
 
   defp more_shops(0, _paths), do: nil
@@ -731,7 +732,8 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
          ],
          total: %{label: "Razem", value: Format.price(Decimal.add(price, shop.delivery_from))},
          caption:
-           "Ceny z #{Format.date(today)}: najtańszy nowy booster w sklepie, którego dostawę znamy."
+           "Ceny z #{Format.date(today)}: najtańszy booster z nowych zestawów w polskim " <>
+             "sklepie, którego cenę dostawy znamy."
        }}
     ]
   end
