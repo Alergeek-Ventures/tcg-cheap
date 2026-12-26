@@ -430,16 +430,20 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
   @measurements ~r/,? \(?(około|ok\.) \d+ × \d+ cm\)?$/u
 
   # Several records of one kind of extra (three figures, each with its name)
-  # are one count on a tile, which does not name them.
+  # are one count on a tile, which does not name them. A deck is named, so two
+  # decks stay two, and so does every other record.
   defp counted_by_type(items) do
     totals =
-      for %{type: type} = item <- items, type in @tile_extras, reduce: %{} do
+      for %{type: type} = item <- items, type in @tile_extras, type != :deck, reduce: %{} do
         totals -> Map.update(totals, type, quantity(item), &(&1 + quantity(item)))
       end
 
     items
-    |> Enum.uniq_by(fn item -> if is_map_key(totals, item.type), do: item.type, else: item end)
-    |> Enum.map(fn item ->
+    |> Enum.with_index()
+    |> Enum.uniq_by(fn {item, index} ->
+      if is_map_key(totals, item.type), do: item.type, else: index
+    end)
+    |> Enum.map(fn {item, _index} ->
       case Map.fetch(totals, item.type) do
         {:ok, total} -> %{item | quantity: total}
         :error -> item
