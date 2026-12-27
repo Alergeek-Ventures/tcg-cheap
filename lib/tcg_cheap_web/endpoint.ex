@@ -50,6 +50,7 @@ defmodule TcgCheapWeb.Endpoint do
     cookie_key: "request_logger"
 
   plug Plug.RequestId
+  plug :put_request_path_metadata
   # The health check comes every few seconds; its request lines would only
   # fill the logs (and Sentry Logs).
   plug Plug.Telemetry, event_prefix: [:phoenix, :endpoint], log: {__MODULE__, :log_level, []}
@@ -83,6 +84,17 @@ defmodule TcgCheapWeb.Endpoint do
   end
 
   def scanner_embedder_policy(conn, _opts), do: conn
+
+  # Phoenix logs a request's path and its response as separate lines; with the
+  # path in the metadata a "Sent 500" line names its request too. The path only:
+  # a query string may hold what a visitor typed. A path that is not valid UTF-8
+  # is left out (nil also clears the connection's previous one): as a log
+  # attribute it would make the JSON encoding of the whole batch fail.
+  defp put_request_path_metadata(conn, _opts) do
+    path = if String.valid?(conn.request_path), do: conn.request_path
+    Logger.metadata(request_path: path)
+    conn
+  end
 
   # A connection's process serves its requests one after another: one must
   # not inherit the region or language the previous one rendered in. Guide

@@ -37,4 +37,4 @@ config :logger, level: :info
 
 # Log lines from :info up also go to Sentry Logs, with these metadata keys as
 # attributes.
-config :sentry, logs: [level: :info, metadata: [:fetch_arrived]]
+config :sentry, logs: [level: :info, metadata: [:request_path, :fetch_arrived]]
