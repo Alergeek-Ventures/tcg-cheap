@@ -952,6 +952,11 @@ msgstr "Vyprodáno: %{offers}"
 msgid "brak na stanie"
 msgstr "vyprodáno"
 
+#: lib/tcg_cheap_web/shops_text.ex:94
+#, elixir-autogen, elixir-format
+msgid "brak ofert"
+msgstr "bez nabídky"
+
 #: lib/tcg_cheap_web/components/offer_components.ex:296
 #, elixir-autogen
 msgid "brak na stanie, sprawdzono %{when}"

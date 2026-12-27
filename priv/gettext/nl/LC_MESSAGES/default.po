@@ -933,6 +933,11 @@ msgstr "Niet op voorraad: %{offers}"
 msgid "brak na stanie"
 msgstr "niet op voorraad"
 
+#: lib/tcg_cheap_web/shops_text.ex:94
+#, elixir-autogen, elixir-format
+msgid "brak ofert"
+msgstr "geen aanbod"
+
 #: lib/tcg_cheap_web/components/offer_components.ex:296
 #, elixir-autogen
 msgid "brak na stanie, sprawdzono %{when}"

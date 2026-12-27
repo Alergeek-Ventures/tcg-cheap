@@ -933,6 +933,11 @@ msgstr "Inte i lager: %{offers}"
 msgid "brak na stanie"
 msgstr "inte i lager"
 
+#: lib/tcg_cheap_web/shops_text.ex:94
+#, elixir-autogen, elixir-format
+msgid "brak ofert"
+msgstr "inga erbjudanden"
+
 #: lib/tcg_cheap_web/components/offer_components.ex:296
 #, elixir-autogen
 msgid "brak na stanie, sprawdzono %{when}"
