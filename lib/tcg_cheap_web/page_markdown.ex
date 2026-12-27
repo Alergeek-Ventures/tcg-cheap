@@ -1356,11 +1356,19 @@ defmodule TcgCheapWeb.PageMarkdown do
   end
 
   defp single_answer(answer, variant, page) do
-    # Without an offer the price already says so.
     verdict =
-      if is_nil(answer.cheapest) or Cards.Guide.misread_unknown?(page, answer),
-        do: "",
-        else: " (#{VerdictComponents.single_verdict_label(answer.verdict)})"
+      cond do
+        # The print is named here, so this cannot read as said of the card.
+        is_nil(answer.reference) and answer.variant != :special ->
+          " (#{VerdictComponents.single_verdict_label(:unknown)})"
+
+        # Without an offer the price already says so.
+        is_nil(answer.cheapest) or Cards.Guide.misread_unknown?(page, answer) ->
+          ""
+
+        true ->
+          " (#{VerdictComponents.single_verdict_label(answer.verdict)})"
+      end
 
     if is_nil(answer.cheapest) and page.abroad_only? do
       # Said once: the verdict is the answer.

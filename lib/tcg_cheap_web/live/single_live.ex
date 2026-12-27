@@ -43,6 +43,7 @@ defmodule TcgCheapWeb.SingleLive do
         seo = SEO.Single.metadata(page)
         groups = Enum.group_by(page.offers, &group/1)
         primary = Cards.Guide.primary(page)
+        badge = card_badge(page)
 
         # The euro's rate in the region's currency, behind its Cardmarket
         # prices and their rate note.
@@ -55,7 +56,8 @@ defmodule TcgCheapWeb.SingleLive do
            page: page,
            shops?: shops?,
            # The badge its preview draws too.
-           badge: card_badge(page),
+           badge: badge,
+           no_price?: no_price?(primary, badge),
            # The answer's print, unless the badge itself names it.
            print:
              if(!Cards.Guide.misread_unknown?(page, primary), do: primary_print(primary, card)),
@@ -114,6 +116,13 @@ defmodule TcgCheapWeb.SingleLive do
 
   defp primary_print(%{cheapest: %{} = offer}, card), do: print_label(offer, card.name)
   defp primary_print(%{variant: variant}, _card), do: card_variant_label(variant)
+
+  # Said once: not where the badge already does. A patterned print has a
+  # sentence of its own.
+  defp no_price?(%{reference: nil, variant: variant}, badge) when variant != :special,
+    do: badge.label != single_verdict_label(:unknown)
+
+  defp no_price?(_primary, _badge), do: false
 
   # Once per visit to the page: a reconnect mounts it again.
   defp track_view(socket, page, primary) do
@@ -386,7 +395,7 @@ defmodule TcgCheapWeb.SingleLive do
                 </p>
               </div>
               <p
-                :if={!@primary.cheapest && !@with_delivery? && !@trend}
+                :if={@no_price?}
                 id="single-no-price"
                 class="guide-note"
               >
