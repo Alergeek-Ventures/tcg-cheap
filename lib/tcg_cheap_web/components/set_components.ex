@@ -105,7 +105,7 @@ defmodule TcgCheapWeb.SetComponents do
       <.fluent_icon name={:info} />
       <span>
         {gettext(
-          "Tego setu nikt jeszcze nie policzył: to szanse z wcześniejszego setu (%{set}), niezweryfikowane dla tego.",
+          "Tego setu nikt jeszcze nie policzył: to szanse z wcześniejszego setu (%{set}), niezweryfikowane dla tego setu.",
           set: @from
         )}
       </span>

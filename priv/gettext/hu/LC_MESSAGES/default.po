@@ -1246,7 +1246,7 @@ msgstr "Az elmúlt %{days} napban a szokásos legalacsonyabb ár %{price} volt."
 #: lib/tcg_cheap_web/components/set_components.ex:107
 #: lib/tcg_cheap_web/page_markdown.ex:1262
 #, elixir-autogen
-msgid "Tego setu nikt jeszcze nie policzył: to szanse z wcześniejszego setu (%{set}), niezweryfikowane dla tego."
+msgid "Tego setu nikt jeszcze nie policzył: to szanse z wcześniejszego setu (%{set}), niezweryfikowane dla tego setu."
 msgstr "Ennél a szettnél még senki sem számolta ki a kihúzási esélyeket. Ezek egy korábbi szett adatai (%{set}), ennél a szettnél még nem ellenőrizték őket."
 
 #: lib/tcg_cheap_web/components/contents_components.ex:405
