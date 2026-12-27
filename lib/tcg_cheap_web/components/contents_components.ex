@@ -485,7 +485,7 @@ defmodule TcgCheapWeb.ContentsComponents do
   # only. TCG Online's codes still redeem in TCG Live.
   @tcg_live_only_from ~D[2022-11-01]
 
-  defp item_label(%{type: :code_card}, %Date{} = listed_on) do
+  defp item_label(%{type: :code_card} = item, %Date{} = listed_on) do
     if Date.before?(listed_on, @tcg_live_only_from),
       do:
         ngettext(
