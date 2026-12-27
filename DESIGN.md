@@ -120,6 +120,9 @@ no verdict), the cheapest price and shop beside the page's only solid action
 (`verdict-go`, ink on bench light, linking to the shop), and the reasoning in
 short lines. Price history and "how we calculate" are collapsed disclosures
 (`details`). On a phone the photo stands above the name, as wide as the page.
+The panel ends with the price alert, a full-width tinted strip under a
+hairline: a bell, what the alert waits for, a muted note and a square switch,
+rise when on. It is a setting, not a second action beside `verdict-go`.
 
 ### Offers
 

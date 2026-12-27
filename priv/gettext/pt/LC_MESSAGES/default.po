@@ -5805,8 +5805,8 @@ msgstr "Avisa-me quando voltar a haver em stock"
 
 #: lib/tcg_cheap_web/live/product_live/price_alert.ex:118
 #, elixir-autogen, elixir-format
-msgid "Damy znać. Anuluj"
-msgstr "Vamos avisar-te. Cancelar"
+msgid "Dobra cena dziś: do %{price}"
+msgstr "Bom preço hoje: até %{price}"
 
 #: lib/tcg_cheap_web/price_alert_worker.ex:98
 #, elixir-autogen, elixir-format
@@ -5815,8 +5815,8 @@ msgstr "Bom preço: %{price} (%{shop})"
 
 #: lib/tcg_cheap_web/live/product_live/price_alert.ex:123
 #, elixir-autogen, elixir-format
-msgid "Jedno powiadomienie w tej przeglądarce, bez konta i e-maila."
-msgstr "Uma única notificação neste navegador, sem conta nem e-mail."
+msgid "Jedno powiadomienie, bez zakładania konta"
+msgstr "Uma única notificação, sem criar conta"
 
 #: lib/tcg_cheap_web/live/product_live/price_alert.ex:131
 #, elixir-autogen, elixir-format
@@ -5827,6 +5827,11 @@ msgstr "Não foi possível ativar a notificação. Tenta outra vez."
 #, elixir-autogen, elixir-format
 msgid "Ta przeglądarka blokuje nasze powiadomienia. Możesz je włączyć w jej ustawieniach."
 msgstr "Este navegador bloqueia as nossas notificações. Podes ativá-las nas definições."
+
+#: lib/tcg_cheap_web/live/product_live/price_alert.ex:147
+#, elixir-autogen, elixir-format
+msgid "Włączone w tej przeglądarce"
+msgstr "Ativado neste navegador"
 
 #: lib/tcg_cheap_web/price_alert_worker.ex:105
 #, elixir-autogen, elixir-format

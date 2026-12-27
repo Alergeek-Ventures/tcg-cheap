@@ -33,7 +33,7 @@ const PriceAlert = {
     this.restore()
     this.el.addEventListener("click", event => {
       const button = event.target.closest("#price-alert-toggle")
-      if (button && !this.busy) this.toggle(button.getAttribute("aria-pressed") === "true")
+      if (button && !this.busy) this.toggle(button.getAttribute("aria-checked") === "true")
     })
   },
 

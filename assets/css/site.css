@@ -737,7 +737,7 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
 .guide-world .verdict-badge-large.verdict-out_of_stock { border-bottom-style: dotted; }
 .guide-world .verdict-preorder-note { align-items: baseline; border-inline-start: 3px dotted var(--ink); display: flex; gap: .5rem; margin: 0; padding-inline-start: .75rem; }
 .guide-world .verdict-preorder-note .verdict-mark { align-self: center; }
-.guide-world .verdict-body { display: grid; gap: 1rem; padding: 1.25rem; }
+.guide-world .verdict-body { --panel-padding: 1.25rem; display: grid; gap: 1rem; padding: var(--panel-padding); }
 .guide-world .verdict-price { font: 700 clamp(2.75rem, 11vw, 3.75rem)/.9 "Barlow Condensed", sans-serif; letter-spacing: -.03em; margin: 0; }
 .guide-world .verdict-shop { margin: .4rem 0 0; }
 .guide-world .verdict-now { align-items: end; display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; }
@@ -1111,14 +1111,23 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
 .guide-world .verdict-past .verdict-mark { align-self: center; block-size: 1.1em; inline-size: 1.1em; }
 .guide-world .verdict-past-low strong { color: var(--rise); }
 .guide-world .verdict-past-high strong { color: var(--fall); }
-/* Hidden until the browser has said what its alert is. */
+/* The panel's last strip: the whole of it turns the alert on and off.
+   Hidden until the browser has said what its alert is. */
+.guide-world .price-alert { align-items: center; background: color-mix(in oklch, var(--bench) 35%, var(--paper)); border-block-start: 1px solid var(--rule); display: flex; gap: .9rem; margin: 0 calc(-1 * var(--panel-padding)) calc(-1 * var(--panel-padding)); min-block-size: 4rem; padding: .75rem var(--panel-padding); position: relative; }
 .guide-world .price-alert:not(:has(button)) { display: none; }
-.guide-world .price-alert-button { align-items: center; background: transparent; border: 2px solid var(--ink); color: var(--ink); cursor: pointer; display: inline-flex; font: 700 1.1rem/1.1 "Barlow Condensed", sans-serif; gap: .5rem; min-height: 3rem; padding: .25rem 1rem; text-align: start; transition: background-color .15s ease-out, color .15s ease-out; }
-.guide-world .price-alert-button:hover { background: var(--ink); color: var(--bench-light); }
-.guide-world .price-alert-button:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
-.guide-world .price-alert .guide-note { margin-block: .4rem 0; }
-.guide-world .price-alert .guide-note:empty { display: none; }
-.guide-world .verdict-more { display: flex; flex-wrap: wrap; column-gap: 1.5rem; }
+.guide-world .price-alert-icon { block-size: 1.25rem; flex: none; inline-size: 1.25rem; }
+.guide-world .price-alert-text { flex: 1; min-inline-size: 0; }
+.guide-world .price-alert-label { font: 700 1.15rem/1.15 "Barlow Condensed", sans-serif; margin: 0; text-wrap: balance; }
+.guide-world .price-alert-note { color: var(--muted); font-size: .8rem; line-height: 1.4; margin: .15rem 0 0; }
+.guide-world .price-alert-switch { background: none; block-size: 1.5rem; border: 2px solid var(--ink); cursor: pointer; flex: none; inline-size: 2.75rem; padding: 0; }
+.guide-world .price-alert-switch::before { background: var(--ink); block-size: 1rem; content: ""; display: block; inline-size: 1rem; margin-inline-start: 2px; }
+.guide-world .price-alert-switch::after { content: ""; inset: 0; position: absolute; }
+.guide-world .price-alert-switch[aria-checked="true"] { background: var(--rise); border-color: var(--rise); }
+.guide-world .price-alert-switch[aria-checked="true"]::before { background: var(--paper); translate: 1.25rem 0; }
+.guide-world .price-alert-switch:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.guide-world .price-alert:has(.price-alert-switch:active) { background: var(--bench); }
+@media (hover: hover) and (pointer: fine) { .guide-world .price-alert:hover { background: color-mix(in oklch, var(--bench) 70%, var(--paper)); } }
+@media (prefers-reduced-motion: no-preference) { .guide-world .price-alert-switch::before { transition: translate .16s ease-out; } }.guide-world .verdict-more { display: flex; flex-wrap: wrap; column-gap: 1.5rem; }
 .guide-world .verdict-more details[open] { flex-basis: 100%; }
 .guide-world .verdict-more .price-chart { margin-block: .5rem; }
 .guide-world a:focus-visible, .guide-world input:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
@@ -1134,7 +1143,7 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
   /* A photo taller than the verdict leaves room under the panel instead of stretching it. */
   .guide-world .product-top .verdict-block { align-self: start; }
   .guide-world .product-hero-image img { padding: .75rem; }
-  .guide-world .verdict-body { padding: 1.5rem; }
+  .guide-world .verdict-body { --panel-padding: 1.5rem; }
 }
 @media (max-width: 42rem) {
   .guide-world .guide-main { padding: 1rem 1rem 2.5rem; }
@@ -1174,7 +1183,7 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
   .guide-world .article-shops .offer-price-unknown { color: var(--muted); font: 400 .875rem/1.4 "Azeret Mono", ui-monospace, monospace; }
   .guide-world .article-shops .offer-link { justify-self: start; min-height: 2.75rem; padding-inline: 0; }
   .guide-world .offer-price { align-self: start; }
-  .guide-world .verdict-body { padding: 1rem; }
+  .guide-world .verdict-body { --panel-padding: 1rem; }
   .guide-world .verdict-badge-large { padding-inline: 1rem; }
 }
 @media (max-width: 26rem) {
