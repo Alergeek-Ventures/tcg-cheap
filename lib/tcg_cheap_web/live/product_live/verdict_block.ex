@@ -136,7 +136,10 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
         range: price_range(verdict),
         reason: reason(verdict, past, assigns.page.offers),
         capped: capped_note(verdict),
-        good_bound: good_bound(verdict, assigns.page.cardmarket_delivered_price)
+        # A capped price is under the good limit and still not good: the note says why.
+        good_bound:
+          is_nil(capped_note(verdict)) &&
+            good_bound(verdict, assigns.page.cardmarket_delivered_price)
       )
 
     ~H"""
@@ -290,8 +293,8 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
   # range stays wide enough to read. A price far above the limits (a shop
   # abroad's with delivery against a typical price without it) stays at the
   # bar's end.
-  # A capped price (delivery over the item) is rated normal at best: no bar
-  # and no "good up to" line, which would draw it in the good range.
+  # With delivery over the item a price is rated normal at best: no bar, which
+  # could draw it in the good range.
   defp price_range(%{delivery_over_item: true}), do: nil
   defp price_range(%{cardmarket_delivery_over_item: true}), do: nil
   defp price_range(%{good_max: nil}), do: nil
@@ -398,9 +401,6 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
 
   # Why the good limit is below the shops' one, when the history or
   # Cardmarket lowers it.
-  defp good_bound(%{delivery_over_item: true}, _cardmarket), do: nil
-  defp good_bound(%{cardmarket_delivery_over_item: true}, _cardmarket), do: nil
-
   defp good_bound(
          %{
            typical_source: :cardmarket,
