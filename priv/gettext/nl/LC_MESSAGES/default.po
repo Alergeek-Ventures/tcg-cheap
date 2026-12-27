@@ -602,7 +602,9 @@ msgstr "Wat zit erin"
 #: lib/tcg_cheap_web/components/contents_components.ex:83
 #, elixir-autogen, elixir-format
 msgid "album"
-msgstr "verzamelmap"
+msgid_plural "albumy"
+msgstr[0] "verzamelmap"
+msgstr[1] "verzamelmappen"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:34
 #, elixir-autogen, elixir-format
@@ -636,7 +638,9 @@ msgstr[1] "oversized kaarten %{card}"
 #: lib/tcg_cheap_web/components/contents_components.ex:82
 #, elixir-autogen, elixir-format
 msgid "figurka"
-msgstr "figuur"
+msgid_plural "figurki"
+msgstr[0] "figuur"
+msgstr[1] "figuren"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:49
 #, elixir-autogen, elixir-format
@@ -753,12 +757,16 @@ msgstr "gecontroleerd op %{date}"
 #: lib/tcg_cheap_web/components/contents_components.ex:57
 #, elixir-autogen, elixir-format
 msgid "talia gotowa do gry"
-msgstr "speelklaar deck"
+msgid_plural "talie gotowe do gry"
+msgstr[0] "speelklaar deck"
+msgstr[1] "speelklare decks"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:78
 #, elixir-autogen, elixir-format
 msgid "zasady gry"
-msgstr "spelregels"
+msgid_plural "zasady gry"
+msgstr[0] "spelregels"
+msgstr[1] "spelregels"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:73
 #, elixir-autogen, elixir-format

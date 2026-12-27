@@ -594,7 +594,9 @@ msgstr "What's inside"
 #: lib/tcg_cheap_web/components/contents_components.ex:83
 #, elixir-autogen, elixir-format
 msgid "album"
-msgstr "binder"
+msgid_plural "albumy"
+msgstr[0] "binder"
+msgstr[1] "binders"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:34
 #, elixir-autogen, elixir-format
@@ -628,7 +630,9 @@ msgstr[1] "oversize %{card} cards"
 #: lib/tcg_cheap_web/components/contents_components.ex:82
 #, elixir-autogen, elixir-format
 msgid "figurka"
-msgstr "figure"
+msgid_plural "figurki"
+msgstr[0] "figure"
+msgstr[1] "figures"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:49
 #, elixir-autogen, elixir-format
@@ -745,12 +749,16 @@ msgstr "checked %{date}"
 #: lib/tcg_cheap_web/components/contents_components.ex:57
 #, elixir-autogen, elixir-format
 msgid "talia gotowa do gry"
-msgstr "ready-to-play deck"
+msgid_plural "talie gotowe do gry"
+msgstr[0] "ready-to-play deck"
+msgstr[1] "ready-to-play decks"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:78
 #, elixir-autogen, elixir-format
 msgid "zasady gry"
-msgstr "rules sheet"
+msgid_plural "zasady gry"
+msgstr[0] "rules sheet"
+msgstr[1] "rules sheets"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:73
 #, elixir-autogen, elixir-format

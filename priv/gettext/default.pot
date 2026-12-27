@@ -601,7 +601,9 @@ msgstr ""
 #: lib/tcg_cheap_web/components/contents_components.ex:83
 #, elixir-autogen, elixir-format
 msgid "album"
-msgstr ""
+msgid_plural "albumy"
+msgstr[0] ""
+msgstr[1] ""
 
 #: lib/tcg_cheap_web/components/contents_components.ex:34
 #, elixir-autogen, elixir-format
@@ -635,7 +637,9 @@ msgstr[1] ""
 #: lib/tcg_cheap_web/components/contents_components.ex:82
 #, elixir-autogen, elixir-format
 msgid "figurka"
-msgstr ""
+msgid_plural "figurki"
+msgstr[0] ""
+msgstr[1] ""
 
 #: lib/tcg_cheap_web/components/contents_components.ex:49
 #, elixir-autogen, elixir-format
@@ -752,12 +756,16 @@ msgstr ""
 #: lib/tcg_cheap_web/components/contents_components.ex:57
 #, elixir-autogen, elixir-format
 msgid "talia gotowa do gry"
-msgstr ""
+msgid_plural "talie gotowe do gry"
+msgstr[0] ""
+msgstr[1] ""
 
 #: lib/tcg_cheap_web/components/contents_components.ex:78
 #, elixir-autogen, elixir-format
 msgid "zasady gry"
-msgstr ""
+msgid_plural "zasady gry"
+msgstr[0] ""
+msgstr[1] ""
 
 #: lib/tcg_cheap_web/components/contents_components.ex:73
 #, elixir-autogen, elixir-format
