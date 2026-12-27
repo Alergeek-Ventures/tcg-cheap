@@ -13,17 +13,16 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
   one it could quote, and no VAT rate, because no customs page it could open
   states one.
 
-  The bill in "Ile kosztuje ocena jednej karty" reads the graded offers and the
-  cheapest raw copy of the same print at render time and shows each term as the
-  read or the firm's own price list has it. With no slab in the shops it prices
-  one card at AOG, the only firm publishing both its fee and a return post to
-  Poland, and names the outbound leg without a number.
+  The bill in "Ile kosztuje ocena jednej karty" prices one card at AOG, the only
+  firm publishing both its fee and a return post to Poland, and names the
+  outbound leg without a number. It stops at the cost: the slabs in the guide's
+  shops carry other firms' grades, and what one of those sells for says nothing
+  about a card graded at AOG.
   """
 
   use TcgCheapWeb.Article
 
   alias TcgCheap.Cards.Graded
-  alias TcgCheap.Sealed.Market
   alias TcgCheapWeb.Article.Rows
   alias TcgCheapWeb.{ArticleText, Format, Paths}
 
@@ -33,9 +32,6 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
 
   # The slabs the gallery shows.
   @slabs 4
-
-  # The dearest card AOG's cheapest service takes, in euro.
-  @aog_card_limit Decimal.new(100)
 
   # The graded read's own cap (`Graded.graded/2`): the gallery keeps only the
   # slabs with a mirrored photo, so it filters the whole read before taking four.
@@ -66,15 +62,12 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
   def data(region, _now) do
     ranking = Rows.expensive_cards(region, limit: 1)
     graded = Graded.graded(region.market, limit: @read_slabs)
-    slab = example_slab(graded, region.market)
 
     %{
       today: ranking.today,
       graded: graded.graded,
       graded_shops: graded.graded_shops,
       slabs: slab_rows(graded, region.market),
-      slab: slab && slab_side(slab),
-      raw: raw_side(slab),
       paths: %{
         graded: graded.graded > 0 && Paths.page_path(region, :graded_cards),
         value: ranking.card_value_path,
@@ -85,20 +78,11 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
     }
   end
 
-  # The dearest slab whose raw copy AOG's fee in the bill covers: that service
-  # takes a card worth up to 100 EUR, so a dearer card's sum would be wrong.
-  defp example_slab(%{slabs: slabs, on: today}, market) do
-    limit =
-      Market.in_market(@aog_card_limit, Market.cardmarket_rate(market, today), market)
-
-    limit && Enum.find(slabs, &(&1.raw && Decimal.compare(&1.raw.price, limit) != :gt))
-  end
-
-  # The gallery shows the slabs the bill's first line can be about, with the
-  # shop's own photograph of the slab once the site has mirrored it, and the
-  # price the shop asks. With nothing in stock today it still shows the
-  # photographs it has, each without a price, and one line that says why; so
-  # does a day whose slabs in stock have no mirrored photograph.
+  # The gallery shows the dearest slabs in the shops, with the shop's own
+  # photograph of the slab once the site has mirrored it, and the price the shop
+  # asks. With nothing in stock today it still shows the photographs it has, each
+  # without a price, and one line that says why; so does a day whose slabs in
+  # stock have no mirrored photograph.
   defp slab_rows(%{slabs: slabs}, market) do
     case slabs |> Enum.filter(& &1.photo) |> Enum.take(@slabs) do
       [] ->
@@ -124,20 +108,6 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
       in_stock: slab.in_stock
     }
   end
-
-  defp slab_side(slab) do
-    %{
-      grading: slab.grading,
-      price: Format.price(slab.price),
-      shop: slab.shop_name
-    }
-  end
-
-  # The bill's second line: the cheapest raw copy of the slab's own print.
-  defp raw_side(nil), do: nil
-
-  defp raw_side(%{raw: raw}),
-    do: %{price: Format.price(raw.price), basis: "oferta sklepu " <> raw.shop_name}
 
   @impl true
   def blocks(data) do
@@ -401,16 +371,16 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
 
   defp graded_link(_data), do: ""
 
-  # One bill for the whole page: the fee and the two legs, the import charge as
-  # a condition, and the slab with the raw card it is compared with when the
-  # read has them. A term the page has no number for keeps its name, and the
-  # fee stays in euro, so a result across currencies is named, not summed.
+  # One bill for the whole page: the fee, the two legs and the import charge as a
+  # condition. A term the page has no number for keeps its name.
   defp billing_section(data) do
     [
       {:h2, "Ile kosztuje ocena jednej karty"},
       {:p, "Do opłaty firmy doliczasz dwie wysyłki: tam i z powrotem."},
-      {:basket, bill(data)},
-      {:p, bill_line(data)},
+      {:basket, bill()},
+      {:p,
+       "Zysk to cena slabu tej samej firmy minus cena surowej karty, opłata i obie " <>
+         "wysyłki, przeliczone na złote."},
       import_note(data),
       {:p, "Licz zysk dla oceny o oczko niższej, niż się spodziewasz."}
     ]
@@ -431,7 +401,7 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
        "od wartości celnej powiększonej o cło."}
   end
 
-  defp bill(%{slab: nil}) do
+  defp bill do
     %{
       rows: bill_rows(),
       total: %{label: "Razem w AOG", value: "36,89 €"},
@@ -440,38 +410,6 @@ defmodule TcgCheapWeb.Articles.Poland.Grading do
           "nie doliczamy."
     }
   end
-
-  defp bill(%{slab: slab, raw: raw}) do
-    %{
-      rows: [slab_row(slab), raw_row(raw) | bill_rows()],
-      total: %{label: "Twój zysk", value: "cena slabu minus reszta"},
-      caption:
-        "Ceny slabu i surowej karty to oferty sklepów, bez dostawy. Opłata jest " <>
-          "w euro, więc przelicz ją na złote, zanim odejmiesz."
-    }
-  end
-
-  # The comparison's own sentence, or why the sum has no slab.
-  defp bill_line(%{slab: nil, graded: 0}) do
-    "Dziś żaden sklep z naszej listy nie sprzedaje slabu, więc nie znamy jego ceny. " <>
-      "Gdy się pojawi, odejmij od niej cenę surowej karty, opłatę i obie wysyłki, " <>
-      "przeliczone na złote."
-  end
-
-  defp bill_line(%{slab: nil}) do
-    "Dziś żaden slab w sklepach nie ma surowej karty do 100 €, więc liczymy sam koszt oceny."
-  end
-
-  defp bill_line(_data) do
-    "Porównaj cenę slabu z najtańszą surową kartą tego samego druku, a potem odejmij " <>
-      "cały koszt."
-  end
-
-  defp slab_row(slab) do
-    %{label: "Cena slabu", value: slab.price, note: slab.shop <> ", ocena " <> slab.grading}
-  end
-
-  defp raw_row(raw), do: %{label: "Karta surowa", value: raw.price, note: raw.basis}
 
   defp bill_rows do
     [
