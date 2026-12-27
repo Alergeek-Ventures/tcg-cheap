@@ -25,8 +25,10 @@ defmodule TcgCheapWeb.ShopsText do
   """
   @spec answer(map()) :: String.t()
   def answer(%{shops: shops, abroad: abroad}) do
-    # The page lists a shop with no known delivery apart, not as delivering.
-    case Enum.count(abroad, & &1.delivery) do
+    # The page lists a shop with no known delivery apart, not as delivering, and
+    # a shop without a current offer delivers nothing today: the guides leave it
+    # out, so both give one number.
+    case Enum.count(abroad, &(&1.delivery && &1.sealed.offers + &1.singles.offers > 0)) do
       0 -> domestic_answer(shops)
       count -> domestic_answer(shops) <> " " <> abroad_answer(count)
     end
