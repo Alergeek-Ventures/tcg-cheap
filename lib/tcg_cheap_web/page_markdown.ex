@@ -145,7 +145,7 @@ defmodule TcgCheapWeb.PageMarkdown do
   # The list's own sentence names English editions; any other edition is named
   # by the page's label for it, and all editions by the page's word for all.
   defp products_intro(:en) do
-    sentences([
+    intro([
       gettext("Najpierw produkty na stanie w sklepach, potem najnowsze; angielskie wydania."),
       all_sets_line()
     ])
@@ -154,7 +154,7 @@ defmodule TcgCheapWeb.PageMarkdown do
   defp products_intro(edition) do
     editions = if edition, do: Editions.label(edition), else: gettext("Wszystkie")
 
-    sentences([gettext("Wersja językowa") <> ": " <> editions <> ".", all_sets_line()])
+    intro([gettext("Wersja językowa") <> ": " <> editions <> ".", all_sets_line()])
   end
 
   @doc """
@@ -290,7 +290,7 @@ defmodule TcgCheapWeb.PageMarkdown do
   # catalogue is. "Without delivery" stands exactly once: the set's banner
   # above when it renders, else this line itself.
   defp cards_intro(set_banner?) do
-    sentences([
+    intro([
       if(set_banner?,
         do: gettext("Cena to trend na Cardmarket w walucie tego kraju."),
         else: gettext("Cena to trend na Cardmarket, bez wysyłki, w walucie tego kraju.")
@@ -305,7 +305,7 @@ defmodule TcgCheapWeb.PageMarkdown do
       do: gettext("Pełna lista rozszerzeń: %{url}", url: url(~p"/llms.txt"))
   end
 
-  defp sentences(sentences), do: sentences |> Enum.reject(&is_nil/1) |> Enum.join(" ")
+  defp intro(sentences), do: sentences |> Enum.reject(&is_nil/1) |> Enum.join(" ")
 
   def booster_prices(seo, page) do
     page(seo, page.today, [
