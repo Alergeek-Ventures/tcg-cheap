@@ -4691,8 +4691,8 @@ msgstr "%{cards} i lager"
 
 #: lib/tcg_cheap_web/components/verdict_components.ex:130
 #, elixir-autogen, elixir-format
-msgid "Dostawa z zagranicy kosztuje więcej niż sam produkt, więc nie oceniamy tej ceny jako dobrej."
-msgstr "Frakten från utlandet kostar mer än själva produkten, så vi bedömer inte priset som bra."
+msgid "To nie „dobra cena”, bo dostawa z zagranicy kosztuje więcej niż sam produkt."
+msgstr "Inget ”bra pris”, eftersom frakten från utlandet kostar mer än själva produkten."
 
 #: lib/tcg_cheap_web/live/browse_live.ex:887
 #: lib/tcg_cheap_web/page_markdown.ex:784
@@ -5679,8 +5679,8 @@ msgstr "Vi bedömer mot Cardmarket med frakt (%{price}), eftersom den i dag bara
 
 #: lib/tcg_cheap_web/components/verdict_components.ex:147
 #, elixir-autogen, elixir-format
-msgid "Sama wysyłka z Cardmarket kosztuje więcej niż produkt bez niej, więc nie oceniamy tej ceny jako dobrej."
-msgstr "Själva Cardmarket-frakten kostar mer än produkten utan den, så vi bedömer inte det här priset som bra."
+msgid "To nie „dobra cena”, bo sama wysyłka z Cardmarket kosztuje więcej niż produkt."
+msgstr "Inget ”bra pris”, eftersom bara frakten från Cardmarket kostar mer än produkten."
 
 #: lib/tcg_cheap_web/social_image/product.ex:122
 #, elixir-autogen, elixir-format

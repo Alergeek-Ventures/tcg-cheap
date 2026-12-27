@@ -129,10 +129,7 @@ defmodule TcgCheapWeb.VerdictComponents do
   @doc "Why a product only shops abroad have is not rated good: its delivery costs more than it does."
   @spec delivery_over_item_note() :: String.t()
   def delivery_over_item_note,
-    do:
-      gettext(
-        "Dostawa z zagranicy kosztuje więcej niż sam produkt, więc nie oceniamy tej ceny jako dobrej."
-      )
+    do: gettext("To nie „dobra cena”, bo dostawa z zagranicy kosztuje więcej niż sam produkt.")
 
   @doc "Why a price is rated against Cardmarket with delivery: too few shops have the product for their median."
   @spec cardmarket_basis_note(map()) :: String.t()
@@ -146,10 +143,7 @@ defmodule TcgCheapWeb.VerdictComponents do
   @doc "Why a price rated against Cardmarket is not rated good: the parcel costs more than the bare product."
   @spec cardmarket_delivery_over_item_note() :: String.t()
   def cardmarket_delivery_over_item_note,
-    do:
-      gettext(
-        "Sama wysyłka z Cardmarket kosztuje więcej niż produkt bez niej, więc nie oceniamy tej ceny jako dobrej."
-      )
+    do: gettext("To nie „dobra cena”, bo sama wysyłka z Cardmarket kosztuje więcej niż produkt.")
 
   @doc """
   Why a verdict is held at normal, one reason of the two; nil when it is not:

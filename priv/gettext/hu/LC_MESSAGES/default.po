@@ -4683,8 +4683,8 @@ msgstr "%{cards} a boltokban"
 
 #: lib/tcg_cheap_web/components/verdict_components.ex:130
 #, elixir-autogen, elixir-format
-msgid "Dostawa z zagranicy kosztuje więcej niż sam produkt, więc nie oceniamy tej ceny jako dobrej."
-msgstr "A külföldről érkező szállítás többe kerül, mint maga a termék, ezért ezt az árat nem minősítjük jónak."
+msgid "To nie „dobra cena”, bo dostawa z zagranicy kosztuje więcej niż sam produkt."
+msgstr "Nem „jó ár”, mert a külföldről érkező szállítás többe kerül, mint maga a termék."
 
 #: lib/tcg_cheap_web/live/browse_live.ex:887
 #: lib/tcg_cheap_web/page_markdown.ex:784
@@ -5671,8 +5671,8 @@ msgstr "A Cardmarket szállításos árához mérjük (%{price}), mert ma csak %
 
 #: lib/tcg_cheap_web/components/verdict_components.ex:147
 #, elixir-autogen, elixir-format
-msgid "Sama wysyłka z Cardmarket kosztuje więcej niż produkt bez niej, więc nie oceniamy tej ceny jako dobrej."
-msgstr "Maga a Cardmarket-szállítás többe kerül, mint maga a termék, ezért ezt az árat nem értékeljük jónak."
+msgid "To nie „dobra cena”, bo sama wysyłka z Cardmarket kosztuje więcej niż produkt."
+msgstr "Nem „jó ár”, mert már a Cardmarket szállítási díja is több, mint a termék ára."
 
 #: lib/tcg_cheap_web/social_image/product.ex:122
 #, elixir-autogen, elixir-format
