@@ -29,7 +29,7 @@ defmodule TcgCheapWeb.HomeLive do
   import TcgCheapWeb.SiteComponents
 
   alias TcgCheap.Cards
-  alias TcgCheap.Sealed.{BoosterGuide, Deals, HomeBanner, ProductList, RetailDeal}
+  alias TcgCheap.Sealed.{BoosterGuide, Deals, Editions, HomeBanner, ProductList, RetailDeal}
 
   alias TcgCheapWeb.Article.Layouts, as: ArticleLayouts
   alias TcgCheapWeb.ArticleComponents
@@ -39,6 +39,7 @@ defmodule TcgCheapWeb.HomeLive do
     Article,
     CardRecords,
     Format,
+    Languages,
     OfferComponents,
     Paths,
     Region,
@@ -250,7 +251,7 @@ defmodule TcgCheapWeb.HomeLive do
   # today's card sources, the spread its max and HomeLive's own bars.
   defp valid_cover?(%{cheapest: cheapest} = cover) when map_size(cover) <= 2 do
     (is_nil(cheapest) or leaflet_price(cheapest) != nil) and
-      (map_size(cover) == 1 or is_binary(Map.get(cover, :edition)))
+      (map_size(cover) == 1 or Map.get(cover, :edition) != nil)
   end
 
   defp valid_cover?(%{record: record, record_image: image, today: today} = cover)
@@ -592,6 +593,14 @@ defmodule TcgCheapWeb.HomeLive do
   defp leaflet_price(%{price: %Decimal{} = price}), do: price
   defp leaflet_price(_offer), do: nil
 
+  # The leaflet's edition in the page's language, whatever the article's own.
+  defp edition_label(edition) when is_binary(edition), do: edition
+
+  defp edition_label(edition) do
+    language = Languages.get(Gettext.get_locale(TcgCheapWeb.Gettext))
+    gettext("wersja %{edition}", edition: language.mid_sentence(Editions.label(edition)))
+  end
+
   defp article_cover(%{article: %{cover: %{cheapest: _} = cover}} = assigns) do
     assigns = assign(assigns, cover: cover)
 
@@ -600,7 +609,7 @@ defmodule TcgCheapWeb.HomeLive do
       <p :if={@cover.cheapest} class="home-cover-price">
         <span>{gettext("od")}</span>
         <strong>{Format.price(leaflet_price(@cover.cheapest))}</strong>
-        <span :if={@cover[:edition]} class="home-cover-edition">{@cover.edition}</span>
+        <span :if={@cover[:edition]} class="home-cover-edition">{edition_label(@cover.edition)}</span>
       </p>
       <%!-- Drawn foil packs: shop photos of packs vary too much to stand side by side. --%>
       <div class="home-cover-packs">

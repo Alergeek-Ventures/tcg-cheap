@@ -553,6 +553,11 @@ msgstr "včera"
 msgid "· wersja %{edition}"
 msgstr "· %{edition} verze"
 
+#: lib/tcg_cheap_web/live/home_live.ex:598
+#, elixir-autogen, elixir-format
+msgid "wersja %{edition}"
+msgstr "%{edition} verze"
+
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:88
 #, elixir-autogen, elixir-format
 msgid "– najtaniej"

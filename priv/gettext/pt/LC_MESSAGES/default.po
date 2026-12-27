@@ -554,6 +554,11 @@ msgstr "ontem"
 msgid "· wersja %{edition}"
 msgstr "· versão %{edition}"
 
+#: lib/tcg_cheap_web/live/home_live.ex:598
+#, elixir-autogen, elixir-format
+msgid "wersja %{edition}"
+msgstr "versão %{edition}"
+
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:88
 #, elixir-autogen, elixir-format
 msgid "– najtaniej"
