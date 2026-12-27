@@ -223,8 +223,7 @@ defmodule TcgCheapWeb.Articles.Poland.BuyingSafely do
   end
 
   defp guide_text do
-    "Przewodnik porównuje cenę z dostawą, progi darmowej dostawy i datę sprawdzenia " <>
-      "oferty; nie ocenia stanu karty, sprzedawcy, autentyczności ani ofert z serwisów " <>
+    "Nie oceniamy stanu karty, sprzedawcy, autentyczności ani ofert z serwisów " <>
       "aukcyjnych."
   end
 
