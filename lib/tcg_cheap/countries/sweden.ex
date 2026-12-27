@@ -137,9 +137,6 @@ defmodule TcgCheap.Countries.Sweden do
   def card_unavailable, do: dgettext("sweden", "Brak w szwedzkich sklepach")
 
   @impl TcgCheapWeb.RegionText
-  def card_unavailable_note, do: dgettext("sweden", "Brak na stanie w szwedzkich sklepach")
-
-  @impl TcgCheapWeb.RegionText
   def card_method,
     do:
       dgettext(

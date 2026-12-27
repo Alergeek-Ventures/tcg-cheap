@@ -126,11 +126,6 @@ msgstr "Engleske Pokémon TCG karte u trgovinama koje dostavljaju u Hrvatsku."
 msgid "Angielskie karty Pokémon TCG w sklepach wysyłających do Chorwacji: %{cards} na stanie."
 msgstr "Engleske Pokémon TCG karte u trgovinama koje dostavljaju u Hrvatsku: %{cards} na stanju."
 
-#: lib/tcg_cheap/countries/croatia.ex:133
-#, elixir-autogen, elixir-format
-msgid "Brak na stanie w chorwackich sklepach"
-msgstr "Nema na stanju u hrvatskim trgovinama"
-
 #: lib/tcg_cheap/countries/croatia.ex:148
 #, elixir-autogen, elixir-format
 msgid "Ceny bez dostawy. Z zagranicy: z wysyłką do Chorwacji."

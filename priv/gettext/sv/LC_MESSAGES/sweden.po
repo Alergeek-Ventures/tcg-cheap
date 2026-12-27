@@ -126,11 +126,6 @@ msgstr "Engelska Pokémon TCG-kort i svenska butiker och i butiker som skickar t
 msgid "Angielskie karty Pokémon TCG w szwedzkich sklepach i w sklepach wysyłających do Szwecji: %{cards} na stanie."
 msgstr "Engelska Pokémon TCG-kort i svenska butiker och i butiker som skickar till Sverige: %{cards} i lager."
 
-#: lib/tcg_cheap/countries/sweden.ex:140
-#, elixir-autogen, elixir-format
-msgid "Brak na stanie w szwedzkich sklepach"
-msgstr "Inte i lager i svenska butiker"
-
 #: lib/tcg_cheap/countries/sweden.ex:137
 #, elixir-autogen, elixir-format
 msgid "Brak w szwedzkich sklepach"

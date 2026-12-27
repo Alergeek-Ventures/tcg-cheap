@@ -61,11 +61,6 @@ msgstr "Angol Pokémon TCG kártyák az Egyesült Királyságba szállító bolt
 msgid "Boostera %{expansion} żaden sklep wysyłający do Wielkiej Brytanii nie ma teraz na stanie."
 msgstr "%{expansion} boostert most az Egyesült Királyságba szállító boltok egyike sem tart raktáron."
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:146
-#, elixir-autogen, elixir-format
-msgid "Brak na stanie w brytyjskich sklepach"
-msgstr "Brit boltokban nincs raktáron"
-
 #: lib/tcg_cheap/countries/united_kingdom.ex:142
 #, elixir-autogen, elixir-format
 msgid "Brak w sklepach wysyłających do Wielkiej Brytanii"
