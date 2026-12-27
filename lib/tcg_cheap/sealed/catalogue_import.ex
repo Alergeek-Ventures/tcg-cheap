@@ -8,8 +8,9 @@ defmodule TcgCheap.Sealed.CatalogueImport do
   file are kept), today's Cardmarket trend is recorded per product, and
   offers are re-matched against the updated catalogue. The price guide's
   singles rows replace the card prices (`TcgCheap.Cards.Price`) shown
-  on single booster pages. Everything is written in one transaction; a
-  failed download writes nothing.
+  on single booster pages, without the trends that are only placeholders
+  (`TcgCheap.Cards.Reference.trend/2`). Everything is written in one
+  transaction; a failed download writes nothing.
 
   First `TcgCheap.Cards.SetSync` brings the TCGdex sets up to date
   for set names and language editions; when TCGdex fails, the sets already
@@ -111,6 +112,8 @@ defmodule TcgCheap.Sealed.CatalogueImport do
   defp record_card_prices([], _priced_on), do: :ok
 
   defp record_card_prices(singles, priced_on) do
+    singles = Enum.map(singles, &without_placeholders/1)
+
     singles
     |> Enum.map(
       &%{
@@ -131,6 +134,15 @@ defmodule TcgCheap.Sealed.CatalogueImport do
       |> Ash.bulk_destroy!(:prune, %{}, domain: Cards, return_errors?: true)
 
     record_card_history(singles, priced_on)
+  end
+
+  # Each print's trend against the cheapest copy of that print on sale.
+  defp without_placeholders(price) do
+    %{
+      price
+      | trend: Cards.Reference.trend(price.trend, price.low),
+        trend_holo: Cards.Reference.trend(price.trend_holo, price.low_holo)
+    }
   end
 
   # Only the cards of our catalogue: the guide prices every Pokémon single on

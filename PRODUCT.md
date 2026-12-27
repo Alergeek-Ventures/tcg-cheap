@@ -140,7 +140,9 @@ as missing.
   used everywhere (card lists and search, the scanner, set banners and set
   totals, the most valuable cards): the Cardmarket trend, without delivery,
   in the region's currency, beside Cardmarket's logo (owner decision,
-  2026-12-10). Shops price singles after Cardmarket, so it is the source of
+  2026-12-10). A trend at Cardmarket's lowest listing price (0.02 euro) while
+  every copy on sale costs more is a placeholder, not a price: that card has no
+  Cardmarket price. Shops price singles after Cardmarket, so it is the source of
   truth: the strongest signal, the main metric and the basis of the guide's
   card calculations. The card page keeps its answer, the cheapest shop offer
   and its verdict, but the verdict always compares that offer with

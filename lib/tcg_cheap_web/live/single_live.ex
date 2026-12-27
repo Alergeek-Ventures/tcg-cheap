@@ -82,7 +82,7 @@ defmodule TcgCheapWeb.SingleLive do
                do: [],
                else: Cards.Guide.in_stock_versions(card, market)
              ),
-           history: History.of(card.cardmarket_id, primary.variant, euro_rate, market),
+           history: History.of(card, primary.variant, euro_rate, market),
            seo: seo,
            page_title: seo.page_title,
            # An old card's trend mixes conditions and graded copies; the page

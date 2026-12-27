@@ -21,6 +21,8 @@ defmodule TcgCheap.Pricing.CardmarketBulk.Adapter do
   @max_source_rows 100_000
   # Cardmarket's category id of Pokémon single cards.
   @singles_category 51
+  # The lowest price a product can have in the price guide, in EUR.
+  @lowest_listing Decimal.new("0.02")
   @metrics ~w(avg low trend avg1 avg7 avg30 avg-holo low-holo trend-holo avg1-holo avg7-holo avg30-holo)
   @malformed_provider_response {:error, {:malformed, :invalid_content_type}}
   @json_content_type ~r/\Aapplication\/json(?:\s*;\s*[!#$%&'*+\-.^_`|~0-9A-Za-z]+\s*=\s*(?:"(?:[^"\\]|\\.)*"|[!#$%&'*+\-.^_`|~0-9A-Za-z]+))*\z/i
@@ -73,6 +75,13 @@ defmodule TcgCheap.Pricing.CardmarketBulk.Adapter do
 
   @doc "The category id of Pokémon single cards in Cardmarket's files."
   def singles_category, do: @singles_category
+
+  @doc """
+  Cardmarket's lowest listing price, in EUR. The price guide also gives it as
+  the trend of products no one sells that cheap, where it is no price.
+  """
+  @spec lowest_listing() :: Decimal.t()
+  def lowest_listing, do: @lowest_listing
 
   @doc "Fetch and parse the Cardmarket singles product file."
   def fetch_products(opts \\ []), do: fetch(@products_url, :products, opts)

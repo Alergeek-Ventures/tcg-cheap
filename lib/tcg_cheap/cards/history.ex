@@ -8,6 +8,7 @@ defmodule TcgCheap.Cards.History do
   """
 
   alias TcgCheap.Cards
+  alias TcgCheap.Cards.Reference
   alias TcgCheap.Sealed.Market
 
   @days 90
@@ -30,24 +31,31 @@ defmodule TcgCheap.Cards.History do
   The stored trend of one card over the last `days/0` days ending today,
   converted into the market's currency at `rate` (the page's euro rate).
 
-  `variant` picks the trend the page prices: reverse holos have their own.
+  `card` is a card with its `cardmarket_price` loaded. `variant` picks the
+  trend the page prices: reverse holos have their own. A stored day whose
+  trend is only Cardmarket's placeholder (`Reference.trend/2`) is a gap.
   """
-  @spec of(integer() | nil, atom(), map(), Market.t(), Date.t()) :: t()
-  def of(cardmarket_id, variant, rate, market, today \\ Date.utc_today())
+  @spec of(map(), atom(), map(), Market.t(), Date.t()) :: t()
+  def of(card, variant, rate, market, today \\ Date.utc_today())
 
-  def of(nil, _variant, _rate, %Market{}, today) do
+  def of(%{cardmarket_id: nil}, _variant, _rate, %Market{}, today) do
     since = Date.add(today, -(@days - 1))
     %{since: since, today: today, points: [], first: nil, last: nil, low: nil, high: nil}
   end
 
-  def of(cardmarket_id, variant, rate, %Market{} = market, today) do
+  def of(card, variant, rate, %Market{} = market, today) do
     since = Date.add(today, -(@days - 1))
 
+    # Days stored before the import left placeholders out still hold them. A
+    # day has no lowest price of its own, so today's judges it. It covers the
+    # reverse holo too: it is the lowest price of any print.
+    low = card.cardmarket_price && card.cardmarket_price.low
+
     points =
-      cardmarket_id
+      card.cardmarket_id
       |> Cards.card_history!(since, today)
       |> Enum.flat_map(fn day ->
-        case Market.in_market(trend(day, variant), rate, market) do
+        case day |> trend(variant) |> Reference.trend(low) |> Market.in_market(rate, market) do
           %Decimal{} = price -> [{day.priced_on, price}]
           nil -> []
         end

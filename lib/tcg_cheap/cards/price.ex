@@ -43,7 +43,7 @@ defmodule TcgCheap.Cards.Price do
     attribute :low, :decimal, public?: true
 
     attribute :trend, :decimal do
-      description "Cardmarket's trend price in EUR, nil when it gives none."
+      description "Cardmarket's trend price in EUR, nil when it gives none or only a placeholder (`TcgCheap.Cards.Reference.trend/2`)."
       public? true
     end
 

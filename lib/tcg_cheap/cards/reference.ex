@@ -4,8 +4,10 @@ defmodule TcgCheap.Cards.Reference do
   market's realistic delivery: the cheaper domestic/German method whose
   published maximum covers the trend. Special patterns are separate products
   without a reference here. Missing or zero prices, and trends above the
-  published shipping ladder, have no delivered reference.
+  published shipping ladder, have no delivered reference. A trend that is only
+  Cardmarket's placeholder is no price at all (`trend/2`).
   """
+  alias TcgCheap.Pricing.CardmarketBulk.Adapter
   alias TcgCheap.Sealed.Market
 
   @type method ::
@@ -27,6 +29,24 @@ defmodule TcgCheap.Cards.Reference do
           atom()
   def print(:reverse, %{variants: ["reverse"]}), do: :normal
   def print(variant, _card), do: variant
+
+  @doc """
+  A price guide trend as the card's price: nil when it is Cardmarket's lowest
+  listing price while the cheapest copy on sale (`low`) costs more. Cardmarket
+  gives that trend to cards that sell for far more; a common that really costs
+  two cents has a copy on sale at that price and keeps it, and so does a card
+  whose cheapest copy is unknown.
+
+  The catalogue import applies it to every trend it stores, so a stored nil
+  trend is a card without a Cardmarket price for every reader.
+  """
+  @spec trend(Decimal.t() | nil, Decimal.t() | nil) :: Decimal.t() | nil
+  def trend(%Decimal{} = trend, %Decimal{} = low) do
+    lowest = Adapter.lowest_listing()
+    if Decimal.gt?(trend, lowest) or Decimal.lte?(low, lowest), do: trend
+  end
+
+  def trend(trend, _low), do: trend
 
   @doc "The first published shipping tier whose maximum covers the trend."
   @spec shipping_tier(Decimal.t(), Market.t()) :: tier() | nil
