@@ -5204,8 +5204,8 @@ msgstr "Pořadí"
 
 #: lib/tcg_cheap_web/live/browse_live.ex:1009
 #, elixir-autogen, elixir-format
-msgid "Kolejność według ceny z ofert sklepów, które sprawdza ten poradnik."
-msgstr "Pořadí podle ceny z nabídek obchodů, které tento průvodce kontroluje."
+msgid "Kolejność według ceny z ofert sklepów, które sprawdzamy."
+msgstr "Pořadí podle ceny z nabídek obchodů, které kontrolujeme."
 
 #: lib/tcg_cheap_web/shops_text.ex:250
 #, elixir-autogen, elixir-format

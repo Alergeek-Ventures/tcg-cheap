@@ -5157,8 +5157,8 @@ msgstr "Sortering"
 
 #: lib/tcg_cheap_web/live/browse_live.ex:1009
 #, elixir-autogen, elixir-format
-msgid "Kolejność według ceny z ofert sklepów, które sprawdza ten poradnik."
-msgstr "Ordning efter priset i erbjudandena från butikerna som den här guiden kontrollerar."
+msgid "Kolejność według ceny z ofert sklepów, które sprawdzamy."
+msgstr "Ordning efter priset i erbjudandena från butikerna vi kontrollerar."
 
 #: lib/tcg_cheap_web/shops_text.ex:250
 #, elixir-autogen, elixir-format

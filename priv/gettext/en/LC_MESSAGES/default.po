@@ -5149,8 +5149,8 @@ msgstr "Order"
 
 #: lib/tcg_cheap_web/live/browse_live.ex:1009
 #, elixir-autogen, elixir-format
-msgid "Kolejność według ceny z ofert sklepów, które sprawdza ten poradnik."
-msgstr "Ordered by the price in the offers of the shops this guide checks."
+msgid "Kolejność według ceny z ofert sklepów, które sprawdzamy."
+msgstr "Ordered by the price in the offers of the shops we check."
 
 #: lib/tcg_cheap_web/shops_text.ex:250
 #, elixir-autogen, elixir-format
