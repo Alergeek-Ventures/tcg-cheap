@@ -1120,10 +1120,11 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
 .guide-world .price-alert-label { font: 700 1.15rem/1.15 "Barlow Condensed", sans-serif; margin: 0; text-wrap: balance; }
 .guide-world .price-alert-note { color: var(--muted); font-size: .8rem; line-height: 1.4; margin: .15rem 0 0; }
 .guide-world .price-alert-switch { background: none; block-size: 1.5rem; border: 2px solid var(--ink); cursor: pointer; flex: none; inline-size: 2.75rem; padding: 0; }
-.guide-world .price-alert-switch::before { background: var(--ink); block-size: 1rem; content: ""; display: block; inline-size: 1rem; margin-inline-start: 2px; }
+/* Drawn as a border, which forced colours keep. */
+.guide-world .price-alert-switch::before { block-size: 0; border: .5rem solid var(--ink); content: ""; display: block; inline-size: 0; margin-inline-start: 2px; }
 .guide-world .price-alert-switch::after { content: ""; inset: 0; position: absolute; }
 .guide-world .price-alert-switch[aria-checked="true"] { background: var(--rise); border-color: var(--rise); }
-.guide-world .price-alert-switch[aria-checked="true"]::before { background: var(--paper); translate: 1.25rem 0; }
+.guide-world .price-alert-switch[aria-checked="true"]::before { border-color: var(--paper); translate: 1.25rem 0; }
 .guide-world .price-alert-switch:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
 .guide-world .price-alert:has(.price-alert-switch:active) { background: var(--bench); }
 @media (hover: hover) and (pointer: fine) { .guide-world .price-alert:hover { background: color-mix(in oklch, var(--bench) 70%, var(--paper)); } }
