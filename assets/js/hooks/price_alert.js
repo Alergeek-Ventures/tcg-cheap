@@ -44,19 +44,23 @@ const PriceAlert = {
 
   async restore() {
     const subscription = await currentSubscription().catch(() => null)
-    this.pushEvent("alert-restore", {endpoint: subscription?.endpoint ?? null})
+    this.pushSubscription("alert-restore", subscription)
+  },
+
+  // Always under "subscription": the logs and error reports leave that key out.
+  pushSubscription(event, subscription) {
+    this.pushEvent(event, {subscription: subscription?.toJSON() ?? null})
   },
 
   async toggle(on) {
     this.busy = true
     try {
       if (on) {
-        const subscription = await currentSubscription()
-        this.pushEvent("alert-off", {endpoint: subscription?.endpoint ?? null})
+        this.pushSubscription("alert-off", await currentSubscription())
       } else if ((await Notification.requestPermission()) !== "granted") {
         this.pushEvent("alert-blocked", {})
       } else {
-        this.pushEvent("alert-on", (await subscribe(this.el.dataset.key)).toJSON())
+        this.pushSubscription("alert-on", await subscribe(this.el.dataset.key))
       }
     } catch {
       this.pushEvent("alert-failed", {})

@@ -28,11 +28,9 @@ defmodule TcgCheap.Alerts.WebPush do
   @doc "The public key a browser subscribes with, nil without a configured key."
   @spec public_key() :: String.t() | nil
   def public_key do
-    with %{key: <<_::binary-size(32)>> = key} <- config() do
+    if key = config()[:key] do
       {public, _private} = :crypto.generate_key(:ecdh, @curve, key)
       encode(public)
-    else
-      _no_key -> nil
     end
   end
 
