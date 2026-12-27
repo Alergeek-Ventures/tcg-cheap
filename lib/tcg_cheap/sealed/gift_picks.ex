@@ -101,6 +101,8 @@ defmodule TcgCheap.Sealed.GiftPicks do
 
     products =
       Sealed.list_products!(query: [filter: [id: [in: ids], edition: :en, kind: [in: @kinds]]])
+      # A fun or promo pack of a few cards is no "single booster".
+      |> Enum.reject(&(BoosterGuide.type(&1) == :booster and !BoosterGuide.regular_booster?(&1)))
       |> Map.new(&{&1.id, &1})
 
     deliveries = Delivered.deliveries(market)
