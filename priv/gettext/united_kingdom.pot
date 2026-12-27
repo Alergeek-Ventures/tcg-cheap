@@ -61,11 +61,6 @@ msgstr ""
 msgid "Boostera %{expansion} żaden sklep wysyłający do Wielkiej Brytanii nie ma teraz na stanie."
 msgstr ""
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:146
-#, elixir-autogen, elixir-format
-msgid "Brak na stanie w brytyjskich sklepach"
-msgstr ""
-
 #: lib/tcg_cheap/countries/united_kingdom.ex:142
 #, elixir-autogen, elixir-format
 msgid "Brak w sklepach wysyłających do Wielkiej Brytanii"

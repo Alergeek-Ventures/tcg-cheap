@@ -112,11 +112,6 @@ msgstr "%{name} %{number}: från %{price} i butiker som skickar till Polen."
 msgid "Angielskie karty Pokémon TCG w sklepach wysyłających do Polski: %{cards} na stanie."
 msgstr "Engelska Pokémon TCG-kort i butiker som skickar till Polen: %{cards} i lager."
 
-#: lib/tcg_cheap/countries/poland.ex:150
-#, elixir-autogen
-msgid "Brak na stanie w polskich sklepach"
-msgstr "Inte i lager i polska butiker"
-
 #: lib/tcg_cheap/countries/poland.ex:147
 #, elixir-autogen
 msgid "Brak w polskich sklepach"

@@ -126,11 +126,6 @@ msgstr "Engelska Pokémon TCG-kort i nederländska butiker och i butiker som ski
 msgid "Angielskie karty Pokémon TCG w holenderskich sklepach i w sklepach wysyłających do Holandii: %{cards} na stanie."
 msgstr "Engelska Pokémon TCG-kort i nederländska butiker och i butiker som skickar till Nederländerna: %{cards} i lager."
 
-#: lib/tcg_cheap/countries/netherlands.ex:136
-#, elixir-autogen, elixir-format
-msgid "Brak na stanie w holenderskich sklepach"
-msgstr "Inte i lager i nederländska butiker"
-
 #: lib/tcg_cheap/countries/netherlands.ex:101
 #, elixir-autogen, elixir-format
 msgid "Ceny kart Pokémon TCG w Holandii"

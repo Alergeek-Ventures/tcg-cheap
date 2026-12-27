@@ -62,9 +62,6 @@ defmodule TcgCheapWeb.RegionText do
   @doc "A card page's verdict when no shop, at home or delivering from abroad, has the card in stock."
   @callback card_unavailable() :: String.t()
 
-  @doc "The same for screen readers, under the verdict."
-  @callback card_unavailable_note() :: String.t()
-
   @doc "How a card's verdict is reached: its cheapest offer against Cardmarket with delivery."
   @callback card_method() :: String.t()
 
@@ -197,7 +194,6 @@ defmodule TcgCheapWeb.RegionText do
   def cards_in_stock(cards), do: country().cards_in_stock(cards)
 
   def card_unavailable, do: country().card_unavailable()
-  def card_unavailable_note, do: country().card_unavailable_note()
   def card_method, do: country().card_method()
 
   def cardmarket_card_delivery(abroad_only? \\ !own_singles?()),

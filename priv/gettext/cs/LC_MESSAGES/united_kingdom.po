@@ -54,11 +54,6 @@ msgstr "Anglické karty Pokémon TCG v obchodech s dopravou do Spojeného králo
 msgid "Boostera %{expansion} żaden sklep wysyłający do Wielkiej Brytanii nie ma teraz na stanie."
 msgstr "Booster %{expansion} teď nemá skladem žádný obchod s dopravou do Spojeného království."
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:146
-#, elixir-autogen, elixir-format
-msgid "Brak na stanie w brytyjskich sklepach"
-msgstr "Skladem v britských obchodech není"
-
 #: lib/tcg_cheap/countries/united_kingdom.ex:142
 #, elixir-autogen, elixir-format
 msgid "Brak w sklepach wysyłających do Wielkiej Brytanii"

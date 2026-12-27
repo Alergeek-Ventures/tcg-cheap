@@ -401,9 +401,6 @@ defmodule TcgCheapWeb.SingleLive do
               >
                 {gettext("Brak ceny Cardmarket")}
               </p>
-              <p :if={!@primary.cheapest && @with_delivery?} id="single-empty" class="sr-only">
-                {RegionText.card_unavailable_note()}
-              </p>
               <p
                 :if={@primary.reference && (@primary.cheapest || @with_delivery?)}
                 class="verdict-cardmarket"
@@ -462,7 +459,7 @@ defmodule TcgCheapWeb.SingleLive do
             </.verdict_panel>
           </div>
           <section
-            :if={@shops? && (@with_delivery? || @page.offers != [])}
+            :if={@shops? && @page.offers != []}
             id="single-offers"
             class="product-section"
             aria-labelledby="single-offers-title"
@@ -474,9 +471,6 @@ defmodule TcgCheapWeb.SingleLive do
               phx-update="stream"
               data-track-positions
             >
-              <li :if={!@counts[:raw] && @with_delivery?} id="single-offers-empty" class="guide-empty">
-                {gettext("Teraz żaden sklep nie ma tej karty na stanie.")}
-              </li>
               <.offer
                 :for={{id, offer} <- @streams.raw}
                 id={id}

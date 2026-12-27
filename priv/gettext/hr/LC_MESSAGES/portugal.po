@@ -126,11 +126,6 @@ msgstr "Engleske Pokémon TCG karte u trgovinama koje dostavljaju u Portugal."
 msgid "Angielskie karty Pokémon TCG w sklepach wysyłających do Portugalii: %{cards} na stanie."
 msgstr "Engleske Pokémon TCG karte u trgovinama koje dostavljaju u Portugal: %{cards} na stanju."
 
-#: lib/tcg_cheap/countries/portugal.ex:134
-#, elixir-autogen, elixir-format
-msgid "Brak na stanie w portugalskich sklepach"
-msgstr "Nema na stanju u portugalskim trgovinama"
-
 #: lib/tcg_cheap/countries/portugal.ex:149
 #, elixir-autogen, elixir-format
 msgid "Ceny bez dostawy. Z zagranicy: z wysyłką do Portugalii."
