@@ -1,8 +1,9 @@
 defmodule TcgCheapWeb.LocationLogFilter do
   @moduledoc """
   A primary `:logger` filter that keeps the visitor's location, a price
-  alert's push subscription (the `"subscription"` event parameter) and the
-  session's CSRF token out of crash reports. A crashing LiveView logs its last
+  alert's push subscription (the `"subscription"` event parameter), what is
+  typed into a form (a pasted decklist is `"list"`, and `:deck` once priced) and the session's CSRF
+  token out of crash reports. A crashing LiveView logs its last
   message and state (Elixir's translator prints them at :error), and those
   hold the location under a `"location"` event parameter or the `:location`
   assign, and the token in the connect params and the session, both under
@@ -50,11 +51,17 @@ defmodule TcgCheapWeb.LocationLogFilter do
 
   defp redact(term, 0), do: term
 
+  # A form's event, not decoded yet: its fields are one string.
+  defp redact(%{"type" => "form", "value" => value} = map, depth)
+       when is_binary(value) and value != @filtered,
+       do: redact(%{map | "value" => @filtered}, depth)
+
   # :maps.map/2 also walks structs, keeping them structs.
   defp redact(%{} = map, depth) do
     :maps.map(
       fn
-        key, _value when key in ["location", :location, "subscription", "_csrf_token"] ->
+        key, _value
+        when key in ["location", :location, "subscription", "_csrf_token", "list", :deck] ->
           @filtered
 
         _key, value ->

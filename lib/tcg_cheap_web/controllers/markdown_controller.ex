@@ -271,6 +271,13 @@ defmodule TcgCheapWeb.MarkdownController do
     send_markdown(conn, seo, PageMarkdown.card_value(seo, guide))
   end
 
+  def deck_price(conn, _params) do
+    seo = SEO.DeckPrice.metadata()
+    examples = Cards.DeckExamples.priced(conn.assigns.region.market)
+
+    send_markdown(conn, seo, PageMarkdown.deck_price(seo, examples))
+  end
+
   def graded_cards(conn, _params) do
     result = Cards.Graded.graded(conn.assigns.region.market)
 

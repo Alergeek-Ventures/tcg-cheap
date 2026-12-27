@@ -16,6 +16,7 @@ defmodule TcgCheapWeb.PageMarkdown do
   alias TcgCheapWeb.{
     CardRecords,
     CardText,
+    DeckText,
     Format,
     ListingComponents,
     OfferComponents,
@@ -616,6 +617,35 @@ defmodule TcgCheapWeb.PageMarkdown do
         ]
       end)
     )
+  end
+
+  @doc "The deck page: what it counts, then the decks of a tournament with what each costs today."
+  @spec deck_price(SEO.t(), map()) :: String.t()
+  def deck_price(seo, examples) do
+    page(seo, Date.utc_today(), [
+      section(DeckText.examples_title(), [
+        "#{DeckText.tournament(examples)} #{link("Limitless", examples.url)}",
+        table(
+          [
+            gettext("Talia"),
+            gettext("Miejsce"),
+            gettext("Trudność"),
+            gettext("Cena z dostawą"),
+            gettext("Karty")
+          ],
+          for deck <- examples.decks do
+            [
+              deck.name,
+              Integer.to_string(deck.place),
+              DeckText.difficulty(deck.difficulty),
+              Format.shop_price(deck.price),
+              DeckText.priced_cards(deck)
+            ]
+          end
+        ),
+        DeckText.difficulty_note()
+      ])
+    ])
   end
 
   @doc """

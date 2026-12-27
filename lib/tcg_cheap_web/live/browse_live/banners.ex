@@ -133,6 +133,11 @@ defmodule TcgCheapWeb.BrowseLive.Banners do
               true ->
                 gettext("Angielskie karty Pokémon TCG z ceną z Cardmarket.")
             end}
+            <.link
+              :if={@filters.mode == :cards}
+              id="guide-deck"
+              navigate={Paths.page(:deck_price)}
+            >{gettext("Policz całą talię")}</.link>
           </p>
         </div>
       </div>

@@ -5892,3 +5892,253 @@ msgstr "Zapnuto v tomto prohlížeči"
 #, elixir-autogen, elixir-format
 msgid "Znów na stanie: %{price} (%{shop})"
 msgstr "Zase skladem: %{price} (%{shop})"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:190
+#, elixir-autogen, elixir-format
+msgid "Lista kart talii"
+msgstr "Seznam karet balíčku"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:203
+#, elixir-autogen, elixir-format
+msgid "Wyczyść"
+msgstr "Vymazat"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:213
+#, elixir-autogen, elixir-format
+msgid "Przeglądarka nie dała dostępu do schowka. Wklej listę w pole powyżej."
+msgstr "Prohlížeč nepovolil přístup ke schránce. Vlož seznam do pole výše."
+
+#: lib/tcg_cheap_web/live/deck_live.ex:225
+#, elixir-autogen, elixir-format
+msgid "Wklej listę"
+msgstr "Vložit seznam"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:226
+#, elixir-autogen, elixir-format
+msgid "Policz talię"
+msgstr "Spočítat balíček"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:227
+#, elixir-autogen, elixir-format
+msgid "Liczymy…"
+msgstr "Počítáme…"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:266
+#, elixir-autogen, elixir-format
+msgid "Nie widzimy tu listy kart. Każda karta w osobnym wierszu, na przykład: %{example}"
+msgstr "Nevidíme tu seznam karet. Každá karta na vlastním řádku, například: %{example}"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:271
+#, elixir-autogen, elixir-format
+msgid "To za długa lista. Wklej jedną talię, najwyżej 60 kart."
+msgstr "Seznam je moc dlouhý. Vlož jeden balíček, nejvýš 60 karet."
+
+#: lib/tcg_cheap_web/live/deck_live.ex:294
+#, elixir-autogen, elixir-format
+msgid "Trudność:"
+msgstr "Obtížnost:"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:316
+#, elixir-autogen, elixir-format
+msgid "Twoja talia"
+msgstr "Tvůj balíček"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:318
+#, elixir-autogen, elixir-format
+msgid "Policz swoją talię"
+msgstr "Spočítat vlastní balíček"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:318
+#, elixir-autogen, elixir-format
+msgid "Zmień listę"
+msgstr "Změnit seznam"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:325
+#, elixir-autogen, elixir-format
+msgid "Żaden sklep, który sprawdzamy, nie ma dziś kart z tej listy."
+msgstr "Žádný obchod, který kontrolujeme, dnes nemá karty z tohoto seznamu."
+
+#: lib/tcg_cheap_web/live/deck_live.ex:329
+#, elixir-autogen, elixir-format
+msgid "zakupy %{items}, dostawa %{delivery}"
+msgstr "nákup %{items}, doprava %{delivery}"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:339
+#, elixir-autogen, elixir-format
+msgid "Z ilu sklepów kupić"
+msgstr "Z kolika obchodů nakoupit"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:387
+#: lib/tcg_cheap_web/live/deck_live.ex:425
+#, elixir-autogen, elixir-format
+msgid "po %{price}"
+msgstr "po %{price}"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:439
+#, elixir-autogen, elixir-format
+msgid "Nie wliczone w cenę"
+msgstr "Není v ceně"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:455
+#, elixir-autogen, elixir-format
+msgid "Sklepy nie podają liczby sztuk, więc sprawdź ją w koszyku."
+msgstr "Obchody neuvádějí počet kusů, ověř ho proto v košíku."
+
+#: lib/tcg_cheap_web/live/deck_live.ex:456
+#, elixir-autogen, elixir-format
+msgid "Ceny na Cardmarket to trend, a przesyłkę liczymy jak od jednego sprzedawcy."
+msgstr "Ceny na Cardmarketu jsou trend a dopravu počítáme jako od jednoho prodejce."
+
+#: lib/tcg_cheap_web/live/deck_live.ex:496
+#, elixir-autogen, elixir-format
+msgid "razem z dostawą za całą talię"
+msgstr "s dopravou za celý balíček"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:499
+#, elixir-autogen, elixir-format
+msgid "razem z dostawą za %{found}"
+msgstr "s dopravou za %{found}"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:502
+#, elixir-autogen, elixir-format
+msgid "%{number} sklep"
+msgid_plural "%{number} sklepy"
+msgstr[0] "%{number} obchod"
+msgstr[1] "%{number} obchody"
+msgstr[2] "%{number} obchodů"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:520
+#, elixir-autogen, elixir-format
+msgid "%{price}, darmowa dostawa"
+msgstr "%{price}, doprava zdarma"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:522
+#, elixir-autogen, elixir-format
+msgid "%{price} + %{delivery} dostawa"
+msgstr "%{price} + %{delivery} doprava"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:530
+#, elixir-autogen, elixir-format
+msgid "ma karty z talii: %{cards}"
+msgstr "obsahuje karty z balíčku: %{cards}"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:535
+#, elixir-autogen, elixir-format
+msgid "Nie liczymy %{number} podstawowej energii."
+msgid_plural "Nie liczymy %{number} podstawowych energii."
+msgstr[0] "Nepočítáme %{number} základní energii."
+msgstr[1] "Nepočítáme %{number} základní energie."
+msgstr[2] "Nepočítáme %{number} základních energií."
+
+#: lib/tcg_cheap_web/live/deck_live.ex:544
+#, elixir-autogen, elixir-format
+msgid "nie znamy tej karty"
+msgstr "tuto kartu neznáme"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:548
+#, elixir-autogen, elixir-format
+msgid "w sklepach tylko wersja kolekcjonerska za %{price}"
+msgstr "obchody mají jen sběratelskou verzi za %{price}"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:553
+#, elixir-autogen, elixir-format
+msgid "nie ma jej dziś żaden sklep, który sprawdzamy"
+msgstr "dnes ji nemá žádný obchod, který kontrolujeme"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:558
+#, elixir-autogen, elixir-format
+msgid "%{shop} ma ją za %{price} bez dostawy"
+msgstr "%{shop} ji má za %{price} bez dopravy"
+
+#: lib/tcg_cheap_web/deck_text.ex:9
+#, elixir-autogen, elixir-format
+msgid "Ile kosztuje twoja talia"
+msgstr "Kolik stojí tvůj balíček"
+
+#: lib/tcg_cheap_web/deck_text.ex:14
+#, elixir-autogen, elixir-format
+msgid "Wklej listę z Pokémon TCG Live lub Limitless. Policzymy, w których sklepach kupisz ją najtaniej razem z dostawą."
+msgstr "Vlož seznam z Pokémon TCG Live nebo Limitless. Spočítáme, ve kterých obchodech ho koupíš nejlevněji i s dopravou."
+
+#: lib/tcg_cheap_web/deck_text.ex:19
+#, elixir-autogen, elixir-format
+msgid "Najtańsze talie turniejowe"
+msgstr "Nejlevnější turnajové balíčky"
+
+#: lib/tcg_cheap_web/deck_text.ex:25
+#, elixir-autogen, elixir-format
+msgid "%{tournament}, %{date}, top 64. Ceny z dostawą, listy:"
+msgstr "%{tournament}, %{date}, top 64. Ceny s dopravou, seznamy:"
+
+#: lib/tcg_cheap_web/deck_text.ex:32
+#, elixir-autogen, elixir-format
+msgid "na początek"
+msgstr "pro začátek"
+
+#: lib/tcg_cheap_web/deck_text.ex:33
+#, elixir-autogen, elixir-format
+msgid "łatwa"
+msgstr "lehký"
+
+#: lib/tcg_cheap_web/deck_text.ex:34
+#, elixir-autogen, elixir-format
+msgid "średnia"
+msgstr "střední"
+
+#: lib/tcg_cheap_web/deck_text.ex:35
+#, elixir-autogen, elixir-format
+msgid "trudna"
+msgstr "těžký"
+
+#: lib/tcg_cheap_web/deck_text.ex:40
+#, elixir-autogen, elixir-format
+msgid "Trudność to nasza ocena w skali od 0 do 3: im więcej kropek, tym więcej decyzji w każdej turze."
+msgstr "Obtížnost je náš odhad od 0 do 3: čím víc teček, tím víc rozhodnutí v každém tahu."
+
+#: lib/tcg_cheap_web/deck_text.ex:50
+#, elixir-autogen, elixir-format
+msgid "w tym %{number} karta z Cardmarket"
+msgid_plural "w tym %{number} karty z Cardmarket"
+msgstr[0] "z toho %{number} karta z Cardmarketu"
+msgstr[1] "z toho %{number} karty z Cardmarketu"
+msgstr[2] "z toho %{number} karet z Cardmarketu"
+
+#: lib/tcg_cheap_web/deck_text.ex:58
+#, elixir-autogen, elixir-format
+msgid "%{place}. miejsce"
+msgstr "%{place}. místo"
+
+#: lib/tcg_cheap_web/deck_text.ex:62
+#, elixir-autogen, elixir-format
+msgid "cała talia"
+msgstr "celý balíček"
+
+#: lib/tcg_cheap_web/deck_text.ex:65
+#, elixir-autogen, elixir-format
+msgid "%{found} z %{cards}"
+msgstr "%{found} z %{cards}"
+
+#: lib/tcg_cheap_web/seo/deck_price.ex:11
+#, elixir-autogen, elixir-format
+msgid "Ile kosztuje talia Pokémon TCG"
+msgstr "Kolik stojí balíček Pokémon TCG"
+
+#: lib/tcg_cheap_web/live/browse_live/banners.ex:140
+#, elixir-autogen, elixir-format
+msgid "Policz całą talię"
+msgstr "Spočítat celý balíček"
+
+#: lib/tcg_cheap_web/components/site_components.ex:304
+#, elixir-autogen, elixir-format
+msgid "Cena talii"
+msgstr "Cena balíčku"
+
+#: lib/tcg_cheap_web/page_markdown.ex:632
+#, elixir-autogen, elixir-format
+msgid "Trudność"
+msgstr "Obtížnost"
+
+#: lib/tcg_cheap_web/page_markdown.ex:633
+#, elixir-autogen, elixir-format
+msgid "Cena z dostawą"
+msgstr "Cena s dopravou"

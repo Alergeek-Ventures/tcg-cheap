@@ -5831,3 +5831,250 @@ msgstr "Bekapcsolva ebben a böngészőben"
 #, elixir-autogen, elixir-format
 msgid "Znów na stanie: %{price} (%{shop})"
 msgstr "Újra raktáron: %{price} (%{shop})"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:190
+#, elixir-autogen, elixir-format
+msgid "Lista kart talii"
+msgstr "A deck kártyalistája"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:203
+#, elixir-autogen, elixir-format
+msgid "Wyczyść"
+msgstr "Törlés"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:213
+#, elixir-autogen, elixir-format
+msgid "Przeglądarka nie dała dostępu do schowka. Wklej listę w pole powyżej."
+msgstr "A böngésző nem engedte elérni a vágólapot. Illeszd be a listát a fenti mezőbe."
+
+#: lib/tcg_cheap_web/live/deck_live.ex:225
+#, elixir-autogen, elixir-format
+msgid "Wklej listę"
+msgstr "Lista beillesztése"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:226
+#, elixir-autogen, elixir-format
+msgid "Policz talię"
+msgstr "Deck kiszámolása"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:227
+#, elixir-autogen, elixir-format
+msgid "Liczymy…"
+msgstr "Számolunk…"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:266
+#, elixir-autogen, elixir-format
+msgid "Nie widzimy tu listy kart. Każda karta w osobnym wierszu, na przykład: %{example}"
+msgstr "Nem látunk itt kártyalistát. Minden kártya külön sorba kerüljön, például: %{example}"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:271
+#, elixir-autogen, elixir-format
+msgid "To za długa lista. Wklej jedną talię, najwyżej 60 kart."
+msgstr "Túl hosszú a lista. Egy decket illessz be, legfeljebb 60 kártyával."
+
+#: lib/tcg_cheap_web/live/deck_live.ex:294
+#, elixir-autogen, elixir-format
+msgid "Trudność:"
+msgstr "Nehézség:"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:316
+#, elixir-autogen, elixir-format
+msgid "Twoja talia"
+msgstr "A te decked"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:318
+#, elixir-autogen, elixir-format
+msgid "Policz swoją talię"
+msgstr "Számold ki a saját decked"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:318
+#, elixir-autogen, elixir-format
+msgid "Zmień listę"
+msgstr "Lista módosítása"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:325
+#, elixir-autogen, elixir-format
+msgid "Żaden sklep, który sprawdzamy, nie ma dziś kart z tej listy."
+msgstr "Ma egyik általunk ellenőrzött boltban sincsenek meg a lista kártyái."
+
+#: lib/tcg_cheap_web/live/deck_live.ex:329
+#, elixir-autogen, elixir-format
+msgid "zakupy %{items}, dostawa %{delivery}"
+msgstr "vásárlás %{items}, szállítás %{delivery}"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:339
+#, elixir-autogen, elixir-format
+msgid "Z ilu sklepów kupić"
+msgstr "Hány boltból vásárolj"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:387
+#: lib/tcg_cheap_web/live/deck_live.ex:425
+#, elixir-autogen, elixir-format
+msgid "po %{price}"
+msgstr "%{price}/db"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:439
+#, elixir-autogen, elixir-format
+msgid "Nie wliczone w cenę"
+msgstr "Nincs benne az árban"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:455
+#, elixir-autogen, elixir-format
+msgid "Sklepy nie podają liczby sztuk, więc sprawdź ją w koszyku."
+msgstr "A boltok nem írják ki a darabszámot, ezért nézd meg a kosárban."
+
+#: lib/tcg_cheap_web/live/deck_live.ex:456
+#, elixir-autogen, elixir-format
+msgid "Ceny na Cardmarket to trend, a przesyłkę liczymy jak od jednego sprzedawcy."
+msgstr "A Cardmarket árai a trendet mutatják, a szállítást egy eladóval számoljuk."
+
+#: lib/tcg_cheap_web/live/deck_live.ex:496
+#, elixir-autogen, elixir-format
+msgid "razem z dostawą za całą talię"
+msgstr "az egész deck szállítással együtt"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:499
+#, elixir-autogen, elixir-format
+msgid "razem z dostawą za %{found}"
+msgstr "szállítással együtt, %{found}"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:502
+#, elixir-autogen, elixir-format
+msgid "%{number} sklep"
+msgid_plural "%{number} sklepy"
+msgstr[0] "%{number} bolt"
+msgstr[1] "%{number} bolt"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:520
+#, elixir-autogen, elixir-format
+msgid "%{price}, darmowa dostawa"
+msgstr "%{price}, ingyenes szállítás"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:522
+#, elixir-autogen, elixir-format
+msgid "%{price} + %{delivery} dostawa"
+msgstr "%{price} + %{delivery} szállítás"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:530
+#, elixir-autogen, elixir-format
+msgid "ma karty z talii: %{cards}"
+msgstr "a deck kártyái benne: %{cards}"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:535
+#, elixir-autogen, elixir-format
+msgid "Nie liczymy %{number} podstawowej energii."
+msgid_plural "Nie liczymy %{number} podstawowych energii."
+msgstr[0] "%{number} alapenergiát nem számolunk bele."
+msgstr[1] "%{number} alapenergiát nem számolunk bele."
+
+#: lib/tcg_cheap_web/live/deck_live.ex:544
+#, elixir-autogen, elixir-format
+msgid "nie znamy tej karty"
+msgstr "ezt a kártyát nem ismerjük"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:548
+#, elixir-autogen, elixir-format
+msgid "w sklepach tylko wersja kolekcjonerska za %{price}"
+msgstr "a boltokban csak gyűjtői változat van, %{price}"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:553
+#, elixir-autogen, elixir-format
+msgid "nie ma jej dziś żaden sklep, który sprawdzamy"
+msgstr "ma egyik általunk ellenőrzött boltban sincs"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:558
+#, elixir-autogen, elixir-format
+msgid "%{shop} ma ją za %{price} bez dostawy"
+msgstr "%{shop}: %{price} szállítási díj nélkül"
+
+#: lib/tcg_cheap_web/deck_text.ex:9
+#, elixir-autogen, elixir-format
+msgid "Ile kosztuje twoja talia"
+msgstr "Mennyibe kerül a decked"
+
+#: lib/tcg_cheap_web/deck_text.ex:14
+#, elixir-autogen, elixir-format
+msgid "Wklej listę z Pokémon TCG Live lub Limitless. Policzymy, w których sklepach kupisz ją najtaniej razem z dostawą."
+msgstr "Illeszd be a listát a Pokémon TCG Live-ból vagy a Limitlessről. Kiszámoljuk, mely boltokban veszed meg a legolcsóbban, szállítással együtt."
+
+#: lib/tcg_cheap_web/deck_text.ex:19
+#, elixir-autogen, elixir-format
+msgid "Najtańsze talie turniejowe"
+msgstr "A legolcsóbb versenydeckek"
+
+#: lib/tcg_cheap_web/deck_text.ex:25
+#, elixir-autogen, elixir-format
+msgid "%{tournament}, %{date}, top 64. Ceny z dostawą, listy:"
+msgstr "%{tournament}, %{date}, top 64. Árak szállítással, listák:"
+
+#: lib/tcg_cheap_web/deck_text.ex:32
+#, elixir-autogen, elixir-format
+msgid "na początek"
+msgstr "kezdőknek"
+
+#: lib/tcg_cheap_web/deck_text.ex:33
+#, elixir-autogen, elixir-format
+msgid "łatwa"
+msgstr "könnyű"
+
+#: lib/tcg_cheap_web/deck_text.ex:34
+#, elixir-autogen, elixir-format
+msgid "średnia"
+msgstr "közepes"
+
+#: lib/tcg_cheap_web/deck_text.ex:35
+#, elixir-autogen, elixir-format
+msgid "trudna"
+msgstr "nehéz"
+
+#: lib/tcg_cheap_web/deck_text.ex:40
+#, elixir-autogen, elixir-format
+msgid "Trudność to nasza ocena w skali od 0 do 3: im więcej kropek, tym więcej decyzji w każdej turze."
+msgstr "A nehézség a saját értékelésünk 0-tól 3-ig: minél több a pont, annál több a döntés körönként."
+
+#: lib/tcg_cheap_web/deck_text.ex:50
+#, elixir-autogen, elixir-format
+msgid "w tym %{number} karta z Cardmarket"
+msgid_plural "w tym %{number} karty z Cardmarket"
+msgstr[0] "ebből %{number} kártya a Cardmarketről"
+msgstr[1] "ebből %{number} kártya a Cardmarketről"
+
+#: lib/tcg_cheap_web/deck_text.ex:58
+#, elixir-autogen, elixir-format
+msgid "%{place}. miejsce"
+msgstr "%{place}. hely"
+
+#: lib/tcg_cheap_web/deck_text.ex:62
+#, elixir-autogen, elixir-format
+msgid "cała talia"
+msgstr "az egész deck"
+
+#: lib/tcg_cheap_web/deck_text.ex:65
+#, elixir-autogen, elixir-format
+msgid "%{found} z %{cards}"
+msgstr "%{found}/%{cards}"
+
+#: lib/tcg_cheap_web/seo/deck_price.ex:11
+#, elixir-autogen, elixir-format
+msgid "Ile kosztuje talia Pokémon TCG"
+msgstr "Mennyibe kerül egy Pokémon TCG deck"
+
+#: lib/tcg_cheap_web/live/browse_live/banners.ex:140
+#, elixir-autogen, elixir-format
+msgid "Policz całą talię"
+msgstr "Egész deck kiszámolása"
+
+#: lib/tcg_cheap_web/components/site_components.ex:304
+#, elixir-autogen, elixir-format
+msgid "Cena talii"
+msgstr "Deck ára"
+
+#: lib/tcg_cheap_web/page_markdown.ex:632
+#, elixir-autogen, elixir-format
+msgid "Trudność"
+msgstr "Nehézség"
+
+#: lib/tcg_cheap_web/page_markdown.ex:633
+#, elixir-autogen, elixir-format
+msgid "Cena z dostawą"
+msgstr "Ár szállítással"

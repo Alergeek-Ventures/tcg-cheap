@@ -79,6 +79,7 @@ defmodule TcgCheap.Countries.Poland do
         bot: "bot",
         scanner: "skaner",
         graded_cards: "karty-gradowane",
+        deck_price: "cena-talii",
         shops: "sklepy"
       }
     }

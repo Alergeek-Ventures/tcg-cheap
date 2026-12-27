@@ -301,6 +301,7 @@ defmodule TcgCheapWeb.SiteComponents do
             </li>
             <li><.link navigate={Paths.products()}>{gettext("Ceny produktów")}</.link></li>
             <li><.link navigate={Paths.cards()}>{gettext("Ceny kart")}</.link></li>
+            <li><.link navigate={Paths.page(:deck_price)}>{gettext("Cena talii")}</.link></li>
             <li :if={@graded?}>
               <.link navigate={@graded_path}>{gettext("Gradowane karty")}</.link>
             </li>

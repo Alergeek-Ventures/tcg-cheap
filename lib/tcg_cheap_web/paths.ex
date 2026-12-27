@@ -33,6 +33,7 @@ defmodule TcgCheapWeb.Paths do
           | :expensive_cards
           | :card_value
           | :graded_cards
+          | :deck_price
           | {:article, atom()}
           | :bot
           | :scanner
@@ -67,6 +68,7 @@ defmodule TcgCheapWeb.Paths do
              :expensive_cards,
              :card_value,
              :graded_cards,
+             :deck_price,
              :bot,
              :scanner,
              :shops
