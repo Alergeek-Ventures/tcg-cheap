@@ -9,14 +9,15 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
   `TcgCheap.Sealed.BoosterGuide.guide/1` for Poland's market, at the item
   price a Polish shop prints, delivery not counted. A safe gift is a blister,
   a tin, a collection or an Elite Trainer Box of a recent set, in stock at a
-  Polish shop, within the budget, carrying a card as well as boosters, and one
-  the guide does not call expensive today. Of those the closest to the budget
-  from below wins, as long as the whole gift holds more than the smaller
-  budget's: no fewer boosters, no fewer certain cards, and more of one of them.
-  Money left over buys at most two loose boosters of a regular set at the same
-  shop, so one gift never means two parcels. A budget no box fits is those
-  boosters instead, at most three, and one with nothing better than the smaller
-  budget's gift says so and points to that gift. Each budget is a tile: the
+  Polish shop, within the budget, carrying a card as well as boosters, and at a
+  price the guide does not call expensive today. Money left over buys at most
+  two loose boosters of a regular set at the same shop, so one gift never means
+  two parcels. Of the gifts that hold more than the smaller budget's (no fewer
+  boosters, no fewer certain cards, and more of one of them) the one with the
+  most boosters wins, then the most certain cards, then the lowest total. A
+  budget no box fits is those boosters instead, at most three, and one with
+  nothing better than the smaller budget's gift says so and points to that
+  gift. Each budget is a tile: the
   photos of what it buys, the contents in a child's words, one sentence about
   what makes it safe, and the total with its shop. The budgets are this
   article's own constant and the prose reads them back rather than repeating
@@ -218,25 +219,28 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
     end
   end
 
-  # The safe gift closest to the budget from below: a blister, a tin, a
-  # collection or an Elite Trainer Box of a recent set, in stock at a Polish
-  # shop, with a card as well as boosters, at a price the guide does not call
-  # expensive (a price the guide has no verdict for is allowed), or else loose
-  # boosters. The dearest box can hold less than the smaller budget's gift, so
-  # the first one that holds more wins: also a cheaper box, when the boosters
-  # the larger budget adds to it make the difference. Nil when none does.
+  # The fullest safe gift the budget buys: a blister, a tin, a collection or an
+  # Elite Trainer Box of a recent set, with a card as well as boosters, at any
+  # Polish shop that has it at a price the guide does not call expensive (a
+  # price the guide has no verdict for is allowed), with the loose boosters the
+  # rest buys at that shop; or else loose boosters alone. Equal contents go to
+  # the lower total, then to the kind a parent reaches for first, then to the
+  # newer set. Nil when none holds more than the smaller budget's gift.
   defp best_gift(guide, set, budget, region, lower) do
-    names = MapSet.new(guide.sets, & &1.name)
+    boxes =
+      for row <- safe_boxes(guide), offer <- fair_offers(row, budget, region.market) do
+        product_gift(set, row, offer, budget, region)
+      end
 
-    guide.by_type
-    |> Map.values()
-    |> List.flatten()
-    |> Enum.uniq_by(& &1.product.id)
-    |> Enum.filter(&safe_gift?(&1, names, budget))
-    |> Enum.sort(&before?(&1, &2, guide))
-    |> Stream.map(&product_gift(set, &1, budget, region))
-    |> Stream.concat(List.wrap(booster_gift(set, budget, region)))
-    |> Enum.find(&holds_more?(&1, lower))
+    fullest(boxes, lower) || fullest(List.wrap(booster_gift(set, budget, region)), lower)
+  end
+
+  # `max_by` keeps the first of equals, so the order before it breaks the ties.
+  defp fullest(gifts, lower) do
+    gifts
+    |> Enum.filter(&holds_more?(&1, lower))
+    |> Enum.sort_by(&amount(&1.items), Decimal)
+    |> Enum.max_by(&holds/1, fn -> nil end)
   end
 
   # More for more money: no fewer boosters, no fewer certain cards, and more of
@@ -254,40 +258,31 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
   defp holds(%{items: items}),
     do: {Enum.sum_by(items, & &1.boosters), Enum.sum_by(items, & &1.cards)}
 
-  defp safe_gift?(row, names, budget) do
-    safe_kind?(row) and cheap_enough?(row.domestic && row.domestic.price, budget) and
-      recent_set?(row, names)
+  # The recent sets' boxes a child opens, with a card that is certain inside, by
+  # the kind a parent reaches for first, then the newer set.
+  defp safe_boxes(guide) do
+    order = guide.sets |> Enum.with_index() |> Map.new(fn {set, index} -> {set.name, index} end)
+
+    guide.by_type
+    |> Map.values()
+    |> List.flatten()
+    |> Enum.uniq_by(& &1.product.id)
+    |> Enum.filter(&(safe_kind?(&1) and is_map_key(order, &1.product.set_name)))
+    |> Enum.sort_by(&{type_rank(&1.type), order[&1.product.set_name]})
   end
 
-  # Something a child opens and a card that is certain inside.
   defp safe_kind?(row) do
     row.type in @safe_types and is_integer(row.boosters) and row.boosters > 0 and
       Enum.any?(List.wrap(row.items), &card?/1)
   end
 
-  defp cheap_enough?(nil, _budget), do: false
-  defp cheap_enough?(price, budget), do: Decimal.lte?(price, budget)
-
-  # A set the guide knows, at a price it does not call expensive today.
-  defp recent_set?(row, names) do
-    row.verdict.status != :expensive and MapSet.member?(names, row.product.set_name)
-  end
-
-  # The dearest price comes first; on one price the kind a parent reaches for
-  # first, then the newer set.
-  defp before?(row, other, guide) do
-    case Decimal.compare(row.domestic.price, other.domestic.price) do
-      :gt -> true
-      :lt -> false
-      :eq -> before_at_price?(row, other, guide)
-    end
-  end
-
-  defp before_at_price?(row, other, guide) do
-    rank = type_rank(row.type)
-    other_rank = type_rank(other.type)
-
-    rank < other_rank or (rank == other_rank and not newer?(guide, other, row))
+  # Each Polish shop's price of the box within the budget, up to the product
+  # page's limit of a normal price.
+  defp fair_offers(%{verdict: verdict}, budget, market) do
+    Enum.filter(verdict.shop_prices, fn %{shop: shop, price: price} ->
+      Market.domestic?(shop, market) and Decimal.lte?(price, budget) and
+        (is_nil(verdict.normal_max) or Decimal.lte?(price, verdict.normal_max))
+    end)
   end
 
   defp type_rank(type) when type in @blister_types, do: 0
@@ -296,19 +291,14 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
   defp type_rank(type) when type in [:elite_trainer_box, :pokemon_center_etb], do: 3
   defp type_rank(_type), do: 4
 
-  defp newer?(guide, row, best) do
-    position = fn name -> Enum.find_index(guide.sets, &(&1.name == name)) || 99 end
-    position.(row.product.set_name) < position.(best.product.set_name)
-  end
-
   # A box and, when the money still buys them at that shop, at most two of the
   # regular set's loose boosters: one gift, one parcel.
-  defp product_gift(set, row, budget, region) do
-    item = product_item(row, region)
+  defp product_gift(set, row, offer, budget, region) do
+    item = product_item(row, offer, region)
     left = Decimal.sub(budget, item.price)
-    extra = booster_item(set, row.domestic.shop, left, 2, region)
+    extra = booster_item(set, offer.shop, left, 2, region)
 
-    gift(budget, row.domestic.shop, [item | List.wrap(extra)], row.type)
+    gift(budget, offer.shop, [item | List.wrap(extra)], row.type)
   end
 
   # No box fits: the regular set's loose boosters, at most three, from the
@@ -363,7 +353,7 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
     |> min(cap)
   end
 
-  defp product_item(row, region) do
+  defp product_item(row, offer, region) do
     items = List.wrap(row.items)
 
     card_groups =
@@ -381,9 +371,9 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
       product_id: row.product.id,
       kind: row.product.kind,
       path: Paths.page_path(region, {:product, row.product.slug}),
-      price: row.domestic.price,
-      shop_key: row.domestic.shop,
-      shop: Shops.name(row.domestic.shop),
+      price: offer.price,
+      shop_key: offer.shop,
+      shop: Shops.name(offer.shop),
       boosters: row.boosters,
       cards: card_groups |> Enum.map(&elem(&1, 1)) |> Enum.sum(),
       promo_only?: match?([{:promo_card, _count}], card_groups),
