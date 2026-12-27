@@ -176,23 +176,23 @@ msgstr[2] ""
 #. booster
 msgid "losowe Brave Stars (5 kart, co najmniej 10 z każdej podserii)"
 msgid_plural "losowe Brave Stars (5 kart, co najmniej 10 z każdej podserii)"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Brave Stars (losowy, 5 kart, co najmniej 10 z każdej podserii)"
+msgstr[1] "Brave Stars (losowe, 5 kart, co najmniej 10 z każdej podserii)"
+msgstr[2] "Brave Stars (losowych, 5 kart, co najmniej 10 z każdej podserii)"
 
 #. booster
 msgid "losowe Brave Stars (jumbo, 25 kart)"
 msgid_plural "losowe Brave Stars (jumbo, 25 kart)"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Brave Stars (losowy, jumbo, 25 kart)"
+msgstr[1] "Brave Stars (losowe, jumbo, 25 kart)"
+msgstr[2] "Brave Stars (losowych, jumbo, 25 kart)"
 
 #. booster
 msgid "losowy Primordial Arts (jumbo, 25 kart)"
 msgid_plural "losowy Primordial Arts (jumbo, 25 kart)"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Primordial Arts (losowy, jumbo, 25 kart)"
+msgstr[1] "Primordial Arts (losowe, jumbo, 25 kart)"
+msgstr[2] "Primordial Arts (losowych, jumbo, 25 kart)"
 
 #. booster
 msgid "Mega Brave (2 booster boxy)"
@@ -295,9 +295,9 @@ msgstr "Trenera"
 #. contents item
 msgid "151 mini tin"
 msgid_plural "151 mini tin"
-msgstr[0] "151 mini tin"
-msgstr[1] "151 mini tin"
-msgstr[2] "151 mini tin"
+msgstr[0] "minipuszka 151"
+msgstr[1] "minipuszki 151"
+msgstr[2] "minipuszek 151"
 
 #. contents item
 msgid "3 losowe karty z Classic Collection (30th Celebration)"
@@ -306,9 +306,9 @@ msgstr ""
 #. contents item
 msgid "3-card fun pack"
 msgid_plural "3-card fun pack"
-msgstr[0] "3-card fun pack"
-msgstr[1] "3-card fun packi"
-msgstr[2] "3-card fun packów"
+msgstr[0] "fun pack z 3 kartami"
+msgstr[1] "fun packi z 3 kartami"
+msgstr[2] "fun packów z 3 kartami"
 
 #. contents item
 msgid "accessory box"
@@ -1901,9 +1901,9 @@ msgstr ""
 #. contents item
 msgid "Pokémon GO mini tin"
 msgid_plural "Pokémon GO mini tin"
-msgstr[0] "Pokémon GO mini tin"
-msgstr[1] "Pokémon GO mini tin"
-msgstr[2] "Pokémon GO mini tin"
+msgstr[0] "minipuszka Pokémon GO"
+msgstr[1] "minipuszki Pokémon GO"
+msgstr[2] "minipuszek Pokémon GO"
 
 #. contents item
 msgid "Pokémon keychain card holder"
@@ -1920,9 +1920,9 @@ msgstr ""
 #. contents item
 msgid "Prismatic Evolutions mini tin"
 msgid_plural "Prismatic Evolutions mini tin"
-msgstr[0] "Prismatic Evolutions mini tin"
-msgstr[1] "Prismatic Evolutions mini tin"
-msgstr[2] "Prismatic Evolutions mini tin"
+msgstr[0] "minipuszka Prismatic Evolutions"
+msgstr[1] "minipuszki Prismatic Evolutions"
+msgstr[2] "minipuszek Prismatic Evolutions"
 
 #. contents item
 msgid "przewodnik ulepszania talii"
@@ -1979,9 +1979,9 @@ msgstr ""
 #. contents item
 msgid "Unova mini tin"
 msgid_plural "Unova mini tin"
-msgstr[0] "Unova mini tin"
-msgstr[1] "Unova mini tin"
-msgstr[2] "Unova mini tin"
+msgstr[0] "minipuszka Unova"
+msgstr[1] "minipuszki Unova"
+msgstr[2] "minipuszek Unova"
 
 #. contents item
 msgid "White Flare card list"
@@ -2200,23 +2200,23 @@ msgstr "First Partner (losowo 3 z 9: MEP 055–063)"
 #. promo card
 msgid "losowa karta First Partner (1 z 9: startery z Hoenn, Kalos i Paldei)"
 msgid_plural "losowa karta First Partner (1 z 9: startery z Hoenn, Kalos i Paldei)"
-msgstr[0] "losowa karta First Partner (1 z 9: startery z Hoenn, Kalos i Paldei)"
-msgstr[1] "losowe karty First Partner (1 z 9: startery z Hoenn, Kalos i Paldei)"
-msgstr[2] "losowych kart First Partner (1 z 9: startery z Hoenn, Kalos i Paldei)"
+msgstr[0] "First Partner (losowo 1 z 9: startery z Hoenn, Kalos i Paldei)"
+msgstr[1] "First Partner (losowo 1 z 9: startery z Hoenn, Kalos i Paldei)"
+msgstr[2] "First Partner (losowo 1 z 9: startery z Hoenn, Kalos i Paldei)"
 
 #. promo card
 msgid "losowa karta First Partner (1 z 9: startery z Johto, Unovy i Galaru)"
 msgid_plural "losowa karta First Partner (1 z 9: startery z Johto, Unovy i Galaru)"
-msgstr[0] "losowa karta First Partner (1 z 9: startery z Johto, Unovy i Galaru)"
-msgstr[1] "losowe karty First Partner (1 z 9: startery z Johto, Unovy i Galaru)"
-msgstr[2] "losowych kart First Partner (1 z 9: startery z Johto, Unovy i Galaru)"
+msgstr[0] "First Partner (losowo 1 z 9: startery z Johto, Unovy i Galaru)"
+msgstr[1] "First Partner (losowo 1 z 9: startery z Johto, Unovy i Galaru)"
+msgstr[2] "First Partner (losowo 1 z 9: startery z Johto, Unovy i Galaru)"
 
 #. promo card
 msgid "losowa karta First Partner (1 z 9: startery z Kanto, Sinnoh i Aloli)"
 msgid_plural "losowa karta First Partner (1 z 9: startery z Kanto, Sinnoh i Aloli)"
-msgstr[0] "losowa karta First Partner (1 z 9: startery z Kanto, Sinnoh i Aloli)"
-msgstr[1] "losowe karty First Partner (1 z 9: startery z Kanto, Sinnoh i Aloli)"
-msgstr[2] "losowych kart First Partner (1 z 9: startery z Kanto, Sinnoh i Aloli)"
+msgstr[0] "First Partner (losowo 1 z 9: startery z Kanto, Sinnoh i Aloli)"
+msgstr[1] "First Partner (losowo 1 z 9: startery z Kanto, Sinnoh i Aloli)"
+msgstr[2] "First Partner (losowo 1 z 9: startery z Kanto, Sinnoh i Aloli)"
 
 #. promo card
 msgid "losowa karta holo z dodatku Stellar Crystal (1 z 30)"
@@ -2518,16 +2518,16 @@ msgstr ""
 #. contents item
 msgid "Paldea Friends mini tin"
 msgid_plural "Paldea Friends mini tin"
-msgstr[0] "Paldea Friends mini tin"
-msgstr[1] "Paldea Friends mini tin"
-msgstr[2] "Paldea Friends mini tin"
+msgstr[0] "minipuszka Paldea Friends"
+msgstr[1] "minipuszki Paldea Friends"
+msgstr[2] "minipuszek Paldea Friends"
 
 #. contents item
 msgid "Vibrant Paldea mini tin"
 msgid_plural "Vibrant Paldea mini tin"
-msgstr[0] "Vibrant Paldea mini tin"
-msgstr[1] "Vibrant Paldea mini tin"
-msgstr[2] "Vibrant Paldea mini tin"
+msgstr[0] "minipuszka Vibrant Paldea"
+msgstr[1] "minipuszki Vibrant Paldea"
+msgstr[2] "minipuszek Vibrant Paldea"
 
 #. contents item
 msgid "minibooster Pokémon TCG (3 karty)"
@@ -2844,9 +2844,9 @@ msgstr "zawieszka z Pikachu (sidekick dangler)"
 #. booster
 msgid "losowe Azure Shadow (5 kart, co najmniej 10 z każdej podserii)"
 msgid_plural "losowe Azure Shadow (5 kart, co najmniej 10 z każdej podserii)"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Azure Shadow (losowy, 5 kart, co najmniej 10 z każdej podserii)"
+msgstr[1] "Azure Shadow (losowe, 5 kart, co najmniej 10 z każdej podserii)"
+msgstr[2] "Azure Shadow (losowych, 5 kart, co najmniej 10 z każdej podserii)"
 
 #. booster
 msgid "Radiant Energy Vol. 3 (2 losowe karty)"
@@ -3207,9 +3207,9 @@ msgstr[2] "minipuszek Celebrations"
 #. contents item
 msgid "Shining Fates mini tin"
 msgid_plural "Shining Fates mini tin"
-msgstr[0] "Shining Fates mini tin"
-msgstr[1] "Shining Fates mini tin"
-msgstr[2] "Shining Fates mini tin"
+msgstr[0] "minipuszka Shining Fates"
+msgstr[1] "minipuszki Shining Fates"
+msgstr[2] "minipuszek Shining Fates"
 
 #. contents item
 msgid "Booster Box z dodatku Paldea Evolved"
