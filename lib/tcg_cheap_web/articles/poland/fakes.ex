@@ -60,20 +60,25 @@ defmodule TcgCheapWeb.Articles.Poland.Fakes do
   def description(nil), do: @description
 
   def description(%{cheapest: %{price: price, shop: shop, basis: basis}}) do
-    "Podróbkę zdradza nadruk i opakowanie; najtańszy booster" <>
-      scope(basis) <>
-      " kosztuje dziś " <>
-      Format.price(price) <>
-      " (" <>
-      Shops.name(shop) <> basis_suffix(basis) <> ")."
+    "Podróbkę zdradza nadruk i opakowanie. " <> booster_price(price, shop, basis) <> "."
   end
 
   def description(_no_offers), do: @description
 
-  # The read prefers a Polish shop's offer and falls back to one abroad at its
-  # delivered price, so "najtańszy" needs the scope it compares within.
-  defp scope(:abroad), do: " z dostawą do Polski"
-  defp scope(_domestic), do: " w polskich sklepach"
+  # The read covers English boosters of the newest sets only: a Japanese or an
+  # older one can cost less without being a counterfeit. It prefers a Polish
+  # shop's offer and falls back to one abroad at its delivered price, so the
+  # price names what it covers and where.
+  defp booster_price(price, shop, basis) do
+    "Angielski booster z nowych zestawów kosztuje dziś " <>
+      scope(basis) <>
+      " od " <>
+      Format.price(price) <>
+      " (" <> Shops.name(shop) <> basis_suffix(basis) <> ")"
+  end
+
+  defp scope(:abroad), do: "z dostawą do Polski"
+  defp scope(_domestic), do: "w polskich sklepach"
 
   # A shop abroad's price already carries its delivery to Poland, so only the
   # domestic price needs the note.
@@ -181,9 +186,10 @@ defmodule TcgCheapWeb.Articles.Poland.Fakes do
     "Brak akcentu w „Pokémon” to niemal pewna podróbka. Pięć rzeczy do obejrzenia niżej."
   end
 
-  # The five points a buyer inspects, in the drawing's own order. The frame and
-  # the dark middle layer are two different things and each has its own name
-  # here.
+  # The five points a buyer inspects, in the drawing's own order. The lead says
+  # how strong a sign the accent is and the text under the table what it does not
+  # prove, so the legend repeats neither. The frame and the dark middle layer are
+  # two different things and each has its own name here.
   defp card_diagram do
     %{
       kind: :card_checkpoints,
@@ -193,8 +199,7 @@ defmodule TcgCheapWeb.Articles.Poland.Fakes do
           "symbolami energii, kolorami i krojem pisma.",
       callouts: [
         "Ramka: nierówna albo innej grubości niż na oryginale.",
-        "Nazwa: brak akcentu nad „é” to pewna oznaka; sam akcent niczego nie " <>
-          "dowodzi.",
+        "Nazwa: brak akcentu nad „é”.",
         "Symbole energii: za duże albo przesunięte.",
         "Kolory: inne niż na oryginale, zbyt blade albo zbyt jaskrawe.",
         "Krój pisma: inny niż na oryginale."
@@ -217,7 +222,8 @@ defmodule TcgCheapWeb.Articles.Poland.Fakes do
 
   # The three differences the first drawing numbers, each marked on the same
   # spot of both cards, one card above the other so a phone shows them wide
-  # enough to read the accent and the energy symbol.
+  # enough to read the accent and the energy symbol. The first drawing's legend
+  # and the table below say what differs, so this one only names the spots.
   defp pair_diagram do
     %{
       kind: :card_pair_stacked,
@@ -235,12 +241,7 @@ defmodule TcgCheapWeb.Articles.Poland.Fakes do
         {3, 20, 172, 96, 172},
         {3, 20, 428, 96, 428}
       ],
-      callouts: [
-        "Nazwa: brak akcentu albo inny krój pisma to pewna oznaka podróbki; sam " <>
-          "akcent niczego nie dowodzi.",
-        "Ramka: nierówna albo innej grubości niż na oryginale.",
-        "Symbole energii: u oryginału równe, u podróbki jeden za duży."
-      ]
+      callouts: ["Nazwa", "Ramka", "Symbole energii"]
     }
   end
 
@@ -374,11 +375,12 @@ defmodule TcgCheapWeb.Articles.Poland.Fakes do
   end
 
   # The card page's order, told as it is: the cheapest shop offer first on the
-  # Polish page, the Cardmarket trend under it.
+  # Polish page, the Cardmarket price under it, with delivery whenever a Polish
+  # shop has the card.
   defp page_price_sentence do
-    "Strona karty pokazuje u góry najtańszą ofertę sklepu, a pod nią trend " <>
-      "Cardmarket. Cena w ofercie jest bez dostawy, a jej koszt jest przy ofercie; " <>
-      "trend też jest bez dostawy."
+    "Strona karty pokazuje u góry najtańszą ofertę sklepu, a pod nią cenę na " <>
+      "Cardmarket, zwykle z wysyłką. Cena polskiego sklepu jest bez dostawy, a sklep " <>
+      "z zagranicy ma ją w cenie albo podaje obok."
   end
 
   defp scanner_sentence do
@@ -387,17 +389,17 @@ defmodule TcgCheapWeb.Articles.Poland.Fakes do
   end
 
   # The card page's two figures and where each sits: the shop offer as the big
-  # price at the top, the Cardmarket trend as the line under it.
+  # price at the top, the Cardmarket price as the line under it.
   defp card_page_diagram do
     %{
       kind: :card_page,
       title: "Gdzie co jest na stronie karty",
       description:
         "Schemat strony karty: u góry duża cena najtańszej oferty sklepu, pod nią " <>
-          "mniejsza linia z trendem Cardmarket, niżej lista ofert.",
+          "mniejsza linia z ceną na Cardmarket, niżej lista ofert.",
       callouts: [
-        "U góry: najtańsza oferta sklepu, cena bez dostawy.",
-        "Pod nią: trend Cardmarket, bez dostawy."
+        "U góry: najtańsza oferta sklepu.",
+        "Pod nią: cena na Cardmarket."
       ]
     }
   end
@@ -420,9 +422,9 @@ defmodule TcgCheapWeb.Articles.Poland.Fakes do
       %{
         title: "Sprawdź cenę",
         text:
-          "Na stronie karty u góry jest najtańsza oferta sklepu, a pod nią trend " <>
-            "Cardmarket. Za dobrą cenę strona uznaje ofertę co najmniej 5% niższą od " <>
-            "trendu, normalną do 10% wyższą, a droższą powyżej."
+          "Za dobrą cenę strona uznaje ofertę co najmniej 5% niższą od trendu " <>
+            "Cardmarket bez dostawy, za normalną – najwyżej 10% wyższą od ceny na " <>
+            "Cardmarket pod ofertą, a za drogą – każdą wyższą."
       }
     ]
   end
@@ -459,7 +461,7 @@ defmodule TcgCheapWeb.Articles.Poland.Fakes do
       card.name <>
       " (" <>
       plain_meta(card.meta) <>
-      ") – trend Cardmarket " <>
+      ") – trend Cardmarket bez dostawy " <>
       Format.price(card.cardmarket) <>
       offer_sentence(card.offer_price, card.shop_name, card.delivery) <>
       ". " <>
@@ -526,15 +528,9 @@ defmodule TcgCheapWeb.Articles.Poland.Fakes do
   # The one figure that helps: the price a real booster really carries today,
   # with its shop and basis, beside the claim it supports.
   defp price_text(%{price: price, shop: shop, basis: basis}) do
-    "Booster kosztuje dziś " <>
-      Format.price(price) <>
-      " (" <>
-      Shops.name(shop) <>
-      delivery_note(basis) <> "); dużo niższa cena w ofercie to sygnał ostrzegawczy."
+    booster_price(price, shop, basis) <>
+      "; dużo niższa cena w ofercie to sygnał ostrzegawczy."
   end
-
-  defp delivery_note(:domestic), do: ", bez dostawy"
-  defp delivery_note(_abroad), do: ", z dostawą do Polski"
 
   defp offer_text(path) do
     "Podejrzana oferta: pełny asortyment, dostawa ponad 20 dni, brak kontaktu " <>
