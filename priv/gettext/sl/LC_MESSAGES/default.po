@@ -612,7 +612,11 @@ msgstr "Kaj je znotraj"
 #: lib/tcg_cheap_web/components/contents_components.ex:83
 #, elixir-autogen, elixir-format
 msgid "album"
-msgstr "album"
+msgid_plural "albumy"
+msgstr[0] "albumov"
+msgstr[1] "album"
+msgstr[2] "albuma"
+msgstr[3] "albumi"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:34
 #, elixir-autogen, elixir-format
@@ -654,7 +658,11 @@ msgstr[3] "velike karte %{card}"
 #: lib/tcg_cheap_web/components/contents_components.ex:82
 #, elixir-autogen, elixir-format
 msgid "figurka"
-msgstr "figurica"
+msgid_plural "figurki"
+msgstr[0] "figuric"
+msgstr[1] "figurica"
+msgstr[2] "figurici"
+msgstr[3] "figurice"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:49
 #, elixir-autogen, elixir-format
@@ -801,12 +809,20 @@ msgstr "preverjeno %{date}"
 #: lib/tcg_cheap_web/components/contents_components.ex:57
 #, elixir-autogen, elixir-format
 msgid "talia gotowa do gry"
-msgstr "deck, pripravljen za igro"
+msgid_plural "talie gotowe do gry"
+msgstr[0] "deckov, pripravljenih za igro"
+msgstr[1] "deck, pripravljen za igro"
+msgstr[2] "decka, pripravljena za igro"
+msgstr[3] "decki, pripravljeni za igro"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:78
 #, elixir-autogen, elixir-format
 msgid "zasady gry"
-msgstr "pravila igre"
+msgid_plural "zasady gry"
+msgstr[0] "pravila igre"
+msgstr[1] "pravila igre"
+msgstr[2] "pravila igre"
+msgstr[3] "pravila igre"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:73
 #, elixir-autogen, elixir-format

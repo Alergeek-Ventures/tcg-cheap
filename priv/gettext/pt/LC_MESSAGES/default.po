@@ -600,7 +600,9 @@ msgstr "O que vem na caixa"
 #: lib/tcg_cheap_web/components/contents_components.ex:83
 #, elixir-autogen, elixir-format
 msgid "album"
-msgstr "álbum"
+msgid_plural "albumy"
+msgstr[0] "álbum"
+msgstr[1] "álbuns"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:34
 #, elixir-autogen, elixir-format
@@ -634,7 +636,9 @@ msgstr[1] "cartas grandes %{card}"
 #: lib/tcg_cheap_web/components/contents_components.ex:82
 #, elixir-autogen, elixir-format
 msgid "figurka"
-msgstr "figura"
+msgid_plural "figurki"
+msgstr[0] "figura"
+msgstr[1] "figuras"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:49
 #, elixir-autogen, elixir-format
@@ -751,12 +755,16 @@ msgstr "verificado %{date}"
 #: lib/tcg_cheap_web/components/contents_components.ex:57
 #, elixir-autogen, elixir-format
 msgid "talia gotowa do gry"
-msgstr "baralho pronto a jogar"
+msgid_plural "talie gotowe do gry"
+msgstr[0] "baralho pronto a jogar"
+msgstr[1] "baralhos prontos a jogar"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:78
 #, elixir-autogen, elixir-format
 msgid "zasady gry"
-msgstr "regras do jogo"
+msgid_plural "zasady gry"
+msgstr[0] "regras do jogo"
+msgstr[1] "regras do jogo"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:73
 #, elixir-autogen, elixir-format

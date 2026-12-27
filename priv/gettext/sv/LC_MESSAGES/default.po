@@ -602,7 +602,9 @@ msgstr "Innehåll"
 #: lib/tcg_cheap_web/components/contents_components.ex:83
 #, elixir-autogen, elixir-format
 msgid "album"
-msgstr "samlarpärm"
+msgid_plural "albumy"
+msgstr[0] "samlarpärm"
+msgstr[1] "samlarpärmar"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:34
 #, elixir-autogen, elixir-format
@@ -636,7 +638,9 @@ msgstr[1] "jumbokort %{card}"
 #: lib/tcg_cheap_web/components/contents_components.ex:82
 #, elixir-autogen, elixir-format
 msgid "figurka"
-msgstr "figur"
+msgid_plural "figurki"
+msgstr[0] "figur"
+msgstr[1] "figurer"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:49
 #, elixir-autogen, elixir-format
@@ -753,12 +757,16 @@ msgstr "kontrollerat %{date}"
 #: lib/tcg_cheap_web/components/contents_components.ex:57
 #, elixir-autogen, elixir-format
 msgid "talia gotowa do gry"
-msgstr "spelklart deck"
+msgid_plural "talie gotowe do gry"
+msgstr[0] "spelklart deck"
+msgstr[1] "spelklara deck"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:78
 #, elixir-autogen, elixir-format
 msgid "zasady gry"
-msgstr "regelblad"
+msgid_plural "zasady gry"
+msgstr[0] "regelblad"
+msgstr[1] "regelblad"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:73
 #, elixir-autogen, elixir-format

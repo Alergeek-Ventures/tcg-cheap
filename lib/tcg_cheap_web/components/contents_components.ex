@@ -69,10 +69,13 @@ defmodule TcgCheapWeb.ContentsComponents do
         decks: length(variants)
       )
 
-  def contents_item_label(%{type: :deck, name: nil}), do: gettext("talia gotowa do gry")
+  def contents_item_label(%{type: :deck, name: nil, quantity: count}),
+    do: ngettext("talia gotowa do gry", "talie gotowe do gry", count)
 
-  def contents_item_label(%{type: :deck, name: deck, quantity: count}),
-    do: ngettext("talia %{deck}", "talie %{deck}", count, deck: Format.recorded(deck))
+  def contents_item_label(%{type: :deck, name: name, quantity: count}) do
+    {deck, note} = split_note(name, count)
+    ngettext("talia %{deck}", "talie %{deck}", count, deck: deck) <> note
+  end
 
   # The recorded count of sleeves, counters and dividers may be 1 for a set of them.
   def contents_item_label(%{type: :sleeves, quantity: count}),
@@ -110,7 +113,9 @@ defmodule TcgCheapWeb.ContentsComponents do
   def contents_item_label(%{type: :player_guide, quantity: count}),
     do: ngettext("przewodnik gracza", "przewodniki gracza", count)
 
-  def contents_item_label(%{type: :rule_sheet}), do: gettext("zasady gry")
+  # One sheet of rules is plural in most languages, whatever the count.
+  def contents_item_label(%{type: :rule_sheet, quantity: count}),
+    do: ngettext("zasady gry", "zasady gry", count)
 
   def contents_item_label(%{type: :code_card, quantity: count}),
     do:
@@ -126,8 +131,11 @@ defmodule TcgCheapWeb.ContentsComponents do
   def contents_item_label(%{type: :pin, quantity: count}),
     do: ngettext("przypinka", "przypinki", count)
 
-  def contents_item_label(%{type: :figure}), do: gettext("figurka")
-  def contents_item_label(%{type: :binder}), do: gettext("album")
+  def contents_item_label(%{type: :figure, quantity: count}),
+    do: ngettext("figurka", "figurki", count)
+
+  def contents_item_label(%{type: :binder, quantity: count}),
+    do: ngettext("album", "albumy", count)
 
   def contents_item_label(%{type: :playmat, quantity: count}),
     do: ngettext("mata do gry", "maty do gry", count)

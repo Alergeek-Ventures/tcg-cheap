@@ -599,7 +599,10 @@ msgstr "Co je uvnitř"
 #: lib/tcg_cheap_web/components/contents_components.ex:83
 #, elixir-autogen, elixir-format
 msgid "album"
-msgstr "album"
+msgid_plural "albumy"
+msgstr[0] "album"
+msgstr[1] "alba"
+msgstr[2] "alb"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:34
 #, elixir-autogen, elixir-format
@@ -637,7 +640,10 @@ msgstr[2] "jumbo karet %{card}"
 #: lib/tcg_cheap_web/components/contents_components.ex:82
 #, elixir-autogen, elixir-format
 msgid "figurka"
-msgstr "figurka"
+msgid_plural "figurki"
+msgstr[0] "figurka"
+msgstr[1] "figurky"
+msgstr[2] "figurek"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:49
 #, elixir-autogen, elixir-format
@@ -769,12 +775,18 @@ msgstr "ověřeno %{date}"
 #: lib/tcg_cheap_web/components/contents_components.ex:57
 #, elixir-autogen, elixir-format
 msgid "talia gotowa do gry"
-msgstr "herní balíček připravený ke hře"
+msgid_plural "talie gotowe do gry"
+msgstr[0] "herní balíček připravený ke hře"
+msgstr[1] "herní balíčky připravené ke hře"
+msgstr[2] "herních balíčků připravených ke hře"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:78
 #, elixir-autogen, elixir-format
 msgid "zasady gry"
-msgstr "pravidla"
+msgid_plural "zasady gry"
+msgstr[0] "pravidla"
+msgstr[1] "pravidla"
+msgstr[2] "pravidla"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:73
 #, elixir-autogen, elixir-format
