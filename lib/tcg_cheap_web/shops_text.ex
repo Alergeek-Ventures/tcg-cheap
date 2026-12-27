@@ -86,7 +86,10 @@ defmodule TcgCheapWeb.ShopsText do
   @spec set_abroad_short() :: String.t()
   def set_abroad_short, do: gettext("Z zagranicy")
 
-  @doc "A set's cell where none of the column's shops has its booster today."
+  @doc """
+  A set's cell where none of the column's shops has its booster today: true of
+  a set still to come, which no shop may have listed, as of one that sold out.
+  """
   @spec set_absent() :: String.t()
   def set_absent, do: gettext("brak ofert")
 

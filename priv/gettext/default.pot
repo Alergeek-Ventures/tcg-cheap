@@ -2044,28 +2044,28 @@ msgstr ""
 #: lib/tcg_cheap_web/components/contents_components.ex:67
 #, elixir-autogen, elixir-format
 msgid "karta energii"
-msgstr ""
+msgid_plural "karty energii"
+msgstr[0] ""
+msgstr[1] ""
 
 #: lib/tcg_cheap_web/components/contents_components.ex:441
 #, elixir-autogen, elixir-format
 msgid "karta z kodem do Pokémon TCG Online lub Live"
-msgid_plural "karty energii"
+msgid_plural "karty z kodem do Pokémon TCG Online lub Live"
 msgstr[0] ""
 msgstr[1] ""
 
 #: lib/tcg_cheap_web/components/contents_components.ex:71
 #, elixir-autogen, elixir-format
 msgid "znaczniki obrażeń"
-msgid_plural "karty z kodem do Pokémon TCG Online lub Live"
+msgid_plural "znaczniki obrażeń"
 msgstr[0] ""
 msgstr[1] ""
 
 #: lib/tcg_cheap_web/live/browse_live.ex:1060
 #, elixir-autogen
 msgid "Pokaż pasujące karty: %{count}"
-msgid_plural "znaczniki obrażeń"
-msgstr[0] ""
-msgstr[1] ""
+msgstr ""
 
 #: lib/tcg_cheap_web/seo/single.ex:102
 #, elixir-autogen, elixir-format
