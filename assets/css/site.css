@@ -2467,7 +2467,7 @@ body:not(:has(#report:not([hidden]))) #scanner-barcode-report { display: none; }
    title beside it and the line under, so no icon panel repeats the titles
    above. One item per line on a phone, two columns from 48rem. */
 .guide-world .article-marks { display: grid; gap: 1.25rem 2rem; grid-template-columns: minmax(0, 1fr); list-style: none; margin: 1.5rem 0; padding: 0; }
-.guide-world .article-marks li { column-gap: .875rem; display: grid; grid-template-areas: "i title" "i text"; grid-template-columns: 2.5rem minmax(0, 1fr); row-gap: .2rem; }
+.guide-world .article-marks li { align-content: start; column-gap: .875rem; display: grid; grid-template-areas: "i title" "i text"; grid-template-columns: 2.5rem minmax(0, 1fr); row-gap: .2rem; }
 .guide-world .article-mark-icon { align-self: start; block-size: 2rem; color: var(--ink); grid-area: i; inline-size: 2rem; }
 .guide-world .article-mark-icon svg { block-size: 100%; display: block; inline-size: 100%; }
 .guide-world .article-mark-title { font: 700 1.125rem/1.25 "Barlow Condensed", sans-serif; grid-area: title; }
@@ -3168,7 +3168,7 @@ body:not(:has(#report:not([hidden]))) #scanner-barcode-report { display: none; }
   /* A firm with no usable mark sets its short name in the zone instead: the
      heading face, its caps about the height and weight of the marks around
      it, never a headline. */
-  & .article-mark-text {
+  & .article-mark-zone .article-mark-text {
     color: var(--ink);
     font: 700 calc(var(--zone) * var(--mark-text-k, .8))/1 "Barlow Condensed", sans-serif;
     letter-spacing: .02em;
