@@ -78,7 +78,7 @@ defmodule TcgCheapWeb.Articles.Hungary.CardValue do
       cards_trends: "Trendekkel együtt a %{cards} is megnézheted.",
       cards_prices: "Árakkal együtt a %{cards} is megnézheted.",
       median: "Medián",
-      median_caption: "a %{cards} fele legfeljebb ennyi",
+      median_caption: "%{cards} fele legfeljebb ennyi",
       ninetieth: "Tízből kilenc",
       ninetieth_caption: "ennyi vagy ennél olcsóbb",
       dearest_max: "Legdrágább",

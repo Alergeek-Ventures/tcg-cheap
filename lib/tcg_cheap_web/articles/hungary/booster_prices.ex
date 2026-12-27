@@ -14,7 +14,7 @@ defmodule TcgCheapWeb.Articles.Hungary.BoosterPrices do
   use TcgCheapWeb.Article
 
   alias TcgCheap.Sealed.Shops
-  alias TcgCheapWeb.Article.{Layouts, Rows}
+  alias TcgCheapWeb.Article.{Hungarian, Layouts, Rows}
   alias TcgCheapWeb.Format
 
   # The rule every description must keep.
@@ -38,7 +38,7 @@ defmodule TcgCheapWeb.Articles.Hungary.BoosterPrices do
   def description(%{cheapest: %{set: set, price: price, shop: shop, basis: basis}}) do
     clip(
       "#{price_lead(basis)}: #{set}, angol kiadás, #{Format.price(price)} " <>
-        "(#{basis_words(basis)}), #{Shops.name(shop)} kínálatában. Boosterek ára " <>
+        "(#{basis_words(basis)}), #{Hungarian.with_article(Shops.name(shop))} kínálatában. Boosterek ára " <>
         "szettenként, Bundle-, ETB- és Booster Box-árak.",
       "#{price_lead(basis)}: #{set}, angol kiadás, #{Format.price(price)} " <>
         "(#{basis_words(basis)})."
@@ -92,27 +92,31 @@ defmodule TcgCheapWeb.Articles.Hungary.BoosterPrices do
   @impl true
   def blocks(%{rows: rows}), do: Layouts.booster_prices(rows, text(rows))
 
-  # The page's words: the layout writes the numbers and shop names into them.
+  # The page's words: the layout writes the numbers and set names into them; a
+  # shop's name stands behind its article, so it is written here.
   defp cheapest_label(%{basis: :abroad}),
     do: "Legolcsóbb külföldről a legújabb szettekben"
 
   defp cheapest_label(_offer), do: "Legolcsóbb a legújabb szettekben"
+
+  defp the_shop(nil), do: ""
+  defp the_shop(%{shop: shop}), do: Hungarian.with_article(Shops.name(shop))
 
   defp text(rows) do
     %{
       lead:
         "A legolcsóbb booster az általunk követett legújabb szettekben ma a %{set} " <>
           "szettből angol kiadásban: %{price} szállítási díj nélkül, magyar boltban, " <>
-          "%{shop} kínálatában.",
+          "#{the_shop(rows.cheapest)} kínálatában.",
       lead_abroad:
         "A legolcsóbb booster a legújabb szettekben ma a %{set} szettből angol " <>
           "kiadásban: magyar boltban nincs raktáron, külföldről %{price} a " <>
-          "Magyarországra szállítással, %{shop} kínálatában.",
+          "Magyarországra szállítással, #{the_shop(rows.cheapest)} kínálatában.",
       lead_both:
         "A legolcsóbb booster az általunk követett legújabb szettekben ma a %{set} " <>
           "szettből angol kiadásban: %{price} szállítási díj nélkül, magyar boltban, " <>
-          "%{shop} kínálatában. Külföldről a legolcsóbb: %{abroad_set} booster, " <>
-          "%{abroad_price} a Magyarországra szállítással, %{abroad_shop} kínálatában.",
+          "#{the_shop(rows.cheapest)} kínálatában. Külföldről a legolcsóbb: %{abroad_set} booster, " <>
+          "%{abroad_price} a Magyarországra szállítással, #{the_shop(rows[:abroad])} kínálatában.",
       lead_none: "Ma egyik figyelt boltban sincs raktáron angol booster.",
       cheapest_label: cheapest_label(rows.cheapest),
       sets_heading: "A legújabb szettek boosterárai",

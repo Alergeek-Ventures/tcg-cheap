@@ -14,7 +14,7 @@ defmodule TcgCheapWeb.Articles.Hungary.WhereToBuy do
   use TcgCheapWeb.Article
 
   alias TcgCheap.Sealed.Shops
-  alias TcgCheapWeb.Article.{Layouts, Rows}
+  alias TcgCheapWeb.Article.{Hungarian, Layouts, Rows}
   alias TcgCheapWeb.Format
 
   @impl true
@@ -40,7 +40,7 @@ defmodule TcgCheapWeb.Articles.Hungary.WhereToBuy do
       }) do
     clip(
       "#{price_lead(basis)} ma #{product}: #{Format.price(price)}, " <>
-        "#{Shops.name(shop)} kínálatában. Boltok, árak és szállítási díj.",
+        "#{Hungarian.with_article(Shops.name(shop))} kínálatában. Boltok, árak és szállítási díj.",
       "#{price_lead(basis)} ma #{product}: #{Format.price(price)}."
     )
   end
@@ -150,7 +150,7 @@ defmodule TcgCheapWeb.Articles.Hungary.WhereToBuy do
   defp lead(rows),
     do:
       offer_sentence(rows.cheapest) <>
-        " A %{domestic} figyelt magyar bolt közül %{stocked} boltban van raktáron Pokémon termék."
+        " Pokémon termék %{domestic} figyelt magyar bolt közül %{stocked} boltban van raktáron."
 
   defp offer_sentence(%{basis: :abroad}),
     do:
@@ -172,7 +172,7 @@ defmodule TcgCheapWeb.Articles.Hungary.WhereToBuy do
     do: "Az egyetlen figyelt magyar boltban nincs ma raktáron angol booster."
 
   defp lead_none(_domestic),
-    do: "A %{shops} figyelt magyar bolt egyikében sincs ma raktáron angol booster."
+    do: "Ma %{shops} figyelt magyar bolt egyikében sincs raktáron angol booster."
 
   defp abroad_unpriced(1),
     do:
