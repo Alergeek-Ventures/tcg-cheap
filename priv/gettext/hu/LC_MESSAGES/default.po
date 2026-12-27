@@ -832,14 +832,14 @@ msgstr[1] "%{number} boltban"
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:374
 #: lib/tcg_cheap_web/social_image/product.ex:115
 #, elixir-autogen, elixir-format
-msgid "Typowa cena dziś w %{shops}, z dostawą: %{price}"
-msgstr "Jellemző ár ma %{shops}, szállítással: %{price}"
+msgid "Typowa cena w %{shops}, z dostawą: %{price}"
+msgstr "Jellemző ár %{shops}, szállítással: %{price}"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:376
 #: lib/tcg_cheap_web/social_image/product.ex:117
 #, elixir-autogen, elixir-format
-msgid "Typowa cena dziś w %{shops}, bez dostawy: %{price}"
-msgstr "Jellemző ár ma %{shops}, szállítás nélkül: %{price}"
+msgid "Typowa cena w %{shops}, bez dostawy: %{price}"
+msgstr "Jellemző ár %{shops}, szállítás nélkül: %{price}"
 
 #: lib/tcg_cheap_web/components/price_chart.ex:180
 #, elixir-autogen, elixir-format

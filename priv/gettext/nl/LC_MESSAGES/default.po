@@ -840,14 +840,14 @@ msgstr[1] "%{number} winkels"
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:374
 #: lib/tcg_cheap_web/social_image/product.ex:115
 #, elixir-autogen, elixir-format
-msgid "Typowa cena dziś w %{shops}, z dostawą: %{price}"
-msgstr "Gebruikelijke prijs vandaag bij %{shops}, met verzending: %{price}"
+msgid "Typowa cena w %{shops}, z dostawą: %{price}"
+msgstr "Gebruikelijke prijs bij %{shops}, met verzending: %{price}"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:376
 #: lib/tcg_cheap_web/social_image/product.ex:117
 #, elixir-autogen, elixir-format
-msgid "Typowa cena dziś w %{shops}, bez dostawy: %{price}"
-msgstr "Gebruikelijke prijs vandaag bij %{shops}, zonder verzending: %{price}"
+msgid "Typowa cena w %{shops}, bez dostawy: %{price}"
+msgstr "Gebruikelijke prijs bij %{shops}, zonder verzending: %{price}"
 
 #: lib/tcg_cheap_web/components/price_chart.ex:180
 #, elixir-autogen, elixir-format

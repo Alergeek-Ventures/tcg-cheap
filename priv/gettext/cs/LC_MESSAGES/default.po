@@ -859,14 +859,14 @@ msgstr[2] "%{number} obchodech"
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:374
 #: lib/tcg_cheap_web/social_image/product.ex:115
 #, elixir-autogen, elixir-format
-msgid "Typowa cena dziś w %{shops}, z dostawą: %{price}"
-msgstr "Dnešní typická cena %{shops}, s dopravou: %{price}"
+msgid "Typowa cena w %{shops}, z dostawą: %{price}"
+msgstr "Typická cena %{shops}, s dopravou: %{price}"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:376
 #: lib/tcg_cheap_web/social_image/product.ex:117
 #, elixir-autogen, elixir-format
-msgid "Typowa cena dziś w %{shops}, bez dostawy: %{price}"
-msgstr "Dnešní typická cena %{shops}, bez dopravy: %{price}"
+msgid "Typowa cena w %{shops}, bez dostawy: %{price}"
+msgstr "Typická cena %{shops}, bez dopravy: %{price}"
 
 #: lib/tcg_cheap_web/components/price_chart.ex:180
 #, elixir-autogen, elixir-format
