@@ -387,7 +387,8 @@ defmodule TcgCheap.Cards.Value do
 
       offer =
         at_home ||
-          (card.offer_price && %{price: card.offer_price, shop: card.offer_shop})
+          (card.offer_price &&
+             %{price: card.offer_price, shop: card.offer_shop, variant: card.offer_variant})
 
       {card.tcgdex_id,
        %{
@@ -420,7 +421,7 @@ defmodule TcgCheap.Cards.Value do
       |> Enum.group_by(& &1.card_id)
       |> Map.new(fn {id, offers} ->
         cheapest = Enum.min_by(offers, & &1.price, Decimal)
-        {id, %{price: cheapest.price, shop: cheapest.shop}}
+        {id, %{price: cheapest.price, shop: cheapest.shop, variant: cheapest.variant}}
       end)
     else
       %{}
