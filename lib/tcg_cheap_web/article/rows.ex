@@ -30,7 +30,7 @@ defmodule TcgCheapWeb.Article.Rows do
     Summary
   }
 
-  alias TcgCheapWeb.{Article, Paths}
+  alias TcgCheapWeb.{Article, ListingComponents, Paths}
 
   # The kinds the newest set is compared in, in the order a buyer reads them.
   # The guide's kinds the newest set is compared in, in the order a buyer reads
@@ -860,7 +860,7 @@ defmodule TcgCheapWeb.Article.Rows do
     %{
       name: row.card.name,
       set: row.card.expansion_name,
-      meta: [row.card.rarity, row.card.number, row.card.expansion_name],
+      meta: [row.card.rarity, row.card.number, row.card.expansion_name, print_note(row.offer)],
       price: row.card.cardmarket_trend,
       offer_price: row.offer.price,
       shop_name: Shops.name(row.offer.shop),
@@ -872,6 +872,13 @@ defmodule TcgCheapWeb.Article.Rows do
       path: Paths.localize(region, row.card.public_path)
     }
   end
+
+  # The print an offer's price is of, as the card's page names it; the plain
+  # print, and an offer read without its print, need no name.
+  defp print_note(%{variant: variant}) when variant != :normal,
+    do: ListingComponents.card_variant_label(variant)
+
+  defp print_note(_offer), do: nil
 
   # The spread's read says only that the delivery is not in the price
   # (`TcgCheap.Cards.Value`).
