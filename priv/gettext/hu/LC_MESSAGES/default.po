@@ -4230,8 +4230,8 @@ msgstr "Kártyalista (%{cards})"
 
 #: lib/tcg_cheap_web/page_markdown.ex:161
 #, elixir-autogen, elixir-format
-msgid "Najpierw produkty na stanie w sklepach, potem najnowsze; angielskie wydania. Pełna lista rozszerzeń: %{url}"
-msgstr "Először a boltokban raktáron lévő termékek, utána a legújabbak; angol kiadások. A szettek teljes listája: %{url}"
+msgid "Najpierw produkty na stanie w sklepach, potem najnowsze; angielskie wydania."
+msgstr "Először a boltokban raktáron lévő termékek, utána a legújabbak; angol kiadások."
 
 #: lib/tcg_cheap_web/page_markdown.ex:1060
 #, elixir-autogen
@@ -4358,11 +4358,6 @@ msgstr "Jellemző ár a boltokban: %{typical} (a termék szállítás nélküli 
 #, elixir-autogen
 msgid "Werdykt"
 msgstr "Az ár értékelése"
-
-#: lib/tcg_cheap_web/page_markdown.ex:1080
-#, elixir-autogen
-msgid "Wydanie: %{edition}"
-msgstr "Kiadás: %{edition}"
 
 #: lib/tcg_cheap_web/page_markdown.ex:1033
 #, elixir-autogen

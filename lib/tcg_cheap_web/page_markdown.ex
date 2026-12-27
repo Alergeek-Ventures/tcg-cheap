@@ -25,6 +25,7 @@ defmodule TcgCheapWeb.PageMarkdown do
     RegionText,
     SEO,
     ShopsText,
+    SiteComponents,
     VerdictComponents
   }
 
@@ -72,22 +73,8 @@ defmodule TcgCheapWeb.PageMarkdown do
         gettext("Gdzie dalej"),
         list([
           link(gettext("Ceny produktów"), url_for(Paths.url(Paths.products()))),
-          link(gettext("Ceny kart"), url_for(Paths.url(Paths.cards()))),
-          Paths.page(:booster_prices) &&
-            link(
-              gettext("Ile kosztuje booster Pokémon?"),
-              url_for(Paths.url(Paths.page(:booster_prices)))
-            ),
-          Paths.page(:expensive_cards) &&
-            link(
-              gettext("Najdroższe karty Pokémon"),
-              url_for(Paths.url(Paths.page(:expensive_cards)))
-            ),
-          Paths.page(:card_value) &&
-            link(
-              gettext("Ile jest warta twoja karta?"),
-              url_for(Paths.url(Paths.page(:card_value)))
-            )
+          link(gettext("Ceny kart"), url_for(Paths.url(Paths.cards())))
+          | Enum.map(SiteComponents.guides(), &link(&1.title, url_for(Paths.url(&1.path))))
         ])
       )
     ])
@@ -158,22 +145,16 @@ defmodule TcgCheapWeb.PageMarkdown do
   # The list's own sentence names English editions; any other edition is named
   # by the page's label for it, and all editions by the page's word for all.
   defp products_intro(:en) do
-    gettext(
-      "Najpierw produkty na stanie w sklepach, potem najnowsze; angielskie wydania. Pełna lista rozszerzeń: %{url}",
-      url: url(~p"/llms.txt")
-    )
+    sentences([
+      gettext("Najpierw produkty na stanie w sklepach, potem najnowsze; angielskie wydania."),
+      all_sets_line()
+    ])
   end
 
   defp products_intro(edition) do
     editions = if edition, do: Editions.label(edition), else: gettext("Wszystkie")
 
-    Enum.join(
-      [
-        gettext("Wersja językowa") <> ": " <> editions,
-        gettext("Wszystkie rozszerzenia") <> ": " <> url(~p"/llms.txt")
-      ],
-      ". "
-    )
+    sentences([gettext("Wersja językowa") <> ": " <> editions <> ".", all_sets_line()])
   end
 
   @doc """
@@ -314,10 +295,17 @@ defmodule TcgCheapWeb.PageMarkdown do
         do: gettext("Cena to trend na Cardmarket w walucie tego kraju."),
         else: gettext("Cena to trend na Cardmarket, bez wysyłki, w walucie tego kraju.")
       ),
-      gettext("Pełna lista rozszerzeń: %{url}", url: url(~p"/llms.txt"))
-    ]
-    |> Enum.join(" ")
+      all_sets_line()
+    ])
   end
+
+  # llms.txt, which lists every set, is written in Polish.
+  defp all_sets_line do
+    if Region.poland?(Region.current()),
+      do: gettext("Pełna lista rozszerzeń: %{url}", url: url(~p"/llms.txt"))
+  end
+
+  defp sentences(sentences), do: sentences |> Enum.reject(&is_nil/1) |> Enum.join(" ")
 
   def booster_prices(seo, page) do
     page(seo, page.today, [
@@ -913,10 +901,17 @@ defmodule TcgCheapWeb.PageMarkdown do
   defp singles?, do: Region.singles?(Region.current())
 
   def not_found do
+    # llms.txt, the list of all pages, is written in Polish; a region's home
+    # page links its own.
+    pages =
+      if Region.poland?(Region.current()),
+        do: url(~p"/llms.txt"),
+        else: url_for(Paths.url(Paths.home()))
+
     """
     # #{gettext("Nie znaleziono")}
 
-    #{gettext("Tej strony nie ma w TCG Cheap. Spis stron: %{url}", url: url(~p"/llms.txt"))}
+    #{gettext("Tej strony nie ma w TCG Cheap. Spis stron: %{url}", url: pages)}
     """
   end
 
@@ -1046,7 +1041,7 @@ defmodule TcgCheapWeb.PageMarkdown do
   defp product_facts(product) do
     [
       gettext("Rodzaj") <> ": " <> Kinds.label(product.kind),
-      product.edition && gettext("Wydanie: %{edition}", edition: Editions.label(product.edition)),
+      product.edition && gettext("Wersja językowa") <> ": " <> Editions.label(product.edition),
       product.set_name && product.cardmarket_expansion_id &&
         gettext("Rozszerzenie") <>
           ": " <>

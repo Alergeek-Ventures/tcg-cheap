@@ -4284,8 +4284,8 @@ msgstr "Seznam karet (%{cards})"
 
 #: lib/tcg_cheap_web/page_markdown.ex:161
 #, elixir-autogen, elixir-format
-msgid "Najpierw produkty na stanie w sklepach, potem najnowsze; angielskie wydania. Pełna lista rozszerzeń: %{url}"
-msgstr "Nejdřív produkty skladem v obchodech, potom nejnovější; anglická vydání. Úplný seznam setů: %{url}"
+msgid "Najpierw produkty na stanie w sklepach, potem najnowsze; angielskie wydania."
+msgstr "Nejdřív produkty skladem v obchodech, potom nejnovější; anglická vydání."
 
 #: lib/tcg_cheap_web/page_markdown.ex:1060
 #, elixir-autogen
@@ -4412,11 +4412,6 @@ msgstr "Typická cena v obchodech: %{typical} (medián cen produktu bez dopravy 
 #, elixir-autogen
 msgid "Werdykt"
 msgstr "Hodnocení"
-
-#: lib/tcg_cheap_web/page_markdown.ex:1080
-#, elixir-autogen
-msgid "Wydanie: %{edition}"
-msgstr "Vydání: %{edition}"
 
 #: lib/tcg_cheap_web/page_markdown.ex:1033
 #, elixir-autogen

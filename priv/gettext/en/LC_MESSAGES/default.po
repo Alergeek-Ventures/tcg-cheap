@@ -4230,8 +4230,8 @@ msgstr "Card list (%{cards})"
 
 #: lib/tcg_cheap_web/page_markdown.ex:161
 #, elixir-autogen, elixir-format
-msgid "Najpierw produkty na stanie w sklepach, potem najnowsze; angielskie wydania. Pełna lista rozszerzeń: %{url}"
-msgstr "Products in stock in shops first, then the newest; English editions. Full list of sets: %{url}"
+msgid "Najpierw produkty na stanie w sklepach, potem najnowsze; angielskie wydania."
+msgstr "Products in stock in shops first, then the newest; English editions."
 
 #: lib/tcg_cheap_web/page_markdown.ex:1060
 #, elixir-autogen
@@ -4358,11 +4358,6 @@ msgstr "Typical price in shops: %{typical} (median of the product's prices witho
 #, elixir-autogen
 msgid "Werdykt"
 msgstr "Verdict"
-
-#: lib/tcg_cheap_web/page_markdown.ex:1080
-#, elixir-autogen
-msgid "Wydanie: %{edition}"
-msgstr "Edition: %{edition}"
 
 #: lib/tcg_cheap_web/page_markdown.ex:1033
 #, elixir-autogen

@@ -4284,7 +4284,7 @@ msgstr ""
 
 #: lib/tcg_cheap_web/page_markdown.ex:161
 #, elixir-autogen, elixir-format
-msgid "Najpierw produkty na stanie w sklepach, potem najnowsze; angielskie wydania. Pełna lista rozszerzeń: %{url}"
+msgid "Najpierw produkty na stanie w sklepach, potem najnowsze; angielskie wydania."
 msgstr ""
 
 #: lib/tcg_cheap_web/page_markdown.ex:1060
@@ -4411,11 +4411,6 @@ msgstr ""
 #: lib/tcg_cheap_web/page_markdown.ex:738
 #, elixir-autogen
 msgid "Werdykt"
-msgstr ""
-
-#: lib/tcg_cheap_web/page_markdown.ex:1080
-#, elixir-autogen
-msgid "Wydanie: %{edition}"
 msgstr ""
 
 #: lib/tcg_cheap_web/page_markdown.ex:1033

@@ -9,25 +9,29 @@ defmodule TcgCheapWeb.SiteComponents do
   alias TcgCheap.Sealed.ShopDirectory
   alias TcgCheapWeb.{Article, Format, Languages, Paths, Region, SEO}
 
-  # The footer's guides: every topic the region lists a page on. Poland's three
-  # keep the chrome's names; a region's own article is named as it is written,
-  # in its language, which the link states (the chrome around it stays the
-  # visitor's). A region that keeps its articles out of its menus shows only
-  # its own pages (`TcgCheapWeb.Article.listed_topics/1`).
-  defp footer_guides do
+  @doc """
+  The guides the footer and the home page's Markdown link: every topic the
+  region lists a page on. Poland's three keep the chrome's names; a region's
+  own article is named as it is written, in its language, which the link states
+  (the chrome around it stays the visitor's). A region that keeps its articles
+  out of its menus shows only its own pages
+  (`TcgCheapWeb.Article.listed_topics/1`).
+  """
+  @spec guides() :: [%{path: String.t(), title: String.t(), lang: String.t() | false}]
+  def guides do
     region = Region.current()
 
     for topic <- Article.listed_topics(region),
         path = Paths.page_path(region, {:article, topic}) do
       own? = not Map.has_key?(region.pages, topic)
-      %{path: path, title: footer_guide_title(region, topic), lang: own? && region.language}
+      %{path: path, title: guide_title(region, topic), lang: own? && region.language}
     end
   end
 
-  defp footer_guide_title(%{pages: pages}, topic) when is_map_key(pages, topic),
+  defp guide_title(%{pages: pages}, topic) when is_map_key(pages, topic),
     do: built_in_title(topic)
 
-  defp footer_guide_title(region, topic) do
+  defp guide_title(region, topic) do
     Gettext.with_locale(TcgCheapWeb.Gettext, region.language, fn ->
       module = Article.for_topic(region, topic) || raise "no article #{topic}"
       Article.link_title(module, region)
@@ -272,7 +276,7 @@ defmodule TcgCheapWeb.SiteComponents do
 
     assigns =
       assign(assigns,
-        guides: footer_guides(),
+        guides: guides(),
         shops?: shops?,
         graded?: graded?,
         graded_path: graded_path
