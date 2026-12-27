@@ -5267,8 +5267,8 @@ msgstr "Vrstni red"
 
 #: lib/tcg_cheap_web/live/browse_live.ex:1009
 #, elixir-autogen, elixir-format
-msgid "Kolejność według ceny z ofert sklepów, które sprawdza ten poradnik."
-msgstr "Vrstni red po ceni iz ponudb trgovin, ki jih preverja ta vodnik."
+msgid "Kolejność według ceny z ofert sklepów, które sprawdzamy."
+msgstr "Vrstni red po ceni iz ponudb trgovin, ki jih preverjamo."
 
 #: lib/tcg_cheap_web/shops_text.ex:250
 #, elixir-autogen, elixir-format

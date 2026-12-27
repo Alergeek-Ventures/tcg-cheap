@@ -5157,8 +5157,8 @@ msgstr "Volgorde"
 
 #: lib/tcg_cheap_web/live/browse_live.ex:1009
 #, elixir-autogen, elixir-format
-msgid "Kolejność według ceny z ofert sklepów, które sprawdza ten poradnik."
-msgstr "Volgorde op prijs uit de aanbiedingen van de winkels die deze gids controleert."
+msgid "Kolejność według ceny z ofert sklepów, które sprawdzamy."
+msgstr "Volgorde op prijs uit de aanbiedingen van de winkels die we controleren."
 
 #: lib/tcg_cheap_web/shops_text.ex:250
 #, elixir-autogen, elixir-format

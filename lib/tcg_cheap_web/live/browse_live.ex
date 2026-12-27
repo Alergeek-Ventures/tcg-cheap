@@ -999,7 +999,7 @@ defmodule TcgCheapWeb.BrowseLive do
                 id="guide-sort-note"
                 class="guide-note guide-sort-note"
               >
-                {gettext("Kolejność według ceny z ofert sklepów, które sprawdza ten poradnik.")}
+                {gettext("Kolejność według ceny z ofert sklepów, które sprawdzamy.")}
               </p>
               <ul
                 id="guide-products"
