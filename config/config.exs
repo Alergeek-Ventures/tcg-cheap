@@ -241,17 +241,19 @@ config :phoenix, :json_library, Jason
 
 # The visitor's location (connect params and the location control's events)
 # must never reach the logs; see TcgCheapWeb.VisitorLocation. Nor may the
-# session's CSRF token, which LiveView sends in its connect params.
-config :phoenix, :filter_parameters, ["password", "location", "_csrf_token"]
+# session's CSRF token, which LiveView sends in its connect params, or the push
+# subscription of a price alert, with which anybody could cancel the alert.
+config :phoenix, :filter_parameters, ["password", "location", "subscription", "_csrf_token"]
 
 # Error reporting; runtime.exs sets the DSN, environment and release. Sentry's
 # scrubber covers request params, LiveView event breadcrumbs and stacktrace
-# variables, so it also gets the visitor's location key.
+# variables, so it also gets the keys of the visitor's location and of a price
+# alert's push subscription.
 config :sentry,
   enable_source_code_context: true,
   root_source_code_paths: [File.cwd!()],
   in_app_otp_apps: [:tcg_cheap],
-  scrubber: [param_keys: ["location"]],
+  scrubber: [param_keys: ["location", "subscription"]],
   # Attaches Sentry's logger handler, which reports crashes after
   # TcgCheapWeb.LocationLogFilter; prod.exs also sends logs. Bandit logs a
   # crashed request under the :bandit domain, which Sentry skips by default (it

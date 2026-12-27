@@ -11,8 +11,6 @@ defmodule TcgCheapWeb.ProductLive.PriceAlert do
 
   use Gettext, backend: TcgCheapWeb.Gettext
 
-  import Phoenix.LiveView, only: [connected?: 1]
-
   alias TcgCheap.Alerts
   alias TcgCheap.Alerts.WebPush
   alias TcgCheapWeb.Analytics
@@ -43,12 +41,14 @@ defmodule TcgCheapWeb.ProductLive.PriceAlert do
   @spec handle_event(String.t(), map(), Phoenix.LiveView.Socket.t()) ::
           Phoenix.LiveView.Socket.t()
   def handle_event("alert-restore", params, socket) do
-    if stored(params["endpoint"], socket),
+    if stored(params["subscription"], socket),
       do: assign(socket, :alert, :on),
       else: assign(socket, :alert, :off)
   end
 
-  def handle_event("alert-on", %{"endpoint" => endpoint, "keys" => %{} = keys}, socket) do
+  def handle_event("alert-on", %{"subscription" => subscription}, socket) do
+    %{"endpoint" => endpoint, "keys" => %{} = keys} = subscription
+
     %{page: %{product: product}, region: region, locale: locale, waits_for: waits_for} =
       socket.assigns
 
@@ -72,11 +72,14 @@ defmodule TcgCheapWeb.ProductLive.PriceAlert do
   end
 
   def handle_event("alert-off", params, socket) do
-    if alert = stored(params["endpoint"], socket), do: Alerts.drop_price_alert!(alert)
+    socket = assign(socket, :alert, :off)
 
-    socket
-    |> assign(:alert, :off)
-    |> Analytics.track("price_alert_removed", %{waits_for: socket.assigns.waits_for})
+    if alert = stored(params["subscription"], socket) do
+      Alerts.drop_price_alert!(alert)
+      Analytics.track(socket, "price_alert_removed", %{waits_for: alert.waits_for})
+    else
+      socket
+    end
   end
 
   def handle_event("alert-blocked", _params, socket) do
@@ -93,23 +96,23 @@ defmodule TcgCheapWeb.ProductLive.PriceAlert do
     |> Analytics.track("price_alert_failed", %{reason: reason})
   end
 
-  defp stored(endpoint, socket) when is_binary(endpoint) do
+  defp stored(%{"endpoint" => endpoint}, socket) do
     %{page: %{product: product}, region: region} = socket.assigns
-    if connected?(socket), do: Alerts.get_price_alert!(endpoint, region.market.code, product.id)
+    Alerts.get_price_alert!(endpoint, region.market.code, product.id)
   end
 
-  defp stored(_endpoint, _socket), do: nil
+  defp stored(nil, _socket), do: nil
 
   attr :waits_for, :atom, required: true
   attr :state, :atom, required: true, values: [:unknown, :off, :on, :blocked, :failed]
 
   def price_alert(assigns) do
-    assigns = assign(assigns, :key, assigns.waits_for && WebPush.public_key())
+    assigns = assign(assigns, :key, WebPush.public_key())
 
     ~H"""
     <div :if={@key} id="price-alert" class="price-alert" phx-hook="PriceAlert" data-key={@key}>
       <button
-        :if={@state != :unknown}
+        :if={@state == :on or (@waits_for && @state != :unknown)}
         id="price-alert-toggle"
         type="button"
         aria-pressed={to_string(@state == :on)}
