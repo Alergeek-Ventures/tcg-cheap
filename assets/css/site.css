@@ -1237,6 +1237,8 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
   .guide-world .guide-search { block-size: auto; flex-wrap: wrap; }
   .guide-world #guide-search-form { flex-basis: 100%; min-block-size: var(--guide-search-size); }
   .guide-world .guide-mode { block-size: var(--guide-tabs-size); border-block-start: 1px solid var(--rule); border-inline-start: 0; flex-basis: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: clip; }
+  /* the folding row clips what stands out of it, so the count stays inside its tab */
+  .guide-world .guide-mode .guide-chosen { inset-block-start: 0; }
   .guide-world .guide-search[data-stuck]:not(:has(.guide-pop[open], .guide-mode :focus-visible)) .guide-mode { block-size: 0; border-block-start-color: transparent; }
   @media (prefers-reduced-motion: no-preference) { .guide-world .guide-mode { transition: block-size .2s ease-out, border-color .2s ease-out; } }
 }
