@@ -137,7 +137,7 @@ defmodule TcgCheapWeb.Articles.Netherlands.WhereToBuy do
         "Naar Nederland " <>
           abroad_ships(rows.abroad) <>
           " ook %{count} " <>
-          abroad_shops(rows.abroad) <> " met bekende verzendkosten; hieronder staan de laagste.",
+          abroad_shops(rows.abroad) <> " met bekende verzendkosten; hieronder van laag naar hoog.",
       abroad_unpriced: abroad_unpriced(rows.unpriced_abroad),
       # https://unicorncards.co.uk/international_shipping (2026-12-26): VAT and
       # import duties are prepaid on orders to the EU (IOSS, so up to 150 EUR).

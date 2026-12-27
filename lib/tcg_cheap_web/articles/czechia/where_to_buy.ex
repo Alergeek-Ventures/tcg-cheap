@@ -130,7 +130,7 @@ defmodule TcgCheapWeb.Articles.Czechia.WhereToBuy do
         "Do Česka cenu dopravy " <>
           abroad_uvadi(rows.abroad) <>
           " %{count} " <>
-          abroad_shops(rows.abroad) <> "; níže ty s nejnižší cenou dopravy.",
+          abroad_shops(rows.abroad) <> "; níže jsou seřazené od nejnižší ceny dopravy.",
       abroad_unpriced: abroad_unpriced(rows.unpriced_abroad),
       # https://unicorncards.co.uk/international_shipping (2026-12-26): VAT and
       # import duties are prepaid on orders to the EU (IOSS, so up to 150 EUR).

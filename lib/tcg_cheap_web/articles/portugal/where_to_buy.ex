@@ -168,7 +168,7 @@ defmodule TcgCheapWeb.Articles.Portugal.WhereToBuy do
 
   defp abroad_basis(count) do
     "Conhecemos o preço do envio para Portugal de %{count} " <>
-      abroad_shops(count) <> "; abaixo as que têm o envio mais barato."
+      abroad_shops(count) <> "; abaixo, do envio mais barato ao mais caro."
   end
 
   defp abroad_none(count) do

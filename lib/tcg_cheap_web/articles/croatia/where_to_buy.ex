@@ -139,7 +139,7 @@ defmodule TcgCheapWeb.Articles.Croatia.WhereToBuy do
         "U Hrvatsku cijenu dostave " <>
           abroad_send(rows.abroad) <>
           " %{count} " <>
-          abroad_shops(rows.abroad) <> "; niže su one s najnižom dostavom.",
+          abroad_shops(rows.abroad) <> "; niže su poredane od najniže cijene dostave.",
       abroad_unpriced: abroad_unpriced(rows.unpriced_abroad),
       # https://unicorncards.co.uk/international_shipping (2026-12-26): VAT and
       # import duties are prepaid on orders to the EU (IOSS, so up to 150 EUR).
