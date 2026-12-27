@@ -464,8 +464,17 @@ defmodule TcgCheapWeb.Articles.Poland.Fakes do
       ") – trend Cardmarket bez dostawy " <>
       Format.price(card.cardmarket) <>
       offer_sentence(card.offer_price, card.shop_name, card.delivery) <>
-      ". " <>
-      link_if(card.path, "Otwórz kartę") <>
+      ". " <> example_warning(card)
+  end
+
+  # Without a shop offer there is one figure, so nothing to compare.
+  defp example_warning(%{offer_price: nil} = card) do
+    "Jeśli ktoś oferuje " <>
+      link_if(card.path, "tę kartę") <> " za ułamek tej kwoty, to sygnał ostrzegawczy."
+  end
+
+  defp example_warning(card) do
+    link_if(card.path, "Otwórz kartę") <>
       " i porównaj obie liczby: jeśli ktoś oferuje tę kartę za ułamek tych kwot, " <>
       "to sygnał ostrzegawczy."
   end
