@@ -14,107 +14,185 @@ msgstr ""
 
 #. booster
 msgid "30th Celebration (6 kart)"
-msgstr "30th Celebration (6 karet)"
+msgid_plural "30th Celebration (6 kart)"
+msgstr[0] "30th Celebration (6 karet)"
+msgstr[1] "30th Celebration (6 karet)"
+msgstr[2] "30th Celebration (6 karet)"
 
 #. booster
 msgid "Azure Shadow (25 kart; Roar lub Pursuit)"
-msgstr "Azure Shadow (25 karet; Roar nebo Pursuit)"
+msgid_plural "Azure Shadow (25 kart; Roar lub Pursuit)"
+msgstr[0] "Azure Shadow (25 karet; Roar nebo Pursuit)"
+msgstr[1] "Azure Shadow (25 karet; Roar nebo Pursuit)"
+msgstr[2] "Azure Shadow (25 karet; Roar nebo Pursuit)"
 
 #. booster
 msgid "Battle Partners (5 kart)"
-msgstr "Battle Partners (5 karet)"
+msgid_plural "Battle Partners (5 kart)"
+msgstr[0] "Battle Partners (5 karet)"
+msgstr[1] "Battle Partners (5 karet)"
+msgstr[2] "Battle Partners (5 karet)"
 
 #. booster
 msgid "Blade Awakening (5 kart)"
-msgstr "Blade Awakening (5 karet)"
+msgid_plural "Blade Awakening (5 kart)"
+msgstr[0] "Blade Awakening (5 karet)"
+msgstr[1] "Blade Awakening (5 karet)"
+msgstr[2] "Blade Awakening (5 karet)"
 
 #. booster
 msgid "Bonus Round (5 kart)"
-msgstr "Bonus Round (5 karet)"
+msgid_plural "Bonus Round (5 kart)"
+msgstr[0] "Bonus Round (5 karet)"
+msgstr[1] "Bonus Round (5 karet)"
+msgstr[2] "Bonus Round (5 karet)"
 
 #. booster
 msgid "Brave Stars (25 kart; Charm lub Brave)"
-msgstr "Brave Stars (25 karet; Charm nebo Brave)"
+msgid_plural "Brave Stars (25 kart; Charm lub Brave)"
+msgstr[0] "Brave Stars (25 karet; Charm nebo Brave)"
+msgstr[1] "Brave Stars (25 karet; Charm nebo Brave)"
+msgstr[2] "Brave Stars (25 karet; Charm nebo Brave)"
 
 #. booster
 msgid "Brilliant Fantasy (5 kart)"
-msgstr "Brilliant Fantasy (5 karet)"
+msgid_plural "Brilliant Fantasy (5 kart)"
+msgstr[0] "Brilliant Fantasy (5 karet)"
+msgstr[1] "Brilliant Fantasy (5 karet)"
+msgstr[2] "Brilliant Fantasy (5 karet)"
 
 #. booster
 msgid "Brilliant Fantasy (jumbo, 20 kart)"
-msgstr "Brilliant Fantasy (jumbo, 20 karet)"
+msgid_plural "Brilliant Fantasy (jumbo, 20 kart)"
+msgstr[0] "Brilliant Fantasy (jumbo, 20 karet)"
+msgstr[1] "Brilliant Fantasy (jumbo, 20 karet)"
+msgstr[2] "Brilliant Fantasy (jumbo, 20 karet)"
 
 #. booster
 msgid "Chasing Glory Together (20 kart)"
-msgstr "Chasing Glory Together (20 karet)"
+msgid_plural "Chasing Glory Together (20 kart)"
+msgstr[0] "Chasing Glory Together (20 karet)"
+msgstr[1] "Chasing Glory Together (20 karet)"
+msgstr[2] "Chasing Glory Together (20 karet)"
 
 #. booster
 msgid "Chasing Glory Together (5 kart)"
-msgstr "Chasing Glory Together (5 karet)"
+msgid_plural "Chasing Glory Together (5 kart)"
+msgstr[0] "Chasing Glory Together (5 karet)"
+msgstr[1] "Chasing Glory Together (5 karet)"
+msgstr[2] "Chasing Glory Together (5 karet)"
 
 #. booster
 msgid "Collect 151 Gathering (20 kart)"
-msgstr "Collect 151 Gathering (20 karet)"
+msgid_plural "Collect 151 Gathering (20 kart)"
+msgstr[0] "Collect 151 Gathering (20 karet)"
+msgstr[1] "Collect 151 Gathering (20 karet)"
+msgstr[2] "Collect 151 Gathering (20 karet)"
 
 #. booster
 msgid "Collect 151 Hope (20 kart)"
-msgstr "Collect 151 Hope (20 karet)"
+msgid_plural "Collect 151 Hope (20 kart)"
+msgstr[0] "Collect 151 Hope (20 karet)"
+msgstr[1] "Collect 151 Hope (20 karet)"
+msgstr[2] "Collect 151 Hope (20 karet)"
 
 #. booster
 msgid "Collect 151 Hope (5 kart)"
-msgstr "Collect 151 Hope (5 karet)"
+msgid_plural "Collect 151 Hope (5 kart)"
+msgstr[0] "Collect 151 Hope (5 karet)"
+msgstr[1] "Collect 151 Hope (5 karet)"
+msgstr[2] "Collect 151 Hope (5 karet)"
 
 #. booster
 msgid "Collect 151 Journey (20 kart)"
-msgstr "Collect 151 Journey (20 karet)"
+msgid_plural "Collect 151 Journey (20 kart)"
+msgstr[0] "Collect 151 Journey (20 karet)"
+msgstr[1] "Collect 151 Journey (20 karet)"
+msgstr[2] "Collect 151 Journey (20 karet)"
 
 #. booster
 msgid "Collect 151 Journey (5 kart)"
-msgstr "Collect 151 Journey (5 karet)"
+msgid_plural "Collect 151 Journey (5 kart)"
+msgstr[0] "Collect 151 Journey (5 karet)"
+msgstr[1] "Collect 151 Journey (5 karet)"
+msgstr[2] "Collect 151 Journey (5 karet)"
 
 #. booster
 msgid "Collect 151 Surprise (20 kart)"
-msgstr "Collect 151 Surprise (20 karet)"
+msgid_plural "Collect 151 Surprise (20 kart)"
+msgstr[0] "Collect 151 Surprise (20 karet)"
+msgstr[1] "Collect 151 Surprise (20 karet)"
+msgstr[2] "Collect 151 Surprise (20 karet)"
 
 #. booster
 msgid "Collect 151 Surprise (5 kart)"
-msgstr "Collect 151 Surprise (5 karet)"
+msgid_plural "Collect 151 Surprise (5 kart)"
+msgstr[0] "Collect 151 Surprise (5 karet)"
+msgstr[1] "Collect 151 Surprise (5 karet)"
+msgstr[2] "Collect 151 Surprise (5 karet)"
 
 #. booster
 msgid "Dark Crystal Blaze (20 kart)"
-msgstr "Dark Crystal Blaze (20 karet)"
+msgid_plural "Dark Crystal Blaze (20 kart)"
+msgstr[0] "Dark Crystal Blaze (20 karet)"
+msgstr[1] "Dark Crystal Blaze (20 karet)"
+msgstr[2] "Dark Crystal Blaze (20 karet)"
 
 #. booster
 msgid "Dark Crystal Blaze (5 kart)"
-msgstr "Dark Crystal Blaze (5 karet)"
+msgid_plural "Dark Crystal Blaze (5 kart)"
+msgstr[0] "Dark Crystal Blaze (5 karet)"
+msgstr[1] "Dark Crystal Blaze (5 karet)"
+msgstr[2] "Dark Crystal Blaze (5 karet)"
 
 #. booster
 msgid "Fearless Terastal (5 kart)"
-msgstr "Fearless Terastal (5 karet)"
+msgid_plural "Fearless Terastal (5 kart)"
+msgstr[0] "Fearless Terastal (5 karet)"
+msgstr[1] "Fearless Terastal (5 karet)"
+msgstr[2] "Fearless Terastal (5 karet)"
 
 #. booster
 msgid "Flame Dance of the End (6 kart)"
-msgstr "Flame Dance of the End (6 karet)"
+msgid_plural "Flame Dance of the End (6 kart)"
+msgstr[0] "Flame Dance of the End (6 karet)"
+msgstr[1] "Flame Dance of the End (6 karet)"
+msgstr[2] "Flame Dance of the End (6 karet)"
 
 #. booster
 msgid "Gem Pack Vol. 1 (4 karty holo)"
-msgstr "Gem Pack Vol. 1 (4 holo karty)"
+msgid_plural "Gem Pack Vol. 1 (4 karty holo)"
+msgstr[0] "Gem Pack Vol. 1 (4 holo karty)"
+msgstr[1] "Gem Pack Vol. 1 (4 holo karty)"
+msgstr[2] "Gem Pack Vol. 1 (4 holo karty)"
 
 #. booster
 msgid "Gem Pack Vol. 7 (4 karty holo)"
-msgstr "Gem Pack Vol. 7 (4 holo karty)"
+msgid_plural "Gem Pack Vol. 7 (4 karty holo)"
+msgstr[0] "Gem Pack Vol. 7 (4 holo karty)"
+msgstr[1] "Gem Pack Vol. 7 (4 holo karty)"
+msgstr[2] "Gem Pack Vol. 7 (4 holo karty)"
 
 #. booster
 msgid "losowe Brave Stars (5 kart, co najmniej 10 z każdej podserii)"
-msgstr "Brave Stars (náhodný, 5 karet, alespoň 10 z každé podsérie)"
+msgid_plural "losowe Brave Stars (5 kart, co najmniej 10 z każdej podserii)"
+msgstr[0] "Brave Stars (náhodný, 5 karet, alespoň 10 z každé podsérie)"
+msgstr[1] "Brave Stars (náhodný, 5 karet, alespoň 10 z každé podsérie)"
+msgstr[2] "Brave Stars (náhodný, 5 karet, alespoň 10 z každé podsérie)"
 
 #. booster
 msgid "losowe Brave Stars (jumbo, 25 kart)"
-msgstr "Brave Stars (náhodný, jumbo, 25 karet)"
+msgid_plural "losowe Brave Stars (jumbo, 25 kart)"
+msgstr[0] "Brave Stars (náhodný, jumbo, 25 karet)"
+msgstr[1] "Brave Stars (náhodný, jumbo, 25 karet)"
+msgstr[2] "Brave Stars (náhodný, jumbo, 25 karet)"
 
 #. booster
 msgid "losowy Primordial Arts (jumbo, 25 kart)"
-msgstr "Primordial Arts (náhodný, jumbo, 25 karet)"
+msgid_plural "losowy Primordial Arts (jumbo, 25 kart)"
+msgstr[0] "Primordial Arts (náhodný, jumbo, 25 karet)"
+msgstr[1] "Primordial Arts (náhodný, jumbo, 25 karet)"
+msgstr[2] "Primordial Arts (náhodný, jumbo, 25 karet)"
 
 #. booster
 msgid "Mega Brave (2 booster boxy)"
@@ -122,39 +200,66 @@ msgstr "Mega Brave (2 Booster Boxy)"
 
 #. booster
 msgid "Mega Brave (5 kart)"
-msgstr "Mega Brave (5 karet)"
+msgid_plural "Mega Brave (5 kart)"
+msgstr[0] "Mega Brave (5 karet)"
+msgstr[1] "Mega Brave (5 karet)"
+msgstr[2] "Mega Brave (5 karet)"
 
 #. booster
 msgid "Mega Symphonia (5 kart)"
-msgstr "Mega Symphonia (5 karet)"
+msgid_plural "Mega Symphonia (5 kart)"
+msgstr[0] "Mega Symphonia (5 karet)"
+msgstr[1] "Mega Symphonia (5 karet)"
+msgstr[2] "Mega Symphonia (5 karet)"
 
 #. booster
 msgid "Nine Colors Gathering (25 kart; Friends lub Origin)"
-msgstr "Nine Colors Gathering (25 karet; Friends nebo Origin)"
+msgid_plural "Nine Colors Gathering (25 kart; Friends lub Origin)"
+msgstr[0] "Nine Colors Gathering (25 karet; Friends nebo Origin)"
+msgstr[1] "Nine Colors Gathering (25 karet; Friends nebo Origin)"
+msgstr[2] "Nine Colors Gathering (25 karet; Friends nebo Origin)"
 
 #. booster
 msgid "Polychromatic Gathering Friend (25 kart)"
-msgstr "Polychromatic Gathering Friend (25 karet)"
+msgid_plural "Polychromatic Gathering Friend (25 kart)"
+msgstr[0] "Polychromatic Gathering Friend (25 karet)"
+msgstr[1] "Polychromatic Gathering Friend (25 karet)"
+msgstr[2] "Polychromatic Gathering Friend (25 karet)"
 
 #. booster
 msgid "Polychromatic Gathering Origin (25 kart)"
-msgstr "Polychromatic Gathering Origin (25 karet)"
+msgid_plural "Polychromatic Gathering Origin (25 kart)"
+msgstr[0] "Polychromatic Gathering Origin (25 karet)"
+msgstr[1] "Polychromatic Gathering Origin (25 karet)"
+msgstr[2] "Polychromatic Gathering Origin (25 karet)"
 
 #. booster
 msgid "Radiant Energy Vol. 2 (2 losowe karty)"
-msgstr "Radiant Energy Vol. 2 (2 náhodné karty)"
+msgid_plural "Radiant Energy Vol. 2 (2 losowe karty)"
+msgstr[0] "Radiant Energy Vol. 2 (2 náhodné karty)"
+msgstr[1] "Radiant Energy Vol. 2 (2 náhodné karty)"
+msgstr[2] "Radiant Energy Vol. 2 (2 náhodné karty)"
 
 #. booster
 msgid "Stellar Crystal (20 kart)"
-msgstr "Stellar Crystal (20 karet)"
+msgid_plural "Stellar Crystal (20 kart)"
+msgstr[0] "Stellar Crystal (20 karet)"
+msgstr[1] "Stellar Crystal (20 karet)"
+msgstr[2] "Stellar Crystal (20 karet)"
 
 #. booster
 msgid "Stellar Crystal (5 kart)"
-msgstr "Stellar Crystal (5 karet)"
+msgid_plural "Stellar Crystal (5 kart)"
+msgstr[0] "Stellar Crystal (5 karet)"
+msgstr[1] "Stellar Crystal (5 karet)"
+msgstr[2] "Stellar Crystal (5 karet)"
 
 #. booster
 msgid "Terastal Gathering (10 kart)"
-msgstr "Terastal Gathering (10 karet)"
+msgid_plural "Terastal Gathering (10 kart)"
+msgstr[0] "Terastal Gathering (10 karet)"
+msgstr[1] "Terastal Gathering (10 karet)"
+msgstr[2] "Terastal Gathering (10 karet)"
 
 #. booster
 msgid "Trick or Trade"
@@ -162,7 +267,10 @@ msgstr "Trick or Trade"
 
 #. booster
 msgid "True Mystery (5 kart)"
-msgstr "True Mystery (5 karet)"
+msgid_plural "True Mystery (5 kart)"
+msgstr[0] "True Mystery (5 karet)"
+msgstr[1] "True Mystery (5 karet)"
+msgstr[2] "True Mystery (5 karet)"
 
 #. card
 msgid "Matching reverse holo card (random, matches the figure)"
@@ -2735,11 +2843,17 @@ msgstr "přívěsek s Pikachu"
 
 #. booster
 msgid "losowe Azure Shadow (5 kart, co najmniej 10 z każdej podserii)"
-msgstr "Azure Shadow (náhodný, 5 karet, alespoň 10 z každé podsérie)"
+msgid_plural "losowe Azure Shadow (5 kart, co najmniej 10 z każdej podserii)"
+msgstr[0] "Azure Shadow (náhodný, 5 karet, alespoň 10 z každé podsérie)"
+msgstr[1] "Azure Shadow (náhodný, 5 karet, alespoň 10 z každé podsérie)"
+msgstr[2] "Azure Shadow (náhodný, 5 karet, alespoň 10 z každé podsérie)"
 
 #. booster
 msgid "Radiant Energy Vol. 3 (2 losowe karty)"
-msgstr "Radiant Energy Vol. 3 (2 náhodné karty)"
+msgid_plural "Radiant Energy Vol. 3 (2 losowe karty)"
+msgstr[0] "Radiant Energy Vol. 3 (2 náhodné karty)"
+msgstr[1] "Radiant Energy Vol. 3 (2 náhodné karty)"
+msgstr[2] "Radiant Energy Vol. 3 (2 náhodné karty)"
 
 #. contents item
 msgid "Booster Box z dodatku Snow Hazard"
@@ -2755,15 +2869,24 @@ msgstr "brožura se seznamem karet Black Bolt/White Flare"
 
 #. contents item
 msgid "Vivid Portrayals (Indigo) (5 kart)"
-msgstr "Vivid Portrayals (Indigo) (5 karet)"
+msgid_plural "Vivid Portrayals (Indigo) (5 kart)"
+msgstr[0] "Vivid Portrayals (Indigo) (5 karet)"
+msgstr[1] "Vivid Portrayals (Indigo) (5 karet)"
+msgstr[2] "Vivid Portrayals (Indigo) (5 karet)"
 
 #. contents item
 msgid "Black Bolt (5 kart)"
-msgstr "Black Bolt (5 karet)"
+msgid_plural "Black Bolt (5 kart)"
+msgstr[0] "Black Bolt (5 karet)"
+msgstr[1] "Black Bolt (5 karet)"
+msgstr[2] "Black Bolt (5 karet)"
 
 #. contents item
 msgid "White Flare (5 kart)"
-msgstr "White Flare (5 karet)"
+msgid_plural "White Flare (5 kart)"
+msgstr[0] "White Flare (5 karet)"
+msgstr[1] "White Flare (5 karet)"
+msgstr[2] "White Flare (5 karet)"
 
 #. contents item
 msgid "losowa karta z dodatku Legendary Heartbeat (w tym 1 holo)"
@@ -2778,19 +2901,31 @@ msgstr "Booster Box ze setu Future Flash"
 
 #. booster
 msgid "Black Bolt (jumbo, 20 kart)"
-msgstr "Black Bolt (jumbo, 20 karet)"
+msgid_plural "Black Bolt (jumbo, 20 kart)"
+msgstr[0] "Black Bolt (jumbo, 20 karet)"
+msgstr[1] "Black Bolt (jumbo, 20 karet)"
+msgstr[2] "Black Bolt (jumbo, 20 karet)"
 
 #. booster
 msgid "White Flare (jumbo, 20 kart)"
-msgstr "White Flare (jumbo, 20 karet)"
+msgid_plural "White Flare (jumbo, 20 kart)"
+msgstr[0] "White Flare (jumbo, 20 karet)"
+msgstr[1] "White Flare (jumbo, 20 karet)"
+msgstr[2] "White Flare (jumbo, 20 karet)"
 
 #. booster
 msgid "Stellar Crystal (jumbo, 20 kart)"
-msgstr "Stellar Crystal (jumbo, 20 karet)"
+msgid_plural "Stellar Crystal (jumbo, 20 kart)"
+msgstr[0] "Stellar Crystal (jumbo, 20 karet)"
+msgstr[1] "Stellar Crystal (jumbo, 20 karet)"
+msgstr[2] "Stellar Crystal (jumbo, 20 karet)"
 
 #. booster
 msgid "Vivid Portrayals: Obsidian (jumbo, 25 kart)"
-msgstr "Vivid Portrayals: Obsidian (jumbo, 25 karet)"
+msgid_plural "Vivid Portrayals: Obsidian (jumbo, 25 kart)"
+msgstr[0] "Vivid Portrayals: Obsidian (jumbo, 25 karet)"
+msgstr[1] "Vivid Portrayals: Obsidian (jumbo, 25 karet)"
+msgstr[2] "Vivid Portrayals: Obsidian (jumbo, 25 karet)"
 
 #. deck
 msgid "Rayquaza (30 kart, wersja portugalska)"
@@ -2934,15 +3069,24 @@ msgstr "náhodný kovový puzzle magnet s Pokémonem (1 ze 151)"
 
 #. booster
 msgid "Eternal Birth, Miracle Journey, Fearless Terastal lub Bonus Round (5 kart)"
-msgstr "Eternal Birth, Miracle Journey, Fearless Terastal nebo Bonus Round (5 karet)"
+msgid_plural "Eternal Birth, Miracle Journey, Fearless Terastal lub Bonus Round (5 kart)"
+msgstr[0] "Eternal Birth, Miracle Journey, Fearless Terastal nebo Bonus Round (5 karet)"
+msgstr[1] "Eternal Birth, Miracle Journey, Fearless Terastal nebo Bonus Round (5 karet)"
+msgstr[2] "Eternal Birth, Miracle Journey, Fearless Terastal nebo Bonus Round (5 karet)"
 
 #. booster
 msgid "Bonus Round, Dark Crystal Blaze lub True Mystery (20 kart)"
-msgstr "Bonus Round, Dark Crystal Blaze nebo True Mystery (20 karet)"
+msgid_plural "Bonus Round, Dark Crystal Blaze lub True Mystery (20 kart)"
+msgstr[0] "Bonus Round, Dark Crystal Blaze nebo True Mystery (20 karet)"
+msgstr[1] "Bonus Round, Dark Crystal Blaze nebo True Mystery (20 karet)"
+msgstr[2] "Bonus Round, Dark Crystal Blaze nebo True Mystery (20 karet)"
 
 #. booster
 msgid "Collect 151 Surprise lub Collect 151 Gathering (20 kart)"
-msgstr "Collect 151 Surprise nebo Collect 151 Gathering (20 karet)"
+msgid_plural "Collect 151 Surprise lub Collect 151 Gathering (20 kart)"
+msgstr[0] "Collect 151 Surprise nebo Collect 151 Gathering (20 karet)"
+msgstr[1] "Collect 151 Surprise nebo Collect 151 Gathering (20 karet)"
+msgstr[2] "Collect 151 Surprise nebo Collect 151 Gathering (20 karet)"
 
 #. booster
 msgid "Travel Special Pack (2 losowe karty)"
@@ -2950,4 +3094,195 @@ msgstr "Travel Special Pack (2 náhodné karty)"
 
 #. booster
 msgid "Blade Awakening (20 kart)"
-msgstr "Blade Awakening (20 karet)"
+msgid_plural "Blade Awakening (20 kart)"
+msgstr[0] "Blade Awakening (20 karet)"
+msgstr[1] "Blade Awakening (20 karet)"
+msgstr[2] "Blade Awakening (20 karet)"
+
+#. contents item
+msgid "losowa karta z dodatku Rebel Clash"
+msgid_plural "losowa karta z dodatku Rebel Clash"
+msgstr[0] "náhodná karta ze setu Rebel Clash"
+msgstr[1] "náhodné karty ze setu Rebel Clash"
+msgstr[2] "náhodných karet ze setu Rebel Clash"
+
+#. contents item
+msgid "losowa karta z dodatku Burning Shadows"
+msgid_plural "losowa karta z dodatku Burning Shadows"
+msgstr[0] "náhodná karta ze setu Burning Shadows"
+msgstr[1] "náhodné karty ze setu Burning Shadows"
+msgstr[2] "náhodných karet ze setu Burning Shadows"
+
+#. contents item
+msgid "losowa karta z dodatku Unbroken Bonds"
+msgid_plural "losowa karta z dodatku Unbroken Bonds"
+msgstr[0] "náhodná karta ze setu Unbroken Bonds"
+msgstr[1] "náhodné karty ze setu Unbroken Bonds"
+msgstr[2] "náhodných karet ze setu Unbroken Bonds"
+
+#. contents item
+msgid "losowa karta z dodatku Unified Minds"
+msgid_plural "losowa karta z dodatku Unified Minds"
+msgstr[0] "náhodná karta ze setu Unified Minds"
+msgstr[1] "náhodné karty ze setu Unified Minds"
+msgstr[2] "náhodných karet ze setu Unified Minds"
+
+#. contents item
+msgid "losowa karta z dodatku Ultra Prism"
+msgid_plural "losowa karta z dodatku Ultra Prism"
+msgstr[0] "náhodná karta ze setu Ultra Prism"
+msgstr[1] "náhodné karty ze setu Ultra Prism"
+msgstr[2] "náhodných karet ze setu Ultra Prism"
+
+#. contents item
+msgid "losowa karta z dodatku Sky Legend"
+msgid_plural "losowa karta z dodatku Sky Legend"
+msgstr[0] "náhodná karta ze setu Sky Legend"
+msgstr[1] "náhodné karty ze setu Sky Legend"
+msgstr[2] "náhodných karet ze setu Sky Legend"
+
+#. contents item
+msgid "losowa karta z dodatku Remix Bout"
+msgid_plural "losowa karta z dodatku Remix Bout"
+msgstr[0] "náhodná karta ze setu Remix Bout"
+msgstr[1] "náhodné karty ze setu Remix Bout"
+msgstr[2] "náhodných karet ze setu Remix Bout"
+
+#. contents item
+msgid "losowa karta z dodatku Towering Perfection"
+msgid_plural "losowa karta z dodatku Towering Perfection"
+msgstr[0] "náhodná karta ze setu Towering Perfection"
+msgstr[1] "náhodné karty ze setu Towering Perfection"
+msgstr[2] "náhodných karet ze setu Towering Perfection"
+
+#. contents item
+msgid "losowa karta z dodatku Brave Stars (w tym 1 holo)"
+msgid_plural "losowa karta z dodatku Brave Stars (w tym 1 holo)"
+msgstr[0] "náhodná karta ze setu Brave Stars (z toho 1 holo)"
+msgstr[1] "náhodné karty ze setu Brave Stars (z toho 1 holo)"
+msgstr[2] "náhodných karet ze setu Brave Stars (z toho 1 holo)"
+
+#. contents item
+msgid "losowa karta z dodatku Azure Shadow (w tym 1 holo)"
+msgid_plural "losowa karta z dodatku Azure Shadow (w tym 1 holo)"
+msgstr[0] "náhodná karta ze setu Azure Shadow (z toho 1 holo)"
+msgstr[1] "náhodné karty ze setu Azure Shadow (z toho 1 holo)"
+msgstr[2] "náhodných karet ze setu Azure Shadow (z toho 1 holo)"
+
+#. contents item
+msgid "losowa karta holo z dodatku Return of the Dragon"
+msgid_plural "losowa karta holo z dodatku Return of the Dragon"
+msgstr[0] "náhodná holo karta ze setu Return of the Dragon"
+msgstr[1] "náhodné holo karty ze setu Return of the Dragon"
+msgstr[2] "náhodných holo karet ze setu Return of the Dragon"
+
+#. promo card
+msgid "losowa (1 z 4: Palafin, Cleffa, Togekiss, Mawile – SVP 036–039)"
+msgid_plural "losowa (1 z 4: Palafin, Cleffa, Togekiss, Mawile – SVP 036–039)"
+msgstr[0] "náhodná (1 ze 4: Palafin, Cleffa, Togekiss, Mawile – SVP 036–039)"
+msgstr[1] "náhodné (1 ze 4: Palafin, Cleffa, Togekiss, Mawile – SVP 036–039)"
+msgstr[2] "náhodných (1 ze 4: Palafin, Cleffa, Togekiss, Mawile – SVP 036–039)"
+
+#. promo card
+msgid "losowa (1 z 4: Thwackey, Infernape, Froslass, Tatsugiri – SVP 115–118)"
+msgid_plural "losowa (1 z 4: Thwackey, Infernape, Froslass, Tatsugiri – SVP 115–118)"
+msgstr[0] "náhodná (1 ze 4: Thwackey, Infernape, Froslass, Tatsugiri – SVP 115–118)"
+msgstr[1] "náhodné (1 ze 4: Thwackey, Infernape, Froslass, Tatsugiri – SVP 115–118)"
+msgstr[2] "náhodných (1 ze 4: Thwackey, Infernape, Froslass, Tatsugiri – SVP 115–118)"
+
+#. promo card
+msgid "losowa (1 z 4: Ledian, Crabominable, Drifblim, Bouffalant – SVP 133–136)"
+msgid_plural "losowa (1 z 4: Ledian, Crabominable, Drifblim, Bouffalant – SVP 133–136)"
+msgstr[0] "náhodná (1 ze 4: Ledian, Crabominable, Drifblim, Bouffalant – SVP 133–136)"
+msgstr[1] "náhodné (1 ze 4: Ledian, Crabominable, Drifblim, Bouffalant – SVP 133–136)"
+msgstr[2] "náhodných (1 ze 4: Ledian, Crabominable, Drifblim, Bouffalant – SVP 133–136)"
+
+#. contents item
+msgid "minipuszka Celebrations"
+msgid_plural "minipuszka Celebrations"
+msgstr[0] "mini plechovka Celebrations"
+msgstr[1] "mini plechovky Celebrations"
+msgstr[2] "mini plechovek Celebrations"
+
+#. contents item
+msgid "Shining Fates mini tin"
+msgid_plural "Shining Fates mini tin"
+msgstr[0] "mini plechovka Shining Fates"
+msgstr[1] "mini plechovky Shining Fates"
+msgstr[2] "mini plechovek Shining Fates"
+
+#. contents item
+msgid "Booster Box z dodatku Paldea Evolved"
+msgstr "Booster Box ze setu Paldea Evolved"
+
+#. contents item
+msgid "Booster Box z dodatku Paradox Rift"
+msgstr "Booster Box ze setu Paradox Rift"
+
+#. contents item
+msgid "Booster Box z dodatku Silver Tempest"
+msgstr "Booster Box ze setu Silver Tempest"
+
+#. contents item
+msgid "Booster Box z dodatku Scarlet & Violet"
+msgstr "Booster Box ze setu Scarlet & Violet"
+
+#. contents item
+msgid "Elite Trainer Box z dodatku Surging Sparks"
+msgstr "Elite Trainer Box ze setu Surging Sparks"
+
+#. contents item
+msgid "Tech Sticker Collection z dodatku Prismatic Evolutions"
+msgstr "Tech Sticker Collection ze setu Prismatic Evolutions"
+
+#. contents item
+msgid "losowy metalowy magnes z motywem Paldei (1 z 61)"
+msgstr "náhodný kovový magnet s motivem Paldey (1 ze 61)"
+
+#. contents item
+msgid "dodatkowa paczka z 1 losową kartą (1 z 14)"
+msgstr "balíček navíc s 1 náhodnou kartou (1 ze 14)"
+
+#. booster
+msgid "Collect 151 Surprise lub Collect 151 Gathering (5 kart)"
+msgid_plural "Collect 151 Surprise lub Collect 151 Gathering (5 kart)"
+msgstr[0] "Collect 151 Surprise nebo Collect 151 Gathering (5 karet)"
+msgstr[1] "Collect 151 Surprise nebo Collect 151 Gathering (5 karet)"
+msgstr[2] "Collect 151 Surprise nebo Collect 151 Gathering (5 karet)"
+
+#. booster
+msgid "Eternal Birth, Miracle Journey, Fearless Terastal, Bonus Round lub Dark Crystal Blaze (5 kart)"
+msgid_plural "Eternal Birth, Miracle Journey, Fearless Terastal, Bonus Round lub Dark Crystal Blaze (5 kart)"
+msgstr[0] "Eternal Birth, Miracle Journey, Fearless Terastal, Bonus Round nebo Dark Crystal Blaze (5 karet)"
+msgstr[1] "Eternal Birth, Miracle Journey, Fearless Terastal, Bonus Round nebo Dark Crystal Blaze (5 karet)"
+msgstr[2] "Eternal Birth, Miracle Journey, Fearless Terastal, Bonus Round nebo Dark Crystal Blaze (5 karet)"
+
+#. booster
+msgid "Dynamax Clash Thunder lub Flame (25 kart)"
+msgid_plural "Dynamax Clash Thunder lub Flame (25 kart)"
+msgstr[0] "Dynamax Clash Thunder nebo Flame (25 karet)"
+msgstr[1] "Dynamax Clash Thunder nebo Flame (25 karet)"
+msgstr[2] "Dynamax Clash Thunder nebo Flame (25 karet)"
+
+#. booster
+msgid "Collect 151 (2 karty)"
+msgid_plural "Collect 151 (2 karty)"
+msgstr[0] "Collect 151 (2 karty)"
+msgstr[1] "Collect 151 (2 karty)"
+msgstr[2] "Collect 151 (2 karty)"
+
+#. booster
+msgid "pakiet ulepszający talię (10 kart)"
+msgstr "balíček na vylepšení balíku (10 karet)"
+
+#. contents item
+msgid "losowa karta z Classic Collection (30th Celebration)"
+msgstr "náhodná karta z Classic Collection (30th Celebration)"
+
+#. promo card
+msgid "losowa karta Pokémon V (1 z 9)"
+msgstr "Pokémon V (náhodně 1 z 9)"
+
+#. promo card
+msgid "losowa karta Pokémon V (1 z 5)"
+msgstr "Pokémon V (náhodně 1 z 5)"

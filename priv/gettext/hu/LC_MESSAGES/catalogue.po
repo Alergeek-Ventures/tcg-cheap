@@ -14,107 +14,159 @@ msgstr ""
 
 #. booster
 msgid "30th Celebration (6 kart)"
-msgstr "30th Celebration (6 lapos)"
+msgid_plural "30th Celebration (6 kart)"
+msgstr[0] "30th Celebration (6 lapos)"
+msgstr[1] "30th Celebration (6 lapos)"
 
 #. booster
 msgid "Azure Shadow (25 kart; Roar lub Pursuit)"
-msgstr "Azure Shadow (25 lapos; Roar vagy Pursuit)"
+msgid_plural "Azure Shadow (25 kart; Roar lub Pursuit)"
+msgstr[0] "Azure Shadow (25 lapos; Roar vagy Pursuit)"
+msgstr[1] "Azure Shadow (25 lapos; Roar vagy Pursuit)"
 
 #. booster
 msgid "Battle Partners (5 kart)"
-msgstr "Battle Partners (5 lapos)"
+msgid_plural "Battle Partners (5 kart)"
+msgstr[0] "Battle Partners (5 lapos)"
+msgstr[1] "Battle Partners (5 lapos)"
 
 #. booster
 msgid "Blade Awakening (5 kart)"
-msgstr "Blade Awakening (5 lapos)"
+msgid_plural "Blade Awakening (5 kart)"
+msgstr[0] "Blade Awakening (5 lapos)"
+msgstr[1] "Blade Awakening (5 lapos)"
 
 #. booster
 msgid "Bonus Round (5 kart)"
-msgstr "Bonus Round (5 lapos)"
+msgid_plural "Bonus Round (5 kart)"
+msgstr[0] "Bonus Round (5 lapos)"
+msgstr[1] "Bonus Round (5 lapos)"
 
 #. booster
 msgid "Brave Stars (25 kart; Charm lub Brave)"
-msgstr "Brave Stars (25 lapos; Charm vagy Brave)"
+msgid_plural "Brave Stars (25 kart; Charm lub Brave)"
+msgstr[0] "Brave Stars (25 lapos; Charm vagy Brave)"
+msgstr[1] "Brave Stars (25 lapos; Charm vagy Brave)"
 
 #. booster
 msgid "Brilliant Fantasy (5 kart)"
-msgstr "Brilliant Fantasy (5 lapos)"
+msgid_plural "Brilliant Fantasy (5 kart)"
+msgstr[0] "Brilliant Fantasy (5 lapos)"
+msgstr[1] "Brilliant Fantasy (5 lapos)"
 
 #. booster
 msgid "Brilliant Fantasy (jumbo, 20 kart)"
-msgstr "Brilliant Fantasy (jumbo, 20 lapos)"
+msgid_plural "Brilliant Fantasy (jumbo, 20 kart)"
+msgstr[0] "Brilliant Fantasy (jumbo, 20 lapos)"
+msgstr[1] "Brilliant Fantasy (jumbo, 20 lapos)"
 
 #. booster
 msgid "Chasing Glory Together (20 kart)"
-msgstr "Chasing Glory Together (20 lapos)"
+msgid_plural "Chasing Glory Together (20 kart)"
+msgstr[0] "Chasing Glory Together (20 lapos)"
+msgstr[1] "Chasing Glory Together (20 lapos)"
 
 #. booster
 msgid "Chasing Glory Together (5 kart)"
-msgstr "Chasing Glory Together (5 lapos)"
+msgid_plural "Chasing Glory Together (5 kart)"
+msgstr[0] "Chasing Glory Together (5 lapos)"
+msgstr[1] "Chasing Glory Together (5 lapos)"
 
 #. booster
 msgid "Collect 151 Gathering (20 kart)"
-msgstr "Collect 151 Gathering (20 lapos)"
+msgid_plural "Collect 151 Gathering (20 kart)"
+msgstr[0] "Collect 151 Gathering (20 lapos)"
+msgstr[1] "Collect 151 Gathering (20 lapos)"
 
 #. booster
 msgid "Collect 151 Hope (20 kart)"
-msgstr "Collect 151 Hope (20 lapos)"
+msgid_plural "Collect 151 Hope (20 kart)"
+msgstr[0] "Collect 151 Hope (20 lapos)"
+msgstr[1] "Collect 151 Hope (20 lapos)"
 
 #. booster
 msgid "Collect 151 Hope (5 kart)"
-msgstr "Collect 151 Hope (5 lapos)"
+msgid_plural "Collect 151 Hope (5 kart)"
+msgstr[0] "Collect 151 Hope (5 lapos)"
+msgstr[1] "Collect 151 Hope (5 lapos)"
 
 #. booster
 msgid "Collect 151 Journey (20 kart)"
-msgstr "Collect 151 Journey (20 lapos)"
+msgid_plural "Collect 151 Journey (20 kart)"
+msgstr[0] "Collect 151 Journey (20 lapos)"
+msgstr[1] "Collect 151 Journey (20 lapos)"
 
 #. booster
 msgid "Collect 151 Journey (5 kart)"
-msgstr "Collect 151 Journey (5 lapos)"
+msgid_plural "Collect 151 Journey (5 kart)"
+msgstr[0] "Collect 151 Journey (5 lapos)"
+msgstr[1] "Collect 151 Journey (5 lapos)"
 
 #. booster
 msgid "Collect 151 Surprise (20 kart)"
-msgstr "Collect 151 Surprise (20 lapos)"
+msgid_plural "Collect 151 Surprise (20 kart)"
+msgstr[0] "Collect 151 Surprise (20 lapos)"
+msgstr[1] "Collect 151 Surprise (20 lapos)"
 
 #. booster
 msgid "Collect 151 Surprise (5 kart)"
-msgstr "Collect 151 Surprise (5 lapos)"
+msgid_plural "Collect 151 Surprise (5 kart)"
+msgstr[0] "Collect 151 Surprise (5 lapos)"
+msgstr[1] "Collect 151 Surprise (5 lapos)"
 
 #. booster
 msgid "Dark Crystal Blaze (20 kart)"
-msgstr "Dark Crystal Blaze (20 lapos)"
+msgid_plural "Dark Crystal Blaze (20 kart)"
+msgstr[0] "Dark Crystal Blaze (20 lapos)"
+msgstr[1] "Dark Crystal Blaze (20 lapos)"
 
 #. booster
 msgid "Dark Crystal Blaze (5 kart)"
-msgstr "Dark Crystal Blaze (5 lapos)"
+msgid_plural "Dark Crystal Blaze (5 kart)"
+msgstr[0] "Dark Crystal Blaze (5 lapos)"
+msgstr[1] "Dark Crystal Blaze (5 lapos)"
 
 #. booster
 msgid "Fearless Terastal (5 kart)"
-msgstr "Fearless Terastal (5 lapos)"
+msgid_plural "Fearless Terastal (5 kart)"
+msgstr[0] "Fearless Terastal (5 lapos)"
+msgstr[1] "Fearless Terastal (5 lapos)"
 
 #. booster
 msgid "Flame Dance of the End (6 kart)"
-msgstr "Flame Dance of the End (6 lapos)"
+msgid_plural "Flame Dance of the End (6 kart)"
+msgstr[0] "Flame Dance of the End (6 lapos)"
+msgstr[1] "Flame Dance of the End (6 lapos)"
 
 #. booster
 msgid "Gem Pack Vol. 1 (4 karty holo)"
-msgstr "Gem Pack Vol. 1 (4 holo lappal)"
+msgid_plural "Gem Pack Vol. 1 (4 karty holo)"
+msgstr[0] "Gem Pack Vol. 1 (4 holo lappal)"
+msgstr[1] "Gem Pack Vol. 1 (4 holo lappal)"
 
 #. booster
 msgid "Gem Pack Vol. 7 (4 karty holo)"
-msgstr "Gem Pack Vol. 7 (4 holo lappal)"
+msgid_plural "Gem Pack Vol. 7 (4 karty holo)"
+msgstr[0] "Gem Pack Vol. 7 (4 holo lappal)"
+msgstr[1] "Gem Pack Vol. 7 (4 holo lappal)"
 
 #. booster
 msgid "losowe Brave Stars (5 kart, co najmniej 10 z każdej podserii)"
-msgstr "véletlenszerű Brave Stars (5 lapos, minden alsorozatból legalább 10)"
+msgid_plural "losowe Brave Stars (5 kart, co najmniej 10 z każdej podserii)"
+msgstr[0] "véletlenszerű Brave Stars (5 lapos, minden alsorozatból legalább 10)"
+msgstr[1] "véletlenszerű Brave Stars (5 lapos, minden alsorozatból legalább 10)"
 
 #. booster
 msgid "losowe Brave Stars (jumbo, 25 kart)"
-msgstr "véletlenszerű Brave Stars (jumbo, 25 lapos)"
+msgid_plural "losowe Brave Stars (jumbo, 25 kart)"
+msgstr[0] "véletlenszerű Brave Stars (jumbo, 25 lapos)"
+msgstr[1] "véletlenszerű Brave Stars (jumbo, 25 lapos)"
 
 #. booster
 msgid "losowy Primordial Arts (jumbo, 25 kart)"
-msgstr "véletlenszerű Primordial Arts (jumbo, 25 lapos)"
+msgid_plural "losowy Primordial Arts (jumbo, 25 kart)"
+msgstr[0] "véletlenszerű Primordial Arts (jumbo, 25 lapos)"
+msgstr[1] "véletlenszerű Primordial Arts (jumbo, 25 lapos)"
 
 #. booster
 msgid "Mega Brave (2 booster boxy)"
@@ -122,39 +174,57 @@ msgstr "Mega Brave (2 booster box)"
 
 #. booster
 msgid "Mega Brave (5 kart)"
-msgstr "Mega Brave (5 lapos)"
+msgid_plural "Mega Brave (5 kart)"
+msgstr[0] "Mega Brave (5 lapos)"
+msgstr[1] "Mega Brave (5 lapos)"
 
 #. booster
 msgid "Mega Symphonia (5 kart)"
-msgstr "Mega Symphonia (5 lapos)"
+msgid_plural "Mega Symphonia (5 kart)"
+msgstr[0] "Mega Symphonia (5 lapos)"
+msgstr[1] "Mega Symphonia (5 lapos)"
 
 #. booster
 msgid "Nine Colors Gathering (25 kart; Friends lub Origin)"
-msgstr "Nine Colors Gathering (25 lapos; Friends vagy Origin)"
+msgid_plural "Nine Colors Gathering (25 kart; Friends lub Origin)"
+msgstr[0] "Nine Colors Gathering (25 lapos; Friends vagy Origin)"
+msgstr[1] "Nine Colors Gathering (25 lapos; Friends vagy Origin)"
 
 #. booster
 msgid "Polychromatic Gathering Friend (25 kart)"
-msgstr "Polychromatic Gathering Friend (25 lapos)"
+msgid_plural "Polychromatic Gathering Friend (25 kart)"
+msgstr[0] "Polychromatic Gathering Friend (25 lapos)"
+msgstr[1] "Polychromatic Gathering Friend (25 lapos)"
 
 #. booster
 msgid "Polychromatic Gathering Origin (25 kart)"
-msgstr "Polychromatic Gathering Origin (25 lapos)"
+msgid_plural "Polychromatic Gathering Origin (25 kart)"
+msgstr[0] "Polychromatic Gathering Origin (25 lapos)"
+msgstr[1] "Polychromatic Gathering Origin (25 lapos)"
 
 #. booster
 msgid "Radiant Energy Vol. 2 (2 losowe karty)"
-msgstr "Radiant Energy Vol. 2 (2 véletlenszerű lappal)"
+msgid_plural "Radiant Energy Vol. 2 (2 losowe karty)"
+msgstr[0] "Radiant Energy Vol. 2 (2 véletlenszerű lappal)"
+msgstr[1] "Radiant Energy Vol. 2 (2 véletlenszerű lappal)"
 
 #. booster
 msgid "Stellar Crystal (20 kart)"
-msgstr "Stellar Crystal (20 lapos)"
+msgid_plural "Stellar Crystal (20 kart)"
+msgstr[0] "Stellar Crystal (20 lapos)"
+msgstr[1] "Stellar Crystal (20 lapos)"
 
 #. booster
 msgid "Stellar Crystal (5 kart)"
-msgstr "Stellar Crystal (5 lapos)"
+msgid_plural "Stellar Crystal (5 kart)"
+msgstr[0] "Stellar Crystal (5 lapos)"
+msgstr[1] "Stellar Crystal (5 lapos)"
 
 #. booster
 msgid "Terastal Gathering (10 kart)"
-msgstr "Terastal Gathering (10 lapos)"
+msgid_plural "Terastal Gathering (10 kart)"
+msgstr[0] "Terastal Gathering (10 lapos)"
+msgstr[1] "Terastal Gathering (10 lapos)"
 
 #. booster
 msgid "Trick or Trade"
@@ -162,7 +232,9 @@ msgstr "Trick or Trade"
 
 #. booster
 msgid "True Mystery (5 kart)"
-msgstr "True Mystery (5 lapos)"
+msgid_plural "True Mystery (5 kart)"
+msgstr[0] "True Mystery (5 lapos)"
+msgstr[1] "True Mystery (5 lapos)"
 
 #. card
 msgid "Matching reverse holo card (random, matches the figure)"
@@ -2528,11 +2600,15 @@ msgstr "Pikachu függődísz (sidekick dangler)"
 
 #. booster
 msgid "losowe Azure Shadow (5 kart, co najmniej 10 z każdej podserii)"
-msgstr "véletlenszerű Azure Shadow (5 lapos, minden alsorozatból legalább 10)"
+msgid_plural "losowe Azure Shadow (5 kart, co najmniej 10 z każdej podserii)"
+msgstr[0] "véletlenszerű Azure Shadow (5 lapos, minden alsorozatból legalább 10)"
+msgstr[1] "véletlenszerű Azure Shadow (5 lapos, minden alsorozatból legalább 10)"
 
 #. booster
 msgid "Radiant Energy Vol. 3 (2 losowe karty)"
-msgstr "Radiant Energy Vol. 3 (2 véletlenszerű lappal)"
+msgid_plural "Radiant Energy Vol. 3 (2 losowe karty)"
+msgstr[0] "Radiant Energy Vol. 3 (2 véletlenszerű lappal)"
+msgstr[1] "Radiant Energy Vol. 3 (2 véletlenszerű lappal)"
 
 #. contents item
 msgid "Booster Box z dodatku Snow Hazard"
@@ -2548,15 +2624,21 @@ msgstr "füzet a Black Bolt/White Flare kártyáinak listájával"
 
 #. contents item
 msgid "Vivid Portrayals (Indigo) (5 kart)"
-msgstr "Vivid Portrayals (Indigo) (5 lapos)"
+msgid_plural "Vivid Portrayals (Indigo) (5 kart)"
+msgstr[0] "Vivid Portrayals (Indigo) (5 lapos)"
+msgstr[1] "Vivid Portrayals (Indigo) (5 lapos)"
 
 #. contents item
 msgid "Black Bolt (5 kart)"
-msgstr "Black Bolt (5 lapos)"
+msgid_plural "Black Bolt (5 kart)"
+msgstr[0] "Black Bolt (5 lapos)"
+msgstr[1] "Black Bolt (5 lapos)"
 
 #. contents item
 msgid "White Flare (5 kart)"
-msgstr "White Flare (5 lapos)"
+msgid_plural "White Flare (5 kart)"
+msgstr[0] "White Flare (5 lapos)"
+msgstr[1] "White Flare (5 lapos)"
 
 #. contents item
 msgid "losowa karta z dodatku Legendary Heartbeat (w tym 1 holo)"
@@ -2570,19 +2652,27 @@ msgstr "Future Flash Booster Box"
 
 #. booster
 msgid "Black Bolt (jumbo, 20 kart)"
-msgstr "Black Bolt (jumbo, 20 lapos)"
+msgid_plural "Black Bolt (jumbo, 20 kart)"
+msgstr[0] "Black Bolt (jumbo, 20 lapos)"
+msgstr[1] "Black Bolt (jumbo, 20 lapos)"
 
 #. booster
 msgid "White Flare (jumbo, 20 kart)"
-msgstr "White Flare (jumbo, 20 lapos)"
+msgid_plural "White Flare (jumbo, 20 kart)"
+msgstr[0] "White Flare (jumbo, 20 lapos)"
+msgstr[1] "White Flare (jumbo, 20 lapos)"
 
 #. booster
 msgid "Stellar Crystal (jumbo, 20 kart)"
-msgstr "Stellar Crystal (jumbo, 20 lapos)"
+msgid_plural "Stellar Crystal (jumbo, 20 kart)"
+msgstr[0] "Stellar Crystal (jumbo, 20 lapos)"
+msgstr[1] "Stellar Crystal (jumbo, 20 lapos)"
 
 #. booster
 msgid "Vivid Portrayals: Obsidian (jumbo, 25 kart)"
-msgstr "Vivid Portrayals: Obsidian (jumbo, 25 lapos)"
+msgid_plural "Vivid Portrayals: Obsidian (jumbo, 25 kart)"
+msgstr[0] "Vivid Portrayals: Obsidian (jumbo, 25 lapos)"
+msgstr[1] "Vivid Portrayals: Obsidian (jumbo, 25 lapos)"
 
 #. deck
 msgid "Rayquaza (30 kart, wersja portugalska)"
@@ -2718,15 +2808,21 @@ msgstr "véletlenszerű fém puzzle-mágnes Pokémonnal (151 közül 1)"
 
 #. booster
 msgid "Eternal Birth, Miracle Journey, Fearless Terastal lub Bonus Round (5 kart)"
-msgstr "Eternal Birth, Miracle Journey, Fearless Terastal vagy Bonus Round (5 lapos)"
+msgid_plural "Eternal Birth, Miracle Journey, Fearless Terastal lub Bonus Round (5 kart)"
+msgstr[0] "Eternal Birth, Miracle Journey, Fearless Terastal vagy Bonus Round (5 lapos)"
+msgstr[1] "Eternal Birth, Miracle Journey, Fearless Terastal vagy Bonus Round (5 lapos)"
 
 #. booster
 msgid "Bonus Round, Dark Crystal Blaze lub True Mystery (20 kart)"
-msgstr "Bonus Round, Dark Crystal Blaze vagy True Mystery (20 lapos)"
+msgid_plural "Bonus Round, Dark Crystal Blaze lub True Mystery (20 kart)"
+msgstr[0] "Bonus Round, Dark Crystal Blaze vagy True Mystery (20 lapos)"
+msgstr[1] "Bonus Round, Dark Crystal Blaze vagy True Mystery (20 lapos)"
 
 #. booster
 msgid "Collect 151 Surprise lub Collect 151 Gathering (20 kart)"
-msgstr "Collect 151 Surprise vagy Collect 151 Gathering (20 lapos)"
+msgid_plural "Collect 151 Surprise lub Collect 151 Gathering (20 kart)"
+msgstr[0] "Collect 151 Surprise vagy Collect 151 Gathering (20 lapos)"
+msgstr[1] "Collect 151 Surprise vagy Collect 151 Gathering (20 lapos)"
 
 #. booster
 msgid "Travel Special Pack (2 losowe karty)"
@@ -2734,4 +2830,174 @@ msgstr "Travel Special Pack (2 véletlenszerű lappal)"
 
 #. booster
 msgid "Blade Awakening (20 kart)"
-msgstr "Blade Awakening (20 lapos)"
+msgid_plural "Blade Awakening (20 kart)"
+msgstr[0] "Blade Awakening (20 lapos)"
+msgstr[1] "Blade Awakening (20 lapos)"
+
+#. contents item
+msgid "losowa karta z dodatku Rebel Clash"
+msgid_plural "losowa karta z dodatku Rebel Clash"
+msgstr[0] "véletlenszerű kártya a Rebel Clash szettből"
+msgstr[1] "véletlenszerű kártya a Rebel Clash szettből"
+
+#. contents item
+msgid "losowa karta z dodatku Burning Shadows"
+msgid_plural "losowa karta z dodatku Burning Shadows"
+msgstr[0] "véletlenszerű kártya a Burning Shadows szettből"
+msgstr[1] "véletlenszerű kártya a Burning Shadows szettből"
+
+#. contents item
+msgid "losowa karta z dodatku Unbroken Bonds"
+msgid_plural "losowa karta z dodatku Unbroken Bonds"
+msgstr[0] "véletlenszerű kártya a Unbroken Bonds szettből"
+msgstr[1] "véletlenszerű kártya a Unbroken Bonds szettből"
+
+#. contents item
+msgid "losowa karta z dodatku Unified Minds"
+msgid_plural "losowa karta z dodatku Unified Minds"
+msgstr[0] "véletlenszerű kártya a Unified Minds szettből"
+msgstr[1] "véletlenszerű kártya a Unified Minds szettből"
+
+#. contents item
+msgid "losowa karta z dodatku Ultra Prism"
+msgid_plural "losowa karta z dodatku Ultra Prism"
+msgstr[0] "véletlenszerű kártya a Ultra Prism szettből"
+msgstr[1] "véletlenszerű kártya a Ultra Prism szettből"
+
+#. contents item
+msgid "losowa karta z dodatku Sky Legend"
+msgid_plural "losowa karta z dodatku Sky Legend"
+msgstr[0] "véletlenszerű kártya a Sky Legend szettből"
+msgstr[1] "véletlenszerű kártya a Sky Legend szettből"
+
+#. contents item
+msgid "losowa karta z dodatku Remix Bout"
+msgid_plural "losowa karta z dodatku Remix Bout"
+msgstr[0] "véletlenszerű kártya a Remix Bout szettből"
+msgstr[1] "véletlenszerű kártya a Remix Bout szettből"
+
+#. contents item
+msgid "losowa karta z dodatku Towering Perfection"
+msgid_plural "losowa karta z dodatku Towering Perfection"
+msgstr[0] "véletlenszerű kártya a Towering Perfection szettből"
+msgstr[1] "véletlenszerű kártya a Towering Perfection szettből"
+
+#. contents item
+msgid "losowa karta z dodatku Brave Stars (w tym 1 holo)"
+msgid_plural "losowa karta z dodatku Brave Stars (w tym 1 holo)"
+msgstr[0] "véletlenszerű kártya a Brave Stars szettből (köztük 1 holo)"
+msgstr[1] "véletlenszerű kártya a Brave Stars szettből (köztük 1 holo)"
+
+#. contents item
+msgid "losowa karta z dodatku Azure Shadow (w tym 1 holo)"
+msgid_plural "losowa karta z dodatku Azure Shadow (w tym 1 holo)"
+msgstr[0] "véletlenszerű kártya a Azure Shadow szettből (köztük 1 holo)"
+msgstr[1] "véletlenszerű kártya a Azure Shadow szettből (köztük 1 holo)"
+
+#. contents item
+msgid "losowa karta holo z dodatku Return of the Dragon"
+msgid_plural "losowa karta holo z dodatku Return of the Dragon"
+msgstr[0] "véletlenszerű holo kártya a Return of the Dragon szettből"
+msgstr[1] "véletlenszerű holo kártya a Return of the Dragon szettből"
+
+#. promo card
+msgid "losowa (1 z 4: Palafin, Cleffa, Togekiss, Mawile – SVP 036–039)"
+msgid_plural "losowa (1 z 4: Palafin, Cleffa, Togekiss, Mawile – SVP 036–039)"
+msgstr[0] "véletlenszerű (4 közül 1: Palafin, Cleffa, Togekiss, Mawile – SVP 036–039)"
+msgstr[1] "véletlenszerű (4 közül 1: Palafin, Cleffa, Togekiss, Mawile – SVP 036–039)"
+
+#. promo card
+msgid "losowa (1 z 4: Thwackey, Infernape, Froslass, Tatsugiri – SVP 115–118)"
+msgid_plural "losowa (1 z 4: Thwackey, Infernape, Froslass, Tatsugiri – SVP 115–118)"
+msgstr[0] "véletlenszerű (4 közül 1: Thwackey, Infernape, Froslass, Tatsugiri – SVP 115–118)"
+msgstr[1] "véletlenszerű (4 közül 1: Thwackey, Infernape, Froslass, Tatsugiri – SVP 115–118)"
+
+#. promo card
+msgid "losowa (1 z 4: Ledian, Crabominable, Drifblim, Bouffalant – SVP 133–136)"
+msgid_plural "losowa (1 z 4: Ledian, Crabominable, Drifblim, Bouffalant – SVP 133–136)"
+msgstr[0] "véletlenszerű (4 közül 1: Ledian, Crabominable, Drifblim, Bouffalant – SVP 133–136)"
+msgstr[1] "véletlenszerű (4 közül 1: Ledian, Crabominable, Drifblim, Bouffalant – SVP 133–136)"
+
+#. contents item
+msgid "minipuszka Celebrations"
+msgid_plural "minipuszka Celebrations"
+msgstr[0] "Celebrations Mini Tin"
+msgstr[1] "Celebrations Mini Tin"
+
+#. contents item
+msgid "Shining Fates mini tin"
+msgid_plural "Shining Fates mini tin"
+msgstr[0] "Shining Fates Mini Tin"
+msgstr[1] "Shining Fates Mini Tin"
+
+#. contents item
+msgid "Booster Box z dodatku Paldea Evolved"
+msgstr "Paldea Evolved Booster Box"
+
+#. contents item
+msgid "Booster Box z dodatku Paradox Rift"
+msgstr "Paradox Rift Booster Box"
+
+#. contents item
+msgid "Booster Box z dodatku Silver Tempest"
+msgstr "Silver Tempest Booster Box"
+
+#. contents item
+msgid "Booster Box z dodatku Scarlet & Violet"
+msgstr "Scarlet & Violet Booster Box"
+
+#. contents item
+msgid "Elite Trainer Box z dodatku Surging Sparks"
+msgstr "Surging Sparks Elite Trainer Box"
+
+#. contents item
+msgid "Tech Sticker Collection z dodatku Prismatic Evolutions"
+msgstr "Prismatic Evolutions Tech Sticker Collection"
+
+#. contents item
+msgid "losowy metalowy magnes z motywem Paldei (1 z 61)"
+msgstr "véletlenszerű Paldea mintás fém mágnes (61 közül 1)"
+
+#. contents item
+msgid "dodatkowa paczka z 1 losową kartą (1 z 14)"
+msgstr "extra csomag 1 véletlenszerű kártyával (14 közül 1)"
+
+#. booster
+msgid "Collect 151 Surprise lub Collect 151 Gathering (5 kart)"
+msgid_plural "Collect 151 Surprise lub Collect 151 Gathering (5 kart)"
+msgstr[0] "Collect 151 Surprise vagy Collect 151 Gathering (5 lapos)"
+msgstr[1] "Collect 151 Surprise vagy Collect 151 Gathering (5 lapos)"
+
+#. booster
+msgid "Eternal Birth, Miracle Journey, Fearless Terastal, Bonus Round lub Dark Crystal Blaze (5 kart)"
+msgid_plural "Eternal Birth, Miracle Journey, Fearless Terastal, Bonus Round lub Dark Crystal Blaze (5 kart)"
+msgstr[0] "Eternal Birth, Miracle Journey, Fearless Terastal, Bonus Round vagy Dark Crystal Blaze (5 lapos)"
+msgstr[1] "Eternal Birth, Miracle Journey, Fearless Terastal, Bonus Round vagy Dark Crystal Blaze (5 lapos)"
+
+#. booster
+msgid "Dynamax Clash Thunder lub Flame (25 kart)"
+msgid_plural "Dynamax Clash Thunder lub Flame (25 kart)"
+msgstr[0] "Dynamax Clash Thunder vagy Flame (25 lapos)"
+msgstr[1] "Dynamax Clash Thunder vagy Flame (25 lapos)"
+
+#. booster
+msgid "Collect 151 (2 karty)"
+msgid_plural "Collect 151 (2 karty)"
+msgstr[0] "Collect 151 (2 lapos)"
+msgstr[1] "Collect 151 (2 lapos)"
+
+#. booster
+msgid "pakiet ulepszający talię (10 kart)"
+msgstr "paklifejlesztő csomag (10 lapos)"
+
+#. contents item
+msgid "losowa karta z Classic Collection (30th Celebration)"
+msgstr "véletlenszerű kártya a Classic Collectionből (30th Celebration)"
+
+#. promo card
+msgid "losowa karta Pokémon V (1 z 9)"
+msgstr "véletlenszerű Pokémon V (9 közül 1)"
+
+#. promo card
+msgid "losowa karta Pokémon V (1 z 5)"
+msgstr "véletlenszerű Pokémon V (5 közül 1)"
