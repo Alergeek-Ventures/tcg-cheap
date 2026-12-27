@@ -7,6 +7,7 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
 
   import TcgCheapWeb.OfferComponents
   import TcgCheapWeb.PriceChart
+  import TcgCheapWeb.ProductLive.PriceAlert, only: [price_alert: 1]
   import TcgCheapWeb.VerdictComponents
 
   alias TcgCheap.Sealed.{Market, PriceGuide, ProductPage, Shops}
@@ -121,6 +122,8 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
 
   attr :page, :map, required: true
   attr :nearby, :any, default: nil
+  attr :waits_for, :atom, required: true
+  attr :alert, :atom, required: true
 
   # The whole answer in one place, the way flight search does it: the
   # verdict, today's price marked on a bar of the good, normal and expensive
@@ -204,6 +207,7 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
             )
         )}
       </p>
+      <.price_alert waits_for={@waits_for} state={@alert} />
       <.nearby_line :if={@nearby} nearby={@nearby} />
       <div class="verdict-more">
         <details id="verdict-history" class="verdict-method">

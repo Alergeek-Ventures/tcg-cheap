@@ -1111,6 +1111,13 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
 .guide-world .verdict-past .verdict-mark { align-self: center; block-size: 1.1em; inline-size: 1.1em; }
 .guide-world .verdict-past-low strong { color: var(--rise); }
 .guide-world .verdict-past-high strong { color: var(--fall); }
+/* Hidden until the browser has said what its alert is. */
+.guide-world .price-alert:not(:has(button)) { display: none; }
+.guide-world .price-alert-button { align-items: center; background: transparent; border: 2px solid var(--ink); color: var(--ink); cursor: pointer; display: inline-flex; font: 700 1.1rem/1.1 "Barlow Condensed", sans-serif; gap: .5rem; min-height: 3rem; padding: .25rem 1rem; text-align: start; transition: background-color .15s ease-out, color .15s ease-out; }
+.guide-world .price-alert-button:hover { background: var(--ink); color: var(--bench-light); }
+.guide-world .price-alert-button:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.guide-world .price-alert .guide-note { margin-block: .4rem 0; }
+.guide-world .price-alert .guide-note:empty { display: none; }
 .guide-world .verdict-more { display: flex; flex-wrap: wrap; column-gap: 1.5rem; }
 .guide-world .verdict-more details[open] { flex-basis: 100%; }
 .guide-world .verdict-more .price-chart { margin-block: .5rem; }

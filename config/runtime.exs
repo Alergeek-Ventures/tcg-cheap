@@ -51,8 +51,8 @@ config :tcg_cheap, TcgCheapWeb.TokenAuth,
 # Without it requests go out unsigned and no key directory is served. Set it
 # only in production: requests signed with any other key still name
 # tcg.cheap as their agent, whose directory does not list that key.
-web_bot_auth_key =
-  case String.trim(System.get_env("WEB_BOT_AUTH_KEY", "")) do
+private_key = fn env_name ->
+  case String.trim(System.get_env(env_name, "")) do
     "" ->
       nil
 
@@ -62,11 +62,17 @@ web_bot_auth_key =
           key
 
         _invalid ->
-          raise "environment variable WEB_BOT_AUTH_KEY must be 32 bytes, base64url without padding."
+          raise "environment variable #{env_name} must be 32 bytes, base64url without padding."
       end
   end
+end
 
-config :tcg_cheap, TcgCheap.WebBotAuth, key: web_bot_auth_key
+config :tcg_cheap, TcgCheap.WebBotAuth, key: private_key.("WEB_BOT_AUTH_KEY")
+
+# The P-256 private key that signs price alerts (TcgCheap.Alerts.WebPush), in the
+# same form. Without it no product page offers an alert. A new key ends every
+# alert browsers have asked for.
+config :tcg_cheap, TcgCheap.Alerts.WebPush, key: private_key.("VAPID_PRIVATE_KEY")
 
 # Error reporting. Production requires SENTRY_DSN
 # or the exact token "disabled"; elsewhere an unset DSN disables Sentry. The

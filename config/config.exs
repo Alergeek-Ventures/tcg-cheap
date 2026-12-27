@@ -54,6 +54,7 @@ config :tcg_cheap,
   ash_domains: [
     TcgCheap.Pricing,
     TcgCheap.Accounts,
+    TcgCheap.Alerts,
     TcgCheap.Cards,
     TcgCheap.Sealed,
     TcgCheap.Storage
@@ -115,7 +116,9 @@ nightly_fetches = [
   # The card scanner's embeddings of the cards the sync just copied, then its index.
   {"30 3 * * *", TcgCheap.Cards.ScannerEmbeddingsWorker, args: %{}},
   # Suggested retail prices from the REBEL wholesaler, for the product pages.
-  {"15 3 * * *", TcgCheap.Sealed.SuggestedPriceWorker, args: %{}}
+  {"15 3 * * *", TcgCheap.Sealed.SuggestedPriceWorker, args: %{}},
+  # The price alerts the night's reads made true, once people are up.
+  {"0 7 * * *", TcgCheapWeb.PriceAlertWorker, args: %{}}
 ]
 
 scheduled_fetches? =
@@ -128,7 +131,8 @@ config :tcg_cheap, Oban,
     sealed: 1,
     # Shopify shops, beside the others (TcgCheap.Sealed.FetchWorker).
     shopify: 1,
-    media: 1
+    media: 1,
+    alerts: 1
   ],
   # A deploy stops the application a few seconds after it asks (container
   # stop), so running jobs get only moments to finish: all of them can run
@@ -146,6 +150,10 @@ config :tcg_cheap, Oban,
     {Oban.Plugins.Cron,
      crontab: always_scheduled ++ if(scheduled_fetches?, do: nightly_fetches, else: [])}
   ]
+
+# Push services may ask who sends the price alerts (TcgCheap.Alerts.WebPush);
+# the private key comes from VAPID_PRIVATE_KEY.
+config :tcg_cheap, TcgCheap.Alerts.WebPush, subject: "https://tcg.cheap"
 
 # Requests to Shopify shops are signed as this site (TcgCheap.WebBotAuth),
 # which serves the public key; the private key comes from WEB_BOT_AUTH_KEY.

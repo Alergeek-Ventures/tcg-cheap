@@ -5794,3 +5794,43 @@ msgstr "%{card} – kaartprijs"
 #, elixir-autogen, elixir-format
 msgid "Taniej w innej wersji (%{print}): %{price} – %{shop}"
 msgstr "Goedkoper in een andere versie (%{print}): %{price} – %{shop}"
+
+#: lib/tcg_cheap_web/live/product_live/price_alert.ex:119
+#, elixir-autogen, elixir-format
+msgid "Daj znać, gdy cena będzie dobra"
+msgstr "Laat me weten wanneer de prijs goed is"
+
+#: lib/tcg_cheap_web/live/product_live/price_alert.ex:120
+#, elixir-autogen, elixir-format
+msgid "Daj znać, gdy znów będzie w sklepie"
+msgstr "Laat me weten wanneer het weer op voorraad is"
+
+#: lib/tcg_cheap_web/live/product_live/price_alert.ex:118
+#, elixir-autogen, elixir-format
+msgid "Damy znać. Anuluj"
+msgstr "We laten het je weten. Annuleren"
+
+#: lib/tcg_cheap_web/price_alert_worker.ex:98
+#, elixir-autogen, elixir-format
+msgid "Dobra cena: %{price} (%{shop})"
+msgstr "Goede prijs: %{price} (%{shop})"
+
+#: lib/tcg_cheap_web/live/product_live/price_alert.ex:123
+#, elixir-autogen, elixir-format
+msgid "Jedno powiadomienie w tej przeglądarce, bez konta i e-maila."
+msgstr "Eén melding in deze browser, zonder account of e-mail."
+
+#: lib/tcg_cheap_web/live/product_live/price_alert.ex:131
+#, elixir-autogen, elixir-format
+msgid "Nie udało się włączyć powiadomienia. Spróbuj ponownie."
+msgstr "De melding aanzetten is niet gelukt. Probeer het nog eens."
+
+#: lib/tcg_cheap_web/live/product_live/price_alert.ex:127
+#, elixir-autogen, elixir-format
+msgid "Ta przeglądarka blokuje nasze powiadomienia. Możesz je włączyć w jej ustawieniach."
+msgstr "Deze browser blokkeert onze meldingen. Je kunt ze in de instellingen aanzetten."
+
+#: lib/tcg_cheap_web/price_alert_worker.ex:105
+#, elixir-autogen, elixir-format
+msgid "Znów na stanie: %{price} (%{shop})"
+msgstr "Weer op voorraad: %{price} (%{shop})"

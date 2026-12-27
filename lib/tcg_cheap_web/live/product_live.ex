@@ -21,6 +21,7 @@ defmodule TcgCheapWeb.ProductLive do
   alias Plug.Conn.Query
   alias TcgCheap.Sealed.{Editions, Kinds, ProductPage, RetailDeal}
   alias TcgCheapWeb.{Analytics, Format, Languages, Paths, SEO, VisitorLocation}
+  alias TcgCheapWeb.ProductLive.PriceAlert
 
   defmodule NotFound do
     @moduledoc false
@@ -47,6 +48,7 @@ defmodule TcgCheapWeb.ProductLive do
          |> assign(:out_of_stock_count, length(out_of_stock))
          |> assign(:from_set, from_set(page.product, in_stock, market))
          |> VisitorLocation.assign_location()
+         |> PriceAlert.assign_price_alert(page)
          |> stream_offers()
          |> track_view(page)}
 
@@ -139,6 +141,9 @@ defmodule TcgCheapWeb.ProductLive do
       do: {:noreply, located},
       else: {:noreply, stream_offers(located, reset: true)}
   end
+
+  def handle_event("alert-" <> _ = event, params, socket),
+    do: {:noreply, PriceAlert.handle_event(event, params, socket)}
 
   # Offers with stock are the list, pre-orders follow in their own; those
   # without stock wait behind a disclosure.
@@ -258,6 +263,8 @@ defmodule TcgCheapWeb.ProductLive do
             <.verdict_block
               page={@page}
               nearby={if(@location_ready?, do: nearby(@page, @location))}
+              waits_for={@waits_for}
+              alert={@alert}
             />
           </div>
 
