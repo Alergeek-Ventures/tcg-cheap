@@ -251,7 +251,7 @@ defmodule TcgCheapWeb.Articles.Netherlands.Bulk do
     [
       {:p,
        "Bij bulk staat per zeldzaamheid een kaart uit de twee laagste banden; " <>
-         "boven bulk de duurste kaart per zeldzaamheid (" <>
+         "boven bulk de duurste kaart op voorraad per zeldzaamheid (" <>
          Enum.join(rarities, " en ") <>
          ") boven " <> Format.band_price(ceiling) <> "."}
     ]
