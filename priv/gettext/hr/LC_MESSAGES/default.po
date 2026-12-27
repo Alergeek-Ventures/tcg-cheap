@@ -4723,8 +4723,8 @@ msgstr "%{cards} na zalihi"
 
 #: lib/tcg_cheap_web/components/verdict_components.ex:130
 #, elixir-autogen, elixir-format
-msgid "Dostawa z zagranicy kosztuje więcej niż sam produkt, więc nie oceniamy tej ceny jako dobrej."
-msgstr "Dostava iz inozemstva košta više od samog proizvoda, pa ovu cijenu ne ocjenjujemo kao dobru."
+msgid "To nie „dobra cena”, bo dostawa z zagranicy kosztuje więcej niż sam produkt."
+msgstr "Nije „dobra cijena” jer dostava iz inozemstva košta više od samog proizvoda."
 
 #: lib/tcg_cheap_web/live/browse_live.ex:887
 #: lib/tcg_cheap_web/page_markdown.ex:784
@@ -5712,8 +5712,8 @@ msgstr "Ocjenjujemo prema Cardmarketu s dostavom (%{price}), jer je danas samo u
 
 #: lib/tcg_cheap_web/components/verdict_components.ex:147
 #, elixir-autogen, elixir-format
-msgid "Sama wysyłka z Cardmarket kosztuje więcej niż produkt bez niej, więc nie oceniamy tej ceny jako dobrej."
-msgstr "Sama dostava s Cardmarketa košta više od proizvoda bez nje, pa ovu cijenu ne ocjenjujemo kao dobru."
+msgid "To nie „dobra cena”, bo sama wysyłka z Cardmarket kosztuje więcej niż produkt."
+msgstr "Nije „dobra cijena” jer sama dostava s Cardmarketa košta više od proizvoda."
 
 #: lib/tcg_cheap_web/social_image/product.ex:122
 #, elixir-autogen, elixir-format
