@@ -21,13 +21,17 @@ defmodule TcgCheap.Sealed.ShopFeed.Unas do
   reports as an empty feed. The product's image must be on the shop's host;
   listings carry no EAN.
 
-  A listing is complete when its pager's numbers (`.pager-item`) are all read,
-  the pager marks the page asked for as the selected one (a listing with a pager
-  or a page beyond the first without one fails), no page links further
-  (`rel="next"`) after the last, and, where the theme states how many products
-  the category holds (`.product-num`, which must then be a number), the pages
-  together hold exactly that many distinct products (`TcgCheap.Sealed.ShopFeed.HtmlListing.read/2`). See
-  `TcgCheap.Sealed.ShopFeed` for the shared limits.
+  A listing with a pager is complete when the pager's numbers (`.pager-item`)
+  are all read, every page's pager marks the page asked for as the selected one
+  and no page links further (`rel="next"`) after the last. A theme with infinite
+  scroll prints no pager: its pages are followed from each page's
+  `<link rel="next">`, which must name the page after it, to the one that links
+  no further; such a listing must state its number of products, since nothing
+  else shows that a page was not repeated. A listing that changes from one to
+  the other between its pages fails. Either way, where the theme states how many products the category holds
+  (`.product-num`, which must then be a number), the pages together hold exactly
+  that many distinct products (`TcgCheap.Sealed.ShopFeed.HtmlListing.read/2`).
+  See `TcgCheap.Sealed.ShopFeed` for the shared limits.
   """
 
   @behaviour TcgCheap.Sealed.ShopFeed
@@ -53,40 +57,91 @@ defmodule TcgCheap.Sealed.ShopFeed.Unas do
 
   defp read_category(shop, path, req_options) do
     if Regex.match?(@path, path),
-      do: HtmlListing.read(&request(shop, path, &1, req_options), shop.max_pages),
+      do: read_pages(&request(shop, path, &1, &2, req_options), shop.max_pages),
       else: {:error, :invalid_category}
   end
 
-  defp request(shop, path, number, req_options) do
-    page_path = if number == 1, do: path, else: "#{path},#{number}"
+  # The first page tells how the listing is paged: a page whose `last` is nil
+  # has no pager and links to the next page. Links alone do not prove that every
+  # page was read, so without a stated total to check such a listing fails.
+  defp read_pages(request, max_pages) do
+    case request.(1, :unknown) do
+      {:ok, %{last: nil, total: nil}} ->
+        {:error, :malformed_pagination}
 
-    with {:ok, response} <- ShopFeed.get(shop, page_path, [], req_options, pause_ms: @pause_ms),
-         {:ok, document} <- ShopFeed.html(response) do
-      page(shop, document, number)
+      {:ok, %{last: nil} = first} ->
+        with {:ok, pages} <- follow_links(request, max_pages, [first]),
+             do: HtmlListing.read(&Enum.fetch(pages, &1 - 1), max_pages)
+
+      {:ok, first} ->
+        HtmlListing.read(&numbered_page(request, first, &1), max_pages)
+
+      {:error, reason} ->
+        {:error, reason}
     end
   end
 
-  defp page(shop, document, number) do
-    numbers = pager_numbers(document)
-    last = Enum.max([1 | numbers])
+  defp numbered_page(_request, first, 1), do: {:ok, first}
+  defp numbered_page(request, _first, number), do: request.(number, :pager)
+
+  # Reads on from the newest of `pages` until a page links no further. Only then
+  # is the number of pages known, which `HtmlListing.read/2` expects on each.
+  defp follow_links(_request, max_pages, [%{last: nil, number: number} | _])
+       when number >= max_pages,
+       do: {:error, :too_many_pages}
+
+  defp follow_links(request, max_pages, [%{last: nil, number: number} | _] = pages) do
+    with {:ok, page} <- request.(number + 1, :links),
+         do: follow_links(request, max_pages, [page | pages])
+  end
+
+  defp follow_links(_request, _max_pages, [%{last: last} | _] = pages),
+    do: {:ok, pages |> Enum.reverse() |> Enum.map(&%{&1 | last: last})}
+
+  defp request(shop, path, number, paging, req_options) do
+    with {:ok, response} <-
+           ShopFeed.get(shop, page_path(path, number), [], req_options, pause_ms: @pause_ms),
+         {:ok, document} <- ShopFeed.html(response),
+         {:ok, last} <- last_page(shop, path, document, number, paging) do
+      cards =
+        document
+        |> Floki.find(~s(article[id^="page_artlist_artlist_"]))
+        |> Enum.map(&product(shop, &1))
+
+      with {:ok, total} <- total(document), do: described(cards, number, last, total)
+    end
+  end
+
+  defp page_path(path, 1), do: path
+  defp page_path(path, number), do: "#{path},#{number}"
+
+  # The number of the listing's last page, nil when a page without a pager links
+  # to the next one. `paging` is how the pages before were paged (`:pager`,
+  # `:links`, or `:unknown` on the first page).
+  defp last_page(shop, path, document, number, paging) do
+    case {pager_numbers(document), paging} do
+      {[], :pager} -> {:error, :malformed_pagination}
+      {[_ | _], :links} -> {:error, :malformed_pagination}
+      {[], _paging} -> last_linked(shop, path, document, number)
+      {numbers, _paging} -> last_numbered(document, number, Enum.max([1 | numbers]))
+    end
+  end
+
+  defp last_numbered(document, number, last) do
+    cond do
+      selected(document) != number -> {:error, :pagination_changed}
+      number >= last and next_link?(document) -> {:error, :malformed_pagination}
+      true -> {:ok, last}
+    end
+  end
+
+  defp last_linked(shop, path, document, number) do
+    next = document |> HtmlListing.attr(~s(link[rel="next"]), "href") |> shop_path(shop)
 
     cond do
-      numbers == [] and number > 1 ->
-        {:error, :malformed_pagination}
-
-      numbers != [] and selected(document) != number ->
-        {:error, :pagination_changed}
-
-      number >= last and next_link?(document) ->
-        {:error, :malformed_pagination}
-
-      true ->
-        cards =
-          document
-          |> Floki.find(~s(article[id^="page_artlist_artlist_"]))
-          |> Enum.map(&product(shop, &1))
-
-        with {:ok, total} <- total(document), do: described(cards, number, last, total)
+      not next_link?(document) -> {:ok, number}
+      next == page_path(path, number + 1) -> {:ok, nil}
+      true -> {:error, :malformed_pagination}
     end
   end
 
