@@ -5728,12 +5728,12 @@ msgstr "Cenu hodnotíme, když je produkt alespoň ve %{minimum} obchodech. Při
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:278
 #, elixir-autogen, elixir-format
 msgid "Gdy produkt jest dziś w mniej niż %{minimum} sklepach, oceniamy go względem trendu Cardmarket z wysyłką z Niemiec w euro; dobra cena musi być też o co najmniej 5% niższa od zwykłej ceny z ostatnich %{window} dni, gdy ją znamy. Gdy sama wysyłka z Cardmarket kosztuje więcej niż produkt bez niej, cena nie może być dobra."
-msgstr "Když je produkt dnes v méně než %{minimum} obchodech, hodnotíme ho podle trendu Cardmarket s dopravou z Německa v eurech; dobrá cena musí být také alespoň o 5 % nižší než obvyklá cena z posledních %{window} dnů, pokud ji známe. Když samotná doprava z Cardmarket stojí víc než produkt bez ní, cena nemůže být dobrá."
+msgstr "Když je produkt dnes v méně než %{minimum} obchodech, hodnotíme ho podle trendu Cardmarket s dopravou z Německa v eurech; dobrá cena musí být také alespoň o 5 % nižší než obvyklá cena z posledních %{window} dnů, pokud ji známe. Když samotná doprava z Cardmarketu stojí víc než produkt bez ní, cena nemůže být dobrá."
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:283
 #, elixir-autogen, elixir-format
 msgid "Gdy produkt jest dziś w mniej niż %{minimum} sklepach, oceniamy go względem trendu Cardmarket z wysyłką z Niemiec, przeliczonego po kursie NBP; dobra cena musi być też o co najmniej 5% niższa od zwykłej ceny z ostatnich %{window} dni, gdy ją znamy. Gdy sama wysyłka z Cardmarket kosztuje więcej niż produkt bez niej, cena nie może być dobra."
-msgstr "Když je produkt dnes v méně než %{minimum} obchodech, hodnotíme ho podle trendu Cardmarket s dopravou z Německa přepočteného kurzem NBP; dobrá cena musí být také alespoň o 5 % nižší než obvyklá cena z posledních %{window} dnů, pokud ji známe. Když samotná doprava z Cardmarket stojí víc než produkt bez ní, cena nemůže být dobrá."
+msgstr "Když je produkt dnes v méně než %{minimum} obchodech, hodnotíme ho podle trendu Cardmarket s dopravou z Německa přepočteného kurzem NBP; dobrá cena musí být také alespoň o 5 % nižší než obvyklá cena z posledních %{window} dnů, pokud ji známe. Když samotná doprava z Cardmarketu stojí víc než produkt bez ní, cena nemůže být dobrá."
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:487
 #, elixir-autogen, elixir-format

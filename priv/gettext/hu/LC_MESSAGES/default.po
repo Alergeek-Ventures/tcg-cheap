@@ -5398,7 +5398,7 @@ msgstr "Gradelt kártyák ma"
 #: lib/tcg_cheap_web/page_markdown.ex:841
 #, elixir-autogen, elixir-format
 msgid "Historia ceny Cardmarket"
-msgstr "Cardmarket ártörténet"
+msgstr "Cardmarket-ártörténet"
 
 #: lib/tcg_cheap_web/page_markdown.ex:669
 #, elixir-autogen, elixir-format
