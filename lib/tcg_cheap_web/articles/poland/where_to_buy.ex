@@ -104,8 +104,9 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
     count
   end
 
-  # The basket's booster: the cheapest one in a Polish shop whose delivery is
-  # known, so its sum always has a total. nil when no such shop has one.
+  # The basket's booster: the one that costs the least with its shop's delivery,
+  # in a Polish shop whose delivery is known, so its sum always has a total. nil
+  # when no such shop has one.
   defp basket(market, shops) do
     delivered = for %{delivery_from: %Decimal{}} = shop <- shops, into: %{}, do: {shop.key, shop}
 
@@ -113,10 +114,15 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
       for booster <- BoosterGuide.guide(market).boosters,
           offer <- booster.verdict.shop_prices,
           shop = delivered[offer.shop] do
-        %{product: booster.product.name, price: offer.price, shop: shop}
+        %{
+          product: booster.product.name,
+          price: offer.price,
+          shop: shop,
+          total: Decimal.add(offer.price, shop.delivery_from)
+        }
       end
 
-    Enum.min_by(offers, & &1.price, Decimal, fn -> nil end)
+    Enum.min_by(offers, & &1.total, Decimal, fn -> nil end)
   end
 
   defp newest_booster(region) do
@@ -714,7 +720,7 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
   # and the total.
   defp basket_blocks(nil, _today), do: []
 
-  defp basket_blocks(%{product: product, price: price, shop: shop}, today) do
+  defp basket_blocks(%{product: product, price: price, shop: shop, total: total}, today) do
     [
       {:basket,
        %{
@@ -730,10 +736,10 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
              note: "najtańsza wysyłka z cennika sklepu"
            }
          ],
-         total: %{label: "Razem", value: Format.price(Decimal.add(price, shop.delivery_from))},
+         total: %{label: "Razem", value: Format.price(total)},
          caption:
-           "Ceny z #{Format.date(today)}: najtańszy booster z nowych zestawów w polskim " <>
-             "sklepie, którego cenę dostawy znamy."
+           "Ceny z #{Format.date(today)}: najtańszy z dostawą booster z nowych zestawów " <>
+             "w polskim sklepie, którego cenę dostawy znamy."
        }}
     ]
   end
