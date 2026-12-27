@@ -55,7 +55,12 @@ defmodule TcgCheap.Countries.UnitedKingdom do
       # no 2 kg parcel to the United Kingdom.
       cardmarket_shipping_eur: Decimal.new("27.99"),
       slugs: %{products: "products", expansions: "sets", cards: "cards"},
-      pages: %{scanner: "scanner", graded_cards: "graded-cards", shops: "shops"}
+      pages: %{
+        scanner: "scanner",
+        graded_cards: "graded-cards",
+        deck_price: "deck-price",
+        shops: "shops"
+      }
     }
   end
 

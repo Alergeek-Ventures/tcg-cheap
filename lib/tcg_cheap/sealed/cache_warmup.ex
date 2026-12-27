@@ -178,13 +178,16 @@ defmodule TcgCheap.Sealed.CacheWarmup do
           {:ok, market} <- [Market.fetch(region.code)],
           do: fn -> Cards.Graded.graded(market) end
 
+    # The deck page's examples, priced in each region's shops.
+    decks = for market <- Market.all(), do: fn -> Cards.DeckExamples.priced(market) end
+
     shared ++
       List.flatten(deals) ++
       newest_sets ++
       List.flatten(banners) ++
       discoveries ++
       stock ++
-      List.flatten(guides) ++ graded
+      List.flatten(guides) ++ graded ++ decks
   end
 
   defp read(fun) do

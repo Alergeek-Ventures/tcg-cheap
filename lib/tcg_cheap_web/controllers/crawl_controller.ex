@@ -144,7 +144,7 @@ defmodule TcgCheapWeb.CrawlController do
     graded =
       if Cards.Graded.any?(region.market), do: [{at.(:graded_cards), today}], else: []
 
-    [{at.(:home), nil}, {at.(:products), nil}, {at.(:cards), nil}] ++
+    [{at.(:home), nil}, {at.(:products), nil}, {at.(:cards), nil}, {at.(:deck_price), today}] ++
       graded ++
       guides ++
       for(

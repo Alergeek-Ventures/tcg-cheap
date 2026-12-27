@@ -312,7 +312,7 @@
 .guide-world .guide-empty a { display: block; font-weight: 600; margin-top: .5rem; text-decoration: underline; }
 .guide-world .guide-note { color: var(--muted); font-size: .875rem; }
 /* The graded cards list: a card, then its slab's ask beside its ungraded copy. */
-.guide-world .guide-graded-link a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: .15em; }
+.guide-world :is(.guide-graded-link a, #guide-deck) { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: .15em; }
 .guide-world .graded-page h1 { font-size: clamp(2rem, 1.4rem + 2.4vw, 2.75rem); line-height: 1; margin-block: .5rem .75rem; overflow-wrap: break-word; }
 .guide-world .graded-lead { max-inline-size: 46rem; }
 .guide-world .graded-count { background: var(--bench-light); border: 1px solid var(--rule); font-weight: 600; margin-block: .75rem 0; padding: .75rem 1rem; }
@@ -3246,4 +3246,107 @@ body:not(:has(#report:not([hidden]))) #scanner-barcode-report { display: none; }
   @media (max-width: 47.99rem) {
     & .expensive-article { row-gap: 1.75rem; }
   }
+}
+
+/* The deck page. */
+.guide-world .deck-page h1 { font-size: clamp(2rem, 1.4rem + 2.4vw, 2.75rem); line-height: 1; margin-block: .75rem; }
+.guide-world .deck-title { align-items: baseline; display: flex; flex-wrap: wrap; gap: 0 1.5rem; justify-content: space-between; }
+.guide-world .deck-edit { background: none; border: 0; color: inherit; cursor: pointer; font: inherit; font-size: .875rem; min-block-size: 3rem; padding: 0; text-decoration: underline; text-underline-offset: .2rem; }
+.guide-world .deck-answer { background: var(--paper); padding: 1.25rem; }
+.guide-world .deck-answer p { margin: 0; }
+.guide-world .deck-answer .deck-sum { margin-block-start: .5rem; }
+.guide-world .deck-answer .deck-split { color: var(--muted); font-size: .875rem; }
+.guide-world .deck-sizes { border-block-start: 1px solid var(--rule); display: grid; margin: 1.25rem -1.25rem -1.25rem; }
+.guide-world .deck-sizes button { align-items: center; background: none; border: 0; border-block-end: 1px solid var(--rule); color: inherit; cursor: pointer; display: grid; font: inherit; font-size: .875rem; gap: 1rem; grid-template-columns: 5rem 1fr auto; min-block-size: 3rem; padding: .25rem 1.25rem; text-align: start; }
+.guide-world .deck-sizes button:last-child { border-block-end: 0; }
+.guide-world .deck-sizes strong, .guide-world .deck-size-price { font: 700 1.2rem/1.1 "Barlow Condensed", sans-serif; }
+.guide-world .deck-sizes button[aria-pressed="true"] { background: var(--ink); color: var(--bench-light); }
+.guide-world .deck-parcel { margin-block-start: 2rem; }
+.guide-world .deck-rows { background: var(--paper); list-style: none; margin: 0; padding: 0 .75rem; }
+.guide-world .deck-rows li { align-items: center; border-block-end: 1px solid var(--rule); display: grid; gap: .75rem; grid-template-columns: 2.5rem 1.75rem minmax(0, 1fr) auto; padding-block: .5rem; position: relative; }
+.guide-world .deck-rows li:last-child { border-block-end: 0; }
+.guide-world .deck-thumb { aspect-ratio: 5 / 7; background: color-mix(in oklch, var(--bench) 70%, var(--paper)); block-size: auto; border-radius: 2px; display: block; inline-size: 2.5rem; }
+.guide-world .deck-row-sealed small { grid-column: 2 / -1; }
+.guide-world .deck-row-sealed .deck-thumb { align-self: start; aspect-ratio: auto; background: none; grid-row: span 2; max-block-size: 4.5rem; object-fit: contain; }
+.guide-world .deck-count { font: 700 1.2rem/1 "Barlow Condensed", sans-serif; font-variant-numeric: tabular-nums; }
+.guide-world .deck-card { display: grid; min-inline-size: 0; overflow-wrap: anywhere; }
+.guide-world .deck-card > :first-child { font: 700 1.15rem/1.2 "Barlow Condensed", sans-serif; text-decoration: none; }
+.guide-world .deck-card a::after { content: ""; inset: 0; position: absolute; }
+.guide-world .deck-rows small { color: var(--muted); font-size: .8rem; line-height: 1.4; }
+.guide-world .deck-price { display: grid; justify-items: end; white-space: nowrap; }
+.guide-world .deck-price strong { font: 700 1.25rem/1.1 "Barlow Condensed", sans-serif; }
+.guide-world .deck-note { margin-block-start: 1.5rem; }
+@media (hover: hover) and (pointer: fine) {
+  .guide-world .deck-rows li:hover, .guide-world .deck-sizes button:not([aria-pressed="true"]):hover { background: var(--bench-light); }
+  .guide-world .deck-rows li:hover a { text-decoration: underline; text-underline-offset: .2rem; }
+}
+
+/* The question beside the examples, the answer beside its parcels. */
+.guide-world .deck-columns { display: grid; gap: 2rem; }
+.guide-world .deck-columns > * { min-inline-size: 0; }
+.guide-world .deck-columns .deck-parcel:first-child { margin-block-start: 0; }
+@media (min-width: 56rem) {
+  .guide-world .deck-columns { align-items: start; column-gap: 2.5rem; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .guide-world .deck-answer { inset-block-start: calc(var(--guide-sticky-size) + 1rem); position: sticky; }
+}
+
+.guide-world .deck-page button:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+
+/* The question: one box framed as the search bar is, its button the box's foot. */
+.guide-world .deck-ask:not([hidden]) { display: grid; gap: 1.5rem; padding-block: clamp(1.5rem, .5rem + 4vw, 3.5rem) 0; }
+.guide-world .deck-ask > * { min-inline-size: 0; }
+.guide-world .deck-ask h1 { font-size: clamp(2.5rem, 1.5rem + 4.4vw, 4.5rem); line-height: .95; margin: 0 0 .75rem; text-wrap: balance; }
+.guide-world .deck-ask header p { margin: 0; max-inline-size: 34rem; }
+.guide-world .deck-box { background: var(--bench-light); border: 1px solid var(--ink); box-shadow: .375rem .375rem 0 var(--ink); display: grid; margin-inline-end: .375rem; position: relative; }
+.guide-world .deck-box:has(textarea:focus-visible) { outline: 3px solid var(--orange); outline-offset: -3px; }
+.guide-world .deck-box textarea { background: transparent; border: 0; border-radius: 0; color: var(--ink); field-sizing: content; font: 400 1rem/1.75 "Azeret Mono", ui-monospace, monospace; inline-size: 100%; max-block-size: 45svh; min-block-size: calc(4lh + 1.75rem); padding: 1.25rem 1.25rem .5rem; resize: none; }
+.guide-world .deck-box textarea::placeholder { color: var(--muted); opacity: 1; }
+.guide-world .deck-box textarea:focus-visible { outline: none; }
+.guide-world .deck-box .deck-error { border-block-start: 1px solid var(--rule); color: var(--fall); margin: 0; padding: .75rem 1.25rem; }
+.guide-world .deck-submit { align-items: center; background: var(--ink); border: 0; color: var(--bench-light); cursor: pointer; display: flex; font: 700 1.5rem/1 "Barlow Condensed", sans-serif; gap: .75rem; justify-content: center; margin: .75rem; min-block-size: 3.5rem; padding-inline: 1.5rem; }
+.guide-world .deck-submit svg { block-size: 1.5rem; inline-size: 1.5rem; }
+.guide-world .deck-submit:active { background: var(--orange); }
+.guide-world .deck-clear { background: var(--bench-light); border: 0; color: var(--muted); cursor: pointer; font: inherit; font-size: .875rem; inset-block-start: 0; inset-inline-end: 0; min-block-size: 3rem; padding-inline: 1.25rem; position: absolute; text-decoration: underline; text-underline-offset: .2rem; }
+.guide-world .deck-box:has(textarea:placeholder-shown) :is(.deck-clear, [data-when="filled"]), .guide-world .deck-box:has(textarea:not(:placeholder-shown)) :is([data-when="empty"], svg) { display: none; }
+.guide-world .deck-box:not(.phx-submit-loading) [data-when="busy"], .guide-world .deck-box.phx-submit-loading [data-when]:not([data-when="busy"]) { display: none; }
+
+/* A deck is a hand of its cards and what it costs today, the cheapest first. */
+.guide-world .deck-examples { margin-block-start: clamp(2.5rem, 1.5rem + 4vw, 4.5rem); }
+.guide-world .deck-examples ul { display: grid; gap: .75rem; grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; }
+.guide-world .deck-examples li { background: var(--paper); display: grid; gap: 1.25rem; grid-template-rows: auto 1fr; overflow: clip; padding: 1.25rem 1rem 1rem; position: relative; }
+.guide-world .deck-fan { display: grid; isolation: isolate; justify-items: center; }
+.guide-world .deck-fan img { aspect-ratio: 5 / 7; block-size: auto; border-radius: 4.5% / 3.2%; box-shadow: 0 0 0 1px var(--rule); grid-area: 1 / 1; inline-size: min(48%, 6.5rem); transform-origin: 50% 130%; }
+.guide-world .deck-fan img:nth-child(1) { rotate: -14deg; }
+.guide-world .deck-fan img:nth-child(2) { rotate: 14deg; }
+.guide-world .deck-fan img:last-child { z-index: 1; }
+.guide-world .deck-example { align-content: start; display: grid; }
+.guide-world .deck-example a { font: 700 1.25rem/1.15 "Barlow Condensed", sans-serif; text-decoration: none; }
+.guide-world .deck-example a::after { content: ""; inset: 0; position: absolute; }
+.guide-world .deck-example a:focus-visible { outline: 2px solid transparent; }
+.guide-world .deck-examples li:has(a:focus-visible) { outline: 3px solid var(--orange); outline-offset: 2px; }
+.guide-world .deck-example strong { font: 700 1.75rem/1.1 "Barlow Condensed", sans-serif; margin-block-start: .75rem; white-space: nowrap; }
+.guide-world .deck-example small { color: var(--muted); font-size: .8125rem; line-height: 1.4; }
+.guide-world .deck-level { align-items: center; display: flex; gap: .25rem; }
+.guide-world .deck-level i { block-size: .5rem; border: 1px solid var(--ink); border-radius: 50%; inline-size: .5rem; }
+.guide-world .deck-level i:last-of-type { margin-inline-end: .25rem; }
+.guide-world .deck-level i[data-on] { background: var(--ink); }
+.guide-world .deck-examples .guide-note { margin-block: 1rem 0; }
+.guide-world .deck-examples li:active { background: var(--bench-light); }
+@media (min-width: 48rem) {
+  .guide-world .deck-examples ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 56rem) {
+  .guide-world .deck-ask { align-items: center; column-gap: 4rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .guide-world .deck-examples li:hover a { text-decoration: underline; text-underline-offset: .2rem; }
+  .guide-world .deck-submit:hover { background: var(--orange); }
+  .guide-world .deck-clear:hover { color: var(--ink); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .guide-world .deck-fan img { transition: rotate .2s ease-out; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .guide-world .deck-examples li:hover .deck-fan img:nth-child(1) { rotate: -18deg; }
+  .guide-world .deck-examples li:hover .deck-fan img:nth-child(2) { rotate: 18deg; }
 }

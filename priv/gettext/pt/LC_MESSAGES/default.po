@@ -5837,3 +5837,250 @@ msgstr "Ativado neste navegador"
 #, elixir-autogen, elixir-format
 msgid "Znów na stanie: %{price} (%{shop})"
 msgstr "De novo em stock: %{price} (%{shop})"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:190
+#, elixir-autogen, elixir-format
+msgid "Lista kart talii"
+msgstr "Lista de cartas do baralho"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:203
+#, elixir-autogen, elixir-format
+msgid "Wyczyść"
+msgstr "Limpar"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:213
+#, elixir-autogen, elixir-format
+msgid "Przeglądarka nie dała dostępu do schowka. Wklej listę w pole powyżej."
+msgstr "O navegador não deu acesso à área de transferência. Cola a lista no campo acima."
+
+#: lib/tcg_cheap_web/live/deck_live.ex:225
+#, elixir-autogen, elixir-format
+msgid "Wklej listę"
+msgstr "Colar lista"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:226
+#, elixir-autogen, elixir-format
+msgid "Policz talię"
+msgstr "Calcular baralho"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:227
+#, elixir-autogen, elixir-format
+msgid "Liczymy…"
+msgstr "A calcular…"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:266
+#, elixir-autogen, elixir-format
+msgid "Nie widzimy tu listy kart. Każda karta w osobnym wierszu, na przykład: %{example}"
+msgstr "Não vemos aqui uma lista de cartas. Cada carta na sua linha, por exemplo: %{example}"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:271
+#, elixir-autogen, elixir-format
+msgid "To za długa lista. Wklej jedną talię, najwyżej 60 kart."
+msgstr "A lista é demasiado longa. Cola um só baralho, no máximo 60 cartas."
+
+#: lib/tcg_cheap_web/live/deck_live.ex:294
+#, elixir-autogen, elixir-format
+msgid "Trudność:"
+msgstr "Dificuldade:"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:316
+#, elixir-autogen, elixir-format
+msgid "Twoja talia"
+msgstr "O teu baralho"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:318
+#, elixir-autogen, elixir-format
+msgid "Policz swoją talię"
+msgstr "Calcular o teu baralho"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:318
+#, elixir-autogen, elixir-format
+msgid "Zmień listę"
+msgstr "Alterar lista"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:325
+#, elixir-autogen, elixir-format
+msgid "Żaden sklep, który sprawdzamy, nie ma dziś kart z tej listy."
+msgstr "Hoje nenhuma loja que verificamos tem as cartas desta lista."
+
+#: lib/tcg_cheap_web/live/deck_live.ex:329
+#, elixir-autogen, elixir-format
+msgid "zakupy %{items}, dostawa %{delivery}"
+msgstr "compras %{items}, portes %{delivery}"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:339
+#, elixir-autogen, elixir-format
+msgid "Z ilu sklepów kupić"
+msgstr "Em quantas lojas comprar"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:387
+#: lib/tcg_cheap_web/live/deck_live.ex:425
+#, elixir-autogen, elixir-format
+msgid "po %{price}"
+msgstr "%{price} cada"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:439
+#, elixir-autogen, elixir-format
+msgid "Nie wliczone w cenę"
+msgstr "Não incluído no preço"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:455
+#, elixir-autogen, elixir-format
+msgid "Sklepy nie podają liczby sztuk, więc sprawdź ją w koszyku."
+msgstr "As lojas não indicam quantas cópias têm, por isso confirma no carrinho."
+
+#: lib/tcg_cheap_web/live/deck_live.ex:456
+#, elixir-autogen, elixir-format
+msgid "Ceny na Cardmarket to trend, a przesyłkę liczymy jak od jednego sprzedawcy."
+msgstr "Os preços do Cardmarket são a tendência, com portes como de um só vendedor."
+
+#: lib/tcg_cheap_web/live/deck_live.ex:496
+#, elixir-autogen, elixir-format
+msgid "razem z dostawą za całą talię"
+msgstr "pelo baralho completo, com portes"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:499
+#, elixir-autogen, elixir-format
+msgid "razem z dostawą za %{found}"
+msgstr "por %{found}, com portes"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:502
+#, elixir-autogen, elixir-format
+msgid "%{number} sklep"
+msgid_plural "%{number} sklepy"
+msgstr[0] "%{number} loja"
+msgstr[1] "%{number} lojas"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:520
+#, elixir-autogen, elixir-format
+msgid "%{price}, darmowa dostawa"
+msgstr "%{price}, portes grátis"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:522
+#, elixir-autogen, elixir-format
+msgid "%{price} + %{delivery} dostawa"
+msgstr "%{price} + %{delivery} portes"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:530
+#, elixir-autogen, elixir-format
+msgid "ma karty z talii: %{cards}"
+msgstr "traz cartas do baralho: %{cards}"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:535
+#, elixir-autogen, elixir-format
+msgid "Nie liczymy %{number} podstawowej energii."
+msgid_plural "Nie liczymy %{number} podstawowych energii."
+msgstr[0] "Não contamos %{number} carta de energia básica."
+msgstr[1] "Não contamos %{number} cartas de energia básica."
+
+#: lib/tcg_cheap_web/live/deck_live.ex:544
+#, elixir-autogen, elixir-format
+msgid "nie znamy tej karty"
+msgstr "não conhecemos esta carta"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:548
+#, elixir-autogen, elixir-format
+msgid "w sklepach tylko wersja kolekcjonerska za %{price}"
+msgstr "as lojas só têm uma versão de coleção por %{price}"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:553
+#, elixir-autogen, elixir-format
+msgid "nie ma jej dziś żaden sklep, który sprawdzamy"
+msgstr "hoje nenhuma loja que verificamos a tem"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:558
+#, elixir-autogen, elixir-format
+msgid "%{shop} ma ją za %{price} bez dostawy"
+msgstr "%{shop} tem-na por %{price} sem portes"
+
+#: lib/tcg_cheap_web/deck_text.ex:9
+#, elixir-autogen, elixir-format
+msgid "Ile kosztuje twoja talia"
+msgstr "Quanto custa o teu baralho"
+
+#: lib/tcg_cheap_web/deck_text.ex:14
+#, elixir-autogen, elixir-format
+msgid "Wklej listę z Pokémon TCG Live lub Limitless. Policzymy, w których sklepach kupisz ją najtaniej razem z dostawą."
+msgstr "Cola uma lista do Pokémon TCG Live ou do Limitless. Calculamos em que lojas a compras mais barata, já com portes."
+
+#: lib/tcg_cheap_web/deck_text.ex:19
+#, elixir-autogen, elixir-format
+msgid "Najtańsze talie turniejowe"
+msgstr "Baralhos de torneio mais baratos"
+
+#: lib/tcg_cheap_web/deck_text.ex:25
+#, elixir-autogen, elixir-format
+msgid "%{tournament}, %{date}, top 64. Ceny z dostawą, listy:"
+msgstr "%{tournament}, %{date}, top 64. Preços com portes, listas:"
+
+#: lib/tcg_cheap_web/deck_text.ex:32
+#, elixir-autogen, elixir-format
+msgid "na początek"
+msgstr "para começar"
+
+#: lib/tcg_cheap_web/deck_text.ex:33
+#, elixir-autogen, elixir-format
+msgid "łatwa"
+msgstr "fácil"
+
+#: lib/tcg_cheap_web/deck_text.ex:34
+#, elixir-autogen, elixir-format
+msgid "średnia"
+msgstr "médio"
+
+#: lib/tcg_cheap_web/deck_text.ex:35
+#, elixir-autogen, elixir-format
+msgid "trudna"
+msgstr "difícil"
+
+#: lib/tcg_cheap_web/deck_text.ex:40
+#, elixir-autogen, elixir-format
+msgid "Trudność to nasza ocena w skali od 0 do 3: im więcej kropek, tym więcej decyzji w każdej turze."
+msgstr "A dificuldade é a nossa avaliação de 0 a 3: quantos mais pontos, mais decisões em cada turno."
+
+#: lib/tcg_cheap_web/deck_text.ex:50
+#, elixir-autogen, elixir-format
+msgid "w tym %{number} karta z Cardmarket"
+msgid_plural "w tym %{number} karty z Cardmarket"
+msgstr[0] "incluindo %{number} carta do Cardmarket"
+msgstr[1] "incluindo %{number} cartas do Cardmarket"
+
+#: lib/tcg_cheap_web/deck_text.ex:58
+#, elixir-autogen, elixir-format
+msgid "%{place}. miejsce"
+msgstr "%{place}.º lugar"
+
+#: lib/tcg_cheap_web/deck_text.ex:62
+#, elixir-autogen, elixir-format
+msgid "cała talia"
+msgstr "baralho completo"
+
+#: lib/tcg_cheap_web/deck_text.ex:65
+#, elixir-autogen, elixir-format
+msgid "%{found} z %{cards}"
+msgstr "%{found} de %{cards}"
+
+#: lib/tcg_cheap_web/seo/deck_price.ex:11
+#, elixir-autogen, elixir-format
+msgid "Ile kosztuje talia Pokémon TCG"
+msgstr "Quanto custa um baralho Pokémon TCG"
+
+#: lib/tcg_cheap_web/live/browse_live/banners.ex:140
+#, elixir-autogen, elixir-format
+msgid "Policz całą talię"
+msgstr "Calcular um baralho inteiro"
+
+#: lib/tcg_cheap_web/components/site_components.ex:304
+#, elixir-autogen, elixir-format
+msgid "Cena talii"
+msgstr "Preço do baralho"
+
+#: lib/tcg_cheap_web/page_markdown.ex:632
+#, elixir-autogen, elixir-format
+msgid "Trudność"
+msgstr "Dificuldade"
+
+#: lib/tcg_cheap_web/page_markdown.ex:633
+#, elixir-autogen, elixir-format
+msgid "Cena z dostawą"
+msgstr "Preço com portes"

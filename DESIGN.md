@@ -131,6 +131,15 @@ tinted rows. A row shows the shop logo, the shop name with a smaller muted
 delivery line, the price (with a muted note only when something needs saying,
 such as a stale check) and a quiet underlined link to the shop.
 
+### Decks
+
+The deck page asks one thing: a single framed box with the search bar's border
+and hard shadow, whose button pastes the list and counts it. Tournament decks
+are fans of three card pictures over the name, the difficulty (three dots and
+its word, never the dots alone) and the price of the whole deck. The answer is
+a price panel beside one paper list per shop and one for the Cardmarket order; a
+sealed product is a row of its shop's list and names the cards it covers.
+
 ### Disclaimers
 
 The independence disclaimer under the offers is a callout, not a footnote:
