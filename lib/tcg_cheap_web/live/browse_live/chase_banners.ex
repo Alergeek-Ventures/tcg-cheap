@@ -189,7 +189,11 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
     doc: "the set's cards come in boosters, not a promo set's (`SetCards.read/3`)"
 
   def set_chase(assigns) do
-    assigns = assign(assigns, :top_booster, Map.get(assigns.top, :booster, assigns.booster))
+    assigns =
+      assign(assigns,
+        top_booster: Map.get(assigns.top, :booster, assigns.booster),
+        bare?: Enum.all?(assigns.tops, &bare_card_price?(&1.offer))
+      )
 
     ~H"""
     <%= if @variant == :shops do %>
@@ -215,6 +219,7 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
               next={chase_next(@tops, index)}
               booster={top.booster}
               variant={:shops}
+              bare?={@bare?}
               id_suffix={"-#{index}"}
               eager?={index == 0}
             />
@@ -224,7 +229,7 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
           count={@count}
           priced?={true}
           shops?={true}
-          delivery?={not Enum.all?(@tops, &bare_card_price?(&1.offer))}
+          delivery?={!@bare?}
           pause?={length(@tops) > 1}
           href={@cards_href}
         />
@@ -390,6 +395,7 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
   attr :booster, :map, required: true
   attr :variant, :atom, default: :set_page
   attr :pulled?, :boolean, default: true
+  attr :bare?, :boolean, default: false, doc: "the footnote says that no price has delivery in it"
   attr :id_suffix, :string, default: ""
   attr :eager?, :boolean, default: true
 
@@ -459,7 +465,9 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
           <%!-- One detail: the pair's subgrid has three rows, and a fourth
                child would land on the third's row. --%>
           <span class="set-chase-detail">
-            {gettext("w %{shop}", shop: card_shop_name(@top.offer))},<br />{gettext(
+            {gettext("w %{shop}",
+              shop: if(@bare?, do: shop_name(@top.offer), else: card_shop_name(@top.offer))
+            )},<br />{gettext(
               "trend na Cardmarket: %{price}",
               price: Format.price(@top.price)
             )}
