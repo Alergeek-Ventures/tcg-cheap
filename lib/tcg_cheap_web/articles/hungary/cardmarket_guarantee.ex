@@ -120,7 +120,7 @@ defmodule TcgCheapWeb.Articles.Hungary.CardmarketGuarantee do
                 "ennyi ideje van az eladónak követési számot adni és postai vizsgálatot " <>
                   "indítani; különben teljes visszatérítés"
             },
-            %{when: "30 nap", text: "a feladástól postai vizsgálat kérhető"},
+            %{when: "30 nappal a feladás után", text: "postai vizsgálat kérhető"},
             %{
               when: "Akár 3 hónapig",
               text: "tart a vizsgálat, a Cardmarket addig vár a döntéssel"
