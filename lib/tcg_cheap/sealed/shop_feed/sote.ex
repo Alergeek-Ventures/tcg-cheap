@@ -6,9 +6,12 @@ defmodule TcgCheap.Sealed.ShopFeed.Sote do
   paging: every page must name itself as the active one and agree on the
   number of the last page, the page that is that last one ends the listing,
   every page but the last holds as many products as the first, none holds
-  more, and the distinct products must be as many as the products read. Going
-  past `max_pages` pages, a product box that cannot be read or a page where no
-  box says whether it can be bought fails the fetch.
+  more, and the distinct products must be as many as the products read. A
+  pager that fails this fails the fetch as `{reason, pages}`: what arrived
+  (`t:arrived/0`) for the page before, when there is one, and for the page that
+  failed, so that the layout can be told from the failure report. Going past
+  `max_pages` pages, a product box that cannot be read or a page where no box
+  says whether it can be bought fails the fetch.
 
   A product counts when it is sealed Pokémon
   (`TcgCheap.Sealed.ShopFeed.sealed_pokemon?/2` on its title and the listing's
@@ -32,6 +35,15 @@ defmodule TcgCheap.Sealed.ShopFeed.Sote do
   @out_of_stock ["Brak", "Przedsprzedaż"]
   @page_number ~r/\A[0-9]{1,3}\z/
 
+  @typedoc "What a page of the listing held; `links` are its pager's, as text and address."
+  @type arrived :: %{
+          page: pos_integer(),
+          status: pos_integer(),
+          title: String.t() | nil,
+          products: non_neg_integer(),
+          links: String.t()
+        }
+
   @impl true
   def fetch(%Shop{} = shop, req_options) do
     with {:ok, products} <-
@@ -40,23 +52,25 @@ defmodule TcgCheap.Sealed.ShopFeed.Sote do
     end
   end
 
-  defp read_pages(%Shop{max_pages: max}, _req_options, _path, page, _last, _size, _acc)
+  # `previous` is the page before: the last page it names and what arrived.
+  defp read_pages(%Shop{max_pages: max}, _req_options, _path, page, _previous, _size, _acc)
        when page > max,
        do: {:error, :too_many_pages}
 
-  defp read_pages(shop, req_options, path, page, last, size, acc) do
-    with {:ok, document} <- HtmlListing.page(shop, page_path(path, page), req_options),
+  defp read_pages(shop, req_options, path, page, previous, size, acc) do
+    with {:ok, response} <- ShopFeed.get(shop, page_path(path, page), [], req_options),
+         {:ok, document} <- ShopFeed.html(response),
          {:ok, products, boxes} <- products(document),
-         {:ok, page_last} <- paging(document, page),
-         :ok <- same_last(last, page_last) do
+         arrived = arrived(response, document, page, boxes),
+         {:ok, last} <- last_page(document, page, previous, arrived) do
       acc = acc ++ products
       size = size || boxes
 
       cond do
         boxes == 0 or boxes > size -> {:error, :incomplete_listing}
-        page == page_last -> complete(acc)
+        page == last -> complete(acc)
         boxes < size -> {:error, :incomplete_listing}
-        true -> read_pages(shop, req_options, path, page + 1, page_last, size, acc)
+        true -> read_pages(shop, req_options, path, page + 1, {last, arrived}, size, acc)
       end
     end
   end
@@ -64,9 +78,29 @@ defmodule TcgCheap.Sealed.ShopFeed.Sote do
   defp page_path(path, 1), do: path
   defp page_path(path, page), do: "#{path}/#{page}"
 
-  defp same_last(nil, _page_last), do: :ok
-  defp same_last(last, last), do: :ok
-  defp same_last(_last, _page_last), do: {:error, :pagination_changed}
+  defp last_page(document, page, previous, arrived) do
+    case {paging(document, page), previous} do
+      {{:ok, last}, nil} -> {:ok, last}
+      {{:ok, last}, {last, _arrived}} -> {:ok, last}
+      {{:ok, _last}, {_other, before}} -> {:error, {:pagination_changed, [before, arrived]}}
+      {{:error, reason}, nil} -> {:error, {reason, [arrived]}}
+      {{:error, reason}, {_last, before}} -> {:error, {reason, [before, arrived]}}
+    end
+  end
+
+  defp arrived(response, document, page, boxes) do
+    links =
+      for link <- Floki.find(document, "ul.pagination li a"),
+          do: "#{HtmlListing.text(link)} #{HtmlListing.attr(link, "a", "href")}"
+
+    %{
+      page: page,
+      status: response.status,
+      title: HtmlListing.text(HtmlListing.first(document, "title")),
+      products: boxes,
+      links: Enum.join(links, ", ")
+    }
+  end
 
   defp complete(products) do
     distinct = products |> Enum.map(& &1.id) |> Enum.uniq() |> length()

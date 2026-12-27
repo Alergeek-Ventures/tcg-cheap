@@ -35,5 +35,6 @@ config :tcg_cheap, :storage,
 # Do not print debug messages in production
 config :logger, level: :info
 
-# Log lines from :info up also go to Sentry Logs.
-config :sentry, logs: [level: :info]
+# Log lines from :info up also go to Sentry Logs, with these metadata keys as
+# attributes.
+config :sentry, logs: [level: :info, metadata: [:fetch_arrived]]
