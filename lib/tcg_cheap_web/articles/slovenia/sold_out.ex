@@ -359,7 +359,8 @@ defmodule TcgCheapWeb.Articles.Slovenia.SoldOut do
         name: row.name,
         url: row.url,
         note: stock_note(row),
-        delivery: Layouts.delivery_price(row, @delivery_text)
+        delivery: Layouts.delivery_price(row, @delivery_text),
+        delivery_known?: row.delivery_from != nil
       }
     end)
   end
