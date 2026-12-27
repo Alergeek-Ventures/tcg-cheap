@@ -1377,8 +1377,8 @@ defmodule TcgCheap.Cards.Guide do
 
   @doc """
   The cards of these sets with their prices in the market: the cheapest
-  in-stock offer (`offer_price`, `offer_shop`; `normal_offer`, the normal
-  print's) and the Cardmarket trend, alone and as the card's price is
+  in-stock offer (`offer_price`, `offer_shop`, `offer_variant`; `normal_offer`,
+  the normal print's) and the Cardmarket trend, alone and as the card's price is
   compared (`for_card/2`), in its currency.
   """
   def enrich(cards, sets, %Market{} = market),
@@ -1440,6 +1440,7 @@ defmodule TcgCheap.Cards.Guide do
     |> Map.put(:abroad_only?, context.abroad_only?)
     |> Map.put(:offer_price, if(offers != [], do: hd(offers).price))
     |> Map.put(:offer_shop, if(offers != [], do: hd(offers).shop))
+    |> Map.put(:offer_variant, if(offers != [], do: hd(offers).variant))
     # Only a normal print compares with the Cardmarket trend, as on the card's page.
     |> Map.put(:normal_offer, Enum.find(offers, &(&1.variant == :normal)))
     |> Map.put(:cardmarket_trend, Market.in_market(trend, context.rate, context.market))
