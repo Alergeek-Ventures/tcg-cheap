@@ -89,7 +89,7 @@ defmodule TcgCheapWeb.Articles.Hungary.BuyingAbroad do
       shops_caption: "külföldi bolt",
       free_label: "Ingyenes szállítás",
       free_caption: "a legkisebb összeghatár",
-      stock_label: "Ajánlatok",
+      stock_label: "Raktáron",
       stock_caption: "termék és kártya a szállítást megadó boltokban",
       shops_more: "További %{count} bolt megjelenítése",
       # https://unicorncards.co.uk/international_shipping (2026-12-26): VAT and
