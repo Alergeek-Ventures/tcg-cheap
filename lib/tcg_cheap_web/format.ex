@@ -103,11 +103,17 @@ defmodule TcgCheapWeb.Format do
   retail deal's note) in the page language. Such texts are data, so their
   translations are the hand-kept `catalogue` Gettext domain
   (`priv/gettext/catalogue.pot`); one without an entry, as a card's or a
-  set's name, is shown as recorded.
+  set's name, is shown as recorded. A wording recorded with a quantity above
+  one has plural forms there, and `count` picks the form.
   """
-  @spec recorded(String.t()) :: String.t()
-  def recorded(text) when is_binary(text),
-    do: Gettext.dgettext(TcgCheapWeb.Gettext, "catalogue", text)
+  @spec recorded(String.t(), pos_integer()) :: String.t()
+  def recorded(text, count \\ 1) when is_binary(text) do
+    # Gettext gives back a text it has no plural forms of.
+    case Gettext.dngettext(TcgCheapWeb.Gettext, "catalogue", text, text, count) do
+      ^text -> Gettext.dgettext(TcgCheapWeb.Gettext, "catalogue", text)
+      counted -> counted
+    end
+  end
 
   @doc ~S'Prices from–to: "129 zł–139 zł", one amount ("129 zł") when both ends read the same.'
   @spec price_range(Decimal.t(), Decimal.t()) :: String.t()

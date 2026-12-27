@@ -185,7 +185,9 @@ msgstr "av typen Tränare"
 
 #. contents item
 msgid "151 mini tin"
-msgstr "151 Mini Tin"
+msgid_plural "151 mini tin"
+msgstr[0] "151 Mini Tin"
+msgstr[1] "151 Mini Tin"
 
 #. contents item
 msgid "3 losowe karty z Classic Collection (30th Celebration)"
@@ -193,7 +195,9 @@ msgstr "3 slumpvisa kort från Classic Collection (30th Celebration)"
 
 #. contents item
 msgid "3-card fun pack"
-msgstr "fun pack med 3 kort"
+msgid_plural "3-card fun pack"
+msgstr[0] "fun pack med 3 kort"
+msgstr[1] "fun packs med 3 kort"
 
 #. contents item
 msgid "accessory box"
@@ -245,19 +249,27 @@ msgstr "tipsblad för att bygga deck"
 
 #. contents item
 msgid "arkusz żetonów obrażeń i znaczników"
-msgstr "ark med skademarkörer och andra markörer"
+msgid_plural "arkusz żetonów obrażeń i znaczników"
+msgstr[0] "ark med skademarkörer och andra markörer"
+msgstr[1] "ark med skademarkörer och andra markörer"
 
 #. contents item
 msgid "arkusz żetonów obrażeń i znaczników stanów"
-msgstr "ark med skade- och statusmarkörer"
+msgid_plural "arkusz żetonów obrażeń i znaczników stanów"
+msgstr[0] "ark med skade- och statusmarkörer"
+msgstr[1] "ark med skade- och statusmarkörer"
 
 #. contents item
 msgid "booster Pokémon TCG (różne dodatki)"
-msgstr "Pokémon TCG-booster (blandade set)"
+msgid_plural "booster Pokémon TCG (różne dodatki)"
+msgstr[0] "Pokémon TCG-booster (blandade set)"
+msgstr[1] "Pokémon TCG-boosters (blandade set)"
 
 #. contents item
 msgid "booster z serii Sword & Shield (różne dodatki)"
-msgstr "booster från Sword & Shield-serien (blandade set)"
+msgid_plural "booster z serii Sword & Shield (różne dodatki)"
+msgstr[0] "booster från Sword & Shield-serien (blandade set)"
+msgstr[1] "boosters från Sword & Shield-serien (blandade set)"
 
 #. contents item
 msgid "broszura World Championships 2022"
@@ -273,7 +285,9 @@ msgstr "häfte från World Championships 2025"
 
 #. contents item
 msgid "czerwona koperta (hongbao)"
-msgstr "rött kuvert (hongbao)"
+msgid_plural "czerwona koperta (hongbao)"
+msgstr[0] "rött kuvert (hongbao)"
+msgstr[1] "röda kuvert (hongbao)"
 
 #. contents item
 msgid "display 36 boosterów Pitch Black"
@@ -281,7 +295,9 @@ msgstr "Pitch Black-display med 36 boosters"
 
 #. contents item
 msgid "dodatkowe karty Trenera"
-msgstr "extra Tränarkort"
+msgid_plural "dodatkowe karty Trenera"
+msgstr[0] "extra Tränarkort"
+msgstr[1] "extra Tränarkort"
 
 #. contents item
 msgid "dwustronne tekturowe tło do ekspozycji"
@@ -393,15 +409,21 @@ msgstr "Pokémonkort som matchar figuren"
 
 #. contents item
 msgid "karta Pokémon Tool (foil)"
-msgstr "Pokémon Tool-kort (foil)"
+msgid_plural "karta Pokémon Tool (foil)"
+msgstr[0] "Pokémon Tool-kort (foil)"
+msgstr[1] "Pokémon Tool-kort (foil)"
 
 #. contents item
 msgid "karta pomocnicza"
-msgstr "referenskort"
+msgid_plural "karta pomocnicza"
+msgstr[0] "referenskort"
+msgstr[1] "referenskort"
 
 #. contents item
 msgid "karta pomocnicza z zasadami"
-msgstr "referenskort med regler"
+msgid_plural "karta pomocnicza z zasadami"
+msgstr[0] "referenskort med regler"
+msgstr[1] "referenskort med regler"
 
 #. contents item
 msgid "karta promo z talii (Miraidon, Dhelmise, Slowbro lub Bastiodon)"
@@ -409,11 +431,15 @@ msgstr "promokort från decket (Miraidon, Dhelmise, Slowbro eller Bastiodon)"
 
 #. contents item
 msgid "karta z ilustracją z minipuszki"
-msgstr "Mini Tin-konstkort"
+msgid_plural "karta z ilustracją z minipuszki"
+msgstr[0] "Mini Tin-konstkort"
+msgstr[1] "Mini Tin-konstkort"
 
 #. contents item
 msgid "karta z ilustracją z puszki"
-msgstr "konstkort från tinen"
+msgid_plural "karta z ilustracją z puszki"
+msgstr[0] "konstkort från tinen"
+msgstr[1] "konstkort från tinen"
 
 #. contents item
 msgid "karta z ilustracją z puszki (Alomomola)"
@@ -661,7 +687,9 @@ msgstr "Venusaur-konstkort från tinen"
 
 #. contents item
 msgid "karty pomocnicze z zasadami"
-msgstr "referenskort med regler"
+msgid_plural "karty pomocnicze z zasadami"
+msgstr[0] "referenskort med regler"
+msgstr[1] "referenskort med regler"
 
 #. contents item
 msgid "koszulka ochronna na kartę"
@@ -681,7 +709,9 @@ msgstr "slumpad Pikachufigur (1 av 13, varav 1 hemlig)"
 
 #. contents item
 msgid "losowa karta holo z dodatku 30th Celebration"
-msgstr "slumpat holokort från 30th Celebration"
+msgid_plural "losowa karta holo z dodatku 30th Celebration"
+msgstr[0] "slumpat holokort från 30th Celebration"
+msgstr[1] "slumpade holokort från 30th Celebration"
 
 #. contents item
 msgid "losowa karta holo z dodatku Blade Awakening (1 z 30)"
@@ -697,27 +727,39 @@ msgstr "slumpat holokort från Chasing Glory Together (1 av 30)"
 
 #. contents item
 msgid "losowa karta holo z dodatku Gem Pack Vol. 1"
-msgstr "slumpat holokort från Gem Pack Vol. 1"
+msgid_plural "losowa karta holo z dodatku Gem Pack Vol. 1"
+msgstr[0] "slumpat holokort från Gem Pack Vol. 1"
+msgstr[1] "slumpade holokort från Gem Pack Vol. 1"
 
 #. contents item
 msgid "losowa karta holo z dodatku Gem Pack Vol. 2"
-msgstr "slumpat holokort från Gem Pack Vol. 2"
+msgid_plural "losowa karta holo z dodatku Gem Pack Vol. 2"
+msgstr[0] "slumpat holokort från Gem Pack Vol. 2"
+msgstr[1] "slumpade holokort från Gem Pack Vol. 2"
 
 #. contents item
 msgid "losowa karta holo z dodatku Gem Pack Vol. 3"
-msgstr "slumpat holokort från Gem Pack Vol. 3"
+msgid_plural "losowa karta holo z dodatku Gem Pack Vol. 3"
+msgstr[0] "slumpat holokort från Gem Pack Vol. 3"
+msgstr[1] "slumpade holokort från Gem Pack Vol. 3"
 
 #. contents item
 msgid "losowa karta holo z dodatku Gem Pack Vol. 4"
-msgstr "slumpat holokort från Gem Pack Vol. 4"
+msgid_plural "losowa karta holo z dodatku Gem Pack Vol. 4"
+msgstr[0] "slumpat holokort från Gem Pack Vol. 4"
+msgstr[1] "slumpade holokort från Gem Pack Vol. 4"
 
 #. contents item
 msgid "losowa karta holo z dodatku Gem Pack Vol. 5"
-msgstr "slumpat holokort från Gem Pack Vol. 5"
+msgid_plural "losowa karta holo z dodatku Gem Pack Vol. 5"
+msgstr[0] "slumpat holokort från Gem Pack Vol. 5"
+msgstr[1] "slumpade holokort från Gem Pack Vol. 5"
 
 #. contents item
 msgid "losowa karta holo z dodatku Gem Pack Vol. 6"
-msgstr "slumpat holokort från Gem Pack Vol. 6"
+msgid_plural "losowa karta holo z dodatku Gem Pack Vol. 6"
+msgstr[0] "slumpat holokort från Gem Pack Vol. 6"
+msgstr[1] "slumpade holokort från Gem Pack Vol. 6"
 
 #. contents item
 msgid "losowa karta Pikachu (jedna z 30 wersji)"
@@ -737,455 +779,681 @@ msgstr "slumpat Special Illustration holo-kort (1 av 8)"
 
 #. contents item
 msgid "losowa karta z dodatku 151"
-msgstr "slumpat kort från 151"
+msgid_plural "losowa karta z dodatku 151"
+msgstr[0] "slumpat kort från 151"
+msgstr[1] "slumpade kort från 151"
 
 #. contents item
 msgid "losowa karta z dodatku 30th Celebration"
-msgstr "slumpat kort från 30th Celebration"
+msgid_plural "losowa karta z dodatku 30th Celebration"
+msgstr[0] "slumpat kort från 30th Celebration"
+msgstr[1] "slumpade kort från 30th Celebration"
 
 #. contents item
 msgid "losowa karta z dodatku Abyss Eye"
-msgstr "slumpat kort från Abyss Eye"
+msgid_plural "losowa karta z dodatku Abyss Eye"
+msgstr[0] "slumpat kort från Abyss Eye"
+msgstr[1] "slumpade kort från Abyss Eye"
 
 #. contents item
 msgid "losowa karta z dodatku Ancient Roar"
-msgstr "slumpat kort från Ancient Roar"
+msgid_plural "losowa karta z dodatku Ancient Roar"
+msgstr[0] "slumpat kort från Ancient Roar"
+msgstr[1] "slumpade kort från Ancient Roar"
 
 #. contents item
 msgid "losowa karta z dodatku Ascended Heroes"
-msgstr "slumpat kort från Ascended Heroes"
+msgid_plural "losowa karta z dodatku Ascended Heroes"
+msgstr[0] "slumpat kort från Ascended Heroes"
+msgstr[1] "slumpade kort från Ascended Heroes"
 
 #. contents item
 msgid "losowa karta z dodatku Astral Radiance"
-msgstr "slumpat kort från Astral Radiance"
+msgid_plural "losowa karta z dodatku Astral Radiance"
+msgstr[0] "slumpat kort från Astral Radiance"
+msgstr[1] "slumpade kort från Astral Radiance"
 
 #. contents item
 msgid "losowa karta z dodatku Battle Partners"
-msgstr "slumpat kort från Battle Partners"
+msgid_plural "losowa karta z dodatku Battle Partners"
+msgstr[0] "slumpat kort från Battle Partners"
+msgstr[1] "slumpade kort från Battle Partners"
 
 #. contents item
 msgid "losowa karta z dodatku Battle Region"
-msgstr "slumpat kort från Battle Region"
+msgid_plural "losowa karta z dodatku Battle Region"
+msgstr[0] "slumpat kort från Battle Region"
+msgstr[1] "slumpade kort från Battle Region"
 
 #. contents item
 msgid "losowa karta z dodatku Battle Styles"
-msgstr "slumpat kort från Battle Styles"
+msgid_plural "losowa karta z dodatku Battle Styles"
+msgstr[0] "slumpat kort från Battle Styles"
+msgstr[1] "slumpade kort från Battle Styles"
 
 #. contents item
 msgid "losowa karta z dodatku Black Bolt"
-msgstr "slumpat kort från Black Bolt"
+msgid_plural "losowa karta z dodatku Black Bolt"
+msgstr[0] "slumpat kort från Black Bolt"
+msgstr[1] "slumpade kort från Black Bolt"
 
 #. contents item
 msgid "losowa karta z dodatku Blade Awakening (w tym 1 holo)"
-msgstr "slumpat kort från Blade Awakening (varav 1 holo)"
+msgid_plural "losowa karta z dodatku Blade Awakening (w tym 1 holo)"
+msgstr[0] "slumpat kort från Blade Awakening (varav 1 holo)"
+msgstr[1] "slumpade kort från Blade Awakening (varav 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Bonus Round (w tym 1 holo)"
-msgstr "slumpat kort från Bonus Round (varav 1 holo)"
+msgid_plural "losowa karta z dodatku Bonus Round (w tym 1 holo)"
+msgstr[0] "slumpat kort från Bonus Round (varav 1 holo)"
+msgstr[1] "slumpade kort från Bonus Round (varav 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Brilliant Counterattack (w tym 2 holo)"
-msgstr "slumpat kort från Brilliant Counterattack (varav 2 holo)"
+msgid_plural "losowa karta z dodatku Brilliant Counterattack (w tym 2 holo)"
+msgstr[0] "slumpat kort från Brilliant Counterattack (varav 2 holo)"
+msgstr[1] "slumpade kort från Brilliant Counterattack (varav 2 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Brilliant Fantasy (w tym 1 holo)"
-msgstr "slumpat kort från Brilliant Fantasy (varav 1 holo)"
+msgid_plural "losowa karta z dodatku Brilliant Fantasy (w tym 1 holo)"
+msgstr[0] "slumpat kort från Brilliant Fantasy (varav 1 holo)"
+msgstr[1] "slumpade kort från Brilliant Fantasy (varav 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Brilliant Fantasy (w tym 6 holo)"
-msgstr "slumpat kort från Brilliant Fantasy (varav 6 holo)"
+msgid_plural "losowa karta z dodatku Brilliant Fantasy (w tym 6 holo)"
+msgstr[0] "slumpat kort från Brilliant Fantasy (varav 6 holo)"
+msgstr[1] "slumpade kort från Brilliant Fantasy (varav 6 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Brilliant Stars"
-msgstr "slumpat kort från Brilliant Stars"
+msgid_plural "losowa karta z dodatku Brilliant Stars"
+msgstr[0] "slumpat kort från Brilliant Stars"
+msgstr[1] "slumpade kort från Brilliant Stars"
 
 #. contents item
 msgid "losowa karta z dodatku Celebrations"
-msgstr "slumpat kort från Celebrations"
+msgid_plural "losowa karta z dodatku Celebrations"
+msgstr[0] "slumpat kort från Celebrations"
+msgstr[1] "slumpade kort från Celebrations"
 
 #. contents item
 msgid "losowa karta z dodatku Chaos Rising"
-msgstr "slumpat kort från Chaos Rising"
+msgid_plural "losowa karta z dodatku Chaos Rising"
+msgstr[0] "slumpat kort från Chaos Rising"
+msgstr[1] "slumpade kort från Chaos Rising"
 
 #. contents item
 msgid "losowa karta z dodatku Chasing Glory Together (w tym 1 holo)"
-msgstr "slumpat kort från Chasing Glory Together (varav 1 holo)"
+msgid_plural "losowa karta z dodatku Chasing Glory Together (w tym 1 holo)"
+msgstr[0] "slumpat kort från Chasing Glory Together (varav 1 holo)"
+msgstr[1] "slumpade kort från Chasing Glory Together (varav 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Chasing Glory Together (w tym 6 holo)"
-msgstr "slumpat kort från Chasing Glory Together (varav 6 holo)"
+msgid_plural "losowa karta z dodatku Chasing Glory Together (w tym 6 holo)"
+msgstr[0] "slumpat kort från Chasing Glory Together (varav 6 holo)"
+msgstr[1] "slumpade kort från Chasing Glory Together (varav 6 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Chilling Reign"
-msgstr "slumpat kort från Chilling Reign"
+msgid_plural "losowa karta z dodatku Chilling Reign"
+msgstr[0] "slumpat kort från Chilling Reign"
+msgstr[1] "slumpade kort från Chilling Reign"
 
 #. contents item
 msgid "losowa karta z dodatku Clay Burst"
-msgstr "slumpat kort från Clay Burst"
+msgid_plural "losowa karta z dodatku Clay Burst"
+msgstr[0] "slumpat kort från Clay Burst"
+msgstr[1] "slumpade kort från Clay Burst"
 
 #. contents item
 msgid "losowa karta z dodatku Collect 151 Gathering (w tym 1 holo)"
-msgstr "slumpat kort från Collect 151 Gathering (varav 1 holo)"
+msgid_plural "losowa karta z dodatku Collect 151 Gathering (w tym 1 holo)"
+msgstr[0] "slumpat kort från Collect 151 Gathering (varav 1 holo)"
+msgstr[1] "slumpade kort från Collect 151 Gathering (varav 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Collect 151 Journey (w tym 1 holo)"
-msgstr "slumpat kort från Collect 151 Journey (varav 1 holo)"
+msgid_plural "losowa karta z dodatku Collect 151 Journey (w tym 1 holo)"
+msgstr[0] "slumpat kort från Collect 151 Journey (varav 1 holo)"
+msgstr[1] "slumpade kort från Collect 151 Journey (varav 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Collect 151 Journey (w tym 7 holo)"
-msgstr "slumpat kort från Collect 151 Journey (varav 7 holo)"
+msgid_plural "losowa karta z dodatku Collect 151 Journey (w tym 7 holo)"
+msgstr[0] "slumpat kort från Collect 151 Journey (varav 7 holo)"
+msgstr[1] "slumpade kort från Collect 151 Journey (varav 7 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Crimson Haze"
-msgstr "slumpat kort från Crimson Haze"
+msgid_plural "losowa karta z dodatku Crimson Haze"
+msgstr[0] "slumpat kort från Crimson Haze"
+msgstr[1] "slumpade kort från Crimson Haze"
 
 #. contents item
 msgid "losowa karta z dodatku Crown Zenith"
-msgstr "slumpat kort från Crown Zenith"
+msgid_plural "losowa karta z dodatku Crown Zenith"
+msgstr[0] "slumpat kort från Crown Zenith"
+msgstr[1] "slumpade kort från Crown Zenith"
 
 #. contents item
 msgid "losowa karta z dodatku Cyber Judge"
-msgstr "slumpat kort från Cyber Judge"
+msgid_plural "losowa karta z dodatku Cyber Judge"
+msgstr[0] "slumpat kort från Cyber Judge"
+msgstr[1] "slumpade kort från Cyber Judge"
 
 #. contents item
 msgid "losowa karta z dodatku Dark Crystal Blaze (w tym 1 holo)"
-msgstr "slumpat kort från Dark Crystal Blaze (varav 1 holo)"
+msgid_plural "losowa karta z dodatku Dark Crystal Blaze (w tym 1 holo)"
+msgstr[0] "slumpat kort från Dark Crystal Blaze (varav 1 holo)"
+msgstr[1] "slumpade kort från Dark Crystal Blaze (varav 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Dark Crystal Blaze (w tym 6 holo)"
-msgstr "slumpat kort från Dark Crystal Blaze (varav 6 holo)"
+msgid_plural "losowa karta z dodatku Dark Crystal Blaze (w tym 6 holo)"
+msgstr[0] "slumpat kort från Dark Crystal Blaze (varav 6 holo)"
+msgstr[1] "slumpade kort från Dark Crystal Blaze (varav 6 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Dark Phantasma"
-msgstr "slumpat kort från Dark Phantasma"
+msgid_plural "losowa karta z dodatku Dark Phantasma"
+msgstr[0] "slumpat kort från Dark Phantasma"
+msgstr[1] "slumpade kort från Dark Phantasma"
 
 #. contents item
 msgid "losowa karta z dodatku Darkness Ablaze"
-msgstr "slumpat kort från Darkness Ablaze"
+msgid_plural "losowa karta z dodatku Darkness Ablaze"
+msgstr[0] "slumpat kort från Darkness Ablaze"
+msgstr[1] "slumpade kort från Darkness Ablaze"
 
 #. contents item
 msgid "losowa karta z dodatku Delta Reign"
-msgstr "slumpat kort från Delta Reign"
+msgid_plural "losowa karta z dodatku Delta Reign"
+msgstr[0] "slumpat kort från Delta Reign"
+msgstr[1] "slumpade kort från Delta Reign"
 
 #. contents item
 msgid "losowa karta z dodatku Destined Rivals"
-msgstr "slumpat kort från Destined Rivals"
+msgid_plural "losowa karta z dodatku Destined Rivals"
+msgstr[0] "slumpat kort från Destined Rivals"
+msgstr[1] "slumpade kort från Destined Rivals"
 
 #. contents item
 msgid "losowa karta z dodatku Eevee Heroes"
-msgstr "slumpat kort från Eevee Heroes"
+msgid_plural "losowa karta z dodatku Eevee Heroes"
+msgstr[0] "slumpat kort från Eevee Heroes"
+msgstr[1] "slumpade kort från Eevee Heroes"
 
 #. contents item
 msgid "losowa karta z dodatku Eternal Birth (w tym 1 holo)"
-msgstr "slumpat kort från Eternal Birth (varav 1 holo)"
+msgid_plural "losowa karta z dodatku Eternal Birth (w tym 1 holo)"
+msgstr[0] "slumpat kort från Eternal Birth (varav 1 holo)"
+msgstr[1] "slumpade kort från Eternal Birth (varav 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Evolving Skies"
-msgstr "slumpat kort från Evolving Skies"
+msgid_plural "losowa karta z dodatku Evolving Skies"
+msgstr[0] "slumpat kort från Evolving Skies"
+msgstr[1] "slumpade kort från Evolving Skies"
 
 #. contents item
 msgid "losowa karta z dodatku Fearless Terastal (w tym 1 holo)"
-msgstr "slumpat kort från Fearless Terastal (varav 1 holo)"
+msgid_plural "losowa karta z dodatku Fearless Terastal (w tym 1 holo)"
+msgstr[0] "slumpat kort från Fearless Terastal (varav 1 holo)"
+msgstr[1] "slumpade kort från Fearless Terastal (varav 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Flashfire"
-msgstr "slumpat kort från Flashfire"
+msgid_plural "losowa karta z dodatku Flashfire"
+msgstr[0] "slumpat kort från Flashfire"
+msgstr[1] "slumpade kort från Flashfire"
 
 #. contents item
 msgid "losowa karta z dodatku Flowing Fists"
-msgstr "slumpat kort från Flowing Fists"
+msgid_plural "losowa karta z dodatku Flowing Fists"
+msgstr[0] "slumpat kort från Flowing Fists"
+msgstr[1] "slumpade kort från Flowing Fists"
 
 #. contents item
 msgid "losowa karta z dodatku Furious Fists"
-msgstr "slumpat kort från Furious Fists"
+msgid_plural "losowa karta z dodatku Furious Fists"
+msgstr[0] "slumpat kort från Furious Fists"
+msgstr[1] "slumpade kort från Furious Fists"
 
 #. contents item
 msgid "losowa karta z dodatku Fusion Arts"
-msgstr "slumpat kort från Fusion Arts"
+msgid_plural "losowa karta z dodatku Fusion Arts"
+msgstr[0] "slumpat kort från Fusion Arts"
+msgstr[1] "slumpade kort från Fusion Arts"
 
 #. contents item
 msgid "losowa karta z dodatku Fusion Strike"
-msgstr "slumpat kort från Fusion Strike"
+msgid_plural "losowa karta z dodatku Fusion Strike"
+msgstr[0] "slumpat kort från Fusion Strike"
+msgstr[1] "slumpade kort från Fusion Strike"
 
 #. contents item
 msgid "losowa karta z dodatku Future Flash"
-msgstr "slumpat kort från Future Flash"
+msgid_plural "losowa karta z dodatku Future Flash"
+msgstr[0] "slumpat kort från Future Flash"
+msgstr[1] "slumpade kort från Future Flash"
 
 #. contents item
 msgid "losowa karta z dodatku Heat Wave Arena"
-msgstr "slumpat kort från Heat Wave Arena"
+msgid_plural "losowa karta z dodatku Heat Wave Arena"
+msgstr[0] "slumpat kort från Heat Wave Arena"
+msgstr[1] "slumpade kort från Heat Wave Arena"
 
 #. contents item
 msgid "losowa karta z dodatku Hidden Fates"
-msgstr "slumpat kort från Hidden Fates"
+msgid_plural "losowa karta z dodatku Hidden Fates"
+msgstr[0] "slumpat kort från Hidden Fates"
+msgstr[1] "slumpade kort från Hidden Fates"
 
 #. contents item
 msgid "losowa karta z dodatku Incandescent Arcana"
-msgstr "slumpat kort från Incandescent Arcana"
+msgid_plural "losowa karta z dodatku Incandescent Arcana"
+msgstr[0] "slumpat kort från Incandescent Arcana"
+msgstr[1] "slumpade kort från Incandescent Arcana"
 
 #. contents item
 msgid "losowa karta z dodatku Inferno X"
-msgstr "slumpat kort från Inferno X"
+msgid_plural "losowa karta z dodatku Inferno X"
+msgstr[0] "slumpat kort från Inferno X"
+msgstr[1] "slumpade kort från Inferno X"
 
 #. contents item
 msgid "losowa karta z dodatku Jet Black Spirit"
-msgstr "slumpat kort från Jet Black Spirit"
+msgid_plural "losowa karta z dodatku Jet Black Spirit"
+msgstr[0] "slumpat kort från Jet Black Spirit"
+msgstr[1] "slumpade kort från Jet Black Spirit"
 
 #. contents item
 msgid "losowa karta z dodatku Journey Together"
-msgstr "slumpat kort från Journey Together"
+msgid_plural "losowa karta z dodatku Journey Together"
+msgstr[0] "slumpat kort från Journey Together"
+msgstr[1] "slumpade kort från Journey Together"
 
 #. contents item
 msgid "losowa karta z dodatku Lost Abyss"
-msgstr "slumpat kort från Lost Abyss"
+msgid_plural "losowa karta z dodatku Lost Abyss"
+msgstr[0] "slumpat kort från Lost Abyss"
+msgstr[1] "slumpade kort från Lost Abyss"
 
 #. contents item
 msgid "losowa karta z dodatku Lost Origin"
-msgstr "slumpat kort från Lost Origin"
+msgid_plural "losowa karta z dodatku Lost Origin"
+msgstr[0] "slumpat kort från Lost Origin"
+msgstr[1] "slumpade kort från Lost Origin"
 
 #. contents item
 msgid "losowa karta z dodatku Mask of Change"
-msgstr "slumpat kort från Mask of Change"
+msgid_plural "losowa karta z dodatku Mask of Change"
+msgstr[0] "slumpat kort från Mask of Change"
+msgstr[1] "slumpade kort från Mask of Change"
 
 #. contents item
 msgid "losowa karta z dodatku Mega Brave"
-msgstr "slumpat kort från Mega Brave"
+msgid_plural "losowa karta z dodatku Mega Brave"
+msgstr[0] "slumpat kort från Mega Brave"
+msgstr[1] "slumpade kort från Mega Brave"
 
 #. contents item
 msgid "losowa karta z dodatku MEGA Dream ex"
-msgstr "slumpat kort från MEGA Dream ex"
+msgid_plural "losowa karta z dodatku MEGA Dream ex"
+msgstr[0] "slumpat kort från MEGA Dream ex"
+msgstr[1] "slumpade kort från MEGA Dream ex"
 
 #. contents item
 msgid "losowa karta z dodatku Mega Evolution"
-msgstr "slumpat kort från Mega Evolution"
+msgid_plural "losowa karta z dodatku Mega Evolution"
+msgstr[0] "slumpat kort från Mega Evolution"
+msgstr[1] "slumpade kort från Mega Evolution"
 
 #. contents item
 msgid "losowa karta z dodatku Mega Symphonia"
-msgstr "slumpat kort från Mega Symphonia"
+msgid_plural "losowa karta z dodatku Mega Symphonia"
+msgstr[0] "slumpat kort från Mega Symphonia"
+msgstr[1] "slumpade kort från Mega Symphonia"
 
 #. contents item
 msgid "losowa karta z dodatku Miracle Journey (w tym 1 holo)"
-msgstr "slumpat kort från Miracle Journey (varav 1 holo)"
+msgid_plural "losowa karta z dodatku Miracle Journey (w tym 1 holo)"
+msgstr[0] "slumpat kort från Miracle Journey (varav 1 holo)"
+msgstr[1] "slumpade kort från Miracle Journey (varav 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Night Wanderer"
-msgstr "slumpat kort från Night Wanderer"
+msgid_plural "losowa karta z dodatku Night Wanderer"
+msgstr[0] "slumpat kort från Night Wanderer"
+msgstr[1] "slumpade kort från Night Wanderer"
 
 #. contents item
 msgid "losowa karta z dodatku Nihil Zero"
-msgstr "slumpat kort från Nihil Zero"
+msgid_plural "losowa karta z dodatku Nihil Zero"
+msgstr[0] "slumpat kort från Nihil Zero"
+msgstr[1] "slumpade kort från Nihil Zero"
 
 #. contents item
 msgid "losowa karta z dodatku Ninja Spinner"
-msgstr "slumpat kort från Ninja Spinner"
+msgid_plural "losowa karta z dodatku Ninja Spinner"
+msgstr[0] "slumpat kort från Ninja Spinner"
+msgstr[1] "slumpade kort från Ninja Spinner"
 
 #. contents item
 msgid "losowa karta z dodatku Obsidian Flames"
-msgstr "slumpat kort från Obsidian Flames"
+msgid_plural "losowa karta z dodatku Obsidian Flames"
+msgstr[0] "slumpat kort från Obsidian Flames"
+msgstr[1] "slumpade kort från Obsidian Flames"
 
 #. contents item
 msgid "losowa karta z dodatku Paldea Evolved"
-msgstr "slumpat kort från Paldea Evolved"
+msgid_plural "losowa karta z dodatku Paldea Evolved"
+msgstr[0] "slumpat kort från Paldea Evolved"
+msgstr[1] "slumpade kort från Paldea Evolved"
 
 #. contents item
 msgid "losowa karta z dodatku Paldean Fates"
-msgstr "slumpat kort från Paldean Fates"
+msgid_plural "losowa karta z dodatku Paldean Fates"
+msgstr[0] "slumpat kort från Paldean Fates"
+msgstr[1] "slumpade kort från Paldean Fates"
 
 #. contents item
 msgid "losowa karta z dodatku Paradigm Trigger"
-msgstr "slumpat kort från Paradigm Trigger"
+msgid_plural "losowa karta z dodatku Paradigm Trigger"
+msgstr[0] "slumpat kort från Paradigm Trigger"
+msgstr[1] "slumpade kort från Paradigm Trigger"
 
 #. contents item
 msgid "losowa karta z dodatku Paradise Dragona"
-msgstr "slumpat kort från Paradise Dragona"
+msgid_plural "losowa karta z dodatku Paradise Dragona"
+msgstr[0] "slumpat kort från Paradise Dragona"
+msgstr[1] "slumpade kort från Paradise Dragona"
 
 #. contents item
 msgid "losowa karta z dodatku Paradox Rift"
-msgstr "slumpat kort från Paradox Rift"
+msgid_plural "losowa karta z dodatku Paradox Rift"
+msgstr[0] "slumpat kort från Paradox Rift"
+msgstr[1] "slumpade kort från Paradox Rift"
 
 #. contents item
 msgid "losowa karta z dodatku Perfect Order"
-msgstr "slumpat kort från Perfect Order"
+msgid_plural "losowa karta z dodatku Perfect Order"
+msgstr[0] "slumpat kort från Perfect Order"
+msgstr[1] "slumpade kort från Perfect Order"
 
 #. contents item
 msgid "losowa karta z dodatku Phantasmal Flames"
-msgstr "slumpat kort från Phantasmal Flames"
+msgid_plural "losowa karta z dodatku Phantasmal Flames"
+msgstr[0] "slumpat kort från Phantasmal Flames"
+msgstr[1] "slumpade kort från Phantasmal Flames"
 
 #. contents item
 msgid "losowa karta z dodatku Pitch Black"
-msgstr "slumpat kort från Pitch Black"
+msgid_plural "losowa karta z dodatku Pitch Black"
+msgstr[0] "slumpat kort från Pitch Black"
+msgstr[1] "slumpade kort från Pitch Black"
 
 #. contents item
 msgid "losowa karta z dodatku Pokémon Card 151"
-msgstr "slumpat kort från Pokémon Card 151"
+msgid_plural "losowa karta z dodatku Pokémon Card 151"
+msgstr[0] "slumpat kort från Pokémon Card 151"
+msgstr[1] "slumpade kort från Pokémon Card 151"
 
 #. contents item
 msgid "losowa karta z dodatku Pokémon GO"
-msgstr "slumpat kort från Pokémon GO"
+msgid_plural "losowa karta z dodatku Pokémon GO"
+msgstr[0] "slumpat kort från Pokémon GO"
+msgstr[1] "slumpade kort från Pokémon GO"
 
 #. contents item
 msgid "losowa karta z dodatku Prismatic Evolutions"
-msgstr "slumpat kort från Prismatic Evolutions"
+msgid_plural "losowa karta z dodatku Prismatic Evolutions"
+msgstr[0] "slumpat kort från Prismatic Evolutions"
+msgstr[1] "slumpade kort från Prismatic Evolutions"
 
 #. contents item
 msgid "losowa karta z dodatku Raging Surf"
-msgstr "slumpat kort från Raging Surf"
+msgid_plural "losowa karta z dodatku Raging Surf"
+msgstr[0] "slumpat kort från Raging Surf"
+msgstr[1] "slumpade kort från Raging Surf"
 
 #. contents item
 msgid "losowa karta z dodatku Ruler of the Black Flame"
-msgstr "slumpat kort från Ruler of the Black Flame"
+msgid_plural "losowa karta z dodatku Ruler of the Black Flame"
+msgstr[0] "slumpat kort från Ruler of the Black Flame"
+msgstr[1] "slumpade kort från Ruler of the Black Flame"
 
 #. contents item
 msgid "losowa karta z dodatku Scarlet & Violet"
-msgstr "slumpat kort från Scarlet & Violet"
+msgid_plural "losowa karta z dodatku Scarlet & Violet"
+msgstr[0] "slumpat kort från Scarlet & Violet"
+msgstr[1] "slumpade kort från Scarlet & Violet"
 
 #. contents item
 msgid "losowa karta z dodatku Scarlet ex"
-msgstr "slumpat kort från Scarlet ex"
+msgid_plural "losowa karta z dodatku Scarlet ex"
+msgstr[0] "slumpat kort från Scarlet ex"
+msgstr[1] "slumpade kort från Scarlet ex"
 
 #. contents item
 msgid "losowa karta z dodatku Scorching Skies"
-msgstr "slumpat kort från Scorching Skies"
+msgid_plural "losowa karta z dodatku Scorching Skies"
+msgstr[0] "slumpat kort från Scorching Skies"
+msgstr[1] "slumpade kort från Scorching Skies"
 
 #. contents item
 msgid "losowa karta z dodatku Shadow of Glory (w tym 2 holo)"
-msgstr "slumpat kort från Shadow of Glory (varav 2 holo)"
+msgid_plural "losowa karta z dodatku Shadow of Glory (w tym 2 holo)"
+msgstr[0] "slumpat kort från Shadow of Glory (varav 2 holo)"
+msgstr[1] "slumpade kort från Shadow of Glory (varav 2 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Shining Fates"
-msgstr "slumpat kort från Shining Fates"
+msgid_plural "losowa karta z dodatku Shining Fates"
+msgstr[0] "slumpat kort från Shining Fates"
+msgstr[1] "slumpade kort från Shining Fates"
 
 #. contents item
 msgid "losowa karta z dodatku Shiny Treasure ex"
-msgstr "slumpat kort från Shiny Treasure ex"
+msgid_plural "losowa karta z dodatku Shiny Treasure ex"
+msgstr[0] "slumpat kort från Shiny Treasure ex"
+msgstr[1] "slumpade kort från Shiny Treasure ex"
 
 #. contents item
 msgid "losowa karta z dodatku Shrouded Fable"
-msgstr "slumpat kort från Shrouded Fable"
+msgid_plural "losowa karta z dodatku Shrouded Fable"
+msgstr[0] "slumpat kort från Shrouded Fable"
+msgstr[1] "slumpade kort från Shrouded Fable"
 
 #. contents item
 msgid "losowa karta z dodatku Silver Lance"
-msgstr "slumpat kort från Silver Lance"
+msgid_plural "losowa karta z dodatku Silver Lance"
+msgstr[0] "slumpat kort från Silver Lance"
+msgstr[1] "slumpade kort från Silver Lance"
 
 #. contents item
 msgid "losowa karta z dodatku Silver Tempest"
-msgstr "slumpat kort från Silver Tempest"
+msgid_plural "losowa karta z dodatku Silver Tempest"
+msgstr[0] "slumpat kort från Silver Tempest"
+msgstr[1] "slumpade kort från Silver Tempest"
 
 #. contents item
 msgid "losowa karta z dodatku Snow Hazard"
-msgstr "slumpat kort från Snow Hazard"
+msgid_plural "losowa karta z dodatku Snow Hazard"
+msgstr[0] "slumpat kort från Snow Hazard"
+msgstr[1] "slumpade kort från Snow Hazard"
 
 #. contents item
 msgid "losowa karta z dodatku Star Birth"
-msgstr "slumpat kort från Star Birth"
+msgid_plural "losowa karta z dodatku Star Birth"
+msgstr[0] "slumpat kort från Star Birth"
+msgstr[1] "slumpade kort från Star Birth"
 
 #. contents item
 msgid "losowa karta z dodatku Stellar Crown"
-msgstr "slumpat kort från Stellar Crown"
+msgid_plural "losowa karta z dodatku Stellar Crown"
+msgstr[0] "slumpat kort från Stellar Crown"
+msgstr[1] "slumpade kort från Stellar Crown"
 
 #. contents item
 msgid "losowa karta z dodatku Stellar Crystal (w tym 1 holo)"
-msgstr "slumpat kort från Stellar Crystal (varav 1 holo)"
+msgid_plural "losowa karta z dodatku Stellar Crystal (w tym 1 holo)"
+msgstr[0] "slumpat kort från Stellar Crystal (varav 1 holo)"
+msgstr[1] "slumpade kort från Stellar Crystal (varav 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Stellar Crystal (w tym 6 holo)"
-msgstr "slumpat kort från Stellar Crystal (varav 6 holo)"
+msgid_plural "losowa karta z dodatku Stellar Crystal (w tym 6 holo)"
+msgstr[0] "slumpat kort från Stellar Crystal (varav 6 holo)"
+msgstr[1] "slumpade kort från Stellar Crystal (varav 6 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Stellar Miracle"
-msgstr "slumpat kort från Stellar Miracle"
+msgid_plural "losowa karta z dodatku Stellar Miracle"
+msgstr[0] "slumpat kort från Stellar Miracle"
+msgstr[1] "slumpade kort från Stellar Miracle"
 
 #. contents item
 msgid "losowa karta z dodatku Storm Emeralda"
-msgstr "slumpat kort från Storm Emeralda"
+msgid_plural "losowa karta z dodatku Storm Emeralda"
+msgstr[0] "slumpat kort från Storm Emeralda"
+msgstr[1] "slumpade kort från Storm Emeralda"
 
 #. contents item
 msgid "losowa karta z dodatku Sun & Moon"
-msgstr "slumpat kort från Sun & Moon"
+msgid_plural "losowa karta z dodatku Sun & Moon"
+msgstr[0] "slumpat kort från Sun & Moon"
+msgstr[1] "slumpade kort från Sun & Moon"
 
 #. contents item
 msgid "losowa karta z dodatku Super Electric Breaker"
-msgstr "slumpat kort från Super Electric Breaker"
+msgid_plural "losowa karta z dodatku Super Electric Breaker"
+msgstr[0] "slumpat kort från Super Electric Breaker"
+msgstr[1] "slumpade kort från Super Electric Breaker"
 
 #. contents item
 msgid "losowa karta z dodatku Surging Sparks"
-msgstr "slumpat kort från Surging Sparks"
+msgid_plural "losowa karta z dodatku Surging Sparks"
+msgstr[0] "slumpat kort från Surging Sparks"
+msgstr[1] "slumpade kort från Surging Sparks"
 
 #. contents item
 msgid "losowa karta z dodatku Temporal Forces"
-msgstr "slumpat kort från Temporal Forces"
+msgid_plural "losowa karta z dodatku Temporal Forces"
+msgstr[0] "slumpat kort från Temporal Forces"
+msgstr[1] "slumpade kort från Temporal Forces"
 
 #. contents item
 msgid "losowa karta z dodatku Space Juggler"
-msgstr "slumpat kort från Space Juggler"
+msgid_plural "losowa karta z dodatku Space Juggler"
+msgstr[0] "slumpat kort från Space Juggler"
+msgstr[1] "slumpade kort från Space Juggler"
 
 #. contents item
 msgid "losowa karta z dodatku Terastal Festival ex"
-msgstr "slumpat kort från Terastal Festival ex"
+msgid_plural "losowa karta z dodatku Terastal Festival ex"
+msgstr[0] "slumpat kort från Terastal Festival ex"
+msgstr[1] "slumpade kort från Terastal Festival ex"
 
 #. contents item
 msgid "losowa karta z dodatku Terastal Gathering (3 lub 4 holo)"
-msgstr "slumpat kort från Terastal Gathering (3 eller 4 holo)"
+msgid_plural "losowa karta z dodatku Terastal Gathering (3 lub 4 holo)"
+msgstr[0] "slumpat kort från Terastal Gathering (3 eller 4 holo)"
+msgstr[1] "slumpade kort från Terastal Gathering (3 eller 4 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku The Glory of Team Rocket"
-msgstr "slumpat kort från The Glory of Team Rocket"
+msgid_plural "losowa karta z dodatku The Glory of Team Rocket"
+msgstr[0] "slumpat kort från The Glory of Team Rocket"
+msgstr[1] "slumpade kort från The Glory of Team Rocket"
 
 #. contents item
 msgid "losowa karta z dodatku Trick or Trade 2023"
-msgstr "slumpat kort från Trick or Trade 2023"
+msgid_plural "losowa karta z dodatku Trick or Trade 2023"
+msgstr[0] "slumpat kort från Trick or Trade 2023"
+msgstr[1] "slumpade kort från Trick or Trade 2023"
 
 #. contents item
 msgid "losowa karta z dodatku Trick or Trade 2024"
-msgstr "slumpat kort från Trick or Trade 2024"
+msgid_plural "losowa karta z dodatku Trick or Trade 2024"
+msgstr[0] "slumpat kort från Trick or Trade 2024"
+msgstr[1] "slumpade kort från Trick or Trade 2024"
 
 #. contents item
 msgid "losowa karta z dodatku Triplet Beat"
-msgstr "slumpat kort från Triplet Beat"
+msgid_plural "losowa karta z dodatku Triplet Beat"
+msgstr[0] "slumpat kort från Triplet Beat"
+msgstr[1] "slumpade kort från Triplet Beat"
 
 #. contents item
 msgid "losowa karta z dodatku True Mystery (w tym 1 holo)"
-msgstr "slumpat kort från True Mystery (varav 1 holo)"
+msgid_plural "losowa karta z dodatku True Mystery (w tym 1 holo)"
+msgstr[0] "slumpat kort från True Mystery (varav 1 holo)"
+msgstr[1] "slumpade kort från True Mystery (varav 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Twilight Masquerade"
-msgstr "slumpat kort från Twilight Masquerade"
+msgid_plural "losowa karta z dodatku Twilight Masquerade"
+msgstr[0] "slumpat kort från Twilight Masquerade"
+msgstr[1] "slumpade kort från Twilight Masquerade"
 
 #. contents item
 msgid "losowa karta z dodatku Victory Star Guide (w tym 2 holo)"
-msgstr "slumpat kort från Victory Star Guide (varav 2 holo)"
+msgid_plural "losowa karta z dodatku Victory Star Guide (w tym 2 holo)"
+msgstr[0] "slumpat kort från Victory Star Guide (varav 2 holo)"
+msgstr[1] "slumpade kort från Victory Star Guide (varav 2 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Violet ex"
-msgstr "slumpat kort från Violet ex"
+msgid_plural "losowa karta z dodatku Violet ex"
+msgstr[0] "slumpat kort från Violet ex"
+msgstr[1] "slumpade kort från Violet ex"
 
 #. contents item
 msgid "losowa karta z dodatku Vivid Portrayals (Indigo) (w tym 1 holo)"
-msgstr "slumpat kort från Vivid Portrayals (Indigo) (varav 1 holo)"
+msgid_plural "losowa karta z dodatku Vivid Portrayals (Indigo) (w tym 1 holo)"
+msgstr[0] "slumpat kort från Vivid Portrayals (Indigo) (varav 1 holo)"
+msgstr[1] "slumpade kort från Vivid Portrayals (Indigo) (varav 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Vivid Portrayals (Obsidian) (w tym 1 holo)"
-msgstr "slumpat kort från Vivid Portrayals (Obsidian) (varav 1 holo)"
+msgid_plural "losowa karta z dodatku Vivid Portrayals (Obsidian) (w tym 1 holo)"
+msgstr[0] "slumpat kort från Vivid Portrayals (Obsidian) (varav 1 holo)"
+msgstr[1] "slumpade kort från Vivid Portrayals (Obsidian) (varav 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Vivid Voltage"
-msgstr "slumpat kort från Vivid Voltage"
+msgid_plural "losowa karta z dodatku Vivid Voltage"
+msgstr[0] "slumpat kort från Vivid Voltage"
+msgstr[1] "slumpade kort från Vivid Voltage"
 
 #. contents item
 msgid "losowa karta z dodatku VMAX Climax"
-msgstr "slumpat kort från VMAX Climax"
+msgid_plural "losowa karta z dodatku VMAX Climax"
+msgstr[0] "slumpat kort från VMAX Climax"
+msgstr[1] "slumpade kort från VMAX Climax"
 
 #. contents item
 msgid "losowa karta z dodatku VSTAR Universe"
-msgstr "slumpat kort från VSTAR Universe"
+msgid_plural "losowa karta z dodatku VSTAR Universe"
+msgstr[0] "slumpat kort från VSTAR Universe"
+msgstr[1] "slumpade kort från VSTAR Universe"
 
 #. contents item
 msgid "losowa karta z dodatku White Flare"
-msgstr "slumpat kort från White Flare"
+msgid_plural "losowa karta z dodatku White Flare"
+msgstr[0] "slumpat kort från White Flare"
+msgstr[1] "slumpade kort från White Flare"
 
 #. contents item
 msgid "losowa karta z dodatku Wild Force"
-msgstr "slumpat kort från Wild Force"
+msgid_plural "losowa karta z dodatku Wild Force"
+msgstr[0] "slumpat kort från Wild Force"
+msgstr[1] "slumpade kort från Wild Force"
 
 #. contents item
 msgid "magnes Day Celebration"
@@ -1289,19 +1557,27 @@ msgstr "minipärm"
 
 #. contents item
 msgid "minipuszka 30th Celebration"
-msgstr "30th Celebration Mini Tin"
+msgid_plural "minipuszka 30th Celebration"
+msgstr[0] "30th Celebration Mini Tin"
+msgstr[1] "30th Celebration Mini Tin"
 
 #. contents item
 msgid "minipuszka Galar Pals (5 wzorów)"
-msgstr "Galar Pals Mini Tin (5 motiv)"
+msgid_plural "minipuszka Galar Pals (5 wzorów)"
+msgstr[0] "Galar Pals Mini Tin (5 motiv)"
+msgstr[1] "Galar Pals Mini Tin (5 motiv)"
 
 #. contents item
 msgid "minipuszka Lumiose City (5 wzorów)"
-msgstr "Lumiose City Mini Tin (5 motiv)"
+msgid_plural "minipuszka Lumiose City (5 wzorów)"
+msgstr[0] "Lumiose City Mini Tin (5 motiv)"
+msgstr[1] "Lumiose City Mini Tin (5 motiv)"
 
 #. contents item
 msgid "Minipuszka Paldean Fates"
-msgstr "Paldean Fates Mini Tin"
+msgid_plural "Minipuszka Paldean Fates"
+msgstr[0] "Paldean Fates Mini Tin"
+msgstr[1] "Paldean Fates Mini Tin"
 
 #. contents item
 msgid "notes"
@@ -1377,7 +1653,9 @@ msgstr "upplyst lampa formad som en ram"
 
 #. contents item
 msgid "Pokémon GO mini tin"
-msgstr "Pokémon GO Mini Tin"
+msgid_plural "Pokémon GO mini tin"
+msgstr[0] "Pokémon GO Mini Tin"
+msgstr[1] "Pokémon GO Mini Tin"
 
 #. contents item
 msgid "Pokémon keychain card holder"
@@ -1393,7 +1671,9 @@ msgstr "porslinstallrik med metallställ"
 
 #. contents item
 msgid "Prismatic Evolutions mini tin"
-msgstr "Prismatic Evolutions Mini Tin"
+msgid_plural "Prismatic Evolutions mini tin"
+msgstr[0] "Prismatic Evolutions Mini Tin"
+msgstr[1] "Prismatic Evolutions Mini Tin"
 
 #. contents item
 msgid "przewodnik ulepszania talii"
@@ -1449,7 +1729,9 @@ msgstr "fast sats med 172 kort (51 olika: 13 Pokémon, 59 Tränare, 4 specialene
 
 #. contents item
 msgid "Unova mini tin"
-msgstr "Unova Mini Tin"
+msgid_plural "Unova mini tin"
+msgstr[0] "Unova Mini Tin"
+msgstr[1] "Unova Mini Tin"
 
 #. contents item
 msgid "White Flare card list"
@@ -1481,7 +1763,9 @@ msgstr "premiummarkörer (gift, brännskada)"
 
 #. contents item
 msgid "ściągawka strategii talii"
-msgstr "strategiblad för decket"
+msgid_plural "ściągawka strategii talii"
+msgstr[0] "strategiblad för decket"
+msgstr[1] "strategiblad för decket"
 
 #. contents item
 msgid "żetony obrażeń"
@@ -1593,39 +1877,57 @@ msgstr "Leafeon (holo)"
 
 #. promo card
 msgid "losowa (1 z 4: Ceruledge, Zacian, Flygon, Toxtricity – MEP 014–017)"
-msgstr "slumpvis (1 av 4: Ceruledge, Zacian, Flygon, Toxtricity – MEP 014–017)"
+msgid_plural "losowa (1 z 4: Ceruledge, Zacian, Flygon, Toxtricity – MEP 014–017)"
+msgstr[0] "slumpvis (1 av 4: Ceruledge, Zacian, Flygon, Toxtricity – MEP 014–017)"
+msgstr[1] "slumpvis (1 av 4: Ceruledge, Zacian, Flygon, Toxtricity – MEP 014–017)"
 
 #. promo card
 msgid "losowa (1 z 4: Cherrim, Octillery, Houndoom, Bronzong – SWSH 088–091)"
-msgstr "slumpvis (1 av 4: Cherrim, Octillery, Houndoom, Bronzong – SWSH 088–091)"
+msgid_plural "losowa (1 z 4: Cherrim, Octillery, Houndoom, Bronzong – SWSH 088–091)"
+msgstr[0] "slumpvis (1 av 4: Cherrim, Octillery, Houndoom, Bronzong – SWSH 088–091)"
+msgstr[1] "slumpvis (1 av 4: Cherrim, Octillery, Houndoom, Bronzong – SWSH 088–091)"
 
 #. promo card
 msgid "losowa (1 z 4: Chi-Yu, Iron Bundle, Xatu, Aegislash – SVP 057–060)"
-msgstr "slumpvis (1 av 4: Chi-Yu, Iron Bundle, Xatu, Aegislash – SVP 057–060)"
+msgid_plural "losowa (1 z 4: Chi-Yu, Iron Bundle, Xatu, Aegislash – SVP 057–060)"
+msgstr[0] "slumpvis (1 av 4: Chi-Yu, Iron Bundle, Xatu, Aegislash – SVP 057–060)"
+msgstr[1] "slumpvis (1 av 4: Chi-Yu, Iron Bundle, Xatu, Aegislash – SVP 057–060)"
 
 #. promo card
 msgid "losowa (1 z 4: Cinderace, Inteleon, Cresselia, Passimian – SWSH 112–115)"
-msgstr "slumpvis (1 av 4: Cinderace, Inteleon, Cresselia, Passimian – SWSH 112–115)"
+msgid_plural "losowa (1 z 4: Cinderace, Inteleon, Cresselia, Passimian – SWSH 112–115)"
+msgstr[0] "slumpvis (1 av 4: Cinderace, Inteleon, Cresselia, Passimian – SWSH 112–115)"
+msgstr[1] "slumpvis (1 av 4: Cinderace, Inteleon, Cresselia, Passimian – SWSH 112–115)"
 
 #. promo card
 msgid "losowa (1 z 4: Delphox, Ampharos, Crobat, Goodra – MEP 074–077)"
-msgstr "slumpvis (1 av 4: Delphox, Ampharos, Crobat, Goodra – MEP 074–077)"
+msgid_plural "losowa (1 z 4: Delphox, Ampharos, Crobat, Goodra – MEP 074–077)"
+msgstr[0] "slumpvis (1 av 4: Delphox, Ampharos, Crobat, Goodra – MEP 074–077)"
+msgstr[1] "slumpvis (1 av 4: Delphox, Ampharos, Crobat, Goodra – MEP 074–077)"
 
 #. promo card
 msgid "losowa (1 z 4: Finneon, Gengar, Comfey, Machamp – SWSH 240–243)"
-msgstr "slumpvis (1 av 4: Finneon, Gengar, Comfey, Machamp – SWSH 240–243)"
+msgid_plural "losowa (1 z 4: Finneon, Gengar, Comfey, Machamp – SWSH 240–243)"
+msgstr[0] "slumpvis (1 av 4: Finneon, Gengar, Comfey, Machamp – SWSH 240–243)"
+msgstr[1] "slumpvis (1 av 4: Finneon, Gengar, Comfey, Machamp – SWSH 240–243)"
 
 #. promo card
 msgid "losowa (1 z 4: Hisuian Basculegion, Wyrdeer, Hisuian Samurott, Magnezone – SWSH205–208)"
-msgstr "slumpvis (1 av 4: Hisuian Basculegion, Wyrdeer, Hisuian Samurott, Magnezone – SWSH205–208)"
+msgid_plural "losowa (1 z 4: Hisuian Basculegion, Wyrdeer, Hisuian Samurott, Magnezone – SWSH205–208)"
+msgstr[0] "slumpvis (1 av 4: Hisuian Basculegion, Wyrdeer, Hisuian Samurott, Magnezone – SWSH205–208)"
+msgstr[1] "slumpvis (1 av 4: Hisuian Basculegion, Wyrdeer, Hisuian Samurott, Magnezone – SWSH205–208)"
 
 #. promo card
 msgid "losowa (1 z 4: Meganium, Inteleon, Alakazam, Lunatone – MEP 001–004)"
-msgstr "slumpvis (1 av 4: Meganium, Inteleon, Alakazam, Lunatone – MEP 001–004)"
+msgid_plural "losowa (1 z 4: Meganium, Inteleon, Alakazam, Lunatone – MEP 001–004)"
+msgstr[0] "slumpvis (1 av 4: Meganium, Inteleon, Alakazam, Lunatone – MEP 001–004)"
+msgstr[1] "slumpvis (1 av 4: Meganium, Inteleon, Alakazam, Lunatone – MEP 001–004)"
 
 #. promo card
 msgid "losowa (1 z 4: Moltres, Lucario, Liepard, Bibarel – SWSH 185–188)"
-msgstr "slumpvis (1 av 4: Moltres, Lucario, Liepard, Bibarel – SWSH 185–188)"
+msgid_plural "losowa (1 z 4: Moltres, Lucario, Liepard, Bibarel – SWSH 185–188)"
+msgstr[0] "slumpvis (1 av 4: Moltres, Lucario, Liepard, Bibarel – SWSH 185–188)"
+msgstr[1] "slumpvis (1 av 4: Moltres, Lucario, Liepard, Bibarel – SWSH 185–188)"
 
 #. promo card
 msgid "losowa First Partner (3 z 9: MEP 046–054)"
@@ -1637,15 +1939,21 @@ msgstr "First Partner, slumpvis (3 av 9: MEP 055–063)"
 
 #. promo card
 msgid "losowa karta First Partner (1 z 9: startery z Hoenn, Kalos i Paldei)"
-msgstr "First Partner, slumpvis (1 av 9: startpokémon från Hoenn, Kalos och Paldea)"
+msgid_plural "losowa karta First Partner (1 z 9: startery z Hoenn, Kalos i Paldei)"
+msgstr[0] "First Partner, slumpvis (1 av 9: startpokémon från Hoenn, Kalos och Paldea)"
+msgstr[1] "First Partner, slumpvis (1 av 9: startpokémon från Hoenn, Kalos och Paldea)"
 
 #. promo card
 msgid "losowa karta First Partner (1 z 9: startery z Johto, Unovy i Galaru)"
-msgstr "First Partner, slumpvis (1 av 9: startpokémon från Johto, Unova och Galar)"
+msgid_plural "losowa karta First Partner (1 z 9: startery z Johto, Unovy i Galaru)"
+msgstr[0] "First Partner, slumpvis (1 av 9: startpokémon från Johto, Unova och Galar)"
+msgstr[1] "First Partner, slumpvis (1 av 9: startpokémon från Johto, Unova och Galar)"
 
 #. promo card
 msgid "losowa karta First Partner (1 z 9: startery z Kanto, Sinnoh i Aloli)"
-msgstr "First Partner, slumpvis (1 av 9: startpokémon från Kanto, Sinnoh och Alola)"
+msgid_plural "losowa karta First Partner (1 z 9: startery z Kanto, Sinnoh i Aloli)"
+msgstr[0] "First Partner, slumpvis (1 av 9: startpokémon från Kanto, Sinnoh och Alola)"
+msgstr[1] "First Partner, slumpvis (1 av 9: startpokémon från Kanto, Sinnoh och Alola)"
 
 #. promo card
 msgid "losowa karta holo z dodatku Stellar Crystal (1 z 30)"
@@ -1753,15 +2061,21 @@ msgstr "utvalda butiker"
 
 #. promo card
 msgid "losowa (1 z 4: Flapple, Luxray, Coalossal, Garbodor – SWSH 022–025)"
-msgstr "slumpvis (1 av 4: Flapple, Luxray, Coalossal, Garbodor – SWSH 022–025)"
+msgid_plural "losowa (1 z 4: Flapple, Luxray, Coalossal, Garbodor – SWSH 022–025)"
+msgstr[0] "slumpvis (1 av 4: Flapple, Luxray, Coalossal, Garbodor – SWSH 022–025)"
+msgstr[1] "slumpvis (1 av 4: Flapple, Luxray, Coalossal, Garbodor – SWSH 022–025)"
 
 #. promo card
 msgid "losowa (1 z 4: Sunflora, Rapidash, Kirlia, Archeops – SWSH 269–272)"
-msgstr "slumpvis (1 av 4: Sunflora, Rapidash, Kirlia, Archeops – SWSH 269–272)"
+msgid_plural "losowa (1 z 4: Sunflora, Rapidash, Kirlia, Archeops – SWSH 269–272)"
+msgstr[0] "slumpvis (1 av 4: Sunflora, Rapidash, Kirlia, Archeops – SWSH 269–272)"
+msgstr[1] "slumpvis (1 av 4: Sunflora, Rapidash, Kirlia, Archeops – SWSH 269–272)"
 
 #. contents item
 msgid "minipuszka Vibrant Paldea (5 wzorów)"
-msgstr "Vibrant Paldea Mini Tin (5 motiv)"
+msgid_plural "minipuszka Vibrant Paldea (5 wzorów)"
+msgstr[0] "Vibrant Paldea Mini Tin (5 motiv)"
+msgstr[1] "Vibrant Paldea Mini Tin (5 motiv)"
 
 #. contents item
 msgid "Elite Trainer Box z dodatku Astral Radiance"
@@ -1817,7 +2131,9 @@ msgstr "Booster Bundle från Shrouded Fable"
 
 #. contents item
 msgid "losowa karta z dodatku Champion Road"
-msgstr "slumpat kort från Champion Road"
+msgid_plural "losowa karta z dodatku Champion Road"
+msgstr[0] "slumpat kort från Champion Road"
+msgstr[1] "slumpade kort från Champion Road"
 
 #. contents item
 msgid "plansza do gry dla dwóch graczy"
@@ -1825,23 +2141,33 @@ msgstr "spelplan för två spelare"
 
 #. contents item
 msgid "losowa karta z dodatku Fates Collide"
-msgstr "slumpat kort från Fates Collide"
+msgid_plural "losowa karta z dodatku Fates Collide"
+msgstr[0] "slumpat kort från Fates Collide"
+msgstr[1] "slumpade kort från Fates Collide"
 
 #. contents item
 msgid "losowa karta z dodatku Primordial Arts - Overgrow (w tym 5 holo)"
-msgstr "slumpat kort från Primordial Arts - Overgrow (varav 5 holo)"
+msgid_plural "losowa karta z dodatku Primordial Arts - Overgrow (w tym 5 holo)"
+msgstr[0] "slumpat kort från Primordial Arts - Overgrow (varav 5 holo)"
+msgstr[1] "slumpade kort från Primordial Arts - Overgrow (varav 5 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Primordial Arts - Torrent (w tym 5 holo)"
-msgstr "slumpat kort från Primordial Arts - Torrent (varav 5 holo)"
+msgid_plural "losowa karta z dodatku Primordial Arts - Torrent (w tym 5 holo)"
+msgstr[0] "slumpat kort från Primordial Arts - Torrent (varav 5 holo)"
+msgstr[1] "slumpade kort från Primordial Arts - Torrent (varav 5 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Final Flame Dance (w tym 2 holo)"
-msgstr "slumpat kort från Final Flame Dance (varav 2 holo)"
+msgid_plural "losowa karta z dodatku Final Flame Dance (w tym 2 holo)"
+msgstr[0] "slumpat kort från Final Flame Dance (varav 2 holo)"
+msgstr[1] "slumpade kort från Final Flame Dance (varav 2 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Bonus Round (w tym 6 holo)"
-msgstr "slumpat kort från Bonus Round (varav 6 holo)"
+msgid_plural "losowa karta z dodatku Bonus Round (w tym 6 holo)"
+msgstr[0] "slumpat kort från Bonus Round (varav 6 holo)"
+msgstr[1] "slumpade kort från Bonus Round (varav 6 holo)"
 
 #. contents item
 msgid "Booster Box z dodatku Twilight Masquerade"
@@ -1853,27 +2179,39 @@ msgstr "Mini Tin från Crown Zenith"
 
 #. contents item
 msgid "losowa karta z dodatku Aura Seeker"
-msgstr "slumpat kort från Aura Seeker"
+msgid_plural "losowa karta z dodatku Aura Seeker"
+msgstr[0] "slumpat kort från Aura Seeker"
+msgstr[1] "slumpade kort från Aura Seeker"
 
 #. contents item
 msgid "losowa karta z dodatku Time Gazer"
-msgstr "slumpat kort från Time Gazer"
+msgid_plural "losowa karta z dodatku Time Gazer"
+msgstr[0] "slumpat kort från Time Gazer"
+msgstr[1] "slumpade kort från Time Gazer"
 
 #. contents item
 msgid "losowa karta z dodatku Fairy Rise"
-msgstr "slumpat kort från Fairy Rise"
+msgid_plural "losowa karta z dodatku Fairy Rise"
+msgstr[0] "slumpat kort från Fairy Rise"
+msgstr[1] "slumpade kort från Fairy Rise"
 
 #. contents item
 msgid "losowa karta z dodatku Dark Order"
-msgstr "slumpat kort från Dark Order"
+msgid_plural "losowa karta z dodatku Dark Order"
+msgstr[0] "slumpat kort från Dark Order"
+msgstr[1] "slumpade kort från Dark Order"
 
 #. contents item
 msgid "losowa karta z dodatku Dragon Majesty"
-msgstr "slumpat kort från Dragon Majesty"
+msgid_plural "losowa karta z dodatku Dragon Majesty"
+msgstr[0] "slumpat kort från Dragon Majesty"
+msgstr[1] "slumpade kort från Dragon Majesty"
 
 #. contents item
 msgid "losowa karta z dodatku Blade Awakening (w tym 6 holo)"
-msgstr "slumpat kort från Blade Awakening (varav 6 holo)"
+msgid_plural "losowa karta z dodatku Blade Awakening (w tym 6 holo)"
+msgstr[0] "slumpat kort från Blade Awakening (varav 6 holo)"
+msgstr[1] "slumpade kort från Blade Awakening (varav 6 holo)"
 
 #. contents item
 msgid "Sleeved Booster z dodatku Delta Reign"
@@ -1901,15 +2239,21 @@ msgstr "Build & Battle Box från Journey Together"
 
 #. contents item
 msgid "Paldea Friends mini tin"
-msgstr "Paldea Friends Mini Tin"
+msgid_plural "Paldea Friends mini tin"
+msgstr[0] "Paldea Friends Mini Tin"
+msgstr[1] "Paldea Friends Mini Tin"
 
 #. contents item
 msgid "Vibrant Paldea mini tin"
-msgstr "Vibrant Paldea Mini Tin"
+msgid_plural "Vibrant Paldea mini tin"
+msgstr[0] "Vibrant Paldea Mini Tin"
+msgstr[1] "Vibrant Paldea Mini Tin"
 
 #. contents item
 msgid "minibooster Pokémon TCG (3 karty)"
-msgstr "Pokémon TCG-minibooster (3 kort)"
+msgid_plural "minibooster Pokémon TCG (3 karty)"
+msgstr[0] "Pokémon TCG-minibooster (3 kort)"
+msgstr[1] "Pokémon TCG-miniboosters (3 kort)"
 
 #. contents item
 msgid "znaczniki GX"
@@ -1917,47 +2261,69 @@ msgstr "GX-markörer"
 
 #. contents item
 msgid "losowa karta z dodatku Champion's Path"
-msgstr "slumpat kort från Champion's Path"
+msgid_plural "losowa karta z dodatku Champion's Path"
+msgstr[0] "slumpat kort från Champion's Path"
+msgstr[1] "slumpade kort från Champion's Path"
 
 #. contents item
 msgid "losowa karta z dodatku Evolutions"
-msgstr "slumpat kort från Evolutions"
+msgid_plural "losowa karta z dodatku Evolutions"
+msgstr[0] "slumpat kort från Evolutions"
+msgstr[1] "slumpade kort från Evolutions"
 
 #. contents item
 msgid "losowa karta z dodatku Forbidden Light"
-msgstr "slumpat kort från Forbidden Light"
+msgid_plural "losowa karta z dodatku Forbidden Light"
+msgstr[0] "slumpat kort från Forbidden Light"
+msgstr[1] "slumpade kort från Forbidden Light"
 
 #. contents item
 msgid "losowa karta z dodatku Shiny Star V"
-msgstr "slumpat kort från Shiny Star V"
+msgid_plural "losowa karta z dodatku Shiny Star V"
+msgstr[0] "slumpat kort från Shiny Star V"
+msgstr[1] "slumpade kort från Shiny Star V"
 
 #. contents item
 msgid "losowa karta z dodatku Steam Siege"
-msgstr "slumpat kort från Steam Siege"
+msgid_plural "losowa karta z dodatku Steam Siege"
+msgstr[0] "slumpat kort från Steam Siege"
+msgstr[1] "slumpade kort från Steam Siege"
 
 #. contents item
 msgid "losowa karta z dodatku Boundaries Crossed"
-msgstr "slumpat kort från Boundaries Crossed"
+msgid_plural "losowa karta z dodatku Boundaries Crossed"
+msgstr[0] "slumpat kort från Boundaries Crossed"
+msgstr[1] "slumpade kort från Boundaries Crossed"
 
 #. contents item
 msgid "losowa karta z dodatku Emerging Powers"
-msgstr "slumpat kort från Emerging Powers"
+msgid_plural "losowa karta z dodatku Emerging Powers"
+msgstr[0] "slumpat kort från Emerging Powers"
+msgstr[1] "slumpade kort från Emerging Powers"
 
 #. contents item
 msgid "losowa karta z dodatku Power Keepers"
-msgstr "slumpat kort från Power Keepers"
+msgid_plural "losowa karta z dodatku Power Keepers"
+msgstr[0] "slumpat kort från Power Keepers"
+msgstr[1] "slumpade kort från Power Keepers"
 
 #. contents item
 msgid "losowa karta z dodatku Sandstorm"
-msgstr "slumpat kort från Sandstorm"
+msgid_plural "losowa karta z dodatku Sandstorm"
+msgstr[0] "slumpat kort från Sandstorm"
+msgstr[1] "slumpade kort från Sandstorm"
 
 #. contents item
 msgid "losowa karta z dodatku Legendary Treasures"
-msgstr "slumpat kort från Legendary Treasures"
+msgid_plural "losowa karta z dodatku Legendary Treasures"
+msgstr[0] "slumpat kort från Legendary Treasures"
+msgstr[1] "slumpade kort från Legendary Treasures"
 
 #. contents item
 msgid "losowa (1 z 4: Oricorio, Pyukumuku, Deoxys, Latias – SWSH 168–171)"
-msgstr "slumpvis (1 av 4: Oricorio, Pyukumuku, Deoxys, Latias – SWSH 168–171)"
+msgid_plural "losowa (1 z 4: Oricorio, Pyukumuku, Deoxys, Latias – SWSH 168–171)"
+msgstr[0] "slumpvis (1 av 4: Oricorio, Pyukumuku, Deoxys, Latias – SWSH 168–171)"
+msgstr[1] "slumpvis (1 av 4: Oricorio, Pyukumuku, Deoxys, Latias – SWSH 168–171)"
 
 #. contents item
 msgid "Elite Trainer Box z dodatku Chaos Rising"
@@ -1973,71 +2339,105 @@ msgstr "Booster Box från Perfect Order"
 
 #. contents item
 msgid "losowa karta z dodatku Crimson Invasion"
-msgstr "slumpat kort från Crimson Invasion"
+msgid_plural "losowa karta z dodatku Crimson Invasion"
+msgstr[0] "slumpat kort från Crimson Invasion"
+msgstr[1] "slumpade kort från Crimson Invasion"
 
 #. contents item
 msgid "losowa karta z dodatku Lost Thunder"
-msgstr "slumpat kort från Lost Thunder"
+msgid_plural "losowa karta z dodatku Lost Thunder"
+msgstr[0] "slumpat kort från Lost Thunder"
+msgstr[1] "slumpade kort från Lost Thunder"
 
 #. contents item
 msgid "losowa karta z dodatku Base Set"
-msgstr "slumpat kort från Base Set"
+msgid_plural "losowa karta z dodatku Base Set"
+msgstr[0] "slumpat kort från Base Set"
+msgstr[1] "slumpade kort från Base Set"
 
 #. contents item
 msgid "losowa karta z dodatku Expedition Base Set"
-msgstr "slumpat kort från Expedition Base Set"
+msgid_plural "losowa karta z dodatku Expedition Base Set"
+msgstr[0] "slumpat kort från Expedition Base Set"
+msgstr[1] "slumpade kort från Expedition Base Set"
 
 #. contents item
 msgid "losowa karta z dodatku Fossil"
-msgstr "slumpat kort från Fossil"
+msgid_plural "losowa karta z dodatku Fossil"
+msgstr[0] "slumpat kort från Fossil"
+msgstr[1] "slumpade kort från Fossil"
 
 #. contents item
 msgid "losowa karta z dodatku Gym Challenge"
-msgstr "slumpat kort från Gym Challenge"
+msgid_plural "losowa karta z dodatku Gym Challenge"
+msgstr[0] "slumpat kort från Gym Challenge"
+msgstr[1] "slumpade kort från Gym Challenge"
 
 #. contents item
 msgid "losowa karta z dodatku Gym Heroes"
-msgstr "slumpat kort från Gym Heroes"
+msgid_plural "losowa karta z dodatku Gym Heroes"
+msgstr[0] "slumpat kort från Gym Heroes"
+msgstr[1] "slumpade kort från Gym Heroes"
 
 #. contents item
 msgid "losowa karta z dodatku Jungle"
-msgstr "slumpat kort från Jungle"
+msgid_plural "losowa karta z dodatku Jungle"
+msgstr[0] "slumpat kort från Jungle"
+msgstr[1] "slumpade kort från Jungle"
 
 #. contents item
 msgid "losowa karta z dodatku Ancient Origins"
-msgstr "slumpat kort från Ancient Origins"
+msgid_plural "losowa karta z dodatku Ancient Origins"
+msgstr[0] "slumpat kort från Ancient Origins"
+msgstr[1] "slumpade kort från Ancient Origins"
 
 #. contents item
 msgid "losowa karta z dodatku Celestial Storm"
-msgstr "slumpat kort från Celestial Storm"
+msgid_plural "losowa karta z dodatku Celestial Storm"
+msgstr[0] "slumpat kort från Celestial Storm"
+msgstr[1] "slumpade kort från Celestial Storm"
 
 #. contents item
 msgid "losowa karta z dodatku Detective Pikachu"
-msgstr "slumpat kort från Detective Pikachu"
+msgid_plural "losowa karta z dodatku Detective Pikachu"
+msgstr[0] "slumpat kort från Detective Pikachu"
+msgstr[1] "slumpade kort från Detective Pikachu"
 
 #. contents item
 msgid "losowa karta z dodatku Generations"
-msgstr "slumpat kort från Generations"
+msgid_plural "losowa karta z dodatku Generations"
+msgstr[0] "slumpat kort från Generations"
+msgstr[1] "slumpade kort från Generations"
 
 #. contents item
 msgid "losowa karta z dodatku Guardians Rising"
-msgstr "slumpat kort från Guardians Rising"
+msgid_plural "losowa karta z dodatku Guardians Rising"
+msgstr[0] "slumpat kort från Guardians Rising"
+msgstr[1] "slumpade kort från Guardians Rising"
 
 #. contents item
 msgid "losowa karta z dodatku Neo Destiny"
-msgstr "slumpat kort från Neo Destiny"
+msgid_plural "losowa karta z dodatku Neo Destiny"
+msgstr[0] "slumpat kort från Neo Destiny"
+msgstr[1] "slumpade kort från Neo Destiny"
 
 #. contents item
 msgid "losowa karta z dodatku Neo Revelation"
-msgstr "slumpat kort från Neo Revelation"
+msgid_plural "losowa karta z dodatku Neo Revelation"
+msgstr[0] "slumpat kort från Neo Revelation"
+msgstr[1] "slumpade kort från Neo Revelation"
 
 #. contents item
 msgid "losowa karta z dodatku Roaring Skies"
-msgstr "slumpat kort från Roaring Skies"
+msgid_plural "losowa karta z dodatku Roaring Skies"
+msgstr[0] "slumpat kort från Roaring Skies"
+msgstr[1] "slumpade kort från Roaring Skies"
 
 #. contents item
 msgid "losowa karta z dodatku Team Rocket"
-msgstr "slumpat kort från Team Rocket"
+msgid_plural "losowa karta z dodatku Team Rocket"
+msgstr[0] "slumpat kort från Team Rocket"
+msgstr[1] "slumpade kort från Team Rocket"
 
 #. contents item
 msgid "60 kart (1 z 100 wersji)"
@@ -2045,15 +2445,21 @@ msgstr "med 60 kort (1 av 100 versioner)"
 
 #. contents item
 msgid "losowa karta z dodatku Sword & Shield"
-msgstr "slumpat kort från Sword & Shield"
+msgid_plural "losowa karta z dodatku Sword & Shield"
+msgstr[0] "slumpat kort från Sword & Shield"
+msgstr[1] "slumpade kort från Sword & Shield"
 
 #. contents item
 msgid "losowa karta z dodatku Full Metal Wall"
-msgstr "slumpat kort från Full Metal Wall"
+msgid_plural "losowa karta z dodatku Full Metal Wall"
+msgstr[0] "slumpat kort från Full Metal Wall"
+msgstr[1] "slumpade kort från Full Metal Wall"
 
 #. contents item
 msgid "losowa karta z dodatku GG End"
-msgstr "slumpat kort från GG End"
+msgid_plural "losowa karta z dodatku GG End"
+msgstr[0] "slumpat kort från GG End"
+msgstr[1] "slumpade kort från GG End"
 
 #. contents item
 msgid "Booster Box z dodatku Journey Together"
@@ -2065,7 +2471,9 @@ msgstr "Booster Box från Lost Origin"
 
 #. contents item
 msgid "losowa karta z dodatku McDonald's Collection 2021"
-msgstr "slumpat kort från McDonald's Collection 2021"
+msgid_plural "losowa karta z dodatku McDonald's Collection 2021"
+msgstr[0] "slumpat kort från McDonald's Collection 2021"
+msgstr[1] "slumpade kort från McDonald's Collection 2021"
 
 #. contents item
 msgid "losowa karta holo z dodatku McDonald's Collection 2021"
@@ -2085,7 +2493,9 @@ msgstr "samlarpärm med Mewtwo (4 fickor, 128 kort)"
 
 #. contents item
 msgid "losowa karta z dodatku Night Unison"
-msgstr "slumpat kort från Night Unison"
+msgid_plural "losowa karta z dodatku Night Unison"
+msgstr[0] "slumpat kort från Night Unison"
+msgstr[1] "slumpade kort från Night Unison"
 
 #. contents item
 msgid "Elite Trainer Box z dodatku Phantasmal Flames"
@@ -2093,11 +2503,15 @@ msgstr "Elite Trainer Box från Phantasmal Flames"
 
 #. promo card
 msgid "losowa (1 z 4: Flareon VMAX, Vaporeon VMAX, Jolteon VMAX, Espeon VMAX – SP4 001–004)"
-msgstr "slumpvis (1 av 4: Flareon VMAX, Vaporeon VMAX, Jolteon VMAX, Espeon VMAX – SP4 001–004)"
+msgid_plural "losowa (1 z 4: Flareon VMAX, Vaporeon VMAX, Jolteon VMAX, Espeon VMAX – SP4 001–004)"
+msgstr[0] "slumpvis (1 av 4: Flareon VMAX, Vaporeon VMAX, Jolteon VMAX, Espeon VMAX – SP4 001–004)"
+msgstr[1] "slumpvis (1 av 4: Flareon VMAX, Vaporeon VMAX, Jolteon VMAX, Espeon VMAX – SP4 001–004)"
 
 #. promo card
 msgid "losowa (1 z 4: Flaaffy, Galarian Articuno, Galarian Zapdos, Galarian Moltres – SWSH 122–125)"
-msgstr "slumpvis (1 av 4: Flaaffy, Galarian Articuno, Galarian Zapdos, Galarian Moltres – SWSH 122–125)"
+msgid_plural "losowa (1 z 4: Flaaffy, Galarian Articuno, Galarian Zapdos, Galarian Moltres – SWSH 122–125)"
+msgstr[0] "slumpvis (1 av 4: Flaaffy, Galarian Articuno, Galarian Zapdos, Galarian Moltres – SWSH 122–125)"
+msgstr[1] "slumpvis (1 av 4: Flaaffy, Galarian Articuno, Galarian Zapdos, Galarian Moltres – SWSH 122–125)"
 
 #. contents item
 msgid "losowa karta trenera holo (1 z 10, w tym ukryta Paldea Student)"
@@ -2145,7 +2559,9 @@ msgstr "White Flare (5 kort)"
 
 #. contents item
 msgid "losowa karta z dodatku Legendary Heartbeat (w tym 1 holo)"
-msgstr "slumpat kort från Legendary Heartbeat (varav 1 holo)"
+msgid_plural "losowa karta z dodatku Legendary Heartbeat (w tym 1 holo)"
+msgstr[0] "slumpat kort från Legendary Heartbeat (varav 1 holo)"
+msgstr[1] "slumpade kort från Legendary Heartbeat (varav 1 holo)"
 
 #. contents item
 msgid "Booster Box z dodatku Future Flash"
@@ -2173,19 +2589,29 @@ msgstr "Rayquaza (30 kort, portugisisk version)"
 
 #. promo card
 msgid "losowa (1 z 4: Quaquaval, Pawmot, Hawlucha, Revavroom – SVP 005–008)"
-msgstr "slumpvis (1 av 4: Quaquaval, Pawmot, Hawlucha, Revavroom – SVP 005–008)"
+msgid_plural "losowa (1 z 4: Quaquaval, Pawmot, Hawlucha, Revavroom – SVP 005–008)"
+msgstr[0] "slumpvis (1 av 4: Quaquaval, Pawmot, Hawlucha, Revavroom – SVP 005–008)"
+msgstr[1] "slumpvis (1 av 4: Quaquaval, Pawmot, Hawlucha, Revavroom – SVP 005–008)"
 
 #. promo card
 msgid "losowa (1 z 4: Serperior, Barbaracle, Tyrantrum, Doublade – MEP 064–067)"
-msgstr "slumpvis (1 av 4: Serperior, Barbaracle, Tyrantrum, Doublade – MEP 064–067)"
+msgid_plural "losowa (1 z 4: Serperior, Barbaracle, Tyrantrum, Doublade – MEP 064–067)"
+msgstr[0] "slumpvis (1 av 4: Serperior, Barbaracle, Tyrantrum, Doublade – MEP 064–067)"
+msgstr[1] "slumpvis (1 av 4: Serperior, Barbaracle, Tyrantrum, Doublade – MEP 064–067)"
 
 #. contents item
 msgid "fun pack (3 karty)"
-msgstr "fun pack (3 kort)"
+msgid_plural "fun pack (3 karty)"
+msgstr[0] "fun pack (3 kort)"
+msgstr[1] "fun packs (3 kort)"
 
 #. contents item
 msgid "ilustrowana książeczka"
 msgstr "illustrerat häfte"
+
+#. contents item
+msgid "instrukcja przygotowania gry"
+msgstr "guide för att ställa i ordning spelet"
 
 #. contents item
 msgid "lista kart"
@@ -2197,11 +2623,15 @@ msgstr "slumpat holokort från Black Bolt (1 av 78)"
 
 #. contents item
 msgid "losowa karta z dodatku Black Bolt (w tym 1 holo)"
-msgstr "slumpat kort från Black Bolt (varav 1 holo)"
+msgid_plural "losowa karta z dodatku Black Bolt (w tym 1 holo)"
+msgstr[0] "slumpat kort från Black Bolt (varav 1 holo)"
+msgstr[1] "slumpade kort från Black Bolt (varav 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Black Bolt (w tym 7 holo)"
-msgstr "slumpat kort från Black Bolt (varav 7 holo)"
+msgid_plural "losowa karta z dodatku Black Bolt (w tym 7 holo)"
+msgstr[0] "slumpat kort från Black Bolt (varav 7 holo)"
+msgstr[1] "slumpade kort från Black Bolt (varav 7 holo)"
 
 #. contents item
 msgid "losowa karta holo z dodatku White Flare (1 z 78)"
@@ -2209,15 +2639,21 @@ msgstr "slumpat holokort från White Flare (1 av 78)"
 
 #. contents item
 msgid "losowa karta z dodatku White Flare (w tym 1 holo)"
-msgstr "slumpat kort från White Flare (varav 1 holo)"
+msgid_plural "losowa karta z dodatku White Flare (w tym 1 holo)"
+msgstr[0] "slumpat kort från White Flare (varav 1 holo)"
+msgstr[1] "slumpade kort från White Flare (varav 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku White Flare (w tym 7 holo)"
-msgstr "slumpat kort från White Flare (varav 7 holo)"
+msgid_plural "losowa karta z dodatku White Flare (w tym 7 holo)"
+msgstr[0] "slumpat kort från White Flare (varav 7 holo)"
+msgstr[1] "slumpade kort från White Flare (varav 7 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Trick or Trade 2022"
-msgstr "slumpat kort från Trick or Trade 2022"
+msgid_plural "losowa karta z dodatku Trick or Trade 2022"
+msgstr[0] "slumpat kort från Trick or Trade 2022"
+msgstr[1] "slumpade kort från Trick or Trade 2022"
 
 #. contents item
 msgid "losowa karta z 10-kartowego zestawu Meowth's Little Tricks"

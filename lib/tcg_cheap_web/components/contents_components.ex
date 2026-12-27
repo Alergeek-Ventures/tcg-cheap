@@ -41,13 +41,19 @@ defmodule TcgCheapWeb.ContentsComponents do
     do: ngettext("karta promo", "karty promo", count)
 
   def contents_item_label(%{type: :promo_card, name: card, quantity: count}),
-    do: ngettext("karta promo %{card}", "karty promo %{card}", count, card: Format.recorded(card))
+    do:
+      ngettext("karta promo %{card}", "karty promo %{card}", count,
+        card: Format.recorded(card, count)
+      )
 
   def contents_item_label(%{type: :oversize_card, name: nil, quantity: count}),
     do: ngettext("duża karta", "duże karty", count)
 
   def contents_item_label(%{type: :oversize_card, name: card, quantity: count}),
-    do: ngettext("duża karta %{card}", "duże karty %{card}", count, card: Format.recorded(card))
+    do:
+      ngettext("duża karta %{card}", "duże karty %{card}", count,
+        card: Format.recorded(card, count)
+      )
 
   def contents_item_label(%{type: :card, name: nil, quantity: count}),
     do: ngettext("karta", "karty", count)
@@ -55,44 +61,77 @@ defmodule TcgCheapWeb.ContentsComponents do
   def contents_item_label(%{type: :card, name: card, quantity: count}),
     do: ngettext("karta %{card}", "karty %{card}", count, card: Format.recorded(card))
 
-  def contents_item_label(%{type: :deck, variants: [_ | _] = variants}),
-    do: gettext("talia losowa (1 z %{count})", count: length(variants))
+  def contents_item_label(%{type: :deck, variants: [_ | _] = variants, quantity: count}),
+    do:
+      ngettext("talia losowa (1 z %{decks})", "talie losowe (1 z %{decks})", count,
+        decks: length(variants)
+      )
 
   def contents_item_label(%{type: :deck, name: nil}), do: gettext("talia gotowa do gry")
 
-  def contents_item_label(%{type: :deck, name: deck}),
-    do: gettext("talia %{deck}", deck: Format.recorded(deck))
+  def contents_item_label(%{type: :deck, name: deck, quantity: count}),
+    do: ngettext("talia %{deck}", "talie %{deck}", count, deck: Format.recorded(deck))
 
-  def contents_item_label(%{type: :sleeves}), do: gettext("koszulki na karty")
+  # The recorded count of sleeves, counters and dividers may be 1 for a set of them.
+  def contents_item_label(%{type: :sleeves, quantity: count}),
+    do: ngettext("koszulki na karty", "koszulki na karty", count)
+
   # A booster's single energy slot can hold something else, as its name says.
   def contents_item_label(%{type: :energy_cards, quantity: 1, name: name}) when is_binary(name),
     do: Format.recorded(name)
 
-  def contents_item_label(%{type: :energy_cards, quantity: 1}), do: gettext("karta energii")
-  def contents_item_label(%{type: :energy_cards}), do: gettext("karty energii")
+  def contents_item_label(%{type: :energy_cards, quantity: count}),
+    do: ngettext("karta energii", "karty energii", count)
 
   def contents_item_label(%{type: :dice, quantity: count}),
     do: ngettext("kość do gry", "kości do gry", count)
 
   # Dice in elite trainer boxes, tokens in decks.
-  def contents_item_label(%{type: :damage_counters}), do: gettext("znaczniki obrażeń")
+  def contents_item_label(%{type: :damage_counters, quantity: count}),
+    do: ngettext("znaczniki obrażeń", "znaczniki obrażeń", count)
 
   def contents_item_label(%{type: :coin, quantity: count}),
     do: ngettext("moneta", "monety", count)
 
-  def contents_item_label(%{type: :condition_markers}), do: gettext("znaczniki stanów")
-  def contents_item_label(%{type: :deck_box}), do: gettext("pudełko na talię")
-  def contents_item_label(%{type: :storage_box}), do: gettext("pudełko na karty")
-  def contents_item_label(%{type: :card_dividers}), do: gettext("przekładki")
-  def contents_item_label(%{type: :player_guide}), do: gettext("przewodnik gracza")
+  def contents_item_label(%{type: :condition_markers, quantity: count}),
+    do: ngettext("znaczniki stanów", "znaczniki stanów", count)
+
+  def contents_item_label(%{type: :deck_box, quantity: count}),
+    do: ngettext("pudełko na talię", "pudełka na talię", count)
+
+  def contents_item_label(%{type: :storage_box, quantity: count}),
+    do: ngettext("pudełko na karty", "pudełka na karty", count)
+
+  def contents_item_label(%{type: :card_dividers, quantity: count}),
+    do: ngettext("przekładki", "przekładki", count)
+
+  def contents_item_label(%{type: :player_guide, quantity: count}),
+    do: ngettext("przewodnik gracza", "przewodniki gracza", count)
+
   def contents_item_label(%{type: :rule_sheet}), do: gettext("zasady gry")
-  def contents_item_label(%{type: :code_card}), do: gettext("karta z kodem do Pokémon TCG Live")
-  def contents_item_label(%{type: :sticker}), do: gettext("naklejki")
-  def contents_item_label(%{type: :pin}), do: gettext("przypinka")
+
+  def contents_item_label(%{type: :code_card, quantity: count}),
+    do:
+      ngettext(
+        "karta z kodem do Pokémon TCG Live",
+        "karty z kodem do Pokémon TCG Live",
+        count
+      )
+
+  def contents_item_label(%{type: :sticker, quantity: count}),
+    do: ngettext("naklejki", "naklejki", count)
+
+  def contents_item_label(%{type: :pin, quantity: count}),
+    do: ngettext("przypinka", "przypinki", count)
+
   def contents_item_label(%{type: :figure}), do: gettext("figurka")
   def contents_item_label(%{type: :binder}), do: gettext("album")
-  def contents_item_label(%{type: :playmat}), do: gettext("mata do gry")
-  def contents_item_label(%{type: :other, name: name}), do: Format.recorded(name)
+
+  def contents_item_label(%{type: :playmat, quantity: count}),
+    do: ngettext("mata do gry", "maty do gry", count)
+
+  def contents_item_label(%{type: :other, name: name, quantity: count}),
+    do: Format.recorded(name, count)
 
   attr :contents, :map, required: true
   attr :boosters, :map, required: true
@@ -448,8 +487,13 @@ defmodule TcgCheapWeb.ContentsComponents do
 
   defp item_label(%{type: :code_card}, %Date{} = listed_on) do
     if Date.before?(listed_on, @tcg_live_only_from),
-      do: gettext("karta z kodem do Pokémon TCG Online lub Live"),
-      else: gettext("karta z kodem do Pokémon TCG Live")
+      do:
+        ngettext(
+          "karta z kodem do Pokémon TCG Online lub Live",
+          "karty z kodem do Pokémon TCG Online lub Live",
+          item.quantity
+        ),
+      else: contents_item_label(item)
   end
 
   defp item_label(item, _listed_on), do: contents_item_label(item)

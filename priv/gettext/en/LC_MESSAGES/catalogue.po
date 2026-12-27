@@ -185,7 +185,9 @@ msgstr "Trainer"
 
 #. contents item
 msgid "151 mini tin"
-msgstr "151 mini tin"
+msgid_plural "151 mini tin"
+msgstr[0] "151 mini tin"
+msgstr[1] "151 mini tins"
 
 #. contents item
 msgid "3 losowe karty z Classic Collection (30th Celebration)"
@@ -193,7 +195,9 @@ msgstr "3 random Classic Collection cards (30th Celebration)"
 
 #. contents item
 msgid "3-card fun pack"
-msgstr "3-card fun pack"
+msgid_plural "3-card fun pack"
+msgstr[0] "3-card fun pack"
+msgstr[1] "3-card fun packs"
 
 #. contents item
 msgid "accessory box"
@@ -245,19 +249,27 @@ msgstr "deck-building tip sheet"
 
 #. contents item
 msgid "arkusz żetonów obrażeń i znaczników"
-msgstr "damage counter and marker sheet"
+msgid_plural "arkusz żetonów obrażeń i znaczników"
+msgstr[0] "damage counter and marker sheet"
+msgstr[1] "damage counter and marker sheets"
 
 #. contents item
 msgid "arkusz żetonów obrażeń i znaczników stanów"
-msgstr "damage counter and condition marker sheet"
+msgid_plural "arkusz żetonów obrażeń i znaczników stanów"
+msgstr[0] "damage counter and condition marker sheet"
+msgstr[1] "damage counter and condition marker sheets"
 
 #. contents item
 msgid "booster Pokémon TCG (różne dodatki)"
-msgstr "Pokémon TCG booster (assorted sets)"
+msgid_plural "booster Pokémon TCG (różne dodatki)"
+msgstr[0] "Pokémon TCG booster (assorted sets)"
+msgstr[1] "Pokémon TCG boosters (assorted sets)"
 
 #. contents item
 msgid "booster z serii Sword & Shield (różne dodatki)"
-msgstr "Sword & Shield series booster (assorted sets)"
+msgid_plural "booster z serii Sword & Shield (różne dodatki)"
+msgstr[0] "Sword & Shield series booster (assorted sets)"
+msgstr[1] "Sword & Shield series boosters (assorted sets)"
 
 #. contents item
 msgid "broszura World Championships 2022"
@@ -273,7 +285,9 @@ msgstr "World Championships 2025 booklet"
 
 #. contents item
 msgid "czerwona koperta (hongbao)"
-msgstr "red envelope (hongbao)"
+msgid_plural "czerwona koperta (hongbao)"
+msgstr[0] "red envelope (hongbao)"
+msgstr[1] "red envelopes (hongbao)"
 
 #. contents item
 msgid "display 36 boosterów Pitch Black"
@@ -281,7 +295,9 @@ msgstr "Pitch Black display of 36 boosters"
 
 #. contents item
 msgid "dodatkowe karty Trenera"
-msgstr "extra Trainer cards"
+msgid_plural "dodatkowe karty Trenera"
+msgstr[0] "extra Trainer cards"
+msgstr[1] "extra Trainer cards"
 
 #. contents item
 msgid "dwustronne tekturowe tło do ekspozycji"
@@ -393,15 +409,21 @@ msgstr "Pokémon card matching the figure"
 
 #. contents item
 msgid "karta Pokémon Tool (foil)"
-msgstr "Pokémon Tool card (foil)"
+msgid_plural "karta Pokémon Tool (foil)"
+msgstr[0] "Pokémon Tool card (foil)"
+msgstr[1] "Pokémon Tool cards (foil)"
 
 #. contents item
 msgid "karta pomocnicza"
-msgstr "reference card"
+msgid_plural "karta pomocnicza"
+msgstr[0] "reference card"
+msgstr[1] "reference cards"
 
 #. contents item
 msgid "karta pomocnicza z zasadami"
-msgstr "rules reference card"
+msgid_plural "karta pomocnicza z zasadami"
+msgstr[0] "rules reference card"
+msgstr[1] "rules reference cards"
 
 #. contents item
 msgid "karta promo z talii (Miraidon, Dhelmise, Slowbro lub Bastiodon)"
@@ -409,11 +431,15 @@ msgstr "promo card from the deck (Miraidon, Dhelmise, Slowbro or Bastiodon)"
 
 #. contents item
 msgid "karta z ilustracją z minipuszki"
-msgstr "mini tin art card"
+msgid_plural "karta z ilustracją z minipuszki"
+msgstr[0] "mini tin art card"
+msgstr[1] "mini tin art cards"
 
 #. contents item
 msgid "karta z ilustracją z puszki"
-msgstr "tin art card"
+msgid_plural "karta z ilustracją z puszki"
+msgstr[0] "tin art card"
+msgstr[1] "tin art cards"
 
 #. contents item
 msgid "karta z ilustracją z puszki (Alomomola)"
@@ -661,7 +687,9 @@ msgstr "Venusaur tin art card"
 
 #. contents item
 msgid "karty pomocnicze z zasadami"
-msgstr "rules reference cards"
+msgid_plural "karty pomocnicze z zasadami"
+msgstr[0] "rules reference cards"
+msgstr[1] "rules reference cards"
 
 #. contents item
 msgid "koszulka ochronna na kartę"
@@ -681,7 +709,9 @@ msgstr "random Pikachu figure (1 of 13, including 1 secret)"
 
 #. contents item
 msgid "losowa karta holo z dodatku 30th Celebration"
-msgstr "random holo card from 30th Celebration"
+msgid_plural "losowa karta holo z dodatku 30th Celebration"
+msgstr[0] "random holo card from 30th Celebration"
+msgstr[1] "random holo cards from 30th Celebration"
 
 #. contents item
 msgid "losowa karta holo z dodatku Blade Awakening (1 z 30)"
@@ -697,27 +727,39 @@ msgstr "random holo card from Chasing Glory Together (1 of 30)"
 
 #. contents item
 msgid "losowa karta holo z dodatku Gem Pack Vol. 1"
-msgstr "random holo card from Gem Pack Vol. 1"
+msgid_plural "losowa karta holo z dodatku Gem Pack Vol. 1"
+msgstr[0] "random holo card from Gem Pack Vol. 1"
+msgstr[1] "random holo cards from Gem Pack Vol. 1"
 
 #. contents item
 msgid "losowa karta holo z dodatku Gem Pack Vol. 2"
-msgstr "random holo card from Gem Pack Vol. 2"
+msgid_plural "losowa karta holo z dodatku Gem Pack Vol. 2"
+msgstr[0] "random holo card from Gem Pack Vol. 2"
+msgstr[1] "random holo cards from Gem Pack Vol. 2"
 
 #. contents item
 msgid "losowa karta holo z dodatku Gem Pack Vol. 3"
-msgstr "random holo card from Gem Pack Vol. 3"
+msgid_plural "losowa karta holo z dodatku Gem Pack Vol. 3"
+msgstr[0] "random holo card from Gem Pack Vol. 3"
+msgstr[1] "random holo cards from Gem Pack Vol. 3"
 
 #. contents item
 msgid "losowa karta holo z dodatku Gem Pack Vol. 4"
-msgstr "random holo card from Gem Pack Vol. 4"
+msgid_plural "losowa karta holo z dodatku Gem Pack Vol. 4"
+msgstr[0] "random holo card from Gem Pack Vol. 4"
+msgstr[1] "random holo cards from Gem Pack Vol. 4"
 
 #. contents item
 msgid "losowa karta holo z dodatku Gem Pack Vol. 5"
-msgstr "random holo card from Gem Pack Vol. 5"
+msgid_plural "losowa karta holo z dodatku Gem Pack Vol. 5"
+msgstr[0] "random holo card from Gem Pack Vol. 5"
+msgstr[1] "random holo cards from Gem Pack Vol. 5"
 
 #. contents item
 msgid "losowa karta holo z dodatku Gem Pack Vol. 6"
-msgstr "random holo card from Gem Pack Vol. 6"
+msgid_plural "losowa karta holo z dodatku Gem Pack Vol. 6"
+msgstr[0] "random holo card from Gem Pack Vol. 6"
+msgstr[1] "random holo cards from Gem Pack Vol. 6"
 
 #. contents item
 msgid "losowa karta Pikachu (jedna z 30 wersji)"
@@ -737,455 +779,681 @@ msgstr "random Special Illustration holo card (1 of 8)"
 
 #. contents item
 msgid "losowa karta z dodatku 151"
-msgstr "random card from 151"
+msgid_plural "losowa karta z dodatku 151"
+msgstr[0] "random card from 151"
+msgstr[1] "random cards from 151"
 
 #. contents item
 msgid "losowa karta z dodatku 30th Celebration"
-msgstr "random card from 30th Celebration"
+msgid_plural "losowa karta z dodatku 30th Celebration"
+msgstr[0] "random card from 30th Celebration"
+msgstr[1] "random cards from 30th Celebration"
 
 #. contents item
 msgid "losowa karta z dodatku Abyss Eye"
-msgstr "random card from Abyss Eye"
+msgid_plural "losowa karta z dodatku Abyss Eye"
+msgstr[0] "random card from Abyss Eye"
+msgstr[1] "random cards from Abyss Eye"
 
 #. contents item
 msgid "losowa karta z dodatku Ancient Roar"
-msgstr "random card from Ancient Roar"
+msgid_plural "losowa karta z dodatku Ancient Roar"
+msgstr[0] "random card from Ancient Roar"
+msgstr[1] "random cards from Ancient Roar"
 
 #. contents item
 msgid "losowa karta z dodatku Ascended Heroes"
-msgstr "random card from Ascended Heroes"
+msgid_plural "losowa karta z dodatku Ascended Heroes"
+msgstr[0] "random card from Ascended Heroes"
+msgstr[1] "random cards from Ascended Heroes"
 
 #. contents item
 msgid "losowa karta z dodatku Astral Radiance"
-msgstr "random card from Astral Radiance"
+msgid_plural "losowa karta z dodatku Astral Radiance"
+msgstr[0] "random card from Astral Radiance"
+msgstr[1] "random cards from Astral Radiance"
 
 #. contents item
 msgid "losowa karta z dodatku Battle Partners"
-msgstr "random card from Battle Partners"
+msgid_plural "losowa karta z dodatku Battle Partners"
+msgstr[0] "random card from Battle Partners"
+msgstr[1] "random cards from Battle Partners"
 
 #. contents item
 msgid "losowa karta z dodatku Battle Region"
-msgstr "random card from Battle Region"
+msgid_plural "losowa karta z dodatku Battle Region"
+msgstr[0] "random card from Battle Region"
+msgstr[1] "random cards from Battle Region"
 
 #. contents item
 msgid "losowa karta z dodatku Battle Styles"
-msgstr "random card from Battle Styles"
+msgid_plural "losowa karta z dodatku Battle Styles"
+msgstr[0] "random card from Battle Styles"
+msgstr[1] "random cards from Battle Styles"
 
 #. contents item
 msgid "losowa karta z dodatku Black Bolt"
-msgstr "random card from Black Bolt"
+msgid_plural "losowa karta z dodatku Black Bolt"
+msgstr[0] "random card from Black Bolt"
+msgstr[1] "random cards from Black Bolt"
 
 #. contents item
 msgid "losowa karta z dodatku Blade Awakening (w tym 1 holo)"
-msgstr "random card from Blade Awakening (including 1 holo)"
+msgid_plural "losowa karta z dodatku Blade Awakening (w tym 1 holo)"
+msgstr[0] "random card from Blade Awakening (including 1 holo)"
+msgstr[1] "random cards from Blade Awakening (including 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Bonus Round (w tym 1 holo)"
-msgstr "random card from Bonus Round (including 1 holo)"
+msgid_plural "losowa karta z dodatku Bonus Round (w tym 1 holo)"
+msgstr[0] "random card from Bonus Round (including 1 holo)"
+msgstr[1] "random cards from Bonus Round (including 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Brilliant Counterattack (w tym 2 holo)"
-msgstr "random card from Brilliant Counterattack (including 2 holos)"
+msgid_plural "losowa karta z dodatku Brilliant Counterattack (w tym 2 holo)"
+msgstr[0] "random card from Brilliant Counterattack (including 2 holos)"
+msgstr[1] "random cards from Brilliant Counterattack (including 2 holos)"
 
 #. contents item
 msgid "losowa karta z dodatku Brilliant Fantasy (w tym 1 holo)"
-msgstr "random card from Brilliant Fantasy (including 1 holo)"
+msgid_plural "losowa karta z dodatku Brilliant Fantasy (w tym 1 holo)"
+msgstr[0] "random card from Brilliant Fantasy (including 1 holo)"
+msgstr[1] "random cards from Brilliant Fantasy (including 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Brilliant Fantasy (w tym 6 holo)"
-msgstr "random card from Brilliant Fantasy (including 6 holos)"
+msgid_plural "losowa karta z dodatku Brilliant Fantasy (w tym 6 holo)"
+msgstr[0] "random card from Brilliant Fantasy (including 6 holos)"
+msgstr[1] "random cards from Brilliant Fantasy (including 6 holos)"
 
 #. contents item
 msgid "losowa karta z dodatku Brilliant Stars"
-msgstr "random card from Brilliant Stars"
+msgid_plural "losowa karta z dodatku Brilliant Stars"
+msgstr[0] "random card from Brilliant Stars"
+msgstr[1] "random cards from Brilliant Stars"
 
 #. contents item
 msgid "losowa karta z dodatku Celebrations"
-msgstr "random card from Celebrations"
+msgid_plural "losowa karta z dodatku Celebrations"
+msgstr[0] "random card from Celebrations"
+msgstr[1] "random cards from Celebrations"
 
 #. contents item
 msgid "losowa karta z dodatku Chaos Rising"
-msgstr "random card from Chaos Rising"
+msgid_plural "losowa karta z dodatku Chaos Rising"
+msgstr[0] "random card from Chaos Rising"
+msgstr[1] "random cards from Chaos Rising"
 
 #. contents item
 msgid "losowa karta z dodatku Chasing Glory Together (w tym 1 holo)"
-msgstr "random card from Chasing Glory Together (including 1 holo)"
+msgid_plural "losowa karta z dodatku Chasing Glory Together (w tym 1 holo)"
+msgstr[0] "random card from Chasing Glory Together (including 1 holo)"
+msgstr[1] "random cards from Chasing Glory Together (including 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Chasing Glory Together (w tym 6 holo)"
-msgstr "random card from Chasing Glory Together (including 6 holos)"
+msgid_plural "losowa karta z dodatku Chasing Glory Together (w tym 6 holo)"
+msgstr[0] "random card from Chasing Glory Together (including 6 holos)"
+msgstr[1] "random cards from Chasing Glory Together (including 6 holos)"
 
 #. contents item
 msgid "losowa karta z dodatku Chilling Reign"
-msgstr "random card from Chilling Reign"
+msgid_plural "losowa karta z dodatku Chilling Reign"
+msgstr[0] "random card from Chilling Reign"
+msgstr[1] "random cards from Chilling Reign"
 
 #. contents item
 msgid "losowa karta z dodatku Clay Burst"
-msgstr "random card from Clay Burst"
+msgid_plural "losowa karta z dodatku Clay Burst"
+msgstr[0] "random card from Clay Burst"
+msgstr[1] "random cards from Clay Burst"
 
 #. contents item
 msgid "losowa karta z dodatku Collect 151 Gathering (w tym 1 holo)"
-msgstr "random card from Collect 151 Gathering (including 1 holo)"
+msgid_plural "losowa karta z dodatku Collect 151 Gathering (w tym 1 holo)"
+msgstr[0] "random card from Collect 151 Gathering (including 1 holo)"
+msgstr[1] "random cards from Collect 151 Gathering (including 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Collect 151 Journey (w tym 1 holo)"
-msgstr "random card from Collect 151 Journey (including 1 holo)"
+msgid_plural "losowa karta z dodatku Collect 151 Journey (w tym 1 holo)"
+msgstr[0] "random card from Collect 151 Journey (including 1 holo)"
+msgstr[1] "random cards from Collect 151 Journey (including 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Collect 151 Journey (w tym 7 holo)"
-msgstr "random card from Collect 151 Journey (including 7 holos)"
+msgid_plural "losowa karta z dodatku Collect 151 Journey (w tym 7 holo)"
+msgstr[0] "random card from Collect 151 Journey (including 7 holos)"
+msgstr[1] "random cards from Collect 151 Journey (including 7 holos)"
 
 #. contents item
 msgid "losowa karta z dodatku Crimson Haze"
-msgstr "random card from Crimson Haze"
+msgid_plural "losowa karta z dodatku Crimson Haze"
+msgstr[0] "random card from Crimson Haze"
+msgstr[1] "random cards from Crimson Haze"
 
 #. contents item
 msgid "losowa karta z dodatku Crown Zenith"
-msgstr "random card from Crown Zenith"
+msgid_plural "losowa karta z dodatku Crown Zenith"
+msgstr[0] "random card from Crown Zenith"
+msgstr[1] "random cards from Crown Zenith"
 
 #. contents item
 msgid "losowa karta z dodatku Cyber Judge"
-msgstr "random card from Cyber Judge"
+msgid_plural "losowa karta z dodatku Cyber Judge"
+msgstr[0] "random card from Cyber Judge"
+msgstr[1] "random cards from Cyber Judge"
 
 #. contents item
 msgid "losowa karta z dodatku Dark Crystal Blaze (w tym 1 holo)"
-msgstr "random card from Dark Crystal Blaze (including 1 holo)"
+msgid_plural "losowa karta z dodatku Dark Crystal Blaze (w tym 1 holo)"
+msgstr[0] "random card from Dark Crystal Blaze (including 1 holo)"
+msgstr[1] "random cards from Dark Crystal Blaze (including 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Dark Crystal Blaze (w tym 6 holo)"
-msgstr "random card from Dark Crystal Blaze (including 6 holos)"
+msgid_plural "losowa karta z dodatku Dark Crystal Blaze (w tym 6 holo)"
+msgstr[0] "random card from Dark Crystal Blaze (including 6 holos)"
+msgstr[1] "random cards from Dark Crystal Blaze (including 6 holos)"
 
 #. contents item
 msgid "losowa karta z dodatku Dark Phantasma"
-msgstr "random card from Dark Phantasma"
+msgid_plural "losowa karta z dodatku Dark Phantasma"
+msgstr[0] "random card from Dark Phantasma"
+msgstr[1] "random cards from Dark Phantasma"
 
 #. contents item
 msgid "losowa karta z dodatku Darkness Ablaze"
-msgstr "random card from Darkness Ablaze"
+msgid_plural "losowa karta z dodatku Darkness Ablaze"
+msgstr[0] "random card from Darkness Ablaze"
+msgstr[1] "random cards from Darkness Ablaze"
 
 #. contents item
 msgid "losowa karta z dodatku Delta Reign"
-msgstr "random card from Delta Reign"
+msgid_plural "losowa karta z dodatku Delta Reign"
+msgstr[0] "random card from Delta Reign"
+msgstr[1] "random cards from Delta Reign"
 
 #. contents item
 msgid "losowa karta z dodatku Destined Rivals"
-msgstr "random card from Destined Rivals"
+msgid_plural "losowa karta z dodatku Destined Rivals"
+msgstr[0] "random card from Destined Rivals"
+msgstr[1] "random cards from Destined Rivals"
 
 #. contents item
 msgid "losowa karta z dodatku Eevee Heroes"
-msgstr "random card from Eevee Heroes"
+msgid_plural "losowa karta z dodatku Eevee Heroes"
+msgstr[0] "random card from Eevee Heroes"
+msgstr[1] "random cards from Eevee Heroes"
 
 #. contents item
 msgid "losowa karta z dodatku Eternal Birth (w tym 1 holo)"
-msgstr "random card from Eternal Birth (including 1 holo)"
+msgid_plural "losowa karta z dodatku Eternal Birth (w tym 1 holo)"
+msgstr[0] "random card from Eternal Birth (including 1 holo)"
+msgstr[1] "random cards from Eternal Birth (including 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Evolving Skies"
-msgstr "random card from Evolving Skies"
+msgid_plural "losowa karta z dodatku Evolving Skies"
+msgstr[0] "random card from Evolving Skies"
+msgstr[1] "random cards from Evolving Skies"
 
 #. contents item
 msgid "losowa karta z dodatku Fearless Terastal (w tym 1 holo)"
-msgstr "random card from Fearless Terastal (including 1 holo)"
+msgid_plural "losowa karta z dodatku Fearless Terastal (w tym 1 holo)"
+msgstr[0] "random card from Fearless Terastal (including 1 holo)"
+msgstr[1] "random cards from Fearless Terastal (including 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Flashfire"
-msgstr "random card from Flashfire"
+msgid_plural "losowa karta z dodatku Flashfire"
+msgstr[0] "random card from Flashfire"
+msgstr[1] "random cards from Flashfire"
 
 #. contents item
 msgid "losowa karta z dodatku Flowing Fists"
-msgstr "random card from Flowing Fists"
+msgid_plural "losowa karta z dodatku Flowing Fists"
+msgstr[0] "random card from Flowing Fists"
+msgstr[1] "random cards from Flowing Fists"
 
 #. contents item
 msgid "losowa karta z dodatku Furious Fists"
-msgstr "random card from Furious Fists"
+msgid_plural "losowa karta z dodatku Furious Fists"
+msgstr[0] "random card from Furious Fists"
+msgstr[1] "random cards from Furious Fists"
 
 #. contents item
 msgid "losowa karta z dodatku Fusion Arts"
-msgstr "random card from Fusion Arts"
+msgid_plural "losowa karta z dodatku Fusion Arts"
+msgstr[0] "random card from Fusion Arts"
+msgstr[1] "random cards from Fusion Arts"
 
 #. contents item
 msgid "losowa karta z dodatku Fusion Strike"
-msgstr "random card from Fusion Strike"
+msgid_plural "losowa karta z dodatku Fusion Strike"
+msgstr[0] "random card from Fusion Strike"
+msgstr[1] "random cards from Fusion Strike"
 
 #. contents item
 msgid "losowa karta z dodatku Future Flash"
-msgstr "random card from Future Flash"
+msgid_plural "losowa karta z dodatku Future Flash"
+msgstr[0] "random card from Future Flash"
+msgstr[1] "random cards from Future Flash"
 
 #. contents item
 msgid "losowa karta z dodatku Heat Wave Arena"
-msgstr "random card from Heat Wave Arena"
+msgid_plural "losowa karta z dodatku Heat Wave Arena"
+msgstr[0] "random card from Heat Wave Arena"
+msgstr[1] "random cards from Heat Wave Arena"
 
 #. contents item
 msgid "losowa karta z dodatku Hidden Fates"
-msgstr "random card from Hidden Fates"
+msgid_plural "losowa karta z dodatku Hidden Fates"
+msgstr[0] "random card from Hidden Fates"
+msgstr[1] "random cards from Hidden Fates"
 
 #. contents item
 msgid "losowa karta z dodatku Incandescent Arcana"
-msgstr "random card from Incandescent Arcana"
+msgid_plural "losowa karta z dodatku Incandescent Arcana"
+msgstr[0] "random card from Incandescent Arcana"
+msgstr[1] "random cards from Incandescent Arcana"
 
 #. contents item
 msgid "losowa karta z dodatku Inferno X"
-msgstr "random card from Inferno X"
+msgid_plural "losowa karta z dodatku Inferno X"
+msgstr[0] "random card from Inferno X"
+msgstr[1] "random cards from Inferno X"
 
 #. contents item
 msgid "losowa karta z dodatku Jet Black Spirit"
-msgstr "random card from Jet Black Spirit"
+msgid_plural "losowa karta z dodatku Jet Black Spirit"
+msgstr[0] "random card from Jet Black Spirit"
+msgstr[1] "random cards from Jet Black Spirit"
 
 #. contents item
 msgid "losowa karta z dodatku Journey Together"
-msgstr "random card from Journey Together"
+msgid_plural "losowa karta z dodatku Journey Together"
+msgstr[0] "random card from Journey Together"
+msgstr[1] "random cards from Journey Together"
 
 #. contents item
 msgid "losowa karta z dodatku Lost Abyss"
-msgstr "random card from Lost Abyss"
+msgid_plural "losowa karta z dodatku Lost Abyss"
+msgstr[0] "random card from Lost Abyss"
+msgstr[1] "random cards from Lost Abyss"
 
 #. contents item
 msgid "losowa karta z dodatku Lost Origin"
-msgstr "random card from Lost Origin"
+msgid_plural "losowa karta z dodatku Lost Origin"
+msgstr[0] "random card from Lost Origin"
+msgstr[1] "random cards from Lost Origin"
 
 #. contents item
 msgid "losowa karta z dodatku Mask of Change"
-msgstr "random card from Mask of Change"
+msgid_plural "losowa karta z dodatku Mask of Change"
+msgstr[0] "random card from Mask of Change"
+msgstr[1] "random cards from Mask of Change"
 
 #. contents item
 msgid "losowa karta z dodatku Mega Brave"
-msgstr "random card from Mega Brave"
+msgid_plural "losowa karta z dodatku Mega Brave"
+msgstr[0] "random card from Mega Brave"
+msgstr[1] "random cards from Mega Brave"
 
 #. contents item
 msgid "losowa karta z dodatku MEGA Dream ex"
-msgstr "random card from MEGA Dream ex"
+msgid_plural "losowa karta z dodatku MEGA Dream ex"
+msgstr[0] "random card from MEGA Dream ex"
+msgstr[1] "random cards from MEGA Dream ex"
 
 #. contents item
 msgid "losowa karta z dodatku Mega Evolution"
-msgstr "random card from Mega Evolution"
+msgid_plural "losowa karta z dodatku Mega Evolution"
+msgstr[0] "random card from Mega Evolution"
+msgstr[1] "random cards from Mega Evolution"
 
 #. contents item
 msgid "losowa karta z dodatku Mega Symphonia"
-msgstr "random card from Mega Symphonia"
+msgid_plural "losowa karta z dodatku Mega Symphonia"
+msgstr[0] "random card from Mega Symphonia"
+msgstr[1] "random cards from Mega Symphonia"
 
 #. contents item
 msgid "losowa karta z dodatku Miracle Journey (w tym 1 holo)"
-msgstr "random card from Miracle Journey (including 1 holo)"
+msgid_plural "losowa karta z dodatku Miracle Journey (w tym 1 holo)"
+msgstr[0] "random card from Miracle Journey (including 1 holo)"
+msgstr[1] "random cards from Miracle Journey (including 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Night Wanderer"
-msgstr "random card from Night Wanderer"
+msgid_plural "losowa karta z dodatku Night Wanderer"
+msgstr[0] "random card from Night Wanderer"
+msgstr[1] "random cards from Night Wanderer"
 
 #. contents item
 msgid "losowa karta z dodatku Nihil Zero"
-msgstr "random card from Nihil Zero"
+msgid_plural "losowa karta z dodatku Nihil Zero"
+msgstr[0] "random card from Nihil Zero"
+msgstr[1] "random cards from Nihil Zero"
 
 #. contents item
 msgid "losowa karta z dodatku Ninja Spinner"
-msgstr "random card from Ninja Spinner"
+msgid_plural "losowa karta z dodatku Ninja Spinner"
+msgstr[0] "random card from Ninja Spinner"
+msgstr[1] "random cards from Ninja Spinner"
 
 #. contents item
 msgid "losowa karta z dodatku Obsidian Flames"
-msgstr "random card from Obsidian Flames"
+msgid_plural "losowa karta z dodatku Obsidian Flames"
+msgstr[0] "random card from Obsidian Flames"
+msgstr[1] "random cards from Obsidian Flames"
 
 #. contents item
 msgid "losowa karta z dodatku Paldea Evolved"
-msgstr "random card from Paldea Evolved"
+msgid_plural "losowa karta z dodatku Paldea Evolved"
+msgstr[0] "random card from Paldea Evolved"
+msgstr[1] "random cards from Paldea Evolved"
 
 #. contents item
 msgid "losowa karta z dodatku Paldean Fates"
-msgstr "random card from Paldean Fates"
+msgid_plural "losowa karta z dodatku Paldean Fates"
+msgstr[0] "random card from Paldean Fates"
+msgstr[1] "random cards from Paldean Fates"
 
 #. contents item
 msgid "losowa karta z dodatku Paradigm Trigger"
-msgstr "random card from Paradigm Trigger"
+msgid_plural "losowa karta z dodatku Paradigm Trigger"
+msgstr[0] "random card from Paradigm Trigger"
+msgstr[1] "random cards from Paradigm Trigger"
 
 #. contents item
 msgid "losowa karta z dodatku Paradise Dragona"
-msgstr "random card from Paradise Dragona"
+msgid_plural "losowa karta z dodatku Paradise Dragona"
+msgstr[0] "random card from Paradise Dragona"
+msgstr[1] "random cards from Paradise Dragona"
 
 #. contents item
 msgid "losowa karta z dodatku Paradox Rift"
-msgstr "random card from Paradox Rift"
+msgid_plural "losowa karta z dodatku Paradox Rift"
+msgstr[0] "random card from Paradox Rift"
+msgstr[1] "random cards from Paradox Rift"
 
 #. contents item
 msgid "losowa karta z dodatku Perfect Order"
-msgstr "random card from Perfect Order"
+msgid_plural "losowa karta z dodatku Perfect Order"
+msgstr[0] "random card from Perfect Order"
+msgstr[1] "random cards from Perfect Order"
 
 #. contents item
 msgid "losowa karta z dodatku Phantasmal Flames"
-msgstr "random card from Phantasmal Flames"
+msgid_plural "losowa karta z dodatku Phantasmal Flames"
+msgstr[0] "random card from Phantasmal Flames"
+msgstr[1] "random cards from Phantasmal Flames"
 
 #. contents item
 msgid "losowa karta z dodatku Pitch Black"
-msgstr "random card from Pitch Black"
+msgid_plural "losowa karta z dodatku Pitch Black"
+msgstr[0] "random card from Pitch Black"
+msgstr[1] "random cards from Pitch Black"
 
 #. contents item
 msgid "losowa karta z dodatku Pokémon Card 151"
-msgstr "random card from Pokémon Card 151"
+msgid_plural "losowa karta z dodatku Pokémon Card 151"
+msgstr[0] "random card from Pokémon Card 151"
+msgstr[1] "random cards from Pokémon Card 151"
 
 #. contents item
 msgid "losowa karta z dodatku Pokémon GO"
-msgstr "random card from Pokémon GO"
+msgid_plural "losowa karta z dodatku Pokémon GO"
+msgstr[0] "random card from Pokémon GO"
+msgstr[1] "random cards from Pokémon GO"
 
 #. contents item
 msgid "losowa karta z dodatku Prismatic Evolutions"
-msgstr "random card from Prismatic Evolutions"
+msgid_plural "losowa karta z dodatku Prismatic Evolutions"
+msgstr[0] "random card from Prismatic Evolutions"
+msgstr[1] "random cards from Prismatic Evolutions"
 
 #. contents item
 msgid "losowa karta z dodatku Raging Surf"
-msgstr "random card from Raging Surf"
+msgid_plural "losowa karta z dodatku Raging Surf"
+msgstr[0] "random card from Raging Surf"
+msgstr[1] "random cards from Raging Surf"
 
 #. contents item
 msgid "losowa karta z dodatku Ruler of the Black Flame"
-msgstr "random card from Ruler of the Black Flame"
+msgid_plural "losowa karta z dodatku Ruler of the Black Flame"
+msgstr[0] "random card from Ruler of the Black Flame"
+msgstr[1] "random cards from Ruler of the Black Flame"
 
 #. contents item
 msgid "losowa karta z dodatku Scarlet & Violet"
-msgstr "random card from Scarlet & Violet"
+msgid_plural "losowa karta z dodatku Scarlet & Violet"
+msgstr[0] "random card from Scarlet & Violet"
+msgstr[1] "random cards from Scarlet & Violet"
 
 #. contents item
 msgid "losowa karta z dodatku Scarlet ex"
-msgstr "random card from Scarlet ex"
+msgid_plural "losowa karta z dodatku Scarlet ex"
+msgstr[0] "random card from Scarlet ex"
+msgstr[1] "random cards from Scarlet ex"
 
 #. contents item
 msgid "losowa karta z dodatku Scorching Skies"
-msgstr "random card from Scorching Skies"
+msgid_plural "losowa karta z dodatku Scorching Skies"
+msgstr[0] "random card from Scorching Skies"
+msgstr[1] "random cards from Scorching Skies"
 
 #. contents item
 msgid "losowa karta z dodatku Shadow of Glory (w tym 2 holo)"
-msgstr "random card from Shadow of Glory (including 2 holos)"
+msgid_plural "losowa karta z dodatku Shadow of Glory (w tym 2 holo)"
+msgstr[0] "random card from Shadow of Glory (including 2 holos)"
+msgstr[1] "random cards from Shadow of Glory (including 2 holos)"
 
 #. contents item
 msgid "losowa karta z dodatku Shining Fates"
-msgstr "random card from Shining Fates"
+msgid_plural "losowa karta z dodatku Shining Fates"
+msgstr[0] "random card from Shining Fates"
+msgstr[1] "random cards from Shining Fates"
 
 #. contents item
 msgid "losowa karta z dodatku Shiny Treasure ex"
-msgstr "random card from Shiny Treasure ex"
+msgid_plural "losowa karta z dodatku Shiny Treasure ex"
+msgstr[0] "random card from Shiny Treasure ex"
+msgstr[1] "random cards from Shiny Treasure ex"
 
 #. contents item
 msgid "losowa karta z dodatku Shrouded Fable"
-msgstr "random card from Shrouded Fable"
+msgid_plural "losowa karta z dodatku Shrouded Fable"
+msgstr[0] "random card from Shrouded Fable"
+msgstr[1] "random cards from Shrouded Fable"
 
 #. contents item
 msgid "losowa karta z dodatku Silver Lance"
-msgstr "random card from Silver Lance"
+msgid_plural "losowa karta z dodatku Silver Lance"
+msgstr[0] "random card from Silver Lance"
+msgstr[1] "random cards from Silver Lance"
 
 #. contents item
 msgid "losowa karta z dodatku Silver Tempest"
-msgstr "random card from Silver Tempest"
+msgid_plural "losowa karta z dodatku Silver Tempest"
+msgstr[0] "random card from Silver Tempest"
+msgstr[1] "random cards from Silver Tempest"
 
 #. contents item
 msgid "losowa karta z dodatku Snow Hazard"
-msgstr "random card from Snow Hazard"
+msgid_plural "losowa karta z dodatku Snow Hazard"
+msgstr[0] "random card from Snow Hazard"
+msgstr[1] "random cards from Snow Hazard"
 
 #. contents item
 msgid "losowa karta z dodatku Star Birth"
-msgstr "random card from Star Birth"
+msgid_plural "losowa karta z dodatku Star Birth"
+msgstr[0] "random card from Star Birth"
+msgstr[1] "random cards from Star Birth"
 
 #. contents item
 msgid "losowa karta z dodatku Stellar Crown"
-msgstr "random card from Stellar Crown"
+msgid_plural "losowa karta z dodatku Stellar Crown"
+msgstr[0] "random card from Stellar Crown"
+msgstr[1] "random cards from Stellar Crown"
 
 #. contents item
 msgid "losowa karta z dodatku Stellar Crystal (w tym 1 holo)"
-msgstr "random card from Stellar Crystal (including 1 holo)"
+msgid_plural "losowa karta z dodatku Stellar Crystal (w tym 1 holo)"
+msgstr[0] "random card from Stellar Crystal (including 1 holo)"
+msgstr[1] "random cards from Stellar Crystal (including 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Stellar Crystal (w tym 6 holo)"
-msgstr "random card from Stellar Crystal (including 6 holos)"
+msgid_plural "losowa karta z dodatku Stellar Crystal (w tym 6 holo)"
+msgstr[0] "random card from Stellar Crystal (including 6 holos)"
+msgstr[1] "random cards from Stellar Crystal (including 6 holos)"
 
 #. contents item
 msgid "losowa karta z dodatku Stellar Miracle"
-msgstr "random card from Stellar Miracle"
+msgid_plural "losowa karta z dodatku Stellar Miracle"
+msgstr[0] "random card from Stellar Miracle"
+msgstr[1] "random cards from Stellar Miracle"
 
 #. contents item
 msgid "losowa karta z dodatku Storm Emeralda"
-msgstr "random card from Storm Emeralda"
+msgid_plural "losowa karta z dodatku Storm Emeralda"
+msgstr[0] "random card from Storm Emeralda"
+msgstr[1] "random cards from Storm Emeralda"
 
 #. contents item
 msgid "losowa karta z dodatku Sun & Moon"
-msgstr "random card from Sun & Moon"
+msgid_plural "losowa karta z dodatku Sun & Moon"
+msgstr[0] "random card from Sun & Moon"
+msgstr[1] "random cards from Sun & Moon"
 
 #. contents item
 msgid "losowa karta z dodatku Super Electric Breaker"
-msgstr "random card from Super Electric Breaker"
+msgid_plural "losowa karta z dodatku Super Electric Breaker"
+msgstr[0] "random card from Super Electric Breaker"
+msgstr[1] "random cards from Super Electric Breaker"
 
 #. contents item
 msgid "losowa karta z dodatku Surging Sparks"
-msgstr "random card from Surging Sparks"
+msgid_plural "losowa karta z dodatku Surging Sparks"
+msgstr[0] "random card from Surging Sparks"
+msgstr[1] "random cards from Surging Sparks"
 
 #. contents item
 msgid "losowa karta z dodatku Temporal Forces"
-msgstr "random card from Temporal Forces"
+msgid_plural "losowa karta z dodatku Temporal Forces"
+msgstr[0] "random card from Temporal Forces"
+msgstr[1] "random cards from Temporal Forces"
 
 #. contents item
 msgid "losowa karta z dodatku Space Juggler"
-msgstr "random card from Space Juggler"
+msgid_plural "losowa karta z dodatku Space Juggler"
+msgstr[0] "random card from Space Juggler"
+msgstr[1] "random cards from Space Juggler"
 
 #. contents item
 msgid "losowa karta z dodatku Terastal Festival ex"
-msgstr "random card from Terastal Festival ex"
+msgid_plural "losowa karta z dodatku Terastal Festival ex"
+msgstr[0] "random card from Terastal Festival ex"
+msgstr[1] "random cards from Terastal Festival ex"
 
 #. contents item
 msgid "losowa karta z dodatku Terastal Gathering (3 lub 4 holo)"
-msgstr "random card from Terastal Gathering (3 or 4 holo)"
+msgid_plural "losowa karta z dodatku Terastal Gathering (3 lub 4 holo)"
+msgstr[0] "random card from Terastal Gathering (3 or 4 holo)"
+msgstr[1] "random cards from Terastal Gathering (3 or 4 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku The Glory of Team Rocket"
-msgstr "random card from The Glory of Team Rocket"
+msgid_plural "losowa karta z dodatku The Glory of Team Rocket"
+msgstr[0] "random card from The Glory of Team Rocket"
+msgstr[1] "random cards from The Glory of Team Rocket"
 
 #. contents item
 msgid "losowa karta z dodatku Trick or Trade 2023"
-msgstr "random card from Trick or Trade 2023"
+msgid_plural "losowa karta z dodatku Trick or Trade 2023"
+msgstr[0] "random card from Trick or Trade 2023"
+msgstr[1] "random cards from Trick or Trade 2023"
 
 #. contents item
 msgid "losowa karta z dodatku Trick or Trade 2024"
-msgstr "random card from Trick or Trade 2024"
+msgid_plural "losowa karta z dodatku Trick or Trade 2024"
+msgstr[0] "random card from Trick or Trade 2024"
+msgstr[1] "random cards from Trick or Trade 2024"
 
 #. contents item
 msgid "losowa karta z dodatku Triplet Beat"
-msgstr "random card from Triplet Beat"
+msgid_plural "losowa karta z dodatku Triplet Beat"
+msgstr[0] "random card from Triplet Beat"
+msgstr[1] "random cards from Triplet Beat"
 
 #. contents item
 msgid "losowa karta z dodatku True Mystery (w tym 1 holo)"
-msgstr "random card from True Mystery (including 1 holo)"
+msgid_plural "losowa karta z dodatku True Mystery (w tym 1 holo)"
+msgstr[0] "random card from True Mystery (including 1 holo)"
+msgstr[1] "random cards from True Mystery (including 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Twilight Masquerade"
-msgstr "random card from Twilight Masquerade"
+msgid_plural "losowa karta z dodatku Twilight Masquerade"
+msgstr[0] "random card from Twilight Masquerade"
+msgstr[1] "random cards from Twilight Masquerade"
 
 #. contents item
 msgid "losowa karta z dodatku Victory Star Guide (w tym 2 holo)"
-msgstr "random card from Victory Star Guide (including 2 holos)"
+msgid_plural "losowa karta z dodatku Victory Star Guide (w tym 2 holo)"
+msgstr[0] "random card from Victory Star Guide (including 2 holos)"
+msgstr[1] "random cards from Victory Star Guide (including 2 holos)"
 
 #. contents item
 msgid "losowa karta z dodatku Violet ex"
-msgstr "random card from Violet ex"
+msgid_plural "losowa karta z dodatku Violet ex"
+msgstr[0] "random card from Violet ex"
+msgstr[1] "random cards from Violet ex"
 
 #. contents item
 msgid "losowa karta z dodatku Vivid Portrayals (Indigo) (w tym 1 holo)"
-msgstr "random card from Vivid Portrayals (Indigo) (including 1 holo)"
+msgid_plural "losowa karta z dodatku Vivid Portrayals (Indigo) (w tym 1 holo)"
+msgstr[0] "random card from Vivid Portrayals (Indigo) (including 1 holo)"
+msgstr[1] "random cards from Vivid Portrayals (Indigo) (including 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Vivid Portrayals (Obsidian) (w tym 1 holo)"
-msgstr "random card from Vivid Portrayals (Obsidian) (including 1 holo)"
+msgid_plural "losowa karta z dodatku Vivid Portrayals (Obsidian) (w tym 1 holo)"
+msgstr[0] "random card from Vivid Portrayals (Obsidian) (including 1 holo)"
+msgstr[1] "random cards from Vivid Portrayals (Obsidian) (including 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Vivid Voltage"
-msgstr "random card from Vivid Voltage"
+msgid_plural "losowa karta z dodatku Vivid Voltage"
+msgstr[0] "random card from Vivid Voltage"
+msgstr[1] "random cards from Vivid Voltage"
 
 #. contents item
 msgid "losowa karta z dodatku VMAX Climax"
-msgstr "random card from VMAX Climax"
+msgid_plural "losowa karta z dodatku VMAX Climax"
+msgstr[0] "random card from VMAX Climax"
+msgstr[1] "random cards from VMAX Climax"
 
 #. contents item
 msgid "losowa karta z dodatku VSTAR Universe"
-msgstr "random card from VSTAR Universe"
+msgid_plural "losowa karta z dodatku VSTAR Universe"
+msgstr[0] "random card from VSTAR Universe"
+msgstr[1] "random cards from VSTAR Universe"
 
 #. contents item
 msgid "losowa karta z dodatku White Flare"
-msgstr "random card from White Flare"
+msgid_plural "losowa karta z dodatku White Flare"
+msgstr[0] "random card from White Flare"
+msgstr[1] "random cards from White Flare"
 
 #. contents item
 msgid "losowa karta z dodatku Wild Force"
-msgstr "random card from Wild Force"
+msgid_plural "losowa karta z dodatku Wild Force"
+msgstr[0] "random card from Wild Force"
+msgstr[1] "random cards from Wild Force"
 
 #. contents item
 msgid "magnes Day Celebration"
@@ -1289,19 +1557,27 @@ msgstr "mini portfolio"
 
 #. contents item
 msgid "minipuszka 30th Celebration"
-msgstr "30th Celebration mini tin"
+msgid_plural "minipuszka 30th Celebration"
+msgstr[0] "30th Celebration mini tin"
+msgstr[1] "30th Celebration mini tins"
 
 #. contents item
 msgid "minipuszka Galar Pals (5 wzorów)"
-msgstr "Galar Pals mini tin (5 designs)"
+msgid_plural "minipuszka Galar Pals (5 wzorów)"
+msgstr[0] "Galar Pals mini tin (5 designs)"
+msgstr[1] "Galar Pals mini tins (5 designs)"
 
 #. contents item
 msgid "minipuszka Lumiose City (5 wzorów)"
-msgstr "Lumiose City mini tin (5 designs)"
+msgid_plural "minipuszka Lumiose City (5 wzorów)"
+msgstr[0] "Lumiose City mini tin (5 designs)"
+msgstr[1] "Lumiose City mini tins (5 designs)"
 
 #. contents item
 msgid "Minipuszka Paldean Fates"
-msgstr "Paldean Fates mini tin"
+msgid_plural "Minipuszka Paldean Fates"
+msgstr[0] "Paldean Fates mini tin"
+msgstr[1] "Paldean Fates mini tins"
 
 #. contents item
 msgid "notes"
@@ -1377,7 +1653,9 @@ msgstr "light-up frame lamp"
 
 #. contents item
 msgid "Pokémon GO mini tin"
-msgstr "Pokémon GO mini tin"
+msgid_plural "Pokémon GO mini tin"
+msgstr[0] "Pokémon GO mini tin"
+msgstr[1] "Pokémon GO mini tins"
 
 #. contents item
 msgid "Pokémon keychain card holder"
@@ -1393,7 +1671,9 @@ msgstr "porcelain plate with metal stand"
 
 #. contents item
 msgid "Prismatic Evolutions mini tin"
-msgstr "Prismatic Evolutions mini tin"
+msgid_plural "Prismatic Evolutions mini tin"
+msgstr[0] "Prismatic Evolutions mini tin"
+msgstr[1] "Prismatic Evolutions mini tins"
 
 #. contents item
 msgid "przewodnik ulepszania talii"
@@ -1449,7 +1729,9 @@ msgstr "fixed set of 172 cards (51 different: 13 Pokémon, 59 Trainer, 4 Special
 
 #. contents item
 msgid "Unova mini tin"
-msgstr "Unova mini tin"
+msgid_plural "Unova mini tin"
+msgstr[0] "Unova mini tin"
+msgstr[1] "Unova mini tins"
 
 #. contents item
 msgid "White Flare card list"
@@ -1481,7 +1763,9 @@ msgstr "premium markers (poison, burn)"
 
 #. contents item
 msgid "ściągawka strategii talii"
-msgstr "deck strategy sheet"
+msgid_plural "ściągawka strategii talii"
+msgstr[0] "deck strategy sheet"
+msgstr[1] "deck strategy sheets"
 
 #. contents item
 msgid "żetony obrażeń"
@@ -1593,39 +1877,57 @@ msgstr "Leafeon (holo)"
 
 #. promo card
 msgid "losowa (1 z 4: Ceruledge, Zacian, Flygon, Toxtricity – MEP 014–017)"
-msgstr "random (1 of 4: Ceruledge, Zacian, Flygon, Toxtricity – MEP 014–017)"
+msgid_plural "losowa (1 z 4: Ceruledge, Zacian, Flygon, Toxtricity – MEP 014–017)"
+msgstr[0] "random (1 of 4: Ceruledge, Zacian, Flygon, Toxtricity – MEP 014–017)"
+msgstr[1] "random (1 of 4: Ceruledge, Zacian, Flygon, Toxtricity – MEP 014–017)"
 
 #. promo card
 msgid "losowa (1 z 4: Cherrim, Octillery, Houndoom, Bronzong – SWSH 088–091)"
-msgstr "random (1 of 4: Cherrim, Octillery, Houndoom, Bronzong – SWSH 088–091)"
+msgid_plural "losowa (1 z 4: Cherrim, Octillery, Houndoom, Bronzong – SWSH 088–091)"
+msgstr[0] "random (1 of 4: Cherrim, Octillery, Houndoom, Bronzong – SWSH 088–091)"
+msgstr[1] "random (1 of 4: Cherrim, Octillery, Houndoom, Bronzong – SWSH 088–091)"
 
 #. promo card
 msgid "losowa (1 z 4: Chi-Yu, Iron Bundle, Xatu, Aegislash – SVP 057–060)"
-msgstr "random (1 of 4: Chi-Yu, Iron Bundle, Xatu, Aegislash – SVP 057–060)"
+msgid_plural "losowa (1 z 4: Chi-Yu, Iron Bundle, Xatu, Aegislash – SVP 057–060)"
+msgstr[0] "random (1 of 4: Chi-Yu, Iron Bundle, Xatu, Aegislash – SVP 057–060)"
+msgstr[1] "random (1 of 4: Chi-Yu, Iron Bundle, Xatu, Aegislash – SVP 057–060)"
 
 #. promo card
 msgid "losowa (1 z 4: Cinderace, Inteleon, Cresselia, Passimian – SWSH 112–115)"
-msgstr "random (1 of 4: Cinderace, Inteleon, Cresselia, Passimian – SWSH 112–115)"
+msgid_plural "losowa (1 z 4: Cinderace, Inteleon, Cresselia, Passimian – SWSH 112–115)"
+msgstr[0] "random (1 of 4: Cinderace, Inteleon, Cresselia, Passimian – SWSH 112–115)"
+msgstr[1] "random (1 of 4: Cinderace, Inteleon, Cresselia, Passimian – SWSH 112–115)"
 
 #. promo card
 msgid "losowa (1 z 4: Delphox, Ampharos, Crobat, Goodra – MEP 074–077)"
-msgstr "random (1 of 4: Delphox, Ampharos, Crobat, Goodra – MEP 074–077)"
+msgid_plural "losowa (1 z 4: Delphox, Ampharos, Crobat, Goodra – MEP 074–077)"
+msgstr[0] "random (1 of 4: Delphox, Ampharos, Crobat, Goodra – MEP 074–077)"
+msgstr[1] "random (1 of 4: Delphox, Ampharos, Crobat, Goodra – MEP 074–077)"
 
 #. promo card
 msgid "losowa (1 z 4: Finneon, Gengar, Comfey, Machamp – SWSH 240–243)"
-msgstr "random (1 of 4: Finneon, Gengar, Comfey, Machamp – SWSH 240–243)"
+msgid_plural "losowa (1 z 4: Finneon, Gengar, Comfey, Machamp – SWSH 240–243)"
+msgstr[0] "random (1 of 4: Finneon, Gengar, Comfey, Machamp – SWSH 240–243)"
+msgstr[1] "random (1 of 4: Finneon, Gengar, Comfey, Machamp – SWSH 240–243)"
 
 #. promo card
 msgid "losowa (1 z 4: Hisuian Basculegion, Wyrdeer, Hisuian Samurott, Magnezone – SWSH205–208)"
-msgstr "random (1 of 4: Hisuian Basculegion, Wyrdeer, Hisuian Samurott, Magnezone – SWSH205–208)"
+msgid_plural "losowa (1 z 4: Hisuian Basculegion, Wyrdeer, Hisuian Samurott, Magnezone – SWSH205–208)"
+msgstr[0] "random (1 of 4: Hisuian Basculegion, Wyrdeer, Hisuian Samurott, Magnezone – SWSH205–208)"
+msgstr[1] "random (1 of 4: Hisuian Basculegion, Wyrdeer, Hisuian Samurott, Magnezone – SWSH205–208)"
 
 #. promo card
 msgid "losowa (1 z 4: Meganium, Inteleon, Alakazam, Lunatone – MEP 001–004)"
-msgstr "random (1 of 4: Meganium, Inteleon, Alakazam, Lunatone – MEP 001–004)"
+msgid_plural "losowa (1 z 4: Meganium, Inteleon, Alakazam, Lunatone – MEP 001–004)"
+msgstr[0] "random (1 of 4: Meganium, Inteleon, Alakazam, Lunatone – MEP 001–004)"
+msgstr[1] "random (1 of 4: Meganium, Inteleon, Alakazam, Lunatone – MEP 001–004)"
 
 #. promo card
 msgid "losowa (1 z 4: Moltres, Lucario, Liepard, Bibarel – SWSH 185–188)"
-msgstr "random (1 of 4: Moltres, Lucario, Liepard, Bibarel – SWSH 185–188)"
+msgid_plural "losowa (1 z 4: Moltres, Lucario, Liepard, Bibarel – SWSH 185–188)"
+msgstr[0] "random (1 of 4: Moltres, Lucario, Liepard, Bibarel – SWSH 185–188)"
+msgstr[1] "random (1 of 4: Moltres, Lucario, Liepard, Bibarel – SWSH 185–188)"
 
 #. promo card
 msgid "losowa First Partner (3 z 9: MEP 046–054)"
@@ -1637,15 +1939,21 @@ msgstr "random First Partner (3 of 9: MEP 055–063)"
 
 #. promo card
 msgid "losowa karta First Partner (1 z 9: startery z Hoenn, Kalos i Paldei)"
-msgstr "random First Partner (1 of 9: Hoenn, Kalos and Paldea starters)"
+msgid_plural "losowa karta First Partner (1 z 9: startery z Hoenn, Kalos i Paldei)"
+msgstr[0] "random First Partner (1 of 9: Hoenn, Kalos and Paldea starters)"
+msgstr[1] "random First Partner (1 of 9: Hoenn, Kalos and Paldea starters)"
 
 #. promo card
 msgid "losowa karta First Partner (1 z 9: startery z Johto, Unovy i Galaru)"
-msgstr "random First Partner (1 of 9: Johto, Unova and Galar starters)"
+msgid_plural "losowa karta First Partner (1 z 9: startery z Johto, Unovy i Galaru)"
+msgstr[0] "random First Partner (1 of 9: Johto, Unova and Galar starters)"
+msgstr[1] "random First Partner (1 of 9: Johto, Unova and Galar starters)"
 
 #. promo card
 msgid "losowa karta First Partner (1 z 9: startery z Kanto, Sinnoh i Aloli)"
-msgstr "random First Partner (1 of 9: Kanto, Sinnoh and Alola starters)"
+msgid_plural "losowa karta First Partner (1 z 9: startery z Kanto, Sinnoh i Aloli)"
+msgstr[0] "random First Partner (1 of 9: Kanto, Sinnoh and Alola starters)"
+msgstr[1] "random First Partner (1 of 9: Kanto, Sinnoh and Alola starters)"
 
 #. promo card
 msgid "losowa karta holo z dodatku Stellar Crystal (1 z 30)"
@@ -1753,15 +2061,21 @@ msgstr "selected stores"
 
 #. promo card
 msgid "losowa (1 z 4: Flapple, Luxray, Coalossal, Garbodor – SWSH 022–025)"
-msgstr "random (1 of 4: Flapple, Luxray, Coalossal, Garbodor – SWSH 022–025)"
+msgid_plural "losowa (1 z 4: Flapple, Luxray, Coalossal, Garbodor – SWSH 022–025)"
+msgstr[0] "random (1 of 4: Flapple, Luxray, Coalossal, Garbodor – SWSH 022–025)"
+msgstr[1] "random (1 of 4: Flapple, Luxray, Coalossal, Garbodor – SWSH 022–025)"
 
 #. promo card
 msgid "losowa (1 z 4: Sunflora, Rapidash, Kirlia, Archeops – SWSH 269–272)"
-msgstr "random (1 of 4: Sunflora, Rapidash, Kirlia, Archeops – SWSH 269–272)"
+msgid_plural "losowa (1 z 4: Sunflora, Rapidash, Kirlia, Archeops – SWSH 269–272)"
+msgstr[0] "random (1 of 4: Sunflora, Rapidash, Kirlia, Archeops – SWSH 269–272)"
+msgstr[1] "random (1 of 4: Sunflora, Rapidash, Kirlia, Archeops – SWSH 269–272)"
 
 #. contents item
 msgid "minipuszka Vibrant Paldea (5 wzorów)"
-msgstr "Vibrant Paldea mini tin (5 designs)"
+msgid_plural "minipuszka Vibrant Paldea (5 wzorów)"
+msgstr[0] "Vibrant Paldea mini tin (5 designs)"
+msgstr[1] "Vibrant Paldea mini tins (5 designs)"
 
 #. contents item
 msgid "Elite Trainer Box z dodatku Astral Radiance"
@@ -1817,7 +2131,9 @@ msgstr "Shrouded Fable Booster Bundle"
 
 #. contents item
 msgid "losowa karta z dodatku Champion Road"
-msgstr "random card from Champion Road"
+msgid_plural "losowa karta z dodatku Champion Road"
+msgstr[0] "random card from Champion Road"
+msgstr[1] "random cards from Champion Road"
 
 #. contents item
 msgid "plansza do gry dla dwóch graczy"
@@ -1825,23 +2141,33 @@ msgstr "two-player game board"
 
 #. contents item
 msgid "losowa karta z dodatku Fates Collide"
-msgstr "random card from Fates Collide"
+msgid_plural "losowa karta z dodatku Fates Collide"
+msgstr[0] "random card from Fates Collide"
+msgstr[1] "random cards from Fates Collide"
 
 #. contents item
 msgid "losowa karta z dodatku Primordial Arts - Overgrow (w tym 5 holo)"
-msgstr "random card from Primordial Arts - Overgrow (including 5 holos)"
+msgid_plural "losowa karta z dodatku Primordial Arts - Overgrow (w tym 5 holo)"
+msgstr[0] "random card from Primordial Arts - Overgrow (including 5 holos)"
+msgstr[1] "random cards from Primordial Arts - Overgrow (including 5 holos)"
 
 #. contents item
 msgid "losowa karta z dodatku Primordial Arts - Torrent (w tym 5 holo)"
-msgstr "random card from Primordial Arts - Torrent (including 5 holos)"
+msgid_plural "losowa karta z dodatku Primordial Arts - Torrent (w tym 5 holo)"
+msgstr[0] "random card from Primordial Arts - Torrent (including 5 holos)"
+msgstr[1] "random cards from Primordial Arts - Torrent (including 5 holos)"
 
 #. contents item
 msgid "losowa karta z dodatku Final Flame Dance (w tym 2 holo)"
-msgstr "random card from Final Flame Dance (including 2 holos)"
+msgid_plural "losowa karta z dodatku Final Flame Dance (w tym 2 holo)"
+msgstr[0] "random card from Final Flame Dance (including 2 holos)"
+msgstr[1] "random cards from Final Flame Dance (including 2 holos)"
 
 #. contents item
 msgid "losowa karta z dodatku Bonus Round (w tym 6 holo)"
-msgstr "random card from Bonus Round (including 6 holos)"
+msgid_plural "losowa karta z dodatku Bonus Round (w tym 6 holo)"
+msgstr[0] "random card from Bonus Round (including 6 holos)"
+msgstr[1] "random cards from Bonus Round (including 6 holos)"
 
 #. contents item
 msgid "Booster Box z dodatku Twilight Masquerade"
@@ -1853,27 +2179,39 @@ msgstr "Crown Zenith Mini Tin"
 
 #. contents item
 msgid "losowa karta z dodatku Aura Seeker"
-msgstr "random card from Aura Seeker"
+msgid_plural "losowa karta z dodatku Aura Seeker"
+msgstr[0] "random card from Aura Seeker"
+msgstr[1] "random cards from Aura Seeker"
 
 #. contents item
 msgid "losowa karta z dodatku Time Gazer"
-msgstr "random card from Time Gazer"
+msgid_plural "losowa karta z dodatku Time Gazer"
+msgstr[0] "random card from Time Gazer"
+msgstr[1] "random cards from Time Gazer"
 
 #. contents item
 msgid "losowa karta z dodatku Fairy Rise"
-msgstr "random card from Fairy Rise"
+msgid_plural "losowa karta z dodatku Fairy Rise"
+msgstr[0] "random card from Fairy Rise"
+msgstr[1] "random cards from Fairy Rise"
 
 #. contents item
 msgid "losowa karta z dodatku Dark Order"
-msgstr "random card from Dark Order"
+msgid_plural "losowa karta z dodatku Dark Order"
+msgstr[0] "random card from Dark Order"
+msgstr[1] "random cards from Dark Order"
 
 #. contents item
 msgid "losowa karta z dodatku Dragon Majesty"
-msgstr "random card from Dragon Majesty"
+msgid_plural "losowa karta z dodatku Dragon Majesty"
+msgstr[0] "random card from Dragon Majesty"
+msgstr[1] "random cards from Dragon Majesty"
 
 #. contents item
 msgid "losowa karta z dodatku Blade Awakening (w tym 6 holo)"
-msgstr "random card from Blade Awakening (including 6 holos)"
+msgid_plural "losowa karta z dodatku Blade Awakening (w tym 6 holo)"
+msgstr[0] "random card from Blade Awakening (including 6 holos)"
+msgstr[1] "random cards from Blade Awakening (including 6 holos)"
 
 #. contents item
 msgid "Sleeved Booster z dodatku Delta Reign"
@@ -1901,15 +2239,21 @@ msgstr "Journey Together Build & Battle Box"
 
 #. contents item
 msgid "Paldea Friends mini tin"
-msgstr "Paldea Friends mini tin"
+msgid_plural "Paldea Friends mini tin"
+msgstr[0] "Paldea Friends mini tin"
+msgstr[1] "Paldea Friends mini tins"
 
 #. contents item
 msgid "Vibrant Paldea mini tin"
-msgstr "Vibrant Paldea mini tin"
+msgid_plural "Vibrant Paldea mini tin"
+msgstr[0] "Vibrant Paldea mini tin"
+msgstr[1] "Vibrant Paldea mini tins"
 
 #. contents item
 msgid "minibooster Pokémon TCG (3 karty)"
-msgstr "Pokémon TCG mini booster (3 cards)"
+msgid_plural "minibooster Pokémon TCG (3 karty)"
+msgstr[0] "Pokémon TCG mini booster (3 cards)"
+msgstr[1] "Pokémon TCG mini boosters (3 cards)"
 
 #. contents item
 msgid "znaczniki GX"
@@ -1917,47 +2261,69 @@ msgstr "GX markers"
 
 #. contents item
 msgid "losowa karta z dodatku Champion's Path"
-msgstr "random card from Champion's Path"
+msgid_plural "losowa karta z dodatku Champion's Path"
+msgstr[0] "random card from Champion's Path"
+msgstr[1] "random cards from Champion's Path"
 
 #. contents item
 msgid "losowa karta z dodatku Evolutions"
-msgstr "random card from Evolutions"
+msgid_plural "losowa karta z dodatku Evolutions"
+msgstr[0] "random card from Evolutions"
+msgstr[1] "random cards from Evolutions"
 
 #. contents item
 msgid "losowa karta z dodatku Forbidden Light"
-msgstr "random card from Forbidden Light"
+msgid_plural "losowa karta z dodatku Forbidden Light"
+msgstr[0] "random card from Forbidden Light"
+msgstr[1] "random cards from Forbidden Light"
 
 #. contents item
 msgid "losowa karta z dodatku Shiny Star V"
-msgstr "random card from Shiny Star V"
+msgid_plural "losowa karta z dodatku Shiny Star V"
+msgstr[0] "random card from Shiny Star V"
+msgstr[1] "random cards from Shiny Star V"
 
 #. contents item
 msgid "losowa karta z dodatku Steam Siege"
-msgstr "random card from Steam Siege"
+msgid_plural "losowa karta z dodatku Steam Siege"
+msgstr[0] "random card from Steam Siege"
+msgstr[1] "random cards from Steam Siege"
 
 #. contents item
 msgid "losowa karta z dodatku Boundaries Crossed"
-msgstr "random card from Boundaries Crossed"
+msgid_plural "losowa karta z dodatku Boundaries Crossed"
+msgstr[0] "random card from Boundaries Crossed"
+msgstr[1] "random cards from Boundaries Crossed"
 
 #. contents item
 msgid "losowa karta z dodatku Emerging Powers"
-msgstr "random card from Emerging Powers"
+msgid_plural "losowa karta z dodatku Emerging Powers"
+msgstr[0] "random card from Emerging Powers"
+msgstr[1] "random cards from Emerging Powers"
 
 #. contents item
 msgid "losowa karta z dodatku Power Keepers"
-msgstr "random card from Power Keepers"
+msgid_plural "losowa karta z dodatku Power Keepers"
+msgstr[0] "random card from Power Keepers"
+msgstr[1] "random cards from Power Keepers"
 
 #. contents item
 msgid "losowa karta z dodatku Sandstorm"
-msgstr "random card from Sandstorm"
+msgid_plural "losowa karta z dodatku Sandstorm"
+msgstr[0] "random card from Sandstorm"
+msgstr[1] "random cards from Sandstorm"
 
 #. contents item
 msgid "losowa karta z dodatku Legendary Treasures"
-msgstr "random card from Legendary Treasures"
+msgid_plural "losowa karta z dodatku Legendary Treasures"
+msgstr[0] "random card from Legendary Treasures"
+msgstr[1] "random cards from Legendary Treasures"
 
 #. contents item
 msgid "losowa (1 z 4: Oricorio, Pyukumuku, Deoxys, Latias – SWSH 168–171)"
-msgstr "random (1 of 4: Oricorio, Pyukumuku, Deoxys, Latias – SWSH 168–171)"
+msgid_plural "losowa (1 z 4: Oricorio, Pyukumuku, Deoxys, Latias – SWSH 168–171)"
+msgstr[0] "random (1 of 4: Oricorio, Pyukumuku, Deoxys, Latias – SWSH 168–171)"
+msgstr[1] "random (1 of 4: Oricorio, Pyukumuku, Deoxys, Latias – SWSH 168–171)"
 
 #. contents item
 msgid "Elite Trainer Box z dodatku Chaos Rising"
@@ -1973,71 +2339,105 @@ msgstr "Perfect Order Booster Box"
 
 #. contents item
 msgid "losowa karta z dodatku Crimson Invasion"
-msgstr "random card from Crimson Invasion"
+msgid_plural "losowa karta z dodatku Crimson Invasion"
+msgstr[0] "random card from Crimson Invasion"
+msgstr[1] "random cards from Crimson Invasion"
 
 #. contents item
 msgid "losowa karta z dodatku Lost Thunder"
-msgstr "random card from Lost Thunder"
+msgid_plural "losowa karta z dodatku Lost Thunder"
+msgstr[0] "random card from Lost Thunder"
+msgstr[1] "random cards from Lost Thunder"
 
 #. contents item
 msgid "losowa karta z dodatku Base Set"
-msgstr "random card from Base Set"
+msgid_plural "losowa karta z dodatku Base Set"
+msgstr[0] "random card from Base Set"
+msgstr[1] "random cards from Base Set"
 
 #. contents item
 msgid "losowa karta z dodatku Expedition Base Set"
-msgstr "random card from Expedition Base Set"
+msgid_plural "losowa karta z dodatku Expedition Base Set"
+msgstr[0] "random card from Expedition Base Set"
+msgstr[1] "random cards from Expedition Base Set"
 
 #. contents item
 msgid "losowa karta z dodatku Fossil"
-msgstr "random card from Fossil"
+msgid_plural "losowa karta z dodatku Fossil"
+msgstr[0] "random card from Fossil"
+msgstr[1] "random cards from Fossil"
 
 #. contents item
 msgid "losowa karta z dodatku Gym Challenge"
-msgstr "random card from Gym Challenge"
+msgid_plural "losowa karta z dodatku Gym Challenge"
+msgstr[0] "random card from Gym Challenge"
+msgstr[1] "random cards from Gym Challenge"
 
 #. contents item
 msgid "losowa karta z dodatku Gym Heroes"
-msgstr "random card from Gym Heroes"
+msgid_plural "losowa karta z dodatku Gym Heroes"
+msgstr[0] "random card from Gym Heroes"
+msgstr[1] "random cards from Gym Heroes"
 
 #. contents item
 msgid "losowa karta z dodatku Jungle"
-msgstr "random card from Jungle"
+msgid_plural "losowa karta z dodatku Jungle"
+msgstr[0] "random card from Jungle"
+msgstr[1] "random cards from Jungle"
 
 #. contents item
 msgid "losowa karta z dodatku Ancient Origins"
-msgstr "random card from Ancient Origins"
+msgid_plural "losowa karta z dodatku Ancient Origins"
+msgstr[0] "random card from Ancient Origins"
+msgstr[1] "random cards from Ancient Origins"
 
 #. contents item
 msgid "losowa karta z dodatku Celestial Storm"
-msgstr "random card from Celestial Storm"
+msgid_plural "losowa karta z dodatku Celestial Storm"
+msgstr[0] "random card from Celestial Storm"
+msgstr[1] "random cards from Celestial Storm"
 
 #. contents item
 msgid "losowa karta z dodatku Detective Pikachu"
-msgstr "random card from Detective Pikachu"
+msgid_plural "losowa karta z dodatku Detective Pikachu"
+msgstr[0] "random card from Detective Pikachu"
+msgstr[1] "random cards from Detective Pikachu"
 
 #. contents item
 msgid "losowa karta z dodatku Generations"
-msgstr "random card from Generations"
+msgid_plural "losowa karta z dodatku Generations"
+msgstr[0] "random card from Generations"
+msgstr[1] "random cards from Generations"
 
 #. contents item
 msgid "losowa karta z dodatku Guardians Rising"
-msgstr "random card from Guardians Rising"
+msgid_plural "losowa karta z dodatku Guardians Rising"
+msgstr[0] "random card from Guardians Rising"
+msgstr[1] "random cards from Guardians Rising"
 
 #. contents item
 msgid "losowa karta z dodatku Neo Destiny"
-msgstr "random card from Neo Destiny"
+msgid_plural "losowa karta z dodatku Neo Destiny"
+msgstr[0] "random card from Neo Destiny"
+msgstr[1] "random cards from Neo Destiny"
 
 #. contents item
 msgid "losowa karta z dodatku Neo Revelation"
-msgstr "random card from Neo Revelation"
+msgid_plural "losowa karta z dodatku Neo Revelation"
+msgstr[0] "random card from Neo Revelation"
+msgstr[1] "random cards from Neo Revelation"
 
 #. contents item
 msgid "losowa karta z dodatku Roaring Skies"
-msgstr "random card from Roaring Skies"
+msgid_plural "losowa karta z dodatku Roaring Skies"
+msgstr[0] "random card from Roaring Skies"
+msgstr[1] "random cards from Roaring Skies"
 
 #. contents item
 msgid "losowa karta z dodatku Team Rocket"
-msgstr "random card from Team Rocket"
+msgid_plural "losowa karta z dodatku Team Rocket"
+msgstr[0] "random card from Team Rocket"
+msgstr[1] "random cards from Team Rocket"
 
 #. contents item
 msgid "60 kart (1 z 100 wersji)"
@@ -2045,15 +2445,21 @@ msgstr "60-card (1 of 100 versions)"
 
 #. contents item
 msgid "losowa karta z dodatku Sword & Shield"
-msgstr "random card from Sword & Shield"
+msgid_plural "losowa karta z dodatku Sword & Shield"
+msgstr[0] "random card from Sword & Shield"
+msgstr[1] "random cards from Sword & Shield"
 
 #. contents item
 msgid "losowa karta z dodatku Full Metal Wall"
-msgstr "random card from Full Metal Wall"
+msgid_plural "losowa karta z dodatku Full Metal Wall"
+msgstr[0] "random card from Full Metal Wall"
+msgstr[1] "random cards from Full Metal Wall"
 
 #. contents item
 msgid "losowa karta z dodatku GG End"
-msgstr "random card from GG End"
+msgid_plural "losowa karta z dodatku GG End"
+msgstr[0] "random card from GG End"
+msgstr[1] "random cards from GG End"
 
 #. contents item
 msgid "Booster Box z dodatku Journey Together"
@@ -2065,7 +2471,9 @@ msgstr "Lost Origin Booster Box"
 
 #. contents item
 msgid "losowa karta z dodatku McDonald's Collection 2021"
-msgstr "random card from McDonald's Collection 2021"
+msgid_plural "losowa karta z dodatku McDonald's Collection 2021"
+msgstr[0] "random card from McDonald's Collection 2021"
+msgstr[1] "random cards from McDonald's Collection 2021"
 
 #. contents item
 msgid "losowa karta holo z dodatku McDonald's Collection 2021"
@@ -2085,7 +2493,9 @@ msgstr "Mewtwo card binder (4 pockets, 128 cards)"
 
 #. contents item
 msgid "losowa karta z dodatku Night Unison"
-msgstr "random card from Night Unison"
+msgid_plural "losowa karta z dodatku Night Unison"
+msgstr[0] "random card from Night Unison"
+msgstr[1] "random cards from Night Unison"
 
 #. contents item
 msgid "Elite Trainer Box z dodatku Phantasmal Flames"
@@ -2093,11 +2503,15 @@ msgstr "Phantasmal Flames Elite Trainer Box"
 
 #. promo card
 msgid "losowa (1 z 4: Flareon VMAX, Vaporeon VMAX, Jolteon VMAX, Espeon VMAX – SP4 001–004)"
-msgstr "random (1 of 4: Flareon VMAX, Vaporeon VMAX, Jolteon VMAX, Espeon VMAX – SP4 001–004)"
+msgid_plural "losowa (1 z 4: Flareon VMAX, Vaporeon VMAX, Jolteon VMAX, Espeon VMAX – SP4 001–004)"
+msgstr[0] "random (1 of 4: Flareon VMAX, Vaporeon VMAX, Jolteon VMAX, Espeon VMAX – SP4 001–004)"
+msgstr[1] "random (1 of 4: Flareon VMAX, Vaporeon VMAX, Jolteon VMAX, Espeon VMAX – SP4 001–004)"
 
 #. promo card
 msgid "losowa (1 z 4: Flaaffy, Galarian Articuno, Galarian Zapdos, Galarian Moltres – SWSH 122–125)"
-msgstr "random (1 of 4: Flaaffy, Galarian Articuno, Galarian Zapdos, Galarian Moltres – SWSH 122–125)"
+msgid_plural "losowa (1 z 4: Flaaffy, Galarian Articuno, Galarian Zapdos, Galarian Moltres – SWSH 122–125)"
+msgstr[0] "random (1 of 4: Flaaffy, Galarian Articuno, Galarian Zapdos, Galarian Moltres – SWSH 122–125)"
+msgstr[1] "random (1 of 4: Flaaffy, Galarian Articuno, Galarian Zapdos, Galarian Moltres – SWSH 122–125)"
 
 #. contents item
 msgid "losowa karta trenera holo (1 z 10, w tym ukryta Paldea Student)"
@@ -2145,7 +2559,9 @@ msgstr "White Flare (5 cards)"
 
 #. contents item
 msgid "losowa karta z dodatku Legendary Heartbeat (w tym 1 holo)"
-msgstr "random card from Legendary Heartbeat (including 1 holo)"
+msgid_plural "losowa karta z dodatku Legendary Heartbeat (w tym 1 holo)"
+msgstr[0] "random card from Legendary Heartbeat (including 1 holo)"
+msgstr[1] "random cards from Legendary Heartbeat (including 1 holo)"
 
 #. contents item
 msgid "Booster Box z dodatku Future Flash"
@@ -2173,19 +2589,29 @@ msgstr "Rayquaza (30 cards, Portuguese version)"
 
 #. promo card
 msgid "losowa (1 z 4: Quaquaval, Pawmot, Hawlucha, Revavroom – SVP 005–008)"
-msgstr "random (1 of 4: Quaquaval, Pawmot, Hawlucha, Revavroom – SVP 005–008)"
+msgid_plural "losowa (1 z 4: Quaquaval, Pawmot, Hawlucha, Revavroom – SVP 005–008)"
+msgstr[0] "random (1 of 4: Quaquaval, Pawmot, Hawlucha, Revavroom – SVP 005–008)"
+msgstr[1] "random (1 of 4: Quaquaval, Pawmot, Hawlucha, Revavroom – SVP 005–008)"
 
 #. promo card
 msgid "losowa (1 z 4: Serperior, Barbaracle, Tyrantrum, Doublade – MEP 064–067)"
-msgstr "random (1 of 4: Serperior, Barbaracle, Tyrantrum, Doublade – MEP 064–067)"
+msgid_plural "losowa (1 z 4: Serperior, Barbaracle, Tyrantrum, Doublade – MEP 064–067)"
+msgstr[0] "random (1 of 4: Serperior, Barbaracle, Tyrantrum, Doublade – MEP 064–067)"
+msgstr[1] "random (1 of 4: Serperior, Barbaracle, Tyrantrum, Doublade – MEP 064–067)"
 
 #. contents item
 msgid "fun pack (3 karty)"
-msgstr "fun pack (3 cards)"
+msgid_plural "fun pack (3 karty)"
+msgstr[0] "fun pack (3 cards)"
+msgstr[1] "fun packs (3 cards)"
 
 #. contents item
 msgid "ilustrowana książeczka"
 msgstr "illustrated booklet"
+
+#. contents item
+msgid "instrukcja przygotowania gry"
+msgstr "game setup guide"
 
 #. contents item
 msgid "lista kart"
@@ -2197,11 +2623,15 @@ msgstr "random holo card from Black Bolt (1 of 78)"
 
 #. contents item
 msgid "losowa karta z dodatku Black Bolt (w tym 1 holo)"
-msgstr "random card from Black Bolt (including 1 holo)"
+msgid_plural "losowa karta z dodatku Black Bolt (w tym 1 holo)"
+msgstr[0] "random card from Black Bolt (including 1 holo)"
+msgstr[1] "random cards from Black Bolt (including 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Black Bolt (w tym 7 holo)"
-msgstr "random card from Black Bolt (including 7 holos)"
+msgid_plural "losowa karta z dodatku Black Bolt (w tym 7 holo)"
+msgstr[0] "random card from Black Bolt (including 7 holos)"
+msgstr[1] "random cards from Black Bolt (including 7 holos)"
 
 #. contents item
 msgid "losowa karta holo z dodatku White Flare (1 z 78)"
@@ -2209,15 +2639,21 @@ msgstr "random holo card from White Flare (1 of 78)"
 
 #. contents item
 msgid "losowa karta z dodatku White Flare (w tym 1 holo)"
-msgstr "random card from White Flare (including 1 holo)"
+msgid_plural "losowa karta z dodatku White Flare (w tym 1 holo)"
+msgstr[0] "random card from White Flare (including 1 holo)"
+msgstr[1] "random cards from White Flare (including 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku White Flare (w tym 7 holo)"
-msgstr "random card from White Flare (including 7 holos)"
+msgid_plural "losowa karta z dodatku White Flare (w tym 7 holo)"
+msgstr[0] "random card from White Flare (including 7 holos)"
+msgstr[1] "random cards from White Flare (including 7 holos)"
 
 #. contents item
 msgid "losowa karta z dodatku Trick or Trade 2022"
-msgstr "random card from Trick or Trade 2022"
+msgid_plural "losowa karta z dodatku Trick or Trade 2022"
+msgstr[0] "random card from Trick or Trade 2022"
+msgstr[1] "random cards from Trick or Trade 2022"
 
 #. contents item
 msgid "losowa karta z 10-kartowego zestawu Meowth's Little Tricks"

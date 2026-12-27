@@ -657,17 +657,16 @@ msgstr[1] "%{card} promo kártya"
 #: lib/tcg_cheap_web/components/contents_components.ex:442
 #, elixir-autogen, elixir-format
 msgid "karta z kodem do Pokémon TCG Live"
-msgstr "kódkártya a Pokémon TCG Live-hoz"
-
-#: lib/tcg_cheap_web/components/contents_components.ex:68
-#, elixir-autogen, elixir-format
-msgid "karty energii"
-msgstr "energiakártya"
+msgid_plural "karty z kodem do Pokémon TCG Live"
+msgstr[0] "kódkártya a Pokémon TCG Live-hoz"
+msgstr[1] "kódkártya a Pokémon TCG Live-hoz"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:62
 #, elixir-autogen, elixir-format
 msgid "koszulki na karty"
-msgstr "kártyavédő fólia"
+msgid_plural "koszulki na karty"
+msgstr[0] "kártyavédő fólia"
+msgstr[1] "kártyavédő fólia"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:69
 #, elixir-autogen, elixir-format
@@ -679,7 +678,9 @@ msgstr[1] "dobókocka"
 #: lib/tcg_cheap_web/components/contents_components.ex:84
 #, elixir-autogen, elixir-format
 msgid "mata do gry"
-msgstr "játékszőnyeg"
+msgid_plural "maty do gry"
+msgstr[0] "játékszőnyeg"
+msgstr[1] "játékszőnyeg"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:72
 #, elixir-autogen, elixir-format
@@ -691,32 +692,44 @@ msgstr[1] "érme"
 #: lib/tcg_cheap_web/components/contents_components.ex:80
 #, elixir-autogen, elixir-format
 msgid "naklejki"
-msgstr "matrica"
+msgid_plural "naklejki"
+msgstr[0] "matrica"
+msgstr[1] "matrica"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:76
 #, elixir-autogen, elixir-format
 msgid "przekładki"
-msgstr "kártyaelválasztó"
+msgid_plural "przekładki"
+msgstr[0] "kártyaelválasztó"
+msgstr[1] "kártyaelválasztó"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:77
 #, elixir-autogen, elixir-format
 msgid "przewodnik gracza"
-msgstr "játékosútmutató"
+msgid_plural "przewodniki gracza"
+msgstr[0] "játékosútmutató"
+msgstr[1] "játékosútmutató"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:81
 #, elixir-autogen, elixir-format
 msgid "przypinka"
-msgstr "kitűző"
+msgid_plural "przypinki"
+msgstr[0] "kitűző"
+msgstr[1] "kitűző"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:75
 #, elixir-autogen, elixir-format
 msgid "pudełko na karty"
-msgstr "kártyatároló doboz"
+msgid_plural "pudełka na karty"
+msgstr[0] "kártyatároló doboz"
+msgstr[1] "kártyatároló doboz"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:74
 #, elixir-autogen, elixir-format
 msgid "pudełko na talię"
-msgstr "paklitartó doboz"
+msgid_plural "pudełka na talię"
+msgstr[0] "paklitartó doboz"
+msgstr[1] "paklitartó doboz"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:122
 #: lib/tcg_cheap_web/components/set_components.ex:44
@@ -737,12 +750,16 @@ msgstr "szabálylap"
 #: lib/tcg_cheap_web/components/contents_components.ex:73
 #, elixir-autogen, elixir-format
 msgid "znaczniki stanów"
-msgstr "állapotjelölő"
+msgid_plural "znaczniki stanów"
+msgstr[0] "állapotjelölő"
+msgstr[1] "állapotjelölő"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:60
 #, elixir-autogen, elixir-format
 msgid "talia %{deck}"
-msgstr "%{deck} pakli"
+msgid_plural "talie %{deck}"
+msgstr[0] "%{deck} pakli"
+msgstr[1] "%{deck} pakli"
 
 #: lib/tcg_cheap_web/components/offer_components.ex:627
 #, elixir-autogen
@@ -1362,8 +1379,10 @@ msgstr "az összes pakli kártyalistája"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:55
 #, elixir-autogen, elixir-format
-msgid "talia losowa (1 z %{count})"
-msgstr "véletlenszerű pakli (%{count} közül 1)"
+msgid "talia losowa (1 z %{decks})"
+msgid_plural "talie losowe (1 z %{decks})"
+msgstr[0] "véletlenszerű pakli (%{decks} közül 1)"
+msgstr[1] "véletlenszerű pakli (%{decks} közül 1)"
 
 #: lib/tcg_cheap_web/live/product_live.ex:463
 #, elixir-autogen, elixir-format
@@ -2013,17 +2032,23 @@ msgstr "Nem hivatalos kártyalista, még változhat. Forrás:"
 #: lib/tcg_cheap_web/components/contents_components.ex:67
 #, elixir-autogen, elixir-format
 msgid "karta energii"
-msgstr "energiakártya"
+msgid_plural "karty energii"
+msgstr[0] "energiakártya"
+msgstr[1] "energiakártya"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:441
 #, elixir-autogen, elixir-format
 msgid "karta z kodem do Pokémon TCG Online lub Live"
-msgstr "kódkártya a Pokémon TCG Online-hoz vagy Live-hoz"
+msgid_plural "karty z kodem do Pokémon TCG Online lub Live"
+msgstr[0] "kódkártya a Pokémon TCG Online-hoz vagy Live-hoz"
+msgstr[1] "kódkártya a Pokémon TCG Online-hoz vagy Live-hoz"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:71
 #, elixir-autogen, elixir-format
 msgid "znaczniki obrażeń"
-msgstr "sebzésszámláló"
+msgid_plural "znaczniki obrażeń"
+msgstr[0] "sebzésszámláló"
+msgstr[1] "sebzésszámláló"
 
 #: lib/tcg_cheap_web/live/browse_live.ex:1060
 #, elixir-autogen
