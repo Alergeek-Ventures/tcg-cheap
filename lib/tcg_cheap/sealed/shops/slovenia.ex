@@ -199,9 +199,10 @@ defmodule TcgCheap.Sealed.Shops.Slovenia do
         free_shipping_from: Decimal.new("200"),
         currency: "EUR"
       },
-      # CTT tracked; DPD tracked is €20.
+      # Its product pages (2026-12-27): "Shipping to Slovenia: €20 Tracked. You see
+      # the final cost at checkout, before you pay."
       "psydeck" => %{
-        shipping_from: Decimal.new("15"),
+        shipping_from: Decimal.new("20"),
         free_shipping_from: nil,
         currency: "EUR",
         price_currency: "EUR"
