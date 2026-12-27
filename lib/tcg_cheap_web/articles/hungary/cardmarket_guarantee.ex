@@ -115,12 +115,16 @@ defmodule TcgCheapWeb.Articles.Hungary.CardmarketGuarantee do
             %{when: "Indulás", text: "kifizeted a követést, az eladó igazolja a feladást"},
             %{when: "14 nappal a feladás után", text: "megjelenik a „Did arrive? → NO” gomb"},
             %{
-              when: "14 napja az eladónak",
+              when: "14 nap",
               text:
-                "követési számot adni és postai vizsgálatot indítani; különben teljes visszatérítés"
+                "ennyi ideje van az eladónak követési számot adni és postai vizsgálatot " <>
+                  "indítani; különben teljes visszatérítés"
             },
             %{when: "30 nap", text: "a feladástól postai vizsgálat kérhető"},
-            %{when: "Akár 3 hónap", text: "tart a vizsgálat, a Cardmarket addig vár a döntéssel"}
+            %{
+              when: "Akár 3 hónapig",
+              text: "tart a vizsgálat, a Cardmarket addig vár a döntéssel"
+            }
           ]
         }
       ]
