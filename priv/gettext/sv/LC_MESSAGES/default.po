@@ -4238,8 +4238,8 @@ msgstr "Kortlista (%{cards})"
 
 #: lib/tcg_cheap_web/page_markdown.ex:161
 #, elixir-autogen, elixir-format
-msgid "Najpierw produkty na stanie w sklepach, potem najnowsze; angielskie wydania. Pełna lista rozszerzeń: %{url}"
-msgstr "Först produkter som finns i lager i butikerna, sedan de nyaste; engelska utgåvor. Hela listan över set: %{url}"
+msgid "Najpierw produkty na stanie w sklepach, potem najnowsze; angielskie wydania."
+msgstr "Först produkter som finns i lager i butikerna, sedan de nyaste; engelska utgåvor."
 
 #: lib/tcg_cheap_web/page_markdown.ex:1060
 #, elixir-autogen
@@ -4366,11 +4366,6 @@ msgstr "Typiskt pris i butikerna: %{typical} (median av produktpriser utan frakt
 #, elixir-autogen
 msgid "Werdykt"
 msgstr "Prisbedömning"
-
-#: lib/tcg_cheap_web/page_markdown.ex:1080
-#, elixir-autogen
-msgid "Wydanie: %{edition}"
-msgstr "Utgåva: %{edition}"
 
 #: lib/tcg_cheap_web/page_markdown.ex:1033
 #, elixir-autogen

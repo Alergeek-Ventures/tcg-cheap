@@ -4284,8 +4284,8 @@ msgstr "Popis karata (%{cards})"
 
 #: lib/tcg_cheap_web/page_markdown.ex:161
 #, elixir-autogen, elixir-format
-msgid "Najpierw produkty na stanie w sklepach, potem najnowsze; angielskie wydania. Pełna lista rozszerzeń: %{url}"
-msgstr "Najprije proizvodi na stanju u trgovinama, zatim najnoviji; engleska izdanja. Potpuni popis setova: %{url}"
+msgid "Najpierw produkty na stanie w sklepach, potem najnowsze; angielskie wydania."
+msgstr "Najprije proizvodi na stanju u trgovinama, zatim najnoviji; engleska izdanja."
 
 #: lib/tcg_cheap_web/page_markdown.ex:1060
 #, elixir-autogen
@@ -4412,11 +4412,6 @@ msgstr "Tipična cijena u trgovinama: %{typical} (medijan cijena proizvoda bez d
 #, elixir-autogen
 msgid "Werdykt"
 msgstr "Ocjena cijene"
-
-#: lib/tcg_cheap_web/page_markdown.ex:1080
-#, elixir-autogen
-msgid "Wydanie: %{edition}"
-msgstr "Izdanje: %{edition} verzija"
 
 #: lib/tcg_cheap_web/page_markdown.ex:1033
 #, elixir-autogen

@@ -4238,8 +4238,8 @@ msgstr "Kaartenlijst (%{cards})"
 
 #: lib/tcg_cheap_web/page_markdown.ex:161
 #, elixir-autogen, elixir-format
-msgid "Najpierw produkty na stanie w sklepach, potem najnowsze; angielskie wydania. Pełna lista rozszerzeń: %{url}"
-msgstr "Eerst producten die bij winkels op voorraad zijn, dan de nieuwste; Engelse edities. Volledige lijst van sets: %{url}"
+msgid "Najpierw produkty na stanie w sklepach, potem najnowsze; angielskie wydania."
+msgstr "Eerst producten die bij winkels op voorraad zijn, dan de nieuwste; Engelse edities."
 
 #: lib/tcg_cheap_web/page_markdown.ex:1060
 #, elixir-autogen
@@ -4366,11 +4366,6 @@ msgstr "Gebruikelijke prijs bij winkels: %{typical} (mediaan van de productprijz
 #, elixir-autogen
 msgid "Werdykt"
 msgstr "Oordeel"
-
-#: lib/tcg_cheap_web/page_markdown.ex:1080
-#, elixir-autogen
-msgid "Wydanie: %{edition}"
-msgstr "Editie: %{edition}"
 
 #: lib/tcg_cheap_web/page_markdown.ex:1033
 #, elixir-autogen
