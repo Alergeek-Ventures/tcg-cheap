@@ -1,9 +1,9 @@
 defmodule TcgCheapWeb.ProductLive.PriceAlert do
   @moduledoc """
-  The product page's price alert: a button that asks the browser for one
+  The product page's price alert: a switch that asks the browser for one
   notification when the product has a good price, or when a shop has it again
   (`TcgCheap.Alerts`). The browser holds the subscription, so the `PriceAlert`
-  hook (assets/js/hooks/price_alert.js) says what the button shows; a browser
+  hook (assets/js/hooks/price_alert.js) says what the switch shows; a browser
   without push notifications never shows it.
   """
 
@@ -13,7 +13,7 @@ defmodule TcgCheapWeb.ProductLive.PriceAlert do
 
   alias TcgCheap.Alerts
   alias TcgCheap.Alerts.WebPush
-  alias TcgCheapWeb.Analytics
+  alias TcgCheapWeb.{Analytics, Format}
 
   @doc "Assigns the page's alert: what it would wait for and its state in this browser."
   @spec assign_price_alert(Phoenix.LiveView.Socket.t(), map()) :: Phoenix.LiveView.Socket.t()
@@ -41,8 +41,9 @@ defmodule TcgCheapWeb.ProductLive.PriceAlert do
   @spec handle_event(String.t(), map(), Phoenix.LiveView.Socket.t()) ::
           Phoenix.LiveView.Socket.t()
   def handle_event("alert-restore", params, socket) do
-    if stored(params["subscription"], socket),
-      do: assign(socket, :alert, :on),
+    # A waiting alert keeps its own condition, which the page may no longer offer.
+    if alert = stored(params["subscription"], socket),
+      do: assign(socket, alert: :on, waits_for: alert.waits_for),
       else: assign(socket, :alert, :off)
   end
 
@@ -72,7 +73,7 @@ defmodule TcgCheapWeb.ProductLive.PriceAlert do
   end
 
   def handle_event("alert-off", params, socket) do
-    socket = assign(socket, :alert, :off)
+    socket = assign(socket, alert: :off, waits_for: waits_for(socket.assigns.page))
 
     if alert = stored(params["subscription"], socket) do
       Alerts.drop_price_alert!(alert)
@@ -106,39 +107,54 @@ defmodule TcgCheapWeb.ProductLive.PriceAlert do
   attr :waits_for, :atom, required: true
   attr :state, :atom, required: true, values: [:unknown, :off, :on, :blocked, :failed]
 
+  attr :good_max, :any,
+    default: nil,
+    doc: "the good price to name, when the page does not already"
+
   def price_alert(assigns) do
     assigns = assign(assigns, :key, WebPush.public_key())
 
     ~H"""
     <div :if={@key} id="price-alert" class="price-alert" phx-hook="PriceAlert" data-key={@key}>
-      <button
-        :if={@state == :on or (@waits_for && @state != :unknown)}
-        id="price-alert-toggle"
-        type="button"
-        aria-pressed={to_string(@state == :on)}
-        class="price-alert-button"
-      >
-        <.fluent_icon name={if(@state == :on, do: :checkmark_circle, else: :alert)} class="size-5" />
-        <span>{label(@state, @waits_for)}</span>
-      </button>
-      <p id="price-alert-note" class="guide-note" role="status">{note(@state)}</p>
+      <%= if @state == :on or (@waits_for && @state != :unknown) do %>
+        <.fluent_icon name={:alert} class="price-alert-icon" />
+        <div class="price-alert-text">
+          <p id="price-alert-label" class="price-alert-label">{label(@waits_for)}</p>
+          <p id="price-alert-note" class="price-alert-note" role="status">
+            {note(@state, @waits_for, @good_max)}
+          </p>
+        </div>
+        <button
+          id="price-alert-toggle"
+          type="button"
+          role="switch"
+          aria-checked={to_string(@state == :on)}
+          aria-labelledby="price-alert-label"
+          aria-describedby="price-alert-note"
+          class="price-alert-switch"
+        ></button>
+      <% end %>
     </div>
     """
   end
 
-  defp label(:on, _waits_for), do: gettext("Damy znać. Anuluj")
-  defp label(_state, :good_price), do: gettext("Daj znać, gdy cena będzie dobra")
-  defp label(_state, :in_stock), do: gettext("Daj znać, gdy znów będzie w sklepie")
+  defp label(:good_price), do: gettext("Daj znać, gdy cena będzie dobra")
+  defp label(:in_stock), do: gettext("Daj znać, gdy znów będzie w sklepie")
 
-  defp note(:on),
-    do: gettext("Jedno powiadomienie w tej przeglądarce, bez konta i e-maila.")
+  defp note(:on, _waits_for, _good_max), do: gettext("Włączone w tej przeglądarce")
 
-  defp note(:blocked),
+  defp note(:blocked, _waits_for, _good_max),
     do:
       gettext(
         "Ta przeglądarka blokuje nasze powiadomienia. Możesz je włączyć w jej ustawieniach."
       )
 
-  defp note(:failed), do: gettext("Nie udało się włączyć powiadomienia. Spróbuj ponownie.")
-  defp note(_state), do: nil
+  defp note(:failed, _waits_for, _good_max),
+    do: gettext("Nie udało się włączyć powiadomienia. Spróbuj ponownie.")
+
+  defp note(:off, :good_price, good_max) when not is_nil(good_max),
+    do: gettext("Dobra cena dziś: do %{price}", price: Format.limit_price(good_max))
+
+  defp note(:off, _waits_for, _good_max),
+    do: gettext("Jedno powiadomienie, bez zakładania konta")
 end

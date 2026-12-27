@@ -207,7 +207,6 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
             )
         )}
       </p>
-      <.price_alert waits_for={@waits_for} state={@alert} />
       <.nearby_line :if={@nearby} nearby={@nearby} />
       <div class="verdict-more">
         <details id="verdict-history" class="verdict-method">
@@ -257,6 +256,11 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
           </p>
         </.verdict_method>
       </div>
+      <.price_alert
+        waits_for={@waits_for}
+        state={@alert}
+        good_max={if(!@good_bound, do: @verdict.good_max)}
+      />
     </.verdict_panel>
     """
   end

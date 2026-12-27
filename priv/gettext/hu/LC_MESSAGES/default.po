@@ -5799,8 +5799,8 @@ msgstr "Szólj, ha újra raktáron lesz"
 
 #: lib/tcg_cheap_web/live/product_live/price_alert.ex:118
 #, elixir-autogen, elixir-format
-msgid "Damy znać. Anuluj"
-msgstr "Szólunk. Lemondás"
+msgid "Dobra cena dziś: do %{price}"
+msgstr "Jó ár ma: legfeljebb %{price}"
 
 #: lib/tcg_cheap_web/price_alert_worker.ex:98
 #, elixir-autogen, elixir-format
@@ -5809,8 +5809,8 @@ msgstr "Jó ár: %{price} (%{shop})"
 
 #: lib/tcg_cheap_web/live/product_live/price_alert.ex:123
 #, elixir-autogen, elixir-format
-msgid "Jedno powiadomienie w tej przeglądarce, bez konta i e-maila."
-msgstr "Egyetlen értesítés ebben a böngészőben, fiók és e-mail nélkül."
+msgid "Jedno powiadomienie, bez zakładania konta"
+msgstr "Egyetlen értesítés, fiók nélkül"
 
 #: lib/tcg_cheap_web/live/product_live/price_alert.ex:131
 #, elixir-autogen, elixir-format
@@ -5821,6 +5821,11 @@ msgstr "Nem sikerült bekapcsolni az értesítést. Próbáld újra."
 #, elixir-autogen, elixir-format
 msgid "Ta przeglądarka blokuje nasze powiadomienia. Możesz je włączyć w jej ustawieniach."
 msgstr "Ez a böngésző letiltja az értesítéseinket. A beállításaiban engedélyezheted őket."
+
+#: lib/tcg_cheap_web/live/product_live/price_alert.ex:147
+#, elixir-autogen, elixir-format
+msgid "Włączone w tej przeglądarce"
+msgstr "Bekapcsolva ebben a böngészőben"
 
 #: lib/tcg_cheap_web/price_alert_worker.ex:105
 #, elixir-autogen, elixir-format

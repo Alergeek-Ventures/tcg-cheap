@@ -5806,7 +5806,7 @@ msgstr ""
 
 #: lib/tcg_cheap_web/live/product_live/price_alert.ex:118
 #, elixir-autogen, elixir-format
-msgid "Damy znać. Anuluj"
+msgid "Dobra cena dziś: do %{price}"
 msgstr ""
 
 #: lib/tcg_cheap_web/price_alert_worker.ex:98
@@ -5816,7 +5816,7 @@ msgstr ""
 
 #: lib/tcg_cheap_web/live/product_live/price_alert.ex:123
 #, elixir-autogen, elixir-format
-msgid "Jedno powiadomienie w tej przeglądarce, bez konta i e-maila."
+msgid "Jedno powiadomienie, bez zakładania konta"
 msgstr ""
 
 #: lib/tcg_cheap_web/live/product_live/price_alert.ex:131
@@ -5827,6 +5827,11 @@ msgstr ""
 #: lib/tcg_cheap_web/live/product_live/price_alert.ex:127
 #, elixir-autogen, elixir-format
 msgid "Ta przeglądarka blokuje nasze powiadomienia. Możesz je włączyć w jej ustawieniach."
+msgstr ""
+
+#: lib/tcg_cheap_web/live/product_live/price_alert.ex:147
+#, elixir-autogen, elixir-format
+msgid "Włączone w tej przeglądarce"
 msgstr ""
 
 #: lib/tcg_cheap_web/price_alert_worker.ex:105
