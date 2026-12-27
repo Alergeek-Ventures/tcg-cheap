@@ -34,32 +34,34 @@ defmodule TcgCheapWeb.ContentsComponents do
   def contents_item_label(%{type: :booster, name: nil, quantity: count}),
     do: ngettext("booster", "boostery", count)
 
-  def contents_item_label(%{type: :booster, name: set, quantity: count}),
-    do: ngettext("booster %{set}", "boostery %{set}", count, set: Format.recorded(set))
+  def contents_item_label(%{type: :booster, name: name, quantity: count}) do
+    {set, note} = split_note(name, count)
+    ngettext("booster %{set}", "boostery %{set}", count, set: set) <> note
+  end
 
   def contents_item_label(%{type: :promo_card, name: nil, quantity: count}),
     do: ngettext("karta promo", "karty promo", count)
 
-  def contents_item_label(%{type: :promo_card, name: card, quantity: count}),
-    do:
-      ngettext("karta promo %{card}", "karty promo %{card}", count,
-        card: Format.recorded(card, count)
-      )
+  def contents_item_label(%{type: :promo_card, name: name, quantity: count}) do
+    {card, note} = split_note(name, count)
+    ngettext("karta promo %{card}", "karty promo %{card}", count, card: card) <> note
+  end
 
   def contents_item_label(%{type: :oversize_card, name: nil, quantity: count}),
     do: ngettext("duża karta", "duże karty", count)
 
-  def contents_item_label(%{type: :oversize_card, name: card, quantity: count}),
-    do:
-      ngettext("duża karta %{card}", "duże karty %{card}", count,
-        card: Format.recorded(card, count)
-      )
+  def contents_item_label(%{type: :oversize_card, name: name, quantity: count}) do
+    {card, note} = split_note(name, count)
+    ngettext("duża karta %{card}", "duże karty %{card}", count, card: card) <> note
+  end
 
   def contents_item_label(%{type: :card, name: nil, quantity: count}),
     do: ngettext("karta", "karty", count)
 
-  def contents_item_label(%{type: :card, name: card, quantity: count}),
-    do: ngettext("karta %{card}", "karty %{card}", count, card: Format.recorded(card))
+  def contents_item_label(%{type: :card, name: name, quantity: count}) do
+    {card, note} = split_note(name, count)
+    ngettext("karta %{card}", "karty %{card}", count, card: card) <> note
+  end
 
   def contents_item_label(%{type: :deck, variants: [_ | _] = variants, quantity: count}),
     do:
@@ -132,6 +134,18 @@ defmodule TcgCheapWeb.ContentsComponents do
 
   def contents_item_label(%{type: :other, name: name, quantity: count}),
     do: Format.recorded(name, count)
+
+  # A recorded name and what stands in brackets at its end. The brackets speak of
+  # the whole item, so they follow its label where a language puts the noun after
+  # the name: "Blade Awakening boosters (20 cards each)".
+  defp split_note(name, count) do
+    recorded = Format.recorded(name, count)
+
+    case Regex.run(~r/\A(.+?)( \([^()]*\))\z/u, recorded, capture: :all_but_first) do
+      [name, note] -> {name, note}
+      nil -> {recorded, ""}
+    end
+  end
 
   attr :contents, :map, required: true
   attr :boosters, :map, required: true
@@ -372,6 +386,8 @@ defmodule TcgCheapWeb.ContentsComponents do
     """
   end
 
+  @category_order ["Pokemon", "Trainer", "Energy"]
+
   attr :cards, :list, required: true
   attr :name, :string, default: nil
   attr :show_count, :boolean, default: true
@@ -388,6 +404,8 @@ defmodule TcgCheapWeb.ContentsComponents do
     assigns =
       assign(assigns,
         groups: groups,
+        # Cards of no recorded category are "other" only beside a named one.
+        headed?: Enum.any?(groups, &(&1.category in @category_order)),
         count: groups |> Enum.map(& &1.count) |> Enum.sum()
       )
 
@@ -397,7 +415,7 @@ defmodule TcgCheapWeb.ContentsComponents do
         {gettext("Talia %{deck}", deck: @name)} · {Format.cards(@count)}
       </p>
       <div :for={group <- @groups} class="deck-list-group">
-        <h3>
+        <h3 :if={@headed?}>
           {category_label(group.category)} <span class="deck-list-count">{group.count}</span>
         </h3>
         <ul class="contents-items" style={"--rows: #{ceil(length(group.cards) / 2)}"}>
@@ -457,7 +475,6 @@ defmodule TcgCheapWeb.ContentsComponents do
   defp deck_title(%{name: deck}),
     do: gettext("Karty w talii %{deck}", deck: Format.recorded(deck))
 
-  @category_order ["Pokemon", "Trainer", "Energy"]
   defp category_rank(category),
     do: Enum.find_index(@category_order, &(&1 == category)) || length(@category_order)
 

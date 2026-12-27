@@ -10,107 +10,159 @@ msgstr ""
 
 #. booster
 msgid "30th Celebration (6 kart)"
-msgstr ""
+msgid_plural "30th Celebration (6 kart)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. booster
 msgid "Azure Shadow (25 kart; Roar lub Pursuit)"
-msgstr ""
+msgid_plural "Azure Shadow (25 kart; Roar lub Pursuit)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. booster
 msgid "Battle Partners (5 kart)"
-msgstr ""
+msgid_plural "Battle Partners (5 kart)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. booster
 msgid "Blade Awakening (5 kart)"
-msgstr ""
+msgid_plural "Blade Awakening (5 kart)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. booster
 msgid "Bonus Round (5 kart)"
-msgstr ""
+msgid_plural "Bonus Round (5 kart)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. booster
 msgid "Brave Stars (25 kart; Charm lub Brave)"
-msgstr ""
+msgid_plural "Brave Stars (25 kart; Charm lub Brave)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. booster
 msgid "Brilliant Fantasy (5 kart)"
-msgstr ""
+msgid_plural "Brilliant Fantasy (5 kart)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. booster
 msgid "Brilliant Fantasy (jumbo, 20 kart)"
-msgstr ""
+msgid_plural "Brilliant Fantasy (jumbo, 20 kart)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. booster
 msgid "Chasing Glory Together (20 kart)"
-msgstr ""
+msgid_plural "Chasing Glory Together (20 kart)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. booster
 msgid "Chasing Glory Together (5 kart)"
-msgstr ""
+msgid_plural "Chasing Glory Together (5 kart)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. booster
 msgid "Collect 151 Gathering (20 kart)"
-msgstr ""
+msgid_plural "Collect 151 Gathering (20 kart)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. booster
 msgid "Collect 151 Hope (20 kart)"
-msgstr ""
+msgid_plural "Collect 151 Hope (20 kart)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. booster
 msgid "Collect 151 Hope (5 kart)"
-msgstr ""
+msgid_plural "Collect 151 Hope (5 kart)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. booster
 msgid "Collect 151 Journey (20 kart)"
-msgstr ""
+msgid_plural "Collect 151 Journey (20 kart)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. booster
 msgid "Collect 151 Journey (5 kart)"
-msgstr ""
+msgid_plural "Collect 151 Journey (5 kart)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. booster
 msgid "Collect 151 Surprise (20 kart)"
-msgstr ""
+msgid_plural "Collect 151 Surprise (20 kart)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. booster
 msgid "Collect 151 Surprise (5 kart)"
-msgstr ""
+msgid_plural "Collect 151 Surprise (5 kart)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. booster
 msgid "Dark Crystal Blaze (20 kart)"
-msgstr ""
+msgid_plural "Dark Crystal Blaze (20 kart)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. booster
 msgid "Dark Crystal Blaze (5 kart)"
-msgstr ""
+msgid_plural "Dark Crystal Blaze (5 kart)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. booster
 msgid "Fearless Terastal (5 kart)"
-msgstr ""
+msgid_plural "Fearless Terastal (5 kart)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. booster
 msgid "Flame Dance of the End (6 kart)"
-msgstr ""
+msgid_plural "Flame Dance of the End (6 kart)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. booster
 msgid "Gem Pack Vol. 1 (4 karty holo)"
-msgstr ""
+msgid_plural "Gem Pack Vol. 1 (4 karty holo)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. booster
 msgid "Gem Pack Vol. 7 (4 karty holo)"
-msgstr ""
+msgid_plural "Gem Pack Vol. 7 (4 karty holo)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. booster
 msgid "losowe Brave Stars (5 kart, co najmniej 10 z każdej podserii)"
-msgstr ""
+msgid_plural "losowe Brave Stars (5 kart, co najmniej 10 z każdej podserii)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. booster
 msgid "losowe Brave Stars (jumbo, 25 kart)"
-msgstr ""
+msgid_plural "losowe Brave Stars (jumbo, 25 kart)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. booster
 msgid "losowy Primordial Arts (jumbo, 25 kart)"
-msgstr ""
+msgid_plural "losowy Primordial Arts (jumbo, 25 kart)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. booster
 msgid "Mega Brave (2 booster boxy)"
@@ -118,39 +170,57 @@ msgstr ""
 
 #. booster
 msgid "Mega Brave (5 kart)"
-msgstr ""
+msgid_plural "Mega Brave (5 kart)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. booster
 msgid "Mega Symphonia (5 kart)"
-msgstr ""
+msgid_plural "Mega Symphonia (5 kart)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. booster
 msgid "Nine Colors Gathering (25 kart; Friends lub Origin)"
-msgstr ""
+msgid_plural "Nine Colors Gathering (25 kart; Friends lub Origin)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. booster
 msgid "Polychromatic Gathering Friend (25 kart)"
-msgstr ""
+msgid_plural "Polychromatic Gathering Friend (25 kart)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. booster
 msgid "Polychromatic Gathering Origin (25 kart)"
-msgstr ""
+msgid_plural "Polychromatic Gathering Origin (25 kart)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. booster
 msgid "Radiant Energy Vol. 2 (2 losowe karty)"
-msgstr ""
+msgid_plural "Radiant Energy Vol. 2 (2 losowe karty)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. booster
 msgid "Stellar Crystal (20 kart)"
-msgstr ""
+msgid_plural "Stellar Crystal (20 kart)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. booster
 msgid "Stellar Crystal (5 kart)"
-msgstr ""
+msgid_plural "Stellar Crystal (5 kart)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. booster
 msgid "Terastal Gathering (10 kart)"
-msgstr ""
+msgid_plural "Terastal Gathering (10 kart)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. booster
 msgid "Trick or Trade"
@@ -158,7 +228,9 @@ msgstr ""
 
 #. booster
 msgid "True Mystery (5 kart)"
-msgstr ""
+msgid_plural "True Mystery (5 kart)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. card
 msgid "Matching reverse holo card (random, matches the figure)"
@@ -2524,11 +2596,15 @@ msgstr ""
 
 #. booster
 msgid "losowe Azure Shadow (5 kart, co najmniej 10 z każdej podserii)"
-msgstr ""
+msgid_plural "losowe Azure Shadow (5 kart, co najmniej 10 z każdej podserii)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. booster
 msgid "Radiant Energy Vol. 3 (2 losowe karty)"
-msgstr ""
+msgid_plural "Radiant Energy Vol. 3 (2 losowe karty)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. contents item
 msgid "Booster Box z dodatku Snow Hazard"
@@ -2544,15 +2620,21 @@ msgstr ""
 
 #. contents item
 msgid "Vivid Portrayals (Indigo) (5 kart)"
-msgstr ""
+msgid_plural "Vivid Portrayals (Indigo) (5 kart)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. contents item
 msgid "Black Bolt (5 kart)"
-msgstr ""
+msgid_plural "Black Bolt (5 kart)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. contents item
 msgid "White Flare (5 kart)"
-msgstr ""
+msgid_plural "White Flare (5 kart)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. contents item
 msgid "losowa karta z dodatku Legendary Heartbeat (w tym 1 holo)"
@@ -2566,19 +2648,27 @@ msgstr ""
 
 #. booster
 msgid "Black Bolt (jumbo, 20 kart)"
-msgstr ""
+msgid_plural "Black Bolt (jumbo, 20 kart)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. booster
 msgid "White Flare (jumbo, 20 kart)"
-msgstr ""
+msgid_plural "White Flare (jumbo, 20 kart)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. booster
 msgid "Stellar Crystal (jumbo, 20 kart)"
-msgstr ""
+msgid_plural "Stellar Crystal (jumbo, 20 kart)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. booster
 msgid "Vivid Portrayals: Obsidian (jumbo, 25 kart)"
-msgstr ""
+msgid_plural "Vivid Portrayals: Obsidian (jumbo, 25 kart)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. deck
 msgid "Rayquaza (30 kart, wersja portugalska)"
@@ -2714,15 +2804,21 @@ msgstr ""
 
 #. booster
 msgid "Eternal Birth, Miracle Journey, Fearless Terastal lub Bonus Round (5 kart)"
-msgstr ""
+msgid_plural "Eternal Birth, Miracle Journey, Fearless Terastal lub Bonus Round (5 kart)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. booster
 msgid "Bonus Round, Dark Crystal Blaze lub True Mystery (20 kart)"
-msgstr ""
+msgid_plural "Bonus Round, Dark Crystal Blaze lub True Mystery (20 kart)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. booster
 msgid "Collect 151 Surprise lub Collect 151 Gathering (20 kart)"
-msgstr ""
+msgid_plural "Collect 151 Surprise lub Collect 151 Gathering (20 kart)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. booster
 msgid "Travel Special Pack (2 losowe karty)"
@@ -2730,4 +2826,174 @@ msgstr ""
 
 #. booster
 msgid "Blade Awakening (20 kart)"
+msgid_plural "Blade Awakening (20 kart)"
+msgstr[0] ""
+msgstr[1] ""
+
+#. contents item
+msgid "losowa karta z dodatku Rebel Clash"
+msgid_plural "losowa karta z dodatku Rebel Clash"
+msgstr[0] ""
+msgstr[1] ""
+
+#. contents item
+msgid "losowa karta z dodatku Burning Shadows"
+msgid_plural "losowa karta z dodatku Burning Shadows"
+msgstr[0] ""
+msgstr[1] ""
+
+#. contents item
+msgid "losowa karta z dodatku Unbroken Bonds"
+msgid_plural "losowa karta z dodatku Unbroken Bonds"
+msgstr[0] ""
+msgstr[1] ""
+
+#. contents item
+msgid "losowa karta z dodatku Unified Minds"
+msgid_plural "losowa karta z dodatku Unified Minds"
+msgstr[0] ""
+msgstr[1] ""
+
+#. contents item
+msgid "losowa karta z dodatku Ultra Prism"
+msgid_plural "losowa karta z dodatku Ultra Prism"
+msgstr[0] ""
+msgstr[1] ""
+
+#. contents item
+msgid "losowa karta z dodatku Sky Legend"
+msgid_plural "losowa karta z dodatku Sky Legend"
+msgstr[0] ""
+msgstr[1] ""
+
+#. contents item
+msgid "losowa karta z dodatku Remix Bout"
+msgid_plural "losowa karta z dodatku Remix Bout"
+msgstr[0] ""
+msgstr[1] ""
+
+#. contents item
+msgid "losowa karta z dodatku Towering Perfection"
+msgid_plural "losowa karta z dodatku Towering Perfection"
+msgstr[0] ""
+msgstr[1] ""
+
+#. contents item
+msgid "losowa karta z dodatku Brave Stars (w tym 1 holo)"
+msgid_plural "losowa karta z dodatku Brave Stars (w tym 1 holo)"
+msgstr[0] ""
+msgstr[1] ""
+
+#. contents item
+msgid "losowa karta z dodatku Azure Shadow (w tym 1 holo)"
+msgid_plural "losowa karta z dodatku Azure Shadow (w tym 1 holo)"
+msgstr[0] ""
+msgstr[1] ""
+
+#. contents item
+msgid "losowa karta holo z dodatku Return of the Dragon"
+msgid_plural "losowa karta holo z dodatku Return of the Dragon"
+msgstr[0] ""
+msgstr[1] ""
+
+#. promo card
+msgid "losowa (1 z 4: Palafin, Cleffa, Togekiss, Mawile – SVP 036–039)"
+msgid_plural "losowa (1 z 4: Palafin, Cleffa, Togekiss, Mawile – SVP 036–039)"
+msgstr[0] ""
+msgstr[1] ""
+
+#. promo card
+msgid "losowa (1 z 4: Thwackey, Infernape, Froslass, Tatsugiri – SVP 115–118)"
+msgid_plural "losowa (1 z 4: Thwackey, Infernape, Froslass, Tatsugiri – SVP 115–118)"
+msgstr[0] ""
+msgstr[1] ""
+
+#. promo card
+msgid "losowa (1 z 4: Ledian, Crabominable, Drifblim, Bouffalant – SVP 133–136)"
+msgid_plural "losowa (1 z 4: Ledian, Crabominable, Drifblim, Bouffalant – SVP 133–136)"
+msgstr[0] ""
+msgstr[1] ""
+
+#. contents item
+msgid "minipuszka Celebrations"
+msgid_plural "minipuszka Celebrations"
+msgstr[0] ""
+msgstr[1] ""
+
+#. contents item
+msgid "Shining Fates mini tin"
+msgid_plural "Shining Fates mini tin"
+msgstr[0] ""
+msgstr[1] ""
+
+#. contents item
+msgid "Booster Box z dodatku Paldea Evolved"
+msgstr ""
+
+#. contents item
+msgid "Booster Box z dodatku Paradox Rift"
+msgstr ""
+
+#. contents item
+msgid "Booster Box z dodatku Silver Tempest"
+msgstr ""
+
+#. contents item
+msgid "Booster Box z dodatku Scarlet & Violet"
+msgstr ""
+
+#. contents item
+msgid "Elite Trainer Box z dodatku Surging Sparks"
+msgstr ""
+
+#. contents item
+msgid "Tech Sticker Collection z dodatku Prismatic Evolutions"
+msgstr ""
+
+#. contents item
+msgid "losowy metalowy magnes z motywem Paldei (1 z 61)"
+msgstr ""
+
+#. contents item
+msgid "dodatkowa paczka z 1 losową kartą (1 z 14)"
+msgstr ""
+
+#. booster
+msgid "Collect 151 Surprise lub Collect 151 Gathering (5 kart)"
+msgid_plural "Collect 151 Surprise lub Collect 151 Gathering (5 kart)"
+msgstr[0] ""
+msgstr[1] ""
+
+#. booster
+msgid "Eternal Birth, Miracle Journey, Fearless Terastal, Bonus Round lub Dark Crystal Blaze (5 kart)"
+msgid_plural "Eternal Birth, Miracle Journey, Fearless Terastal, Bonus Round lub Dark Crystal Blaze (5 kart)"
+msgstr[0] ""
+msgstr[1] ""
+
+#. booster
+msgid "Dynamax Clash Thunder lub Flame (25 kart)"
+msgid_plural "Dynamax Clash Thunder lub Flame (25 kart)"
+msgstr[0] ""
+msgstr[1] ""
+
+#. booster
+msgid "Collect 151 (2 karty)"
+msgid_plural "Collect 151 (2 karty)"
+msgstr[0] ""
+msgstr[1] ""
+
+#. booster
+msgid "pakiet ulepszający talię (10 kart)"
+msgstr ""
+
+#. contents item
+msgid "losowa karta z Classic Collection (30th Celebration)"
+msgstr ""
+
+#. promo card
+msgid "losowa karta Pokémon V (1 z 9)"
+msgstr ""
+
+#. promo card
+msgid "losowa karta Pokémon V (1 z 5)"
 msgstr ""
