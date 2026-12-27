@@ -348,8 +348,9 @@ defmodule TcgCheap.Sealed.ProductPage do
 
   # A single booster shows its own set's cards and odds, on its page and on
   # that of a box it comes in, unless its recorded contents name another draw,
-  # as the 30th Celebration Classic Collection booster does ("3 losowe karty z Classic Collection"). The set's
-  # pack is recorded as "losowa karta z dodatku <set>" or as that set's booster.
+  # as the 30th Celebration Classic Collection booster does ("3 losowe karty z
+  # Classic Collection"). The set's pack is recorded as "losowa karta z dodatku
+  # <set>" or as that set's booster.
   defp set_booster?(%Product{kind: :booster, edition: :en, contents: nil}), do: true
 
   defp set_booster?(%Product{kind: :booster, edition: :en, set_name: name, contents: contents}) do
