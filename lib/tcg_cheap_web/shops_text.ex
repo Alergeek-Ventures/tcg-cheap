@@ -233,8 +233,12 @@ defmodule TcgCheapWeb.ShopsText do
   @spec singles_column?([map()]) :: boolean()
   def singles_column?(shops), do: Enum.any?(shops, & &1.singles?)
 
+  # The columns are narrow: a line breaks before the date, never inside it.
   defp checked_cell(at),
-    do: gettext("ostatnie sprawdzenie: %{date}", date: checked_on(at))
+    do:
+      gettext("ostatnie sprawdzenie: %{date}",
+        date: at |> checked_on() |> String.replace(" ", "\u00A0")
+      )
 
   @doc "The day the guide last read the shop."
   @spec checked_on(DateTime.t()) :: String.t()
