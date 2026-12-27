@@ -226,7 +226,7 @@ config :tailwind,
 # Logger
 config :logger, :default_formatter,
   format: "$time $metadata[$level] $message\n",
-  metadata: [:request_id, :fetch_arrived]
+  metadata: [:request_id, :request_path, :fetch_arrived]
 
 # JSON library
 config :phoenix, :json_library, Jason
