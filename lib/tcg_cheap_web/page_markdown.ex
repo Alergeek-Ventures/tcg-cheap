@@ -875,9 +875,7 @@ defmodule TcgCheapWeb.PageMarkdown do
 
   # A card nobody sells is said once, in its answer, not again as an empty table.
   defp card_offers(page, today) do
-    if page.offers == [] and page.abroad_only?,
-      do: nil,
-      else: section(gettext("Oferty"), card_offers_table(page, today))
+    if page.offers != [], do: section(gettext("Oferty"), card_offers_table(page, today))
   end
 
   defp cardmarket_trend(%{price: price, rate: rate, market: market}) do
@@ -1393,9 +1391,6 @@ defmodule TcgCheapWeb.PageMarkdown do
       do: gettext("; Cardmarket z przesyłką: %{price}", price: Format.price(reference)),
       else: gettext("; trend Cardmarket, bez dostawy: %{price}", price: Format.price(reference))
   end
-
-  defp card_offers_table(%{offers: []}, _today),
-    do: gettext("Żaden sklep nie ma teraz tej karty.")
 
   # At the compared price, as the HTML rows: for a card without a shop at home
   # the item price, with each shop's delivery in a column of its own.

@@ -4612,11 +4612,6 @@ msgstr "geen niet-gegradeerde aanbiedingen op voorraad"
 msgid "od %{price} – %{shop}"
 msgstr "vanaf %{price} – %{shop}"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1368
-#, elixir-autogen
-msgid "Żaden sklep nie ma teraz tej karty."
-msgstr "Geen enkele winkel heeft deze kaart nu op voorraad."
-
 #: lib/tcg_cheap_web/format.ex:451
 #, elixir-autogen
 msgid "%{number} sklepu"

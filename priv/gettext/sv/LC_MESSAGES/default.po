@@ -4612,11 +4612,6 @@ msgstr "inga ograderade erbjudanden i lager"
 msgid "od %{price} – %{shop}"
 msgstr "från %{price} – %{shop}"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1368
-#, elixir-autogen
-msgid "Żaden sklep nie ma teraz tej karty."
-msgstr "Ingen butik har kortet i lager just nu."
-
 #: lib/tcg_cheap_web/format.ex:451
 #, elixir-autogen
 msgid "%{number} sklepu"
