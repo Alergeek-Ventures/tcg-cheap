@@ -733,14 +733,19 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
 
   # The cheapest product of the kind that a Polish shop has in stock, whose
   # contents the catalogue records and whose picture exists. A deck that is
-  # not a League deck comes before one that is, and a sticker collection the
-  # catalogue files under blisters does not stand for a blister.
+  # not a League deck comes before one that is; a three-card Fun Pack the
+  # catalogue files under boosters does not stand for a booster, nor a sticker
+  # collection it files under blisters for a blister.
   defp pick_kind(summaries, kind) do
     summaries
-    |> Enum.filter(&(&1.product.kind == kind and (kind != :blister or blister?(&1.product))))
+    |> Enum.filter(&(&1.product.kind == kind and typical?(&1.product)))
     |> Enum.sort_by(fn row -> {league_deck?(row.product), price(row)} end)
     |> List.first()
   end
+
+  defp typical?(%{kind: :booster} = product), do: BoosterGuide.regular_booster?(product)
+  defp typical?(%{kind: :blister} = product), do: blister?(product)
+  defp typical?(_product), do: true
 
   defp contents?(%{contents: %{items: [_ | _]}}), do: true
   defp contents?(_product), do: false

@@ -457,7 +457,7 @@ defmodule TcgCheapWeb.Article.Rows do
   defp cheapest_abroad(page, kind) do
     page.by_type
     |> Map.get(kind, [])
-    |> whole_boxes(kind)
+    |> full_size(kind)
     |> Enum.filter(& &1.abroad)
     |> Enum.min_by(& &1.abroad.price, Decimal, fn -> nil end)
   end
@@ -465,12 +465,16 @@ defmodule TcgCheapWeb.Article.Rows do
   # The guide's raw kind holds a half box and a case too. A whole box is the
   # one its contents confirm; a foreign product's contents are often unknown,
   # so there the name has to say it is not a box of fewer boosters.
-  defp whole_boxes(rows, :booster_box) do
+  defp full_size(rows, :booster_box) do
     whole = BoosterGuide.booster_boxes(rows)
     Enum.filter(rows, &(&1 in whole or (is_nil(&1.boosters) and not half_box?(&1.product.name))))
   end
 
-  defp whole_boxes(rows, _kind), do: rows
+  # A three-card Fun Pack is filed under boosters too, and is always cheaper.
+  defp full_size(rows, :booster),
+    do: Enum.filter(rows, &BoosterGuide.regular_booster?(&1.product))
+
+  defp full_size(rows, _kind), do: rows
 
   defp half_box?(name), do: name =~ ~r/\(\s*\d+\s*Boosters?\s*\)/i
 
@@ -572,7 +576,7 @@ defmodule TcgCheapWeb.Article.Rows do
     boxes =
       products
       |> Enum.filter(&(BoosterGuide.type(&1.product) == :booster_box))
-      |> whole_boxes(:booster_box)
+      |> full_size(:booster_box)
 
     BoosterGuide.booster_box(boxes) ||
       Enum.max_by(boxes, &length(&1.verdict.shop_prices), fn -> nil end)
@@ -581,6 +585,7 @@ defmodule TcgCheapWeb.Article.Rows do
   defp pick_kind(products, type) do
     products
     |> Enum.filter(&(BoosterGuide.type(&1.product) == type and &1.verdict.cheapest))
+    |> full_size(type)
     |> Enum.min_by(& &1.verdict.cheapest.price, Decimal, fn -> nil end)
   end
 

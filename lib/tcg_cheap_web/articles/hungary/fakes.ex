@@ -40,7 +40,8 @@ defmodule TcgCheapWeb.Articles.Hungary.Fakes do
   def description(nil), do: @description
 
   def description(%{cheapest: %{price: price, shop: shop, basis: basis}}) do
-    "A „Pokémon” ékezete és a nyomtatás árulja el a hamis kártyát; a legolcsóbb angol booster" <>
+    "A „Pokémon” ékezete és a nyomtatás árulja el a hamis kártyát; a legolcsóbb angol booster " <>
+      "a legújabb szettekből" <>
       scope(basis) <> " ma " <> Format.price(price) <> " (" <> Shops.name(shop) <> ")."
   end
 
@@ -210,7 +211,7 @@ defmodule TcgCheapWeb.Articles.Hungary.Fakes do
   defp price_chip(%{price: price, shop: shop, basis: basis}) do
     [
       %{
-        label: "Legolcsóbb booster" <> scope(basis),
+        label: "Legolcsóbb booster a legújabb szettekből" <> scope(basis),
         value: Format.price(price),
         caption:
           if(basis == :domestic,
