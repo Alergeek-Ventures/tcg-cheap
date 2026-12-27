@@ -22,7 +22,6 @@ defmodule TcgCheapWeb.BrowseLive do
   import TcgCheapWeb.BrowseLive.Banners
   import TcgCheapWeb.BrowseLive.Filters
   import TcgCheapWeb.ListingComponents
-  import TcgCheapWeb.OfferComponents
   import TcgCheapWeb.SetComponents
   import TcgCheapWeb.SiteComponents
 
