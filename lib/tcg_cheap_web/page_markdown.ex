@@ -768,7 +768,7 @@ defmodule TcgCheapWeb.PageMarkdown do
           section(
             gettext("Ceny"),
             list(
-              Enum.flat_map(page.answers, &single_answers(&1, page)) ++
+              Enum.flat_map(offered_answers(page), &single_answers(&1, page)) ++
                 [unoffered_trend(page), old_card_note(page)]
             )
           ),
@@ -1299,6 +1299,18 @@ defmodule TcgCheapWeb.PageMarkdown do
     end
   end
 
+  # A patterned print is a reverse holo of its own: while shops sell one, a
+  # plain reverse without an offer is not said to be out of stock.
+  defp offered_answers(%{answers: answers, offers: offers, card: card}) do
+    patterned? =
+      Enum.any?(
+        offers,
+        &(&1.in_stock and is_nil(&1.grading) and ListingComponents.patterned?(&1, card.name))
+      )
+
+    Enum.reject(answers, &(patterned? and &1.variant == :reverse and is_nil(&1.cheapest)))
+  end
+
   # The page's own answer is followed by its shop's delivery, which the price
   # may not include.
   defp single_answers(answer, page) do
@@ -1321,6 +1333,16 @@ defmodule TcgCheapWeb.PageMarkdown do
     |> Enum.sort_by(& &1.price, Decimal)
     |> Enum.map(&{ListingComponents.print_label(&1, page.card.name), &1})
     |> Enum.uniq_by(&elem(&1, 0))
+  end
+
+  # Out of stock, the patterns are those of the offers the page lists.
+  defp cheapest_by_print(%{variant: :special, cheapest: nil}, page) do
+    prints =
+      for %{variant: :special, grading: nil} = offer <- page.offers,
+          uniq: true,
+          do: {ListingComponents.print_label(offer, page.card.name), nil}
+
+    if prints == [], do: [{ListingComponents.card_variant_label(:special), nil}], else: prints
   end
 
   defp cheapest_by_print(answer, _page),
