@@ -68,7 +68,7 @@ defmodule TcgCheapWeb.Articles.Croatia.BuyingAbroad do
         "Na pošiljke izvan Europske unije plaćaju se PDV od 25 %, naknada od 2 € po stavci i " <>
           "carina, koja je do 150 € vrijednosti 3 € po stavci; iz Europske unije carine nema.",
       heading: "Dostava iz inozemstva",
-      basis: "Niže su trgovine s najnižom cijenom dostave u Hrvatsku.",
+      basis: "Niže su trgovine poredane od najniže cijene dostave u Hrvatsku.",
       unpriced:
         "Za %{count} od njih cijenu dostave ne znamo ili je ne možemo preračunati u " <>
           "eure.",
@@ -77,7 +77,7 @@ defmodule TcgCheapWeb.Articles.Croatia.BuyingAbroad do
       shops_caption: "s objavljenom cijenom dostave",
       free_label: "Besplatna dostava od",
       free_caption: "najniži prag među trgovinama s cijenom dostave",
-      stock_label: "Ponude na stanju",
+      stock_label: "Proizvodi i karte na stanju",
       stock_caption: "u trgovinama s cijenom dostave",
       customs_heading: "Carina i PDV",
       customs: [
