@@ -173,19 +173,23 @@ msgstr "več kot 50 kart"
 
 #. card
 msgid "Reference cards"
-msgstr "referenčne karte"
+msgstr "(pomožne)"
 
 #. card
 msgid "reference cards"
-msgstr "referenčne karte"
+msgstr "(pomožne)"
 
 #. card
 msgid "Trainer cards"
-msgstr "Trainer karte"
+msgstr "tipa Trainer"
 
 #. contents item
 msgid "151 mini tin"
-msgstr "151 Mini Tin"
+msgid_plural "151 mini tin"
+msgstr[0] "151 Mini Tin"
+msgstr[1] "151 Mini Tin"
+msgstr[2] "151 Mini Tin"
+msgstr[3] "151 Mini Tin"
 
 #. contents item
 msgid "3 losowe karty z Classic Collection (30th Celebration)"
@@ -193,7 +197,11 @@ msgstr "3 naključne karte iz Classic Collection (30th Celebration)"
 
 #. contents item
 msgid "3-card fun pack"
-msgstr "fun pack s 3 kartami"
+msgid_plural "3-card fun pack"
+msgstr[0] "fun packov s 3 kartami"
+msgstr[1] "fun pack s 3 kartami"
+msgstr[2] "fun packa s 3 kartami"
+msgstr[3] "fun packi s 3 kartami"
 
 #. contents item
 msgid "accessory box"
@@ -245,19 +253,35 @@ msgstr "list z nasveti za gradnjo decka"
 
 #. contents item
 msgid "arkusz żetonów obrażeń i znaczników"
-msgstr "pola žetonov poškodb in oznak"
+msgid_plural "arkusz żetonów obrażeń i znaczników"
+msgstr[0] "pol žetonov poškodb in oznak"
+msgstr[1] "pola žetonov poškodb in oznak"
+msgstr[2] "poli žetonov poškodb in oznak"
+msgstr[3] "pole žetonov poškodb in oznak"
 
 #. contents item
 msgid "arkusz żetonów obrażeń i znaczników stanów"
-msgstr "pola žetonov poškodb in oznak stanj"
+msgid_plural "arkusz żetonów obrażeń i znaczników stanów"
+msgstr[0] "pol žetonov poškodb in oznak stanj"
+msgstr[1] "pola žetonov poškodb in oznak stanj"
+msgstr[2] "poli žetonov poškodb in oznak stanj"
+msgstr[3] "pole žetonov poškodb in oznak stanj"
 
 #. contents item
 msgid "booster Pokémon TCG (różne dodatki)"
-msgstr "booster Pokémon TCG (različni seti)"
+msgid_plural "booster Pokémon TCG (różne dodatki)"
+msgstr[0] "boosterjev Pokémon TCG (različni seti)"
+msgstr[1] "booster Pokémon TCG (različni seti)"
+msgstr[2] "boosterja Pokémon TCG (različni seti)"
+msgstr[3] "boosterji Pokémon TCG (različni seti)"
 
 #. contents item
 msgid "booster z serii Sword & Shield (różne dodatki)"
-msgstr "booster iz serije Sword & Shield (različni seti)"
+msgid_plural "booster z serii Sword & Shield (różne dodatki)"
+msgstr[0] "boosterjev iz serije Sword & Shield (različni seti)"
+msgstr[1] "booster iz serije Sword & Shield (različni seti)"
+msgstr[2] "boosterja iz serije Sword & Shield (različni seti)"
+msgstr[3] "boosterji iz serije Sword & Shield (različni seti)"
 
 #. contents item
 msgid "broszura World Championships 2022"
@@ -273,7 +297,11 @@ msgstr "brošura World Championships 2025"
 
 #. contents item
 msgid "czerwona koperta (hongbao)"
-msgstr "rdeča kuverta (hongbao)"
+msgid_plural "czerwona koperta (hongbao)"
+msgstr[0] "rdečih kuvert (hongbao)"
+msgstr[1] "rdeča kuverta (hongbao)"
+msgstr[2] "rdeči kuverti (hongbao)"
+msgstr[3] "rdeče kuverte (hongbao)"
 
 #. contents item
 msgid "display 36 boosterów Pitch Black"
@@ -281,7 +309,11 @@ msgstr "booster box Pitch Black (36 boosterjev)"
 
 #. contents item
 msgid "dodatkowe karty Trenera"
-msgstr "dodatne Trainer karte"
+msgid_plural "dodatkowe karty Trenera"
+msgstr[0] "dodatnih Trainer kart"
+msgstr[1] "dodatne Trainer karte"
+msgstr[2] "dodatni Trainer karti"
+msgstr[3] "dodatne Trainer karte"
 
 #. contents item
 msgid "dwustronne tekturowe tło do ekspozycji"
@@ -393,15 +425,27 @@ msgstr "karta Pokémon, ki ustreza figurici"
 
 #. contents item
 msgid "karta Pokémon Tool (foil)"
-msgstr "karta Pokémon Tool (foil)"
+msgid_plural "karta Pokémon Tool (foil)"
+msgstr[0] "kart Pokémon Tool (foil)"
+msgstr[1] "karta Pokémon Tool (foil)"
+msgstr[2] "karti Pokémon Tool (foil)"
+msgstr[3] "karte Pokémon Tool (foil)"
 
 #. contents item
 msgid "karta pomocnicza"
-msgstr "pomožna karta"
+msgid_plural "karta pomocnicza"
+msgstr[0] "pomožnih kart"
+msgstr[1] "pomožna karta"
+msgstr[2] "pomožni karti"
+msgstr[3] "pomožne karte"
 
 #. contents item
 msgid "karta pomocnicza z zasadami"
-msgstr "pomožna karta s pravili"
+msgid_plural "karta pomocnicza z zasadami"
+msgstr[0] "pomožnih kart s pravili"
+msgstr[1] "pomožna karta s pravili"
+msgstr[2] "pomožni karti s pravili"
+msgstr[3] "pomožne karte s pravili"
 
 #. contents item
 msgid "karta promo z talii (Miraidon, Dhelmise, Slowbro lub Bastiodon)"
@@ -409,11 +453,19 @@ msgstr "promo karta iz decka (Miraidon, Dhelmise, Slowbro ali Bastiodon)"
 
 #. contents item
 msgid "karta z ilustracją z minipuszki"
-msgstr "karta z ilustracijo iz mini tina"
+msgid_plural "karta z ilustracją z minipuszki"
+msgstr[0] "kart z ilustracijo iz mini tina"
+msgstr[1] "karta z ilustracijo iz mini tina"
+msgstr[2] "karti z ilustracijo iz mini tina"
+msgstr[3] "karte z ilustracijo iz mini tina"
 
 #. contents item
 msgid "karta z ilustracją z puszki"
-msgstr "karta z ilustracijo iz tina"
+msgid_plural "karta z ilustracją z puszki"
+msgstr[0] "kart z ilustracijo iz tina"
+msgstr[1] "karta z ilustracijo iz tina"
+msgstr[2] "karti z ilustracijo iz tina"
+msgstr[3] "karte z ilustracijo iz tina"
 
 #. contents item
 msgid "karta z ilustracją z puszki (Alomomola)"
@@ -661,7 +713,11 @@ msgstr "karta z ilustracijo iz tina (Venusaur)"
 
 #. contents item
 msgid "karty pomocnicze z zasadami"
-msgstr "pomožne karte s pravili"
+msgid_plural "karty pomocnicze z zasadami"
+msgstr[0] "pomožnih kart s pravili"
+msgstr[1] "pomožne karte s pravili"
+msgstr[2] "pomožni karti s pravili"
+msgstr[3] "pomožne karte s pravili"
 
 #. contents item
 msgid "koszulka ochronna na kartę"
@@ -681,7 +737,11 @@ msgstr "naključna figurica Pikachuja (1 od 13, med njimi 1 skrita)"
 
 #. contents item
 msgid "losowa karta holo z dodatku 30th Celebration"
-msgstr "naključna karta holo iz seta 30th Celebration"
+msgid_plural "losowa karta holo z dodatku 30th Celebration"
+msgstr[0] "naključnih kart holo iz seta 30th Celebration"
+msgstr[1] "naključna karta holo iz seta 30th Celebration"
+msgstr[2] "naključni karti holo iz seta 30th Celebration"
+msgstr[3] "naključne karte holo iz seta 30th Celebration"
 
 #. contents item
 msgid "losowa karta holo z dodatku Blade Awakening (1 z 30)"
@@ -697,27 +757,51 @@ msgstr "naključna karta holo iz seta Chasing Glory Together (1 od 30)"
 
 #. contents item
 msgid "losowa karta holo z dodatku Gem Pack Vol. 1"
-msgstr "naključna karta holo iz seta Gem Pack Vol. 1"
+msgid_plural "losowa karta holo z dodatku Gem Pack Vol. 1"
+msgstr[0] "naključnih kart holo iz seta Gem Pack Vol. 1"
+msgstr[1] "naključna karta holo iz seta Gem Pack Vol. 1"
+msgstr[2] "naključni karti holo iz seta Gem Pack Vol. 1"
+msgstr[3] "naključne karte holo iz seta Gem Pack Vol. 1"
 
 #. contents item
 msgid "losowa karta holo z dodatku Gem Pack Vol. 2"
-msgstr "naključna karta holo iz seta Gem Pack Vol. 2"
+msgid_plural "losowa karta holo z dodatku Gem Pack Vol. 2"
+msgstr[0] "naključnih kart holo iz seta Gem Pack Vol. 2"
+msgstr[1] "naključna karta holo iz seta Gem Pack Vol. 2"
+msgstr[2] "naključni karti holo iz seta Gem Pack Vol. 2"
+msgstr[3] "naključne karte holo iz seta Gem Pack Vol. 2"
 
 #. contents item
 msgid "losowa karta holo z dodatku Gem Pack Vol. 3"
-msgstr "naključna karta holo iz seta Gem Pack Vol. 3"
+msgid_plural "losowa karta holo z dodatku Gem Pack Vol. 3"
+msgstr[0] "naključnih kart holo iz seta Gem Pack Vol. 3"
+msgstr[1] "naključna karta holo iz seta Gem Pack Vol. 3"
+msgstr[2] "naključni karti holo iz seta Gem Pack Vol. 3"
+msgstr[3] "naključne karte holo iz seta Gem Pack Vol. 3"
 
 #. contents item
 msgid "losowa karta holo z dodatku Gem Pack Vol. 4"
-msgstr "naključna karta holo iz seta Gem Pack Vol. 4"
+msgid_plural "losowa karta holo z dodatku Gem Pack Vol. 4"
+msgstr[0] "naključnih kart holo iz seta Gem Pack Vol. 4"
+msgstr[1] "naključna karta holo iz seta Gem Pack Vol. 4"
+msgstr[2] "naključni karti holo iz seta Gem Pack Vol. 4"
+msgstr[3] "naključne karte holo iz seta Gem Pack Vol. 4"
 
 #. contents item
 msgid "losowa karta holo z dodatku Gem Pack Vol. 5"
-msgstr "naključna karta holo iz seta Gem Pack Vol. 5"
+msgid_plural "losowa karta holo z dodatku Gem Pack Vol. 5"
+msgstr[0] "naključnih kart holo iz seta Gem Pack Vol. 5"
+msgstr[1] "naključna karta holo iz seta Gem Pack Vol. 5"
+msgstr[2] "naključni karti holo iz seta Gem Pack Vol. 5"
+msgstr[3] "naključne karte holo iz seta Gem Pack Vol. 5"
 
 #. contents item
 msgid "losowa karta holo z dodatku Gem Pack Vol. 6"
-msgstr "naključna karta holo iz seta Gem Pack Vol. 6"
+msgid_plural "losowa karta holo z dodatku Gem Pack Vol. 6"
+msgstr[0] "naključnih kart holo iz seta Gem Pack Vol. 6"
+msgstr[1] "naključna karta holo iz seta Gem Pack Vol. 6"
+msgstr[2] "naključni karti holo iz seta Gem Pack Vol. 6"
+msgstr[3] "naključne karte holo iz seta Gem Pack Vol. 6"
 
 #. contents item
 msgid "losowa karta Pikachu (jedna z 30 wersji)"
@@ -737,455 +821,907 @@ msgstr "naključna karta Special Illustration holo (1 od 8)"
 
 #. contents item
 msgid "losowa karta z dodatku 151"
-msgstr "naključna karta iz seta 151"
+msgid_plural "losowa karta z dodatku 151"
+msgstr[0] "naključnih kart iz seta 151"
+msgstr[1] "naključna karta iz seta 151"
+msgstr[2] "naključni karti iz seta 151"
+msgstr[3] "naključne karte iz seta 151"
 
 #. contents item
 msgid "losowa karta z dodatku 30th Celebration"
-msgstr "naključna karta iz seta 30th Celebration"
+msgid_plural "losowa karta z dodatku 30th Celebration"
+msgstr[0] "naključnih kart iz seta 30th Celebration"
+msgstr[1] "naključna karta iz seta 30th Celebration"
+msgstr[2] "naključni karti iz seta 30th Celebration"
+msgstr[3] "naključne karte iz seta 30th Celebration"
 
 #. contents item
 msgid "losowa karta z dodatku Abyss Eye"
-msgstr "naključna karta iz seta Abyss Eye"
+msgid_plural "losowa karta z dodatku Abyss Eye"
+msgstr[0] "naključnih kart iz seta Abyss Eye"
+msgstr[1] "naključna karta iz seta Abyss Eye"
+msgstr[2] "naključni karti iz seta Abyss Eye"
+msgstr[3] "naključne karte iz seta Abyss Eye"
 
 #. contents item
 msgid "losowa karta z dodatku Ancient Roar"
-msgstr "naključna karta iz seta Ancient Roar"
+msgid_plural "losowa karta z dodatku Ancient Roar"
+msgstr[0] "naključnih kart iz seta Ancient Roar"
+msgstr[1] "naključna karta iz seta Ancient Roar"
+msgstr[2] "naključni karti iz seta Ancient Roar"
+msgstr[3] "naključne karte iz seta Ancient Roar"
 
 #. contents item
 msgid "losowa karta z dodatku Ascended Heroes"
-msgstr "naključna karta iz seta Ascended Heroes"
+msgid_plural "losowa karta z dodatku Ascended Heroes"
+msgstr[0] "naključnih kart iz seta Ascended Heroes"
+msgstr[1] "naključna karta iz seta Ascended Heroes"
+msgstr[2] "naključni karti iz seta Ascended Heroes"
+msgstr[3] "naključne karte iz seta Ascended Heroes"
 
 #. contents item
 msgid "losowa karta z dodatku Astral Radiance"
-msgstr "naključna karta iz seta Astral Radiance"
+msgid_plural "losowa karta z dodatku Astral Radiance"
+msgstr[0] "naključnih kart iz seta Astral Radiance"
+msgstr[1] "naključna karta iz seta Astral Radiance"
+msgstr[2] "naključni karti iz seta Astral Radiance"
+msgstr[3] "naključne karte iz seta Astral Radiance"
 
 #. contents item
 msgid "losowa karta z dodatku Battle Partners"
-msgstr "naključna karta iz seta Battle Partners"
+msgid_plural "losowa karta z dodatku Battle Partners"
+msgstr[0] "naključnih kart iz seta Battle Partners"
+msgstr[1] "naključna karta iz seta Battle Partners"
+msgstr[2] "naključni karti iz seta Battle Partners"
+msgstr[3] "naključne karte iz seta Battle Partners"
 
 #. contents item
 msgid "losowa karta z dodatku Battle Region"
-msgstr "naključna karta iz seta Battle Region"
+msgid_plural "losowa karta z dodatku Battle Region"
+msgstr[0] "naključnih kart iz seta Battle Region"
+msgstr[1] "naključna karta iz seta Battle Region"
+msgstr[2] "naključni karti iz seta Battle Region"
+msgstr[3] "naključne karte iz seta Battle Region"
 
 #. contents item
 msgid "losowa karta z dodatku Battle Styles"
-msgstr "naključna karta iz seta Battle Styles"
+msgid_plural "losowa karta z dodatku Battle Styles"
+msgstr[0] "naključnih kart iz seta Battle Styles"
+msgstr[1] "naključna karta iz seta Battle Styles"
+msgstr[2] "naključni karti iz seta Battle Styles"
+msgstr[3] "naključne karte iz seta Battle Styles"
 
 #. contents item
 msgid "losowa karta z dodatku Black Bolt"
-msgstr "naključna karta iz seta Black Bolt"
+msgid_plural "losowa karta z dodatku Black Bolt"
+msgstr[0] "naključnih kart iz seta Black Bolt"
+msgstr[1] "naključna karta iz seta Black Bolt"
+msgstr[2] "naključni karti iz seta Black Bolt"
+msgstr[3] "naključne karte iz seta Black Bolt"
 
 #. contents item
 msgid "losowa karta z dodatku Blade Awakening (w tym 1 holo)"
-msgstr "naključna karta iz seta Blade Awakening (med njimi 1 holo)"
+msgid_plural "losowa karta z dodatku Blade Awakening (w tym 1 holo)"
+msgstr[0] "naključnih kart iz seta Blade Awakening (med njimi 1 holo)"
+msgstr[1] "naključna karta iz seta Blade Awakening (med njimi 1 holo)"
+msgstr[2] "naključni karti iz seta Blade Awakening (med njimi 1 holo)"
+msgstr[3] "naključne karte iz seta Blade Awakening (med njimi 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Bonus Round (w tym 1 holo)"
-msgstr "naključna karta iz seta Bonus Round (med njimi 1 holo)"
+msgid_plural "losowa karta z dodatku Bonus Round (w tym 1 holo)"
+msgstr[0] "naključnih kart iz seta Bonus Round (med njimi 1 holo)"
+msgstr[1] "naključna karta iz seta Bonus Round (med njimi 1 holo)"
+msgstr[2] "naključni karti iz seta Bonus Round (med njimi 1 holo)"
+msgstr[3] "naključne karte iz seta Bonus Round (med njimi 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Brilliant Counterattack (w tym 2 holo)"
-msgstr "naključna karta iz seta Brilliant Counterattack (med njimi 2 holo)"
+msgid_plural "losowa karta z dodatku Brilliant Counterattack (w tym 2 holo)"
+msgstr[0] "naključnih kart iz seta Brilliant Counterattack (med njimi 2 holo)"
+msgstr[1] "naključna karta iz seta Brilliant Counterattack (med njimi 2 holo)"
+msgstr[2] "naključni karti iz seta Brilliant Counterattack (med njimi 2 holo)"
+msgstr[3] "naključne karte iz seta Brilliant Counterattack (med njimi 2 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Brilliant Fantasy (w tym 1 holo)"
-msgstr "naključna karta iz seta Brilliant Fantasy (med njimi 1 holo)"
+msgid_plural "losowa karta z dodatku Brilliant Fantasy (w tym 1 holo)"
+msgstr[0] "naključnih kart iz seta Brilliant Fantasy (med njimi 1 holo)"
+msgstr[1] "naključna karta iz seta Brilliant Fantasy (med njimi 1 holo)"
+msgstr[2] "naključni karti iz seta Brilliant Fantasy (med njimi 1 holo)"
+msgstr[3] "naključne karte iz seta Brilliant Fantasy (med njimi 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Brilliant Fantasy (w tym 6 holo)"
-msgstr "naključna karta iz seta Brilliant Fantasy (med njimi 6 holo)"
+msgid_plural "losowa karta z dodatku Brilliant Fantasy (w tym 6 holo)"
+msgstr[0] "naključnih kart iz seta Brilliant Fantasy (med njimi 6 holo)"
+msgstr[1] "naključna karta iz seta Brilliant Fantasy (med njimi 6 holo)"
+msgstr[2] "naključni karti iz seta Brilliant Fantasy (med njimi 6 holo)"
+msgstr[3] "naključne karte iz seta Brilliant Fantasy (med njimi 6 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Brilliant Stars"
-msgstr "naključna karta iz seta Brilliant Stars"
+msgid_plural "losowa karta z dodatku Brilliant Stars"
+msgstr[0] "naključnih kart iz seta Brilliant Stars"
+msgstr[1] "naključna karta iz seta Brilliant Stars"
+msgstr[2] "naključni karti iz seta Brilliant Stars"
+msgstr[3] "naključne karte iz seta Brilliant Stars"
 
 #. contents item
 msgid "losowa karta z dodatku Celebrations"
-msgstr "naključna karta iz seta Celebrations"
+msgid_plural "losowa karta z dodatku Celebrations"
+msgstr[0] "naključnih kart iz seta Celebrations"
+msgstr[1] "naključna karta iz seta Celebrations"
+msgstr[2] "naključni karti iz seta Celebrations"
+msgstr[3] "naključne karte iz seta Celebrations"
 
 #. contents item
 msgid "losowa karta z dodatku Chaos Rising"
-msgstr "naključna karta iz seta Chaos Rising"
+msgid_plural "losowa karta z dodatku Chaos Rising"
+msgstr[0] "naključnih kart iz seta Chaos Rising"
+msgstr[1] "naključna karta iz seta Chaos Rising"
+msgstr[2] "naključni karti iz seta Chaos Rising"
+msgstr[3] "naključne karte iz seta Chaos Rising"
 
 #. contents item
 msgid "losowa karta z dodatku Chasing Glory Together (w tym 1 holo)"
-msgstr "naključna karta iz seta Chasing Glory Together (med njimi 1 holo)"
+msgid_plural "losowa karta z dodatku Chasing Glory Together (w tym 1 holo)"
+msgstr[0] "naključnih kart iz seta Chasing Glory Together (med njimi 1 holo)"
+msgstr[1] "naključna karta iz seta Chasing Glory Together (med njimi 1 holo)"
+msgstr[2] "naključni karti iz seta Chasing Glory Together (med njimi 1 holo)"
+msgstr[3] "naključne karte iz seta Chasing Glory Together (med njimi 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Chasing Glory Together (w tym 6 holo)"
-msgstr "naključna karta iz seta Chasing Glory Together (med njimi 6 holo)"
+msgid_plural "losowa karta z dodatku Chasing Glory Together (w tym 6 holo)"
+msgstr[0] "naključnih kart iz seta Chasing Glory Together (med njimi 6 holo)"
+msgstr[1] "naključna karta iz seta Chasing Glory Together (med njimi 6 holo)"
+msgstr[2] "naključni karti iz seta Chasing Glory Together (med njimi 6 holo)"
+msgstr[3] "naključne karte iz seta Chasing Glory Together (med njimi 6 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Chilling Reign"
-msgstr "naključna karta iz seta Chilling Reign"
+msgid_plural "losowa karta z dodatku Chilling Reign"
+msgstr[0] "naključnih kart iz seta Chilling Reign"
+msgstr[1] "naključna karta iz seta Chilling Reign"
+msgstr[2] "naključni karti iz seta Chilling Reign"
+msgstr[3] "naključne karte iz seta Chilling Reign"
 
 #. contents item
 msgid "losowa karta z dodatku Clay Burst"
-msgstr "naključna karta iz seta Clay Burst"
+msgid_plural "losowa karta z dodatku Clay Burst"
+msgstr[0] "naključnih kart iz seta Clay Burst"
+msgstr[1] "naključna karta iz seta Clay Burst"
+msgstr[2] "naključni karti iz seta Clay Burst"
+msgstr[3] "naključne karte iz seta Clay Burst"
 
 #. contents item
 msgid "losowa karta z dodatku Collect 151 Gathering (w tym 1 holo)"
-msgstr "naključna karta iz seta Collect 151 Gathering (med njimi 1 holo)"
+msgid_plural "losowa karta z dodatku Collect 151 Gathering (w tym 1 holo)"
+msgstr[0] "naključnih kart iz seta Collect 151 Gathering (med njimi 1 holo)"
+msgstr[1] "naključna karta iz seta Collect 151 Gathering (med njimi 1 holo)"
+msgstr[2] "naključni karti iz seta Collect 151 Gathering (med njimi 1 holo)"
+msgstr[3] "naključne karte iz seta Collect 151 Gathering (med njimi 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Collect 151 Journey (w tym 1 holo)"
-msgstr "naključna karta iz seta Collect 151 Journey (med njimi 1 holo)"
+msgid_plural "losowa karta z dodatku Collect 151 Journey (w tym 1 holo)"
+msgstr[0] "naključnih kart iz seta Collect 151 Journey (med njimi 1 holo)"
+msgstr[1] "naključna karta iz seta Collect 151 Journey (med njimi 1 holo)"
+msgstr[2] "naključni karti iz seta Collect 151 Journey (med njimi 1 holo)"
+msgstr[3] "naključne karte iz seta Collect 151 Journey (med njimi 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Collect 151 Journey (w tym 7 holo)"
-msgstr "naključna karta iz seta Collect 151 Journey (med njimi 7 holo)"
+msgid_plural "losowa karta z dodatku Collect 151 Journey (w tym 7 holo)"
+msgstr[0] "naključnih kart iz seta Collect 151 Journey (med njimi 7 holo)"
+msgstr[1] "naključna karta iz seta Collect 151 Journey (med njimi 7 holo)"
+msgstr[2] "naključni karti iz seta Collect 151 Journey (med njimi 7 holo)"
+msgstr[3] "naključne karte iz seta Collect 151 Journey (med njimi 7 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Crimson Haze"
-msgstr "naključna karta iz seta Crimson Haze"
+msgid_plural "losowa karta z dodatku Crimson Haze"
+msgstr[0] "naključnih kart iz seta Crimson Haze"
+msgstr[1] "naključna karta iz seta Crimson Haze"
+msgstr[2] "naključni karti iz seta Crimson Haze"
+msgstr[3] "naključne karte iz seta Crimson Haze"
 
 #. contents item
 msgid "losowa karta z dodatku Crown Zenith"
-msgstr "naključna karta iz seta Crown Zenith"
+msgid_plural "losowa karta z dodatku Crown Zenith"
+msgstr[0] "naključnih kart iz seta Crown Zenith"
+msgstr[1] "naključna karta iz seta Crown Zenith"
+msgstr[2] "naključni karti iz seta Crown Zenith"
+msgstr[3] "naključne karte iz seta Crown Zenith"
 
 #. contents item
 msgid "losowa karta z dodatku Cyber Judge"
-msgstr "naključna karta iz seta Cyber Judge"
+msgid_plural "losowa karta z dodatku Cyber Judge"
+msgstr[0] "naključnih kart iz seta Cyber Judge"
+msgstr[1] "naključna karta iz seta Cyber Judge"
+msgstr[2] "naključni karti iz seta Cyber Judge"
+msgstr[3] "naključne karte iz seta Cyber Judge"
 
 #. contents item
 msgid "losowa karta z dodatku Dark Crystal Blaze (w tym 1 holo)"
-msgstr "naključna karta iz seta Dark Crystal Blaze (med njimi 1 holo)"
+msgid_plural "losowa karta z dodatku Dark Crystal Blaze (w tym 1 holo)"
+msgstr[0] "naključnih kart iz seta Dark Crystal Blaze (med njimi 1 holo)"
+msgstr[1] "naključna karta iz seta Dark Crystal Blaze (med njimi 1 holo)"
+msgstr[2] "naključni karti iz seta Dark Crystal Blaze (med njimi 1 holo)"
+msgstr[3] "naključne karte iz seta Dark Crystal Blaze (med njimi 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Dark Crystal Blaze (w tym 6 holo)"
-msgstr "naključna karta iz seta Dark Crystal Blaze (med njimi 6 holo)"
+msgid_plural "losowa karta z dodatku Dark Crystal Blaze (w tym 6 holo)"
+msgstr[0] "naključnih kart iz seta Dark Crystal Blaze (med njimi 6 holo)"
+msgstr[1] "naključna karta iz seta Dark Crystal Blaze (med njimi 6 holo)"
+msgstr[2] "naključni karti iz seta Dark Crystal Blaze (med njimi 6 holo)"
+msgstr[3] "naključne karte iz seta Dark Crystal Blaze (med njimi 6 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Dark Phantasma"
-msgstr "naključna karta iz seta Dark Phantasma"
+msgid_plural "losowa karta z dodatku Dark Phantasma"
+msgstr[0] "naključnih kart iz seta Dark Phantasma"
+msgstr[1] "naključna karta iz seta Dark Phantasma"
+msgstr[2] "naključni karti iz seta Dark Phantasma"
+msgstr[3] "naključne karte iz seta Dark Phantasma"
 
 #. contents item
 msgid "losowa karta z dodatku Darkness Ablaze"
-msgstr "naključna karta iz seta Darkness Ablaze"
+msgid_plural "losowa karta z dodatku Darkness Ablaze"
+msgstr[0] "naključnih kart iz seta Darkness Ablaze"
+msgstr[1] "naključna karta iz seta Darkness Ablaze"
+msgstr[2] "naključni karti iz seta Darkness Ablaze"
+msgstr[3] "naključne karte iz seta Darkness Ablaze"
 
 #. contents item
 msgid "losowa karta z dodatku Delta Reign"
-msgstr "naključna karta iz seta Delta Reign"
+msgid_plural "losowa karta z dodatku Delta Reign"
+msgstr[0] "naključnih kart iz seta Delta Reign"
+msgstr[1] "naključna karta iz seta Delta Reign"
+msgstr[2] "naključni karti iz seta Delta Reign"
+msgstr[3] "naključne karte iz seta Delta Reign"
 
 #. contents item
 msgid "losowa karta z dodatku Destined Rivals"
-msgstr "naključna karta iz seta Destined Rivals"
+msgid_plural "losowa karta z dodatku Destined Rivals"
+msgstr[0] "naključnih kart iz seta Destined Rivals"
+msgstr[1] "naključna karta iz seta Destined Rivals"
+msgstr[2] "naključni karti iz seta Destined Rivals"
+msgstr[3] "naključne karte iz seta Destined Rivals"
 
 #. contents item
 msgid "losowa karta z dodatku Eevee Heroes"
-msgstr "naključna karta iz seta Eevee Heroes"
+msgid_plural "losowa karta z dodatku Eevee Heroes"
+msgstr[0] "naključnih kart iz seta Eevee Heroes"
+msgstr[1] "naključna karta iz seta Eevee Heroes"
+msgstr[2] "naključni karti iz seta Eevee Heroes"
+msgstr[3] "naključne karte iz seta Eevee Heroes"
 
 #. contents item
 msgid "losowa karta z dodatku Eternal Birth (w tym 1 holo)"
-msgstr "naključna karta iz seta Eternal Birth (med njimi 1 holo)"
+msgid_plural "losowa karta z dodatku Eternal Birth (w tym 1 holo)"
+msgstr[0] "naključnih kart iz seta Eternal Birth (med njimi 1 holo)"
+msgstr[1] "naključna karta iz seta Eternal Birth (med njimi 1 holo)"
+msgstr[2] "naključni karti iz seta Eternal Birth (med njimi 1 holo)"
+msgstr[3] "naključne karte iz seta Eternal Birth (med njimi 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Evolving Skies"
-msgstr "naključna karta iz seta Evolving Skies"
+msgid_plural "losowa karta z dodatku Evolving Skies"
+msgstr[0] "naključnih kart iz seta Evolving Skies"
+msgstr[1] "naključna karta iz seta Evolving Skies"
+msgstr[2] "naključni karti iz seta Evolving Skies"
+msgstr[3] "naključne karte iz seta Evolving Skies"
 
 #. contents item
 msgid "losowa karta z dodatku Fearless Terastal (w tym 1 holo)"
-msgstr "naključna karta iz seta Fearless Terastal (med njimi 1 holo)"
+msgid_plural "losowa karta z dodatku Fearless Terastal (w tym 1 holo)"
+msgstr[0] "naključnih kart iz seta Fearless Terastal (med njimi 1 holo)"
+msgstr[1] "naključna karta iz seta Fearless Terastal (med njimi 1 holo)"
+msgstr[2] "naključni karti iz seta Fearless Terastal (med njimi 1 holo)"
+msgstr[3] "naključne karte iz seta Fearless Terastal (med njimi 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Flashfire"
-msgstr "naključna karta iz seta Flashfire"
+msgid_plural "losowa karta z dodatku Flashfire"
+msgstr[0] "naključnih kart iz seta Flashfire"
+msgstr[1] "naključna karta iz seta Flashfire"
+msgstr[2] "naključni karti iz seta Flashfire"
+msgstr[3] "naključne karte iz seta Flashfire"
 
 #. contents item
 msgid "losowa karta z dodatku Flowing Fists"
-msgstr "naključna karta iz seta Flowing Fists"
+msgid_plural "losowa karta z dodatku Flowing Fists"
+msgstr[0] "naključnih kart iz seta Flowing Fists"
+msgstr[1] "naključna karta iz seta Flowing Fists"
+msgstr[2] "naključni karti iz seta Flowing Fists"
+msgstr[3] "naključne karte iz seta Flowing Fists"
 
 #. contents item
 msgid "losowa karta z dodatku Furious Fists"
-msgstr "naključna karta iz seta Furious Fists"
+msgid_plural "losowa karta z dodatku Furious Fists"
+msgstr[0] "naključnih kart iz seta Furious Fists"
+msgstr[1] "naključna karta iz seta Furious Fists"
+msgstr[2] "naključni karti iz seta Furious Fists"
+msgstr[3] "naključne karte iz seta Furious Fists"
 
 #. contents item
 msgid "losowa karta z dodatku Fusion Arts"
-msgstr "naključna karta iz seta Fusion Arts"
+msgid_plural "losowa karta z dodatku Fusion Arts"
+msgstr[0] "naključnih kart iz seta Fusion Arts"
+msgstr[1] "naključna karta iz seta Fusion Arts"
+msgstr[2] "naključni karti iz seta Fusion Arts"
+msgstr[3] "naključne karte iz seta Fusion Arts"
 
 #. contents item
 msgid "losowa karta z dodatku Fusion Strike"
-msgstr "naključna karta iz seta Fusion Strike"
+msgid_plural "losowa karta z dodatku Fusion Strike"
+msgstr[0] "naključnih kart iz seta Fusion Strike"
+msgstr[1] "naključna karta iz seta Fusion Strike"
+msgstr[2] "naključni karti iz seta Fusion Strike"
+msgstr[3] "naključne karte iz seta Fusion Strike"
 
 #. contents item
 msgid "losowa karta z dodatku Future Flash"
-msgstr "naključna karta iz seta Future Flash"
+msgid_plural "losowa karta z dodatku Future Flash"
+msgstr[0] "naključnih kart iz seta Future Flash"
+msgstr[1] "naključna karta iz seta Future Flash"
+msgstr[2] "naključni karti iz seta Future Flash"
+msgstr[3] "naključne karte iz seta Future Flash"
 
 #. contents item
 msgid "losowa karta z dodatku Heat Wave Arena"
-msgstr "naključna karta iz seta Heat Wave Arena"
+msgid_plural "losowa karta z dodatku Heat Wave Arena"
+msgstr[0] "naključnih kart iz seta Heat Wave Arena"
+msgstr[1] "naključna karta iz seta Heat Wave Arena"
+msgstr[2] "naključni karti iz seta Heat Wave Arena"
+msgstr[3] "naključne karte iz seta Heat Wave Arena"
 
 #. contents item
 msgid "losowa karta z dodatku Hidden Fates"
-msgstr "naključna karta iz seta Hidden Fates"
+msgid_plural "losowa karta z dodatku Hidden Fates"
+msgstr[0] "naključnih kart iz seta Hidden Fates"
+msgstr[1] "naključna karta iz seta Hidden Fates"
+msgstr[2] "naključni karti iz seta Hidden Fates"
+msgstr[3] "naključne karte iz seta Hidden Fates"
 
 #. contents item
 msgid "losowa karta z dodatku Incandescent Arcana"
-msgstr "naključna karta iz seta Incandescent Arcana"
+msgid_plural "losowa karta z dodatku Incandescent Arcana"
+msgstr[0] "naključnih kart iz seta Incandescent Arcana"
+msgstr[1] "naključna karta iz seta Incandescent Arcana"
+msgstr[2] "naključni karti iz seta Incandescent Arcana"
+msgstr[3] "naključne karte iz seta Incandescent Arcana"
 
 #. contents item
 msgid "losowa karta z dodatku Inferno X"
-msgstr "naključna karta iz seta Inferno X"
+msgid_plural "losowa karta z dodatku Inferno X"
+msgstr[0] "naključnih kart iz seta Inferno X"
+msgstr[1] "naključna karta iz seta Inferno X"
+msgstr[2] "naključni karti iz seta Inferno X"
+msgstr[3] "naključne karte iz seta Inferno X"
 
 #. contents item
 msgid "losowa karta z dodatku Jet Black Spirit"
-msgstr "naključna karta iz seta Jet Black Spirit"
+msgid_plural "losowa karta z dodatku Jet Black Spirit"
+msgstr[0] "naključnih kart iz seta Jet Black Spirit"
+msgstr[1] "naključna karta iz seta Jet Black Spirit"
+msgstr[2] "naključni karti iz seta Jet Black Spirit"
+msgstr[3] "naključne karte iz seta Jet Black Spirit"
 
 #. contents item
 msgid "losowa karta z dodatku Journey Together"
-msgstr "naključna karta iz seta Journey Together"
+msgid_plural "losowa karta z dodatku Journey Together"
+msgstr[0] "naključnih kart iz seta Journey Together"
+msgstr[1] "naključna karta iz seta Journey Together"
+msgstr[2] "naključni karti iz seta Journey Together"
+msgstr[3] "naključne karte iz seta Journey Together"
 
 #. contents item
 msgid "losowa karta z dodatku Lost Abyss"
-msgstr "naključna karta iz seta Lost Abyss"
+msgid_plural "losowa karta z dodatku Lost Abyss"
+msgstr[0] "naključnih kart iz seta Lost Abyss"
+msgstr[1] "naključna karta iz seta Lost Abyss"
+msgstr[2] "naključni karti iz seta Lost Abyss"
+msgstr[3] "naključne karte iz seta Lost Abyss"
 
 #. contents item
 msgid "losowa karta z dodatku Lost Origin"
-msgstr "naključna karta iz seta Lost Origin"
+msgid_plural "losowa karta z dodatku Lost Origin"
+msgstr[0] "naključnih kart iz seta Lost Origin"
+msgstr[1] "naključna karta iz seta Lost Origin"
+msgstr[2] "naključni karti iz seta Lost Origin"
+msgstr[3] "naključne karte iz seta Lost Origin"
 
 #. contents item
 msgid "losowa karta z dodatku Mask of Change"
-msgstr "naključna karta iz seta Mask of Change"
+msgid_plural "losowa karta z dodatku Mask of Change"
+msgstr[0] "naključnih kart iz seta Mask of Change"
+msgstr[1] "naključna karta iz seta Mask of Change"
+msgstr[2] "naključni karti iz seta Mask of Change"
+msgstr[3] "naključne karte iz seta Mask of Change"
 
 #. contents item
 msgid "losowa karta z dodatku Mega Brave"
-msgstr "naključna karta iz seta Mega Brave"
+msgid_plural "losowa karta z dodatku Mega Brave"
+msgstr[0] "naključnih kart iz seta Mega Brave"
+msgstr[1] "naključna karta iz seta Mega Brave"
+msgstr[2] "naključni karti iz seta Mega Brave"
+msgstr[3] "naključne karte iz seta Mega Brave"
 
 #. contents item
 msgid "losowa karta z dodatku MEGA Dream ex"
-msgstr "naključna karta iz seta MEGA Dream ex"
+msgid_plural "losowa karta z dodatku MEGA Dream ex"
+msgstr[0] "naključnih kart iz seta MEGA Dream ex"
+msgstr[1] "naključna karta iz seta MEGA Dream ex"
+msgstr[2] "naključni karti iz seta MEGA Dream ex"
+msgstr[3] "naključne karte iz seta MEGA Dream ex"
 
 #. contents item
 msgid "losowa karta z dodatku Mega Evolution"
-msgstr "naključna karta iz seta Mega Evolution"
+msgid_plural "losowa karta z dodatku Mega Evolution"
+msgstr[0] "naključnih kart iz seta Mega Evolution"
+msgstr[1] "naključna karta iz seta Mega Evolution"
+msgstr[2] "naključni karti iz seta Mega Evolution"
+msgstr[3] "naključne karte iz seta Mega Evolution"
 
 #. contents item
 msgid "losowa karta z dodatku Mega Symphonia"
-msgstr "naključna karta iz seta Mega Symphonia"
+msgid_plural "losowa karta z dodatku Mega Symphonia"
+msgstr[0] "naključnih kart iz seta Mega Symphonia"
+msgstr[1] "naključna karta iz seta Mega Symphonia"
+msgstr[2] "naključni karti iz seta Mega Symphonia"
+msgstr[3] "naključne karte iz seta Mega Symphonia"
 
 #. contents item
 msgid "losowa karta z dodatku Miracle Journey (w tym 1 holo)"
-msgstr "naključna karta iz seta Miracle Journey (med njimi 1 holo)"
+msgid_plural "losowa karta z dodatku Miracle Journey (w tym 1 holo)"
+msgstr[0] "naključnih kart iz seta Miracle Journey (med njimi 1 holo)"
+msgstr[1] "naključna karta iz seta Miracle Journey (med njimi 1 holo)"
+msgstr[2] "naključni karti iz seta Miracle Journey (med njimi 1 holo)"
+msgstr[3] "naključne karte iz seta Miracle Journey (med njimi 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Night Wanderer"
-msgstr "naključna karta iz seta Night Wanderer"
+msgid_plural "losowa karta z dodatku Night Wanderer"
+msgstr[0] "naključnih kart iz seta Night Wanderer"
+msgstr[1] "naključna karta iz seta Night Wanderer"
+msgstr[2] "naključni karti iz seta Night Wanderer"
+msgstr[3] "naključne karte iz seta Night Wanderer"
 
 #. contents item
 msgid "losowa karta z dodatku Nihil Zero"
-msgstr "naključna karta iz seta Nihil Zero"
+msgid_plural "losowa karta z dodatku Nihil Zero"
+msgstr[0] "naključnih kart iz seta Nihil Zero"
+msgstr[1] "naključna karta iz seta Nihil Zero"
+msgstr[2] "naključni karti iz seta Nihil Zero"
+msgstr[3] "naključne karte iz seta Nihil Zero"
 
 #. contents item
 msgid "losowa karta z dodatku Ninja Spinner"
-msgstr "naključna karta iz seta Ninja Spinner"
+msgid_plural "losowa karta z dodatku Ninja Spinner"
+msgstr[0] "naključnih kart iz seta Ninja Spinner"
+msgstr[1] "naključna karta iz seta Ninja Spinner"
+msgstr[2] "naključni karti iz seta Ninja Spinner"
+msgstr[3] "naključne karte iz seta Ninja Spinner"
 
 #. contents item
 msgid "losowa karta z dodatku Obsidian Flames"
-msgstr "naključna karta iz seta Obsidian Flames"
+msgid_plural "losowa karta z dodatku Obsidian Flames"
+msgstr[0] "naključnih kart iz seta Obsidian Flames"
+msgstr[1] "naključna karta iz seta Obsidian Flames"
+msgstr[2] "naključni karti iz seta Obsidian Flames"
+msgstr[3] "naključne karte iz seta Obsidian Flames"
 
 #. contents item
 msgid "losowa karta z dodatku Paldea Evolved"
-msgstr "naključna karta iz seta Paldea Evolved"
+msgid_plural "losowa karta z dodatku Paldea Evolved"
+msgstr[0] "naključnih kart iz seta Paldea Evolved"
+msgstr[1] "naključna karta iz seta Paldea Evolved"
+msgstr[2] "naključni karti iz seta Paldea Evolved"
+msgstr[3] "naključne karte iz seta Paldea Evolved"
 
 #. contents item
 msgid "losowa karta z dodatku Paldean Fates"
-msgstr "naključna karta iz seta Paldean Fates"
+msgid_plural "losowa karta z dodatku Paldean Fates"
+msgstr[0] "naključnih kart iz seta Paldean Fates"
+msgstr[1] "naključna karta iz seta Paldean Fates"
+msgstr[2] "naključni karti iz seta Paldean Fates"
+msgstr[3] "naključne karte iz seta Paldean Fates"
 
 #. contents item
 msgid "losowa karta z dodatku Paradigm Trigger"
-msgstr "naključna karta iz seta Paradigm Trigger"
+msgid_plural "losowa karta z dodatku Paradigm Trigger"
+msgstr[0] "naključnih kart iz seta Paradigm Trigger"
+msgstr[1] "naključna karta iz seta Paradigm Trigger"
+msgstr[2] "naključni karti iz seta Paradigm Trigger"
+msgstr[3] "naključne karte iz seta Paradigm Trigger"
 
 #. contents item
 msgid "losowa karta z dodatku Paradise Dragona"
-msgstr "naključna karta iz seta Paradise Dragona"
+msgid_plural "losowa karta z dodatku Paradise Dragona"
+msgstr[0] "naključnih kart iz seta Paradise Dragona"
+msgstr[1] "naključna karta iz seta Paradise Dragona"
+msgstr[2] "naključni karti iz seta Paradise Dragona"
+msgstr[3] "naključne karte iz seta Paradise Dragona"
 
 #. contents item
 msgid "losowa karta z dodatku Paradox Rift"
-msgstr "naključna karta iz seta Paradox Rift"
+msgid_plural "losowa karta z dodatku Paradox Rift"
+msgstr[0] "naključnih kart iz seta Paradox Rift"
+msgstr[1] "naključna karta iz seta Paradox Rift"
+msgstr[2] "naključni karti iz seta Paradox Rift"
+msgstr[3] "naključne karte iz seta Paradox Rift"
 
 #. contents item
 msgid "losowa karta z dodatku Perfect Order"
-msgstr "naključna karta iz seta Perfect Order"
+msgid_plural "losowa karta z dodatku Perfect Order"
+msgstr[0] "naključnih kart iz seta Perfect Order"
+msgstr[1] "naključna karta iz seta Perfect Order"
+msgstr[2] "naključni karti iz seta Perfect Order"
+msgstr[3] "naključne karte iz seta Perfect Order"
 
 #. contents item
 msgid "losowa karta z dodatku Phantasmal Flames"
-msgstr "naključna karta iz seta Phantasmal Flames"
+msgid_plural "losowa karta z dodatku Phantasmal Flames"
+msgstr[0] "naključnih kart iz seta Phantasmal Flames"
+msgstr[1] "naključna karta iz seta Phantasmal Flames"
+msgstr[2] "naključni karti iz seta Phantasmal Flames"
+msgstr[3] "naključne karte iz seta Phantasmal Flames"
 
 #. contents item
 msgid "losowa karta z dodatku Pitch Black"
-msgstr "naključna karta iz seta Pitch Black"
+msgid_plural "losowa karta z dodatku Pitch Black"
+msgstr[0] "naključnih kart iz seta Pitch Black"
+msgstr[1] "naključna karta iz seta Pitch Black"
+msgstr[2] "naključni karti iz seta Pitch Black"
+msgstr[3] "naključne karte iz seta Pitch Black"
 
 #. contents item
 msgid "losowa karta z dodatku Pokémon Card 151"
-msgstr "naključna karta iz seta Pokémon Card 151"
+msgid_plural "losowa karta z dodatku Pokémon Card 151"
+msgstr[0] "naključnih kart iz seta Pokémon Card 151"
+msgstr[1] "naključna karta iz seta Pokémon Card 151"
+msgstr[2] "naključni karti iz seta Pokémon Card 151"
+msgstr[3] "naključne karte iz seta Pokémon Card 151"
 
 #. contents item
 msgid "losowa karta z dodatku Pokémon GO"
-msgstr "naključna karta iz seta Pokémon GO"
+msgid_plural "losowa karta z dodatku Pokémon GO"
+msgstr[0] "naključnih kart iz seta Pokémon GO"
+msgstr[1] "naključna karta iz seta Pokémon GO"
+msgstr[2] "naključni karti iz seta Pokémon GO"
+msgstr[3] "naključne karte iz seta Pokémon GO"
 
 #. contents item
 msgid "losowa karta z dodatku Prismatic Evolutions"
-msgstr "naključna karta iz seta Prismatic Evolutions"
+msgid_plural "losowa karta z dodatku Prismatic Evolutions"
+msgstr[0] "naključnih kart iz seta Prismatic Evolutions"
+msgstr[1] "naključna karta iz seta Prismatic Evolutions"
+msgstr[2] "naključni karti iz seta Prismatic Evolutions"
+msgstr[3] "naključne karte iz seta Prismatic Evolutions"
 
 #. contents item
 msgid "losowa karta z dodatku Raging Surf"
-msgstr "naključna karta iz seta Raging Surf"
+msgid_plural "losowa karta z dodatku Raging Surf"
+msgstr[0] "naključnih kart iz seta Raging Surf"
+msgstr[1] "naključna karta iz seta Raging Surf"
+msgstr[2] "naključni karti iz seta Raging Surf"
+msgstr[3] "naključne karte iz seta Raging Surf"
 
 #. contents item
 msgid "losowa karta z dodatku Ruler of the Black Flame"
-msgstr "naključna karta iz seta Ruler of the Black Flame"
+msgid_plural "losowa karta z dodatku Ruler of the Black Flame"
+msgstr[0] "naključnih kart iz seta Ruler of the Black Flame"
+msgstr[1] "naključna karta iz seta Ruler of the Black Flame"
+msgstr[2] "naključni karti iz seta Ruler of the Black Flame"
+msgstr[3] "naključne karte iz seta Ruler of the Black Flame"
 
 #. contents item
 msgid "losowa karta z dodatku Scarlet & Violet"
-msgstr "naključna karta iz seta Scarlet & Violet"
+msgid_plural "losowa karta z dodatku Scarlet & Violet"
+msgstr[0] "naključnih kart iz seta Scarlet & Violet"
+msgstr[1] "naključna karta iz seta Scarlet & Violet"
+msgstr[2] "naključni karti iz seta Scarlet & Violet"
+msgstr[3] "naključne karte iz seta Scarlet & Violet"
 
 #. contents item
 msgid "losowa karta z dodatku Scarlet ex"
-msgstr "naključna karta iz seta Scarlet ex"
+msgid_plural "losowa karta z dodatku Scarlet ex"
+msgstr[0] "naključnih kart iz seta Scarlet ex"
+msgstr[1] "naključna karta iz seta Scarlet ex"
+msgstr[2] "naključni karti iz seta Scarlet ex"
+msgstr[3] "naključne karte iz seta Scarlet ex"
 
 #. contents item
 msgid "losowa karta z dodatku Scorching Skies"
-msgstr "naključna karta iz seta Scorching Skies"
+msgid_plural "losowa karta z dodatku Scorching Skies"
+msgstr[0] "naključnih kart iz seta Scorching Skies"
+msgstr[1] "naključna karta iz seta Scorching Skies"
+msgstr[2] "naključni karti iz seta Scorching Skies"
+msgstr[3] "naključne karte iz seta Scorching Skies"
 
 #. contents item
 msgid "losowa karta z dodatku Shadow of Glory (w tym 2 holo)"
-msgstr "naključna karta iz seta Shadow of Glory (med njimi 2 holo)"
+msgid_plural "losowa karta z dodatku Shadow of Glory (w tym 2 holo)"
+msgstr[0] "naključnih kart iz seta Shadow of Glory (med njimi 2 holo)"
+msgstr[1] "naključna karta iz seta Shadow of Glory (med njimi 2 holo)"
+msgstr[2] "naključni karti iz seta Shadow of Glory (med njimi 2 holo)"
+msgstr[3] "naključne karte iz seta Shadow of Glory (med njimi 2 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Shining Fates"
-msgstr "naključna karta iz seta Shining Fates"
+msgid_plural "losowa karta z dodatku Shining Fates"
+msgstr[0] "naključnih kart iz seta Shining Fates"
+msgstr[1] "naključna karta iz seta Shining Fates"
+msgstr[2] "naključni karti iz seta Shining Fates"
+msgstr[3] "naključne karte iz seta Shining Fates"
 
 #. contents item
 msgid "losowa karta z dodatku Shiny Treasure ex"
-msgstr "naključna karta iz seta Shiny Treasure ex"
+msgid_plural "losowa karta z dodatku Shiny Treasure ex"
+msgstr[0] "naključnih kart iz seta Shiny Treasure ex"
+msgstr[1] "naključna karta iz seta Shiny Treasure ex"
+msgstr[2] "naključni karti iz seta Shiny Treasure ex"
+msgstr[3] "naključne karte iz seta Shiny Treasure ex"
 
 #. contents item
 msgid "losowa karta z dodatku Shrouded Fable"
-msgstr "naključna karta iz seta Shrouded Fable"
+msgid_plural "losowa karta z dodatku Shrouded Fable"
+msgstr[0] "naključnih kart iz seta Shrouded Fable"
+msgstr[1] "naključna karta iz seta Shrouded Fable"
+msgstr[2] "naključni karti iz seta Shrouded Fable"
+msgstr[3] "naključne karte iz seta Shrouded Fable"
 
 #. contents item
 msgid "losowa karta z dodatku Silver Lance"
-msgstr "naključna karta iz seta Silver Lance"
+msgid_plural "losowa karta z dodatku Silver Lance"
+msgstr[0] "naključnih kart iz seta Silver Lance"
+msgstr[1] "naključna karta iz seta Silver Lance"
+msgstr[2] "naključni karti iz seta Silver Lance"
+msgstr[3] "naključne karte iz seta Silver Lance"
 
 #. contents item
 msgid "losowa karta z dodatku Silver Tempest"
-msgstr "naključna karta iz seta Silver Tempest"
+msgid_plural "losowa karta z dodatku Silver Tempest"
+msgstr[0] "naključnih kart iz seta Silver Tempest"
+msgstr[1] "naključna karta iz seta Silver Tempest"
+msgstr[2] "naključni karti iz seta Silver Tempest"
+msgstr[3] "naključne karte iz seta Silver Tempest"
 
 #. contents item
 msgid "losowa karta z dodatku Snow Hazard"
-msgstr "naključna karta iz seta Snow Hazard"
+msgid_plural "losowa karta z dodatku Snow Hazard"
+msgstr[0] "naključnih kart iz seta Snow Hazard"
+msgstr[1] "naključna karta iz seta Snow Hazard"
+msgstr[2] "naključni karti iz seta Snow Hazard"
+msgstr[3] "naključne karte iz seta Snow Hazard"
 
 #. contents item
 msgid "losowa karta z dodatku Star Birth"
-msgstr "naključna karta iz seta Star Birth"
+msgid_plural "losowa karta z dodatku Star Birth"
+msgstr[0] "naključnih kart iz seta Star Birth"
+msgstr[1] "naključna karta iz seta Star Birth"
+msgstr[2] "naključni karti iz seta Star Birth"
+msgstr[3] "naključne karte iz seta Star Birth"
 
 #. contents item
 msgid "losowa karta z dodatku Stellar Crown"
-msgstr "naključna karta iz seta Stellar Crown"
+msgid_plural "losowa karta z dodatku Stellar Crown"
+msgstr[0] "naključnih kart iz seta Stellar Crown"
+msgstr[1] "naključna karta iz seta Stellar Crown"
+msgstr[2] "naključni karti iz seta Stellar Crown"
+msgstr[3] "naključne karte iz seta Stellar Crown"
 
 #. contents item
 msgid "losowa karta z dodatku Stellar Crystal (w tym 1 holo)"
-msgstr "naključna karta iz seta Stellar Crystal (med njimi 1 holo)"
+msgid_plural "losowa karta z dodatku Stellar Crystal (w tym 1 holo)"
+msgstr[0] "naključnih kart iz seta Stellar Crystal (med njimi 1 holo)"
+msgstr[1] "naključna karta iz seta Stellar Crystal (med njimi 1 holo)"
+msgstr[2] "naključni karti iz seta Stellar Crystal (med njimi 1 holo)"
+msgstr[3] "naključne karte iz seta Stellar Crystal (med njimi 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Stellar Crystal (w tym 6 holo)"
-msgstr "naključna karta iz seta Stellar Crystal (med njimi 6 holo)"
+msgid_plural "losowa karta z dodatku Stellar Crystal (w tym 6 holo)"
+msgstr[0] "naključnih kart iz seta Stellar Crystal (med njimi 6 holo)"
+msgstr[1] "naključna karta iz seta Stellar Crystal (med njimi 6 holo)"
+msgstr[2] "naključni karti iz seta Stellar Crystal (med njimi 6 holo)"
+msgstr[3] "naključne karte iz seta Stellar Crystal (med njimi 6 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Stellar Miracle"
-msgstr "naključna karta iz seta Stellar Miracle"
+msgid_plural "losowa karta z dodatku Stellar Miracle"
+msgstr[0] "naključnih kart iz seta Stellar Miracle"
+msgstr[1] "naključna karta iz seta Stellar Miracle"
+msgstr[2] "naključni karti iz seta Stellar Miracle"
+msgstr[3] "naključne karte iz seta Stellar Miracle"
 
 #. contents item
 msgid "losowa karta z dodatku Storm Emeralda"
-msgstr "naključna karta iz seta Storm Emeralda"
+msgid_plural "losowa karta z dodatku Storm Emeralda"
+msgstr[0] "naključnih kart iz seta Storm Emeralda"
+msgstr[1] "naključna karta iz seta Storm Emeralda"
+msgstr[2] "naključni karti iz seta Storm Emeralda"
+msgstr[3] "naključne karte iz seta Storm Emeralda"
 
 #. contents item
 msgid "losowa karta z dodatku Sun & Moon"
-msgstr "naključna karta iz seta Sun & Moon"
+msgid_plural "losowa karta z dodatku Sun & Moon"
+msgstr[0] "naključnih kart iz seta Sun & Moon"
+msgstr[1] "naključna karta iz seta Sun & Moon"
+msgstr[2] "naključni karti iz seta Sun & Moon"
+msgstr[3] "naključne karte iz seta Sun & Moon"
 
 #. contents item
 msgid "losowa karta z dodatku Super Electric Breaker"
-msgstr "naključna karta iz seta Super Electric Breaker"
+msgid_plural "losowa karta z dodatku Super Electric Breaker"
+msgstr[0] "naključnih kart iz seta Super Electric Breaker"
+msgstr[1] "naključna karta iz seta Super Electric Breaker"
+msgstr[2] "naključni karti iz seta Super Electric Breaker"
+msgstr[3] "naključne karte iz seta Super Electric Breaker"
 
 #. contents item
 msgid "losowa karta z dodatku Surging Sparks"
-msgstr "naključna karta iz seta Surging Sparks"
+msgid_plural "losowa karta z dodatku Surging Sparks"
+msgstr[0] "naključnih kart iz seta Surging Sparks"
+msgstr[1] "naključna karta iz seta Surging Sparks"
+msgstr[2] "naključni karti iz seta Surging Sparks"
+msgstr[3] "naključne karte iz seta Surging Sparks"
 
 #. contents item
 msgid "losowa karta z dodatku Temporal Forces"
-msgstr "naključna karta iz seta Temporal Forces"
+msgid_plural "losowa karta z dodatku Temporal Forces"
+msgstr[0] "naključnih kart iz seta Temporal Forces"
+msgstr[1] "naključna karta iz seta Temporal Forces"
+msgstr[2] "naključni karti iz seta Temporal Forces"
+msgstr[3] "naključne karte iz seta Temporal Forces"
 
 #. contents item
 msgid "losowa karta z dodatku Space Juggler"
-msgstr "naključna karta iz seta Space Juggler"
+msgid_plural "losowa karta z dodatku Space Juggler"
+msgstr[0] "naključnih kart iz seta Space Juggler"
+msgstr[1] "naključna karta iz seta Space Juggler"
+msgstr[2] "naključni karti iz seta Space Juggler"
+msgstr[3] "naključne karte iz seta Space Juggler"
 
 #. contents item
 msgid "losowa karta z dodatku Terastal Festival ex"
-msgstr "naključna karta iz seta Terastal Festival ex"
+msgid_plural "losowa karta z dodatku Terastal Festival ex"
+msgstr[0] "naključnih kart iz seta Terastal Festival ex"
+msgstr[1] "naključna karta iz seta Terastal Festival ex"
+msgstr[2] "naključni karti iz seta Terastal Festival ex"
+msgstr[3] "naključne karte iz seta Terastal Festival ex"
 
 #. contents item
 msgid "losowa karta z dodatku Terastal Gathering (3 lub 4 holo)"
-msgstr "naključna karta iz seta Terastal Gathering (3 ali 4 holo)"
+msgid_plural "losowa karta z dodatku Terastal Gathering (3 lub 4 holo)"
+msgstr[0] "naključnih kart iz seta Terastal Gathering (3 ali 4 holo)"
+msgstr[1] "naključna karta iz seta Terastal Gathering (3 ali 4 holo)"
+msgstr[2] "naključni karti iz seta Terastal Gathering (3 ali 4 holo)"
+msgstr[3] "naključne karte iz seta Terastal Gathering (3 ali 4 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku The Glory of Team Rocket"
-msgstr "naključna karta iz seta The Glory of Team Rocket"
+msgid_plural "losowa karta z dodatku The Glory of Team Rocket"
+msgstr[0] "naključnih kart iz seta The Glory of Team Rocket"
+msgstr[1] "naključna karta iz seta The Glory of Team Rocket"
+msgstr[2] "naključni karti iz seta The Glory of Team Rocket"
+msgstr[3] "naključne karte iz seta The Glory of Team Rocket"
 
 #. contents item
 msgid "losowa karta z dodatku Trick or Trade 2023"
-msgstr "naključna karta iz seta Trick or Trade 2023"
+msgid_plural "losowa karta z dodatku Trick or Trade 2023"
+msgstr[0] "naključnih kart iz seta Trick or Trade 2023"
+msgstr[1] "naključna karta iz seta Trick or Trade 2023"
+msgstr[2] "naključni karti iz seta Trick or Trade 2023"
+msgstr[3] "naključne karte iz seta Trick or Trade 2023"
 
 #. contents item
 msgid "losowa karta z dodatku Trick or Trade 2024"
-msgstr "naključna karta iz seta Trick or Trade 2024"
+msgid_plural "losowa karta z dodatku Trick or Trade 2024"
+msgstr[0] "naključnih kart iz seta Trick or Trade 2024"
+msgstr[1] "naključna karta iz seta Trick or Trade 2024"
+msgstr[2] "naključni karti iz seta Trick or Trade 2024"
+msgstr[3] "naključne karte iz seta Trick or Trade 2024"
 
 #. contents item
 msgid "losowa karta z dodatku Triplet Beat"
-msgstr "naključna karta iz seta Triplet Beat"
+msgid_plural "losowa karta z dodatku Triplet Beat"
+msgstr[0] "naključnih kart iz seta Triplet Beat"
+msgstr[1] "naključna karta iz seta Triplet Beat"
+msgstr[2] "naključni karti iz seta Triplet Beat"
+msgstr[3] "naključne karte iz seta Triplet Beat"
 
 #. contents item
 msgid "losowa karta z dodatku True Mystery (w tym 1 holo)"
-msgstr "naključna karta iz seta True Mystery (med njimi 1 holo)"
+msgid_plural "losowa karta z dodatku True Mystery (w tym 1 holo)"
+msgstr[0] "naključnih kart iz seta True Mystery (med njimi 1 holo)"
+msgstr[1] "naključna karta iz seta True Mystery (med njimi 1 holo)"
+msgstr[2] "naključni karti iz seta True Mystery (med njimi 1 holo)"
+msgstr[3] "naključne karte iz seta True Mystery (med njimi 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Twilight Masquerade"
-msgstr "naključna karta iz seta Twilight Masquerade"
+msgid_plural "losowa karta z dodatku Twilight Masquerade"
+msgstr[0] "naključnih kart iz seta Twilight Masquerade"
+msgstr[1] "naključna karta iz seta Twilight Masquerade"
+msgstr[2] "naključni karti iz seta Twilight Masquerade"
+msgstr[3] "naključne karte iz seta Twilight Masquerade"
 
 #. contents item
 msgid "losowa karta z dodatku Victory Star Guide (w tym 2 holo)"
-msgstr "naključna karta iz seta Victory Star Guide (med njimi 2 holo)"
+msgid_plural "losowa karta z dodatku Victory Star Guide (w tym 2 holo)"
+msgstr[0] "naključnih kart iz seta Victory Star Guide (med njimi 2 holo)"
+msgstr[1] "naključna karta iz seta Victory Star Guide (med njimi 2 holo)"
+msgstr[2] "naključni karti iz seta Victory Star Guide (med njimi 2 holo)"
+msgstr[3] "naključne karte iz seta Victory Star Guide (med njimi 2 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Violet ex"
-msgstr "naključna karta iz seta Violet ex"
+msgid_plural "losowa karta z dodatku Violet ex"
+msgstr[0] "naključnih kart iz seta Violet ex"
+msgstr[1] "naključna karta iz seta Violet ex"
+msgstr[2] "naključni karti iz seta Violet ex"
+msgstr[3] "naključne karte iz seta Violet ex"
 
 #. contents item
 msgid "losowa karta z dodatku Vivid Portrayals (Indigo) (w tym 1 holo)"
-msgstr "naključna karta iz seta Vivid Portrayals (Indigo) (med njimi 1 holo)"
+msgid_plural "losowa karta z dodatku Vivid Portrayals (Indigo) (w tym 1 holo)"
+msgstr[0] "naključnih kart iz seta Vivid Portrayals (Indigo) (med njimi 1 holo)"
+msgstr[1] "naključna karta iz seta Vivid Portrayals (Indigo) (med njimi 1 holo)"
+msgstr[2] "naključni karti iz seta Vivid Portrayals (Indigo) (med njimi 1 holo)"
+msgstr[3] "naključne karte iz seta Vivid Portrayals (Indigo) (med njimi 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Vivid Portrayals (Obsidian) (w tym 1 holo)"
-msgstr "naključna karta iz seta Vivid Portrayals (Obsidian) (med njimi 1 holo)"
+msgid_plural "losowa karta z dodatku Vivid Portrayals (Obsidian) (w tym 1 holo)"
+msgstr[0] "naključnih kart iz seta Vivid Portrayals (Obsidian) (med njimi 1 holo)"
+msgstr[1] "naključna karta iz seta Vivid Portrayals (Obsidian) (med njimi 1 holo)"
+msgstr[2] "naključni karti iz seta Vivid Portrayals (Obsidian) (med njimi 1 holo)"
+msgstr[3] "naključne karte iz seta Vivid Portrayals (Obsidian) (med njimi 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Vivid Voltage"
-msgstr "naključna karta iz seta Vivid Voltage"
+msgid_plural "losowa karta z dodatku Vivid Voltage"
+msgstr[0] "naključnih kart iz seta Vivid Voltage"
+msgstr[1] "naključna karta iz seta Vivid Voltage"
+msgstr[2] "naključni karti iz seta Vivid Voltage"
+msgstr[3] "naključne karte iz seta Vivid Voltage"
 
 #. contents item
 msgid "losowa karta z dodatku VMAX Climax"
-msgstr "naključna karta iz seta VMAX Climax"
+msgid_plural "losowa karta z dodatku VMAX Climax"
+msgstr[0] "naključnih kart iz seta VMAX Climax"
+msgstr[1] "naključna karta iz seta VMAX Climax"
+msgstr[2] "naključni karti iz seta VMAX Climax"
+msgstr[3] "naključne karte iz seta VMAX Climax"
 
 #. contents item
 msgid "losowa karta z dodatku VSTAR Universe"
-msgstr "naključna karta iz seta VSTAR Universe"
+msgid_plural "losowa karta z dodatku VSTAR Universe"
+msgstr[0] "naključnih kart iz seta VSTAR Universe"
+msgstr[1] "naključna karta iz seta VSTAR Universe"
+msgstr[2] "naključni karti iz seta VSTAR Universe"
+msgstr[3] "naključne karte iz seta VSTAR Universe"
 
 #. contents item
 msgid "losowa karta z dodatku White Flare"
-msgstr "naključna karta iz seta White Flare"
+msgid_plural "losowa karta z dodatku White Flare"
+msgstr[0] "naključnih kart iz seta White Flare"
+msgstr[1] "naključna karta iz seta White Flare"
+msgstr[2] "naključni karti iz seta White Flare"
+msgstr[3] "naključne karte iz seta White Flare"
 
 #. contents item
 msgid "losowa karta z dodatku Wild Force"
-msgstr "naključna karta iz seta Wild Force"
+msgid_plural "losowa karta z dodatku Wild Force"
+msgstr[0] "naključnih kart iz seta Wild Force"
+msgstr[1] "naključna karta iz seta Wild Force"
+msgstr[2] "naključni karti iz seta Wild Force"
+msgstr[3] "naključne karte iz seta Wild Force"
 
 #. contents item
 msgid "magnes Day Celebration"
@@ -1289,19 +1825,35 @@ msgstr "mini portfolio"
 
 #. contents item
 msgid "minipuszka 30th Celebration"
-msgstr "30th Celebration Mini Tin"
+msgid_plural "minipuszka 30th Celebration"
+msgstr[0] "30th Celebration Mini Tin"
+msgstr[1] "30th Celebration Mini Tin"
+msgstr[2] "30th Celebration Mini Tin"
+msgstr[3] "30th Celebration Mini Tin"
 
 #. contents item
 msgid "minipuszka Galar Pals (5 wzorów)"
-msgstr "Galar Pals Mini Tin (5 vzorcev)"
+msgid_plural "minipuszka Galar Pals (5 wzorów)"
+msgstr[0] "Galar Pals Mini Tin (5 vzorcev)"
+msgstr[1] "Galar Pals Mini Tin (5 vzorcev)"
+msgstr[2] "Galar Pals Mini Tin (5 vzorcev)"
+msgstr[3] "Galar Pals Mini Tin (5 vzorcev)"
 
 #. contents item
 msgid "minipuszka Lumiose City (5 wzorów)"
-msgstr "Lumiose City Mini Tin (5 vzorcev)"
+msgid_plural "minipuszka Lumiose City (5 wzorów)"
+msgstr[0] "Lumiose City Mini Tin (5 vzorcev)"
+msgstr[1] "Lumiose City Mini Tin (5 vzorcev)"
+msgstr[2] "Lumiose City Mini Tin (5 vzorcev)"
+msgstr[3] "Lumiose City Mini Tin (5 vzorcev)"
 
 #. contents item
 msgid "Minipuszka Paldean Fates"
-msgstr "Paldean Fates Mini Tin"
+msgid_plural "Minipuszka Paldean Fates"
+msgstr[0] "Paldean Fates Mini Tin"
+msgstr[1] "Paldean Fates Mini Tin"
+msgstr[2] "Paldean Fates Mini Tin"
+msgstr[3] "Paldean Fates Mini Tin"
 
 #. contents item
 msgid "notes"
@@ -1377,7 +1929,11 @@ msgstr "osvetljena svetilka v obliki okvirja"
 
 #. contents item
 msgid "Pokémon GO mini tin"
-msgstr "Pokémon GO Mini Tin"
+msgid_plural "Pokémon GO mini tin"
+msgstr[0] "Pokémon GO Mini Tin"
+msgstr[1] "Pokémon GO Mini Tin"
+msgstr[2] "Pokémon GO Mini Tin"
+msgstr[3] "Pokémon GO Mini Tin"
 
 #. contents item
 msgid "Pokémon keychain card holder"
@@ -1393,7 +1949,11 @@ msgstr "porcelanast krožnik s kovinskim stojalom"
 
 #. contents item
 msgid "Prismatic Evolutions mini tin"
-msgstr "Prismatic Evolutions Mini Tin"
+msgid_plural "Prismatic Evolutions mini tin"
+msgstr[0] "Prismatic Evolutions Mini Tin"
+msgstr[1] "Prismatic Evolutions Mini Tin"
+msgstr[2] "Prismatic Evolutions Mini Tin"
+msgstr[3] "Prismatic Evolutions Mini Tin"
 
 #. contents item
 msgid "przewodnik ulepszania talii"
@@ -1449,7 +2009,11 @@ msgstr "stalni komplet 172 kart (51 vrst: 13 Pokémonov, 59 Trainer kart, 4 Spec
 
 #. contents item
 msgid "Unova mini tin"
-msgstr "Unova Mini Tin"
+msgid_plural "Unova mini tin"
+msgstr[0] "Unova Mini Tin"
+msgstr[1] "Unova Mini Tin"
+msgstr[2] "Unova Mini Tin"
+msgstr[3] "Unova Mini Tin"
 
 #. contents item
 msgid "White Flare card list"
@@ -1481,7 +2045,11 @@ msgstr "premium oznake (zastrupitev, opeklina)"
 
 #. contents item
 msgid "ściągawka strategii talii"
-msgstr "kratek pregled strategije decka"
+msgid_plural "ściągawka strategii talii"
+msgstr[0] "kratkih pregledov strategije decka"
+msgstr[1] "kratek pregled strategije decka"
+msgstr[2] "kratka pregleda strategije decka"
+msgstr[3] "kratki pregledi strategije decka"
 
 #. contents item
 msgid "żetony obrażeń"
@@ -1593,39 +2161,75 @@ msgstr "Leafeon (karta holo)"
 
 #. promo card
 msgid "losowa (1 z 4: Ceruledge, Zacian, Flygon, Toxtricity – MEP 014–017)"
-msgstr "naključna (1 od 4: Ceruledge, Zacian, Flygon, Toxtricity – MEP 014–017)"
+msgid_plural "losowa (1 z 4: Ceruledge, Zacian, Flygon, Toxtricity – MEP 014–017)"
+msgstr[0] "naključnih (1 od 4: Ceruledge, Zacian, Flygon, Toxtricity – MEP 014–017)"
+msgstr[1] "naključna (1 od 4: Ceruledge, Zacian, Flygon, Toxtricity – MEP 014–017)"
+msgstr[2] "naključni (1 od 4: Ceruledge, Zacian, Flygon, Toxtricity – MEP 014–017)"
+msgstr[3] "naključne (1 od 4: Ceruledge, Zacian, Flygon, Toxtricity – MEP 014–017)"
 
 #. promo card
 msgid "losowa (1 z 4: Cherrim, Octillery, Houndoom, Bronzong – SWSH 088–091)"
-msgstr "naključna (1 od 4: Cherrim, Octillery, Houndoom, Bronzong – SWSH 088–091)"
+msgid_plural "losowa (1 z 4: Cherrim, Octillery, Houndoom, Bronzong – SWSH 088–091)"
+msgstr[0] "naključnih (1 od 4: Cherrim, Octillery, Houndoom, Bronzong – SWSH 088–091)"
+msgstr[1] "naključna (1 od 4: Cherrim, Octillery, Houndoom, Bronzong – SWSH 088–091)"
+msgstr[2] "naključni (1 od 4: Cherrim, Octillery, Houndoom, Bronzong – SWSH 088–091)"
+msgstr[3] "naključne (1 od 4: Cherrim, Octillery, Houndoom, Bronzong – SWSH 088–091)"
 
 #. promo card
 msgid "losowa (1 z 4: Chi-Yu, Iron Bundle, Xatu, Aegislash – SVP 057–060)"
-msgstr "naključna (1 od 4: Chi-Yu, Iron Bundle, Xatu, Aegislash – SVP 057–060)"
+msgid_plural "losowa (1 z 4: Chi-Yu, Iron Bundle, Xatu, Aegislash – SVP 057–060)"
+msgstr[0] "naključnih (1 od 4: Chi-Yu, Iron Bundle, Xatu, Aegislash – SVP 057–060)"
+msgstr[1] "naključna (1 od 4: Chi-Yu, Iron Bundle, Xatu, Aegislash – SVP 057–060)"
+msgstr[2] "naključni (1 od 4: Chi-Yu, Iron Bundle, Xatu, Aegislash – SVP 057–060)"
+msgstr[3] "naključne (1 od 4: Chi-Yu, Iron Bundle, Xatu, Aegislash – SVP 057–060)"
 
 #. promo card
 msgid "losowa (1 z 4: Cinderace, Inteleon, Cresselia, Passimian – SWSH 112–115)"
-msgstr "naključna (1 od 4: Cinderace, Inteleon, Cresselia, Passimian – SWSH 112–115)"
+msgid_plural "losowa (1 z 4: Cinderace, Inteleon, Cresselia, Passimian – SWSH 112–115)"
+msgstr[0] "naključnih (1 od 4: Cinderace, Inteleon, Cresselia, Passimian – SWSH 112–115)"
+msgstr[1] "naključna (1 od 4: Cinderace, Inteleon, Cresselia, Passimian – SWSH 112–115)"
+msgstr[2] "naključni (1 od 4: Cinderace, Inteleon, Cresselia, Passimian – SWSH 112–115)"
+msgstr[3] "naključne (1 od 4: Cinderace, Inteleon, Cresselia, Passimian – SWSH 112–115)"
 
 #. promo card
 msgid "losowa (1 z 4: Delphox, Ampharos, Crobat, Goodra – MEP 074–077)"
-msgstr "naključna (1 od 4: Delphox, Ampharos, Crobat, Goodra – MEP 074–077)"
+msgid_plural "losowa (1 z 4: Delphox, Ampharos, Crobat, Goodra – MEP 074–077)"
+msgstr[0] "naključnih (1 od 4: Delphox, Ampharos, Crobat, Goodra – MEP 074–077)"
+msgstr[1] "naključna (1 od 4: Delphox, Ampharos, Crobat, Goodra – MEP 074–077)"
+msgstr[2] "naključni (1 od 4: Delphox, Ampharos, Crobat, Goodra – MEP 074–077)"
+msgstr[3] "naključne (1 od 4: Delphox, Ampharos, Crobat, Goodra – MEP 074–077)"
 
 #. promo card
 msgid "losowa (1 z 4: Finneon, Gengar, Comfey, Machamp – SWSH 240–243)"
-msgstr "naključna (1 od 4: Finneon, Gengar, Comfey, Machamp – SWSH 240–243)"
+msgid_plural "losowa (1 z 4: Finneon, Gengar, Comfey, Machamp – SWSH 240–243)"
+msgstr[0] "naključnih (1 od 4: Finneon, Gengar, Comfey, Machamp – SWSH 240–243)"
+msgstr[1] "naključna (1 od 4: Finneon, Gengar, Comfey, Machamp – SWSH 240–243)"
+msgstr[2] "naključni (1 od 4: Finneon, Gengar, Comfey, Machamp – SWSH 240–243)"
+msgstr[3] "naključne (1 od 4: Finneon, Gengar, Comfey, Machamp – SWSH 240–243)"
 
 #. promo card
 msgid "losowa (1 z 4: Hisuian Basculegion, Wyrdeer, Hisuian Samurott, Magnezone – SWSH205–208)"
-msgstr "naključna (1 od 4: Hisuian Basculegion, Wyrdeer, Hisuian Samurott, Magnezone – SWSH205–208)"
+msgid_plural "losowa (1 z 4: Hisuian Basculegion, Wyrdeer, Hisuian Samurott, Magnezone – SWSH205–208)"
+msgstr[0] "naključnih (1 od 4: Hisuian Basculegion, Wyrdeer, Hisuian Samurott, Magnezone – SWSH205–208)"
+msgstr[1] "naključna (1 od 4: Hisuian Basculegion, Wyrdeer, Hisuian Samurott, Magnezone – SWSH205–208)"
+msgstr[2] "naključni (1 od 4: Hisuian Basculegion, Wyrdeer, Hisuian Samurott, Magnezone – SWSH205–208)"
+msgstr[3] "naključne (1 od 4: Hisuian Basculegion, Wyrdeer, Hisuian Samurott, Magnezone – SWSH205–208)"
 
 #. promo card
 msgid "losowa (1 z 4: Meganium, Inteleon, Alakazam, Lunatone – MEP 001–004)"
-msgstr "naključna (1 od 4: Meganium, Inteleon, Alakazam, Lunatone – MEP 001–004)"
+msgid_plural "losowa (1 z 4: Meganium, Inteleon, Alakazam, Lunatone – MEP 001–004)"
+msgstr[0] "naključnih (1 od 4: Meganium, Inteleon, Alakazam, Lunatone – MEP 001–004)"
+msgstr[1] "naključna (1 od 4: Meganium, Inteleon, Alakazam, Lunatone – MEP 001–004)"
+msgstr[2] "naključni (1 od 4: Meganium, Inteleon, Alakazam, Lunatone – MEP 001–004)"
+msgstr[3] "naključne (1 od 4: Meganium, Inteleon, Alakazam, Lunatone – MEP 001–004)"
 
 #. promo card
 msgid "losowa (1 z 4: Moltres, Lucario, Liepard, Bibarel – SWSH 185–188)"
-msgstr "naključna (1 od 4: Moltres, Lucario, Liepard, Bibarel – SWSH 185–188)"
+msgid_plural "losowa (1 z 4: Moltres, Lucario, Liepard, Bibarel – SWSH 185–188)"
+msgstr[0] "naključnih (1 od 4: Moltres, Lucario, Liepard, Bibarel – SWSH 185–188)"
+msgstr[1] "naključna (1 od 4: Moltres, Lucario, Liepard, Bibarel – SWSH 185–188)"
+msgstr[2] "naključni (1 od 4: Moltres, Lucario, Liepard, Bibarel – SWSH 185–188)"
+msgstr[3] "naključne (1 od 4: Moltres, Lucario, Liepard, Bibarel – SWSH 185–188)"
 
 #. promo card
 msgid "losowa First Partner (3 z 9: MEP 046–054)"
@@ -1637,15 +2241,27 @@ msgstr "First Partner (naključno 3 od 9: MEP 055–063)"
 
 #. promo card
 msgid "losowa karta First Partner (1 z 9: startery z Hoenn, Kalos i Paldei)"
-msgstr "First Partner (naključno 1 od 9: starterji iz regij Hoenn, Kalos in Paldea)"
+msgid_plural "losowa karta First Partner (1 z 9: startery z Hoenn, Kalos i Paldei)"
+msgstr[0] "First Partner (naključno 1 od 9: starterji iz regij Hoenn, Kalos in Paldea)"
+msgstr[1] "First Partner (naključno 1 od 9: starterji iz regij Hoenn, Kalos in Paldea)"
+msgstr[2] "First Partner (naključno 1 od 9: starterji iz regij Hoenn, Kalos in Paldea)"
+msgstr[3] "First Partner (naključno 1 od 9: starterji iz regij Hoenn, Kalos in Paldea)"
 
 #. promo card
 msgid "losowa karta First Partner (1 z 9: startery z Johto, Unovy i Galaru)"
-msgstr "First Partner (naključno 1 od 9: starterji iz regij Johto, Unova in Galar)"
+msgid_plural "losowa karta First Partner (1 z 9: startery z Johto, Unovy i Galaru)"
+msgstr[0] "First Partner (naključno 1 od 9: starterji iz regij Johto, Unova in Galar)"
+msgstr[1] "First Partner (naključno 1 od 9: starterji iz regij Johto, Unova in Galar)"
+msgstr[2] "First Partner (naključno 1 od 9: starterji iz regij Johto, Unova in Galar)"
+msgstr[3] "First Partner (naključno 1 od 9: starterji iz regij Johto, Unova in Galar)"
 
 #. promo card
 msgid "losowa karta First Partner (1 z 9: startery z Kanto, Sinnoh i Aloli)"
-msgstr "First Partner (naključno 1 od 9: starterji iz regij Kanto, Sinnoh in Alola)"
+msgid_plural "losowa karta First Partner (1 z 9: startery z Kanto, Sinnoh i Aloli)"
+msgstr[0] "First Partner (naključno 1 od 9: starterji iz regij Kanto, Sinnoh in Alola)"
+msgstr[1] "First Partner (naključno 1 od 9: starterji iz regij Kanto, Sinnoh in Alola)"
+msgstr[2] "First Partner (naključno 1 od 9: starterji iz regij Kanto, Sinnoh in Alola)"
+msgstr[3] "First Partner (naključno 1 od 9: starterji iz regij Kanto, Sinnoh in Alola)"
 
 #. promo card
 msgid "losowa karta holo z dodatku Stellar Crystal (1 z 30)"
@@ -1681,7 +2297,7 @@ msgstr "Pikachu ex (2 različni, po 1)"
 
 #. promo card
 msgid "promo cards"
-msgstr "promo karte"
+msgstr "(različne)"
 
 #. promo card
 msgid "Squirtle (holo, wzór Poké Ball; 1 na 99 wzór Master Ball)"
@@ -1753,15 +2369,27 @@ msgstr "izbrane trgovine"
 
 #. promo card
 msgid "losowa (1 z 4: Flapple, Luxray, Coalossal, Garbodor – SWSH 022–025)"
-msgstr "naključna (1 od 4: Flapple, Luxray, Coalossal, Garbodor – SWSH 022–025)"
+msgid_plural "losowa (1 z 4: Flapple, Luxray, Coalossal, Garbodor – SWSH 022–025)"
+msgstr[0] "naključnih (1 od 4: Flapple, Luxray, Coalossal, Garbodor – SWSH 022–025)"
+msgstr[1] "naključna (1 od 4: Flapple, Luxray, Coalossal, Garbodor – SWSH 022–025)"
+msgstr[2] "naključni (1 od 4: Flapple, Luxray, Coalossal, Garbodor – SWSH 022–025)"
+msgstr[3] "naključne (1 od 4: Flapple, Luxray, Coalossal, Garbodor – SWSH 022–025)"
 
 #. promo card
 msgid "losowa (1 z 4: Sunflora, Rapidash, Kirlia, Archeops – SWSH 269–272)"
-msgstr "naključna (1 od 4: Sunflora, Rapidash, Kirlia, Archeops – SWSH 269–272)"
+msgid_plural "losowa (1 z 4: Sunflora, Rapidash, Kirlia, Archeops – SWSH 269–272)"
+msgstr[0] "naključnih (1 od 4: Sunflora, Rapidash, Kirlia, Archeops – SWSH 269–272)"
+msgstr[1] "naključna (1 od 4: Sunflora, Rapidash, Kirlia, Archeops – SWSH 269–272)"
+msgstr[2] "naključni (1 od 4: Sunflora, Rapidash, Kirlia, Archeops – SWSH 269–272)"
+msgstr[3] "naključne (1 od 4: Sunflora, Rapidash, Kirlia, Archeops – SWSH 269–272)"
 
 #. contents item
 msgid "minipuszka Vibrant Paldea (5 wzorów)"
-msgstr "Vibrant Paldea Mini Tin (5 vzorcev)"
+msgid_plural "minipuszka Vibrant Paldea (5 wzorów)"
+msgstr[0] "Vibrant Paldea Mini Tin (5 vzorcev)"
+msgstr[1] "Vibrant Paldea Mini Tin (5 vzorcev)"
+msgstr[2] "Vibrant Paldea Mini Tin (5 vzorcev)"
+msgstr[3] "Vibrant Paldea Mini Tin (5 vzorcev)"
 
 #. contents item
 msgid "Elite Trainer Box z dodatku Astral Radiance"
@@ -1817,7 +2445,11 @@ msgstr "Booster Bundle iz seta Shrouded Fable"
 
 #. contents item
 msgid "losowa karta z dodatku Champion Road"
-msgstr "naključna karta iz seta Champion Road"
+msgid_plural "losowa karta z dodatku Champion Road"
+msgstr[0] "naključnih kart iz seta Champion Road"
+msgstr[1] "naključna karta iz seta Champion Road"
+msgstr[2] "naključni karti iz seta Champion Road"
+msgstr[3] "naključne karte iz seta Champion Road"
 
 #. contents item
 msgid "plansza do gry dla dwóch graczy"
@@ -1825,23 +2457,43 @@ msgstr "igralna plošča za dva igralca"
 
 #. contents item
 msgid "losowa karta z dodatku Fates Collide"
-msgstr "naključna karta iz seta Fates Collide"
+msgid_plural "losowa karta z dodatku Fates Collide"
+msgstr[0] "naključnih kart iz seta Fates Collide"
+msgstr[1] "naključna karta iz seta Fates Collide"
+msgstr[2] "naključni karti iz seta Fates Collide"
+msgstr[3] "naključne karte iz seta Fates Collide"
 
 #. contents item
 msgid "losowa karta z dodatku Primordial Arts - Overgrow (w tym 5 holo)"
-msgstr "naključna karta iz seta Primordial Arts - Overgrow (med njimi 5 holo)"
+msgid_plural "losowa karta z dodatku Primordial Arts - Overgrow (w tym 5 holo)"
+msgstr[0] "naključnih kart iz seta Primordial Arts - Overgrow (med njimi 5 holo)"
+msgstr[1] "naključna karta iz seta Primordial Arts - Overgrow (med njimi 5 holo)"
+msgstr[2] "naključni karti iz seta Primordial Arts - Overgrow (med njimi 5 holo)"
+msgstr[3] "naključne karte iz seta Primordial Arts - Overgrow (med njimi 5 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Primordial Arts - Torrent (w tym 5 holo)"
-msgstr "naključna karta iz seta Primordial Arts - Torrent (med njimi 5 holo)"
+msgid_plural "losowa karta z dodatku Primordial Arts - Torrent (w tym 5 holo)"
+msgstr[0] "naključnih kart iz seta Primordial Arts - Torrent (med njimi 5 holo)"
+msgstr[1] "naključna karta iz seta Primordial Arts - Torrent (med njimi 5 holo)"
+msgstr[2] "naključni karti iz seta Primordial Arts - Torrent (med njimi 5 holo)"
+msgstr[3] "naključne karte iz seta Primordial Arts - Torrent (med njimi 5 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Final Flame Dance (w tym 2 holo)"
-msgstr "naključna karta iz seta Final Flame Dance (med njimi 2 holo)"
+msgid_plural "losowa karta z dodatku Final Flame Dance (w tym 2 holo)"
+msgstr[0] "naključnih kart iz seta Final Flame Dance (med njimi 2 holo)"
+msgstr[1] "naključna karta iz seta Final Flame Dance (med njimi 2 holo)"
+msgstr[2] "naključni karti iz seta Final Flame Dance (med njimi 2 holo)"
+msgstr[3] "naključne karte iz seta Final Flame Dance (med njimi 2 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Bonus Round (w tym 6 holo)"
-msgstr "naključna karta iz seta Bonus Round (med njimi 6 holo)"
+msgid_plural "losowa karta z dodatku Bonus Round (w tym 6 holo)"
+msgstr[0] "naključnih kart iz seta Bonus Round (med njimi 6 holo)"
+msgstr[1] "naključna karta iz seta Bonus Round (med njimi 6 holo)"
+msgstr[2] "naključni karti iz seta Bonus Round (med njimi 6 holo)"
+msgstr[3] "naključne karte iz seta Bonus Round (med njimi 6 holo)"
 
 #. contents item
 msgid "Booster Box z dodatku Twilight Masquerade"
@@ -1853,27 +2505,51 @@ msgstr "Mini Tin iz seta Crown Zenith"
 
 #. contents item
 msgid "losowa karta z dodatku Aura Seeker"
-msgstr "naključna karta iz seta Aura Seeker"
+msgid_plural "losowa karta z dodatku Aura Seeker"
+msgstr[0] "naključnih kart iz seta Aura Seeker"
+msgstr[1] "naključna karta iz seta Aura Seeker"
+msgstr[2] "naključni karti iz seta Aura Seeker"
+msgstr[3] "naključne karte iz seta Aura Seeker"
 
 #. contents item
 msgid "losowa karta z dodatku Time Gazer"
-msgstr "naključna karta iz seta Time Gazer"
+msgid_plural "losowa karta z dodatku Time Gazer"
+msgstr[0] "naključnih kart iz seta Time Gazer"
+msgstr[1] "naključna karta iz seta Time Gazer"
+msgstr[2] "naključni karti iz seta Time Gazer"
+msgstr[3] "naključne karte iz seta Time Gazer"
 
 #. contents item
 msgid "losowa karta z dodatku Fairy Rise"
-msgstr "naključna karta iz seta Fairy Rise"
+msgid_plural "losowa karta z dodatku Fairy Rise"
+msgstr[0] "naključnih kart iz seta Fairy Rise"
+msgstr[1] "naključna karta iz seta Fairy Rise"
+msgstr[2] "naključni karti iz seta Fairy Rise"
+msgstr[3] "naključne karte iz seta Fairy Rise"
 
 #. contents item
 msgid "losowa karta z dodatku Dark Order"
-msgstr "naključna karta iz seta Dark Order"
+msgid_plural "losowa karta z dodatku Dark Order"
+msgstr[0] "naključnih kart iz seta Dark Order"
+msgstr[1] "naključna karta iz seta Dark Order"
+msgstr[2] "naključni karti iz seta Dark Order"
+msgstr[3] "naključne karte iz seta Dark Order"
 
 #. contents item
 msgid "losowa karta z dodatku Dragon Majesty"
-msgstr "naključna karta iz seta Dragon Majesty"
+msgid_plural "losowa karta z dodatku Dragon Majesty"
+msgstr[0] "naključnih kart iz seta Dragon Majesty"
+msgstr[1] "naključna karta iz seta Dragon Majesty"
+msgstr[2] "naključni karti iz seta Dragon Majesty"
+msgstr[3] "naključne karte iz seta Dragon Majesty"
 
 #. contents item
 msgid "losowa karta z dodatku Blade Awakening (w tym 6 holo)"
-msgstr "naključna karta iz seta Blade Awakening (med njimi 6 holo)"
+msgid_plural "losowa karta z dodatku Blade Awakening (w tym 6 holo)"
+msgstr[0] "naključnih kart iz seta Blade Awakening (med njimi 6 holo)"
+msgstr[1] "naključna karta iz seta Blade Awakening (med njimi 6 holo)"
+msgstr[2] "naključni karti iz seta Blade Awakening (med njimi 6 holo)"
+msgstr[3] "naključne karte iz seta Blade Awakening (med njimi 6 holo)"
 
 #. contents item
 msgid "Sleeved Booster z dodatku Delta Reign"
@@ -1901,15 +2577,27 @@ msgstr "Build & Battle Box iz seta Journey Together"
 
 #. contents item
 msgid "Paldea Friends mini tin"
-msgstr "Paldea Friends Mini Tin"
+msgid_plural "Paldea Friends mini tin"
+msgstr[0] "Paldea Friends Mini Tin"
+msgstr[1] "Paldea Friends Mini Tin"
+msgstr[2] "Paldea Friends Mini Tin"
+msgstr[3] "Paldea Friends Mini Tin"
 
 #. contents item
 msgid "Vibrant Paldea mini tin"
-msgstr "Vibrant Paldea Mini Tin"
+msgid_plural "Vibrant Paldea mini tin"
+msgstr[0] "Vibrant Paldea Mini Tin"
+msgstr[1] "Vibrant Paldea Mini Tin"
+msgstr[2] "Vibrant Paldea Mini Tin"
+msgstr[3] "Vibrant Paldea Mini Tin"
 
 #. contents item
 msgid "minibooster Pokémon TCG (3 karty)"
-msgstr "minibooster Pokémon TCG (3 karte)"
+msgid_plural "minibooster Pokémon TCG (3 karty)"
+msgstr[0] "miniboosterjev Pokémon TCG (3 karte)"
+msgstr[1] "minibooster Pokémon TCG (3 karte)"
+msgstr[2] "miniboosterja Pokémon TCG (3 karte)"
+msgstr[3] "miniboosterji Pokémon TCG (3 karte)"
 
 #. contents item
 msgid "znaczniki GX"
@@ -1917,47 +2605,91 @@ msgstr "oznake GX"
 
 #. contents item
 msgid "losowa karta z dodatku Champion's Path"
-msgstr "naključna karta iz seta Champion's Path"
+msgid_plural "losowa karta z dodatku Champion's Path"
+msgstr[0] "naključnih kart iz seta Champion's Path"
+msgstr[1] "naključna karta iz seta Champion's Path"
+msgstr[2] "naključni karti iz seta Champion's Path"
+msgstr[3] "naključne karte iz seta Champion's Path"
 
 #. contents item
 msgid "losowa karta z dodatku Evolutions"
-msgstr "naključna karta iz seta Evolutions"
+msgid_plural "losowa karta z dodatku Evolutions"
+msgstr[0] "naključnih kart iz seta Evolutions"
+msgstr[1] "naključna karta iz seta Evolutions"
+msgstr[2] "naključni karti iz seta Evolutions"
+msgstr[3] "naključne karte iz seta Evolutions"
 
 #. contents item
 msgid "losowa karta z dodatku Forbidden Light"
-msgstr "naključna karta iz seta Forbidden Light"
+msgid_plural "losowa karta z dodatku Forbidden Light"
+msgstr[0] "naključnih kart iz seta Forbidden Light"
+msgstr[1] "naključna karta iz seta Forbidden Light"
+msgstr[2] "naključni karti iz seta Forbidden Light"
+msgstr[3] "naključne karte iz seta Forbidden Light"
 
 #. contents item
 msgid "losowa karta z dodatku Shiny Star V"
-msgstr "naključna karta iz seta Shiny Star V"
+msgid_plural "losowa karta z dodatku Shiny Star V"
+msgstr[0] "naključnih kart iz seta Shiny Star V"
+msgstr[1] "naključna karta iz seta Shiny Star V"
+msgstr[2] "naključni karti iz seta Shiny Star V"
+msgstr[3] "naključne karte iz seta Shiny Star V"
 
 #. contents item
 msgid "losowa karta z dodatku Steam Siege"
-msgstr "naključna karta iz seta Steam Siege"
+msgid_plural "losowa karta z dodatku Steam Siege"
+msgstr[0] "naključnih kart iz seta Steam Siege"
+msgstr[1] "naključna karta iz seta Steam Siege"
+msgstr[2] "naključni karti iz seta Steam Siege"
+msgstr[3] "naključne karte iz seta Steam Siege"
 
 #. contents item
 msgid "losowa karta z dodatku Boundaries Crossed"
-msgstr "naključna karta iz seta Boundaries Crossed"
+msgid_plural "losowa karta z dodatku Boundaries Crossed"
+msgstr[0] "naključnih kart iz seta Boundaries Crossed"
+msgstr[1] "naključna karta iz seta Boundaries Crossed"
+msgstr[2] "naključni karti iz seta Boundaries Crossed"
+msgstr[3] "naključne karte iz seta Boundaries Crossed"
 
 #. contents item
 msgid "losowa karta z dodatku Emerging Powers"
-msgstr "naključna karta iz seta Emerging Powers"
+msgid_plural "losowa karta z dodatku Emerging Powers"
+msgstr[0] "naključnih kart iz seta Emerging Powers"
+msgstr[1] "naključna karta iz seta Emerging Powers"
+msgstr[2] "naključni karti iz seta Emerging Powers"
+msgstr[3] "naključne karte iz seta Emerging Powers"
 
 #. contents item
 msgid "losowa karta z dodatku Power Keepers"
-msgstr "naključna karta iz seta Power Keepers"
+msgid_plural "losowa karta z dodatku Power Keepers"
+msgstr[0] "naključnih kart iz seta Power Keepers"
+msgstr[1] "naključna karta iz seta Power Keepers"
+msgstr[2] "naključni karti iz seta Power Keepers"
+msgstr[3] "naključne karte iz seta Power Keepers"
 
 #. contents item
 msgid "losowa karta z dodatku Sandstorm"
-msgstr "naključna karta iz seta Sandstorm"
+msgid_plural "losowa karta z dodatku Sandstorm"
+msgstr[0] "naključnih kart iz seta Sandstorm"
+msgstr[1] "naključna karta iz seta Sandstorm"
+msgstr[2] "naključni karti iz seta Sandstorm"
+msgstr[3] "naključne karte iz seta Sandstorm"
 
 #. contents item
 msgid "losowa karta z dodatku Legendary Treasures"
-msgstr "naključna karta iz seta Legendary Treasures"
+msgid_plural "losowa karta z dodatku Legendary Treasures"
+msgstr[0] "naključnih kart iz seta Legendary Treasures"
+msgstr[1] "naključna karta iz seta Legendary Treasures"
+msgstr[2] "naključni karti iz seta Legendary Treasures"
+msgstr[3] "naključne karte iz seta Legendary Treasures"
 
 #. contents item
 msgid "losowa (1 z 4: Oricorio, Pyukumuku, Deoxys, Latias – SWSH 168–171)"
-msgstr "naključna (1 od 4: Oricorio, Pyukumuku, Deoxys, Latias – SWSH 168–171)"
+msgid_plural "losowa (1 z 4: Oricorio, Pyukumuku, Deoxys, Latias – SWSH 168–171)"
+msgstr[0] "naključnih (1 od 4: Oricorio, Pyukumuku, Deoxys, Latias – SWSH 168–171)"
+msgstr[1] "naključna (1 od 4: Oricorio, Pyukumuku, Deoxys, Latias – SWSH 168–171)"
+msgstr[2] "naključni (1 od 4: Oricorio, Pyukumuku, Deoxys, Latias – SWSH 168–171)"
+msgstr[3] "naključne (1 od 4: Oricorio, Pyukumuku, Deoxys, Latias – SWSH 168–171)"
 
 #. contents item
 msgid "Elite Trainer Box z dodatku Chaos Rising"
@@ -1973,71 +2705,139 @@ msgstr "Booster Box iz seta Perfect Order"
 
 #. contents item
 msgid "losowa karta z dodatku Crimson Invasion"
-msgstr "naključna karta iz seta Crimson Invasion"
+msgid_plural "losowa karta z dodatku Crimson Invasion"
+msgstr[0] "naključnih kart iz seta Crimson Invasion"
+msgstr[1] "naključna karta iz seta Crimson Invasion"
+msgstr[2] "naključni karti iz seta Crimson Invasion"
+msgstr[3] "naključne karte iz seta Crimson Invasion"
 
 #. contents item
 msgid "losowa karta z dodatku Lost Thunder"
-msgstr "naključna karta iz seta Lost Thunder"
+msgid_plural "losowa karta z dodatku Lost Thunder"
+msgstr[0] "naključnih kart iz seta Lost Thunder"
+msgstr[1] "naključna karta iz seta Lost Thunder"
+msgstr[2] "naključni karti iz seta Lost Thunder"
+msgstr[3] "naključne karte iz seta Lost Thunder"
 
 #. contents item
 msgid "losowa karta z dodatku Base Set"
-msgstr "naključna karta iz seta Base Set"
+msgid_plural "losowa karta z dodatku Base Set"
+msgstr[0] "naključnih kart iz seta Base Set"
+msgstr[1] "naključna karta iz seta Base Set"
+msgstr[2] "naključni karti iz seta Base Set"
+msgstr[3] "naključne karte iz seta Base Set"
 
 #. contents item
 msgid "losowa karta z dodatku Expedition Base Set"
-msgstr "naključna karta iz seta Expedition Base Set"
+msgid_plural "losowa karta z dodatku Expedition Base Set"
+msgstr[0] "naključnih kart iz seta Expedition Base Set"
+msgstr[1] "naključna karta iz seta Expedition Base Set"
+msgstr[2] "naključni karti iz seta Expedition Base Set"
+msgstr[3] "naključne karte iz seta Expedition Base Set"
 
 #. contents item
 msgid "losowa karta z dodatku Fossil"
-msgstr "naključna karta iz seta Fossil"
+msgid_plural "losowa karta z dodatku Fossil"
+msgstr[0] "naključnih kart iz seta Fossil"
+msgstr[1] "naključna karta iz seta Fossil"
+msgstr[2] "naključni karti iz seta Fossil"
+msgstr[3] "naključne karte iz seta Fossil"
 
 #. contents item
 msgid "losowa karta z dodatku Gym Challenge"
-msgstr "naključna karta iz seta Gym Challenge"
+msgid_plural "losowa karta z dodatku Gym Challenge"
+msgstr[0] "naključnih kart iz seta Gym Challenge"
+msgstr[1] "naključna karta iz seta Gym Challenge"
+msgstr[2] "naključni karti iz seta Gym Challenge"
+msgstr[3] "naključne karte iz seta Gym Challenge"
 
 #. contents item
 msgid "losowa karta z dodatku Gym Heroes"
-msgstr "naključna karta iz seta Gym Heroes"
+msgid_plural "losowa karta z dodatku Gym Heroes"
+msgstr[0] "naključnih kart iz seta Gym Heroes"
+msgstr[1] "naključna karta iz seta Gym Heroes"
+msgstr[2] "naključni karti iz seta Gym Heroes"
+msgstr[3] "naključne karte iz seta Gym Heroes"
 
 #. contents item
 msgid "losowa karta z dodatku Jungle"
-msgstr "naključna karta iz seta Jungle"
+msgid_plural "losowa karta z dodatku Jungle"
+msgstr[0] "naključnih kart iz seta Jungle"
+msgstr[1] "naključna karta iz seta Jungle"
+msgstr[2] "naključni karti iz seta Jungle"
+msgstr[3] "naključne karte iz seta Jungle"
 
 #. contents item
 msgid "losowa karta z dodatku Ancient Origins"
-msgstr "naključna karta iz seta Ancient Origins"
+msgid_plural "losowa karta z dodatku Ancient Origins"
+msgstr[0] "naključnih kart iz seta Ancient Origins"
+msgstr[1] "naključna karta iz seta Ancient Origins"
+msgstr[2] "naključni karti iz seta Ancient Origins"
+msgstr[3] "naključne karte iz seta Ancient Origins"
 
 #. contents item
 msgid "losowa karta z dodatku Celestial Storm"
-msgstr "naključna karta iz seta Celestial Storm"
+msgid_plural "losowa karta z dodatku Celestial Storm"
+msgstr[0] "naključnih kart iz seta Celestial Storm"
+msgstr[1] "naključna karta iz seta Celestial Storm"
+msgstr[2] "naključni karti iz seta Celestial Storm"
+msgstr[3] "naključne karte iz seta Celestial Storm"
 
 #. contents item
 msgid "losowa karta z dodatku Detective Pikachu"
-msgstr "naključna karta iz seta Detective Pikachu"
+msgid_plural "losowa karta z dodatku Detective Pikachu"
+msgstr[0] "naključnih kart iz seta Detective Pikachu"
+msgstr[1] "naključna karta iz seta Detective Pikachu"
+msgstr[2] "naključni karti iz seta Detective Pikachu"
+msgstr[3] "naključne karte iz seta Detective Pikachu"
 
 #. contents item
 msgid "losowa karta z dodatku Generations"
-msgstr "naključna karta iz seta Generations"
+msgid_plural "losowa karta z dodatku Generations"
+msgstr[0] "naključnih kart iz seta Generations"
+msgstr[1] "naključna karta iz seta Generations"
+msgstr[2] "naključni karti iz seta Generations"
+msgstr[3] "naključne karte iz seta Generations"
 
 #. contents item
 msgid "losowa karta z dodatku Guardians Rising"
-msgstr "naključna karta iz seta Guardians Rising"
+msgid_plural "losowa karta z dodatku Guardians Rising"
+msgstr[0] "naključnih kart iz seta Guardians Rising"
+msgstr[1] "naključna karta iz seta Guardians Rising"
+msgstr[2] "naključni karti iz seta Guardians Rising"
+msgstr[3] "naključne karte iz seta Guardians Rising"
 
 #. contents item
 msgid "losowa karta z dodatku Neo Destiny"
-msgstr "naključna karta iz seta Neo Destiny"
+msgid_plural "losowa karta z dodatku Neo Destiny"
+msgstr[0] "naključnih kart iz seta Neo Destiny"
+msgstr[1] "naključna karta iz seta Neo Destiny"
+msgstr[2] "naključni karti iz seta Neo Destiny"
+msgstr[3] "naključne karte iz seta Neo Destiny"
 
 #. contents item
 msgid "losowa karta z dodatku Neo Revelation"
-msgstr "naključna karta iz seta Neo Revelation"
+msgid_plural "losowa karta z dodatku Neo Revelation"
+msgstr[0] "naključnih kart iz seta Neo Revelation"
+msgstr[1] "naključna karta iz seta Neo Revelation"
+msgstr[2] "naključni karti iz seta Neo Revelation"
+msgstr[3] "naključne karte iz seta Neo Revelation"
 
 #. contents item
 msgid "losowa karta z dodatku Roaring Skies"
-msgstr "naključna karta iz seta Roaring Skies"
+msgid_plural "losowa karta z dodatku Roaring Skies"
+msgstr[0] "naključnih kart iz seta Roaring Skies"
+msgstr[1] "naključna karta iz seta Roaring Skies"
+msgstr[2] "naključni karti iz seta Roaring Skies"
+msgstr[3] "naključne karte iz seta Roaring Skies"
 
 #. contents item
 msgid "losowa karta z dodatku Team Rocket"
-msgstr "naključna karta iz seta Team Rocket"
+msgid_plural "losowa karta z dodatku Team Rocket"
+msgstr[0] "naključnih kart iz seta Team Rocket"
+msgstr[1] "naključna karta iz seta Team Rocket"
+msgstr[2] "naključni karti iz seta Team Rocket"
+msgstr[3] "naključne karte iz seta Team Rocket"
 
 #. contents item
 msgid "60 kart (1 z 100 wersji)"
@@ -2045,15 +2845,27 @@ msgstr "60 kart (1 od 100 različic)"
 
 #. contents item
 msgid "losowa karta z dodatku Sword & Shield"
-msgstr "naključna karta iz seta Sword & Shield"
+msgid_plural "losowa karta z dodatku Sword & Shield"
+msgstr[0] "naključnih kart iz seta Sword & Shield"
+msgstr[1] "naključna karta iz seta Sword & Shield"
+msgstr[2] "naključni karti iz seta Sword & Shield"
+msgstr[3] "naključne karte iz seta Sword & Shield"
 
 #. contents item
 msgid "losowa karta z dodatku Full Metal Wall"
-msgstr "naključna karta iz seta Full Metal Wall"
+msgid_plural "losowa karta z dodatku Full Metal Wall"
+msgstr[0] "naključnih kart iz seta Full Metal Wall"
+msgstr[1] "naključna karta iz seta Full Metal Wall"
+msgstr[2] "naključni karti iz seta Full Metal Wall"
+msgstr[3] "naključne karte iz seta Full Metal Wall"
 
 #. contents item
 msgid "losowa karta z dodatku GG End"
-msgstr "naključna karta iz seta GG End"
+msgid_plural "losowa karta z dodatku GG End"
+msgstr[0] "naključnih kart iz seta GG End"
+msgstr[1] "naključna karta iz seta GG End"
+msgstr[2] "naključni karti iz seta GG End"
+msgstr[3] "naključne karte iz seta GG End"
 
 #. contents item
 msgid "Booster Box z dodatku Journey Together"
@@ -2065,7 +2877,11 @@ msgstr "Booster Box iz seta Lost Origin"
 
 #. contents item
 msgid "losowa karta z dodatku McDonald's Collection 2021"
-msgstr "naključna karta iz seta McDonald's Collection 2021"
+msgid_plural "losowa karta z dodatku McDonald's Collection 2021"
+msgstr[0] "naključnih kart iz seta McDonald's Collection 2021"
+msgstr[1] "naključna karta iz seta McDonald's Collection 2021"
+msgstr[2] "naključni karti iz seta McDonald's Collection 2021"
+msgstr[3] "naključne karte iz seta McDonald's Collection 2021"
 
 #. contents item
 msgid "losowa karta holo z dodatku McDonald's Collection 2021"
@@ -2085,7 +2901,11 @@ msgstr "album za karte z Mewtwojem (4 žepi, 128 kart)"
 
 #. contents item
 msgid "losowa karta z dodatku Night Unison"
-msgstr "naključna karta iz seta Night Unison"
+msgid_plural "losowa karta z dodatku Night Unison"
+msgstr[0] "naključnih kart iz seta Night Unison"
+msgstr[1] "naključna karta iz seta Night Unison"
+msgstr[2] "naključni karti iz seta Night Unison"
+msgstr[3] "naključne karte iz seta Night Unison"
 
 #. contents item
 msgid "Elite Trainer Box z dodatku Phantasmal Flames"
@@ -2093,11 +2913,19 @@ msgstr "Elite Trainer Box iz seta Phantasmal Flames"
 
 #. promo card
 msgid "losowa (1 z 4: Flareon VMAX, Vaporeon VMAX, Jolteon VMAX, Espeon VMAX – SP4 001–004)"
-msgstr "naključna (1 od 4: Flareon VMAX, Vaporeon VMAX, Jolteon VMAX, Espeon VMAX – SP4 001–004)"
+msgid_plural "losowa (1 z 4: Flareon VMAX, Vaporeon VMAX, Jolteon VMAX, Espeon VMAX – SP4 001–004)"
+msgstr[0] "naključnih (1 od 4: Flareon VMAX, Vaporeon VMAX, Jolteon VMAX, Espeon VMAX – SP4 001–004)"
+msgstr[1] "naključna (1 od 4: Flareon VMAX, Vaporeon VMAX, Jolteon VMAX, Espeon VMAX – SP4 001–004)"
+msgstr[2] "naključni (1 od 4: Flareon VMAX, Vaporeon VMAX, Jolteon VMAX, Espeon VMAX – SP4 001–004)"
+msgstr[3] "naključne (1 od 4: Flareon VMAX, Vaporeon VMAX, Jolteon VMAX, Espeon VMAX – SP4 001–004)"
 
 #. promo card
 msgid "losowa (1 z 4: Flaaffy, Galarian Articuno, Galarian Zapdos, Galarian Moltres – SWSH 122–125)"
-msgstr "naključna (1 od 4: Flaaffy, Galarian Articuno, Galarian Zapdos, Galarian Moltres – SWSH 122–125)"
+msgid_plural "losowa (1 z 4: Flaaffy, Galarian Articuno, Galarian Zapdos, Galarian Moltres – SWSH 122–125)"
+msgstr[0] "naključnih (1 od 4: Flaaffy, Galarian Articuno, Galarian Zapdos, Galarian Moltres – SWSH 122–125)"
+msgstr[1] "naključna (1 od 4: Flaaffy, Galarian Articuno, Galarian Zapdos, Galarian Moltres – SWSH 122–125)"
+msgstr[2] "naključni (1 od 4: Flaaffy, Galarian Articuno, Galarian Zapdos, Galarian Moltres – SWSH 122–125)"
+msgstr[3] "naključne (1 od 4: Flaaffy, Galarian Articuno, Galarian Zapdos, Galarian Moltres – SWSH 122–125)"
 
 #. contents item
 msgid "losowa karta trenera holo (1 z 10, w tym ukryta Paldea Student)"
@@ -2145,7 +2973,11 @@ msgstr "White Flare (5 kart)"
 
 #. contents item
 msgid "losowa karta z dodatku Legendary Heartbeat (w tym 1 holo)"
-msgstr "naključna karta iz seta Legendary Heartbeat (med njimi 1 holo)"
+msgid_plural "losowa karta z dodatku Legendary Heartbeat (w tym 1 holo)"
+msgstr[0] "naključnih kart iz seta Legendary Heartbeat (med njimi 1 holo)"
+msgstr[1] "naključna karta iz seta Legendary Heartbeat (med njimi 1 holo)"
+msgstr[2] "naključni karti iz seta Legendary Heartbeat (med njimi 1 holo)"
+msgstr[3] "naključne karte iz seta Legendary Heartbeat (med njimi 1 holo)"
 
 #. contents item
 msgid "Booster Box z dodatku Future Flash"
@@ -2173,19 +3005,35 @@ msgstr "Rayquaza (30 kart, portugalska različica)"
 
 #. promo card
 msgid "losowa (1 z 4: Quaquaval, Pawmot, Hawlucha, Revavroom – SVP 005–008)"
-msgstr "naključna (1 od 4: Quaquaval, Pawmot, Hawlucha, Revavroom – SVP 005–008)"
+msgid_plural "losowa (1 z 4: Quaquaval, Pawmot, Hawlucha, Revavroom – SVP 005–008)"
+msgstr[0] "naključnih (1 od 4: Quaquaval, Pawmot, Hawlucha, Revavroom – SVP 005–008)"
+msgstr[1] "naključna (1 od 4: Quaquaval, Pawmot, Hawlucha, Revavroom – SVP 005–008)"
+msgstr[2] "naključni (1 od 4: Quaquaval, Pawmot, Hawlucha, Revavroom – SVP 005–008)"
+msgstr[3] "naključne (1 od 4: Quaquaval, Pawmot, Hawlucha, Revavroom – SVP 005–008)"
 
 #. promo card
 msgid "losowa (1 z 4: Serperior, Barbaracle, Tyrantrum, Doublade – MEP 064–067)"
-msgstr "naključna (1 od 4: Serperior, Barbaracle, Tyrantrum, Doublade – MEP 064–067)"
+msgid_plural "losowa (1 z 4: Serperior, Barbaracle, Tyrantrum, Doublade – MEP 064–067)"
+msgstr[0] "naključnih (1 od 4: Serperior, Barbaracle, Tyrantrum, Doublade – MEP 064–067)"
+msgstr[1] "naključna (1 od 4: Serperior, Barbaracle, Tyrantrum, Doublade – MEP 064–067)"
+msgstr[2] "naključni (1 od 4: Serperior, Barbaracle, Tyrantrum, Doublade – MEP 064–067)"
+msgstr[3] "naključne (1 od 4: Serperior, Barbaracle, Tyrantrum, Doublade – MEP 064–067)"
 
 #. contents item
 msgid "fun pack (3 karty)"
-msgstr "fun pack (3 karte)"
+msgid_plural "fun pack (3 karty)"
+msgstr[0] "fun packov (3 karte)"
+msgstr[1] "fun pack (3 karte)"
+msgstr[2] "fun packa (3 karte)"
+msgstr[3] "fun packi (3 karte)"
 
 #. contents item
 msgid "ilustrowana książeczka"
 msgstr "ilustrirana knjižica"
+
+#. contents item
+msgid "instrukcja przygotowania gry"
+msgstr "navodila za pripravo igre"
 
 #. contents item
 msgid "lista kart"
@@ -2197,11 +3045,19 @@ msgstr "naključna karta holo iz seta Black Bolt (1 od 78)"
 
 #. contents item
 msgid "losowa karta z dodatku Black Bolt (w tym 1 holo)"
-msgstr "naključna karta iz seta Black Bolt (med njimi 1 holo)"
+msgid_plural "losowa karta z dodatku Black Bolt (w tym 1 holo)"
+msgstr[0] "naključnih kart iz seta Black Bolt (med njimi 1 holo)"
+msgstr[1] "naključna karta iz seta Black Bolt (med njimi 1 holo)"
+msgstr[2] "naključni karti iz seta Black Bolt (med njimi 1 holo)"
+msgstr[3] "naključne karte iz seta Black Bolt (med njimi 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Black Bolt (w tym 7 holo)"
-msgstr "naključna karta iz seta Black Bolt (med njimi 7 holo)"
+msgid_plural "losowa karta z dodatku Black Bolt (w tym 7 holo)"
+msgstr[0] "naključnih kart iz seta Black Bolt (med njimi 7 holo)"
+msgstr[1] "naključna karta iz seta Black Bolt (med njimi 7 holo)"
+msgstr[2] "naključni karti iz seta Black Bolt (med njimi 7 holo)"
+msgstr[3] "naključne karte iz seta Black Bolt (med njimi 7 holo)"
 
 #. contents item
 msgid "losowa karta holo z dodatku White Flare (1 z 78)"
@@ -2209,15 +3065,27 @@ msgstr "naključna karta holo iz seta White Flare (1 od 78)"
 
 #. contents item
 msgid "losowa karta z dodatku White Flare (w tym 1 holo)"
-msgstr "naključna karta iz seta White Flare (med njimi 1 holo)"
+msgid_plural "losowa karta z dodatku White Flare (w tym 1 holo)"
+msgstr[0] "naključnih kart iz seta White Flare (med njimi 1 holo)"
+msgstr[1] "naključna karta iz seta White Flare (med njimi 1 holo)"
+msgstr[2] "naključni karti iz seta White Flare (med njimi 1 holo)"
+msgstr[3] "naključne karte iz seta White Flare (med njimi 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku White Flare (w tym 7 holo)"
-msgstr "naključna karta iz seta White Flare (med njimi 7 holo)"
+msgid_plural "losowa karta z dodatku White Flare (w tym 7 holo)"
+msgstr[0] "naključnih kart iz seta White Flare (med njimi 7 holo)"
+msgstr[1] "naključna karta iz seta White Flare (med njimi 7 holo)"
+msgstr[2] "naključni karti iz seta White Flare (med njimi 7 holo)"
+msgstr[3] "naključne karte iz seta White Flare (med njimi 7 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Trick or Trade 2022"
-msgstr "naključna karta iz seta Trick or Trade 2022"
+msgid_plural "losowa karta z dodatku Trick or Trade 2022"
+msgstr[0] "naključnih kart iz seta Trick or Trade 2022"
+msgstr[1] "naključna karta iz seta Trick or Trade 2022"
+msgstr[2] "naključni karti iz seta Trick or Trade 2022"
+msgstr[3] "naključne karte iz seta Trick or Trade 2022"
 
 #. contents item
 msgid "losowa karta z 10-kartowego zestawu Meowth's Little Tricks"

@@ -185,7 +185,10 @@ msgstr "typu Trainer"
 
 #. contents item
 msgid "151 mini tin"
-msgstr "mini plechovka 151"
+msgid_plural "151 mini tin"
+msgstr[0] "mini plechovka 151"
+msgstr[1] "mini plechovky 151"
+msgstr[2] "mini plechovek 151"
 
 #. contents item
 msgid "3 losowe karty z Classic Collection (30th Celebration)"
@@ -193,7 +196,10 @@ msgstr "3 náhodné karty z Classic Collection (30th Celebration)"
 
 #. contents item
 msgid "3-card fun pack"
-msgstr "fun pack se 3 kartami"
+msgid_plural "3-card fun pack"
+msgstr[0] "fun pack se 3 kartami"
+msgstr[1] "fun packy se 3 kartami"
+msgstr[2] "fun packů se 3 kartami"
 
 #. contents item
 msgid "accessory box"
@@ -245,19 +251,31 @@ msgstr "list s tipy pro stavbu balíčku"
 
 #. contents item
 msgid "arkusz żetonów obrażeń i znaczników"
-msgstr "arch žetonů poškození a značek"
+msgid_plural "arkusz żetonów obrażeń i znaczników"
+msgstr[0] "arch žetonů poškození a značek"
+msgstr[1] "archy žetonů poškození a značek"
+msgstr[2] "archů žetonů poškození a značek"
 
 #. contents item
 msgid "arkusz żetonów obrażeń i znaczników stanów"
-msgstr "arch žetonů poškození a značek stavů"
+msgid_plural "arkusz żetonów obrażeń i znaczników stanów"
+msgstr[0] "arch žetonů poškození a značek stavů"
+msgstr[1] "archy žetonů poškození a značek stavů"
+msgstr[2] "archů žetonů poškození a značek stavů"
 
 #. contents item
 msgid "booster Pokémon TCG (różne dodatki)"
-msgstr "booster Pokémon TCG (různé sety)"
+msgid_plural "booster Pokémon TCG (różne dodatki)"
+msgstr[0] "booster Pokémon TCG (různé sety)"
+msgstr[1] "boostery Pokémon TCG (různé sety)"
+msgstr[2] "boosterů Pokémon TCG (různé sety)"
 
 #. contents item
 msgid "booster z serii Sword & Shield (różne dodatki)"
-msgstr "booster ze série Sword & Shield (různé sety)"
+msgid_plural "booster z serii Sword & Shield (różne dodatki)"
+msgstr[0] "booster ze série Sword & Shield (různé sety)"
+msgstr[1] "boostery ze série Sword & Shield (různé sety)"
+msgstr[2] "boosterů ze série Sword & Shield (různé sety)"
 
 #. contents item
 msgid "broszura World Championships 2022"
@@ -273,7 +291,10 @@ msgstr "brožura World Championships 2025"
 
 #. contents item
 msgid "czerwona koperta (hongbao)"
-msgstr "červená obálka (hongbao)"
+msgid_plural "czerwona koperta (hongbao)"
+msgstr[0] "červená obálka (hongbao)"
+msgstr[1] "červené obálky (hongbao)"
+msgstr[2] "červených obálek (hongbao)"
 
 #. contents item
 msgid "display 36 boosterów Pitch Black"
@@ -281,7 +302,10 @@ msgstr "display 36 boosterů Pitch Black"
 
 #. contents item
 msgid "dodatkowe karty Trenera"
-msgstr "další trenérské karty"
+msgid_plural "dodatkowe karty Trenera"
+msgstr[0] "další trenérské karty"
+msgstr[1] "další trenérské karty"
+msgstr[2] "dalších trenérských karet"
 
 #. contents item
 msgid "dwustronne tekturowe tło do ekspozycji"
@@ -393,15 +417,24 @@ msgstr "karta Pokémona odpovídající figurce"
 
 #. contents item
 msgid "karta Pokémon Tool (foil)"
-msgstr "karta Pokémon Tool (foil)"
+msgid_plural "karta Pokémon Tool (foil)"
+msgstr[0] "karta Pokémon Tool (foil)"
+msgstr[1] "karty Pokémon Tool (foil)"
+msgstr[2] "karet Pokémon Tool (foil)"
 
 #. contents item
 msgid "karta pomocnicza"
-msgstr "přehledová karta"
+msgid_plural "karta pomocnicza"
+msgstr[0] "přehledová karta"
+msgstr[1] "přehledové karty"
+msgstr[2] "přehledových karet"
 
 #. contents item
 msgid "karta pomocnicza z zasadami"
-msgstr "přehledová karta s pravidly"
+msgid_plural "karta pomocnicza z zasadami"
+msgstr[0] "přehledová karta s pravidly"
+msgstr[1] "přehledové karty s pravidly"
+msgstr[2] "přehledových karet s pravidly"
 
 #. contents item
 msgid "karta promo z talii (Miraidon, Dhelmise, Slowbro lub Bastiodon)"
@@ -409,11 +442,17 @@ msgstr "promo karta z balíčku (Miraidon, Dhelmise, Slowbro nebo Bastiodon)"
 
 #. contents item
 msgid "karta z ilustracją z minipuszki"
-msgstr "karta s ilustrací z mini plechovky"
+msgid_plural "karta z ilustracją z minipuszki"
+msgstr[0] "karta s ilustrací z mini plechovky"
+msgstr[1] "karty s ilustrací z mini plechovky"
+msgstr[2] "karet s ilustrací z mini plechovky"
 
 #. contents item
 msgid "karta z ilustracją z puszki"
-msgstr "karta s ilustrací z plechovky"
+msgid_plural "karta z ilustracją z puszki"
+msgstr[0] "karta s ilustrací z plechovky"
+msgstr[1] "karty s ilustrací z plechovky"
+msgstr[2] "karet s ilustrací z plechovky"
 
 #. contents item
 msgid "karta z ilustracją z puszki (Alomomola)"
@@ -661,7 +700,10 @@ msgstr "karta s ilustrací z plechovky Venusaur"
 
 #. contents item
 msgid "karty pomocnicze z zasadami"
-msgstr "přehledové karty s pravidly"
+msgid_plural "karty pomocnicze z zasadami"
+msgstr[0] "přehledové karty s pravidly"
+msgstr[1] "přehledové karty s pravidly"
+msgstr[2] "přehledových karet s pravidly"
 
 #. contents item
 msgid "koszulka ochronna na kartę"
@@ -681,7 +723,10 @@ msgstr "náhodná figurka Pikachu (1 z 13, z toho 1 tajná)"
 
 #. contents item
 msgid "losowa karta holo z dodatku 30th Celebration"
-msgstr "náhodná holo karta ze setu 30th Celebration"
+msgid_plural "losowa karta holo z dodatku 30th Celebration"
+msgstr[0] "náhodná holo karta ze setu 30th Celebration"
+msgstr[1] "náhodné holo karty ze setu 30th Celebration"
+msgstr[2] "náhodných holo karet ze setu 30th Celebration"
 
 #. contents item
 msgid "losowa karta holo z dodatku Blade Awakening (1 z 30)"
@@ -697,27 +742,45 @@ msgstr "náhodná holo karta ze setu Chasing Glory Together (1 z 30)"
 
 #. contents item
 msgid "losowa karta holo z dodatku Gem Pack Vol. 1"
-msgstr "náhodná holo karta ze setu Gem Pack Vol. 1"
+msgid_plural "losowa karta holo z dodatku Gem Pack Vol. 1"
+msgstr[0] "náhodná holo karta ze setu Gem Pack Vol. 1"
+msgstr[1] "náhodné holo karty ze setu Gem Pack Vol. 1"
+msgstr[2] "náhodných holo karet ze setu Gem Pack Vol. 1"
 
 #. contents item
 msgid "losowa karta holo z dodatku Gem Pack Vol. 2"
-msgstr "náhodná holo karta ze setu Gem Pack Vol. 2"
+msgid_plural "losowa karta holo z dodatku Gem Pack Vol. 2"
+msgstr[0] "náhodná holo karta ze setu Gem Pack Vol. 2"
+msgstr[1] "náhodné holo karty ze setu Gem Pack Vol. 2"
+msgstr[2] "náhodných holo karet ze setu Gem Pack Vol. 2"
 
 #. contents item
 msgid "losowa karta holo z dodatku Gem Pack Vol. 3"
-msgstr "náhodná holo karta ze setu Gem Pack Vol. 3"
+msgid_plural "losowa karta holo z dodatku Gem Pack Vol. 3"
+msgstr[0] "náhodná holo karta ze setu Gem Pack Vol. 3"
+msgstr[1] "náhodné holo karty ze setu Gem Pack Vol. 3"
+msgstr[2] "náhodných holo karet ze setu Gem Pack Vol. 3"
 
 #. contents item
 msgid "losowa karta holo z dodatku Gem Pack Vol. 4"
-msgstr "náhodná holo karta ze setu Gem Pack Vol. 4"
+msgid_plural "losowa karta holo z dodatku Gem Pack Vol. 4"
+msgstr[0] "náhodná holo karta ze setu Gem Pack Vol. 4"
+msgstr[1] "náhodné holo karty ze setu Gem Pack Vol. 4"
+msgstr[2] "náhodných holo karet ze setu Gem Pack Vol. 4"
 
 #. contents item
 msgid "losowa karta holo z dodatku Gem Pack Vol. 5"
-msgstr "náhodná holo karta ze setu Gem Pack Vol. 5"
+msgid_plural "losowa karta holo z dodatku Gem Pack Vol. 5"
+msgstr[0] "náhodná holo karta ze setu Gem Pack Vol. 5"
+msgstr[1] "náhodné holo karty ze setu Gem Pack Vol. 5"
+msgstr[2] "náhodných holo karet ze setu Gem Pack Vol. 5"
 
 #. contents item
 msgid "losowa karta holo z dodatku Gem Pack Vol. 6"
-msgstr "náhodná holo karta ze setu Gem Pack Vol. 6"
+msgid_plural "losowa karta holo z dodatku Gem Pack Vol. 6"
+msgstr[0] "náhodná holo karta ze setu Gem Pack Vol. 6"
+msgstr[1] "náhodné holo karty ze setu Gem Pack Vol. 6"
+msgstr[2] "náhodných holo karet ze setu Gem Pack Vol. 6"
 
 #. contents item
 msgid "losowa karta Pikachu (jedna z 30 wersji)"
@@ -737,455 +800,794 @@ msgstr "náhodná Special Illustration holo karta (1 z 8)"
 
 #. contents item
 msgid "losowa karta z dodatku 151"
-msgstr "náhodná karta ze setu 151"
+msgid_plural "losowa karta z dodatku 151"
+msgstr[0] "náhodná karta ze setu 151"
+msgstr[1] "náhodné karty ze setu 151"
+msgstr[2] "náhodných karet ze setu 151"
 
 #. contents item
 msgid "losowa karta z dodatku 30th Celebration"
-msgstr "náhodná karta ze setu 30th Celebration"
+msgid_plural "losowa karta z dodatku 30th Celebration"
+msgstr[0] "náhodná karta ze setu 30th Celebration"
+msgstr[1] "náhodné karty ze setu 30th Celebration"
+msgstr[2] "náhodných karet ze setu 30th Celebration"
 
 #. contents item
 msgid "losowa karta z dodatku Abyss Eye"
-msgstr "náhodná karta ze setu Abyss Eye"
+msgid_plural "losowa karta z dodatku Abyss Eye"
+msgstr[0] "náhodná karta ze setu Abyss Eye"
+msgstr[1] "náhodné karty ze setu Abyss Eye"
+msgstr[2] "náhodných karet ze setu Abyss Eye"
 
 #. contents item
 msgid "losowa karta z dodatku Ancient Roar"
-msgstr "náhodná karta ze setu Ancient Roar"
+msgid_plural "losowa karta z dodatku Ancient Roar"
+msgstr[0] "náhodná karta ze setu Ancient Roar"
+msgstr[1] "náhodné karty ze setu Ancient Roar"
+msgstr[2] "náhodných karet ze setu Ancient Roar"
 
 #. contents item
 msgid "losowa karta z dodatku Ascended Heroes"
-msgstr "náhodná karta ze setu Ascended Heroes"
+msgid_plural "losowa karta z dodatku Ascended Heroes"
+msgstr[0] "náhodná karta ze setu Ascended Heroes"
+msgstr[1] "náhodné karty ze setu Ascended Heroes"
+msgstr[2] "náhodných karet ze setu Ascended Heroes"
 
 #. contents item
 msgid "losowa karta z dodatku Astral Radiance"
-msgstr "náhodná karta ze setu Astral Radiance"
+msgid_plural "losowa karta z dodatku Astral Radiance"
+msgstr[0] "náhodná karta ze setu Astral Radiance"
+msgstr[1] "náhodné karty ze setu Astral Radiance"
+msgstr[2] "náhodných karet ze setu Astral Radiance"
 
 #. contents item
 msgid "losowa karta z dodatku Battle Partners"
-msgstr "náhodná karta ze setu Battle Partners"
+msgid_plural "losowa karta z dodatku Battle Partners"
+msgstr[0] "náhodná karta ze setu Battle Partners"
+msgstr[1] "náhodné karty ze setu Battle Partners"
+msgstr[2] "náhodných karet ze setu Battle Partners"
 
 #. contents item
 msgid "losowa karta z dodatku Battle Region"
-msgstr "náhodná karta ze setu Battle Region"
+msgid_plural "losowa karta z dodatku Battle Region"
+msgstr[0] "náhodná karta ze setu Battle Region"
+msgstr[1] "náhodné karty ze setu Battle Region"
+msgstr[2] "náhodných karet ze setu Battle Region"
 
 #. contents item
 msgid "losowa karta z dodatku Battle Styles"
-msgstr "náhodná karta ze setu Battle Styles"
+msgid_plural "losowa karta z dodatku Battle Styles"
+msgstr[0] "náhodná karta ze setu Battle Styles"
+msgstr[1] "náhodné karty ze setu Battle Styles"
+msgstr[2] "náhodných karet ze setu Battle Styles"
 
 #. contents item
 msgid "losowa karta z dodatku Black Bolt"
-msgstr "náhodná karta ze setu Black Bolt"
+msgid_plural "losowa karta z dodatku Black Bolt"
+msgstr[0] "náhodná karta ze setu Black Bolt"
+msgstr[1] "náhodné karty ze setu Black Bolt"
+msgstr[2] "náhodných karet ze setu Black Bolt"
 
 #. contents item
 msgid "losowa karta z dodatku Blade Awakening (w tym 1 holo)"
-msgstr "náhodná karta ze setu Blade Awakening (z toho 1 holo)"
+msgid_plural "losowa karta z dodatku Blade Awakening (w tym 1 holo)"
+msgstr[0] "náhodná karta ze setu Blade Awakening (z toho 1 holo)"
+msgstr[1] "náhodné karty ze setu Blade Awakening (z toho 1 holo)"
+msgstr[2] "náhodných karet ze setu Blade Awakening (z toho 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Bonus Round (w tym 1 holo)"
-msgstr "náhodná karta ze setu Bonus Round (z toho 1 holo)"
+msgid_plural "losowa karta z dodatku Bonus Round (w tym 1 holo)"
+msgstr[0] "náhodná karta ze setu Bonus Round (z toho 1 holo)"
+msgstr[1] "náhodné karty ze setu Bonus Round (z toho 1 holo)"
+msgstr[2] "náhodných karet ze setu Bonus Round (z toho 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Brilliant Counterattack (w tym 2 holo)"
-msgstr "náhodná karta ze setu Brilliant Counterattack (z toho 2 holo)"
+msgid_plural "losowa karta z dodatku Brilliant Counterattack (w tym 2 holo)"
+msgstr[0] "náhodná karta ze setu Brilliant Counterattack (z toho 2 holo)"
+msgstr[1] "náhodné karty ze setu Brilliant Counterattack (z toho 2 holo)"
+msgstr[2] "náhodných karet ze setu Brilliant Counterattack (z toho 2 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Brilliant Fantasy (w tym 1 holo)"
-msgstr "náhodná karta ze setu Brilliant Fantasy (z toho 1 holo)"
+msgid_plural "losowa karta z dodatku Brilliant Fantasy (w tym 1 holo)"
+msgstr[0] "náhodná karta ze setu Brilliant Fantasy (z toho 1 holo)"
+msgstr[1] "náhodné karty ze setu Brilliant Fantasy (z toho 1 holo)"
+msgstr[2] "náhodných karet ze setu Brilliant Fantasy (z toho 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Brilliant Fantasy (w tym 6 holo)"
-msgstr "náhodná karta ze setu Brilliant Fantasy (z toho 6 holo)"
+msgid_plural "losowa karta z dodatku Brilliant Fantasy (w tym 6 holo)"
+msgstr[0] "náhodná karta ze setu Brilliant Fantasy (z toho 6 holo)"
+msgstr[1] "náhodné karty ze setu Brilliant Fantasy (z toho 6 holo)"
+msgstr[2] "náhodných karet ze setu Brilliant Fantasy (z toho 6 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Brilliant Stars"
-msgstr "náhodná karta ze setu Brilliant Stars"
+msgid_plural "losowa karta z dodatku Brilliant Stars"
+msgstr[0] "náhodná karta ze setu Brilliant Stars"
+msgstr[1] "náhodné karty ze setu Brilliant Stars"
+msgstr[2] "náhodných karet ze setu Brilliant Stars"
 
 #. contents item
 msgid "losowa karta z dodatku Celebrations"
-msgstr "náhodná karta ze setu Celebrations"
+msgid_plural "losowa karta z dodatku Celebrations"
+msgstr[0] "náhodná karta ze setu Celebrations"
+msgstr[1] "náhodné karty ze setu Celebrations"
+msgstr[2] "náhodných karet ze setu Celebrations"
 
 #. contents item
 msgid "losowa karta z dodatku Chaos Rising"
-msgstr "náhodná karta ze setu Chaos Rising"
+msgid_plural "losowa karta z dodatku Chaos Rising"
+msgstr[0] "náhodná karta ze setu Chaos Rising"
+msgstr[1] "náhodné karty ze setu Chaos Rising"
+msgstr[2] "náhodných karet ze setu Chaos Rising"
 
 #. contents item
 msgid "losowa karta z dodatku Chasing Glory Together (w tym 1 holo)"
-msgstr "náhodná karta ze setu Chasing Glory Together (z toho 1 holo)"
+msgid_plural "losowa karta z dodatku Chasing Glory Together (w tym 1 holo)"
+msgstr[0] "náhodná karta ze setu Chasing Glory Together (z toho 1 holo)"
+msgstr[1] "náhodné karty ze setu Chasing Glory Together (z toho 1 holo)"
+msgstr[2] "náhodných karet ze setu Chasing Glory Together (z toho 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Chasing Glory Together (w tym 6 holo)"
-msgstr "náhodná karta ze setu Chasing Glory Together (z toho 6 holo)"
+msgid_plural "losowa karta z dodatku Chasing Glory Together (w tym 6 holo)"
+msgstr[0] "náhodná karta ze setu Chasing Glory Together (z toho 6 holo)"
+msgstr[1] "náhodné karty ze setu Chasing Glory Together (z toho 6 holo)"
+msgstr[2] "náhodných karet ze setu Chasing Glory Together (z toho 6 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Chilling Reign"
-msgstr "náhodná karta ze setu Chilling Reign"
+msgid_plural "losowa karta z dodatku Chilling Reign"
+msgstr[0] "náhodná karta ze setu Chilling Reign"
+msgstr[1] "náhodné karty ze setu Chilling Reign"
+msgstr[2] "náhodných karet ze setu Chilling Reign"
 
 #. contents item
 msgid "losowa karta z dodatku Clay Burst"
-msgstr "náhodná karta ze setu Clay Burst"
+msgid_plural "losowa karta z dodatku Clay Burst"
+msgstr[0] "náhodná karta ze setu Clay Burst"
+msgstr[1] "náhodné karty ze setu Clay Burst"
+msgstr[2] "náhodných karet ze setu Clay Burst"
 
 #. contents item
 msgid "losowa karta z dodatku Collect 151 Gathering (w tym 1 holo)"
-msgstr "náhodná karta ze setu Collect 151 Gathering (z toho 1 holo)"
+msgid_plural "losowa karta z dodatku Collect 151 Gathering (w tym 1 holo)"
+msgstr[0] "náhodná karta ze setu Collect 151 Gathering (z toho 1 holo)"
+msgstr[1] "náhodné karty ze setu Collect 151 Gathering (z toho 1 holo)"
+msgstr[2] "náhodných karet ze setu Collect 151 Gathering (z toho 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Collect 151 Journey (w tym 1 holo)"
-msgstr "náhodná karta ze setu Collect 151 Journey (z toho 1 holo)"
+msgid_plural "losowa karta z dodatku Collect 151 Journey (w tym 1 holo)"
+msgstr[0] "náhodná karta ze setu Collect 151 Journey (z toho 1 holo)"
+msgstr[1] "náhodné karty ze setu Collect 151 Journey (z toho 1 holo)"
+msgstr[2] "náhodných karet ze setu Collect 151 Journey (z toho 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Collect 151 Journey (w tym 7 holo)"
-msgstr "náhodná karta ze setu Collect 151 Journey (z toho 7 holo)"
+msgid_plural "losowa karta z dodatku Collect 151 Journey (w tym 7 holo)"
+msgstr[0] "náhodná karta ze setu Collect 151 Journey (z toho 7 holo)"
+msgstr[1] "náhodné karty ze setu Collect 151 Journey (z toho 7 holo)"
+msgstr[2] "náhodných karet ze setu Collect 151 Journey (z toho 7 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Crimson Haze"
-msgstr "náhodná karta ze setu Crimson Haze"
+msgid_plural "losowa karta z dodatku Crimson Haze"
+msgstr[0] "náhodná karta ze setu Crimson Haze"
+msgstr[1] "náhodné karty ze setu Crimson Haze"
+msgstr[2] "náhodných karet ze setu Crimson Haze"
 
 #. contents item
 msgid "losowa karta z dodatku Crown Zenith"
-msgstr "náhodná karta ze setu Crown Zenith"
+msgid_plural "losowa karta z dodatku Crown Zenith"
+msgstr[0] "náhodná karta ze setu Crown Zenith"
+msgstr[1] "náhodné karty ze setu Crown Zenith"
+msgstr[2] "náhodných karet ze setu Crown Zenith"
 
 #. contents item
 msgid "losowa karta z dodatku Cyber Judge"
-msgstr "náhodná karta ze setu Cyber Judge"
+msgid_plural "losowa karta z dodatku Cyber Judge"
+msgstr[0] "náhodná karta ze setu Cyber Judge"
+msgstr[1] "náhodné karty ze setu Cyber Judge"
+msgstr[2] "náhodných karet ze setu Cyber Judge"
 
 #. contents item
 msgid "losowa karta z dodatku Dark Crystal Blaze (w tym 1 holo)"
-msgstr "náhodná karta ze setu Dark Crystal Blaze (z toho 1 holo)"
+msgid_plural "losowa karta z dodatku Dark Crystal Blaze (w tym 1 holo)"
+msgstr[0] "náhodná karta ze setu Dark Crystal Blaze (z toho 1 holo)"
+msgstr[1] "náhodné karty ze setu Dark Crystal Blaze (z toho 1 holo)"
+msgstr[2] "náhodných karet ze setu Dark Crystal Blaze (z toho 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Dark Crystal Blaze (w tym 6 holo)"
-msgstr "náhodná karta ze setu Dark Crystal Blaze (z toho 6 holo)"
+msgid_plural "losowa karta z dodatku Dark Crystal Blaze (w tym 6 holo)"
+msgstr[0] "náhodná karta ze setu Dark Crystal Blaze (z toho 6 holo)"
+msgstr[1] "náhodné karty ze setu Dark Crystal Blaze (z toho 6 holo)"
+msgstr[2] "náhodných karet ze setu Dark Crystal Blaze (z toho 6 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Dark Phantasma"
-msgstr "náhodná karta ze setu Dark Phantasma"
+msgid_plural "losowa karta z dodatku Dark Phantasma"
+msgstr[0] "náhodná karta ze setu Dark Phantasma"
+msgstr[1] "náhodné karty ze setu Dark Phantasma"
+msgstr[2] "náhodných karet ze setu Dark Phantasma"
 
 #. contents item
 msgid "losowa karta z dodatku Darkness Ablaze"
-msgstr "náhodná karta ze setu Darkness Ablaze"
+msgid_plural "losowa karta z dodatku Darkness Ablaze"
+msgstr[0] "náhodná karta ze setu Darkness Ablaze"
+msgstr[1] "náhodné karty ze setu Darkness Ablaze"
+msgstr[2] "náhodných karet ze setu Darkness Ablaze"
 
 #. contents item
 msgid "losowa karta z dodatku Delta Reign"
-msgstr "náhodná karta ze setu Delta Reign"
+msgid_plural "losowa karta z dodatku Delta Reign"
+msgstr[0] "náhodná karta ze setu Delta Reign"
+msgstr[1] "náhodné karty ze setu Delta Reign"
+msgstr[2] "náhodných karet ze setu Delta Reign"
 
 #. contents item
 msgid "losowa karta z dodatku Destined Rivals"
-msgstr "náhodná karta ze setu Destined Rivals"
+msgid_plural "losowa karta z dodatku Destined Rivals"
+msgstr[0] "náhodná karta ze setu Destined Rivals"
+msgstr[1] "náhodné karty ze setu Destined Rivals"
+msgstr[2] "náhodných karet ze setu Destined Rivals"
 
 #. contents item
 msgid "losowa karta z dodatku Eevee Heroes"
-msgstr "náhodná karta ze setu Eevee Heroes"
+msgid_plural "losowa karta z dodatku Eevee Heroes"
+msgstr[0] "náhodná karta ze setu Eevee Heroes"
+msgstr[1] "náhodné karty ze setu Eevee Heroes"
+msgstr[2] "náhodných karet ze setu Eevee Heroes"
 
 #. contents item
 msgid "losowa karta z dodatku Eternal Birth (w tym 1 holo)"
-msgstr "náhodná karta ze setu Eternal Birth (z toho 1 holo)"
+msgid_plural "losowa karta z dodatku Eternal Birth (w tym 1 holo)"
+msgstr[0] "náhodná karta ze setu Eternal Birth (z toho 1 holo)"
+msgstr[1] "náhodné karty ze setu Eternal Birth (z toho 1 holo)"
+msgstr[2] "náhodných karet ze setu Eternal Birth (z toho 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Evolving Skies"
-msgstr "náhodná karta ze setu Evolving Skies"
+msgid_plural "losowa karta z dodatku Evolving Skies"
+msgstr[0] "náhodná karta ze setu Evolving Skies"
+msgstr[1] "náhodné karty ze setu Evolving Skies"
+msgstr[2] "náhodných karet ze setu Evolving Skies"
 
 #. contents item
 msgid "losowa karta z dodatku Fearless Terastal (w tym 1 holo)"
-msgstr "náhodná karta ze setu Fearless Terastal (z toho 1 holo)"
+msgid_plural "losowa karta z dodatku Fearless Terastal (w tym 1 holo)"
+msgstr[0] "náhodná karta ze setu Fearless Terastal (z toho 1 holo)"
+msgstr[1] "náhodné karty ze setu Fearless Terastal (z toho 1 holo)"
+msgstr[2] "náhodných karet ze setu Fearless Terastal (z toho 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Flashfire"
-msgstr "náhodná karta ze setu Flashfire"
+msgid_plural "losowa karta z dodatku Flashfire"
+msgstr[0] "náhodná karta ze setu Flashfire"
+msgstr[1] "náhodné karty ze setu Flashfire"
+msgstr[2] "náhodných karet ze setu Flashfire"
 
 #. contents item
 msgid "losowa karta z dodatku Flowing Fists"
-msgstr "náhodná karta ze setu Flowing Fists"
+msgid_plural "losowa karta z dodatku Flowing Fists"
+msgstr[0] "náhodná karta ze setu Flowing Fists"
+msgstr[1] "náhodné karty ze setu Flowing Fists"
+msgstr[2] "náhodných karet ze setu Flowing Fists"
 
 #. contents item
 msgid "losowa karta z dodatku Furious Fists"
-msgstr "náhodná karta ze setu Furious Fists"
+msgid_plural "losowa karta z dodatku Furious Fists"
+msgstr[0] "náhodná karta ze setu Furious Fists"
+msgstr[1] "náhodné karty ze setu Furious Fists"
+msgstr[2] "náhodných karet ze setu Furious Fists"
 
 #. contents item
 msgid "losowa karta z dodatku Fusion Arts"
-msgstr "náhodná karta ze setu Fusion Arts"
+msgid_plural "losowa karta z dodatku Fusion Arts"
+msgstr[0] "náhodná karta ze setu Fusion Arts"
+msgstr[1] "náhodné karty ze setu Fusion Arts"
+msgstr[2] "náhodných karet ze setu Fusion Arts"
 
 #. contents item
 msgid "losowa karta z dodatku Fusion Strike"
-msgstr "náhodná karta ze setu Fusion Strike"
+msgid_plural "losowa karta z dodatku Fusion Strike"
+msgstr[0] "náhodná karta ze setu Fusion Strike"
+msgstr[1] "náhodné karty ze setu Fusion Strike"
+msgstr[2] "náhodných karet ze setu Fusion Strike"
 
 #. contents item
 msgid "losowa karta z dodatku Future Flash"
-msgstr "náhodná karta ze setu Future Flash"
+msgid_plural "losowa karta z dodatku Future Flash"
+msgstr[0] "náhodná karta ze setu Future Flash"
+msgstr[1] "náhodné karty ze setu Future Flash"
+msgstr[2] "náhodných karet ze setu Future Flash"
 
 #. contents item
 msgid "losowa karta z dodatku Heat Wave Arena"
-msgstr "náhodná karta ze setu Heat Wave Arena"
+msgid_plural "losowa karta z dodatku Heat Wave Arena"
+msgstr[0] "náhodná karta ze setu Heat Wave Arena"
+msgstr[1] "náhodné karty ze setu Heat Wave Arena"
+msgstr[2] "náhodných karet ze setu Heat Wave Arena"
 
 #. contents item
 msgid "losowa karta z dodatku Hidden Fates"
-msgstr "náhodná karta ze setu Hidden Fates"
+msgid_plural "losowa karta z dodatku Hidden Fates"
+msgstr[0] "náhodná karta ze setu Hidden Fates"
+msgstr[1] "náhodné karty ze setu Hidden Fates"
+msgstr[2] "náhodných karet ze setu Hidden Fates"
 
 #. contents item
 msgid "losowa karta z dodatku Incandescent Arcana"
-msgstr "náhodná karta ze setu Incandescent Arcana"
+msgid_plural "losowa karta z dodatku Incandescent Arcana"
+msgstr[0] "náhodná karta ze setu Incandescent Arcana"
+msgstr[1] "náhodné karty ze setu Incandescent Arcana"
+msgstr[2] "náhodných karet ze setu Incandescent Arcana"
 
 #. contents item
 msgid "losowa karta z dodatku Inferno X"
-msgstr "náhodná karta ze setu Inferno X"
+msgid_plural "losowa karta z dodatku Inferno X"
+msgstr[0] "náhodná karta ze setu Inferno X"
+msgstr[1] "náhodné karty ze setu Inferno X"
+msgstr[2] "náhodných karet ze setu Inferno X"
 
 #. contents item
 msgid "losowa karta z dodatku Jet Black Spirit"
-msgstr "náhodná karta ze setu Jet Black Spirit"
+msgid_plural "losowa karta z dodatku Jet Black Spirit"
+msgstr[0] "náhodná karta ze setu Jet Black Spirit"
+msgstr[1] "náhodné karty ze setu Jet Black Spirit"
+msgstr[2] "náhodných karet ze setu Jet Black Spirit"
 
 #. contents item
 msgid "losowa karta z dodatku Journey Together"
-msgstr "náhodná karta ze setu Journey Together"
+msgid_plural "losowa karta z dodatku Journey Together"
+msgstr[0] "náhodná karta ze setu Journey Together"
+msgstr[1] "náhodné karty ze setu Journey Together"
+msgstr[2] "náhodných karet ze setu Journey Together"
 
 #. contents item
 msgid "losowa karta z dodatku Lost Abyss"
-msgstr "náhodná karta ze setu Lost Abyss"
+msgid_plural "losowa karta z dodatku Lost Abyss"
+msgstr[0] "náhodná karta ze setu Lost Abyss"
+msgstr[1] "náhodné karty ze setu Lost Abyss"
+msgstr[2] "náhodných karet ze setu Lost Abyss"
 
 #. contents item
 msgid "losowa karta z dodatku Lost Origin"
-msgstr "náhodná karta ze setu Lost Origin"
+msgid_plural "losowa karta z dodatku Lost Origin"
+msgstr[0] "náhodná karta ze setu Lost Origin"
+msgstr[1] "náhodné karty ze setu Lost Origin"
+msgstr[2] "náhodných karet ze setu Lost Origin"
 
 #. contents item
 msgid "losowa karta z dodatku Mask of Change"
-msgstr "náhodná karta ze setu Mask of Change"
+msgid_plural "losowa karta z dodatku Mask of Change"
+msgstr[0] "náhodná karta ze setu Mask of Change"
+msgstr[1] "náhodné karty ze setu Mask of Change"
+msgstr[2] "náhodných karet ze setu Mask of Change"
 
 #. contents item
 msgid "losowa karta z dodatku Mega Brave"
-msgstr "náhodná karta ze setu Mega Brave"
+msgid_plural "losowa karta z dodatku Mega Brave"
+msgstr[0] "náhodná karta ze setu Mega Brave"
+msgstr[1] "náhodné karty ze setu Mega Brave"
+msgstr[2] "náhodných karet ze setu Mega Brave"
 
 #. contents item
 msgid "losowa karta z dodatku MEGA Dream ex"
-msgstr "náhodná karta ze setu MEGA Dream ex"
+msgid_plural "losowa karta z dodatku MEGA Dream ex"
+msgstr[0] "náhodná karta ze setu MEGA Dream ex"
+msgstr[1] "náhodné karty ze setu MEGA Dream ex"
+msgstr[2] "náhodných karet ze setu MEGA Dream ex"
 
 #. contents item
 msgid "losowa karta z dodatku Mega Evolution"
-msgstr "náhodná karta ze setu Mega Evolution"
+msgid_plural "losowa karta z dodatku Mega Evolution"
+msgstr[0] "náhodná karta ze setu Mega Evolution"
+msgstr[1] "náhodné karty ze setu Mega Evolution"
+msgstr[2] "náhodných karet ze setu Mega Evolution"
 
 #. contents item
 msgid "losowa karta z dodatku Mega Symphonia"
-msgstr "náhodná karta ze setu Mega Symphonia"
+msgid_plural "losowa karta z dodatku Mega Symphonia"
+msgstr[0] "náhodná karta ze setu Mega Symphonia"
+msgstr[1] "náhodné karty ze setu Mega Symphonia"
+msgstr[2] "náhodných karet ze setu Mega Symphonia"
 
 #. contents item
 msgid "losowa karta z dodatku Miracle Journey (w tym 1 holo)"
-msgstr "náhodná karta ze setu Miracle Journey (z toho 1 holo)"
+msgid_plural "losowa karta z dodatku Miracle Journey (w tym 1 holo)"
+msgstr[0] "náhodná karta ze setu Miracle Journey (z toho 1 holo)"
+msgstr[1] "náhodné karty ze setu Miracle Journey (z toho 1 holo)"
+msgstr[2] "náhodných karet ze setu Miracle Journey (z toho 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Night Wanderer"
-msgstr "náhodná karta ze setu Night Wanderer"
+msgid_plural "losowa karta z dodatku Night Wanderer"
+msgstr[0] "náhodná karta ze setu Night Wanderer"
+msgstr[1] "náhodné karty ze setu Night Wanderer"
+msgstr[2] "náhodných karet ze setu Night Wanderer"
 
 #. contents item
 msgid "losowa karta z dodatku Nihil Zero"
-msgstr "náhodná karta ze setu Nihil Zero"
+msgid_plural "losowa karta z dodatku Nihil Zero"
+msgstr[0] "náhodná karta ze setu Nihil Zero"
+msgstr[1] "náhodné karty ze setu Nihil Zero"
+msgstr[2] "náhodných karet ze setu Nihil Zero"
 
 #. contents item
 msgid "losowa karta z dodatku Ninja Spinner"
-msgstr "náhodná karta ze setu Ninja Spinner"
+msgid_plural "losowa karta z dodatku Ninja Spinner"
+msgstr[0] "náhodná karta ze setu Ninja Spinner"
+msgstr[1] "náhodné karty ze setu Ninja Spinner"
+msgstr[2] "náhodných karet ze setu Ninja Spinner"
 
 #. contents item
 msgid "losowa karta z dodatku Obsidian Flames"
-msgstr "náhodná karta ze setu Obsidian Flames"
+msgid_plural "losowa karta z dodatku Obsidian Flames"
+msgstr[0] "náhodná karta ze setu Obsidian Flames"
+msgstr[1] "náhodné karty ze setu Obsidian Flames"
+msgstr[2] "náhodných karet ze setu Obsidian Flames"
 
 #. contents item
 msgid "losowa karta z dodatku Paldea Evolved"
-msgstr "náhodná karta ze setu Paldea Evolved"
+msgid_plural "losowa karta z dodatku Paldea Evolved"
+msgstr[0] "náhodná karta ze setu Paldea Evolved"
+msgstr[1] "náhodné karty ze setu Paldea Evolved"
+msgstr[2] "náhodných karet ze setu Paldea Evolved"
 
 #. contents item
 msgid "losowa karta z dodatku Paldean Fates"
-msgstr "náhodná karta ze setu Paldean Fates"
+msgid_plural "losowa karta z dodatku Paldean Fates"
+msgstr[0] "náhodná karta ze setu Paldean Fates"
+msgstr[1] "náhodné karty ze setu Paldean Fates"
+msgstr[2] "náhodných karet ze setu Paldean Fates"
 
 #. contents item
 msgid "losowa karta z dodatku Paradigm Trigger"
-msgstr "náhodná karta ze setu Paradigm Trigger"
+msgid_plural "losowa karta z dodatku Paradigm Trigger"
+msgstr[0] "náhodná karta ze setu Paradigm Trigger"
+msgstr[1] "náhodné karty ze setu Paradigm Trigger"
+msgstr[2] "náhodných karet ze setu Paradigm Trigger"
 
 #. contents item
 msgid "losowa karta z dodatku Paradise Dragona"
-msgstr "náhodná karta ze setu Paradise Dragona"
+msgid_plural "losowa karta z dodatku Paradise Dragona"
+msgstr[0] "náhodná karta ze setu Paradise Dragona"
+msgstr[1] "náhodné karty ze setu Paradise Dragona"
+msgstr[2] "náhodných karet ze setu Paradise Dragona"
 
 #. contents item
 msgid "losowa karta z dodatku Paradox Rift"
-msgstr "náhodná karta ze setu Paradox Rift"
+msgid_plural "losowa karta z dodatku Paradox Rift"
+msgstr[0] "náhodná karta ze setu Paradox Rift"
+msgstr[1] "náhodné karty ze setu Paradox Rift"
+msgstr[2] "náhodných karet ze setu Paradox Rift"
 
 #. contents item
 msgid "losowa karta z dodatku Perfect Order"
-msgstr "náhodná karta ze setu Perfect Order"
+msgid_plural "losowa karta z dodatku Perfect Order"
+msgstr[0] "náhodná karta ze setu Perfect Order"
+msgstr[1] "náhodné karty ze setu Perfect Order"
+msgstr[2] "náhodných karet ze setu Perfect Order"
 
 #. contents item
 msgid "losowa karta z dodatku Phantasmal Flames"
-msgstr "náhodná karta ze setu Phantasmal Flames"
+msgid_plural "losowa karta z dodatku Phantasmal Flames"
+msgstr[0] "náhodná karta ze setu Phantasmal Flames"
+msgstr[1] "náhodné karty ze setu Phantasmal Flames"
+msgstr[2] "náhodných karet ze setu Phantasmal Flames"
 
 #. contents item
 msgid "losowa karta z dodatku Pitch Black"
-msgstr "náhodná karta ze setu Pitch Black"
+msgid_plural "losowa karta z dodatku Pitch Black"
+msgstr[0] "náhodná karta ze setu Pitch Black"
+msgstr[1] "náhodné karty ze setu Pitch Black"
+msgstr[2] "náhodných karet ze setu Pitch Black"
 
 #. contents item
 msgid "losowa karta z dodatku Pokémon Card 151"
-msgstr "náhodná karta ze setu Pokémon Card 151"
+msgid_plural "losowa karta z dodatku Pokémon Card 151"
+msgstr[0] "náhodná karta ze setu Pokémon Card 151"
+msgstr[1] "náhodné karty ze setu Pokémon Card 151"
+msgstr[2] "náhodných karet ze setu Pokémon Card 151"
 
 #. contents item
 msgid "losowa karta z dodatku Pokémon GO"
-msgstr "náhodná karta ze setu Pokémon GO"
+msgid_plural "losowa karta z dodatku Pokémon GO"
+msgstr[0] "náhodná karta ze setu Pokémon GO"
+msgstr[1] "náhodné karty ze setu Pokémon GO"
+msgstr[2] "náhodných karet ze setu Pokémon GO"
 
 #. contents item
 msgid "losowa karta z dodatku Prismatic Evolutions"
-msgstr "náhodná karta ze setu Prismatic Evolutions"
+msgid_plural "losowa karta z dodatku Prismatic Evolutions"
+msgstr[0] "náhodná karta ze setu Prismatic Evolutions"
+msgstr[1] "náhodné karty ze setu Prismatic Evolutions"
+msgstr[2] "náhodných karet ze setu Prismatic Evolutions"
 
 #. contents item
 msgid "losowa karta z dodatku Raging Surf"
-msgstr "náhodná karta ze setu Raging Surf"
+msgid_plural "losowa karta z dodatku Raging Surf"
+msgstr[0] "náhodná karta ze setu Raging Surf"
+msgstr[1] "náhodné karty ze setu Raging Surf"
+msgstr[2] "náhodných karet ze setu Raging Surf"
 
 #. contents item
 msgid "losowa karta z dodatku Ruler of the Black Flame"
-msgstr "náhodná karta ze setu Ruler of the Black Flame"
+msgid_plural "losowa karta z dodatku Ruler of the Black Flame"
+msgstr[0] "náhodná karta ze setu Ruler of the Black Flame"
+msgstr[1] "náhodné karty ze setu Ruler of the Black Flame"
+msgstr[2] "náhodných karet ze setu Ruler of the Black Flame"
 
 #. contents item
 msgid "losowa karta z dodatku Scarlet & Violet"
-msgstr "náhodná karta ze setu Scarlet & Violet"
+msgid_plural "losowa karta z dodatku Scarlet & Violet"
+msgstr[0] "náhodná karta ze setu Scarlet & Violet"
+msgstr[1] "náhodné karty ze setu Scarlet & Violet"
+msgstr[2] "náhodných karet ze setu Scarlet & Violet"
 
 #. contents item
 msgid "losowa karta z dodatku Scarlet ex"
-msgstr "náhodná karta ze setu Scarlet ex"
+msgid_plural "losowa karta z dodatku Scarlet ex"
+msgstr[0] "náhodná karta ze setu Scarlet ex"
+msgstr[1] "náhodné karty ze setu Scarlet ex"
+msgstr[2] "náhodných karet ze setu Scarlet ex"
 
 #. contents item
 msgid "losowa karta z dodatku Scorching Skies"
-msgstr "náhodná karta ze setu Scorching Skies"
+msgid_plural "losowa karta z dodatku Scorching Skies"
+msgstr[0] "náhodná karta ze setu Scorching Skies"
+msgstr[1] "náhodné karty ze setu Scorching Skies"
+msgstr[2] "náhodných karet ze setu Scorching Skies"
 
 #. contents item
 msgid "losowa karta z dodatku Shadow of Glory (w tym 2 holo)"
-msgstr "náhodná karta ze setu Shadow of Glory (z toho 2 holo)"
+msgid_plural "losowa karta z dodatku Shadow of Glory (w tym 2 holo)"
+msgstr[0] "náhodná karta ze setu Shadow of Glory (z toho 2 holo)"
+msgstr[1] "náhodné karty ze setu Shadow of Glory (z toho 2 holo)"
+msgstr[2] "náhodných karet ze setu Shadow of Glory (z toho 2 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Shining Fates"
-msgstr "náhodná karta ze setu Shining Fates"
+msgid_plural "losowa karta z dodatku Shining Fates"
+msgstr[0] "náhodná karta ze setu Shining Fates"
+msgstr[1] "náhodné karty ze setu Shining Fates"
+msgstr[2] "náhodných karet ze setu Shining Fates"
 
 #. contents item
 msgid "losowa karta z dodatku Shiny Treasure ex"
-msgstr "náhodná karta ze setu Shiny Treasure ex"
+msgid_plural "losowa karta z dodatku Shiny Treasure ex"
+msgstr[0] "náhodná karta ze setu Shiny Treasure ex"
+msgstr[1] "náhodné karty ze setu Shiny Treasure ex"
+msgstr[2] "náhodných karet ze setu Shiny Treasure ex"
 
 #. contents item
 msgid "losowa karta z dodatku Shrouded Fable"
-msgstr "náhodná karta ze setu Shrouded Fable"
+msgid_plural "losowa karta z dodatku Shrouded Fable"
+msgstr[0] "náhodná karta ze setu Shrouded Fable"
+msgstr[1] "náhodné karty ze setu Shrouded Fable"
+msgstr[2] "náhodných karet ze setu Shrouded Fable"
 
 #. contents item
 msgid "losowa karta z dodatku Silver Lance"
-msgstr "náhodná karta ze setu Silver Lance"
+msgid_plural "losowa karta z dodatku Silver Lance"
+msgstr[0] "náhodná karta ze setu Silver Lance"
+msgstr[1] "náhodné karty ze setu Silver Lance"
+msgstr[2] "náhodných karet ze setu Silver Lance"
 
 #. contents item
 msgid "losowa karta z dodatku Silver Tempest"
-msgstr "náhodná karta ze setu Silver Tempest"
+msgid_plural "losowa karta z dodatku Silver Tempest"
+msgstr[0] "náhodná karta ze setu Silver Tempest"
+msgstr[1] "náhodné karty ze setu Silver Tempest"
+msgstr[2] "náhodných karet ze setu Silver Tempest"
 
 #. contents item
 msgid "losowa karta z dodatku Snow Hazard"
-msgstr "náhodná karta ze setu Snow Hazard"
+msgid_plural "losowa karta z dodatku Snow Hazard"
+msgstr[0] "náhodná karta ze setu Snow Hazard"
+msgstr[1] "náhodné karty ze setu Snow Hazard"
+msgstr[2] "náhodných karet ze setu Snow Hazard"
 
 #. contents item
 msgid "losowa karta z dodatku Star Birth"
-msgstr "náhodná karta ze setu Star Birth"
+msgid_plural "losowa karta z dodatku Star Birth"
+msgstr[0] "náhodná karta ze setu Star Birth"
+msgstr[1] "náhodné karty ze setu Star Birth"
+msgstr[2] "náhodných karet ze setu Star Birth"
 
 #. contents item
 msgid "losowa karta z dodatku Stellar Crown"
-msgstr "náhodná karta ze setu Stellar Crown"
+msgid_plural "losowa karta z dodatku Stellar Crown"
+msgstr[0] "náhodná karta ze setu Stellar Crown"
+msgstr[1] "náhodné karty ze setu Stellar Crown"
+msgstr[2] "náhodných karet ze setu Stellar Crown"
 
 #. contents item
 msgid "losowa karta z dodatku Stellar Crystal (w tym 1 holo)"
-msgstr "náhodná karta ze setu Stellar Crystal (z toho 1 holo)"
+msgid_plural "losowa karta z dodatku Stellar Crystal (w tym 1 holo)"
+msgstr[0] "náhodná karta ze setu Stellar Crystal (z toho 1 holo)"
+msgstr[1] "náhodné karty ze setu Stellar Crystal (z toho 1 holo)"
+msgstr[2] "náhodných karet ze setu Stellar Crystal (z toho 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Stellar Crystal (w tym 6 holo)"
-msgstr "náhodná karta ze setu Stellar Crystal (z toho 6 holo)"
+msgid_plural "losowa karta z dodatku Stellar Crystal (w tym 6 holo)"
+msgstr[0] "náhodná karta ze setu Stellar Crystal (z toho 6 holo)"
+msgstr[1] "náhodné karty ze setu Stellar Crystal (z toho 6 holo)"
+msgstr[2] "náhodných karet ze setu Stellar Crystal (z toho 6 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Stellar Miracle"
-msgstr "náhodná karta ze setu Stellar Miracle"
+msgid_plural "losowa karta z dodatku Stellar Miracle"
+msgstr[0] "náhodná karta ze setu Stellar Miracle"
+msgstr[1] "náhodné karty ze setu Stellar Miracle"
+msgstr[2] "náhodných karet ze setu Stellar Miracle"
 
 #. contents item
 msgid "losowa karta z dodatku Storm Emeralda"
-msgstr "náhodná karta ze setu Storm Emeralda"
+msgid_plural "losowa karta z dodatku Storm Emeralda"
+msgstr[0] "náhodná karta ze setu Storm Emeralda"
+msgstr[1] "náhodné karty ze setu Storm Emeralda"
+msgstr[2] "náhodných karet ze setu Storm Emeralda"
 
 #. contents item
 msgid "losowa karta z dodatku Sun & Moon"
-msgstr "náhodná karta ze setu Sun & Moon"
+msgid_plural "losowa karta z dodatku Sun & Moon"
+msgstr[0] "náhodná karta ze setu Sun & Moon"
+msgstr[1] "náhodné karty ze setu Sun & Moon"
+msgstr[2] "náhodných karet ze setu Sun & Moon"
 
 #. contents item
 msgid "losowa karta z dodatku Super Electric Breaker"
-msgstr "náhodná karta ze setu Super Electric Breaker"
+msgid_plural "losowa karta z dodatku Super Electric Breaker"
+msgstr[0] "náhodná karta ze setu Super Electric Breaker"
+msgstr[1] "náhodné karty ze setu Super Electric Breaker"
+msgstr[2] "náhodných karet ze setu Super Electric Breaker"
 
 #. contents item
 msgid "losowa karta z dodatku Surging Sparks"
-msgstr "náhodná karta ze setu Surging Sparks"
+msgid_plural "losowa karta z dodatku Surging Sparks"
+msgstr[0] "náhodná karta ze setu Surging Sparks"
+msgstr[1] "náhodné karty ze setu Surging Sparks"
+msgstr[2] "náhodných karet ze setu Surging Sparks"
 
 #. contents item
 msgid "losowa karta z dodatku Temporal Forces"
-msgstr "náhodná karta ze setu Temporal Forces"
+msgid_plural "losowa karta z dodatku Temporal Forces"
+msgstr[0] "náhodná karta ze setu Temporal Forces"
+msgstr[1] "náhodné karty ze setu Temporal Forces"
+msgstr[2] "náhodných karet ze setu Temporal Forces"
 
 #. contents item
 msgid "losowa karta z dodatku Space Juggler"
-msgstr "náhodná karta ze setu Space Juggler"
+msgid_plural "losowa karta z dodatku Space Juggler"
+msgstr[0] "náhodná karta ze setu Space Juggler"
+msgstr[1] "náhodné karty ze setu Space Juggler"
+msgstr[2] "náhodných karet ze setu Space Juggler"
 
 #. contents item
 msgid "losowa karta z dodatku Terastal Festival ex"
-msgstr "náhodná karta ze setu Terastal Festival ex"
+msgid_plural "losowa karta z dodatku Terastal Festival ex"
+msgstr[0] "náhodná karta ze setu Terastal Festival ex"
+msgstr[1] "náhodné karty ze setu Terastal Festival ex"
+msgstr[2] "náhodných karet ze setu Terastal Festival ex"
 
 #. contents item
 msgid "losowa karta z dodatku Terastal Gathering (3 lub 4 holo)"
-msgstr "náhodná karta ze setu Terastal Gathering (3 nebo 4 holo)"
+msgid_plural "losowa karta z dodatku Terastal Gathering (3 lub 4 holo)"
+msgstr[0] "náhodná karta ze setu Terastal Gathering (3 nebo 4 holo)"
+msgstr[1] "náhodné karty ze setu Terastal Gathering (3 nebo 4 holo)"
+msgstr[2] "náhodných karet ze setu Terastal Gathering (3 nebo 4 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku The Glory of Team Rocket"
-msgstr "náhodná karta ze setu The Glory of Team Rocket"
+msgid_plural "losowa karta z dodatku The Glory of Team Rocket"
+msgstr[0] "náhodná karta ze setu The Glory of Team Rocket"
+msgstr[1] "náhodné karty ze setu The Glory of Team Rocket"
+msgstr[2] "náhodných karet ze setu The Glory of Team Rocket"
 
 #. contents item
 msgid "losowa karta z dodatku Trick or Trade 2023"
-msgstr "náhodná karta ze setu Trick or Trade 2023"
+msgid_plural "losowa karta z dodatku Trick or Trade 2023"
+msgstr[0] "náhodná karta ze setu Trick or Trade 2023"
+msgstr[1] "náhodné karty ze setu Trick or Trade 2023"
+msgstr[2] "náhodných karet ze setu Trick or Trade 2023"
 
 #. contents item
 msgid "losowa karta z dodatku Trick or Trade 2024"
-msgstr "náhodná karta ze setu Trick or Trade 2024"
+msgid_plural "losowa karta z dodatku Trick or Trade 2024"
+msgstr[0] "náhodná karta ze setu Trick or Trade 2024"
+msgstr[1] "náhodné karty ze setu Trick or Trade 2024"
+msgstr[2] "náhodných karet ze setu Trick or Trade 2024"
 
 #. contents item
 msgid "losowa karta z dodatku Triplet Beat"
-msgstr "náhodná karta ze setu Triplet Beat"
+msgid_plural "losowa karta z dodatku Triplet Beat"
+msgstr[0] "náhodná karta ze setu Triplet Beat"
+msgstr[1] "náhodné karty ze setu Triplet Beat"
+msgstr[2] "náhodných karet ze setu Triplet Beat"
 
 #. contents item
 msgid "losowa karta z dodatku True Mystery (w tym 1 holo)"
-msgstr "náhodná karta ze setu True Mystery (z toho 1 holo)"
+msgid_plural "losowa karta z dodatku True Mystery (w tym 1 holo)"
+msgstr[0] "náhodná karta ze setu True Mystery (z toho 1 holo)"
+msgstr[1] "náhodné karty ze setu True Mystery (z toho 1 holo)"
+msgstr[2] "náhodných karet ze setu True Mystery (z toho 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Twilight Masquerade"
-msgstr "náhodná karta ze setu Twilight Masquerade"
+msgid_plural "losowa karta z dodatku Twilight Masquerade"
+msgstr[0] "náhodná karta ze setu Twilight Masquerade"
+msgstr[1] "náhodné karty ze setu Twilight Masquerade"
+msgstr[2] "náhodných karet ze setu Twilight Masquerade"
 
 #. contents item
 msgid "losowa karta z dodatku Victory Star Guide (w tym 2 holo)"
-msgstr "náhodná karta ze setu Victory Star Guide (z toho 2 holo)"
+msgid_plural "losowa karta z dodatku Victory Star Guide (w tym 2 holo)"
+msgstr[0] "náhodná karta ze setu Victory Star Guide (z toho 2 holo)"
+msgstr[1] "náhodné karty ze setu Victory Star Guide (z toho 2 holo)"
+msgstr[2] "náhodných karet ze setu Victory Star Guide (z toho 2 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Violet ex"
-msgstr "náhodná karta ze setu Violet ex"
+msgid_plural "losowa karta z dodatku Violet ex"
+msgstr[0] "náhodná karta ze setu Violet ex"
+msgstr[1] "náhodné karty ze setu Violet ex"
+msgstr[2] "náhodných karet ze setu Violet ex"
 
 #. contents item
 msgid "losowa karta z dodatku Vivid Portrayals (Indigo) (w tym 1 holo)"
-msgstr "náhodná karta ze setu Vivid Portrayals (Indigo) (z toho 1 holo)"
+msgid_plural "losowa karta z dodatku Vivid Portrayals (Indigo) (w tym 1 holo)"
+msgstr[0] "náhodná karta ze setu Vivid Portrayals (Indigo) (z toho 1 holo)"
+msgstr[1] "náhodné karty ze setu Vivid Portrayals (Indigo) (z toho 1 holo)"
+msgstr[2] "náhodných karet ze setu Vivid Portrayals (Indigo) (z toho 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Vivid Portrayals (Obsidian) (w tym 1 holo)"
-msgstr "náhodná karta ze setu Vivid Portrayals (Obsidian) (z toho 1 holo)"
+msgid_plural "losowa karta z dodatku Vivid Portrayals (Obsidian) (w tym 1 holo)"
+msgstr[0] "náhodná karta ze setu Vivid Portrayals (Obsidian) (z toho 1 holo)"
+msgstr[1] "náhodné karty ze setu Vivid Portrayals (Obsidian) (z toho 1 holo)"
+msgstr[2] "náhodných karet ze setu Vivid Portrayals (Obsidian) (z toho 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Vivid Voltage"
-msgstr "náhodná karta ze setu Vivid Voltage"
+msgid_plural "losowa karta z dodatku Vivid Voltage"
+msgstr[0] "náhodná karta ze setu Vivid Voltage"
+msgstr[1] "náhodné karty ze setu Vivid Voltage"
+msgstr[2] "náhodných karet ze setu Vivid Voltage"
 
 #. contents item
 msgid "losowa karta z dodatku VMAX Climax"
-msgstr "náhodná karta ze setu VMAX Climax"
+msgid_plural "losowa karta z dodatku VMAX Climax"
+msgstr[0] "náhodná karta ze setu VMAX Climax"
+msgstr[1] "náhodné karty ze setu VMAX Climax"
+msgstr[2] "náhodných karet ze setu VMAX Climax"
 
 #. contents item
 msgid "losowa karta z dodatku VSTAR Universe"
-msgstr "náhodná karta ze setu VSTAR Universe"
+msgid_plural "losowa karta z dodatku VSTAR Universe"
+msgstr[0] "náhodná karta ze setu VSTAR Universe"
+msgstr[1] "náhodné karty ze setu VSTAR Universe"
+msgstr[2] "náhodných karet ze setu VSTAR Universe"
 
 #. contents item
 msgid "losowa karta z dodatku White Flare"
-msgstr "náhodná karta ze setu White Flare"
+msgid_plural "losowa karta z dodatku White Flare"
+msgstr[0] "náhodná karta ze setu White Flare"
+msgstr[1] "náhodné karty ze setu White Flare"
+msgstr[2] "náhodných karet ze setu White Flare"
 
 #. contents item
 msgid "losowa karta z dodatku Wild Force"
-msgstr "náhodná karta ze setu Wild Force"
+msgid_plural "losowa karta z dodatku Wild Force"
+msgstr[0] "náhodná karta ze setu Wild Force"
+msgstr[1] "náhodné karty ze setu Wild Force"
+msgstr[2] "náhodných karet ze setu Wild Force"
 
 #. contents item
 msgid "magnes Day Celebration"
@@ -1289,19 +1691,31 @@ msgstr "mini album"
 
 #. contents item
 msgid "minipuszka 30th Celebration"
-msgstr "mini plechovka 30th Celebration"
+msgid_plural "minipuszka 30th Celebration"
+msgstr[0] "mini plechovka 30th Celebration"
+msgstr[1] "mini plechovky 30th Celebration"
+msgstr[2] "mini plechovek 30th Celebration"
 
 #. contents item
 msgid "minipuszka Galar Pals (5 wzorów)"
-msgstr "mini plechovka Galar Pals (5 vzorů)"
+msgid_plural "minipuszka Galar Pals (5 wzorów)"
+msgstr[0] "mini plechovka Galar Pals (5 vzorů)"
+msgstr[1] "mini plechovky Galar Pals (5 vzorů)"
+msgstr[2] "mini plechovek Galar Pals (5 vzorů)"
 
 #. contents item
 msgid "minipuszka Lumiose City (5 wzorów)"
-msgstr "mini plechovka Lumiose City (5 vzorů)"
+msgid_plural "minipuszka Lumiose City (5 wzorów)"
+msgstr[0] "mini plechovka Lumiose City (5 vzorů)"
+msgstr[1] "mini plechovky Lumiose City (5 vzorů)"
+msgstr[2] "mini plechovek Lumiose City (5 vzorů)"
 
 #. contents item
 msgid "Minipuszka Paldean Fates"
-msgstr "mini plechovka Paldean Fates"
+msgid_plural "Minipuszka Paldean Fates"
+msgstr[0] "mini plechovka Paldean Fates"
+msgstr[1] "mini plechovky Paldean Fates"
+msgstr[2] "mini plechovek Paldean Fates"
 
 #. contents item
 msgid "notes"
@@ -1377,7 +1791,10 @@ msgstr "svítící lampička ve tvaru rámečku"
 
 #. contents item
 msgid "Pokémon GO mini tin"
-msgstr "mini plechovka Pokémon GO"
+msgid_plural "Pokémon GO mini tin"
+msgstr[0] "mini plechovka Pokémon GO"
+msgstr[1] "mini plechovky Pokémon GO"
+msgstr[2] "mini plechovek Pokémon GO"
 
 #. contents item
 msgid "Pokémon keychain card holder"
@@ -1393,7 +1810,10 @@ msgstr "porcelánový talíř s kovovým stojanem"
 
 #. contents item
 msgid "Prismatic Evolutions mini tin"
-msgstr "mini plechovka Prismatic Evolutions"
+msgid_plural "Prismatic Evolutions mini tin"
+msgstr[0] "mini plechovka Prismatic Evolutions"
+msgstr[1] "mini plechovky Prismatic Evolutions"
+msgstr[2] "mini plechovek Prismatic Evolutions"
 
 #. contents item
 msgid "przewodnik ulepszania talii"
@@ -1449,7 +1869,10 @@ msgstr "pevná sada 172 karet (51 druhů: 13 Pokémonů, 59 trenérských karet,
 
 #. contents item
 msgid "Unova mini tin"
-msgstr "mini plechovka Unova"
+msgid_plural "Unova mini tin"
+msgstr[0] "mini plechovka Unova"
+msgstr[1] "mini plechovky Unova"
+msgstr[2] "mini plechovek Unova"
 
 #. contents item
 msgid "White Flare card list"
@@ -1481,7 +1904,10 @@ msgstr "prémiové žetony (otrava, popálení)"
 
 #. contents item
 msgid "ściągawka strategii talii"
-msgstr "list se strategií balíčku"
+msgid_plural "ściągawka strategii talii"
+msgstr[0] "list se strategií balíčku"
+msgstr[1] "listy se strategií balíčku"
+msgstr[2] "listů se strategií balíčku"
 
 #. contents item
 msgid "żetony obrażeń"
@@ -1593,39 +2019,66 @@ msgstr "Leafeon (holo)"
 
 #. promo card
 msgid "losowa (1 z 4: Ceruledge, Zacian, Flygon, Toxtricity – MEP 014–017)"
-msgstr "náhodná (1 ze 4: Ceruledge, Zacian, Flygon, Toxtricity – MEP 014–017)"
+msgid_plural "losowa (1 z 4: Ceruledge, Zacian, Flygon, Toxtricity – MEP 014–017)"
+msgstr[0] "náhodná (1 ze 4: Ceruledge, Zacian, Flygon, Toxtricity – MEP 014–017)"
+msgstr[1] "náhodné (1 ze 4: Ceruledge, Zacian, Flygon, Toxtricity – MEP 014–017)"
+msgstr[2] "náhodných (1 ze 4: Ceruledge, Zacian, Flygon, Toxtricity – MEP 014–017)"
 
 #. promo card
 msgid "losowa (1 z 4: Cherrim, Octillery, Houndoom, Bronzong – SWSH 088–091)"
-msgstr "náhodná (1 ze 4: Cherrim, Octillery, Houndoom, Bronzong – SWSH 088–091)"
+msgid_plural "losowa (1 z 4: Cherrim, Octillery, Houndoom, Bronzong – SWSH 088–091)"
+msgstr[0] "náhodná (1 ze 4: Cherrim, Octillery, Houndoom, Bronzong – SWSH 088–091)"
+msgstr[1] "náhodné (1 ze 4: Cherrim, Octillery, Houndoom, Bronzong – SWSH 088–091)"
+msgstr[2] "náhodných (1 ze 4: Cherrim, Octillery, Houndoom, Bronzong – SWSH 088–091)"
 
 #. promo card
 msgid "losowa (1 z 4: Chi-Yu, Iron Bundle, Xatu, Aegislash – SVP 057–060)"
-msgstr "náhodná (1 ze 4: Chi-Yu, Iron Bundle, Xatu, Aegislash – SVP 057–060)"
+msgid_plural "losowa (1 z 4: Chi-Yu, Iron Bundle, Xatu, Aegislash – SVP 057–060)"
+msgstr[0] "náhodná (1 ze 4: Chi-Yu, Iron Bundle, Xatu, Aegislash – SVP 057–060)"
+msgstr[1] "náhodné (1 ze 4: Chi-Yu, Iron Bundle, Xatu, Aegislash – SVP 057–060)"
+msgstr[2] "náhodných (1 ze 4: Chi-Yu, Iron Bundle, Xatu, Aegislash – SVP 057–060)"
 
 #. promo card
 msgid "losowa (1 z 4: Cinderace, Inteleon, Cresselia, Passimian – SWSH 112–115)"
-msgstr "náhodná (1 ze 4: Cinderace, Inteleon, Cresselia, Passimian – SWSH 112–115)"
+msgid_plural "losowa (1 z 4: Cinderace, Inteleon, Cresselia, Passimian – SWSH 112–115)"
+msgstr[0] "náhodná (1 ze 4: Cinderace, Inteleon, Cresselia, Passimian – SWSH 112–115)"
+msgstr[1] "náhodné (1 ze 4: Cinderace, Inteleon, Cresselia, Passimian – SWSH 112–115)"
+msgstr[2] "náhodných (1 ze 4: Cinderace, Inteleon, Cresselia, Passimian – SWSH 112–115)"
 
 #. promo card
 msgid "losowa (1 z 4: Delphox, Ampharos, Crobat, Goodra – MEP 074–077)"
-msgstr "náhodná (1 ze 4: Delphox, Ampharos, Crobat, Goodra – MEP 074–077)"
+msgid_plural "losowa (1 z 4: Delphox, Ampharos, Crobat, Goodra – MEP 074–077)"
+msgstr[0] "náhodná (1 ze 4: Delphox, Ampharos, Crobat, Goodra – MEP 074–077)"
+msgstr[1] "náhodné (1 ze 4: Delphox, Ampharos, Crobat, Goodra – MEP 074–077)"
+msgstr[2] "náhodných (1 ze 4: Delphox, Ampharos, Crobat, Goodra – MEP 074–077)"
 
 #. promo card
 msgid "losowa (1 z 4: Finneon, Gengar, Comfey, Machamp – SWSH 240–243)"
-msgstr "náhodná (1 ze 4: Finneon, Gengar, Comfey, Machamp – SWSH 240–243)"
+msgid_plural "losowa (1 z 4: Finneon, Gengar, Comfey, Machamp – SWSH 240–243)"
+msgstr[0] "náhodná (1 ze 4: Finneon, Gengar, Comfey, Machamp – SWSH 240–243)"
+msgstr[1] "náhodné (1 ze 4: Finneon, Gengar, Comfey, Machamp – SWSH 240–243)"
+msgstr[2] "náhodných (1 ze 4: Finneon, Gengar, Comfey, Machamp – SWSH 240–243)"
 
 #. promo card
 msgid "losowa (1 z 4: Hisuian Basculegion, Wyrdeer, Hisuian Samurott, Magnezone – SWSH205–208)"
-msgstr "náhodná (1 ze 4: Hisuian Basculegion, Wyrdeer, Hisuian Samurott, Magnezone – SWSH205–208)"
+msgid_plural "losowa (1 z 4: Hisuian Basculegion, Wyrdeer, Hisuian Samurott, Magnezone – SWSH205–208)"
+msgstr[0] "náhodná (1 ze 4: Hisuian Basculegion, Wyrdeer, Hisuian Samurott, Magnezone – SWSH205–208)"
+msgstr[1] "náhodné (1 ze 4: Hisuian Basculegion, Wyrdeer, Hisuian Samurott, Magnezone – SWSH205–208)"
+msgstr[2] "náhodných (1 ze 4: Hisuian Basculegion, Wyrdeer, Hisuian Samurott, Magnezone – SWSH205–208)"
 
 #. promo card
 msgid "losowa (1 z 4: Meganium, Inteleon, Alakazam, Lunatone – MEP 001–004)"
-msgstr "náhodná (1 ze 4: Meganium, Inteleon, Alakazam, Lunatone – MEP 001–004)"
+msgid_plural "losowa (1 z 4: Meganium, Inteleon, Alakazam, Lunatone – MEP 001–004)"
+msgstr[0] "náhodná (1 ze 4: Meganium, Inteleon, Alakazam, Lunatone – MEP 001–004)"
+msgstr[1] "náhodné (1 ze 4: Meganium, Inteleon, Alakazam, Lunatone – MEP 001–004)"
+msgstr[2] "náhodných (1 ze 4: Meganium, Inteleon, Alakazam, Lunatone – MEP 001–004)"
 
 #. promo card
 msgid "losowa (1 z 4: Moltres, Lucario, Liepard, Bibarel – SWSH 185–188)"
-msgstr "náhodná (1 ze 4: Moltres, Lucario, Liepard, Bibarel – SWSH 185–188)"
+msgid_plural "losowa (1 z 4: Moltres, Lucario, Liepard, Bibarel – SWSH 185–188)"
+msgstr[0] "náhodná (1 ze 4: Moltres, Lucario, Liepard, Bibarel – SWSH 185–188)"
+msgstr[1] "náhodné (1 ze 4: Moltres, Lucario, Liepard, Bibarel – SWSH 185–188)"
+msgstr[2] "náhodných (1 ze 4: Moltres, Lucario, Liepard, Bibarel – SWSH 185–188)"
 
 #. promo card
 msgid "losowa First Partner (3 z 9: MEP 046–054)"
@@ -1637,15 +2090,24 @@ msgstr "First Partner (náhodně 3 z 9: MEP 055–063)"
 
 #. promo card
 msgid "losowa karta First Partner (1 z 9: startery z Hoenn, Kalos i Paldei)"
-msgstr "First Partner (náhodně 1 z 9: starteři z Hoennu, Kalosu a Paldey)"
+msgid_plural "losowa karta First Partner (1 z 9: startery z Hoenn, Kalos i Paldei)"
+msgstr[0] "First Partner (náhodně 1 z 9: starteři z Hoennu, Kalosu a Paldey)"
+msgstr[1] "First Partner (náhodně 1 z 9: starteři z Hoennu, Kalosu a Paldey)"
+msgstr[2] "First Partner (náhodně 1 z 9: starteři z Hoennu, Kalosu a Paldey)"
 
 #. promo card
 msgid "losowa karta First Partner (1 z 9: startery z Johto, Unovy i Galaru)"
-msgstr "First Partner (náhodně 1 z 9: starteři z Johta, Unovy a Galaru)"
+msgid_plural "losowa karta First Partner (1 z 9: startery z Johto, Unovy i Galaru)"
+msgstr[0] "First Partner (náhodně 1 z 9: starteři z Johta, Unovy a Galaru)"
+msgstr[1] "First Partner (náhodně 1 z 9: starteři z Johta, Unovy a Galaru)"
+msgstr[2] "First Partner (náhodně 1 z 9: starteři z Johta, Unovy a Galaru)"
 
 #. promo card
 msgid "losowa karta First Partner (1 z 9: startery z Kanto, Sinnoh i Aloli)"
-msgstr "First Partner (náhodně 1 z 9: starteři z Kanta, Sinnohu a Aloly)"
+msgid_plural "losowa karta First Partner (1 z 9: startery z Kanto, Sinnoh i Aloli)"
+msgstr[0] "First Partner (náhodně 1 z 9: starteři z Kanta, Sinnohu a Aloly)"
+msgstr[1] "First Partner (náhodně 1 z 9: starteři z Kanta, Sinnohu a Aloly)"
+msgstr[2] "First Partner (náhodně 1 z 9: starteři z Kanta, Sinnohu a Aloly)"
 
 #. promo card
 msgid "losowa karta holo z dodatku Stellar Crystal (1 z 30)"
@@ -1753,15 +2215,24 @@ msgstr "vybrané obchody"
 
 #. promo card
 msgid "losowa (1 z 4: Flapple, Luxray, Coalossal, Garbodor – SWSH 022–025)"
-msgstr "náhodná (1 ze 4: Flapple, Luxray, Coalossal, Garbodor – SWSH 022–025)"
+msgid_plural "losowa (1 z 4: Flapple, Luxray, Coalossal, Garbodor – SWSH 022–025)"
+msgstr[0] "náhodná (1 ze 4: Flapple, Luxray, Coalossal, Garbodor – SWSH 022–025)"
+msgstr[1] "náhodné (1 ze 4: Flapple, Luxray, Coalossal, Garbodor – SWSH 022–025)"
+msgstr[2] "náhodných (1 ze 4: Flapple, Luxray, Coalossal, Garbodor – SWSH 022–025)"
 
 #. promo card
 msgid "losowa (1 z 4: Sunflora, Rapidash, Kirlia, Archeops – SWSH 269–272)"
-msgstr "náhodná (1 ze 4: Sunflora, Rapidash, Kirlia, Archeops – SWSH 269–272)"
+msgid_plural "losowa (1 z 4: Sunflora, Rapidash, Kirlia, Archeops – SWSH 269–272)"
+msgstr[0] "náhodná (1 ze 4: Sunflora, Rapidash, Kirlia, Archeops – SWSH 269–272)"
+msgstr[1] "náhodné (1 ze 4: Sunflora, Rapidash, Kirlia, Archeops – SWSH 269–272)"
+msgstr[2] "náhodných (1 ze 4: Sunflora, Rapidash, Kirlia, Archeops – SWSH 269–272)"
 
 #. contents item
 msgid "minipuszka Vibrant Paldea (5 wzorów)"
-msgstr "mini plechovka Vibrant Paldea (5 vzorů)"
+msgid_plural "minipuszka Vibrant Paldea (5 wzorów)"
+msgstr[0] "mini plechovka Vibrant Paldea (5 vzorů)"
+msgstr[1] "mini plechovky Vibrant Paldea (5 vzorů)"
+msgstr[2] "mini plechovek Vibrant Paldea (5 vzorů)"
 
 #. contents item
 msgid "Elite Trainer Box z dodatku Astral Radiance"
@@ -1817,7 +2288,10 @@ msgstr "Booster Bundle ze setu Shrouded Fable"
 
 #. contents item
 msgid "losowa karta z dodatku Champion Road"
-msgstr "náhodná karta ze setu Champion Road"
+msgid_plural "losowa karta z dodatku Champion Road"
+msgstr[0] "náhodná karta ze setu Champion Road"
+msgstr[1] "náhodné karty ze setu Champion Road"
+msgstr[2] "náhodných karet ze setu Champion Road"
 
 #. contents item
 msgid "plansza do gry dla dwóch graczy"
@@ -1825,23 +2299,38 @@ msgstr "herní deska pro dva hráče"
 
 #. contents item
 msgid "losowa karta z dodatku Fates Collide"
-msgstr "náhodná karta ze setu Fates Collide"
+msgid_plural "losowa karta z dodatku Fates Collide"
+msgstr[0] "náhodná karta ze setu Fates Collide"
+msgstr[1] "náhodné karty ze setu Fates Collide"
+msgstr[2] "náhodných karet ze setu Fates Collide"
 
 #. contents item
 msgid "losowa karta z dodatku Primordial Arts - Overgrow (w tym 5 holo)"
-msgstr "náhodná karta ze setu Primordial Arts - Overgrow (z toho 5 holo)"
+msgid_plural "losowa karta z dodatku Primordial Arts - Overgrow (w tym 5 holo)"
+msgstr[0] "náhodná karta ze setu Primordial Arts - Overgrow (z toho 5 holo)"
+msgstr[1] "náhodné karty ze setu Primordial Arts - Overgrow (z toho 5 holo)"
+msgstr[2] "náhodných karet ze setu Primordial Arts - Overgrow (z toho 5 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Primordial Arts - Torrent (w tym 5 holo)"
-msgstr "náhodná karta ze setu Primordial Arts - Torrent (z toho 5 holo)"
+msgid_plural "losowa karta z dodatku Primordial Arts - Torrent (w tym 5 holo)"
+msgstr[0] "náhodná karta ze setu Primordial Arts - Torrent (z toho 5 holo)"
+msgstr[1] "náhodné karty ze setu Primordial Arts - Torrent (z toho 5 holo)"
+msgstr[2] "náhodných karet ze setu Primordial Arts - Torrent (z toho 5 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Final Flame Dance (w tym 2 holo)"
-msgstr "náhodná karta ze setu Final Flame Dance (z toho 2 holo)"
+msgid_plural "losowa karta z dodatku Final Flame Dance (w tym 2 holo)"
+msgstr[0] "náhodná karta ze setu Final Flame Dance (z toho 2 holo)"
+msgstr[1] "náhodné karty ze setu Final Flame Dance (z toho 2 holo)"
+msgstr[2] "náhodných karet ze setu Final Flame Dance (z toho 2 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Bonus Round (w tym 6 holo)"
-msgstr "náhodná karta ze setu Bonus Round (z toho 6 holo)"
+msgid_plural "losowa karta z dodatku Bonus Round (w tym 6 holo)"
+msgstr[0] "náhodná karta ze setu Bonus Round (z toho 6 holo)"
+msgstr[1] "náhodné karty ze setu Bonus Round (z toho 6 holo)"
+msgstr[2] "náhodných karet ze setu Bonus Round (z toho 6 holo)"
 
 #. contents item
 msgid "Booster Box z dodatku Twilight Masquerade"
@@ -1853,27 +2342,45 @@ msgstr "Mini Tin ze setu Crown Zenith"
 
 #. contents item
 msgid "losowa karta z dodatku Aura Seeker"
-msgstr "náhodná karta ze setu Aura Seeker"
+msgid_plural "losowa karta z dodatku Aura Seeker"
+msgstr[0] "náhodná karta ze setu Aura Seeker"
+msgstr[1] "náhodné karty ze setu Aura Seeker"
+msgstr[2] "náhodných karet ze setu Aura Seeker"
 
 #. contents item
 msgid "losowa karta z dodatku Time Gazer"
-msgstr "náhodná karta ze setu Time Gazer"
+msgid_plural "losowa karta z dodatku Time Gazer"
+msgstr[0] "náhodná karta ze setu Time Gazer"
+msgstr[1] "náhodné karty ze setu Time Gazer"
+msgstr[2] "náhodných karet ze setu Time Gazer"
 
 #. contents item
 msgid "losowa karta z dodatku Fairy Rise"
-msgstr "náhodná karta ze setu Fairy Rise"
+msgid_plural "losowa karta z dodatku Fairy Rise"
+msgstr[0] "náhodná karta ze setu Fairy Rise"
+msgstr[1] "náhodné karty ze setu Fairy Rise"
+msgstr[2] "náhodných karet ze setu Fairy Rise"
 
 #. contents item
 msgid "losowa karta z dodatku Dark Order"
-msgstr "náhodná karta ze setu Dark Order"
+msgid_plural "losowa karta z dodatku Dark Order"
+msgstr[0] "náhodná karta ze setu Dark Order"
+msgstr[1] "náhodné karty ze setu Dark Order"
+msgstr[2] "náhodných karet ze setu Dark Order"
 
 #. contents item
 msgid "losowa karta z dodatku Dragon Majesty"
-msgstr "náhodná karta ze setu Dragon Majesty"
+msgid_plural "losowa karta z dodatku Dragon Majesty"
+msgstr[0] "náhodná karta ze setu Dragon Majesty"
+msgstr[1] "náhodné karty ze setu Dragon Majesty"
+msgstr[2] "náhodných karet ze setu Dragon Majesty"
 
 #. contents item
 msgid "losowa karta z dodatku Blade Awakening (w tym 6 holo)"
-msgstr "náhodná karta ze setu Blade Awakening (z toho 6 holo)"
+msgid_plural "losowa karta z dodatku Blade Awakening (w tym 6 holo)"
+msgstr[0] "náhodná karta ze setu Blade Awakening (z toho 6 holo)"
+msgstr[1] "náhodné karty ze setu Blade Awakening (z toho 6 holo)"
+msgstr[2] "náhodných karet ze setu Blade Awakening (z toho 6 holo)"
 
 #. contents item
 msgid "Sleeved Booster z dodatku Delta Reign"
@@ -1901,15 +2408,24 @@ msgstr "Build & Battle Box ze setu Journey Together"
 
 #. contents item
 msgid "Paldea Friends mini tin"
-msgstr "mini plechovka Paldea Friends"
+msgid_plural "Paldea Friends mini tin"
+msgstr[0] "mini plechovka Paldea Friends"
+msgstr[1] "mini plechovky Paldea Friends"
+msgstr[2] "mini plechovek Paldea Friends"
 
 #. contents item
 msgid "Vibrant Paldea mini tin"
-msgstr "mini plechovka Vibrant Paldea"
+msgid_plural "Vibrant Paldea mini tin"
+msgstr[0] "mini plechovka Vibrant Paldea"
+msgstr[1] "mini plechovky Vibrant Paldea"
+msgstr[2] "mini plechovek Vibrant Paldea"
 
 #. contents item
 msgid "minibooster Pokémon TCG (3 karty)"
-msgstr "minibooster Pokémon TCG (3 karty)"
+msgid_plural "minibooster Pokémon TCG (3 karty)"
+msgstr[0] "minibooster Pokémon TCG (3 karty)"
+msgstr[1] "miniboostery Pokémon TCG (3 karty)"
+msgstr[2] "miniboosterů Pokémon TCG (3 karty)"
 
 #. contents item
 msgid "znaczniki GX"
@@ -1917,47 +2433,80 @@ msgstr "žetony GX"
 
 #. contents item
 msgid "losowa karta z dodatku Champion's Path"
-msgstr "náhodná karta ze setu Champion's Path"
+msgid_plural "losowa karta z dodatku Champion's Path"
+msgstr[0] "náhodná karta ze setu Champion's Path"
+msgstr[1] "náhodné karty ze setu Champion's Path"
+msgstr[2] "náhodných karet ze setu Champion's Path"
 
 #. contents item
 msgid "losowa karta z dodatku Evolutions"
-msgstr "náhodná karta ze setu Evolutions"
+msgid_plural "losowa karta z dodatku Evolutions"
+msgstr[0] "náhodná karta ze setu Evolutions"
+msgstr[1] "náhodné karty ze setu Evolutions"
+msgstr[2] "náhodných karet ze setu Evolutions"
 
 #. contents item
 msgid "losowa karta z dodatku Forbidden Light"
-msgstr "náhodná karta ze setu Forbidden Light"
+msgid_plural "losowa karta z dodatku Forbidden Light"
+msgstr[0] "náhodná karta ze setu Forbidden Light"
+msgstr[1] "náhodné karty ze setu Forbidden Light"
+msgstr[2] "náhodných karet ze setu Forbidden Light"
 
 #. contents item
 msgid "losowa karta z dodatku Shiny Star V"
-msgstr "náhodná karta ze setu Shiny Star V"
+msgid_plural "losowa karta z dodatku Shiny Star V"
+msgstr[0] "náhodná karta ze setu Shiny Star V"
+msgstr[1] "náhodné karty ze setu Shiny Star V"
+msgstr[2] "náhodných karet ze setu Shiny Star V"
 
 #. contents item
 msgid "losowa karta z dodatku Steam Siege"
-msgstr "náhodná karta ze setu Steam Siege"
+msgid_plural "losowa karta z dodatku Steam Siege"
+msgstr[0] "náhodná karta ze setu Steam Siege"
+msgstr[1] "náhodné karty ze setu Steam Siege"
+msgstr[2] "náhodných karet ze setu Steam Siege"
 
 #. contents item
 msgid "losowa karta z dodatku Boundaries Crossed"
-msgstr "náhodná karta ze setu Boundaries Crossed"
+msgid_plural "losowa karta z dodatku Boundaries Crossed"
+msgstr[0] "náhodná karta ze setu Boundaries Crossed"
+msgstr[1] "náhodné karty ze setu Boundaries Crossed"
+msgstr[2] "náhodných karet ze setu Boundaries Crossed"
 
 #. contents item
 msgid "losowa karta z dodatku Emerging Powers"
-msgstr "náhodná karta ze setu Emerging Powers"
+msgid_plural "losowa karta z dodatku Emerging Powers"
+msgstr[0] "náhodná karta ze setu Emerging Powers"
+msgstr[1] "náhodné karty ze setu Emerging Powers"
+msgstr[2] "náhodných karet ze setu Emerging Powers"
 
 #. contents item
 msgid "losowa karta z dodatku Power Keepers"
-msgstr "náhodná karta ze setu Power Keepers"
+msgid_plural "losowa karta z dodatku Power Keepers"
+msgstr[0] "náhodná karta ze setu Power Keepers"
+msgstr[1] "náhodné karty ze setu Power Keepers"
+msgstr[2] "náhodných karet ze setu Power Keepers"
 
 #. contents item
 msgid "losowa karta z dodatku Sandstorm"
-msgstr "náhodná karta ze setu Sandstorm"
+msgid_plural "losowa karta z dodatku Sandstorm"
+msgstr[0] "náhodná karta ze setu Sandstorm"
+msgstr[1] "náhodné karty ze setu Sandstorm"
+msgstr[2] "náhodných karet ze setu Sandstorm"
 
 #. contents item
 msgid "losowa karta z dodatku Legendary Treasures"
-msgstr "náhodná karta ze setu Legendary Treasures"
+msgid_plural "losowa karta z dodatku Legendary Treasures"
+msgstr[0] "náhodná karta ze setu Legendary Treasures"
+msgstr[1] "náhodné karty ze setu Legendary Treasures"
+msgstr[2] "náhodných karet ze setu Legendary Treasures"
 
 #. contents item
 msgid "losowa (1 z 4: Oricorio, Pyukumuku, Deoxys, Latias – SWSH 168–171)"
-msgstr "náhodná (1 ze 4: Oricorio, Pyukumuku, Deoxys, Latias – SWSH 168–171)"
+msgid_plural "losowa (1 z 4: Oricorio, Pyukumuku, Deoxys, Latias – SWSH 168–171)"
+msgstr[0] "náhodná (1 ze 4: Oricorio, Pyukumuku, Deoxys, Latias – SWSH 168–171)"
+msgstr[1] "náhodné (1 ze 4: Oricorio, Pyukumuku, Deoxys, Latias – SWSH 168–171)"
+msgstr[2] "náhodných (1 ze 4: Oricorio, Pyukumuku, Deoxys, Latias – SWSH 168–171)"
 
 #. contents item
 msgid "Elite Trainer Box z dodatku Chaos Rising"
@@ -1973,71 +2522,122 @@ msgstr "Booster Box ze setu Perfect Order"
 
 #. contents item
 msgid "losowa karta z dodatku Crimson Invasion"
-msgstr "náhodná karta ze setu Crimson Invasion"
+msgid_plural "losowa karta z dodatku Crimson Invasion"
+msgstr[0] "náhodná karta ze setu Crimson Invasion"
+msgstr[1] "náhodné karty ze setu Crimson Invasion"
+msgstr[2] "náhodných karet ze setu Crimson Invasion"
 
 #. contents item
 msgid "losowa karta z dodatku Lost Thunder"
-msgstr "náhodná karta ze setu Lost Thunder"
+msgid_plural "losowa karta z dodatku Lost Thunder"
+msgstr[0] "náhodná karta ze setu Lost Thunder"
+msgstr[1] "náhodné karty ze setu Lost Thunder"
+msgstr[2] "náhodných karet ze setu Lost Thunder"
 
 #. contents item
 msgid "losowa karta z dodatku Base Set"
-msgstr "náhodná karta ze setu Base Set"
+msgid_plural "losowa karta z dodatku Base Set"
+msgstr[0] "náhodná karta ze setu Base Set"
+msgstr[1] "náhodné karty ze setu Base Set"
+msgstr[2] "náhodných karet ze setu Base Set"
 
 #. contents item
 msgid "losowa karta z dodatku Expedition Base Set"
-msgstr "náhodná karta ze setu Expedition Base Set"
+msgid_plural "losowa karta z dodatku Expedition Base Set"
+msgstr[0] "náhodná karta ze setu Expedition Base Set"
+msgstr[1] "náhodné karty ze setu Expedition Base Set"
+msgstr[2] "náhodných karet ze setu Expedition Base Set"
 
 #. contents item
 msgid "losowa karta z dodatku Fossil"
-msgstr "náhodná karta ze setu Fossil"
+msgid_plural "losowa karta z dodatku Fossil"
+msgstr[0] "náhodná karta ze setu Fossil"
+msgstr[1] "náhodné karty ze setu Fossil"
+msgstr[2] "náhodných karet ze setu Fossil"
 
 #. contents item
 msgid "losowa karta z dodatku Gym Challenge"
-msgstr "náhodná karta ze setu Gym Challenge"
+msgid_plural "losowa karta z dodatku Gym Challenge"
+msgstr[0] "náhodná karta ze setu Gym Challenge"
+msgstr[1] "náhodné karty ze setu Gym Challenge"
+msgstr[2] "náhodných karet ze setu Gym Challenge"
 
 #. contents item
 msgid "losowa karta z dodatku Gym Heroes"
-msgstr "náhodná karta ze setu Gym Heroes"
+msgid_plural "losowa karta z dodatku Gym Heroes"
+msgstr[0] "náhodná karta ze setu Gym Heroes"
+msgstr[1] "náhodné karty ze setu Gym Heroes"
+msgstr[2] "náhodných karet ze setu Gym Heroes"
 
 #. contents item
 msgid "losowa karta z dodatku Jungle"
-msgstr "náhodná karta ze setu Jungle"
+msgid_plural "losowa karta z dodatku Jungle"
+msgstr[0] "náhodná karta ze setu Jungle"
+msgstr[1] "náhodné karty ze setu Jungle"
+msgstr[2] "náhodných karet ze setu Jungle"
 
 #. contents item
 msgid "losowa karta z dodatku Ancient Origins"
-msgstr "náhodná karta ze setu Ancient Origins"
+msgid_plural "losowa karta z dodatku Ancient Origins"
+msgstr[0] "náhodná karta ze setu Ancient Origins"
+msgstr[1] "náhodné karty ze setu Ancient Origins"
+msgstr[2] "náhodných karet ze setu Ancient Origins"
 
 #. contents item
 msgid "losowa karta z dodatku Celestial Storm"
-msgstr "náhodná karta ze setu Celestial Storm"
+msgid_plural "losowa karta z dodatku Celestial Storm"
+msgstr[0] "náhodná karta ze setu Celestial Storm"
+msgstr[1] "náhodné karty ze setu Celestial Storm"
+msgstr[2] "náhodných karet ze setu Celestial Storm"
 
 #. contents item
 msgid "losowa karta z dodatku Detective Pikachu"
-msgstr "náhodná karta ze setu Detective Pikachu"
+msgid_plural "losowa karta z dodatku Detective Pikachu"
+msgstr[0] "náhodná karta ze setu Detective Pikachu"
+msgstr[1] "náhodné karty ze setu Detective Pikachu"
+msgstr[2] "náhodných karet ze setu Detective Pikachu"
 
 #. contents item
 msgid "losowa karta z dodatku Generations"
-msgstr "náhodná karta ze setu Generations"
+msgid_plural "losowa karta z dodatku Generations"
+msgstr[0] "náhodná karta ze setu Generations"
+msgstr[1] "náhodné karty ze setu Generations"
+msgstr[2] "náhodných karet ze setu Generations"
 
 #. contents item
 msgid "losowa karta z dodatku Guardians Rising"
-msgstr "náhodná karta ze setu Guardians Rising"
+msgid_plural "losowa karta z dodatku Guardians Rising"
+msgstr[0] "náhodná karta ze setu Guardians Rising"
+msgstr[1] "náhodné karty ze setu Guardians Rising"
+msgstr[2] "náhodných karet ze setu Guardians Rising"
 
 #. contents item
 msgid "losowa karta z dodatku Neo Destiny"
-msgstr "náhodná karta ze setu Neo Destiny"
+msgid_plural "losowa karta z dodatku Neo Destiny"
+msgstr[0] "náhodná karta ze setu Neo Destiny"
+msgstr[1] "náhodné karty ze setu Neo Destiny"
+msgstr[2] "náhodných karet ze setu Neo Destiny"
 
 #. contents item
 msgid "losowa karta z dodatku Neo Revelation"
-msgstr "náhodná karta ze setu Neo Revelation"
+msgid_plural "losowa karta z dodatku Neo Revelation"
+msgstr[0] "náhodná karta ze setu Neo Revelation"
+msgstr[1] "náhodné karty ze setu Neo Revelation"
+msgstr[2] "náhodných karet ze setu Neo Revelation"
 
 #. contents item
 msgid "losowa karta z dodatku Roaring Skies"
-msgstr "náhodná karta ze setu Roaring Skies"
+msgid_plural "losowa karta z dodatku Roaring Skies"
+msgstr[0] "náhodná karta ze setu Roaring Skies"
+msgstr[1] "náhodné karty ze setu Roaring Skies"
+msgstr[2] "náhodných karet ze setu Roaring Skies"
 
 #. contents item
 msgid "losowa karta z dodatku Team Rocket"
-msgstr "náhodná karta ze setu Team Rocket"
+msgid_plural "losowa karta z dodatku Team Rocket"
+msgstr[0] "náhodná karta ze setu Team Rocket"
+msgstr[1] "náhodné karty ze setu Team Rocket"
+msgstr[2] "náhodných karet ze setu Team Rocket"
 
 #. contents item
 msgid "60 kart (1 z 100 wersji)"
@@ -2045,15 +2645,24 @@ msgstr "60 karet (1 ze 100 verzí)"
 
 #. contents item
 msgid "losowa karta z dodatku Sword & Shield"
-msgstr "náhodná karta ze setu Sword & Shield"
+msgid_plural "losowa karta z dodatku Sword & Shield"
+msgstr[0] "náhodná karta ze setu Sword & Shield"
+msgstr[1] "náhodné karty ze setu Sword & Shield"
+msgstr[2] "náhodných karet ze setu Sword & Shield"
 
 #. contents item
 msgid "losowa karta z dodatku Full Metal Wall"
-msgstr "náhodná karta ze setu Full Metal Wall"
+msgid_plural "losowa karta z dodatku Full Metal Wall"
+msgstr[0] "náhodná karta ze setu Full Metal Wall"
+msgstr[1] "náhodné karty ze setu Full Metal Wall"
+msgstr[2] "náhodných karet ze setu Full Metal Wall"
 
 #. contents item
 msgid "losowa karta z dodatku GG End"
-msgstr "náhodná karta ze setu GG End"
+msgid_plural "losowa karta z dodatku GG End"
+msgstr[0] "náhodná karta ze setu GG End"
+msgstr[1] "náhodné karty ze setu GG End"
+msgstr[2] "náhodných karet ze setu GG End"
 
 #. contents item
 msgid "Booster Box z dodatku Journey Together"
@@ -2065,7 +2674,10 @@ msgstr "Booster Box ze setu Lost Origin"
 
 #. contents item
 msgid "losowa karta z dodatku McDonald's Collection 2021"
-msgstr "náhodná karta ze setu McDonald's Collection 2021"
+msgid_plural "losowa karta z dodatku McDonald's Collection 2021"
+msgstr[0] "náhodná karta ze setu McDonald's Collection 2021"
+msgstr[1] "náhodné karty ze setu McDonald's Collection 2021"
+msgstr[2] "náhodných karet ze setu McDonald's Collection 2021"
 
 #. contents item
 msgid "losowa karta holo z dodatku McDonald's Collection 2021"
@@ -2085,7 +2697,10 @@ msgstr "album na karty s Mewtwem (4 kapsy, 128 karet)"
 
 #. contents item
 msgid "losowa karta z dodatku Night Unison"
-msgstr "náhodná karta ze setu Night Unison"
+msgid_plural "losowa karta z dodatku Night Unison"
+msgstr[0] "náhodná karta ze setu Night Unison"
+msgstr[1] "náhodné karty ze setu Night Unison"
+msgstr[2] "náhodných karet ze setu Night Unison"
 
 #. contents item
 msgid "Elite Trainer Box z dodatku Phantasmal Flames"
@@ -2093,11 +2708,17 @@ msgstr "Elite Trainer Box ze setu Phantasmal Flames"
 
 #. promo card
 msgid "losowa (1 z 4: Flareon VMAX, Vaporeon VMAX, Jolteon VMAX, Espeon VMAX – SP4 001–004)"
-msgstr "náhodná (1 ze 4: Flareon VMAX, Vaporeon VMAX, Jolteon VMAX, Espeon VMAX – SP4 001–004)"
+msgid_plural "losowa (1 z 4: Flareon VMAX, Vaporeon VMAX, Jolteon VMAX, Espeon VMAX – SP4 001–004)"
+msgstr[0] "náhodná (1 ze 4: Flareon VMAX, Vaporeon VMAX, Jolteon VMAX, Espeon VMAX – SP4 001–004)"
+msgstr[1] "náhodné (1 ze 4: Flareon VMAX, Vaporeon VMAX, Jolteon VMAX, Espeon VMAX – SP4 001–004)"
+msgstr[2] "náhodných (1 ze 4: Flareon VMAX, Vaporeon VMAX, Jolteon VMAX, Espeon VMAX – SP4 001–004)"
 
 #. promo card
 msgid "losowa (1 z 4: Flaaffy, Galarian Articuno, Galarian Zapdos, Galarian Moltres – SWSH 122–125)"
-msgstr "náhodná (1 ze 4: Flaaffy, Galarian Articuno, Galarian Zapdos, Galarian Moltres – SWSH 122–125)"
+msgid_plural "losowa (1 z 4: Flaaffy, Galarian Articuno, Galarian Zapdos, Galarian Moltres – SWSH 122–125)"
+msgstr[0] "náhodná (1 ze 4: Flaaffy, Galarian Articuno, Galarian Zapdos, Galarian Moltres – SWSH 122–125)"
+msgstr[1] "náhodné (1 ze 4: Flaaffy, Galarian Articuno, Galarian Zapdos, Galarian Moltres – SWSH 122–125)"
+msgstr[2] "náhodných (1 ze 4: Flaaffy, Galarian Articuno, Galarian Zapdos, Galarian Moltres – SWSH 122–125)"
 
 #. contents item
 msgid "losowa karta trenera holo (1 z 10, w tym ukryta Paldea Student)"
@@ -2145,7 +2766,10 @@ msgstr "White Flare (5 karet)"
 
 #. contents item
 msgid "losowa karta z dodatku Legendary Heartbeat (w tym 1 holo)"
-msgstr "náhodná karta ze setu Legendary Heartbeat (z toho 1 holo)"
+msgid_plural "losowa karta z dodatku Legendary Heartbeat (w tym 1 holo)"
+msgstr[0] "náhodná karta ze setu Legendary Heartbeat (z toho 1 holo)"
+msgstr[1] "náhodné karty ze setu Legendary Heartbeat (z toho 1 holo)"
+msgstr[2] "náhodných karet ze setu Legendary Heartbeat (z toho 1 holo)"
 
 #. contents item
 msgid "Booster Box z dodatku Future Flash"
@@ -2173,19 +2797,32 @@ msgstr "Rayquaza (30 karet, portugalská verze)"
 
 #. promo card
 msgid "losowa (1 z 4: Quaquaval, Pawmot, Hawlucha, Revavroom – SVP 005–008)"
-msgstr "náhodná (1 ze 4: Quaquaval, Pawmot, Hawlucha, Revavroom – SVP 005–008)"
+msgid_plural "losowa (1 z 4: Quaquaval, Pawmot, Hawlucha, Revavroom – SVP 005–008)"
+msgstr[0] "náhodná (1 ze 4: Quaquaval, Pawmot, Hawlucha, Revavroom – SVP 005–008)"
+msgstr[1] "náhodné (1 ze 4: Quaquaval, Pawmot, Hawlucha, Revavroom – SVP 005–008)"
+msgstr[2] "náhodných (1 ze 4: Quaquaval, Pawmot, Hawlucha, Revavroom – SVP 005–008)"
 
 #. promo card
 msgid "losowa (1 z 4: Serperior, Barbaracle, Tyrantrum, Doublade – MEP 064–067)"
-msgstr "náhodná (1 ze 4: Serperior, Barbaracle, Tyrantrum, Doublade – MEP 064–067)"
+msgid_plural "losowa (1 z 4: Serperior, Barbaracle, Tyrantrum, Doublade – MEP 064–067)"
+msgstr[0] "náhodná (1 ze 4: Serperior, Barbaracle, Tyrantrum, Doublade – MEP 064–067)"
+msgstr[1] "náhodné (1 ze 4: Serperior, Barbaracle, Tyrantrum, Doublade – MEP 064–067)"
+msgstr[2] "náhodných (1 ze 4: Serperior, Barbaracle, Tyrantrum, Doublade – MEP 064–067)"
 
 #. contents item
 msgid "fun pack (3 karty)"
-msgstr "fun pack (3 karty)"
+msgid_plural "fun pack (3 karty)"
+msgstr[0] "fun pack (3 karty)"
+msgstr[1] "fun packy (3 karty)"
+msgstr[2] "fun packů (3 karty)"
 
 #. contents item
 msgid "ilustrowana książeczka"
 msgstr "ilustrovaná brožurka"
+
+#. contents item
+msgid "instrukcja przygotowania gry"
+msgstr "návod k přípravě hry"
 
 #. contents item
 msgid "lista kart"
@@ -2197,11 +2834,17 @@ msgstr "náhodná holo karta ze setu Black Bolt (1 ze 78)"
 
 #. contents item
 msgid "losowa karta z dodatku Black Bolt (w tym 1 holo)"
-msgstr "náhodná karta ze setu Black Bolt (z toho 1 holo)"
+msgid_plural "losowa karta z dodatku Black Bolt (w tym 1 holo)"
+msgstr[0] "náhodná karta ze setu Black Bolt (z toho 1 holo)"
+msgstr[1] "náhodné karty ze setu Black Bolt (z toho 1 holo)"
+msgstr[2] "náhodných karet ze setu Black Bolt (z toho 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Black Bolt (w tym 7 holo)"
-msgstr "náhodná karta ze setu Black Bolt (z toho 7 holo)"
+msgid_plural "losowa karta z dodatku Black Bolt (w tym 7 holo)"
+msgstr[0] "náhodná karta ze setu Black Bolt (z toho 7 holo)"
+msgstr[1] "náhodné karty ze setu Black Bolt (z toho 7 holo)"
+msgstr[2] "náhodných karet ze setu Black Bolt (z toho 7 holo)"
 
 #. contents item
 msgid "losowa karta holo z dodatku White Flare (1 z 78)"
@@ -2209,15 +2852,24 @@ msgstr "náhodná holo karta ze setu White Flare (1 ze 78)"
 
 #. contents item
 msgid "losowa karta z dodatku White Flare (w tym 1 holo)"
-msgstr "náhodná karta ze setu White Flare (z toho 1 holo)"
+msgid_plural "losowa karta z dodatku White Flare (w tym 1 holo)"
+msgstr[0] "náhodná karta ze setu White Flare (z toho 1 holo)"
+msgstr[1] "náhodné karty ze setu White Flare (z toho 1 holo)"
+msgstr[2] "náhodných karet ze setu White Flare (z toho 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku White Flare (w tym 7 holo)"
-msgstr "náhodná karta ze setu White Flare (z toho 7 holo)"
+msgid_plural "losowa karta z dodatku White Flare (w tym 7 holo)"
+msgstr[0] "náhodná karta ze setu White Flare (z toho 7 holo)"
+msgstr[1] "náhodné karty ze setu White Flare (z toho 7 holo)"
+msgstr[2] "náhodných karet ze setu White Flare (z toho 7 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Trick or Trade 2022"
-msgstr "náhodná karta ze setu Trick or Trade 2022"
+msgid_plural "losowa karta z dodatku Trick or Trade 2022"
+msgstr[0] "náhodná karta ze setu Trick or Trade 2022"
+msgstr[1] "náhodné karty ze setu Trick or Trade 2022"
+msgstr[2] "náhodných karet ze setu Trick or Trade 2022"
 
 #. contents item
 msgid "losowa karta z 10-kartowego zestawu Meowth's Little Tricks"

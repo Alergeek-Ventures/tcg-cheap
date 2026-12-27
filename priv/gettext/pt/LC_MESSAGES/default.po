@@ -663,17 +663,16 @@ msgstr[1] "cartas promo %{card}"
 #: lib/tcg_cheap_web/components/contents_components.ex:442
 #, elixir-autogen, elixir-format
 msgid "karta z kodem do Pokémon TCG Live"
-msgstr "carta com código para o Pokémon TCG Live"
-
-#: lib/tcg_cheap_web/components/contents_components.ex:68
-#, elixir-autogen, elixir-format
-msgid "karty energii"
-msgstr "cartas de energia"
+msgid_plural "karty z kodem do Pokémon TCG Live"
+msgstr[0] "carta com código para o Pokémon TCG Live"
+msgstr[1] "cartas com código para o Pokémon TCG Live"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:62
 #, elixir-autogen, elixir-format
 msgid "koszulki na karty"
-msgstr "protetores de cartas"
+msgid_plural "koszulki na karty"
+msgstr[0] "protetores de cartas"
+msgstr[1] "protetores de cartas"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:69
 #, elixir-autogen, elixir-format
@@ -685,7 +684,9 @@ msgstr[1] "dados"
 #: lib/tcg_cheap_web/components/contents_components.ex:84
 #, elixir-autogen, elixir-format
 msgid "mata do gry"
-msgstr "tapete de jogo"
+msgid_plural "maty do gry"
+msgstr[0] "tapete de jogo"
+msgstr[1] "tapetes de jogo"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:72
 #, elixir-autogen, elixir-format
@@ -697,32 +698,44 @@ msgstr[1] "moedas"
 #: lib/tcg_cheap_web/components/contents_components.ex:80
 #, elixir-autogen, elixir-format
 msgid "naklejki"
-msgstr "autocolantes"
+msgid_plural "naklejki"
+msgstr[0] "autocolantes"
+msgstr[1] "autocolantes"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:76
 #, elixir-autogen, elixir-format
 msgid "przekładki"
-msgstr "separadores"
+msgid_plural "przekładki"
+msgstr[0] "separadores"
+msgstr[1] "separadores"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:77
 #, elixir-autogen, elixir-format
 msgid "przewodnik gracza"
-msgstr "guia do jogador"
+msgid_plural "przewodniki gracza"
+msgstr[0] "guia do jogador"
+msgstr[1] "guias do jogador"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:81
 #, elixir-autogen, elixir-format
 msgid "przypinka"
-msgstr "pin"
+msgid_plural "przypinki"
+msgstr[0] "pin"
+msgstr[1] "pins"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:75
 #, elixir-autogen, elixir-format
 msgid "pudełko na karty"
-msgstr "caixa para cartas"
+msgid_plural "pudełka na karty"
+msgstr[0] "caixa para cartas"
+msgstr[1] "caixas para cartas"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:74
 #, elixir-autogen, elixir-format
 msgid "pudełko na talię"
-msgstr "caixa para baralho"
+msgid_plural "pudełka na talię"
+msgstr[0] "caixa para baralho"
+msgstr[1] "caixas para baralho"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:122
 #: lib/tcg_cheap_web/components/set_components.ex:44
@@ -743,12 +756,16 @@ msgstr "regras do jogo"
 #: lib/tcg_cheap_web/components/contents_components.ex:73
 #, elixir-autogen, elixir-format
 msgid "znaczniki stanów"
-msgstr "marcadores de estado"
+msgid_plural "znaczniki stanów"
+msgstr[0] "marcadores de estado"
+msgstr[1] "marcadores de estado"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:60
 #, elixir-autogen, elixir-format
 msgid "talia %{deck}"
-msgstr "baralho %{deck}"
+msgid_plural "talie %{deck}"
+msgstr[0] "baralho %{deck}"
+msgstr[1] "baralhos %{deck}"
 
 #: lib/tcg_cheap_web/components/offer_components.ex:627
 #, elixir-autogen
@@ -1368,8 +1385,10 @@ msgstr "listas de cartas de todos os baralhos"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:55
 #, elixir-autogen, elixir-format
-msgid "talia losowa (1 z %{count})"
-msgstr "baralho aleatório (1 de %{count})"
+msgid "talia losowa (1 z %{decks})"
+msgid_plural "talie losowe (1 z %{decks})"
+msgstr[0] "baralho aleatório (1 de %{decks})"
+msgstr[1] "baralhos aleatórios (1 de %{decks})"
 
 #: lib/tcg_cheap_web/live/product_live.ex:463
 #, elixir-autogen, elixir-format
@@ -2019,17 +2038,23 @@ msgstr "Lista de cartas não oficial, ainda pode mudar. Fonte:"
 #: lib/tcg_cheap_web/components/contents_components.ex:67
 #, elixir-autogen, elixir-format
 msgid "karta energii"
-msgstr "carta de energia"
+msgid_plural "karty energii"
+msgstr[0] "carta de energia"
+msgstr[1] "cartas de energia"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:441
 #, elixir-autogen, elixir-format
 msgid "karta z kodem do Pokémon TCG Online lub Live"
-msgstr "carta com código para o Pokémon TCG Online ou Live"
+msgid_plural "karty z kodem do Pokémon TCG Online lub Live"
+msgstr[0] "carta com código para o Pokémon TCG Online ou Live"
+msgstr[1] "cartas com código para o Pokémon TCG Online ou Live"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:71
 #, elixir-autogen, elixir-format
 msgid "znaczniki obrażeń"
-msgstr "marcadores de danos"
+msgid_plural "znaczniki obrażeń"
+msgstr[0] "marcadores de danos"
+msgstr[1] "marcadores de danos"
 
 #: lib/tcg_cheap_web/live/browse_live.ex:1060
 #, elixir-autogen

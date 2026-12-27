@@ -185,7 +185,9 @@ msgstr "Edző"
 
 #. contents item
 msgid "151 mini tin"
-msgstr "151 Mini Tin"
+msgid_plural "151 mini tin"
+msgstr[0] "151 Mini Tin"
+msgstr[1] "151 Mini Tin"
 
 #. contents item
 msgid "3 losowe karty z Classic Collection (30th Celebration)"
@@ -193,7 +195,9 @@ msgstr "3 véletlenszerű kártya a Classic Collectionből (30th Celebration)"
 
 #. contents item
 msgid "3-card fun pack"
-msgstr "3 lapos fun pack"
+msgid_plural "3-card fun pack"
+msgstr[0] "3 lapos fun pack"
+msgstr[1] "3 lapos fun pack"
 
 #. contents item
 msgid "accessory box"
@@ -245,19 +249,27 @@ msgstr "paklipítési tippeket tartalmazó lap"
 
 #. contents item
 msgid "arkusz żetonów obrażeń i znaczników"
-msgstr "sebzésszámláló- és jelölőív"
+msgid_plural "arkusz żetonów obrażeń i znaczników"
+msgstr[0] "sebzésszámláló- és jelölőív"
+msgstr[1] "sebzésszámláló- és jelölőív"
 
 #. contents item
 msgid "arkusz żetonów obrażeń i znaczników stanów"
-msgstr "sebzésszámláló- és állapotjelölő-ív"
+msgid_plural "arkusz żetonów obrażeń i znaczników stanów"
+msgstr[0] "sebzésszámláló- és állapotjelölő-ív"
+msgstr[1] "sebzésszámláló- és állapotjelölő-ív"
 
 #. contents item
 msgid "booster Pokémon TCG (różne dodatki)"
-msgstr "Pokémon TCG booster (vegyes szettekből)"
+msgid_plural "booster Pokémon TCG (różne dodatki)"
+msgstr[0] "Pokémon TCG booster (vegyes szettekből)"
+msgstr[1] "Pokémon TCG booster (vegyes szettekből)"
 
 #. contents item
 msgid "booster z serii Sword & Shield (różne dodatki)"
-msgstr "Sword & Shield sorozatú booster (vegyes szettekből)"
+msgid_plural "booster z serii Sword & Shield (różne dodatki)"
+msgstr[0] "Sword & Shield sorozatú booster (vegyes szettekből)"
+msgstr[1] "Sword & Shield sorozatú booster (vegyes szettekből)"
 
 #. contents item
 msgid "broszura World Championships 2022"
@@ -273,7 +285,9 @@ msgstr "World Championships 2025 füzet"
 
 #. contents item
 msgid "czerwona koperta (hongbao)"
-msgstr "piros boríték (hongbao)"
+msgid_plural "czerwona koperta (hongbao)"
+msgstr[0] "piros boríték (hongbao)"
+msgstr[1] "piros boríték (hongbao)"
 
 #. contents item
 msgid "display 36 boosterów Pitch Black"
@@ -281,7 +295,9 @@ msgstr "Pitch Black display (36 booster)"
 
 #. contents item
 msgid "dodatkowe karty Trenera"
-msgstr "extra Edzőkártyák"
+msgid_plural "dodatkowe karty Trenera"
+msgstr[0] "extra Edzőkártyák"
+msgstr[1] "extra Edzőkártyák"
 
 #. contents item
 msgid "dwustronne tekturowe tło do ekspozycji"
@@ -393,15 +409,21 @@ msgstr "a figurához illő Pokémon-kártya"
 
 #. contents item
 msgid "karta Pokémon Tool (foil)"
-msgstr "Pokémon Tool kártya (foil)"
+msgid_plural "karta Pokémon Tool (foil)"
+msgstr[0] "Pokémon Tool kártya (foil)"
+msgstr[1] "Pokémon Tool kártya (foil)"
 
 #. contents item
 msgid "karta pomocnicza"
-msgstr "segédkártya"
+msgid_plural "karta pomocnicza"
+msgstr[0] "segédkártya"
+msgstr[1] "segédkártya"
 
 #. contents item
 msgid "karta pomocnicza z zasadami"
-msgstr "szabályösszefoglaló kártya"
+msgid_plural "karta pomocnicza z zasadami"
+msgstr[0] "szabályösszefoglaló kártya"
+msgstr[1] "szabályösszefoglaló kártya"
 
 #. contents item
 msgid "karta promo z talii (Miraidon, Dhelmise, Slowbro lub Bastiodon)"
@@ -409,11 +431,15 @@ msgstr "promo kártya a pakliból (Miraidon, Dhelmise, Slowbro vagy Bastiodon)"
 
 #. contents item
 msgid "karta z ilustracją z minipuszki"
-msgstr "illusztrációs kártya a Mini Tinből"
+msgid_plural "karta z ilustracją z minipuszki"
+msgstr[0] "illusztrációs kártya a Mini Tinből"
+msgstr[1] "illusztrációs kártya a Mini Tinből"
 
 #. contents item
 msgid "karta z ilustracją z puszki"
-msgstr "illusztrációs kártya a tinből"
+msgid_plural "karta z ilustracją z puszki"
+msgstr[0] "illusztrációs kártya a tinből"
+msgstr[1] "illusztrációs kártya a tinből"
 
 #. contents item
 msgid "karta z ilustracją z puszki (Alomomola)"
@@ -661,7 +687,9 @@ msgstr "Venusaur illusztrációs kártya a tinből"
 
 #. contents item
 msgid "karty pomocnicze z zasadami"
-msgstr "szabályösszefoglaló kártyák"
+msgid_plural "karty pomocnicze z zasadami"
+msgstr[0] "szabályösszefoglaló kártyák"
+msgstr[1] "szabályösszefoglaló kártyák"
 
 #. contents item
 msgid "koszulka ochronna na kartę"
@@ -681,7 +709,9 @@ msgstr "véletlenszerű Pikachu figura (13 közül 1, köztük 1 titkos)"
 
 #. contents item
 msgid "losowa karta holo z dodatku 30th Celebration"
-msgstr "véletlenszerű holo kártya a 30th Celebration szettből"
+msgid_plural "losowa karta holo z dodatku 30th Celebration"
+msgstr[0] "véletlenszerű holo kártya a 30th Celebration szettből"
+msgstr[1] "véletlenszerű holo kártya a 30th Celebration szettből"
 
 #. contents item
 msgid "losowa karta holo z dodatku Blade Awakening (1 z 30)"
@@ -697,27 +727,39 @@ msgstr "véletlenszerű holo kártya a Chasing Glory Together szettből (30 köz
 
 #. contents item
 msgid "losowa karta holo z dodatku Gem Pack Vol. 1"
-msgstr "véletlenszerű holo kártya a Gem Pack Vol. 1 szettből"
+msgid_plural "losowa karta holo z dodatku Gem Pack Vol. 1"
+msgstr[0] "véletlenszerű holo kártya a Gem Pack Vol. 1 szettből"
+msgstr[1] "véletlenszerű holo kártya a Gem Pack Vol. 1 szettből"
 
 #. contents item
 msgid "losowa karta holo z dodatku Gem Pack Vol. 2"
-msgstr "véletlenszerű holo kártya a Gem Pack Vol. 2 szettből"
+msgid_plural "losowa karta holo z dodatku Gem Pack Vol. 2"
+msgstr[0] "véletlenszerű holo kártya a Gem Pack Vol. 2 szettből"
+msgstr[1] "véletlenszerű holo kártya a Gem Pack Vol. 2 szettből"
 
 #. contents item
 msgid "losowa karta holo z dodatku Gem Pack Vol. 3"
-msgstr "véletlenszerű holo kártya a Gem Pack Vol. 3 szettből"
+msgid_plural "losowa karta holo z dodatku Gem Pack Vol. 3"
+msgstr[0] "véletlenszerű holo kártya a Gem Pack Vol. 3 szettből"
+msgstr[1] "véletlenszerű holo kártya a Gem Pack Vol. 3 szettből"
 
 #. contents item
 msgid "losowa karta holo z dodatku Gem Pack Vol. 4"
-msgstr "véletlenszerű holo kártya a Gem Pack Vol. 4 szettből"
+msgid_plural "losowa karta holo z dodatku Gem Pack Vol. 4"
+msgstr[0] "véletlenszerű holo kártya a Gem Pack Vol. 4 szettből"
+msgstr[1] "véletlenszerű holo kártya a Gem Pack Vol. 4 szettből"
 
 #. contents item
 msgid "losowa karta holo z dodatku Gem Pack Vol. 5"
-msgstr "véletlenszerű holo kártya a Gem Pack Vol. 5 szettből"
+msgid_plural "losowa karta holo z dodatku Gem Pack Vol. 5"
+msgstr[0] "véletlenszerű holo kártya a Gem Pack Vol. 5 szettből"
+msgstr[1] "véletlenszerű holo kártya a Gem Pack Vol. 5 szettből"
 
 #. contents item
 msgid "losowa karta holo z dodatku Gem Pack Vol. 6"
-msgstr "véletlenszerű holo kártya a Gem Pack Vol. 6 szettből"
+msgid_plural "losowa karta holo z dodatku Gem Pack Vol. 6"
+msgstr[0] "véletlenszerű holo kártya a Gem Pack Vol. 6 szettből"
+msgstr[1] "véletlenszerű holo kártya a Gem Pack Vol. 6 szettből"
 
 #. contents item
 msgid "losowa karta Pikachu (jedna z 30 wersji)"
@@ -737,455 +779,681 @@ msgstr "véletlenszerű Special Illustration holo kártya (8 közül 1)"
 
 #. contents item
 msgid "losowa karta z dodatku 151"
-msgstr "véletlenszerű kártya a 151 szettből"
+msgid_plural "losowa karta z dodatku 151"
+msgstr[0] "véletlenszerű kártya a 151 szettből"
+msgstr[1] "véletlenszerű kártya a 151 szettből"
 
 #. contents item
 msgid "losowa karta z dodatku 30th Celebration"
-msgstr "véletlenszerű kártya a 30th Celebration szettből"
+msgid_plural "losowa karta z dodatku 30th Celebration"
+msgstr[0] "véletlenszerű kártya a 30th Celebration szettből"
+msgstr[1] "véletlenszerű kártya a 30th Celebration szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Abyss Eye"
-msgstr "véletlenszerű kártya az Abyss Eye szettből"
+msgid_plural "losowa karta z dodatku Abyss Eye"
+msgstr[0] "véletlenszerű kártya az Abyss Eye szettből"
+msgstr[1] "véletlenszerű kártya az Abyss Eye szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Ancient Roar"
-msgstr "véletlenszerű kártya az Ancient Roar szettből"
+msgid_plural "losowa karta z dodatku Ancient Roar"
+msgstr[0] "véletlenszerű kártya az Ancient Roar szettből"
+msgstr[1] "véletlenszerű kártya az Ancient Roar szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Ascended Heroes"
-msgstr "véletlenszerű kártya az Ascended Heroes szettből"
+msgid_plural "losowa karta z dodatku Ascended Heroes"
+msgstr[0] "véletlenszerű kártya az Ascended Heroes szettből"
+msgstr[1] "véletlenszerű kártya az Ascended Heroes szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Astral Radiance"
-msgstr "véletlenszerű kártya az Astral Radiance szettből"
+msgid_plural "losowa karta z dodatku Astral Radiance"
+msgstr[0] "véletlenszerű kártya az Astral Radiance szettből"
+msgstr[1] "véletlenszerű kártya az Astral Radiance szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Battle Partners"
-msgstr "véletlenszerű kártya a Battle Partners szettből"
+msgid_plural "losowa karta z dodatku Battle Partners"
+msgstr[0] "véletlenszerű kártya a Battle Partners szettből"
+msgstr[1] "véletlenszerű kártya a Battle Partners szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Battle Region"
-msgstr "véletlenszerű kártya a Battle Region szettből"
+msgid_plural "losowa karta z dodatku Battle Region"
+msgstr[0] "véletlenszerű kártya a Battle Region szettből"
+msgstr[1] "véletlenszerű kártya a Battle Region szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Battle Styles"
-msgstr "véletlenszerű kártya a Battle Styles szettből"
+msgid_plural "losowa karta z dodatku Battle Styles"
+msgstr[0] "véletlenszerű kártya a Battle Styles szettből"
+msgstr[1] "véletlenszerű kártya a Battle Styles szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Black Bolt"
-msgstr "véletlenszerű kártya a Black Bolt szettből"
+msgid_plural "losowa karta z dodatku Black Bolt"
+msgstr[0] "véletlenszerű kártya a Black Bolt szettből"
+msgstr[1] "véletlenszerű kártya a Black Bolt szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Blade Awakening (w tym 1 holo)"
-msgstr "véletlenszerű kártya a Blade Awakening szettből (köztük 1 holo)"
+msgid_plural "losowa karta z dodatku Blade Awakening (w tym 1 holo)"
+msgstr[0] "véletlenszerű kártya a Blade Awakening szettből (köztük 1 holo)"
+msgstr[1] "véletlenszerű kártya a Blade Awakening szettből (köztük 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Bonus Round (w tym 1 holo)"
-msgstr "véletlenszerű kártya a Bonus Round szettből (köztük 1 holo)"
+msgid_plural "losowa karta z dodatku Bonus Round (w tym 1 holo)"
+msgstr[0] "véletlenszerű kártya a Bonus Round szettből (köztük 1 holo)"
+msgstr[1] "véletlenszerű kártya a Bonus Round szettből (köztük 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Brilliant Counterattack (w tym 2 holo)"
-msgstr "véletlenszerű kártya a Brilliant Counterattack szettből (köztük 2 holo)"
+msgid_plural "losowa karta z dodatku Brilliant Counterattack (w tym 2 holo)"
+msgstr[0] "véletlenszerű kártya a Brilliant Counterattack szettből (köztük 2 holo)"
+msgstr[1] "véletlenszerű kártya a Brilliant Counterattack szettből (köztük 2 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Brilliant Fantasy (w tym 1 holo)"
-msgstr "véletlenszerű kártya a Brilliant Fantasy szettből (köztük 1 holo)"
+msgid_plural "losowa karta z dodatku Brilliant Fantasy (w tym 1 holo)"
+msgstr[0] "véletlenszerű kártya a Brilliant Fantasy szettből (köztük 1 holo)"
+msgstr[1] "véletlenszerű kártya a Brilliant Fantasy szettből (köztük 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Brilliant Fantasy (w tym 6 holo)"
-msgstr "véletlenszerű kártya a Brilliant Fantasy szettből (köztük 6 holo)"
+msgid_plural "losowa karta z dodatku Brilliant Fantasy (w tym 6 holo)"
+msgstr[0] "véletlenszerű kártya a Brilliant Fantasy szettből (köztük 6 holo)"
+msgstr[1] "véletlenszerű kártya a Brilliant Fantasy szettből (köztük 6 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Brilliant Stars"
-msgstr "véletlenszerű kártya a Brilliant Stars szettből"
+msgid_plural "losowa karta z dodatku Brilliant Stars"
+msgstr[0] "véletlenszerű kártya a Brilliant Stars szettből"
+msgstr[1] "véletlenszerű kártya a Brilliant Stars szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Celebrations"
-msgstr "véletlenszerű kártya a Celebrations szettből"
+msgid_plural "losowa karta z dodatku Celebrations"
+msgstr[0] "véletlenszerű kártya a Celebrations szettből"
+msgstr[1] "véletlenszerű kártya a Celebrations szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Chaos Rising"
-msgstr "véletlenszerű kártya a Chaos Rising szettből"
+msgid_plural "losowa karta z dodatku Chaos Rising"
+msgstr[0] "véletlenszerű kártya a Chaos Rising szettből"
+msgstr[1] "véletlenszerű kártya a Chaos Rising szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Chasing Glory Together (w tym 1 holo)"
-msgstr "véletlenszerű kártya a Chasing Glory Together szettből (köztük 1 holo)"
+msgid_plural "losowa karta z dodatku Chasing Glory Together (w tym 1 holo)"
+msgstr[0] "véletlenszerű kártya a Chasing Glory Together szettből (köztük 1 holo)"
+msgstr[1] "véletlenszerű kártya a Chasing Glory Together szettből (köztük 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Chasing Glory Together (w tym 6 holo)"
-msgstr "véletlenszerű kártya a Chasing Glory Together szettből (köztük 6 holo)"
+msgid_plural "losowa karta z dodatku Chasing Glory Together (w tym 6 holo)"
+msgstr[0] "véletlenszerű kártya a Chasing Glory Together szettből (köztük 6 holo)"
+msgstr[1] "véletlenszerű kártya a Chasing Glory Together szettből (köztük 6 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Chilling Reign"
-msgstr "véletlenszerű kártya a Chilling Reign szettből"
+msgid_plural "losowa karta z dodatku Chilling Reign"
+msgstr[0] "véletlenszerű kártya a Chilling Reign szettből"
+msgstr[1] "véletlenszerű kártya a Chilling Reign szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Clay Burst"
-msgstr "véletlenszerű kártya a Clay Burst szettből"
+msgid_plural "losowa karta z dodatku Clay Burst"
+msgstr[0] "véletlenszerű kártya a Clay Burst szettből"
+msgstr[1] "véletlenszerű kártya a Clay Burst szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Collect 151 Gathering (w tym 1 holo)"
-msgstr "véletlenszerű kártya a Collect 151 Gathering szettből (köztük 1 holo)"
+msgid_plural "losowa karta z dodatku Collect 151 Gathering (w tym 1 holo)"
+msgstr[0] "véletlenszerű kártya a Collect 151 Gathering szettből (köztük 1 holo)"
+msgstr[1] "véletlenszerű kártya a Collect 151 Gathering szettből (köztük 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Collect 151 Journey (w tym 1 holo)"
-msgstr "véletlenszerű kártya a Collect 151 Journey szettből (köztük 1 holo)"
+msgid_plural "losowa karta z dodatku Collect 151 Journey (w tym 1 holo)"
+msgstr[0] "véletlenszerű kártya a Collect 151 Journey szettből (köztük 1 holo)"
+msgstr[1] "véletlenszerű kártya a Collect 151 Journey szettből (köztük 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Collect 151 Journey (w tym 7 holo)"
-msgstr "véletlenszerű kártya a Collect 151 Journey szettből (köztük 7 holo)"
+msgid_plural "losowa karta z dodatku Collect 151 Journey (w tym 7 holo)"
+msgstr[0] "véletlenszerű kártya a Collect 151 Journey szettből (köztük 7 holo)"
+msgstr[1] "véletlenszerű kártya a Collect 151 Journey szettből (köztük 7 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Crimson Haze"
-msgstr "véletlenszerű kártya a Crimson Haze szettből"
+msgid_plural "losowa karta z dodatku Crimson Haze"
+msgstr[0] "véletlenszerű kártya a Crimson Haze szettből"
+msgstr[1] "véletlenszerű kártya a Crimson Haze szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Crown Zenith"
-msgstr "véletlenszerű kártya a Crown Zenith szettből"
+msgid_plural "losowa karta z dodatku Crown Zenith"
+msgstr[0] "véletlenszerű kártya a Crown Zenith szettből"
+msgstr[1] "véletlenszerű kártya a Crown Zenith szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Cyber Judge"
-msgstr "véletlenszerű kártya a Cyber Judge szettből"
+msgid_plural "losowa karta z dodatku Cyber Judge"
+msgstr[0] "véletlenszerű kártya a Cyber Judge szettből"
+msgstr[1] "véletlenszerű kártya a Cyber Judge szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Dark Crystal Blaze (w tym 1 holo)"
-msgstr "véletlenszerű kártya a Dark Crystal Blaze szettből (köztük 1 holo)"
+msgid_plural "losowa karta z dodatku Dark Crystal Blaze (w tym 1 holo)"
+msgstr[0] "véletlenszerű kártya a Dark Crystal Blaze szettből (köztük 1 holo)"
+msgstr[1] "véletlenszerű kártya a Dark Crystal Blaze szettből (köztük 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Dark Crystal Blaze (w tym 6 holo)"
-msgstr "véletlenszerű kártya a Dark Crystal Blaze szettből (köztük 6 holo)"
+msgid_plural "losowa karta z dodatku Dark Crystal Blaze (w tym 6 holo)"
+msgstr[0] "véletlenszerű kártya a Dark Crystal Blaze szettből (köztük 6 holo)"
+msgstr[1] "véletlenszerű kártya a Dark Crystal Blaze szettből (köztük 6 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Dark Phantasma"
-msgstr "véletlenszerű kártya a Dark Phantasma szettből"
+msgid_plural "losowa karta z dodatku Dark Phantasma"
+msgstr[0] "véletlenszerű kártya a Dark Phantasma szettből"
+msgstr[1] "véletlenszerű kártya a Dark Phantasma szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Darkness Ablaze"
-msgstr "véletlenszerű kártya a Darkness Ablaze szettből"
+msgid_plural "losowa karta z dodatku Darkness Ablaze"
+msgstr[0] "véletlenszerű kártya a Darkness Ablaze szettből"
+msgstr[1] "véletlenszerű kártya a Darkness Ablaze szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Delta Reign"
-msgstr "véletlenszerű kártya a Delta Reign szettből"
+msgid_plural "losowa karta z dodatku Delta Reign"
+msgstr[0] "véletlenszerű kártya a Delta Reign szettből"
+msgstr[1] "véletlenszerű kártya a Delta Reign szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Destined Rivals"
-msgstr "véletlenszerű kártya a Destined Rivals szettből"
+msgid_plural "losowa karta z dodatku Destined Rivals"
+msgstr[0] "véletlenszerű kártya a Destined Rivals szettből"
+msgstr[1] "véletlenszerű kártya a Destined Rivals szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Eevee Heroes"
-msgstr "véletlenszerű kártya az Eevee Heroes szettből"
+msgid_plural "losowa karta z dodatku Eevee Heroes"
+msgstr[0] "véletlenszerű kártya az Eevee Heroes szettből"
+msgstr[1] "véletlenszerű kártya az Eevee Heroes szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Eternal Birth (w tym 1 holo)"
-msgstr "véletlenszerű kártya az Eternal Birth szettből (köztük 1 holo)"
+msgid_plural "losowa karta z dodatku Eternal Birth (w tym 1 holo)"
+msgstr[0] "véletlenszerű kártya az Eternal Birth szettből (köztük 1 holo)"
+msgstr[1] "véletlenszerű kártya az Eternal Birth szettből (köztük 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Evolving Skies"
-msgstr "véletlenszerű kártya az Evolving Skies szettből"
+msgid_plural "losowa karta z dodatku Evolving Skies"
+msgstr[0] "véletlenszerű kártya az Evolving Skies szettből"
+msgstr[1] "véletlenszerű kártya az Evolving Skies szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Fearless Terastal (w tym 1 holo)"
-msgstr "véletlenszerű kártya a Fearless Terastal szettből (köztük 1 holo)"
+msgid_plural "losowa karta z dodatku Fearless Terastal (w tym 1 holo)"
+msgstr[0] "véletlenszerű kártya a Fearless Terastal szettből (köztük 1 holo)"
+msgstr[1] "véletlenszerű kártya a Fearless Terastal szettből (köztük 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Flashfire"
-msgstr "véletlenszerű kártya a Flashfire szettből"
+msgid_plural "losowa karta z dodatku Flashfire"
+msgstr[0] "véletlenszerű kártya a Flashfire szettből"
+msgstr[1] "véletlenszerű kártya a Flashfire szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Flowing Fists"
-msgstr "véletlenszerű kártya a Flowing Fists szettből"
+msgid_plural "losowa karta z dodatku Flowing Fists"
+msgstr[0] "véletlenszerű kártya a Flowing Fists szettből"
+msgstr[1] "véletlenszerű kártya a Flowing Fists szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Furious Fists"
-msgstr "véletlenszerű kártya a Furious Fists szettből"
+msgid_plural "losowa karta z dodatku Furious Fists"
+msgstr[0] "véletlenszerű kártya a Furious Fists szettből"
+msgstr[1] "véletlenszerű kártya a Furious Fists szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Fusion Arts"
-msgstr "véletlenszerű kártya a Fusion Arts szettből"
+msgid_plural "losowa karta z dodatku Fusion Arts"
+msgstr[0] "véletlenszerű kártya a Fusion Arts szettből"
+msgstr[1] "véletlenszerű kártya a Fusion Arts szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Fusion Strike"
-msgstr "véletlenszerű kártya a Fusion Strike szettből"
+msgid_plural "losowa karta z dodatku Fusion Strike"
+msgstr[0] "véletlenszerű kártya a Fusion Strike szettből"
+msgstr[1] "véletlenszerű kártya a Fusion Strike szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Future Flash"
-msgstr "véletlenszerű kártya a Future Flash szettből"
+msgid_plural "losowa karta z dodatku Future Flash"
+msgstr[0] "véletlenszerű kártya a Future Flash szettből"
+msgstr[1] "véletlenszerű kártya a Future Flash szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Heat Wave Arena"
-msgstr "véletlenszerű kártya a Heat Wave Arena szettből"
+msgid_plural "losowa karta z dodatku Heat Wave Arena"
+msgstr[0] "véletlenszerű kártya a Heat Wave Arena szettből"
+msgstr[1] "véletlenszerű kártya a Heat Wave Arena szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Hidden Fates"
-msgstr "véletlenszerű kártya a Hidden Fates szettből"
+msgid_plural "losowa karta z dodatku Hidden Fates"
+msgstr[0] "véletlenszerű kártya a Hidden Fates szettből"
+msgstr[1] "véletlenszerű kártya a Hidden Fates szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Incandescent Arcana"
-msgstr "véletlenszerű kártya az Incandescent Arcana szettből"
+msgid_plural "losowa karta z dodatku Incandescent Arcana"
+msgstr[0] "véletlenszerű kártya az Incandescent Arcana szettből"
+msgstr[1] "véletlenszerű kártya az Incandescent Arcana szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Inferno X"
-msgstr "véletlenszerű kártya az Inferno X szettből"
+msgid_plural "losowa karta z dodatku Inferno X"
+msgstr[0] "véletlenszerű kártya az Inferno X szettből"
+msgstr[1] "véletlenszerű kártya az Inferno X szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Jet Black Spirit"
-msgstr "véletlenszerű kártya a Jet Black Spirit szettből"
+msgid_plural "losowa karta z dodatku Jet Black Spirit"
+msgstr[0] "véletlenszerű kártya a Jet Black Spirit szettből"
+msgstr[1] "véletlenszerű kártya a Jet Black Spirit szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Journey Together"
-msgstr "véletlenszerű kártya a Journey Together szettből"
+msgid_plural "losowa karta z dodatku Journey Together"
+msgstr[0] "véletlenszerű kártya a Journey Together szettből"
+msgstr[1] "véletlenszerű kártya a Journey Together szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Lost Abyss"
-msgstr "véletlenszerű kártya a Lost Abyss szettből"
+msgid_plural "losowa karta z dodatku Lost Abyss"
+msgstr[0] "véletlenszerű kártya a Lost Abyss szettből"
+msgstr[1] "véletlenszerű kártya a Lost Abyss szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Lost Origin"
-msgstr "véletlenszerű kártya a Lost Origin szettből"
+msgid_plural "losowa karta z dodatku Lost Origin"
+msgstr[0] "véletlenszerű kártya a Lost Origin szettből"
+msgstr[1] "véletlenszerű kártya a Lost Origin szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Mask of Change"
-msgstr "véletlenszerű kártya a Mask of Change szettből"
+msgid_plural "losowa karta z dodatku Mask of Change"
+msgstr[0] "véletlenszerű kártya a Mask of Change szettből"
+msgstr[1] "véletlenszerű kártya a Mask of Change szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Mega Brave"
-msgstr "véletlenszerű kártya a Mega Brave szettből"
+msgid_plural "losowa karta z dodatku Mega Brave"
+msgstr[0] "véletlenszerű kártya a Mega Brave szettből"
+msgstr[1] "véletlenszerű kártya a Mega Brave szettből"
 
 #. contents item
 msgid "losowa karta z dodatku MEGA Dream ex"
-msgstr "véletlenszerű kártya a MEGA Dream ex szettből"
+msgid_plural "losowa karta z dodatku MEGA Dream ex"
+msgstr[0] "véletlenszerű kártya a MEGA Dream ex szettből"
+msgstr[1] "véletlenszerű kártya a MEGA Dream ex szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Mega Evolution"
-msgstr "véletlenszerű kártya a Mega Evolution szettből"
+msgid_plural "losowa karta z dodatku Mega Evolution"
+msgstr[0] "véletlenszerű kártya a Mega Evolution szettből"
+msgstr[1] "véletlenszerű kártya a Mega Evolution szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Mega Symphonia"
-msgstr "véletlenszerű kártya a Mega Symphonia szettből"
+msgid_plural "losowa karta z dodatku Mega Symphonia"
+msgstr[0] "véletlenszerű kártya a Mega Symphonia szettből"
+msgstr[1] "véletlenszerű kártya a Mega Symphonia szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Miracle Journey (w tym 1 holo)"
-msgstr "véletlenszerű kártya a Miracle Journey szettből (köztük 1 holo)"
+msgid_plural "losowa karta z dodatku Miracle Journey (w tym 1 holo)"
+msgstr[0] "véletlenszerű kártya a Miracle Journey szettből (köztük 1 holo)"
+msgstr[1] "véletlenszerű kártya a Miracle Journey szettből (köztük 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Night Wanderer"
-msgstr "véletlenszerű kártya a Night Wanderer szettből"
+msgid_plural "losowa karta z dodatku Night Wanderer"
+msgstr[0] "véletlenszerű kártya a Night Wanderer szettből"
+msgstr[1] "véletlenszerű kártya a Night Wanderer szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Nihil Zero"
-msgstr "véletlenszerű kártya a Nihil Zero szettből"
+msgid_plural "losowa karta z dodatku Nihil Zero"
+msgstr[0] "véletlenszerű kártya a Nihil Zero szettből"
+msgstr[1] "véletlenszerű kártya a Nihil Zero szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Ninja Spinner"
-msgstr "véletlenszerű kártya a Ninja Spinner szettből"
+msgid_plural "losowa karta z dodatku Ninja Spinner"
+msgstr[0] "véletlenszerű kártya a Ninja Spinner szettből"
+msgstr[1] "véletlenszerű kártya a Ninja Spinner szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Obsidian Flames"
-msgstr "véletlenszerű kártya az Obsidian Flames szettből"
+msgid_plural "losowa karta z dodatku Obsidian Flames"
+msgstr[0] "véletlenszerű kártya az Obsidian Flames szettből"
+msgstr[1] "véletlenszerű kártya az Obsidian Flames szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Paldea Evolved"
-msgstr "véletlenszerű kártya a Paldea Evolved szettből"
+msgid_plural "losowa karta z dodatku Paldea Evolved"
+msgstr[0] "véletlenszerű kártya a Paldea Evolved szettből"
+msgstr[1] "véletlenszerű kártya a Paldea Evolved szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Paldean Fates"
-msgstr "véletlenszerű kártya a Paldean Fates szettből"
+msgid_plural "losowa karta z dodatku Paldean Fates"
+msgstr[0] "véletlenszerű kártya a Paldean Fates szettből"
+msgstr[1] "véletlenszerű kártya a Paldean Fates szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Paradigm Trigger"
-msgstr "véletlenszerű kártya a Paradigm Trigger szettből"
+msgid_plural "losowa karta z dodatku Paradigm Trigger"
+msgstr[0] "véletlenszerű kártya a Paradigm Trigger szettből"
+msgstr[1] "véletlenszerű kártya a Paradigm Trigger szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Paradise Dragona"
-msgstr "véletlenszerű kártya a Paradise Dragona szettből"
+msgid_plural "losowa karta z dodatku Paradise Dragona"
+msgstr[0] "véletlenszerű kártya a Paradise Dragona szettből"
+msgstr[1] "véletlenszerű kártya a Paradise Dragona szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Paradox Rift"
-msgstr "véletlenszerű kártya a Paradox Rift szettből"
+msgid_plural "losowa karta z dodatku Paradox Rift"
+msgstr[0] "véletlenszerű kártya a Paradox Rift szettből"
+msgstr[1] "véletlenszerű kártya a Paradox Rift szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Perfect Order"
-msgstr "véletlenszerű kártya a Perfect Order szettből"
+msgid_plural "losowa karta z dodatku Perfect Order"
+msgstr[0] "véletlenszerű kártya a Perfect Order szettből"
+msgstr[1] "véletlenszerű kártya a Perfect Order szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Phantasmal Flames"
-msgstr "véletlenszerű kártya a Phantasmal Flames szettből"
+msgid_plural "losowa karta z dodatku Phantasmal Flames"
+msgstr[0] "véletlenszerű kártya a Phantasmal Flames szettből"
+msgstr[1] "véletlenszerű kártya a Phantasmal Flames szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Pitch Black"
-msgstr "véletlenszerű kártya a Pitch Black szettből"
+msgid_plural "losowa karta z dodatku Pitch Black"
+msgstr[0] "véletlenszerű kártya a Pitch Black szettből"
+msgstr[1] "véletlenszerű kártya a Pitch Black szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Pokémon Card 151"
-msgstr "véletlenszerű kártya a Pokémon Card 151 szettből"
+msgid_plural "losowa karta z dodatku Pokémon Card 151"
+msgstr[0] "véletlenszerű kártya a Pokémon Card 151 szettből"
+msgstr[1] "véletlenszerű kártya a Pokémon Card 151 szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Pokémon GO"
-msgstr "véletlenszerű kártya a Pokémon GO szettből"
+msgid_plural "losowa karta z dodatku Pokémon GO"
+msgstr[0] "véletlenszerű kártya a Pokémon GO szettből"
+msgstr[1] "véletlenszerű kártya a Pokémon GO szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Prismatic Evolutions"
-msgstr "véletlenszerű kártya a Prismatic Evolutions szettből"
+msgid_plural "losowa karta z dodatku Prismatic Evolutions"
+msgstr[0] "véletlenszerű kártya a Prismatic Evolutions szettből"
+msgstr[1] "véletlenszerű kártya a Prismatic Evolutions szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Raging Surf"
-msgstr "véletlenszerű kártya a Raging Surf szettből"
+msgid_plural "losowa karta z dodatku Raging Surf"
+msgstr[0] "véletlenszerű kártya a Raging Surf szettből"
+msgstr[1] "véletlenszerű kártya a Raging Surf szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Ruler of the Black Flame"
-msgstr "véletlenszerű kártya a Ruler of the Black Flame szettből"
+msgid_plural "losowa karta z dodatku Ruler of the Black Flame"
+msgstr[0] "véletlenszerű kártya a Ruler of the Black Flame szettből"
+msgstr[1] "véletlenszerű kártya a Ruler of the Black Flame szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Scarlet & Violet"
-msgstr "véletlenszerű kártya a Scarlet & Violet szettből"
+msgid_plural "losowa karta z dodatku Scarlet & Violet"
+msgstr[0] "véletlenszerű kártya a Scarlet & Violet szettből"
+msgstr[1] "véletlenszerű kártya a Scarlet & Violet szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Scarlet ex"
-msgstr "véletlenszerű kártya a Scarlet ex szettből"
+msgid_plural "losowa karta z dodatku Scarlet ex"
+msgstr[0] "véletlenszerű kártya a Scarlet ex szettből"
+msgstr[1] "véletlenszerű kártya a Scarlet ex szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Scorching Skies"
-msgstr "véletlenszerű kártya a Scorching Skies szettből"
+msgid_plural "losowa karta z dodatku Scorching Skies"
+msgstr[0] "véletlenszerű kártya a Scorching Skies szettből"
+msgstr[1] "véletlenszerű kártya a Scorching Skies szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Shadow of Glory (w tym 2 holo)"
-msgstr "véletlenszerű kártya a Shadow of Glory szettből (köztük 2 holo)"
+msgid_plural "losowa karta z dodatku Shadow of Glory (w tym 2 holo)"
+msgstr[0] "véletlenszerű kártya a Shadow of Glory szettből (köztük 2 holo)"
+msgstr[1] "véletlenszerű kártya a Shadow of Glory szettből (köztük 2 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Shining Fates"
-msgstr "véletlenszerű kártya a Shining Fates szettből"
+msgid_plural "losowa karta z dodatku Shining Fates"
+msgstr[0] "véletlenszerű kártya a Shining Fates szettből"
+msgstr[1] "véletlenszerű kártya a Shining Fates szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Shiny Treasure ex"
-msgstr "véletlenszerű kártya a Shiny Treasure ex szettből"
+msgid_plural "losowa karta z dodatku Shiny Treasure ex"
+msgstr[0] "véletlenszerű kártya a Shiny Treasure ex szettből"
+msgstr[1] "véletlenszerű kártya a Shiny Treasure ex szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Shrouded Fable"
-msgstr "véletlenszerű kártya a Shrouded Fable szettből"
+msgid_plural "losowa karta z dodatku Shrouded Fable"
+msgstr[0] "véletlenszerű kártya a Shrouded Fable szettből"
+msgstr[1] "véletlenszerű kártya a Shrouded Fable szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Silver Lance"
-msgstr "véletlenszerű kártya a Silver Lance szettből"
+msgid_plural "losowa karta z dodatku Silver Lance"
+msgstr[0] "véletlenszerű kártya a Silver Lance szettből"
+msgstr[1] "véletlenszerű kártya a Silver Lance szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Silver Tempest"
-msgstr "véletlenszerű kártya a Silver Tempest szettből"
+msgid_plural "losowa karta z dodatku Silver Tempest"
+msgstr[0] "véletlenszerű kártya a Silver Tempest szettből"
+msgstr[1] "véletlenszerű kártya a Silver Tempest szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Snow Hazard"
-msgstr "véletlenszerű kártya a Snow Hazard szettből"
+msgid_plural "losowa karta z dodatku Snow Hazard"
+msgstr[0] "véletlenszerű kártya a Snow Hazard szettből"
+msgstr[1] "véletlenszerű kártya a Snow Hazard szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Star Birth"
-msgstr "véletlenszerű kártya a Star Birth szettből"
+msgid_plural "losowa karta z dodatku Star Birth"
+msgstr[0] "véletlenszerű kártya a Star Birth szettből"
+msgstr[1] "véletlenszerű kártya a Star Birth szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Stellar Crown"
-msgstr "véletlenszerű kártya a Stellar Crown szettből"
+msgid_plural "losowa karta z dodatku Stellar Crown"
+msgstr[0] "véletlenszerű kártya a Stellar Crown szettből"
+msgstr[1] "véletlenszerű kártya a Stellar Crown szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Stellar Crystal (w tym 1 holo)"
-msgstr "véletlenszerű kártya a Stellar Crystal szettből (köztük 1 holo)"
+msgid_plural "losowa karta z dodatku Stellar Crystal (w tym 1 holo)"
+msgstr[0] "véletlenszerű kártya a Stellar Crystal szettből (köztük 1 holo)"
+msgstr[1] "véletlenszerű kártya a Stellar Crystal szettből (köztük 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Stellar Crystal (w tym 6 holo)"
-msgstr "véletlenszerű kártya a Stellar Crystal szettből (köztük 6 holo)"
+msgid_plural "losowa karta z dodatku Stellar Crystal (w tym 6 holo)"
+msgstr[0] "véletlenszerű kártya a Stellar Crystal szettből (köztük 6 holo)"
+msgstr[1] "véletlenszerű kártya a Stellar Crystal szettből (köztük 6 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Stellar Miracle"
-msgstr "véletlenszerű kártya a Stellar Miracle szettből"
+msgid_plural "losowa karta z dodatku Stellar Miracle"
+msgstr[0] "véletlenszerű kártya a Stellar Miracle szettből"
+msgstr[1] "véletlenszerű kártya a Stellar Miracle szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Storm Emeralda"
-msgstr "véletlenszerű kártya a Storm Emeralda szettből"
+msgid_plural "losowa karta z dodatku Storm Emeralda"
+msgstr[0] "véletlenszerű kártya a Storm Emeralda szettből"
+msgstr[1] "véletlenszerű kártya a Storm Emeralda szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Sun & Moon"
-msgstr "véletlenszerű kártya a Sun & Moon szettből"
+msgid_plural "losowa karta z dodatku Sun & Moon"
+msgstr[0] "véletlenszerű kártya a Sun & Moon szettből"
+msgstr[1] "véletlenszerű kártya a Sun & Moon szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Super Electric Breaker"
-msgstr "véletlenszerű kártya a Super Electric Breaker szettből"
+msgid_plural "losowa karta z dodatku Super Electric Breaker"
+msgstr[0] "véletlenszerű kártya a Super Electric Breaker szettből"
+msgstr[1] "véletlenszerű kártya a Super Electric Breaker szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Surging Sparks"
-msgstr "véletlenszerű kártya a Surging Sparks szettből"
+msgid_plural "losowa karta z dodatku Surging Sparks"
+msgstr[0] "véletlenszerű kártya a Surging Sparks szettből"
+msgstr[1] "véletlenszerű kártya a Surging Sparks szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Temporal Forces"
-msgstr "véletlenszerű kártya a Temporal Forces szettből"
+msgid_plural "losowa karta z dodatku Temporal Forces"
+msgstr[0] "véletlenszerű kártya a Temporal Forces szettből"
+msgstr[1] "véletlenszerű kártya a Temporal Forces szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Space Juggler"
-msgstr "véletlenszerű kártya a Space Juggler szettből"
+msgid_plural "losowa karta z dodatku Space Juggler"
+msgstr[0] "véletlenszerű kártya a Space Juggler szettből"
+msgstr[1] "véletlenszerű kártya a Space Juggler szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Terastal Festival ex"
-msgstr "véletlenszerű kártya a Terastal Festival ex szettből"
+msgid_plural "losowa karta z dodatku Terastal Festival ex"
+msgstr[0] "véletlenszerű kártya a Terastal Festival ex szettből"
+msgstr[1] "véletlenszerű kártya a Terastal Festival ex szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Terastal Gathering (3 lub 4 holo)"
-msgstr "véletlenszerű kártya a Terastal Gathering szettből (3 vagy 4 holo)"
+msgid_plural "losowa karta z dodatku Terastal Gathering (3 lub 4 holo)"
+msgstr[0] "véletlenszerű kártya a Terastal Gathering szettből (3 vagy 4 holo)"
+msgstr[1] "véletlenszerű kártya a Terastal Gathering szettből (3 vagy 4 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku The Glory of Team Rocket"
-msgstr "véletlenszerű kártya a The Glory of Team Rocket szettből"
+msgid_plural "losowa karta z dodatku The Glory of Team Rocket"
+msgstr[0] "véletlenszerű kártya a The Glory of Team Rocket szettből"
+msgstr[1] "véletlenszerű kártya a The Glory of Team Rocket szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Trick or Trade 2023"
-msgstr "véletlenszerű kártya a Trick or Trade 2023 szettből"
+msgid_plural "losowa karta z dodatku Trick or Trade 2023"
+msgstr[0] "véletlenszerű kártya a Trick or Trade 2023 szettből"
+msgstr[1] "véletlenszerű kártya a Trick or Trade 2023 szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Trick or Trade 2024"
-msgstr "véletlenszerű kártya a Trick or Trade 2024 szettből"
+msgid_plural "losowa karta z dodatku Trick or Trade 2024"
+msgstr[0] "véletlenszerű kártya a Trick or Trade 2024 szettből"
+msgstr[1] "véletlenszerű kártya a Trick or Trade 2024 szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Triplet Beat"
-msgstr "véletlenszerű kártya a Triplet Beat szettből"
+msgid_plural "losowa karta z dodatku Triplet Beat"
+msgstr[0] "véletlenszerű kártya a Triplet Beat szettből"
+msgstr[1] "véletlenszerű kártya a Triplet Beat szettből"
 
 #. contents item
 msgid "losowa karta z dodatku True Mystery (w tym 1 holo)"
-msgstr "véletlenszerű kártya a True Mystery szettből (köztük 1 holo)"
+msgid_plural "losowa karta z dodatku True Mystery (w tym 1 holo)"
+msgstr[0] "véletlenszerű kártya a True Mystery szettből (köztük 1 holo)"
+msgstr[1] "véletlenszerű kártya a True Mystery szettből (köztük 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Twilight Masquerade"
-msgstr "véletlenszerű kártya a Twilight Masquerade szettből"
+msgid_plural "losowa karta z dodatku Twilight Masquerade"
+msgstr[0] "véletlenszerű kártya a Twilight Masquerade szettből"
+msgstr[1] "véletlenszerű kártya a Twilight Masquerade szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Victory Star Guide (w tym 2 holo)"
-msgstr "véletlenszerű kártya a Victory Star Guide szettből (köztük 2 holo)"
+msgid_plural "losowa karta z dodatku Victory Star Guide (w tym 2 holo)"
+msgstr[0] "véletlenszerű kártya a Victory Star Guide szettből (köztük 2 holo)"
+msgstr[1] "véletlenszerű kártya a Victory Star Guide szettből (köztük 2 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Violet ex"
-msgstr "véletlenszerű kártya a Violet ex szettből"
+msgid_plural "losowa karta z dodatku Violet ex"
+msgstr[0] "véletlenszerű kártya a Violet ex szettből"
+msgstr[1] "véletlenszerű kártya a Violet ex szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Vivid Portrayals (Indigo) (w tym 1 holo)"
-msgstr "véletlenszerű kártya a Vivid Portrayals (Indigo) szettből (köztük 1 holo)"
+msgid_plural "losowa karta z dodatku Vivid Portrayals (Indigo) (w tym 1 holo)"
+msgstr[0] "véletlenszerű kártya a Vivid Portrayals (Indigo) szettből (köztük 1 holo)"
+msgstr[1] "véletlenszerű kártya a Vivid Portrayals (Indigo) szettből (köztük 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Vivid Portrayals (Obsidian) (w tym 1 holo)"
-msgstr "véletlenszerű kártya a Vivid Portrayals (Obsidian) szettből (köztük 1 holo)"
+msgid_plural "losowa karta z dodatku Vivid Portrayals (Obsidian) (w tym 1 holo)"
+msgstr[0] "véletlenszerű kártya a Vivid Portrayals (Obsidian) szettből (köztük 1 holo)"
+msgstr[1] "véletlenszerű kártya a Vivid Portrayals (Obsidian) szettből (köztük 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Vivid Voltage"
-msgstr "véletlenszerű kártya a Vivid Voltage szettből"
+msgid_plural "losowa karta z dodatku Vivid Voltage"
+msgstr[0] "véletlenszerű kártya a Vivid Voltage szettből"
+msgstr[1] "véletlenszerű kártya a Vivid Voltage szettből"
 
 #. contents item
 msgid "losowa karta z dodatku VMAX Climax"
-msgstr "véletlenszerű kártya a VMAX Climax szettből"
+msgid_plural "losowa karta z dodatku VMAX Climax"
+msgstr[0] "véletlenszerű kártya a VMAX Climax szettből"
+msgstr[1] "véletlenszerű kártya a VMAX Climax szettből"
 
 #. contents item
 msgid "losowa karta z dodatku VSTAR Universe"
-msgstr "véletlenszerű kártya a VSTAR Universe szettből"
+msgid_plural "losowa karta z dodatku VSTAR Universe"
+msgstr[0] "véletlenszerű kártya a VSTAR Universe szettből"
+msgstr[1] "véletlenszerű kártya a VSTAR Universe szettből"
 
 #. contents item
 msgid "losowa karta z dodatku White Flare"
-msgstr "véletlenszerű kártya a White Flare szettből"
+msgid_plural "losowa karta z dodatku White Flare"
+msgstr[0] "véletlenszerű kártya a White Flare szettből"
+msgstr[1] "véletlenszerű kártya a White Flare szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Wild Force"
-msgstr "véletlenszerű kártya a Wild Force szettből"
+msgid_plural "losowa karta z dodatku Wild Force"
+msgstr[0] "véletlenszerű kártya a Wild Force szettből"
+msgstr[1] "véletlenszerű kártya a Wild Force szettből"
 
 #. contents item
 msgid "magnes Day Celebration"
@@ -1289,19 +1557,27 @@ msgstr "mini portfólió"
 
 #. contents item
 msgid "minipuszka 30th Celebration"
-msgstr "30th Celebration Mini Tin"
+msgid_plural "minipuszka 30th Celebration"
+msgstr[0] "30th Celebration Mini Tin"
+msgstr[1] "30th Celebration Mini Tin"
 
 #. contents item
 msgid "minipuszka Galar Pals (5 wzorów)"
-msgstr "Galar Pals Mini Tin (5 féle minta)"
+msgid_plural "minipuszka Galar Pals (5 wzorów)"
+msgstr[0] "Galar Pals Mini Tin (5 féle minta)"
+msgstr[1] "Galar Pals Mini Tin (5 féle minta)"
 
 #. contents item
 msgid "minipuszka Lumiose City (5 wzorów)"
-msgstr "Lumiose City Mini Tin (5 féle minta)"
+msgid_plural "minipuszka Lumiose City (5 wzorów)"
+msgstr[0] "Lumiose City Mini Tin (5 féle minta)"
+msgstr[1] "Lumiose City Mini Tin (5 féle minta)"
 
 #. contents item
 msgid "Minipuszka Paldean Fates"
-msgstr "Paldean Fates Mini Tin"
+msgid_plural "Minipuszka Paldean Fates"
+msgstr[0] "Paldean Fates Mini Tin"
+msgstr[1] "Paldean Fates Mini Tin"
 
 #. contents item
 msgid "notes"
@@ -1377,7 +1653,9 @@ msgstr "világító lámpa keret formájában"
 
 #. contents item
 msgid "Pokémon GO mini tin"
-msgstr "Pokémon GO Mini Tin"
+msgid_plural "Pokémon GO mini tin"
+msgstr[0] "Pokémon GO Mini Tin"
+msgstr[1] "Pokémon GO Mini Tin"
 
 #. contents item
 msgid "Pokémon keychain card holder"
@@ -1393,7 +1671,9 @@ msgstr "porcelántányér fém állvánnyal"
 
 #. contents item
 msgid "Prismatic Evolutions mini tin"
-msgstr "Prismatic Evolutions Mini Tin"
+msgid_plural "Prismatic Evolutions mini tin"
+msgstr[0] "Prismatic Evolutions Mini Tin"
+msgstr[1] "Prismatic Evolutions Mini Tin"
 
 #. contents item
 msgid "przewodnik ulepszania talii"
@@ -1449,7 +1729,9 @@ msgstr "fix, 172 lapos készlet (51 féle: 13 Pokémon, 59 Edző, 4 speciális e
 
 #. contents item
 msgid "Unova mini tin"
-msgstr "Unova Mini Tin"
+msgid_plural "Unova mini tin"
+msgstr[0] "Unova Mini Tin"
+msgstr[1] "Unova Mini Tin"
 
 #. contents item
 msgid "White Flare card list"
@@ -1481,7 +1763,9 @@ msgstr "prémium jelölők (mérgezés, égés)"
 
 #. contents item
 msgid "ściągawka strategii talii"
-msgstr "paklistratégiai lap"
+msgid_plural "ściągawka strategii talii"
+msgstr[0] "paklistratégiai lap"
+msgstr[1] "paklistratégiai lap"
 
 #. contents item
 msgid "żetony obrażeń"
@@ -1593,39 +1877,57 @@ msgstr "Leafeon (holo)"
 
 #. promo card
 msgid "losowa (1 z 4: Ceruledge, Zacian, Flygon, Toxtricity – MEP 014–017)"
-msgstr "véletlenszerű (4 közül 1: Ceruledge, Zacian, Flygon, Toxtricity – MEP 014–017)"
+msgid_plural "losowa (1 z 4: Ceruledge, Zacian, Flygon, Toxtricity – MEP 014–017)"
+msgstr[0] "véletlenszerű (4 közül 1: Ceruledge, Zacian, Flygon, Toxtricity – MEP 014–017)"
+msgstr[1] "véletlenszerű (4 közül 1: Ceruledge, Zacian, Flygon, Toxtricity – MEP 014–017)"
 
 #. promo card
 msgid "losowa (1 z 4: Cherrim, Octillery, Houndoom, Bronzong – SWSH 088–091)"
-msgstr "véletlenszerű (4 közül 1: Cherrim, Octillery, Houndoom, Bronzong – SWSH 088–091)"
+msgid_plural "losowa (1 z 4: Cherrim, Octillery, Houndoom, Bronzong – SWSH 088–091)"
+msgstr[0] "véletlenszerű (4 közül 1: Cherrim, Octillery, Houndoom, Bronzong – SWSH 088–091)"
+msgstr[1] "véletlenszerű (4 közül 1: Cherrim, Octillery, Houndoom, Bronzong – SWSH 088–091)"
 
 #. promo card
 msgid "losowa (1 z 4: Chi-Yu, Iron Bundle, Xatu, Aegislash – SVP 057–060)"
-msgstr "véletlenszerű (4 közül 1: Chi-Yu, Iron Bundle, Xatu, Aegislash – SVP 057–060)"
+msgid_plural "losowa (1 z 4: Chi-Yu, Iron Bundle, Xatu, Aegislash – SVP 057–060)"
+msgstr[0] "véletlenszerű (4 közül 1: Chi-Yu, Iron Bundle, Xatu, Aegislash – SVP 057–060)"
+msgstr[1] "véletlenszerű (4 közül 1: Chi-Yu, Iron Bundle, Xatu, Aegislash – SVP 057–060)"
 
 #. promo card
 msgid "losowa (1 z 4: Cinderace, Inteleon, Cresselia, Passimian – SWSH 112–115)"
-msgstr "véletlenszerű (4 közül 1: Cinderace, Inteleon, Cresselia, Passimian – SWSH 112–115)"
+msgid_plural "losowa (1 z 4: Cinderace, Inteleon, Cresselia, Passimian – SWSH 112–115)"
+msgstr[0] "véletlenszerű (4 közül 1: Cinderace, Inteleon, Cresselia, Passimian – SWSH 112–115)"
+msgstr[1] "véletlenszerű (4 közül 1: Cinderace, Inteleon, Cresselia, Passimian – SWSH 112–115)"
 
 #. promo card
 msgid "losowa (1 z 4: Delphox, Ampharos, Crobat, Goodra – MEP 074–077)"
-msgstr "véletlenszerű (4 közül 1: Delphox, Ampharos, Crobat, Goodra – MEP 074–077)"
+msgid_plural "losowa (1 z 4: Delphox, Ampharos, Crobat, Goodra – MEP 074–077)"
+msgstr[0] "véletlenszerű (4 közül 1: Delphox, Ampharos, Crobat, Goodra – MEP 074–077)"
+msgstr[1] "véletlenszerű (4 közül 1: Delphox, Ampharos, Crobat, Goodra – MEP 074–077)"
 
 #. promo card
 msgid "losowa (1 z 4: Finneon, Gengar, Comfey, Machamp – SWSH 240–243)"
-msgstr "véletlenszerű (4 közül 1: Finneon, Gengar, Comfey, Machamp – SWSH 240–243)"
+msgid_plural "losowa (1 z 4: Finneon, Gengar, Comfey, Machamp – SWSH 240–243)"
+msgstr[0] "véletlenszerű (4 közül 1: Finneon, Gengar, Comfey, Machamp – SWSH 240–243)"
+msgstr[1] "véletlenszerű (4 közül 1: Finneon, Gengar, Comfey, Machamp – SWSH 240–243)"
 
 #. promo card
 msgid "losowa (1 z 4: Hisuian Basculegion, Wyrdeer, Hisuian Samurott, Magnezone – SWSH205–208)"
-msgstr "véletlenszerű (4 közül 1: Hisuian Basculegion, Wyrdeer, Hisuian Samurott, Magnezone – SWSH205–208)"
+msgid_plural "losowa (1 z 4: Hisuian Basculegion, Wyrdeer, Hisuian Samurott, Magnezone – SWSH205–208)"
+msgstr[0] "véletlenszerű (4 közül 1: Hisuian Basculegion, Wyrdeer, Hisuian Samurott, Magnezone – SWSH205–208)"
+msgstr[1] "véletlenszerű (4 közül 1: Hisuian Basculegion, Wyrdeer, Hisuian Samurott, Magnezone – SWSH205–208)"
 
 #. promo card
 msgid "losowa (1 z 4: Meganium, Inteleon, Alakazam, Lunatone – MEP 001–004)"
-msgstr "véletlenszerű (4 közül 1: Meganium, Inteleon, Alakazam, Lunatone – MEP 001–004)"
+msgid_plural "losowa (1 z 4: Meganium, Inteleon, Alakazam, Lunatone – MEP 001–004)"
+msgstr[0] "véletlenszerű (4 közül 1: Meganium, Inteleon, Alakazam, Lunatone – MEP 001–004)"
+msgstr[1] "véletlenszerű (4 közül 1: Meganium, Inteleon, Alakazam, Lunatone – MEP 001–004)"
 
 #. promo card
 msgid "losowa (1 z 4: Moltres, Lucario, Liepard, Bibarel – SWSH 185–188)"
-msgstr "véletlenszerű (4 közül 1: Moltres, Lucario, Liepard, Bibarel – SWSH 185–188)"
+msgid_plural "losowa (1 z 4: Moltres, Lucario, Liepard, Bibarel – SWSH 185–188)"
+msgstr[0] "véletlenszerű (4 közül 1: Moltres, Lucario, Liepard, Bibarel – SWSH 185–188)"
+msgstr[1] "véletlenszerű (4 közül 1: Moltres, Lucario, Liepard, Bibarel – SWSH 185–188)"
 
 #. promo card
 msgid "losowa First Partner (3 z 9: MEP 046–054)"
@@ -1637,15 +1939,21 @@ msgstr "véletlenszerű First Partner (9 közül 3: MEP 055–063)"
 
 #. promo card
 msgid "losowa karta First Partner (1 z 9: startery z Hoenn, Kalos i Paldei)"
-msgstr "véletlenszerű First Partner (9 közül 1: hoenni, kalosi és paldeai kezdő Pokémonok)"
+msgid_plural "losowa karta First Partner (1 z 9: startery z Hoenn, Kalos i Paldei)"
+msgstr[0] "véletlenszerű First Partner (9 közül 1: hoenni, kalosi és paldeai kezdő Pokémonok)"
+msgstr[1] "véletlenszerű First Partner (9 közül 1: hoenni, kalosi és paldeai kezdő Pokémonok)"
 
 #. promo card
 msgid "losowa karta First Partner (1 z 9: startery z Johto, Unovy i Galaru)"
-msgstr "véletlenszerű First Partner (9 közül 1: johtói, unovai és galari kezdő Pokémonok)"
+msgid_plural "losowa karta First Partner (1 z 9: startery z Johto, Unovy i Galaru)"
+msgstr[0] "véletlenszerű First Partner (9 közül 1: johtói, unovai és galari kezdő Pokémonok)"
+msgstr[1] "véletlenszerű First Partner (9 közül 1: johtói, unovai és galari kezdő Pokémonok)"
 
 #. promo card
 msgid "losowa karta First Partner (1 z 9: startery z Kanto, Sinnoh i Aloli)"
-msgstr "véletlenszerű First Partner (9 közül 1: kantói, sinnoh-i és alolai kezdő Pokémonok)"
+msgid_plural "losowa karta First Partner (1 z 9: startery z Kanto, Sinnoh i Aloli)"
+msgstr[0] "véletlenszerű First Partner (9 közül 1: kantói, sinnoh-i és alolai kezdő Pokémonok)"
+msgstr[1] "véletlenszerű First Partner (9 közül 1: kantói, sinnoh-i és alolai kezdő Pokémonok)"
 
 #. promo card
 msgid "losowa karta holo z dodatku Stellar Crystal (1 z 30)"
@@ -1753,15 +2061,21 @@ msgstr "egyes üzletekben"
 
 #. promo card
 msgid "losowa (1 z 4: Flapple, Luxray, Coalossal, Garbodor – SWSH 022–025)"
-msgstr "véletlenszerű (4 közül 1: Flapple, Luxray, Coalossal, Garbodor – SWSH 022–025)"
+msgid_plural "losowa (1 z 4: Flapple, Luxray, Coalossal, Garbodor – SWSH 022–025)"
+msgstr[0] "véletlenszerű (4 közül 1: Flapple, Luxray, Coalossal, Garbodor – SWSH 022–025)"
+msgstr[1] "véletlenszerű (4 közül 1: Flapple, Luxray, Coalossal, Garbodor – SWSH 022–025)"
 
 #. promo card
 msgid "losowa (1 z 4: Sunflora, Rapidash, Kirlia, Archeops – SWSH 269–272)"
-msgstr "véletlenszerű (4 közül 1: Sunflora, Rapidash, Kirlia, Archeops – SWSH 269–272)"
+msgid_plural "losowa (1 z 4: Sunflora, Rapidash, Kirlia, Archeops – SWSH 269–272)"
+msgstr[0] "véletlenszerű (4 közül 1: Sunflora, Rapidash, Kirlia, Archeops – SWSH 269–272)"
+msgstr[1] "véletlenszerű (4 közül 1: Sunflora, Rapidash, Kirlia, Archeops – SWSH 269–272)"
 
 #. contents item
 msgid "minipuszka Vibrant Paldea (5 wzorów)"
-msgstr "Vibrant Paldea Mini Tin (5 féle minta)"
+msgid_plural "minipuszka Vibrant Paldea (5 wzorów)"
+msgstr[0] "Vibrant Paldea Mini Tin (5 féle minta)"
+msgstr[1] "Vibrant Paldea Mini Tin (5 féle minta)"
 
 #. contents item
 msgid "Elite Trainer Box z dodatku Astral Radiance"
@@ -1817,7 +2131,9 @@ msgstr "Shrouded Fable Booster Bundle"
 
 #. contents item
 msgid "losowa karta z dodatku Champion Road"
-msgstr "véletlenszerű kártya a Champion Road szettből"
+msgid_plural "losowa karta z dodatku Champion Road"
+msgstr[0] "véletlenszerű kártya a Champion Road szettből"
+msgstr[1] "véletlenszerű kártya a Champion Road szettből"
 
 #. contents item
 msgid "plansza do gry dla dwóch graczy"
@@ -1825,23 +2141,33 @@ msgstr "kétszemélyes játéktábla"
 
 #. contents item
 msgid "losowa karta z dodatku Fates Collide"
-msgstr "véletlenszerű kártya a Fates Collide szettből"
+msgid_plural "losowa karta z dodatku Fates Collide"
+msgstr[0] "véletlenszerű kártya a Fates Collide szettből"
+msgstr[1] "véletlenszerű kártya a Fates Collide szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Primordial Arts - Overgrow (w tym 5 holo)"
-msgstr "véletlenszerű kártya a Primordial Arts - Overgrow szettből (köztük 5 holo)"
+msgid_plural "losowa karta z dodatku Primordial Arts - Overgrow (w tym 5 holo)"
+msgstr[0] "véletlenszerű kártya a Primordial Arts - Overgrow szettből (köztük 5 holo)"
+msgstr[1] "véletlenszerű kártya a Primordial Arts - Overgrow szettből (köztük 5 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Primordial Arts - Torrent (w tym 5 holo)"
-msgstr "véletlenszerű kártya a Primordial Arts - Torrent szettből (köztük 5 holo)"
+msgid_plural "losowa karta z dodatku Primordial Arts - Torrent (w tym 5 holo)"
+msgstr[0] "véletlenszerű kártya a Primordial Arts - Torrent szettből (köztük 5 holo)"
+msgstr[1] "véletlenszerű kártya a Primordial Arts - Torrent szettből (köztük 5 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Final Flame Dance (w tym 2 holo)"
-msgstr "véletlenszerű kártya a Final Flame Dance szettből (köztük 2 holo)"
+msgid_plural "losowa karta z dodatku Final Flame Dance (w tym 2 holo)"
+msgstr[0] "véletlenszerű kártya a Final Flame Dance szettből (köztük 2 holo)"
+msgstr[1] "véletlenszerű kártya a Final Flame Dance szettből (köztük 2 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Bonus Round (w tym 6 holo)"
-msgstr "véletlenszerű kártya a Bonus Round szettből (köztük 6 holo)"
+msgid_plural "losowa karta z dodatku Bonus Round (w tym 6 holo)"
+msgstr[0] "véletlenszerű kártya a Bonus Round szettből (köztük 6 holo)"
+msgstr[1] "véletlenszerű kártya a Bonus Round szettből (köztük 6 holo)"
 
 #. contents item
 msgid "Booster Box z dodatku Twilight Masquerade"
@@ -1853,27 +2179,39 @@ msgstr "Crown Zenith Mini Tin"
 
 #. contents item
 msgid "losowa karta z dodatku Aura Seeker"
-msgstr "véletlenszerű kártya az Aura Seeker szettből"
+msgid_plural "losowa karta z dodatku Aura Seeker"
+msgstr[0] "véletlenszerű kártya az Aura Seeker szettből"
+msgstr[1] "véletlenszerű kártya az Aura Seeker szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Time Gazer"
-msgstr "véletlenszerű kártya a Time Gazer szettből"
+msgid_plural "losowa karta z dodatku Time Gazer"
+msgstr[0] "véletlenszerű kártya a Time Gazer szettből"
+msgstr[1] "véletlenszerű kártya a Time Gazer szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Fairy Rise"
-msgstr "véletlenszerű kártya a Fairy Rise szettből"
+msgid_plural "losowa karta z dodatku Fairy Rise"
+msgstr[0] "véletlenszerű kártya a Fairy Rise szettből"
+msgstr[1] "véletlenszerű kártya a Fairy Rise szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Dark Order"
-msgstr "véletlenszerű kártya a Dark Order szettből"
+msgid_plural "losowa karta z dodatku Dark Order"
+msgstr[0] "véletlenszerű kártya a Dark Order szettből"
+msgstr[1] "véletlenszerű kártya a Dark Order szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Dragon Majesty"
-msgstr "véletlenszerű kártya a Dragon Majesty szettből"
+msgid_plural "losowa karta z dodatku Dragon Majesty"
+msgstr[0] "véletlenszerű kártya a Dragon Majesty szettből"
+msgstr[1] "véletlenszerű kártya a Dragon Majesty szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Blade Awakening (w tym 6 holo)"
-msgstr "véletlenszerű kártya a Blade Awakening szettből (köztük 6 holo)"
+msgid_plural "losowa karta z dodatku Blade Awakening (w tym 6 holo)"
+msgstr[0] "véletlenszerű kártya a Blade Awakening szettből (köztük 6 holo)"
+msgstr[1] "véletlenszerű kártya a Blade Awakening szettből (köztük 6 holo)"
 
 #. contents item
 msgid "Sleeved Booster z dodatku Delta Reign"
@@ -1901,15 +2239,21 @@ msgstr "Journey Together Build & Battle Box"
 
 #. contents item
 msgid "Paldea Friends mini tin"
-msgstr "Paldea Friends Mini Tin"
+msgid_plural "Paldea Friends mini tin"
+msgstr[0] "Paldea Friends Mini Tin"
+msgstr[1] "Paldea Friends Mini Tin"
 
 #. contents item
 msgid "Vibrant Paldea mini tin"
-msgstr "Vibrant Paldea Mini Tin"
+msgid_plural "Vibrant Paldea mini tin"
+msgstr[0] "Vibrant Paldea Mini Tin"
+msgstr[1] "Vibrant Paldea Mini Tin"
 
 #. contents item
 msgid "minibooster Pokémon TCG (3 karty)"
-msgstr "Pokémon TCG minibooster (3 kártya)"
+msgid_plural "minibooster Pokémon TCG (3 karty)"
+msgstr[0] "Pokémon TCG minibooster (3 kártya)"
+msgstr[1] "Pokémon TCG minibooster (3 kártya)"
 
 #. contents item
 msgid "znaczniki GX"
@@ -1917,47 +2261,69 @@ msgstr "GX-jelölők"
 
 #. contents item
 msgid "losowa karta z dodatku Champion's Path"
-msgstr "véletlenszerű kártya a Champion's Path szettből"
+msgid_plural "losowa karta z dodatku Champion's Path"
+msgstr[0] "véletlenszerű kártya a Champion's Path szettből"
+msgstr[1] "véletlenszerű kártya a Champion's Path szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Evolutions"
-msgstr "véletlenszerű kártya az Evolutions szettből"
+msgid_plural "losowa karta z dodatku Evolutions"
+msgstr[0] "véletlenszerű kártya az Evolutions szettből"
+msgstr[1] "véletlenszerű kártya az Evolutions szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Forbidden Light"
-msgstr "véletlenszerű kártya a Forbidden Light szettből"
+msgid_plural "losowa karta z dodatku Forbidden Light"
+msgstr[0] "véletlenszerű kártya a Forbidden Light szettből"
+msgstr[1] "véletlenszerű kártya a Forbidden Light szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Shiny Star V"
-msgstr "véletlenszerű kártya a Shiny Star V szettből"
+msgid_plural "losowa karta z dodatku Shiny Star V"
+msgstr[0] "véletlenszerű kártya a Shiny Star V szettből"
+msgstr[1] "véletlenszerű kártya a Shiny Star V szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Steam Siege"
-msgstr "véletlenszerű kártya a Steam Siege szettből"
+msgid_plural "losowa karta z dodatku Steam Siege"
+msgstr[0] "véletlenszerű kártya a Steam Siege szettből"
+msgstr[1] "véletlenszerű kártya a Steam Siege szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Boundaries Crossed"
-msgstr "véletlenszerű kártya a Boundaries Crossed szettből"
+msgid_plural "losowa karta z dodatku Boundaries Crossed"
+msgstr[0] "véletlenszerű kártya a Boundaries Crossed szettből"
+msgstr[1] "véletlenszerű kártya a Boundaries Crossed szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Emerging Powers"
-msgstr "véletlenszerű kártya az Emerging Powers szettből"
+msgid_plural "losowa karta z dodatku Emerging Powers"
+msgstr[0] "véletlenszerű kártya az Emerging Powers szettből"
+msgstr[1] "véletlenszerű kártya az Emerging Powers szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Power Keepers"
-msgstr "véletlenszerű kártya a Power Keepers szettből"
+msgid_plural "losowa karta z dodatku Power Keepers"
+msgstr[0] "véletlenszerű kártya a Power Keepers szettből"
+msgstr[1] "véletlenszerű kártya a Power Keepers szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Sandstorm"
-msgstr "véletlenszerű kártya a Sandstorm szettből"
+msgid_plural "losowa karta z dodatku Sandstorm"
+msgstr[0] "véletlenszerű kártya a Sandstorm szettből"
+msgstr[1] "véletlenszerű kártya a Sandstorm szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Legendary Treasures"
-msgstr "véletlenszerű kártya a Legendary Treasures szettből"
+msgid_plural "losowa karta z dodatku Legendary Treasures"
+msgstr[0] "véletlenszerű kártya a Legendary Treasures szettből"
+msgstr[1] "véletlenszerű kártya a Legendary Treasures szettből"
 
 #. contents item
 msgid "losowa (1 z 4: Oricorio, Pyukumuku, Deoxys, Latias – SWSH 168–171)"
-msgstr "véletlenszerű (4 közül 1: Oricorio, Pyukumuku, Deoxys, Latias – SWSH 168–171)"
+msgid_plural "losowa (1 z 4: Oricorio, Pyukumuku, Deoxys, Latias – SWSH 168–171)"
+msgstr[0] "véletlenszerű (4 közül 1: Oricorio, Pyukumuku, Deoxys, Latias – SWSH 168–171)"
+msgstr[1] "véletlenszerű (4 közül 1: Oricorio, Pyukumuku, Deoxys, Latias – SWSH 168–171)"
 
 #. contents item
 msgid "Elite Trainer Box z dodatku Chaos Rising"
@@ -1973,71 +2339,105 @@ msgstr "Perfect Order Booster Box"
 
 #. contents item
 msgid "losowa karta z dodatku Crimson Invasion"
-msgstr "véletlenszerű kártya a Crimson Invasion szettből"
+msgid_plural "losowa karta z dodatku Crimson Invasion"
+msgstr[0] "véletlenszerű kártya a Crimson Invasion szettből"
+msgstr[1] "véletlenszerű kártya a Crimson Invasion szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Lost Thunder"
-msgstr "véletlenszerű kártya a Lost Thunder szettből"
+msgid_plural "losowa karta z dodatku Lost Thunder"
+msgstr[0] "véletlenszerű kártya a Lost Thunder szettből"
+msgstr[1] "véletlenszerű kártya a Lost Thunder szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Base Set"
-msgstr "véletlenszerű kártya a Base Set szettből"
+msgid_plural "losowa karta z dodatku Base Set"
+msgstr[0] "véletlenszerű kártya a Base Set szettből"
+msgstr[1] "véletlenszerű kártya a Base Set szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Expedition Base Set"
-msgstr "véletlenszerű kártya az Expedition Base Set szettből"
+msgid_plural "losowa karta z dodatku Expedition Base Set"
+msgstr[0] "véletlenszerű kártya az Expedition Base Set szettből"
+msgstr[1] "véletlenszerű kártya az Expedition Base Set szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Fossil"
-msgstr "véletlenszerű kártya a Fossil szettből"
+msgid_plural "losowa karta z dodatku Fossil"
+msgstr[0] "véletlenszerű kártya a Fossil szettből"
+msgstr[1] "véletlenszerű kártya a Fossil szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Gym Challenge"
-msgstr "véletlenszerű kártya a Gym Challenge szettből"
+msgid_plural "losowa karta z dodatku Gym Challenge"
+msgstr[0] "véletlenszerű kártya a Gym Challenge szettből"
+msgstr[1] "véletlenszerű kártya a Gym Challenge szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Gym Heroes"
-msgstr "véletlenszerű kártya a Gym Heroes szettből"
+msgid_plural "losowa karta z dodatku Gym Heroes"
+msgstr[0] "véletlenszerű kártya a Gym Heroes szettből"
+msgstr[1] "véletlenszerű kártya a Gym Heroes szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Jungle"
-msgstr "véletlenszerű kártya a Jungle szettből"
+msgid_plural "losowa karta z dodatku Jungle"
+msgstr[0] "véletlenszerű kártya a Jungle szettből"
+msgstr[1] "véletlenszerű kártya a Jungle szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Ancient Origins"
-msgstr "véletlenszerű kártya az Ancient Origins szettből"
+msgid_plural "losowa karta z dodatku Ancient Origins"
+msgstr[0] "véletlenszerű kártya az Ancient Origins szettből"
+msgstr[1] "véletlenszerű kártya az Ancient Origins szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Celestial Storm"
-msgstr "véletlenszerű kártya a Celestial Storm szettből"
+msgid_plural "losowa karta z dodatku Celestial Storm"
+msgstr[0] "véletlenszerű kártya a Celestial Storm szettből"
+msgstr[1] "véletlenszerű kártya a Celestial Storm szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Detective Pikachu"
-msgstr "véletlenszerű kártya a Detective Pikachu szettből"
+msgid_plural "losowa karta z dodatku Detective Pikachu"
+msgstr[0] "véletlenszerű kártya a Detective Pikachu szettből"
+msgstr[1] "véletlenszerű kártya a Detective Pikachu szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Generations"
-msgstr "véletlenszerű kártya a Generations szettből"
+msgid_plural "losowa karta z dodatku Generations"
+msgstr[0] "véletlenszerű kártya a Generations szettből"
+msgstr[1] "véletlenszerű kártya a Generations szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Guardians Rising"
-msgstr "véletlenszerű kártya a Guardians Rising szettből"
+msgid_plural "losowa karta z dodatku Guardians Rising"
+msgstr[0] "véletlenszerű kártya a Guardians Rising szettből"
+msgstr[1] "véletlenszerű kártya a Guardians Rising szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Neo Destiny"
-msgstr "véletlenszerű kártya a Neo Destiny szettből"
+msgid_plural "losowa karta z dodatku Neo Destiny"
+msgstr[0] "véletlenszerű kártya a Neo Destiny szettből"
+msgstr[1] "véletlenszerű kártya a Neo Destiny szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Neo Revelation"
-msgstr "véletlenszerű kártya a Neo Revelation szettből"
+msgid_plural "losowa karta z dodatku Neo Revelation"
+msgstr[0] "véletlenszerű kártya a Neo Revelation szettből"
+msgstr[1] "véletlenszerű kártya a Neo Revelation szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Roaring Skies"
-msgstr "véletlenszerű kártya a Roaring Skies szettből"
+msgid_plural "losowa karta z dodatku Roaring Skies"
+msgstr[0] "véletlenszerű kártya a Roaring Skies szettből"
+msgstr[1] "véletlenszerű kártya a Roaring Skies szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Team Rocket"
-msgstr "véletlenszerű kártya a Team Rocket szettből"
+msgid_plural "losowa karta z dodatku Team Rocket"
+msgstr[0] "véletlenszerű kártya a Team Rocket szettből"
+msgstr[1] "véletlenszerű kártya a Team Rocket szettből"
 
 #. contents item
 msgid "60 kart (1 z 100 wersji)"
@@ -2045,15 +2445,21 @@ msgstr "60 lapos (100 változat egyike)"
 
 #. contents item
 msgid "losowa karta z dodatku Sword & Shield"
-msgstr "véletlenszerű kártya a Sword & Shield szettből"
+msgid_plural "losowa karta z dodatku Sword & Shield"
+msgstr[0] "véletlenszerű kártya a Sword & Shield szettből"
+msgstr[1] "véletlenszerű kártya a Sword & Shield szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Full Metal Wall"
-msgstr "véletlenszerű kártya a Full Metal Wall szettből"
+msgid_plural "losowa karta z dodatku Full Metal Wall"
+msgstr[0] "véletlenszerű kártya a Full Metal Wall szettből"
+msgstr[1] "véletlenszerű kártya a Full Metal Wall szettből"
 
 #. contents item
 msgid "losowa karta z dodatku GG End"
-msgstr "véletlenszerű kártya a GG End szettből"
+msgid_plural "losowa karta z dodatku GG End"
+msgstr[0] "véletlenszerű kártya a GG End szettből"
+msgstr[1] "véletlenszerű kártya a GG End szettből"
 
 #. contents item
 msgid "Booster Box z dodatku Journey Together"
@@ -2065,7 +2471,9 @@ msgstr "Lost Origin Booster Box"
 
 #. contents item
 msgid "losowa karta z dodatku McDonald's Collection 2021"
-msgstr "véletlenszerű kártya a McDonald's Collection 2021 szettből"
+msgid_plural "losowa karta z dodatku McDonald's Collection 2021"
+msgstr[0] "véletlenszerű kártya a McDonald's Collection 2021 szettből"
+msgstr[1] "véletlenszerű kártya a McDonald's Collection 2021 szettből"
 
 #. contents item
 msgid "losowa karta holo z dodatku McDonald's Collection 2021"
@@ -2085,7 +2493,9 @@ msgstr "Mewtwo mintás gyűjtőmappa (4 zseb, 128 kártyához)"
 
 #. contents item
 msgid "losowa karta z dodatku Night Unison"
-msgstr "véletlenszerű kártya a Night Unison szettből"
+msgid_plural "losowa karta z dodatku Night Unison"
+msgstr[0] "véletlenszerű kártya a Night Unison szettből"
+msgstr[1] "véletlenszerű kártya a Night Unison szettből"
 
 #. contents item
 msgid "Elite Trainer Box z dodatku Phantasmal Flames"
@@ -2093,11 +2503,15 @@ msgstr "Phantasmal Flames Elite Trainer Box"
 
 #. promo card
 msgid "losowa (1 z 4: Flareon VMAX, Vaporeon VMAX, Jolteon VMAX, Espeon VMAX – SP4 001–004)"
-msgstr "véletlenszerű (4 közül 1: Flareon VMAX, Vaporeon VMAX, Jolteon VMAX, Espeon VMAX – SP4 001–004)"
+msgid_plural "losowa (1 z 4: Flareon VMAX, Vaporeon VMAX, Jolteon VMAX, Espeon VMAX – SP4 001–004)"
+msgstr[0] "véletlenszerű (4 közül 1: Flareon VMAX, Vaporeon VMAX, Jolteon VMAX, Espeon VMAX – SP4 001–004)"
+msgstr[1] "véletlenszerű (4 közül 1: Flareon VMAX, Vaporeon VMAX, Jolteon VMAX, Espeon VMAX – SP4 001–004)"
 
 #. promo card
 msgid "losowa (1 z 4: Flaaffy, Galarian Articuno, Galarian Zapdos, Galarian Moltres – SWSH 122–125)"
-msgstr "véletlenszerű (4 közül 1: Flaaffy, Galarian Articuno, Galarian Zapdos, Galarian Moltres – SWSH 122–125)"
+msgid_plural "losowa (1 z 4: Flaaffy, Galarian Articuno, Galarian Zapdos, Galarian Moltres – SWSH 122–125)"
+msgstr[0] "véletlenszerű (4 közül 1: Flaaffy, Galarian Articuno, Galarian Zapdos, Galarian Moltres – SWSH 122–125)"
+msgstr[1] "véletlenszerű (4 közül 1: Flaaffy, Galarian Articuno, Galarian Zapdos, Galarian Moltres – SWSH 122–125)"
 
 #. contents item
 msgid "losowa karta trenera holo (1 z 10, w tym ukryta Paldea Student)"
@@ -2145,7 +2559,9 @@ msgstr "White Flare (5 lapos)"
 
 #. contents item
 msgid "losowa karta z dodatku Legendary Heartbeat (w tym 1 holo)"
-msgstr "véletlenszerű kártya a Legendary Heartbeat szettből (köztük 1 holo)"
+msgid_plural "losowa karta z dodatku Legendary Heartbeat (w tym 1 holo)"
+msgstr[0] "véletlenszerű kártya a Legendary Heartbeat szettből (köztük 1 holo)"
+msgstr[1] "véletlenszerű kártya a Legendary Heartbeat szettből (köztük 1 holo)"
 
 #. contents item
 msgid "Booster Box z dodatku Future Flash"
@@ -2173,19 +2589,29 @@ msgstr "Rayquaza (30 lapos, portugál nyelvű)"
 
 #. promo card
 msgid "losowa (1 z 4: Quaquaval, Pawmot, Hawlucha, Revavroom – SVP 005–008)"
-msgstr "véletlenszerű (4 közül 1: Quaquaval, Pawmot, Hawlucha, Revavroom – SVP 005–008)"
+msgid_plural "losowa (1 z 4: Quaquaval, Pawmot, Hawlucha, Revavroom – SVP 005–008)"
+msgstr[0] "véletlenszerű (4 közül 1: Quaquaval, Pawmot, Hawlucha, Revavroom – SVP 005–008)"
+msgstr[1] "véletlenszerű (4 közül 1: Quaquaval, Pawmot, Hawlucha, Revavroom – SVP 005–008)"
 
 #. promo card
 msgid "losowa (1 z 4: Serperior, Barbaracle, Tyrantrum, Doublade – MEP 064–067)"
-msgstr "véletlenszerű (4 közül 1: Serperior, Barbaracle, Tyrantrum, Doublade – MEP 064–067)"
+msgid_plural "losowa (1 z 4: Serperior, Barbaracle, Tyrantrum, Doublade – MEP 064–067)"
+msgstr[0] "véletlenszerű (4 közül 1: Serperior, Barbaracle, Tyrantrum, Doublade – MEP 064–067)"
+msgstr[1] "véletlenszerű (4 közül 1: Serperior, Barbaracle, Tyrantrum, Doublade – MEP 064–067)"
 
 #. contents item
 msgid "fun pack (3 karty)"
-msgstr "fun pack (3 lapos)"
+msgid_plural "fun pack (3 karty)"
+msgstr[0] "fun pack (3 lapos)"
+msgstr[1] "fun pack (3 lapos)"
 
 #. contents item
 msgid "ilustrowana książeczka"
 msgstr "illusztrált füzet"
+
+#. contents item
+msgid "instrukcja przygotowania gry"
+msgstr "játék-előkészítési útmutató"
 
 #. contents item
 msgid "lista kart"
@@ -2197,11 +2623,15 @@ msgstr "véletlenszerű holo kártya a Black Bolt szettből (78 közül 1)"
 
 #. contents item
 msgid "losowa karta z dodatku Black Bolt (w tym 1 holo)"
-msgstr "véletlenszerű kártya a Black Bolt szettből (köztük 1 holo)"
+msgid_plural "losowa karta z dodatku Black Bolt (w tym 1 holo)"
+msgstr[0] "véletlenszerű kártya a Black Bolt szettből (köztük 1 holo)"
+msgstr[1] "véletlenszerű kártya a Black Bolt szettből (köztük 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Black Bolt (w tym 7 holo)"
-msgstr "véletlenszerű kártya a Black Bolt szettből (köztük 7 holo)"
+msgid_plural "losowa karta z dodatku Black Bolt (w tym 7 holo)"
+msgstr[0] "véletlenszerű kártya a Black Bolt szettből (köztük 7 holo)"
+msgstr[1] "véletlenszerű kártya a Black Bolt szettből (köztük 7 holo)"
 
 #. contents item
 msgid "losowa karta holo z dodatku White Flare (1 z 78)"
@@ -2209,15 +2639,21 @@ msgstr "véletlenszerű holo kártya a White Flare szettből (78 közül 1)"
 
 #. contents item
 msgid "losowa karta z dodatku White Flare (w tym 1 holo)"
-msgstr "véletlenszerű kártya a White Flare szettből (köztük 1 holo)"
+msgid_plural "losowa karta z dodatku White Flare (w tym 1 holo)"
+msgstr[0] "véletlenszerű kártya a White Flare szettből (köztük 1 holo)"
+msgstr[1] "véletlenszerű kártya a White Flare szettből (köztük 1 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku White Flare (w tym 7 holo)"
-msgstr "véletlenszerű kártya a White Flare szettből (köztük 7 holo)"
+msgid_plural "losowa karta z dodatku White Flare (w tym 7 holo)"
+msgstr[0] "véletlenszerű kártya a White Flare szettből (köztük 7 holo)"
+msgstr[1] "véletlenszerű kártya a White Flare szettből (köztük 7 holo)"
 
 #. contents item
 msgid "losowa karta z dodatku Trick or Trade 2022"
-msgstr "véletlenszerű kártya a Trick or Trade 2022 szettből"
+msgid_plural "losowa karta z dodatku Trick or Trade 2022"
+msgstr[0] "véletlenszerű kártya a Trick or Trade 2022 szettből"
+msgstr[1] "véletlenszerű kártya a Trick or Trade 2022 szettből"
 
 #. contents item
 msgid "losowa karta z 10-kartowego zestawu Meowth's Little Tricks"

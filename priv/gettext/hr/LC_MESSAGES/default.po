@@ -670,17 +670,18 @@ msgstr[2] "promo karata %{card}"
 #: lib/tcg_cheap_web/components/contents_components.ex:442
 #, elixir-autogen, elixir-format
 msgid "karta z kodem do Pokémon TCG Live"
-msgstr "karta s kodom za Pokémon TCG Live"
-
-#: lib/tcg_cheap_web/components/contents_components.ex:68
-#, elixir-autogen, elixir-format
-msgid "karty energii"
-msgstr "Energy karte"
+msgid_plural "karty z kodem do Pokémon TCG Live"
+msgstr[0] "karta s kodom za Pokémon TCG Live"
+msgstr[1] "karte s kodom za Pokémon TCG Live"
+msgstr[2] "karata s kodom za Pokémon TCG Live"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:62
 #, elixir-autogen, elixir-format
 msgid "koszulki na karty"
-msgstr "košuljice za karte"
+msgid_plural "koszulki na karty"
+msgstr[0] "košuljice za karte"
+msgstr[1] "košuljice za karte"
+msgstr[2] "košuljica za karte"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:69
 #, elixir-autogen, elixir-format
@@ -693,7 +694,10 @@ msgstr[2] "kockica"
 #: lib/tcg_cheap_web/components/contents_components.ex:84
 #, elixir-autogen, elixir-format
 msgid "mata do gry"
-msgstr "podloga za igru"
+msgid_plural "maty do gry"
+msgstr[0] "podloga za igru"
+msgstr[1] "podloge za igru"
+msgstr[2] "podloga za igru"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:72
 #, elixir-autogen, elixir-format
@@ -706,32 +710,50 @@ msgstr[2] "novčića"
 #: lib/tcg_cheap_web/components/contents_components.ex:80
 #, elixir-autogen, elixir-format
 msgid "naklejki"
-msgstr "naljepnice"
+msgid_plural "naklejki"
+msgstr[0] "naljepnice"
+msgstr[1] "naljepnice"
+msgstr[2] "naljepnica"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:76
 #, elixir-autogen, elixir-format
 msgid "przekładki"
-msgstr "razdjelnici za karte"
+msgid_plural "przekładki"
+msgstr[0] "razdjelnici za karte"
+msgstr[1] "razdjelnika za karte"
+msgstr[2] "razdjelnika za karte"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:77
 #, elixir-autogen, elixir-format
 msgid "przewodnik gracza"
-msgstr "vodič za igrače"
+msgid_plural "przewodniki gracza"
+msgstr[0] "vodič za igrače"
+msgstr[1] "vodiča za igrače"
+msgstr[2] "vodiča za igrače"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:81
 #, elixir-autogen, elixir-format
 msgid "przypinka"
-msgstr "pin značka"
+msgid_plural "przypinki"
+msgstr[0] "pin značka"
+msgstr[1] "pin značke"
+msgstr[2] "pin značaka"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:75
 #, elixir-autogen, elixir-format
 msgid "pudełko na karty"
-msgstr "kutija za karte"
+msgid_plural "pudełka na karty"
+msgstr[0] "kutija za karte"
+msgstr[1] "kutije za karte"
+msgstr[2] "kutija za karte"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:74
 #, elixir-autogen, elixir-format
 msgid "pudełko na talię"
-msgstr "kutija za špil"
+msgid_plural "pudełka na talię"
+msgstr[0] "kutija za špil"
+msgstr[1] "kutije za špil"
+msgstr[2] "kutija za špil"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:122
 #: lib/tcg_cheap_web/components/set_components.ex:44
@@ -752,12 +774,18 @@ msgstr "pravila igre"
 #: lib/tcg_cheap_web/components/contents_components.ex:73
 #, elixir-autogen, elixir-format
 msgid "znaczniki stanów"
-msgstr "oznake stanja"
+msgid_plural "znaczniki stanów"
+msgstr[0] "oznake stanja"
+msgstr[1] "oznake stanja"
+msgstr[2] "oznaka stanja"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:60
 #, elixir-autogen, elixir-format
 msgid "talia %{deck}"
-msgstr "špil %{deck}"
+msgid_plural "talie %{deck}"
+msgstr[0] "špil %{deck}"
+msgstr[1] "špila %{deck}"
+msgstr[2] "špilova %{deck}"
 
 #: lib/tcg_cheap_web/components/offer_components.ex:627
 #, elixir-autogen
@@ -1387,8 +1415,11 @@ msgstr "popisi karata svih špilova"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:55
 #, elixir-autogen, elixir-format
-msgid "talia losowa (1 z %{count})"
-msgstr "nasumični špil (1 od %{count})"
+msgid "talia losowa (1 z %{decks})"
+msgid_plural "talie losowe (1 z %{decks})"
+msgstr[0] "nasumični špil (1 od %{decks})"
+msgstr[1] "nasumična špila (1 od %{decks})"
+msgstr[2] "nasumičnih špilova (1 od %{decks})"
 
 #: lib/tcg_cheap_web/live/product_live.ex:463
 #, elixir-autogen, elixir-format
@@ -2045,17 +2076,26 @@ msgstr "Neslužbeni popis karata, još se može promijeniti. Izvor:"
 #: lib/tcg_cheap_web/components/contents_components.ex:67
 #, elixir-autogen, elixir-format
 msgid "karta energii"
-msgstr "Energy karta"
+msgid_plural "karty energii"
+msgstr[0] "Energy karta"
+msgstr[1] "Energy karte"
+msgstr[2] "Energy karata"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:441
 #, elixir-autogen, elixir-format
 msgid "karta z kodem do Pokémon TCG Online lub Live"
-msgstr "karta s kodom za Pokémon TCG Online ili Live"
+msgid_plural "karty z kodem do Pokémon TCG Online lub Live"
+msgstr[0] "karta s kodom za Pokémon TCG Online ili Live"
+msgstr[1] "karte s kodom za Pokémon TCG Online ili Live"
+msgstr[2] "karata s kodom za Pokémon TCG Online ili Live"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:71
 #, elixir-autogen, elixir-format
 msgid "znaczniki obrażeń"
-msgstr "brojači štete"
+msgid_plural "znaczniki obrażeń"
+msgstr[0] "brojači štete"
+msgstr[1] "brojača štete"
+msgstr[2] "brojača štete"
 
 #: lib/tcg_cheap_web/live/browse_live.ex:1060
 #, elixir-autogen
