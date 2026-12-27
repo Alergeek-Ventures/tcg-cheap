@@ -55,6 +55,13 @@ defmodule TcgCheapWeb.ListingComponents do
 
   def print_label(%{variant: variant}, _card_name), do: card_variant_label(variant)
 
+  @doc "Whether an offer's print of the named card is a patterned reverse holo, as its title names it."
+  @spec patterned?(map(), String.t()) :: boolean()
+  def patterned?(%{variant: :special, title: title}, card_name),
+    do: title |> Cards.Matcher.print_words(card_name) |> pattern() |> is_binary()
+
+  def patterned?(_offer, _card_name), do: false
+
   @doc """
   The badge of a card's page and of its link preview: the verdict of the page's
   answer (`TcgCheapWeb.VerdictComponents.single_badge/1`), or its print where
