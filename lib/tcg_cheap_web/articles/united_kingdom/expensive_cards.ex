@@ -136,7 +136,7 @@ defmodule TcgCheapWeb.Articles.UnitedKingdom.ExpensiveCards do
           "beside %{raw} raw offers.",
       read_note: "How to read a card's price and trend is in %{link}.",
       read_link: "the guide to a card's value",
-      reason_heading: "Why the list is short",
+      reason_heading: "How the list is made",
       reason_base:
         "The ranking orders English cards since the Sword & Shield era (November 2019), only " <>
           "the dearest print of each name, by Cardmarket's trend, without delivery; " <>

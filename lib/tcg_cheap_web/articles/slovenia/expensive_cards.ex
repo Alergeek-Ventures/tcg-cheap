@@ -113,7 +113,7 @@ defmodule TcgCheapWeb.Articles.Slovenia.ExpensiveCards do
           "ohišju %{graded}, brez ohišja pa %{raw}.",
       read_note: "Kako brati trend in ponudbo, opisuje %{link}.",
       read_link: "članek o vrednosti karte",
-      reason_heading: "Zakaj je seznam kratek",
+      reason_heading: "Kako je seznam sestavljen",
       reason_base:
         "Seznam razvrsti angleške karte od ere Sword & Shield (november 2019), od vsakega " <>
           "imena le najdražjo, po trendu Cardmarket brez dostave in pod trend " <>

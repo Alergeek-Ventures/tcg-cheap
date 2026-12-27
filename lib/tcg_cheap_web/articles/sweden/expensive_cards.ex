@@ -97,7 +97,7 @@ defmodule TcgCheapWeb.Articles.Sweden.ExpensiveCards do
           "fodral och %{raw} utan fodral.",
       read_note: "Hur du läser trenden och erbjudandet står i %{link}.",
       read_link: "Vad är ditt Pokémonkort värt?",
-      reason_heading: "Varför listan är kort",
+      reason_heading: "Så är listan gjord",
       reason_base:
         "Listan rangordnar engelska ograderade kort sedan Sword & Shield-eran (november " <>
           "2019), av varje namn bara det dyraste, efter Cardmarkets trend utan frakt; " <>
