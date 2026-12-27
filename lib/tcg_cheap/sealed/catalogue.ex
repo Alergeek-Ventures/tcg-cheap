@@ -112,7 +112,7 @@ defmodule TcgCheap.Sealed.Catalogue do
         cardmarket_added_on: added_on(product.date_added),
         slug: slug(name, product.id_product),
         search_text: search_text(name, set_name, kind),
-        cardmarket_trend: price && trend(price.trend),
+        cardmarket_trend: price && priced_trend(price.trend),
         cardmarket_low: price && price.low,
         cardmarket_avg: price && price.avg,
         cardmarket_price_updated_on: price && priced_on
@@ -120,10 +120,18 @@ defmodule TcgCheap.Sealed.Catalogue do
     end)
   end
 
-  # No sealed product sells for Cardmarket's lowest listing price, so that
-  # trend is no price. A single card can: see `TcgCheap.Cards.Reference.trend/2`.
-  defp trend(%Decimal{} = trend), do: if(Decimal.gt?(trend, Adapter.lowest_listing()), do: trend)
-  defp trend(nil), do: nil
+  @doc """
+  A Cardmarket trend that is a price: nil at or under Cardmarket's lowest
+  listing price. No sealed product sells for it; a single card can: see
+  `TcgCheap.Cards.Reference.trend/2`. The import stores a trend through it, and
+  the price history is read through it, as its older days were stored without
+  this floor.
+  """
+  @spec priced_trend(Decimal.t() | nil) :: Decimal.t() | nil
+  def priced_trend(nil), do: nil
+
+  def priced_trend(%Decimal{} = trend),
+    do: if(Decimal.gt?(trend, Adapter.lowest_listing()), do: trend)
 
   defp set_name([name]), do: colon_prefix(name)
 
