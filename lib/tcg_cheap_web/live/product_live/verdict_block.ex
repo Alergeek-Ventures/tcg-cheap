@@ -363,9 +363,8 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
     price = Format.limit_price(verdict.typical)
 
     if verdict.typical_with_delivery,
-      do: gettext("Typowa cena dziś w %{shops}, z dostawą: %{price}", shops: shops, price: price),
-      else:
-        gettext("Typowa cena dziś w %{shops}, bez dostawy: %{price}", shops: shops, price: price)
+      do: gettext("Typowa cena w %{shops}, z dostawą: %{price}", shops: shops, price: price),
+      else: gettext("Typowa cena w %{shops}, bez dostawy: %{price}", shops: shops, price: price)
   end
 
   defp reason(%{status: status, typical_source: :cardmarket} = verdict, _past, _offers)

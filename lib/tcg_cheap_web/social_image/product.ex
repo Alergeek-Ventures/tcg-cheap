@@ -112,9 +112,8 @@ defmodule TcgCheapWeb.SocialImage.Product do
     price = Format.limit_price(typical)
 
     if verdict.typical_with_delivery,
-      do: gettext("Typowa cena dziś w %{shops}, z dostawą: %{price}", shops: shops, price: price),
-      else:
-        gettext("Typowa cena dziś w %{shops}, bez dostawy: %{price}", shops: shops, price: price)
+      do: gettext("Typowa cena w %{shops}, z dostawą: %{price}", shops: shops, price: price),
+      else: gettext("Typowa cena w %{shops}, bez dostawy: %{price}", shops: shops, price: price)
   end
 
   defp typical_note(%{status: status, typical: %Decimal{} = typical, typical_source: :cardmarket})
