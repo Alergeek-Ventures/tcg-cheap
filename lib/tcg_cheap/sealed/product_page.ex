@@ -11,6 +11,7 @@ defmodule TcgCheap.Sealed.ProductPage do
   alias TcgCheap.Sealed
 
   alias TcgCheap.Sealed.{
+    Catalogue,
     ExpansionLogo,
     Expansions,
     Market,
@@ -261,14 +262,19 @@ defmodule TcgCheap.Sealed.ProductPage do
 
   @doc """
   The stored days of one product in one market since a date: Poland's
-  `TcgCheap.Sealed.DailyPrice` or the market's `TcgCheap.Sealed.MarketDailyPrice`.
+  `TcgCheap.Sealed.DailyPrice`, a day's Cardmarket trend only where it is a price
+  (`TcgCheap.Sealed.Catalogue.priced_trend/1`), or the market's
+  `TcgCheap.Sealed.MarketDailyPrice`.
   """
   @spec price_history(String.t(), Market.t(), Date.t()) :: [struct()]
   def price_history(product_id, market, since) do
     if market == Market.poland(),
-      do: Sealed.list_price_history!(product_id, since),
+      do: product_id |> Sealed.list_price_history!(since) |> Enum.map(&with_priced_trend/1),
       else: Sealed.list_market_price_history!(product_id, market.code, since)
   end
+
+  defp with_priced_trend(day),
+    do: %{day | cardmarket_trend: Catalogue.priced_trend(day.cardmarket_trend)}
 
   # The last known price shown when out of stock may predate the chart.
   defp with_last_stocked_day(history, product_id, since, market) do
