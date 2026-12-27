@@ -43,5 +43,8 @@ defmodule TcgCheapWeb.Languages.Croatian do
   @impl true
   def thousands_separator, do: @nbsp
 
+  @impl true
+  def percent_space, do: "\u00A0"
+
   defp month(date), do: Enum.at(@months, date.month - 1)
 end

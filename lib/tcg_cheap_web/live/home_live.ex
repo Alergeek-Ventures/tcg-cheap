@@ -556,7 +556,7 @@ defmodule TcgCheapWeb.HomeLive do
       <p class="home-deal-meta">{product_meta(@deal.product)}</p>
       <p class="home-deal-price">
         <strong>{Format.price(@deal.price)}</strong>
-        <span :if={@deal.percent} class="home-deal-percent">{"−#{@deal.percent}%"}</span>
+        <span :if={@deal.percent} class="home-deal-percent">{"−" <> Format.percent(@deal.percent)}</span>
       </p>
       <p :if={!@deal.delivered?} class="home-deal-typical">
         {gettext("zwykle %{price} w sklepach", price: Format.price(@deal.typical))}

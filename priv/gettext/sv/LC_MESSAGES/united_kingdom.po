@@ -89,7 +89,7 @@ msgstr "Priser på Pokémon TCG-kort i Storbritannien"
 #: lib/tcg_cheap/countries/united_kingdom.ex:245
 #, elixir-autogen, elixir-format
 msgid "Dobra cena to najwyżej 95% typowej, normalna najwyżej 110%, powyżej jest drogo. Dobra cena musi też być najwyżej 95% zwykłej ceny produktu z ostatnich %{window} dni i trendu Cardmarket w funtach z przesyłką z Niemiec, gdy są znane."
-msgstr "Bra pris är högst 95% av det typiska priset, normalt pris högst 110%, över det är det dyrt. Ett bra pris måste också vara högst 95% av produktens vanliga pris de senaste %{window} dagarna och av Cardmarket-trenden i pund med frakt från Tyskland, när de är kända."
+msgstr "Bra pris är högst 95 % av det typiska priset, normalt pris högst 110 %, över det är det dyrt. Ett bra pris måste också vara högst 95 % av produktens vanliga pris de senaste %{window} dagarna och av Cardmarket-trenden i pund med frakt från Tyskland, när de är kända."
 
 #: lib/tcg_cheap/countries/united_kingdom.ex:97
 #, elixir-autogen, elixir-format
@@ -220,7 +220,7 @@ msgstr "Priserna kommer från butikernas publika produktflöden, som hämtas en 
 #: lib/tcg_cheap/countries/united_kingdom.ex:152
 #, elixir-autogen, elixir-format
 msgid "Porównujemy najtańszą ofertę z ceną na Cardmarket z wysyłką: według niej sklepy wyceniają karty. Do ceny na Cardmarket doliczamy tańszą z dwóch przesyłek: krajową Royal Mail albo z Niemiec. Dobra cena jest co najmniej 5% niższa od niej i od samej ceny na Cardmarket bez wysyłki, normalna – najwyżej 10% wyższa od ceny z wysyłką, wyższa – drogo. Ceny brytyjskich sklepów są bez dostawy. Cena Cardmarket jest bez brytyjskich opłat importowych."
-msgstr "Vi jämför det billigaste erbjudandet med priset på Cardmarket inklusive frakt: butikerna sätter kortpriser efter det. Till Cardmarket-priset lägger vi den billigare av två leveranser: brittiska Royal Mail eller från Tyskland. Ett bra pris ligger minst 5 % under både det och Cardmarket-priset utan frakt, normalt högst 10 % över priset med frakt. Allt däröver är dyrt. Brittiska butikers priser är utan frakt. Cardmarkets pris är utan brittiska importavgifter."
+msgstr "Vi jämför det billigaste erbjudandet med priset på Cardmarket inklusive frakt: butikerna sätter kortpriser efter det. Till Cardmarket-priset lägger vi den billigare av två leveranser: brittiska Royal Mail eller från Tyskland. Ett bra pris ligger minst 5 % under både det och Cardmarket-priset utan frakt, normalt högst 10 % över priset med frakt. Allt däröver är dyrt. Brittiska butikers priser är utan frakt. Cardmarkets pris är utan brittiska importavgifter."
 
 #: lib/tcg_cheap/countries/united_kingdom.ex:348
 #, elixir-autogen, elixir-format

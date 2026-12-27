@@ -35,4 +35,7 @@ defmodule TcgCheapWeb.Language do
 
   @doc ~S(A language's name as it reads mid-sentence: "angielska" in Polish, "English" in English.)
   @callback mid_sentence(String.t()) :: String.t()
+
+  @doc ~S(What stands between a number and its percent sign: "" in "8,3%", a no-break space in "8,3 %".)
+  @callback percent_space() :: String.t()
 end

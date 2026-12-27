@@ -557,8 +557,8 @@ defmodule TcgCheapWeb.ContentsComponents do
     case Rate.across_packs(rate, count) do
       :guaranteed -> gettext("w każdej paczce")
       nil -> gettext("Brak danych")
-      value when value > 99 -> "> 99%"
-      value when value < 0.01 -> "< " <> Format.decimal(Decimal.new("0.01")) <> "%"
+      value when value > 99 -> "> " <> Format.percent(99)
+      value when value < 0.01 -> "< " <> Format.percent(Format.decimal(Decimal.new("0.01")))
       value -> "≈ " <> percent(Decimal.from_float(value))
     end
   end

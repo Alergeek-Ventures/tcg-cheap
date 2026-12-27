@@ -1729,7 +1729,7 @@ msgstr "flera set att välja mellan; så långt lagret räcker"
 
 #. retail deal note
 msgid "salony stacjonarne; z Empik Premium -15%: 297,49 zł"
-msgstr "i Empiks butiker; med Empik Premium -15 %: 297,49 zł"
+msgstr "i Empiks butiker; med Empik Premium -15 %: 297,49 zł"
 
 #. retail deal note
 msgid "tylko online"

@@ -169,7 +169,8 @@ defmodule TcgCheapWeb.SetComponents do
     end
   end
 
-  defp percent(percent, places), do: Format.decimal(Decimal.round(percent, places)) <> "%"
+  defp percent(percent, places),
+    do: percent |> Decimal.round(places) |> Format.decimal() |> Format.percent()
 
   @doc "A set's cards by rarity, or a note that its card list is not known yet or (with a search) has no match."
   attr :rarities, :list, required: true

@@ -1114,6 +1114,6 @@ defmodule TcgCheapWeb.ExpensiveCardsLive do
   defp percent(change) do
     value = change |> Decimal.mult(100) |> Decimal.round(0) |> Decimal.to_integer()
     sign = if value > 0, do: "+", else: if(value < 0, do: "−", else: "")
-    "#{sign}#{abs(value)}%"
+    sign <> Format.percent(abs(value))
   end
 end

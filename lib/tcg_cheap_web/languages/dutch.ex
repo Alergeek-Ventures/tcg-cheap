@@ -43,4 +43,7 @@ defmodule TcgCheapWeb.Languages.Dutch do
 
   @impl true
   def thousands_separator, do: "."
+
+  @impl true
+  def percent_space, do: ""
 end

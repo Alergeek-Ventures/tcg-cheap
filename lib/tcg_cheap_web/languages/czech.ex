@@ -35,4 +35,7 @@ defmodule TcgCheapWeb.Languages.Czech do
   @impl true
   # Czech groups thousands with a no-break space: "1 299 Kč".
   def thousands_separator, do: @nbsp
+
+  @impl true
+  def percent_space, do: @nbsp
 end
