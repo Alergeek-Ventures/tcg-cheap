@@ -77,6 +77,7 @@ defmodule TcgCheapWeb.BrowseLive.Banners do
             top={hd(@top_cards)}
             next={tl(@top_cards)}
             pulled?={!@page.set.promo?}
+            borrowed?={@page.set.pull_rates != nil && @page.set.pull_rates.borrowed_from != nil}
             booster={@page.booster}
             count={@card_count}
             cards_href={@cards_href}

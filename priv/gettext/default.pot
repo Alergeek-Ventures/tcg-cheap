@@ -1744,6 +1744,11 @@ msgstr ""
 msgid "szansy nie znamy"
 msgstr ""
 
+#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:655
+#, elixir-autogen, elixir-format
+msgid "tego setu nikt jeszcze nie policzył"
+msgstr ""
+
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:499
 #, elixir-autogen, elixir-format
 msgid "wylosujesz średnio: "
@@ -5269,7 +5274,7 @@ msgstr ""
 
 #: lib/tcg_cheap_web/shops_text.ex:237
 #, elixir-autogen, elixir-format
-msgid "ostatnie %{date}"
+msgid "ostatnie sprawdzenie: %{date}"
 msgstr ""
 
 #: lib/tcg_cheap_web/shops_text.ex:125

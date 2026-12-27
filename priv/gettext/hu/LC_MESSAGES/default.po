@@ -1737,6 +1737,11 @@ msgstr "1 / %{packs}"
 msgid "szansy nie znamy"
 msgstr "az esélyt nem ismerjük"
 
+#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:655
+#, elixir-autogen, elixir-format
+msgid "tego setu nikt jeszcze nie policzył"
+msgstr "ennél a szettnél még senki sem számolta ki"
+
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:499
 #, elixir-autogen, elixir-format
 msgid "wylosujesz średnio: "
@@ -5262,8 +5267,8 @@ msgstr "van ajánlat, de nincs raktáron"
 
 #: lib/tcg_cheap_web/shops_text.ex:237
 #, elixir-autogen, elixir-format
-msgid "ostatnie %{date}"
-msgstr "legutóbbi: %{date}"
+msgid "ostatnie sprawdzenie: %{date}"
+msgstr "utolsó ellenőrzés: %{date}"
 
 #: lib/tcg_cheap_web/shops_text.ex:125
 #, elixir-autogen, elixir-format

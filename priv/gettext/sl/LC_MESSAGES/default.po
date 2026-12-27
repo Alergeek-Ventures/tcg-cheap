@@ -1819,6 +1819,11 @@ msgstr "enkrat na %{packs}"
 msgid "szansy nie znamy"
 msgstr "verjetnosti ne poznamo"
 
+#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:655
+#, elixir-autogen, elixir-format
+msgid "tego setu nikt jeszcze nie policzył"
+msgstr "tega seta še nihče ni preštel"
+
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:499
 #, elixir-autogen, elixir-format
 msgid "wylosujesz średnio: "
@@ -5380,8 +5385,8 @@ msgstr "ponudbe, nič na zalogi"
 
 #: lib/tcg_cheap_web/shops_text.ex:237
 #, elixir-autogen, elixir-format
-msgid "ostatnie %{date}"
-msgstr "zadnje %{date}"
+msgid "ostatnie sprawdzenie: %{date}"
+msgstr "zadnje preverjanje: %{date}"
 
 #: lib/tcg_cheap_web/shops_text.ex:125
 #, elixir-autogen, elixir-format

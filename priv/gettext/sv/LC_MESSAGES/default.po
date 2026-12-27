@@ -1745,6 +1745,11 @@ msgstr "en gång på %{packs}"
 msgid "szansy nie znamy"
 msgstr "chansen är okänd"
 
+#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:655
+#, elixir-autogen, elixir-format
+msgid "tego setu nikt jeszcze nie policzył"
+msgstr "ingen har räknat på det här setet än"
+
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:499
 #, elixir-autogen, elixir-format
 msgid "wylosujesz średnio: "
@@ -2107,7 +2112,7 @@ msgstr "fri frakt"
 #: lib/tcg_cheap_web/shops_text.ex:109
 #, elixir-autogen
 msgid "z dostawą"
-msgstr "med leverans"
+msgstr "med frakt"
 
 #: lib/tcg_cheap_web/components/offer_components.ex:511
 #: lib/tcg_cheap_web/components/offer_components.ex:543
@@ -5270,8 +5275,8 @@ msgstr "erbjudanden, inget i lager"
 
 #: lib/tcg_cheap_web/shops_text.ex:237
 #, elixir-autogen, elixir-format
-msgid "ostatnie %{date}"
-msgstr "senaste %{date}"
+msgid "ostatnie sprawdzenie: %{date}"
+msgstr "senaste kontroll: %{date}"
 
 #: lib/tcg_cheap_web/shops_text.ex:125
 #, elixir-autogen, elixir-format
@@ -5680,7 +5685,7 @@ msgstr " (mot Cardmarket med frakt)"
 #: lib/tcg_cheap_web/seo/product.ex:199
 #, elixir-autogen, elixir-format
 msgid "%{verdict} – ocena względem Cardmarket z wysyłką: %{typical}."
-msgstr "%{verdict} – bedömd mot Cardmarket med frakt: %{typical}."
+msgstr "%{verdict} – bedömt mot Cardmarket med frakt: %{typical}."
 
 #: lib/tcg_cheap_web/components/verdict_components.ex:69
 #, elixir-autogen, elixir-format
