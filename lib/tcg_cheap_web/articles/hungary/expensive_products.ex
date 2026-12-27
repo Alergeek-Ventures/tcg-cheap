@@ -17,6 +17,7 @@ defmodule TcgCheapWeb.Articles.Hungary.ExpensiveProducts do
   use TcgCheapWeb.Article
 
   alias TcgCheap.Sealed.{Priciest, ShopDirectory}
+  alias TcgCheapWeb.Article.Hungarian
   alias TcgCheapWeb.{ArticleText, Format, Paths}
 
   # Ten rows are shown; the ranking is read deeper, because a shop abroad can
@@ -52,7 +53,7 @@ defmodule TcgCheapWeb.Articles.Hungary.ExpensiveProducts do
       ", " <>
       Format.price(top.price) <>
       ", " <>
-      top.shop <>
+      Hungarian.with_article(top.shop) <>
       " kínálatában" <>
       description_reference(top.reference) <> "."
   end
@@ -212,7 +213,7 @@ defmodule TcgCheapWeb.Articles.Hungary.ExpensiveProducts do
       ", " <>
       Format.price(top.price) <>
       ", " <>
-      top.shop <>
+      Hungarian.with_article(top.shop) <>
       " kínálatában" <>
       top_reference(top) <>
       ". Ez egyetlen bolt kért ára, nem a termék piaci értéke." <>
@@ -222,9 +223,9 @@ defmodule TcgCheapWeb.Articles.Hungary.ExpensiveProducts do
   defp single_shop_sentence([_, _ | _] = rows) do
     case rows |> Enum.map(& &1.shop) |> Enum.uniq() do
       [name] ->
-        " Mind a " <>
+        " A lista összes terméke (" <>
           Format.number(length(rows)) <>
-          " termék ugyanannál a boltnál van: " <> name <> "."
+          ") ugyanannál a boltnál van: " <> name <> "."
 
       _shops ->
         ""
@@ -343,20 +344,21 @@ defmodule TcgCheapWeb.Articles.Hungary.ExpensiveProducts do
     case names do
       [name] when count == 1 ->
         "A listán egyetlen termék van, és az is " <>
-          name <> " kínálatából jön" <> elsewhere_sentence(data.elsewhere) <> "."
+          Hungarian.with_article(name) <>
+          " kínálatából jön" <> elsewhere_sentence(data.elsewhere) <> "."
 
       [name] ->
-        "Mind a " <>
+        "A lista összes terméke (" <>
           Format.number(count) <>
-          " termék ugyanannál a boltnál van: " <>
+          ") ugyanannál a boltnál van: " <>
           name <> elsewhere_sentence(data.elsewhere) <> "."
 
       names ->
-        "A " <>
+        "A listán " <>
           Format.number(count) <>
-          " termék " <>
+          " termék van, " <>
           Format.number(length(names)) <>
-          " bolt kínálatából jön: " <> Enum.join(names, ", ") <> "."
+          " bolt kínálatából: " <> Enum.join(names, ", ") <> "."
     end
   end
 
@@ -364,7 +366,8 @@ defmodule TcgCheapWeb.Articles.Hungary.ExpensiveProducts do
 
   defp elsewhere_sentence(%{name: name, shop: shop, price: price}) do
     ". A legdrágább termék más figyelt magyar boltnál ma: " <>
-      name <> ", " <> Format.price(price) <> ", " <> shop <> " kínálatában"
+      name <>
+      ", " <> Format.price(price) <> ", " <> Hungarian.with_article(shop) <> " kínálatában"
   end
 
   defp reference_section(data) do
@@ -399,16 +402,16 @@ defmodule TcgCheapWeb.Articles.Hungary.ExpensiveProducts do
 
     comparison =
       if above == with_reference do
-        "Mind a " <>
+        "A listán " <>
           Format.number(with_reference) <>
           " terméknek van Cardmarket-referenciája, és mindegyik drágább nála; " <>
           Format.number(doubled) <> " közülük legalább kétszer annyi."
       else
-        "A " <>
+        "A listán szereplő " <>
           Format.number(total) <>
-          " termékből " <>
+          " termék közül " <>
           Format.number(with_reference) <>
-          "-nek van Cardmarket-referenciája; " <>
+          " terméknek van Cardmarket-referenciája; " <>
           "közülük " <>
           Format.number(above) <>
           " drágább nála, " <>
