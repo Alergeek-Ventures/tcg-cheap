@@ -126,7 +126,7 @@ defmodule TcgCheapWeb.Articles.Croatia.ExpensiveCards do
           "i %{raw} bez kućišta.",
       read_note: "Što trend i ponuda znače, opisuje %{link}.",
       read_link: "tekst o provjeri vrijednosti karte",
-      reason_heading: "Zašto je popis kratak",
+      reason_heading: "Kako je popis sastavljen",
       reason_base:
         "Popis broji engleske karte od ere Sword & Shield (studeni 2019.), od svakog imena " <>
           "samo najskuplju, po trendu Cardmarketa bez dostave; uz kartu koju " <>

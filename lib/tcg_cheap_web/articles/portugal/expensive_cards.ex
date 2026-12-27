@@ -126,7 +126,7 @@ defmodule TcgCheapWeb.Articles.Portugal.ExpensiveCards do
           "%{raw} sem classificação.",
       read_note: "O preço e a tendência estão explicados em %{link}.",
       read_link: "Como saber quanto vale a tua carta Pokémon",
-      reason_heading: "Porque é que a lista é curta",
+      reason_heading: "Como a lista é feita",
       reason_base:
         "A lista ordena as cartas em inglês desde a era Sword & Shield (novembro de 2019), " <>
           "de cada nome só a mais cara, pela tendência do Cardmarket, sem portes; " <>

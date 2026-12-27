@@ -111,7 +111,7 @@ defmodule TcgCheapWeb.Articles.Czechia.ExpensiveCards do
           "%{graded}, surových %{raw}.",
       read_note: "Jak cenu včetně trendu číst, popisuje %{link}.",
       read_link: "článek o zjištění ceny",
-      reason_heading: "Proč je žebříček krátký",
+      reason_heading: "Jak je žebříček sestavený",
       reason_base:
         "Žebříček řadí anglické karty od éry Sword & Shield (listopad 2019), od každého " <>
           "jména jen nejdražší, podle trendu Cardmarket bez dopravy; " <>
