@@ -238,7 +238,8 @@ defmodule TcgCheap.Sealed.FetchWorker do
 
     Logger.warning(
       "sealed fetch #{shop.key} failed (attempt #{job.attempt} of #{job.max_attempts}), " <>
-        "retrying: #{inspect(reason)}"
+        "retrying: #{FetchFailure.inspect_reason(reason)}",
+      FetchFailure.log_metadata(reason)
     )
 
     {:error, reason}
