@@ -336,7 +336,9 @@ defmodule TcgCheap.Sealed.ProductPage do
     items
     |> Enum.filter(fn item ->
       booster = item.type == :booster && boosters[item.name]
-      booster && (is_nil(own_set) or booster.cardmarket_expansion_id != own_set)
+
+      booster && set_booster?(booster) &&
+        (is_nil(own_set) or booster.cardmarket_expansion_id != own_set)
     end)
     |> Enum.group_by(& &1.name)
     |> Enum.sort_by(&elem(&1, 0))
@@ -344,9 +346,9 @@ defmodule TcgCheap.Sealed.ProductPage do
 
   defp booster_odds_groups(_product, _boosters), do: []
 
-  # A single booster's page shows its own set's cards and odds, unless its
-  # recorded contents name another draw, as the 30th Celebration Classic
-  # Collection booster does ("3 losowe karty z Classic Collection"). The set's
+  # A single booster shows its own set's cards and odds, on its page and on
+  # that of a box it comes in, unless its recorded contents name another draw,
+  # as the 30th Celebration Classic Collection booster does ("3 losowe karty z Classic Collection"). The set's
   # pack is recorded as "losowa karta z dodatku <set>" or as that set's booster.
   defp set_booster?(%Product{kind: :booster, edition: :en, contents: nil}), do: true
 
