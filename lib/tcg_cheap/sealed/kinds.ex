@@ -100,16 +100,16 @@ defmodule TcgCheap.Sealed.Kinds do
 
   @doc """
   The kind of a Cardmarket product. Multi-unit cases and displays of tins or
-  blisters become `:case`, whatever their category; a "Display Set" or a
-  "… Display Gift Box" is one box with a stand that shows a card off, not a
-  display of many.
+  blisters become `:case`, whatever their category (a pencil case is none); a
+  "Display Set" or a "… Display Gift Box" is one box with a stand that shows a
+  card off, not a display of many.
   """
   @spec from_cardmarket(integer(), String.t()) :: atom()
   def from_cardmarket(category_id, name) do
     words = name |> String.downcase() |> String.split(@non_word, trim: true)
 
     cond do
-      "case" in words -> :case
+      "case" in words and "pencil" not in words -> :case
       category_id != @display and display_of_units?(words) -> :case
       true -> category_kind(category_id, words)
     end
