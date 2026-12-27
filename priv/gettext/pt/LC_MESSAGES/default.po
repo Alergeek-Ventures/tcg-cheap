@@ -393,7 +393,7 @@ msgstr "A determinar a localização…"
 #: lib/tcg_cheap_web/visitor_location.ex:236
 #, elixir-autogen, elixir-format
 msgid "Ustaw lokalizację"
-msgstr "Definir localização"
+msgstr "Localização"
 
 #: lib/tcg_cheap_web/visitor_location.ex:249
 #, elixir-autogen, elixir-format

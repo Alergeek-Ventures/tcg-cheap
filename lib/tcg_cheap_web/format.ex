@@ -250,7 +250,14 @@ defmodule TcgCheapWeb.Format do
       )
 
   @doc "A rounded estimate of a pack-opening cost."
-  def about(%Decimal{} = value), do: about(value, currency())
+  def about(%Decimal{} = value), do: value |> about(currency()) |> amount_unbroken()
+
+  # A line may break after the sentence's first word alone, so the amount keeps
+  # its "tys." and its currency.
+  defp amount_unbroken(text) do
+    [about, amount] = String.split(text, " ", parts: 2)
+    about <> " " <> String.replace(amount, " ", "\u00A0")
+  end
 
   defp about(value, currency) when currency != "PLN" do
     cond do
