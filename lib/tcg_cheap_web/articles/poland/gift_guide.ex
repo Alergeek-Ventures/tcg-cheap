@@ -562,14 +562,20 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
        when type in @tin_types or type in [:elite_trainer_box, :pokemon_center_etb],
        do: "Po otwarciu zostaje pudełko, w którym dziecko trzyma karty."
 
-  defp safety(_type, [%{cards: 1} | _items]),
-    do: "Jedna karta jest pewna, więc nawet pechowe boostery nie zepsują prezentu."
+  defp safety(_type, [%{cards: 1} | _] = items),
+    do: "Jedna karta jest pewna, więc nawet " <> bad_luck(items)
 
-  defp safety(_type, [%{promo_only?: true} | _items]),
-    do: "Karty promo są pewne, więc nawet pechowe boostery nie zepsują prezentu."
+  defp safety(_type, [%{promo_only?: true} | _] = items),
+    do: "Karty promo są pewne, więc nawet " <> bad_luck(items)
 
-  defp safety(_type, _items),
-    do: "Karty spoza boosterów są pewne, więc nawet pechowe boostery nie zepsują prezentu."
+  defp safety(_type, items),
+    do: "Karty spoza boosterów są pewne, więc nawet " <> bad_luck(items)
+
+  defp bad_luck(items) do
+    if Enum.sum_by(items, & &1.boosters) == 1,
+      do: "pechowy booster nie zepsuje prezentu.",
+      else: "pechowe boostery nie zepsują prezentu."
+  end
 
   # A budget without a gift of its own: the smaller budget's gift when there is
   # one, else the nearest booster.
