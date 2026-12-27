@@ -41,6 +41,17 @@ TCG Cheap is a Phoenix/Ash application using standard Phoenix LiveView.
   add thin mass pages, keyword stuffing or invented ratings. Keep SEO notes
   out of the repo.
 
+## Scripts
+
+`scripts/` holds Python checks that agents run against the live site (Python 3 and curl, no packages; usage at the top
+of each file). They read public pages and files saved from MCP tools, and never write to production. Their input and
+results live outside the repository.
+
+- `catalogue_gaps.py`: which products lack pictures, contents, card numbers or pull rates.
+- `verify_barcodes.py`: whether the pages named as proof of a barcode really print it.
+- `contact_sheet.py`: many pictures on one page, to judge them by eye.
+- `search_watch.py`: Search Console numbers by page type and the watch on shipped changes.
+
 ## Project conventions
 
 - Conventions for Elixir, Ash and Phoenix are not repeated here: load the
