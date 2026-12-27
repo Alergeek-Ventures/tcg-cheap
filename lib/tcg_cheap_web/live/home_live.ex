@@ -251,7 +251,7 @@ defmodule TcgCheapWeb.HomeLive do
   # today's card sources, the spread its max and HomeLive's own bars.
   defp valid_cover?(%{cheapest: cheapest} = cover) when map_size(cover) <= 2 do
     (is_nil(cheapest) or leaflet_price(cheapest) != nil) and
-      (map_size(cover) == 1 or Map.get(cover, :edition) != nil)
+      (map_size(cover) == 1 or Map.get(cover, :edition) in Editions.all())
   end
 
   defp valid_cover?(%{record: record, record_image: image, today: today} = cover)
@@ -594,8 +594,6 @@ defmodule TcgCheapWeb.HomeLive do
   defp leaflet_price(_offer), do: nil
 
   # The leaflet's edition in the page's language, whatever the article's own.
-  defp edition_label(edition) when is_binary(edition), do: edition
-
   defp edition_label(edition) do
     language = Languages.get(Gettext.get_locale(TcgCheapWeb.Gettext))
     gettext("wersja %{edition}", edition: language.mid_sentence(Editions.label(edition)))
