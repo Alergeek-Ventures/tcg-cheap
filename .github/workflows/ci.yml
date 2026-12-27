@@ -231,7 +231,11 @@ jobs:
   deploy:
     name: Deploy production
     needs: [check, sentry-release]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # Waits for the Sentry release, but deploys without it too: a release that
+    # could not be announced to Sentry must not keep a checked commit back.
+    if: >-
+      !cancelled() && needs.check.result == 'success' &&
+      github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: linux-secure-big-x64
     timeout-minutes: 45
     environment: production
