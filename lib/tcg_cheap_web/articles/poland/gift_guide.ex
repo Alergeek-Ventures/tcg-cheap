@@ -942,7 +942,7 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
 
   defp contents_item(%{type: :other, quantity: quantity, name: name})
        when is_binary(name),
-       do: Format.number(quantity) <> " × " <> Format.recorded(name)
+       do: Format.number(quantity) <> " × " <> Format.recorded(name, quantity)
 
   defp contents_item(%{type: :other} = item),
     do: plural(item.quantity, ["element", "elementy", "elementów"])
@@ -953,7 +953,9 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
 
   defp contents_item(item) do
     name =
-      if item.type in @named_types and item.name, do: " " <> Format.recorded(item.name), else: ""
+      if item.type in @named_types and item.name,
+        do: " " <> Format.recorded(item.name, item.quantity),
+        else: ""
 
     count = if item.quantity == 1, do: "", else: Format.number(item.quantity) <> " "
 
