@@ -33,10 +33,6 @@ defmodule TcgCheapWeb.Articles.Poland.SoldOut do
   # Two tiles make a full row on a phone; four do on a wide screen.
   @tiles 4
 
-  # The page lists every Polish shop with stock, so its shop chip and its rows
-  # count the same shops.
-  @shop_rows 50
-
   # The publisher's statement, not a rule with a number in it; the page dates
   # it apart from the prices it reads every day. The date is the notice's own
   # "updated" day from the support page's API, not our reading day.
@@ -87,7 +83,8 @@ defmodule TcgCheapWeb.Articles.Poland.SoldOut do
 
   @impl true
   def data(region, _now) do
-    buy = Rows.where_to_buy(region, shops: @shop_rows)
+    # Every Polish shop with stock: the shop chip and the rows count the same.
+    buy = Rows.where_to_buy(region)
     booster = Rows.booster_prices(region)
     stock = SetStock.stock(region.market)
 
@@ -441,11 +438,13 @@ defmodule TcgCheapWeb.Articles.Poland.SoldOut do
   defp cheapest_chip(nil), do: nil
 
   # A Polish shop's offer comes first and one abroad, at its delivered price,
-  # stands in when there is none, so the chip's label names the scope it compares within.
+  # stands in when there is none, so the chip's label names the scope it compares
+  # within. The read covers English boosters of the newest sets only, and a
+  # Japanese or an older one can cost less.
   defp cheapest_chip(offer) do
     %{
-      label: "Najtańszy booster" <> scope(offer.basis),
-      value: Format.price(offer.price),
+      label: "Angielski booster z nowych zestawów" <> scope(offer.basis),
+      value: "od " <> Format.price(offer.price),
       caption: offer.set,
       detail: offer.shop
     }
