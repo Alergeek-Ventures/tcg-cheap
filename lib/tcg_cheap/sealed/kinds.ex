@@ -122,8 +122,14 @@ defmodule TcgCheap.Sealed.Kinds do
 
   defp category_kind(@booster, _words), do: :booster
 
-  defp category_kind(@display, words),
-    do: if("bundle" in words, do: :booster_bundle, else: :booster_box)
+  # Cardmarket keeps a display of bundles with the booster boxes.
+  defp category_kind(@display, words) do
+    cond do
+      "bundle" not in words -> :booster_box
+      "display" in words -> :case
+      true -> :booster_bundle
+    end
+  end
 
   defp category_kind(@elite_trainer_box, _words), do: :elite_trainer_box
   defp category_kind(@blister, _words), do: :blister
