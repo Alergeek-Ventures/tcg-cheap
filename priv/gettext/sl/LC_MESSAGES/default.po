@@ -1324,7 +1324,7 @@ msgstr "Običajna najnižja cena v zadnjih %{days} dneh: %{price}."
 #: lib/tcg_cheap_web/components/set_components.ex:107
 #: lib/tcg_cheap_web/page_markdown.ex:1262
 #, elixir-autogen
-msgid "Tego setu nikt jeszcze nie policzył: to szanse z wcześniejszego setu (%{set}), niezweryfikowane dla tego."
+msgid "Tego setu nikt jeszcze nie policzył: to szanse z wcześniejszego setu (%{set}), niezweryfikowane dla tego setu."
 msgstr "Tega seta še nihče ni preštel: to so verjetnosti iz prejšnjega seta (%{set}), za ta set nepreverjene."
 
 #: lib/tcg_cheap_web/components/contents_components.ex:405

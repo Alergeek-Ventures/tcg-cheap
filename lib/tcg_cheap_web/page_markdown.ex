@@ -1224,7 +1224,7 @@ defmodule TcgCheapWeb.PageMarkdown do
         Map.get(set, :smaller_pack?) && smaller_pack_note(set.standard_pack_size),
         pull_rates.borrowed_from &&
           gettext(
-            "Tego setu nikt jeszcze nie policzył: to szanse z wcześniejszego setu (%{set}), niezweryfikowane dla tego.",
+            "Tego setu nikt jeszcze nie policzył: to szanse z wcześniejszego setu (%{set}), niezweryfikowane dla tego setu.",
             set: pull_rates.borrowed_from
           ),
         # The sources go in after the doubled full stop is mended: a URL may hold "..".
