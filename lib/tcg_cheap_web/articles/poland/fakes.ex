@@ -199,7 +199,7 @@ defmodule TcgCheapWeb.Articles.Poland.Fakes do
           "symbolami energii, kolorami i krojem pisma.",
       callouts: [
         "Ramka: nierówna albo innej grubości niż na oryginale.",
-        "Nazwa: brak akcentu nad „é”.",
+        "Nazwa „Pokémon”: brak akcentu nad „e”.",
         "Symbole energii: za duże albo przesunięte.",
         "Kolory: inne niż na oryginale, zbyt blade albo zbyt jaskrawe.",
         "Krój pisma: inny niż na oryginale."
@@ -422,9 +422,9 @@ defmodule TcgCheapWeb.Articles.Poland.Fakes do
       %{
         title: "Sprawdź cenę",
         text:
-          "Za dobrą cenę strona uznaje ofertę co najmniej 5% niższą od trendu " <>
-            "Cardmarket bez dostawy, za normalną – najwyżej 10% wyższą od ceny na " <>
-            "Cardmarket pod ofertą, a za drogą – każdą wyższą."
+          "Strona ocenia cenę sklepu: dobra jest co najmniej 5% niższa od ceny na " <>
+            "Cardmarket bez wysyłki, normalna – najwyżej 10% wyższa od ceny na " <>
+            "Cardmarket widocznej pod ofertą, a każda wyższa to „Drogo”."
       }
     ]
   end
