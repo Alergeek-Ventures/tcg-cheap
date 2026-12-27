@@ -353,10 +353,6 @@ defmodule TcgCheapWeb.BrowseLive do
       loaded: length(rows),
       more?: more?,
       priority_product_id: nil,
-      # The line above the rows, as the markdown page states it: where no
-      # singles shop is at home, the delivery the shops abroad charge. The
-      # market's shops, not the rows', as more pages change no delivery.
-      cards_delivery_note: cards_delivery_note(Enum.map(Shops.singles_shops(market), & &1.key)),
       # The chosen set's banner above the list states the prices without
       # delivery, exactly as the markdown page's banner does: it renders for a
       # region whose shops sell singles, on a set with card prices.
@@ -384,7 +380,6 @@ defmodule TcgCheapWeb.BrowseLive do
     |> assign(:filters, filters)
     |> assign(:facets, facets)
     |> assign(:form, to_form(%{"q" => filters.query}))
-    |> assign(:cards_delivery_note, nil)
     |> assign(:cards_elsewhere?, false)
     |> assign(:cards_set_banner?, false)
     |> assign(:graded_any, false)
@@ -607,20 +602,13 @@ defmodule TcgCheapWeb.BrowseLive do
 
   # The line above a card list, in the page's words: its prices are the
   # Cardmarket trend, with "without delivery" stated exactly once: by the
-  # set's banner above when it renders, else by the delivery note that follows
-  # this line when that note is there, else by this line itself. The markdown
+  # set's banner above when it renders, else by this line itself. The markdown
   # page states it the same way.
-  defp cards_prices_note(delivery_note, set_banner?) do
-    [
-      if(set_banner? or not is_nil(delivery_note),
-        do: gettext("Cena to trend na Cardmarket w walucie tego kraju."),
-        else: gettext("Cena to trend na Cardmarket, bez wysyłki, w walucie tego kraju.")
-      ),
-      if(!set_banner?, do: delivery_note)
-    ]
-    |> Enum.reject(&is_nil/1)
-    |> Enum.join(" ")
-  end
+  defp cards_prices_note(true),
+    do: gettext("Cena to trend na Cardmarket w walucie tego kraju.")
+
+  defp cards_prices_note(false),
+    do: gettext("Cena to trend na Cardmarket, bez wysyłki, w walucie tego kraju.")
 
   # A card filter menu's closed label: the chosen band, or every price.
   defp band_choice(%{band: nil}), do: gettext("Wszystkie ceny")
@@ -986,7 +974,7 @@ defmodule TcgCheapWeb.BrowseLive do
                 id="guide-cards-prices-note"
                 class="guide-note guide-prices-note"
               >
-                {cards_prices_note(@cards_delivery_note, @cards_set_banner?)}
+                {cards_prices_note(@cards_set_banner?)}
               </p>
               <p
                 :if={

@@ -240,14 +240,11 @@ defmodule TcgCheapWeb.PageMarkdown do
   defp fact_line(%{value: value, label: label}), do: "#{value} #{label}"
 
   defp cards_groups(cards, groups, search, set_banner?) do
-    delivery = delivery_note(cards, set_banner?)
-
     [
       section(gettext("Karty"), [
         card_counter(groups),
-        cards_intro(set_banner?, not is_nil(delivery)),
+        cards_intro(set_banner?),
         card_prices(search),
-        delivery,
         cards_table(cards, Keyword.get(search, :shops_only, false)),
         cut_note(Keyword.get(search, :more?, false), length(cards), groups.count)
       ])
@@ -295,19 +292,6 @@ defmodule TcgCheapWeb.PageMarkdown do
 
   defp missing_note(_counts, _chosen?), do: nil
 
-  # The page states the delivery above the list of the region's shops, as the
-  # HTML page does, not of a page of its rows; a set page states it in its own
-  # copy.
-  # The banner above a set's list states the prices without delivery, so the
-  # line under it leaves that out and the list's own note on delivery with it.
-  defp delivery_note(_cards, true), do: nil
-
-  defp delivery_note(_cards, false),
-    do:
-      OfferComponents.cards_delivery_note(
-        Enum.map(Shops.singles_shops(Region.current().market), & &1.key)
-      )
-
   defp card_counter(groups),
     do: ListingComponents.card_count_label(groups.total, groups.stock, groups.main_count)
 
@@ -323,11 +307,10 @@ defmodule TcgCheapWeb.PageMarkdown do
 
   # The list's price basis, in the page's words above it, with where the whole
   # catalogue is. "Without delivery" stands exactly once: the set's banner
-  # above when it renders, else the list's delivery note below when it is
-  # shown, else this line itself.
-  defp cards_intro(set_banner?, delivery_shown?) do
-    [
-      if(set_banner? or delivery_shown?,
+  # above when it renders, else this line itself.
+  defp cards_intro(set_banner?) do
+    sentences([
+      if(set_banner?,
         do: gettext("Cena to trend na Cardmarket w walucie tego kraju."),
         else: gettext("Cena to trend na Cardmarket, bez wysyłki, w walucie tego kraju.")
       ),
