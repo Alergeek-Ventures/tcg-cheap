@@ -234,7 +234,7 @@ defmodule TcgCheapWeb.ShopsText do
   def singles_column?(shops), do: Enum.any?(shops, & &1.singles?)
 
   defp checked_cell(at),
-    do: gettext("ostatnie %{date}", date: checked_on(at))
+    do: gettext("ostatnie sprawdzenie: %{date}", date: checked_on(at))
 
   @doc "The day the guide last read the shop."
   @spec checked_on(DateTime.t()) :: String.t()

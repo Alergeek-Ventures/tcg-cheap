@@ -1774,6 +1774,11 @@ msgstr "jednom na %{packs}"
 msgid "szansy nie znamy"
 msgstr "šanse ne znamo"
 
+#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:655
+#, elixir-autogen, elixir-format
+msgid "tego setu nikt jeszcze nie policzył"
+msgstr "za ovaj set još nema provjerenih šansi"
+
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:499
 #, elixir-autogen, elixir-format
 msgid "wylosujesz średnio: "
@@ -5317,8 +5322,8 @@ msgstr "ponude, ništa na stanju"
 
 #: lib/tcg_cheap_web/shops_text.ex:237
 #, elixir-autogen, elixir-format
-msgid "ostatnie %{date}"
-msgstr "posljednja %{date}"
+msgid "ostatnie sprawdzenie: %{date}"
+msgstr "posljednja provjera: %{date}"
 
 #: lib/tcg_cheap_web/shops_text.ex:125
 #, elixir-autogen, elixir-format
@@ -5373,7 +5378,7 @@ msgstr "Sealed: na stanju %{products}."
 #: lib/tcg_cheap_web/shops_text.ex:69
 #, elixir-autogen, elixir-format
 msgid "Tabela obejmuje najnowsze sety, których booster śledzone sklepy miały lub mają: na stanie, w przedsprzedaży albo w zapisanej historii cen. Pomijamy sety, które nie mają boostera w katalogu. Cena to najtańsza oferta boostera. Stan z ostatniego sprawdzenia tych sklepów, nie z całego rynku."
-msgstr "Tablica obuhvaća najnovije setove čiji su booster praćene trgovine imale ili imaju: na stanju, u pretprodaji ili u spremljenoj povijesti cijena. Setove koji nemaju booster u katalogu izostavljamo. Cijena je najjeftinija ponuda boostera. Stanje je iz posljednje provjere tih trgovina, ne s cijelog tržišta."
+msgstr "Tablica obuhvaća najnovije setove čiji su booster praćene trgovine imale ili imaju: na stanju, u prednarudžbi ili u spremljenoj povijesti cijena. Setove koji nemaju booster u katalogu izostavljamo. Cijena je najjeftinija ponuda boostera. Stanje je iz posljednje provjere tih trgovina, ne s cijelog tržišta."
 
 #: lib/tcg_cheap_web/format.ex:381
 #, elixir-autogen, elixir-format

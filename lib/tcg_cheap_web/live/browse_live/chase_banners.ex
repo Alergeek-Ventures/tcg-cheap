@@ -188,6 +188,10 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
     default: true,
     doc: "the set's cards come in boosters, not a promo set's (`SetCards.read/3`)"
 
+  attr :borrowed?, :boolean,
+    default: false,
+    doc: "the page's odds are another set's, so the banner states none and says why"
+
   def set_chase(assigns) do
     assigns =
       assign(assigns,
@@ -381,6 +385,7 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
           booster={@top_booster}
           variant={@variant}
           pulled?={@pulled?}
+          borrowed?={@borrowed?}
           id_suffix=""
           eager?={true}
         />
@@ -395,6 +400,7 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
   attr :booster, :map, required: true
   attr :variant, :atom, default: :set_page
   attr :pulled?, :boolean, default: true
+  attr :borrowed?, :boolean, default: false
   attr :bare?, :boolean, default: false, doc: "the footnote says that no price has delivery in it"
   attr :id_suffix, :string, default: ""
   attr :eager?, :boolean, default: true
@@ -443,14 +449,14 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
         class="set-chase-side set-chase-pull"
         navigate={Paths.product(@top_booster.product.slug)}
       >
-        <.chase_pull_copy top={@top} booster={@top_booster} />
+        <.chase_pull_copy top={@top} booster={@top_booster} borrowed?={@borrowed?} />
       </.link>
       <p
         :if={@pulled? && (!@top.packs || !@top_booster)}
         id={"set-chase-pull#{@id_suffix}"}
         class="set-chase-side set-chase-pull"
       >
-        <.chase_pull_copy top={@top} booster={@top_booster} />
+        <.chase_pull_copy top={@top} booster={@top_booster} borrowed?={@borrowed?} />
       </p>
       <span :if={@pulled?} class="set-chase-or" aria-hidden="true">{gettext("albo")}</span>
       <.link
@@ -517,7 +523,10 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
                 class="set-chase-chip set-chase-chip-pull"
                 navigate={Paths.product(top_booster(top, @booster).product.slug)}
               >
-                <span class="sr-only">{gettext("wylosujesz średnio: ")}</span>{chase_pull_short(top)}
+                <span class="sr-only">{gettext("wylosujesz średnio: ")}</span>{chase_pull_short(
+                  top,
+                  @borrowed?
+                )}
               </.link>
               <span
                 :if={@pulled? && (!top.packs || !top_booster(top, @booster))}
@@ -526,7 +535,10 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
                   !top.packs && "set-chase-chip-unknown"
                 ]}
               >
-                <span class="sr-only">{gettext("wylosujesz: ")}</span>{chase_pull_short(top)}
+                <span class="sr-only">{gettext("wylosujesz: ")}</span>{chase_pull_short(
+                  top,
+                  @borrowed?
+                )}
               </span>
               <.link
                 class="set-chase-chip set-chase-chip-buy"
@@ -603,13 +615,14 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
 
   attr :top, :map, required: true
   attr :booster, :map, required: true
+  attr :borrowed?, :boolean, required: true
 
   defp chase_pull_copy(assigns) do
     ~H"""
     <%= cond do %>
       <% is_nil(@top.packs) -> %>
         <span class="set-chase-label">{gettext("Wylosujesz?")}</span>
-        <strong class="set-chase-unknown">{gettext("szansy nie znamy")}</strong>
+        <strong class="set-chase-unknown">{unknown_odds(@borrowed?)}</strong>
       <% @top.cost -> %>
         <span class="set-chase-label">{gettext("Wylosujesz średnio za")}</span>
         <strong>{Format.about(@top.cost)}</strong>
@@ -631,11 +644,16 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
   defp chase_booster_state(%{preorder?: true}), do: gettext("booster w przedsprzedaży")
   defp chase_booster_state(_booster), do: gettext("boostera nie ma teraz na stanie")
 
-  defp chase_pull_short(%{packs: nil}), do: gettext("szansy nie znamy")
-  defp chase_pull_short(%{cost: %Decimal{} = cost}), do: Format.about(cost)
+  defp chase_pull_short(%{packs: nil}, borrowed?), do: unknown_odds(borrowed?)
+  defp chase_pull_short(%{cost: %Decimal{} = cost}, _borrowed?), do: Format.about(cost)
 
-  defp chase_pull_short(%{packs: packs}),
+  defp chase_pull_short(%{packs: packs}, _borrowed?),
     do: gettext("raz na %{packs}", packs: Format.packs(packs))
+
+  # The table below a banner may show an earlier set's odds: "unknown" would
+  # contradict it, so the banner says what the table's note does.
+  defp unknown_odds(true), do: gettext("tego setu nikt jeszcze nie policzył")
+  defp unknown_odds(false), do: gettext("szansy nie znamy")
 
   @doc false
   def chase_identity(card),

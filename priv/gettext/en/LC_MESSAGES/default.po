@@ -1737,6 +1737,11 @@ msgstr "once every %{packs}"
 msgid "szansy nie znamy"
 msgstr "odds are unknown"
 
+#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:655
+#, elixir-autogen, elixir-format
+msgid "tego setu nikt jeszcze nie policzył"
+msgstr "nobody has counted this set yet"
+
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:499
 #, elixir-autogen, elixir-format
 msgid "wylosujesz średnio: "
@@ -5262,8 +5267,8 @@ msgstr "offers, none in stock"
 
 #: lib/tcg_cheap_web/shops_text.ex:237
 #, elixir-autogen, elixir-format
-msgid "ostatnie %{date}"
-msgstr "latest %{date}"
+msgid "ostatnie sprawdzenie: %{date}"
+msgstr "last checked %{date}"
 
 #: lib/tcg_cheap_web/shops_text.ex:125
 #, elixir-autogen, elixir-format
