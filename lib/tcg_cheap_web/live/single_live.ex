@@ -418,7 +418,13 @@ defmodule TcgCheapWeb.SingleLive do
                 )}</span>
               </p>
               <.old_card_note :if={@old_card? && (@primary.reference || @trend)} />
-              <div class="verdict-more">
+              <%!-- Without a price there is nothing the method would explain. --%>
+              <div
+                :if={
+                  @primary.cheapest || @primary.reference || @trend || @primary.variant == :special
+                }
+                class="verdict-more"
+              >
                 <.verdict_method id="single-method">
                   <%!-- It explains the cheapest offer's comparison, so not without one. --%>
                   <p :if={@primary.cheapest && @primary.verdict != :unknown}>
