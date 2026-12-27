@@ -4728,11 +4728,6 @@ msgstr "ni ponudb brez gradinga na zalogi"
 msgid "od %{price} – %{shop}"
 msgstr "od %{price} – %{shop}"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1368
-#, elixir-autogen
-msgid "Żaden sklep nie ma teraz tej karty."
-msgstr "Nobena trgovina te karte trenutno nima."
-
 #: lib/tcg_cheap_web/format.ex:451
 #, elixir-autogen
 msgid "%{number} sklepu"

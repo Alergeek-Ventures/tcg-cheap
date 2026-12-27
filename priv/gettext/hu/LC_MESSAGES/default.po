@@ -4604,11 +4604,6 @@ msgstr "nincs raktáron nem gradelt példány"
 msgid "od %{price} – %{shop}"
 msgstr "%{price}-tól – %{shop}"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1368
-#, elixir-autogen
-msgid "Żaden sklep nie ma teraz tej karty."
-msgstr "Most egyik boltban sincs meg ez a kártya."
-
 #: lib/tcg_cheap_web/format.ex:451
 #, elixir-autogen
 msgid "%{number} sklepu"

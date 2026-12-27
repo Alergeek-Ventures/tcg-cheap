@@ -4604,11 +4604,6 @@ msgstr "no ungraded offers in stock"
 msgid "od %{price} – %{shop}"
 msgstr "from %{price} – %{shop}"
 
-#: lib/tcg_cheap_web/page_markdown.ex:1368
-#, elixir-autogen
-msgid "Żaden sklep nie ma teraz tej karty."
-msgstr "No shop has this card right now."
-
 #: lib/tcg_cheap_web/format.ex:451
 #, elixir-autogen
 msgid "%{number} sklepu"
