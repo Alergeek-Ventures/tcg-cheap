@@ -114,7 +114,8 @@ defmodule TcgCheapWeb.Articles.Hungary.WhereToBuy do
           "kártya oldalán látod.",
       abroad_heading: "Külföldi boltok",
       abroad_none: abroad_none(rows.abroad_total),
-      abroad_basis: "%{count} külföldi bolt szállítási díját ismerjük; alább a legolcsóbbak.",
+      abroad_basis:
+        "%{count} külföldi bolt szállítási díját ismerjük; alább a legolcsóbbal kezdve.",
       abroad_unpriced: abroad_unpriced(rows.unpriced_abroad),
       # https://unicorncards.co.uk/international_shipping (2026-12-26): VAT and
       # import duties are prepaid on orders to the EU (IOSS, so up to 150 EUR).
