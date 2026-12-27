@@ -389,7 +389,7 @@ defmodule TcgCheapWeb.MarkdownController do
 
           history =
             Cards.History.of(
-              card.cardmarket_id,
+              card,
               Cards.Guide.primary(page).variant,
               page.rate,
               market
