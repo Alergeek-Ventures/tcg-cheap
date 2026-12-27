@@ -88,7 +88,7 @@ defmodule TcgCheapWeb.ShopsText do
 
   @doc "A set's cell where none of the column's shops has its booster today."
   @spec set_absent() :: String.t()
-  def set_absent, do: gettext("brak na stanie")
+  def set_absent, do: gettext("brak ofert")
 
   @doc "An offer's shop, and abroad where that shop ships from: \"Bulbazard, z Czech\"."
   @spec set_shop(map()) :: String.t()
