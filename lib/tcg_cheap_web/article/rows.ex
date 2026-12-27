@@ -270,6 +270,7 @@ defmodule TcgCheapWeb.Article.Rows do
   the same count the buying-abroad page prints, and `abroad_total` every shop
   abroad that ships here; `unpriced_abroad` is the difference between them,
   because only a price with a delivery rate can be compared with a home shop's.
+  A shop abroad without current offers is in none of them.
   """
   @spec where_to_buy(TcgCheapWeb.Region.t(), keyword()) :: TcgCheapWeb.Article.Layouts.buy_rows()
   def where_to_buy(%TcgCheapWeb.Region{} = region, opts \\ []) do
@@ -284,7 +285,8 @@ defmodule TcgCheapWeb.Article.Rows do
     singles = singles(directory.shops)
     shop_limit = Keyword.get(opts, :shops)
     abroad_limit = Keyword.get(opts, :abroad)
-    priced = priced_abroad(directory.abroad)
+    abroad = with_offers(directory.abroad)
+    priced = priced_abroad(abroad)
 
     %{
       today: page.today,
@@ -297,9 +299,9 @@ defmodule TcgCheapWeb.Article.Rows do
       free_from: min_price(shops, & &1.free_shipping_from),
       shops: shops |> take(shop_limit) |> Enum.map(&shop_row/1),
       abroad: length(priced),
-      abroad_total: length(directory.abroad),
+      abroad_total: length(abroad),
       abroad_shops: priced |> take(abroad_limit) |> Enum.map(&abroad_row/1),
-      unpriced_abroad: length(directory.abroad) - length(priced),
+      unpriced_abroad: length(abroad) - length(priced),
       singles_count: length(singles),
       singles_names: Enum.map(singles, & &1.name),
       cheapest_booster: page.cheapest_domestic
@@ -428,7 +430,8 @@ defmodule TcgCheapWeb.Article.Rows do
   def delivery_abroad(%TcgCheapWeb.Region{} = region, opts \\ []) do
     page = BoosterGuide.guide(region.market)
     directory = ShopDirectory.directory(region.market)
-    priced = priced_abroad(directory.abroad)
+    abroad = with_offers(directory.abroad)
+    priced = priced_abroad(abroad)
 
     shops =
       priced
@@ -438,7 +441,7 @@ defmodule TcgCheapWeb.Article.Rows do
     %{
       today: directory.on,
       count: length(priced),
-      unpriced: Enum.count(directory.abroad, &is_nil(&1.delivery)),
+      unpriced: Enum.count(abroad, &is_nil(&1.delivery)),
       cheapest: List.first(shops),
       free_from: min_price(priced, & &1.delivery.free_shipping_from),
       stock: Enum.sum(Enum.map(priced, &(&1.sealed.in_stock + &1.singles.in_stock))),
@@ -915,6 +918,11 @@ defmodule TcgCheapWeb.Article.Rows do
       delivery: shop.delivery.shipping_from
     }
   end
+
+  # A shop whose last read has expired, or matched nothing, has no offer on any
+  # page, so a guide does not send a buyer there.
+  defp with_offers(shops),
+    do: Enum.filter(shops, &(&1.sealed.offers + &1.singles.offers > 0))
 
   # The shops abroad whose delivery to the market is known, the cheapest
   # first; one whose delivery is unknown is counted, not priced.
