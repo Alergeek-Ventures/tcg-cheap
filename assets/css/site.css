@@ -1956,7 +1956,7 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
 .guide-world .home-cover-price { color: var(--leaflet-red); display: grid; inset-block-start: 8%; inset-inline-start: 6%; line-height: 1; position: absolute; z-index: 1; }
 .guide-world .home-cover-price span { font: 700 clamp(1.1rem, 1rem + .4vw, 1.35rem)/1 "Barlow Condensed", sans-serif; }
 .guide-world .home-cover-price strong { font: 700 clamp(2.4rem, 2rem + 1.6vw, 3.4rem)/.9 "Barlow Condensed", sans-serif; letter-spacing: -.01em; white-space: nowrap; }
-.guide-world .home-cover-edition { display: block; font: 700 clamp(.7rem, .66rem + .2vw, .85rem)/1.2 "Barlow Condensed", sans-serif; letter-spacing: .04em; margin-block-start: .2rem; text-transform: uppercase; }
+.guide-world .home-cover-price .home-cover-edition { display: block; font: 700 clamp(.7rem, .66rem + .2vw, .85rem)/1.2 "Barlow Condensed", sans-serif; letter-spacing: .04em; margin-block-start: .2rem; text-transform: uppercase; }
 /* Drawn foil packs fanned beside the price, each its own run of holographic foil. */
 .guide-world .home-cover-packs { display: grid; grid-template: 100% / 100%; inset: 22% 4% 10% 60%; place-items: center; position: absolute; }
 .guide-world .home-cover-pack { block-size: 100%; filter: drop-shadow(.25rem .3rem 0 var(--ink)); grid-area: 1 / 1; inline-size: auto; overflow: visible; }
