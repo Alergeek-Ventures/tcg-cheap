@@ -525,6 +525,10 @@ defmodule TcgCheapWeb.Format do
   defp with_currency(amount, "€") do
     if Region.current().euro_sign_first,
       do: "€" <> amount,
+  @doc ~S'A number already written out, with its percent sign as the page language sets it: "8,3%", "8,3 %".'
+  @spec percent(String.t() | integer()) :: String.t()
+  def percent(number), do: "#{number}#{language().percent_space()}%"
+
       else: language().with_currency(amount, "€")
   end
 

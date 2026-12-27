@@ -36,4 +36,7 @@ defmodule TcgCheapWeb.Languages.Swedish do
 
   @impl true
   def thousands_separator, do: @nbsp
+
+  @impl true
+  def percent_space, do: @nbsp
 end

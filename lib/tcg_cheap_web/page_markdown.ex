@@ -107,7 +107,7 @@ defmodule TcgCheapWeb.PageMarkdown do
 
     product = link(deal.product.name, Paths.url(Paths.product(deal.product.slug)))
 
-    percent = if(deal.percent, do: " (−#{deal.percent}%)", else: "")
+    percent = if(deal.percent, do: " (−#{Format.percent(deal.percent)})", else: "")
 
     # A typical price with delivery is no price shops "usually" ask: the line
     # keeps its percent and makes no such claim.
@@ -613,8 +613,8 @@ defmodule TcgCheapWeb.PageMarkdown do
 
   defp spread_share(count, total) do
     case round(count * 100 / total) do
-      0 when count > 0 -> "<1%"
-      share -> "#{share}%"
+      0 when count > 0 -> "<" <> Format.percent(1)
+      share -> Format.percent(share)
     end
   end
 

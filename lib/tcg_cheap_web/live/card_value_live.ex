@@ -588,12 +588,12 @@ defmodule TcgCheapWeb.CardValueLive do
     end
   end
 
-  defp percent(0, _total), do: "0%"
+  defp percent(0, _total), do: Format.percent(0)
 
   defp percent(count, total) do
     case round(count * 100 / total) do
-      0 -> "<1%"
-      share -> "#{share}%"
+      0 -> "<" <> Format.percent(1)
+      share -> Format.percent(share)
     end
   end
 

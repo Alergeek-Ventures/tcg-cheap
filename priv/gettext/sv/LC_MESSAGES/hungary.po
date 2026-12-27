@@ -94,7 +94,7 @@ msgstr "Priserna kommer från butikernas publika produktflöden, som hämtas en 
 #: lib/tcg_cheap/countries/hungary.ex:198
 #, elixir-autogen, elixir-format
 msgid "Dobra cena to najwyżej 95% typowej, normalna najwyżej 110%, powyżej jest drogo. Dobra cena musi też być najwyżej 95% zwykłej ceny produktu z ostatnich %{window} dni i trendu Cardmarket w forintach (po kursach NBP) z przesyłką z Niemiec, gdy są znane."
-msgstr "Bra pris är högst 95% av det typiska priset, normalt pris högst 110%, över det är det dyrt. Ett bra pris måste också vara högst 95% av produktens vanliga pris de senaste %{window} dagarna och av Cardmarket-trenden i forint (enligt NBP:s kurser) med frakt från Tyskland, när de är kända."
+msgstr "Bra pris är högst 95 % av det typiska priset, normalt pris högst 110 %, över det är det dyrt. Ett bra pris måste också vara högst 95 % av produktens vanliga pris de senaste %{window} dagarna och av Cardmarket-trenden i forint (enligt NBP:s kurser) med frakt från Tyskland, när de är kända."
 
 #: lib/tcg_cheap/countries/hungary.ex:68
 #, elixir-autogen, elixir-format
@@ -154,7 +154,7 @@ msgstr "Saknas i butiker som skickar till Ungern"
 #: lib/tcg_cheap/countries/hungary.ex:135
 #, elixir-autogen, elixir-format
 msgid "Porównujemy najtańszą ofertę z ceną na Cardmarket z wysyłką: według niej sklepy wyceniają karty. Dobra cena jest co najmniej 5% niższa od niej i od samej ceny na Cardmarket bez wysyłki, normalna – najwyżej 10% wyższa od ceny z wysyłką, wyższa – drogo. Ceny węgierskich sklepów są bez dostawy, zagranicznych – z wysyłką na Węgry."
-msgstr "Vi jämför det billigaste erbjudandet med priset på Cardmarket inklusive frakt: butikerna sätter kortpriser efter det. Ett bra pris ligger minst 5 % under både det och Cardmarket-priset utan frakt, normalt högst 10 % över priset med frakt, högre är dyrt. Ungerska butikers priser är utan frakt, utländska butikers med frakt till Ungern."
+msgstr "Vi jämför det billigaste erbjudandet med priset på Cardmarket inklusive frakt: butikerna sätter kortpriser efter det. Ett bra pris ligger minst 5 % under både det och Cardmarket-priset utan frakt, normalt högst 10 % över priset med frakt, högre är dyrt. Ungerska butikers priser är utan frakt, utländska butikers med frakt till Ungern."
 
 #: lib/tcg_cheap/countries/hungary.ex:260
 #, elixir-autogen, elixir-format

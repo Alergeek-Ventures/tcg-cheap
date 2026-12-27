@@ -38,4 +38,7 @@ defmodule TcgCheapWeb.Languages.Hungarian do
   def thousands_separator, do: @nbsp
 
   defp month(date), do: Enum.at(@months, date.month - 1)
+
+  @impl true
+  def percent_space, do: ""
 end

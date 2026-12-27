@@ -36,4 +36,7 @@ defmodule TcgCheapWeb.Languages.Portuguese do
 
   @impl true
   def thousands_separator, do: @nbsp
+
+  @impl true
+  def percent_space, do: @nbsp
 end

@@ -82,7 +82,7 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
               <span class="set-chase-detail">{RegionText.cardmarket_delivery()}</span>
           <% end %>
         </p>
-        <span :if={@percent} class="set-chase-or">{"−#{@percent}%"}</span>
+        <span :if={@percent} class="set-chase-or">{"−" <> Format.percent(@percent)}</span>
         <.link
           id="set-chase-buy"
           class="set-chase-side set-chase-buy"
