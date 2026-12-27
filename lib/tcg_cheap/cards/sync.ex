@@ -367,12 +367,21 @@ defmodule TcgCheap.Cards.Sync do
        do: %{
          tcgdex_id: id,
          number: number,
-         name: name,
+         name: english_name(name),
          rarity: rarity(card["rarity"]),
          variants: variants(card["variants"])
        }
 
   defp card(_incomplete, _set_id), do: nil
+
+  # TCGdex names a few English cards in Japanese, with the English name in
+  # brackets: "ナッシー[Exeggutor]".
+  defp english_name(name) do
+    case Regex.run(~r/^[\p{Han}\p{Hiragana}\p{Katakana}ー]+\[([^\[\]]+)\]$/u, name) do
+      [_name, english] -> english
+      nil -> name
+    end
+  end
 
   defp rarity("None"), do: nil
   defp rarity("" <> rarity), do: rarity
