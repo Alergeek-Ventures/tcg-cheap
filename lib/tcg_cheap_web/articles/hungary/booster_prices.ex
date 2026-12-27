@@ -79,7 +79,7 @@ defmodule TcgCheapWeb.Articles.Hungary.BoosterPrices do
   def cover(%{cheapest: nil}), do: %{cheapest: nil}
 
   def cover(data) do
-    %{cheapest: Map.get(data, :cheapest), edition: "angol kiadás"}
+    %{cheapest: Map.get(data, :cheapest), edition: :en}
   end
 
   @impl true
@@ -111,8 +111,8 @@ defmodule TcgCheapWeb.Articles.Hungary.BoosterPrices do
       lead_both:
         "A legolcsóbb booster az általunk követett legújabb szettekben ma a %{set} " <>
           "szettből angol kiadásban: %{price} szállítási díj nélkül, magyar boltban, " <>
-          "%{shop} kínálatában. Külföldről a legolcsóbb %{abroad_set} a Magyarországra " <>
-          "szállítással %{abroad_price}, %{abroad_shop} kínálatában.",
+          "%{shop} kínálatában. Külföldről a legolcsóbb: %{abroad_set} booster, " <>
+          "%{abroad_price} a Magyarországra szállítással, %{abroad_shop} kínálatában.",
       lead_none: "Ma egyik figyelt boltban sincs raktáron angol booster.",
       cheapest_label: cheapest_label(rows.cheapest),
       sets_heading: "A legújabb szettek boosterárai",
