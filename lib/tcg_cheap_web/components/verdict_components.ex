@@ -381,7 +381,7 @@ defmodule TcgCheapWeb.VerdictComponents do
           <span :if={@converted? && @eur_rate}>
             {euro_rate_note(@eur_rate)}
           </span>
-          <span :if={@product.cardmarket_added_on} id="product-added">
+          <span :if={listed_since?(@product.cardmarket_added_on)} id="product-added">
             {gettext("Na Cardmarket od %{date}.", date: Format.date(@product.cardmarket_added_on))
             |> Format.sentence()}
           </span>
@@ -406,6 +406,13 @@ defmodule TcgCheapWeb.VerdictComponents do
     </section>
     """
   end
+
+  # Cardmarket's filler for a product whose listing day it does not know: the
+  # next earliest day in its catalogue is years later.
+  @unknown_listing_day ~D[2007-01-01]
+
+  defp listed_since?(nil), do: false
+  defp listed_since?(date), do: date != @unknown_listing_day
 
   @doc """
   Whether the current region prices in euro, as Cardmarket does: its
