@@ -393,7 +393,9 @@ defmodule TcgCheap.Cards.Matcher do
     parsed =
       case agreed do
         [card] ->
-          residual = print_words(parsed.title, card.name)
+          # Without the code and number that found the card: "LOT 158" is Lost
+          # Thunder's, not a lot of cards.
+          residual = parsed |> identity_title() |> print_words(card.name)
 
           Map.merge(parsed, %{
             not_a_card: Regex.match?(not_card_regex(), residual),
