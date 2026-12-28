@@ -18,6 +18,15 @@ RUN mix local.hex --force && mix local.rebar --force \
     && mix deps.get --only prod \
     && mix deps.compile
 
+# The tailwind package's own download allows a chain of two intermediate
+# certificates and GitHub's has three, so curl fetches the binary: the version
+# in config/config.exs, with the checksum from its release's sha256sums.txt.
+ENV MIX_TAILWIND_PATH=/usr/local/bin/tailwindcss
+RUN curl --proto '=https' --tlsv1.2 -sSfL -o "$MIX_TAILWIND_PATH" \
+      https://github.com/tailwindlabs/tailwindcss/releases/download/v4.3.3/tailwindcss-linux-x64 \
+    && echo "dc61b3ac6b8c9ca874c0cc4c57b2409791a64c5540404ca5f5367360babc313a  $MIX_TAILWIND_PATH" | sha256sum -c - \
+    && chmod +x "$MIX_TAILWIND_PATH"
+
 COPY lib ./lib
 COPY priv ./priv
 COPY assets ./assets
