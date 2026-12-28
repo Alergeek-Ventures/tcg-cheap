@@ -62,12 +62,13 @@ defmodule TcgCheap.Cards.Matcher do
   # Patterned and stamped printings, including the stamped promos of Play!
   # Pokémon prize packs ("PPS7"), Pokémon Day, holiday calendars
   # ("Snowflake"), store events ("GameStop", "Thank you"), tournament
-  # placements ("TOP 32"), the decks' and blisters' cracked ice foil and
+  # placements ("TOP 32"), the decks' and blisters' cracked ice foil,
+  # promos in another foil than the set's card ("Alternate Holo Promo") and
   # Pokémon GO's peelable Ditto.
   defp special_regex,
     do:
       CompiledRegex.get(fn ->
-        ~r/\b((poke|master|quick|dusk|friend|love)\s*ball(pattern)?|ball pattern|energy\s*(symbol|pattern)|stamped|stamp|cosmos|cosmic holo|galaxy holo|galactic holo|holo energy pattern|rocket reverse|prize pack|pps\s*\d+|pokemon day|snowflake|gamestop|cracked ice|thank you|peelable|top\s*(4|8|16|32|64|128))\b/
+        ~r/\b((poke|master|quick|dusk|friend|love)\s*ball(pattern)?|ball pattern|energy\s*(symbol|pattern)|stamped|stamp|cosmos|cosmic holo|galaxy holo|galactic holo|holo energy pattern|rocket reverse|prize pack|pps\s*\d+|pokemon day|snowflake|gamestop|cracked ice|alt(ernate)? holo|thank you|peelable|top\s*(4|8|16|32|64|128))\b/
       end)
 
   # Celebrations' Classic Collection is 25 reprints of older cards, and shops
