@@ -6000,6 +6000,11 @@ msgstr "vandaag bij geen enkele winkel die we controleren"
 msgid "%{shop} ma ją za %{price} bez dostawy"
 msgstr "%{shop} heeft hem voor %{price} zonder verzending"
 
+#: lib/tcg_cheap_web/live/deck_live.ex:593
+#, elixir-autogen, elixir-format
+msgid "%{shop} ma %{print} za %{price} bez dostawy"
+msgstr "%{shop} heeft %{print} voor %{price} zonder verzending"
+
 #: lib/tcg_cheap_web/deck_text.ex:9
 #, elixir-autogen, elixir-format
 msgid "Ile kosztuje twoja talia"

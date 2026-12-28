@@ -6126,6 +6126,11 @@ msgstr "danes je nima nobena trgovina, ki jo preverjamo"
 msgid "%{shop} ma ją za %{price} bez dostawy"
 msgstr "%{shop} jo ima za %{price} brez dostave"
 
+#: lib/tcg_cheap_web/live/deck_live.ex:593
+#, elixir-autogen, elixir-format
+msgid "%{shop} ma %{print} za %{price} bez dostawy"
+msgstr "%{shop} ima %{print} za %{price} brez dostave"
+
 #: lib/tcg_cheap_web/deck_text.ex:9
 #, elixir-autogen, elixir-format
 msgid "Ile kosztuje twoja talia"
