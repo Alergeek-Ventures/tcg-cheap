@@ -107,9 +107,8 @@ defmodule TcgCheap.Cards.PullRates.Rate do
   def across_packs(rate, count) when is_integer(count) and count > 0 do
     case odds(rate) do
       {:per_pack, cards} when cards >= 1 -> :guaranteed
-      {:one_in, packs, _about?} -> combined(1 / Decimal.to_float(packs), count)
-      {:hits, percent, _hits, _packs} -> combined(Decimal.to_float(percent) / 100, count)
-      _ -> nil
+      nil -> nil
+      _odds -> rate |> percent() |> Decimal.to_float() |> Kernel./(100) |> combined(count)
     end
   end
 
