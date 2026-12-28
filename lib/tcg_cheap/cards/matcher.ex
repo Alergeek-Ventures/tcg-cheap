@@ -197,6 +197,10 @@ defmodule TcgCheap.Cards.Matcher do
   # Scarlet & Violet promos and the two Shiny Vaults.
   @sv_number_sets ~w(svp sma swsh4.5sv)
 
+  # The basic energies of the Scarlet & Violet and Mega Evolution packs, which
+  # are numbered in sets of their own.
+  @energy_sets ~w(sve mee)
+
   # English promo set labels. A bare "SvP Promo" is left out: it also labels
   # Japanese "053/SV-P" numbering.
   defp promo_labels,
@@ -1015,12 +1019,23 @@ defmodule TcgCheap.Cards.Matcher do
   # A promo number names the card, and a set beside it ("SM213 - Black Star
   # Promo - Hidden Fates") is the release the promo came with, unless that set
   # could be the same card. That takes the word promo or a number of three
-  # characters: "SM4 Crimson Invasion" is that set's code. Any other label has
-  # to be the card's own set.
+  # characters: "SM4 Crimson Invasion" is that set's code. An energy's own code
+  # names it beside the set whose packs it came in just as well. Any other label
+  # has to be the card's own set.
   defp title_labels_agree?(labels, card, parsed, index) do
     Enum.all?(labels, &related_set?(card.set, &1.id)) or
-      (card.why == :promo and promo_form?(parsed) and no_rival?(labels, card, index))
+      (((card.why == :promo and promo_form?(parsed)) or pack_energy?(card, parsed)) and
+         no_rival?(labels, card, index))
   end
+
+  # The energy sets list a plain and a reverse print only, so a title that says
+  # just "holo" beside a pack's set sells a foil we have no print or price for.
+  defp pack_energy?(%{why: :abbreviation, set: set}, parsed) when set in @energy_sets,
+    do:
+      parsed.variant != :normal or
+        not Regex.match?(CompiledRegex.get(fn -> ~r/\bholo\b/ end), parsed.normalized_title)
+
+  defp pack_energy?(_card, _parsed), do: false
 
   defp promo_form?(parsed),
     do:
