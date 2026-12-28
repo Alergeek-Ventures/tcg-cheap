@@ -213,5 +213,5 @@ msgstr "The figures are the products of the shop's latest check; not all of them
 
 #: lib/tcg_cheap/countries/netherlands.ex:214
 #, elixir-autogen, elixir-format
-msgid "Przy mniej niż trzech sklepach oceniamy cenę względem trendu Cardmarket z wysyłką w euro; gdy Cardmarket nie podaje ceny, oceny nie wystawiamy."
-msgstr "With fewer than three shops we rate the price against the Cardmarket trend with delivery in euro; when Cardmarket gives no price, we give no verdict."
+msgid "Przy mniej niż trzech sklepach do porównania oceniamy cenę względem trendu Cardmarket z wysyłką w euro; gdy Cardmarket nie podaje ceny, oceny nie wystawiamy."
+msgstr "With fewer than three shops to compare, we rate the price against the Cardmarket trend with delivery in euro; when Cardmarket gives no price, we give no verdict."

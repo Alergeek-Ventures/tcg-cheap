@@ -213,5 +213,5 @@ msgstr "A számok a bolt legutóbbi ellenőrzésének termékei; nem mindegyiket
 
 #: lib/tcg_cheap/countries/sweden.ex:218
 #, elixir-autogen, elixir-format
-msgid "Przy mniej niż trzech sklepach oceniamy cenę względem trendu Cardmarket z wysyłką w koronach; gdy Cardmarket nie podaje ceny, oceny nie wystawiamy."
-msgstr "Háromnál kevesebb bolt esetén a szállítással növelt Cardmarket-trendhez mérjük az árat koronában; ha a Cardmarket nem ad meg árat, nem adunk értékelést."
+msgid "Przy mniej niż trzech sklepach do porównania oceniamy cenę względem trendu Cardmarket z wysyłką w koronach; gdy Cardmarket nie podaje ceny, oceny nie wystawiamy."
+msgstr "Háromnál kevesebb összehasonlítható bolt esetén a szállítással növelt Cardmarket-trendhez mérjük az árat koronában; ha a Cardmarket nem ad meg árat, nem adunk értékelést."

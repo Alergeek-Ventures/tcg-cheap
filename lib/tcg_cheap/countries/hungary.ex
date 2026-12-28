@@ -205,7 +205,7 @@ defmodule TcgCheap.Countries.Hungary do
       few_shops:
         dgettext(
           "hungary",
-          "Przy mniej niż trzech sklepach oceniamy cenę względem trendu Cardmarket z wysyłką w forintach; gdy Cardmarket nie podaje ceny, oceny nie wystawiamy."
+          "Przy mniej niż trzech sklepach do porównania oceniamy cenę względem trendu Cardmarket z wysyłką w forintach; gdy Cardmarket nie podaje ceny, oceny nie wystawiamy."
         )
     }
 

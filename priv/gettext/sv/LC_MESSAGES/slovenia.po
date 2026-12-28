@@ -213,5 +213,5 @@ msgstr "Siffrorna är produkterna från butikens senaste kontroll; alla behöver
 
 #: lib/tcg_cheap/countries/slovenia.ex:206
 #, elixir-autogen, elixir-format
-msgid "Przy mniej niż trzech sklepach oceniamy cenę względem trendu Cardmarket z wysyłką w euro; gdy Cardmarket nie podaje ceny, oceny nie wystawiamy."
-msgstr "Med färre än tre butiker bedömer vi priset mot Cardmarket-trenden med frakt i euro; när Cardmarket inte anger något pris ger vi inget omdöme."
+msgid "Przy mniej niż trzech sklepach do porównania oceniamy cenę względem trendu Cardmarket z wysyłką w euro; gdy Cardmarket nie podaje ceny, oceny nie wystawiamy."
+msgstr "Med färre än tre butiker att jämföra bedömer vi priset mot Cardmarket-trenden med frakt i euro; när Cardmarket inte anger något pris ger vi inget omdöme."

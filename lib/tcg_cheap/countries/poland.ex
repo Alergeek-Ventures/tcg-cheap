@@ -217,7 +217,7 @@ defmodule TcgCheap.Countries.Poland do
       good_price:
         "Dobra cena to najwyżej 95% typowej, normalna najwyżej 110%, powyżej jest drogo. Dobra cena musi też być najwyżej 95% zwykłej ceny produktu z ostatnich #{window} dni i trendu Cardmarket w złotych z przesyłką z Niemiec, gdy są znane.",
       few_shops:
-        "Przy mniej niż trzech sklepach oceniamy cenę względem trendu Cardmarket z wysyłką w złotych; gdy Cardmarket nie podaje ceny, oceny nie wystawiamy."
+        "Przy mniej niż trzech sklepach do porównania oceniamy cenę względem trendu Cardmarket z wysyłką w złotych; gdy Cardmarket nie podaje ceny, oceny nie wystawiamy."
     }
 
   @impl TcgCheapWeb.RegionText

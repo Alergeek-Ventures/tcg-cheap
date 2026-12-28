@@ -222,5 +222,5 @@ msgstr "U zahraničních obchodů je v ceně doprava do Spojeného království.
 
 #: lib/tcg_cheap/countries/united_kingdom.ex:251
 #, elixir-autogen, elixir-format
-msgid "Przy mniej niż trzech sklepach oceniamy cenę względem trendu Cardmarket z wysyłką w funtach; gdy Cardmarket nie podaje ceny, oceny nie wystawiamy."
-msgstr "Při méně než třech obchodech hodnotíme cenu podle trendu Cardmarketu s dopravou v librách; když Cardmarket cenu neuvádí, verdikt nevystavujeme."
+msgid "Przy mniej niż trzech sklepach do porównania oceniamy cenę względem trendu Cardmarket z wysyłką w funtach; gdy Cardmarket nie podaje ceny, oceny nie wystawiamy."
+msgstr "Při méně než třech obchodech k porovnání hodnotíme cenu podle trendu Cardmarketu s dopravou v librách; když Cardmarket cenu neuvádí, verdikt nevystavujeme."
