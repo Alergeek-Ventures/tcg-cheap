@@ -32,10 +32,8 @@ defmodule TcgCheapWeb.SiteComponents do
     do: built_in_title(topic)
 
   defp guide_title(region, topic) do
-    Gettext.with_locale(TcgCheapWeb.Gettext, region.language, fn ->
-      module = Article.for_topic(region, topic) || raise "no article #{topic}"
-      Article.link_title(module, region)
-    end)
+    module = Article.for_topic(region, topic) || raise "no article #{topic}"
+    Article.link_title(module, region)
   end
 
   defp built_in_title(:booster_prices), do: gettext("Ile kosztuje booster Pokémon?")

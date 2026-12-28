@@ -770,13 +770,14 @@ defmodule TcgCheapWeb.Article do
   def for_topic(%Region{} = region, topic), do: Enum.find(modules(region), &(&1.topic() == topic))
 
   @doc false
-  # The link title the home page and the footer read, tolerant of an article
-  # whose title/1 raises on nil: one bad article must not answer every page of
-  # its region with a 500. `Article.Check` rejects such an article at compile
-  # time; this is the runtime net under it.
+  # The link title the home page, the footer and another region's pages read, in
+  # the article's own language and currency; tolerant of an article whose
+  # title/1 raises on nil: one bad article must not answer every page of its
+  # region with a 500. `Article.Check` rejects such an article at compile time;
+  # this is the runtime net under it.
   @spec link_title(module(), Region.t()) :: String.t()
   def link_title(module, %Region{} = region) do
-    module.title(nil)
+    in_region(region, fn -> module.title(nil) end)
   rescue
     error ->
       TcgCheapWeb.ArticleFailure.report(:title, module, region, error, __STACKTRACE__)
@@ -786,7 +787,7 @@ defmodule TcgCheapWeb.Article do
   @doc false
   @spec link_description(module(), Region.t()) :: String.t()
   def link_description(module, %Region{} = region) do
-    module.description(nil)
+    in_region(region, fn -> module.description(nil) end)
   rescue
     error ->
       TcgCheapWeb.ArticleFailure.report(:description, module, region, error, __STACKTRACE__)
@@ -935,11 +936,12 @@ defmodule TcgCheapWeb.Article do
   # language: both are set here rather than inherited.
   defp read_in_region(module, region) do
     now = DateTime.utc_now()
+    in_region(region, fn -> build(module, region, now) end)
+  end
 
+  defp in_region(region, fun) do
     Region.with(region, fn ->
-      Gettext.with_locale(TcgCheapWeb.Gettext, region.language, fn ->
-        build(module, region, now)
-      end)
+      Gettext.with_locale(TcgCheapWeb.Gettext, region.language, fun)
     end)
   end
 
