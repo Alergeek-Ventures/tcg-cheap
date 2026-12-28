@@ -1193,6 +1193,15 @@ defmodule TcgCheap.Cards.Matcher do
 
   defp code_matches?(%{abbreviation: nil}, _parsed), do: false
 
+  # Shops write "TR" for Team Rocket as well as for Team Rocket Returns, whose
+  # code it is: "Dark Alakazam (TR 18) Team Rocket".
+  defp code_matches?(%{id: "base5"}, %{code: "tr"} = parsed),
+    do:
+      Regex.match?(
+        CompiledRegex.get(fn -> ~r/\bteam rocket\b(?! (?:s|returns)\b)/ end),
+        parsed.normalized_title
+      )
+
   defp code_matches?(set, parsed) do
     # Match complete tokens, so MEW never matches Mew as a card's name alone.
     # Only the title's code: a code in the category is category evidence.
