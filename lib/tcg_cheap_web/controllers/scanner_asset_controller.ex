@@ -12,6 +12,7 @@ defmodule TcgCheapWeb.ScannerAssetController do
 
   use TcgCheapWeb, :controller
 
+  alias Plug.Conn.Adapter
   alias TcgCheap.Cards.{ScannerIndex, ScannerModel}
 
   @index_file ~r/\A([0-9a-f]{16})\.(bin|json)\z/
@@ -81,6 +82,14 @@ defmodule TcgCheapWeb.ScannerAssetController do
     |> put_resp_header("x-content-type-options", "nosniff")
     |> put_resp_content_type("application/octet-stream", nil)
     |> send_file(200, path)
+  rescue
+    # A client that leaves during the transfer has had its 200. Plug notes a
+    # response as sent only after the whole file, so without this note Phoenix
+    # would render a 500 for it that nobody receives. Bandit still gets the
+    # error and closes the connection.
+    error in Bandit.TransportError ->
+      send(self(), Adapter.already_sent())
+      reraise error, __STACKTRACE__
   end
 
   defp not_found(conn), do: send_resp(conn, 404, "Not found")
