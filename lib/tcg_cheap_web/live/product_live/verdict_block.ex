@@ -258,7 +258,7 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
       <.price_alert
         waits_for={@waits_for}
         state={@alert}
-        good_max={if(!@good_bound, do: @verdict.good_max)}
+        good_max={if(!@good_bound, do: good_limit(@verdict))}
       />
     </.verdict_panel>
     """
