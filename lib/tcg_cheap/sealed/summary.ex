@@ -105,7 +105,7 @@ defmodule TcgCheap.Sealed.Summary do
   @doc """
   The summary of one product from its compared `offers` (`Market.compared/3`)
   and the usual price a good one must undercut (`PriceGuide.usual_at_least/2`), of
-  the past days its cheapest offer can be compared with (`ComparableDays.mark/4`).
+  its past days as `ComparableDays.mark/4` marks them.
   """
   @spec of(
           Product.t(),

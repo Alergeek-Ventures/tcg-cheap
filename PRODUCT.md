@@ -131,9 +131,9 @@ as missing.
   and the line is shown when they are at least half of the days with stock. A
   stored day does not say which; the product's offers of that time do, and
   where they leave a doubt that could change the usual price, the line is not
-  shown. The good limit also counts a day in doubt, and a day without delivery
-  when today's price has it: both can only make the limit stricter, as a price
-  with delivery below what the product alone used to cost is lower for certain.
+  shown. The good limit takes the lower of two medians, of the days of today's
+  kind and of all days with stock (each from 7 days), so a price dearer than
+  usual either way is never good.
 - Pre-orders (owner decision, 2026-11-02) never count as in stock. A
   product with nothing in stock but pre-orders is rated the same way on its
   pre-order offers and clearly marked as a pre-order, with the days until

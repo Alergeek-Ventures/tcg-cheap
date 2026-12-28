@@ -15,11 +15,6 @@ defmodule TcgCheap.Sealed.ComparableDays do
   unknown: a price no shop asks any more says something changed, so such days
   are marked, not left out silently. `TcgCheap.Sealed.PriceGuide.usual/2` gives
   a usual price only when it is the same with them and without them.
-
-  A price with delivery below what the product alone used to cost is lower for
-  certain. So when today's price has delivery, the days without it still count
-  towards the limit of a good price
-  (`TcgCheap.Sealed.PriceGuide.usual_at_least/2`).
   """
 
   alias TcgCheap.Sealed

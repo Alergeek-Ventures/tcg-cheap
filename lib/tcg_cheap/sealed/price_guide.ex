@@ -52,7 +52,7 @@ defmodule TcgCheap.Sealed.PriceGuide do
   whose price is of the same kind as today's, both without delivery or both with
   it (`TcgCheap.Sealed.ComparableDays`), when they are at least half of the days
   with stock. Where the kind of some days cannot be told, it is known only when
-  they make no difference. The good limit counts more days (`usual_at_least/2`).
+  they make no difference. The good limit has its own rule (`usual_at_least/2`).
   """
 
   @min_shops 3
@@ -314,16 +314,21 @@ defmodule TcgCheap.Sealed.PriceGuide do
   end
 
   @doc """
-  What a good price is measured against for the last 30 days: the usual price
-  with the days of an unknown kind and those without delivery counted too, or
-  nil with fewer than 7 days. A day's lowest price is at most the lowest one of
-  either kind, with delivery or without, so such a day can make the limit
-  stricter, never looser.
+  What a good price is measured against for the last 30 days: the lower of two
+  medians, of the days of the same kind as today's price and of all days with
+  stock, each only from 7 days; nil with neither. So a good price is under what
+  the product usually cost on the days it can be compared with, and never over
+  what it usually cost at all.
   """
   @spec usual_at_least([day()], Date.t()) :: Decimal.t() | nil
   def usual_at_least(history, %Date{} = today) do
-    prices = window_prices(history, today, [:same, :unknown, :without_delivery])
-    if length(prices) >= @min_days_with_stock, do: median(prices)
+    medians =
+      for kinds <- [[:same], @kinds],
+          prices = window_prices(history, today, kinds),
+          length(prices) >= @min_days_with_stock,
+          do: median(prices)
+
+    Enum.min(medians, Decimal, fn -> nil end)
   end
 
   @doc """
