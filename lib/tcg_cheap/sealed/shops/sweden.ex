@@ -298,8 +298,8 @@ defmodule TcgCheap.Sealed.Shops.Sweden do
       source: Shopify,
       currency: "SEK",
       country: "SE",
-      # 6 pages in November 2026.
-      max_pages: 8,
+      # 18 pages in December 2026, three times as many as a month before.
+      max_pages: 30,
       shipping_from: Decimal.new("89"),
       free_shipping_from: Decimal.new("3000"),
       pickup_city: nil
