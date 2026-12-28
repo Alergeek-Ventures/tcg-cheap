@@ -161,7 +161,8 @@ defmodule TcgCheap.Sealed.ShopFeed do
         decode_body: false,
         into: &bounded_body(&1, &2, max_body_bytes),
         connect_options: [timeout: 5_000, protocols: protocols],
-        receive_timeout: 15_000,
+        # A slow shop's Store API can take over 40 s to answer.
+        receive_timeout: 60_000,
         redirect: false,
         retry: Bot.retry_step(max_retry_after_ms),
         max_retries: 1
