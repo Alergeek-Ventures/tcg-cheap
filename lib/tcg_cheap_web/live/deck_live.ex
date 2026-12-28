@@ -26,6 +26,7 @@ defmodule TcgCheapWeb.DeckLive do
     Paths,
     RegionText,
     SEO,
+    ShopsText,
     SiteSearch,
     VerdictComponents
   }
@@ -540,9 +541,11 @@ defmodule TcgCheapWeb.DeckLive do
       })
 
   defp parcel_price(parcel) do
-    if delivered_term(parcel),
-      do: with_delivery(parcel) <> ", " <> glue_short_words(Format.ships_from(parcel.shop)),
-      else: with_delivery(parcel)
+    origin = delivered_term(parcel) && glue_short_words(Format.ships_from(parcel.shop))
+
+    [with_delivery(parcel), origin, ShopsText.import_note(parcel.shop)]
+    |> Enum.filter(& &1)
+    |> Enum.join(", ")
   end
 
   defp with_delivery(%{items: items, delivery: delivery}) do
