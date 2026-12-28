@@ -197,6 +197,9 @@ defmodule TcgCheap.Cards.Matcher do
   # Scarlet & Violet promos and the two Shiny Vaults.
   @sv_number_sets ~w(svp sma swsh4.5sv)
 
+  # The sets with a Classic Collection, and those subsets themselves.
+  @sets_with_reprints ~w(cel25 cel25cc 30th 30th-c)
+
   # The basic energies of the Scarlet & Violet and Mega Evolution packs, which
   # are numbered in sets of their own.
   @energy_sets ~w(sve mee)
@@ -366,7 +369,8 @@ defmodule TcgCheap.Cards.Matcher do
       end)
 
     parsed = Map.put(parsed, :identity_title, identity)
-    cards = sets |> card_candidates(parsed, index.name_extensions) |> with_misspelt(parsed, index)
+    {sets, cards} = card_by_total(sets, parsed, index)
+    cards = with_misspelt(cards, parsed, index)
     agreed = Enum.filter(cards, & &1.name_agrees)
 
     # The title's own code, set name or promo label may name the card outright.
@@ -377,7 +381,7 @@ defmodule TcgCheap.Cards.Matcher do
       Enum.any?(agreed, fn card ->
         title_set?(card.why) and
           title_labels_agree?(named ++ promo_labels, card, parsed, index) and
-          no_rival?(category, card, index)
+          no_rival?(category, card, parsed, index)
       end)
 
     # Check every independent label against the final identity, not the union
@@ -941,9 +945,34 @@ defmodule TcgCheap.Cards.Matcher do
   # Black Star Promos print no total.
   defp total_sets(total, sets) do
     sets
-    |> Enum.filter(&(&1.total && number(to_string(&1.total)) == total))
+    |> Enum.filter(&total?(&1, total))
     |> Enum.reject(&(&1.id in Map.values(@promo_sets)))
     |> Enum.map(&{&1, :total})
+  end
+
+  defp total?(set, total), do: set.total != nil and number(to_string(set.total)) == total
+
+  # When the category alone names a set and that set has no such card, the
+  # printed total may still tell it with the number and the name: "Gengar ex
+  # 104/162" filed under "EX". Two cards it fits leave the title as it was, and
+  # so does a category with Classic Collection reprints, which print the number
+  # and total of the original card: "Shining Magikarp 66/64" of Celebrations.
+  defp card_by_total(sets, parsed, index) do
+    cards = card_candidates(sets, parsed, index.name_extensions)
+
+    by_category? =
+      Enum.all?(sets, fn {set, why} ->
+        why in [:category, :sv_number] and set.id not in @sets_with_reprints
+      end)
+
+    with true <- by_category? and not Enum.any?(cards, & &1.name_agrees),
+         sized = total_sets(parsed.total, index.sets),
+         found = card_candidates(sized, parsed, index.name_extensions),
+         [_card] <- Enum.filter(found, & &1.name_agrees) do
+      {sized, found}
+    else
+      _ -> {sets, cards}
+    end
   end
 
   defp promo_code_sets(%{code: code, total: nil}, sets),
@@ -995,7 +1024,7 @@ defmodule TcgCheap.Cards.Matcher do
   # A set the title names carries the title's authority; one taken from the
   # shop's category only describes where the shop filed the offer.
   defp title_set?(why),
-    do: why in [:abbreviation, :promo, :promo_label, :sv_number, :name, :gallery]
+    do: why in [:abbreviation, :promo, :promo_label, :sv_number, :name, :gallery, :total]
 
   defp title_named_sets(parsed, sets) do
     # Keep independent set evidence, even when a different set has a longer name.
@@ -1028,7 +1057,7 @@ defmodule TcgCheap.Cards.Matcher do
   defp title_labels_agree?(labels, card, parsed, index) do
     Enum.all?(labels, &related_set?(card.set, &1.id)) or
       (((card.why == :promo and promo_form?(parsed)) or pack_energy?(card, parsed)) and
-         no_rival?(labels, card, index))
+         no_rival?(labels, card, parsed, index))
   end
 
   # The energy sets list a plain and a reverse print only, so a title that says
@@ -1049,20 +1078,23 @@ defmodule TcgCheap.Cards.Matcher do
   # while it, or a subset filed under it, could be the same card: the same name
   # at the same number. Every set has to agree or be unable to be the card; one
   # agreeing set cannot overrule another.
-  defp no_rival?(sets, card, index) do
+  defp no_rival?(sets, card, parsed, index) do
     Enum.all?(sets, fn set ->
-      related_set?(card.set, set.id) or not holds_card?(set, card, index.sets)
+      related_set?(card.set, set.id) or not holds_card?(set, card, parsed, index.sets)
     end)
   end
 
   # The number is the key the card was found by: a Classic Collection card is
-  # filed under the number printed on the original card.
-  defp holds_card?(rival, card, sets) do
+  # filed under the number printed on the original card. A set of another size
+  # than the title prints ("025/088") does not hold the card.
+  defp holds_card?(rival, card, parsed, sets) do
     name = identity_name(card.name)
     key = set_number(card.set, card.number)
 
     sets
-    |> Enum.filter(&related_set?(&1.id, rival.id))
+    |> Enum.filter(
+      &(related_set?(&1.id, rival.id) and (is_nil(parsed.total) or total?(&1, parsed.total)))
+    )
     |> Enum.any?(fn set ->
       set.cards
       |> Map.get(key, [])
@@ -1120,6 +1152,7 @@ defmodule TcgCheap.Cards.Matcher do
         segment
         |> Matcher.normalize()
         |> without_base_set_description()
+        |> era_151_label()
         |> classic_collection_label()
         |> compact()
 
