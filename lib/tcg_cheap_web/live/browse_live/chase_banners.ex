@@ -138,7 +138,8 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
     rarest =
       set && set.pull_rates && !set.pull_rates.borrowed_from && List.first(set.pull_rates.rates)
 
-    shop_count = booster.verdict.typical_source == :shops && length(booster.verdict.shop_prices)
+    shops = length(booster.verdict.shop_prices)
+    shop_count = shops >= PriceGuide.min_shops() && shops
 
     [
       count > 0 && {Format.number(count), ngettext("karta w secie", "kart w secie", count)},
