@@ -105,22 +105,6 @@ defmodule TcgCheap.Sealed.Shops.Belgium do
       free_shipping_from: nil,
       pickup_city: nil
     },
-    # Its terms name no delivery price. A "combo" is two boxes in one product.
-    %Shop{
-      key: "chasecards",
-      name: "Chase Cards",
-      host: "chasecards.be",
-      source: WooCommerce,
-      category: "75",
-      product_path: ~r|\A/shop/[a-z0-9]+(?:-[a-z0-9]+)*/\z|,
-      excluded_title_phrases: ["combo"],
-      currency: "EUR",
-      country: "BE",
-      max_pages: 2,
-      shipping_from: nil,
-      free_shipping_from: nil,
-      pickup_city: nil
-    },
     # Its Pokémon category (74) lies beside its Lorcana, One Piece and Topps
     # ones, which are not read. Its home page names free delivery from 200 €
     # and no price.
