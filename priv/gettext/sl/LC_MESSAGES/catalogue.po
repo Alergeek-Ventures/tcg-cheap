@@ -1037,6 +1037,14 @@ msgstr[2] "naključni karti iz seta Battle Styles"
 msgstr[3] "naključne karte iz seta Battle Styles"
 
 #. contents item
+msgid "losowa karta z dodatku Black & White"
+msgid_plural "losowa karta z dodatku Black & White"
+msgstr[0] "naključnih kart iz seta Black & White"
+msgstr[1] "naključna karta iz seta Black & White"
+msgstr[2] "naključni karti iz seta Black & White"
+msgstr[3] "naključne karte iz seta Black & White"
+
+#. contents item
 msgid "losowa karta z dodatku Black Bolt"
 msgid_plural "losowa karta z dodatku Black Bolt"
 msgstr[0] "naključnih kart iz seta Black Bolt"
@@ -1165,6 +1173,14 @@ msgstr[2] "naključni karti iz seta Collect 151 Journey (med njimi 7 holo)"
 msgstr[3] "naključne karte iz seta Collect 151 Journey (med njimi 7 holo)"
 
 #. contents item
+msgid "losowa karta z dodatku Cosmic Eclipse"
+msgid_plural "losowa karta z dodatku Cosmic Eclipse"
+msgstr[0] "naključnih kart iz seta Cosmic Eclipse"
+msgstr[1] "naključna karta iz seta Cosmic Eclipse"
+msgstr[2] "naključni karti iz seta Cosmic Eclipse"
+msgstr[3] "naključne karte iz seta Cosmic Eclipse"
+
+#. contents item
 msgid "losowa karta z dodatku Crimson Haze"
 msgid_plural "losowa karta z dodatku Crimson Haze"
 msgstr[0] "naključnih kart iz seta Crimson Haze"
@@ -1259,6 +1275,14 @@ msgstr[0] "naključnih kart iz seta Evolving Skies"
 msgstr[1] "naključna karta iz seta Evolving Skies"
 msgstr[2] "naključni karti iz seta Evolving Skies"
 msgstr[3] "naključne karte iz seta Evolving Skies"
+
+#. contents item
+msgid "losowa karta z dodatku Explosive Flame Walker"
+msgid_plural "losowa karta z dodatku Explosive Flame Walker"
+msgstr[0] "naključnih kart iz seta Explosive Flame Walker"
+msgstr[1] "naključna karta iz seta Explosive Flame Walker"
+msgstr[2] "naključni karti iz seta Explosive Flame Walker"
+msgstr[3] "naključne karte iz seta Explosive Flame Walker"
 
 #. contents item
 msgid "losowa karta z dodatku Fearless Terastal (w tym 1 holo)"
@@ -1387,6 +1411,14 @@ msgstr[0] "naključnih kart iz seta Mask of Change"
 msgstr[1] "naključna karta iz seta Mask of Change"
 msgstr[2] "naključni karti iz seta Mask of Change"
 msgstr[3] "naključne karte iz seta Mask of Change"
+
+#. contents item
+msgid "losowa karta z dodatku Matchless Fighters"
+msgid_plural "losowa karta z dodatku Matchless Fighters"
+msgstr[0] "naključnih kart iz seta Matchless Fighters"
+msgstr[1] "naključna karta iz seta Matchless Fighters"
+msgstr[2] "naključni karti iz seta Matchless Fighters"
+msgstr[3] "naključne karte iz seta Matchless Fighters"
 
 #. contents item
 msgid "losowa karta z dodatku Mega Brave"
@@ -1555,6 +1587,14 @@ msgstr[0] "naključnih kart iz seta Raging Surf"
 msgstr[1] "naključna karta iz seta Raging Surf"
 msgstr[2] "naključni karti iz seta Raging Surf"
 msgstr[3] "naključne karte iz seta Raging Surf"
+
+#. contents item
+msgid "losowa karta z dodatku Rapid Strike Master"
+msgid_plural "losowa karta z dodatku Rapid Strike Master"
+msgstr[0] "naključnih kart iz seta Rapid Strike Master"
+msgstr[1] "naključna karta iz seta Rapid Strike Master"
+msgstr[2] "naključni karti iz seta Rapid Strike Master"
+msgstr[3] "naključne karte iz seta Rapid Strike Master"
 
 #. contents item
 msgid "losowa karta z dodatku Ruler of the Black Flame"
@@ -3575,3 +3615,35 @@ msgstr "Pokémon V (naključno 1 od 9)"
 #. promo card
 msgid "losowa karta Pokémon V (1 z 5)"
 msgstr "Pokémon V (naključno 1 od 5)"
+
+#. contents item
+msgid "losowa karta promo"
+msgid_plural "losowa karta promo"
+msgstr[0] "naključnih promo kart"
+msgstr[1] "naključna promo karta"
+msgstr[2] "naključni promo karti"
+msgstr[3] "naključne promo karte"
+
+#. contents item
+msgid "arkusz znaczków pocztowych"
+msgid_plural "arkusz znaczków pocztowych"
+msgstr[0] "pol poštnih znamk"
+msgstr[1] "pola poštnih znamk"
+msgstr[2] "poli poštnih znamk"
+msgstr[3] "pole poštnih znamk"
+
+#. contents item
+msgid "ozdobna karta wycinana"
+msgid_plural "ozdobna karta wycinana"
+msgstr[0] "okrasnih izrezanih kart"
+msgstr[1] "okrasna izrezana karta"
+msgstr[2] "okrasni izrezani karti"
+msgstr[3] "okrasne izrezane karte"
+
+#. contents item
+msgid "losowa karta z ilustracją elektrycznego Pokémona (1 z 7, w tym ukryty Pawmi)"
+msgstr "naključna karta z ilustracijo električnega Pokémona (1 od 7, med njimi skriti Pawmi)"
+
+#. contents item
+msgid "losowa pluszowa maskotka pasująca do karty (1 z 7)"
+msgstr "naključna plišasta igrača, ki ustreza karti (1 od 7)"

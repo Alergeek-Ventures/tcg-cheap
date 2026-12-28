@@ -971,6 +971,13 @@ msgstr[1] "náhodné karty ze setu Battle Styles"
 msgstr[2] "náhodných karet ze setu Battle Styles"
 
 #. contents item
+msgid "losowa karta z dodatku Black & White"
+msgid_plural "losowa karta z dodatku Black & White"
+msgstr[0] "náhodná karta ze setu Black & White"
+msgstr[1] "náhodné karty ze setu Black & White"
+msgstr[2] "náhodných karet ze setu Black & White"
+
+#. contents item
 msgid "losowa karta z dodatku Black Bolt"
 msgid_plural "losowa karta z dodatku Black Bolt"
 msgstr[0] "náhodná karta ze setu Black Bolt"
@@ -1083,6 +1090,13 @@ msgstr[1] "náhodné karty ze setu Collect 151 Journey (z toho 7 holo)"
 msgstr[2] "náhodných karet ze setu Collect 151 Journey (z toho 7 holo)"
 
 #. contents item
+msgid "losowa karta z dodatku Cosmic Eclipse"
+msgid_plural "losowa karta z dodatku Cosmic Eclipse"
+msgstr[0] "náhodná karta ze setu Cosmic Eclipse"
+msgstr[1] "náhodné karty ze setu Cosmic Eclipse"
+msgstr[2] "náhodných karet ze setu Cosmic Eclipse"
+
+#. contents item
 msgid "losowa karta z dodatku Crimson Haze"
 msgid_plural "losowa karta z dodatku Crimson Haze"
 msgstr[0] "náhodná karta ze setu Crimson Haze"
@@ -1165,6 +1179,13 @@ msgid_plural "losowa karta z dodatku Evolving Skies"
 msgstr[0] "náhodná karta ze setu Evolving Skies"
 msgstr[1] "náhodné karty ze setu Evolving Skies"
 msgstr[2] "náhodných karet ze setu Evolving Skies"
+
+#. contents item
+msgid "losowa karta z dodatku Explosive Flame Walker"
+msgid_plural "losowa karta z dodatku Explosive Flame Walker"
+msgstr[0] "náhodná karta ze setu Explosive Flame Walker"
+msgstr[1] "náhodné karty ze setu Explosive Flame Walker"
+msgstr[2] "náhodných karet ze setu Explosive Flame Walker"
 
 #. contents item
 msgid "losowa karta z dodatku Fearless Terastal (w tym 1 holo)"
@@ -1277,6 +1298,13 @@ msgid_plural "losowa karta z dodatku Mask of Change"
 msgstr[0] "náhodná karta ze setu Mask of Change"
 msgstr[1] "náhodné karty ze setu Mask of Change"
 msgstr[2] "náhodných karet ze setu Mask of Change"
+
+#. contents item
+msgid "losowa karta z dodatku Matchless Fighters"
+msgid_plural "losowa karta z dodatku Matchless Fighters"
+msgstr[0] "náhodná karta ze setu Matchless Fighters"
+msgstr[1] "náhodné karty ze setu Matchless Fighters"
+msgstr[2] "náhodných karet ze setu Matchless Fighters"
 
 #. contents item
 msgid "losowa karta z dodatku Mega Brave"
@@ -1424,6 +1452,13 @@ msgid_plural "losowa karta z dodatku Raging Surf"
 msgstr[0] "náhodná karta ze setu Raging Surf"
 msgstr[1] "náhodné karty ze setu Raging Surf"
 msgstr[2] "náhodných karet ze setu Raging Surf"
+
+#. contents item
+msgid "losowa karta z dodatku Rapid Strike Master"
+msgid_plural "losowa karta z dodatku Rapid Strike Master"
+msgstr[0] "náhodná karta ze setu Rapid Strike Master"
+msgstr[1] "náhodné karty ze setu Rapid Strike Master"
+msgstr[2] "náhodných karet ze setu Rapid Strike Master"
 
 #. contents item
 msgid "losowa karta z dodatku Ruler of the Black Flame"
@@ -3289,3 +3324,32 @@ msgstr "Pokémon V (náhodně 1 z 9)"
 #. promo card
 msgid "losowa karta Pokémon V (1 z 5)"
 msgstr "Pokémon V (náhodně 1 z 5)"
+
+#. contents item
+msgid "losowa karta promo"
+msgid_plural "losowa karta promo"
+msgstr[0] "náhodná promo karta"
+msgstr[1] "náhodné promo karty"
+msgstr[2] "náhodných promo karet"
+
+#. contents item
+msgid "arkusz znaczków pocztowych"
+msgid_plural "arkusz znaczków pocztowych"
+msgstr[0] "arch poštovních známek"
+msgstr[1] "archy poštovních známek"
+msgstr[2] "archů poštovních známek"
+
+#. contents item
+msgid "ozdobna karta wycinana"
+msgid_plural "ozdobna karta wycinana"
+msgstr[0] "ozdobná tvarovaná karta"
+msgstr[1] "ozdobné tvarované karty"
+msgstr[2] "ozdobných tvarovaných karet"
+
+#. contents item
+msgid "losowa karta z ilustracją elektrycznego Pokémona (1 z 7, w tym ukryty Pawmi)"
+msgstr "náhodná karta s ilustrací elektrického Pokémona (1 ze 7, z toho tajný Pawmi)"
+
+#. contents item
+msgid "losowa pluszowa maskotka pasująca do karty (1 z 7)"
+msgstr "náhodná plyšová hračka odpovídající kartě (1 ze 7)"
