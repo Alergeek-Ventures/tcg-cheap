@@ -46,11 +46,11 @@ defmodule TcgCheapWeb.ListingComponents do
   @spec print_label(map(), String.t()) :: String.t()
   def print_label(%{variant: :special, title: title}, card_name) do
     words = Cards.Matcher.print_words(title, card_name)
-    sealed = if words =~ ~r/\bsealed\b/, do: gettext("zafoliowana")
 
-    case Enum.reject([special_print(words), sealed], &is_nil/1) do
-      [] -> card_variant_label(:special)
-      labels -> Enum.join(labels, ", ")
+    cond do
+      not Cards.Matcher.sealed?(words) -> special_print(words)
+      Cards.Matcher.marked_print?(words) -> special_print(words) <> ", " <> gettext("zafoliowana")
+      true -> gettext("zafoliowana")
     end
   end
 
@@ -78,13 +78,13 @@ defmodule TcgCheapWeb.ListingComponents do
       else: badge
   end
 
-  # The pattern or stamp the title names, nil when it names none we know.
+  # The pattern or stamp the title names, else the general name of such prints.
   defp special_print(words) do
     cond do
       pattern = pattern(words) -> gettext("wzór: %{pattern}", pattern: pattern)
       stamp = stamp(words) -> gettext("stempel: %{stamp}", stamp: stamp)
       words =~ ~r/\b(stamp(ed)?|pokemon center)\b/ -> gettext("ze stemplem")
-      true -> nil
+      true -> card_variant_label(:special)
     end
   end
 

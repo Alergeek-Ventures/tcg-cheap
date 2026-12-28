@@ -538,6 +538,17 @@ defmodule TcgCheap.Cards.Matcher do
       |> Matcher.normalize()
       |> String.replace(Matcher.normalize(card_name), " ", global: false)
 
+  @doc "Whether `print_words/2` name a patterned or stamped print."
+  @spec marked_print?(String.t()) :: boolean()
+  def marked_print?(words), do: marked_print?(words, words)
+
+  @doc """
+  Whether a normalized title calls the copy sealed: a promo still in its
+  wrapper, which sells at a price of its own beside the loose card's.
+  """
+  @spec sealed?(String.t()) :: boolean()
+  def sealed?(title), do: Regex.match?(CompiledRegex.get(fn -> ~r/\bsealed\b/ end), title)
+
   @doc "Parsed offer attributes, independent of the catalogue."
   def parse(offer) do
     title = offer.title
@@ -714,7 +725,7 @@ defmodule TcgCheap.Cards.Matcher do
     named_reverse = named_reverse?(title)
 
     cond do
-      print_prefix or named_reverse or special_print?(text, normalized) ->
+      print_prefix or named_reverse or marked_print?(text, normalized) or sealed?(normalized) ->
         :special
 
       reverse?(normalized) ->
@@ -735,13 +746,11 @@ defmodule TcgCheap.Cards.Matcher do
   end
 
   # A shop or a region names a print in the title; in a category it is a shelf.
-  # So does "(Sealed)", a promo still in its wrapper: it sells at a price of its
-  # own, above the loose card's.
-  defp special_print?(text, title),
+  defp marked_print?(text, title),
     do:
       Regex.match?(special_regex(), text) or
         Regex.match?(
-          CompiledRegex.get(fn -> ~r/\b(eb games|pokemon center|southeast asia|sealed)\b/ end),
+          CompiledRegex.get(fn -> ~r/\b(eb games|pokemon center|southeast asia)\b/ end),
           title
         )
 
