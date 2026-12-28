@@ -14,7 +14,7 @@ defmodule TcgCheapWeb.Articles.Netherlands.Bulk do
 
   use TcgCheapWeb.Article
 
-  alias TcgCheap.Cards.{Bands, Guide}
+  alias TcgCheap.Cards.{Bands, Guide, Set}
   alias TcgCheapWeb.{ArticleText, Format, Paths}
 
   @impl true
@@ -96,7 +96,7 @@ defmodule TcgCheapWeb.Articles.Netherlands.Bulk do
         {cards, _more, _count} =
           Guide.browse(%{query: "", stock: :in, expansion: nil, band: band}, 0, market)
 
-        Enum.filter(cards, &(&1.cardmarket_trend && &1.card.rarity in @bulk_rarities))
+        Enum.filter(cards, &(from_boosters?(&1) and &1.card.rarity in @bulk_rarities))
       end)
 
     Enum.uniq_by(cards, & &1.card.rarity)
@@ -128,11 +128,16 @@ defmodule TcgCheapWeb.Articles.Netherlands.Bulk do
         )
 
       cards
-      |> Enum.filter(& &1.cardmarket_trend)
+      |> Enum.filter(&from_boosters?/1)
       |> Enum.take(1)
     end)
     |> Enum.take(2)
   end
+
+  # A priced card that a stack from boosters can hold: a promo's rarity says
+  # nothing about sorting one.
+  defp from_boosters?(row),
+    do: row.cardmarket_trend != nil and not Set.promo?(%{name: row.expansion_name})
 
   defp example_tile(row, region, side) do
     %{

@@ -24,7 +24,7 @@ defmodule TcgCheapWeb.Articles.Poland.Bulk do
 
   use TcgCheapWeb.Article
 
-  alias TcgCheap.Cards.{Bands, Guide}
+  alias TcgCheap.Cards.{Bands, Guide, Set}
   alias TcgCheap.Sealed.Shops
   alias TcgCheapWeb.{ArticleText, Format, Paths}
 
@@ -114,9 +114,13 @@ defmodule TcgCheapWeb.Articles.Poland.Bulk do
 
   # Only the rarities the cited buy-back takes as bulk are in a band's cards,
   # with a trend to price them by, so no card the rate would refuse stands in
-  # either row.
+  # either row. A promo comes in no booster, so it is no example of bulk.
   defp bulk_cards(cards) do
-    Enum.filter(cards, &(&1.card.rarity in ["Common", "Uncommon"] and &1.cardmarket_trend))
+    Enum.filter(
+      cards,
+      &(&1.card.rarity in ["Common", "Uncommon"] and &1.cardmarket_trend != nil and
+          not Set.promo?(%{name: &1.expansion_name}))
+    )
   end
 
   # The page's opening picture: the same bands as pictures of their cards, in the
