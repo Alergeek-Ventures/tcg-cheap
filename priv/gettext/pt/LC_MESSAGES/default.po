@@ -5930,8 +5930,33 @@ msgstr "compras %{items}, portes %{delivery}"
 
 #: lib/tcg_cheap_web/live/deck_live.ex:339
 #, elixir-autogen, elixir-format
-msgid "Z ilu sklepów kupić"
-msgstr "Em quantas lojas comprar"
+msgid "Gdzie kupić talię"
+msgstr "Onde comprar o baralho"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:544
+#, elixir-autogen, elixir-format
+msgid "%{cards}, szacunek"
+msgstr "%{cards}, estimativa"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:358
+#, elixir-autogen, elixir-format
+msgid "Jeden sprzedawca rzadko ma całą talię. Przy kilku zapłacisz też za kilka przesyłek."
+msgstr "Um só vendedor raramente tem o baralho completo. Com vários, pagas portes várias vezes."
+
+#: lib/tcg_cheap_web/deck_text.ex:55
+#, elixir-autogen, elixir-format
+msgid "całość na Cardmarket ok. %{price}"
+msgstr "tudo no Cardmarket: cerca de %{price}"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:559
+#, elixir-autogen, elixir-format
+msgid "do darmowej dostawy brakuje %{price}"
+msgstr "mais %{price} para ter portes grátis"
+
+#: lib/tcg_cheap_web/page_markdown.ex:636
+#, elixir-autogen, elixir-format
+msgid "Cardmarket (szacunek)"
+msgstr "Cardmarket (estimativa)"
 
 #: lib/tcg_cheap_web/live/deck_live.ex:387
 #: lib/tcg_cheap_web/live/deck_live.ex:425
@@ -6025,8 +6050,8 @@ msgstr "Quanto custa o teu baralho"
 
 #: lib/tcg_cheap_web/deck_text.ex:14
 #, elixir-autogen, elixir-format
-msgid "Wklej listę z Pokémon TCG Live lub Limitless. Policzymy, w których sklepach kupisz talię najtaniej razem z dostawą."
-msgstr "Cola uma lista do Pokémon TCG Live ou do Limitless. Calculamos em que lojas compras o baralho mais barato, já com portes."
+msgid "Wklej listę z Pokémon TCG Live lub Limitless. Policzymy, w których sklepach kupisz talię najtaniej razem z dostawą i ile kosztuje na Cardmarket."
+msgstr "Cola uma lista do Pokémon TCG Live ou do Limitless. Calculamos em que lojas compras o baralho mais barato, já com portes, e quanto custa no Cardmarket."
 
 #: lib/tcg_cheap_web/deck_text.ex:19
 #, elixir-autogen, elixir-format
@@ -6035,8 +6060,8 @@ msgstr "Baralhos de torneio mais baratos"
 
 #: lib/tcg_cheap_web/deck_text.ex:25
 #, elixir-autogen, elixir-format
-msgid "%{tournament}, %{date}, top 64. Ceny z dostawą, listy:"
-msgstr "%{tournament}, %{date}, top 64. Preços com portes, listas:"
+msgid "%{tournament}, %{date}, top 64. Ceny w sklepach z dostawą, listy:"
+msgstr "%{tournament}, %{date}, top 64. Preços das lojas com portes, listas:"
 
 #: lib/tcg_cheap_web/deck_text.ex:32
 #, elixir-autogen, elixir-format

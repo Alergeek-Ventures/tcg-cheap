@@ -3271,8 +3271,9 @@ body:not(:has(#report:not([hidden]))) #scanner-barcode-report { display: none; }
 .guide-world .deck-answer p { margin: 0; }
 .guide-world .deck-answer .deck-sum { margin-block-start: .5rem; }
 .guide-world .deck-answer .deck-split { color: var(--muted); font-size: .875rem; }
+.guide-world .deck-answer .deck-estimate { font-size: .875rem; margin-block-start: .75rem; }
 .guide-world .deck-sizes { border-block-start: 1px solid var(--rule); display: grid; margin: 1.25rem -1.25rem -1.25rem; }
-.guide-world .deck-sizes button { align-items: center; background: none; border: 0; border-block-end: 1px solid var(--rule); color: inherit; cursor: pointer; display: grid; font: inherit; font-size: .875rem; gap: 1rem; grid-template-columns: 5rem 1fr auto; min-block-size: 3rem; padding: .25rem 1.25rem; text-align: start; }
+.guide-world .deck-sizes button { align-items: center; background: none; border: 0; border-block-end: 1px solid var(--rule); color: inherit; cursor: pointer; display: grid; font: inherit; font-size: .875rem; gap: 1rem; grid-template-columns: 5.5rem 1fr auto; min-block-size: 3rem; padding: .25rem 1.25rem; text-align: start; }
 .guide-world .deck-sizes button:last-child { border-block-end: 0; }
 .guide-world .deck-sizes strong, .guide-world .deck-size-price { font: 700 1.2rem/1.1 "Barlow Condensed", sans-serif; }
 .guide-world .deck-sizes button[aria-pressed="true"] { background: var(--ink); color: var(--bench-light); }
@@ -3345,6 +3346,7 @@ body:not(:has(#report:not([hidden]))) #scanner-barcode-report { display: none; }
 .guide-world .deck-level i { block-size: .5rem; border: 1px solid var(--ink); border-radius: 50%; inline-size: .5rem; }
 .guide-world .deck-level i:last-of-type { margin-inline-end: .25rem; }
 .guide-world .deck-level i[data-on] { background: var(--ink); }
+.guide-world .deck-example .deck-example-order { color: inherit; margin-block-start: .4rem; }
 .guide-world .deck-examples .guide-note { margin-block: 1rem 0; }
 .guide-world .deck-examples li:active { background: var(--bench-light); }
 @media (min-width: 48rem) {

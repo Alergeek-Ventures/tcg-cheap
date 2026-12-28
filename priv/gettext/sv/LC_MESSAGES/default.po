@@ -5932,8 +5932,33 @@ msgstr "varor %{items}, frakt %{delivery}"
 
 #: lib/tcg_cheap_web/live/deck_live.ex:339
 #, elixir-autogen, elixir-format
-msgid "Z ilu sklepów kupić"
-msgstr "Hur många butiker du handlar från"
+msgid "Gdzie kupić talię"
+msgstr "Var du köper decket"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:544
+#, elixir-autogen, elixir-format
+msgid "%{cards}, szacunek"
+msgstr "%{cards}, uppskattning"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:358
+#, elixir-autogen, elixir-format
+msgid "Jeden sprzedawca rzadko ma całą talię. Przy kilku zapłacisz też za kilka przesyłek."
+msgstr "En säljare har sällan hela decket. Med flera säljare betalar du frakt flera gånger."
+
+#: lib/tcg_cheap_web/deck_text.ex:55
+#, elixir-autogen, elixir-format
+msgid "całość na Cardmarket ok. %{price}"
+msgstr "allt på Cardmarket ca %{price}"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:559
+#, elixir-autogen, elixir-format
+msgid "do darmowej dostawy brakuje %{price}"
+msgstr "%{price} kvar till fri frakt"
+
+#: lib/tcg_cheap_web/page_markdown.ex:636
+#, elixir-autogen, elixir-format
+msgid "Cardmarket (szacunek)"
+msgstr "Cardmarket (uppskattning)"
 
 #: lib/tcg_cheap_web/live/deck_live.ex:387
 #: lib/tcg_cheap_web/live/deck_live.ex:425
@@ -6027,8 +6052,8 @@ msgstr "Vad kostar ditt deck"
 
 #: lib/tcg_cheap_web/deck_text.ex:14
 #, elixir-autogen, elixir-format
-msgid "Wklej listę z Pokémon TCG Live lub Limitless. Policzymy, w których sklepach kupisz talię najtaniej razem z dostawą."
-msgstr "Klistra in en lista från Pokémon TCG Live eller Limitless. Vi räknar ut i vilka butiker du köper decket billigast med frakt."
+msgid "Wklej listę z Pokémon TCG Live lub Limitless. Policzymy, w których sklepach kupisz talię najtaniej razem z dostawą i ile kosztuje na Cardmarket."
+msgstr "Klistra in en lista från Pokémon TCG Live eller Limitless. Vi räknar ut i vilka butiker du köper decket billigast med frakt och vad det kostar på Cardmarket."
 
 #: lib/tcg_cheap_web/deck_text.ex:19
 #, elixir-autogen, elixir-format
@@ -6037,8 +6062,8 @@ msgstr "Billigaste turneringsdecken"
 
 #: lib/tcg_cheap_web/deck_text.ex:25
 #, elixir-autogen, elixir-format
-msgid "%{tournament}, %{date}, top 64. Ceny z dostawą, listy:"
-msgstr "%{tournament}, %{date}, topp 64. Priser med frakt, listor:"
+msgid "%{tournament}, %{date}, top 64. Ceny w sklepach z dostawą, listy:"
+msgstr "%{tournament}, %{date}, topp 64. Butikspriser med frakt, listor:"
 
 #: lib/tcg_cheap_web/deck_text.ex:32
 #, elixir-autogen, elixir-format

@@ -5924,8 +5924,33 @@ msgstr "items %{items}, delivery %{delivery}"
 
 #: lib/tcg_cheap_web/live/deck_live.ex:339
 #, elixir-autogen, elixir-format
-msgid "Z ilu sklepów kupić"
-msgstr "How many shops to buy from"
+msgid "Gdzie kupić talię"
+msgstr "Where to buy the deck"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:544
+#, elixir-autogen, elixir-format
+msgid "%{cards}, szacunek"
+msgstr "%{cards}, estimate"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:358
+#, elixir-autogen, elixir-format
+msgid "Jeden sprzedawca rzadko ma całą talię. Przy kilku zapłacisz też za kilka przesyłek."
+msgstr "One seller rarely has the whole deck. With several sellers you pay postage several times."
+
+#: lib/tcg_cheap_web/deck_text.ex:55
+#, elixir-autogen, elixir-format
+msgid "całość na Cardmarket ok. %{price}"
+msgstr "all on Cardmarket: about %{price}"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:559
+#, elixir-autogen, elixir-format
+msgid "do darmowej dostawy brakuje %{price}"
+msgstr "%{price} short of free delivery"
+
+#: lib/tcg_cheap_web/page_markdown.ex:636
+#, elixir-autogen, elixir-format
+msgid "Cardmarket (szacunek)"
+msgstr "Cardmarket (estimate)"
 
 #: lib/tcg_cheap_web/live/deck_live.ex:387
 #: lib/tcg_cheap_web/live/deck_live.ex:425
@@ -6019,8 +6044,8 @@ msgstr "What your deck costs"
 
 #: lib/tcg_cheap_web/deck_text.ex:14
 #, elixir-autogen, elixir-format
-msgid "Wklej listę z Pokémon TCG Live lub Limitless. Policzymy, w których sklepach kupisz talię najtaniej razem z dostawą."
-msgstr "Paste a list from Pokémon TCG Live or Limitless. We work out which shops sell the deck cheapest, delivery included."
+msgid "Wklej listę z Pokémon TCG Live lub Limitless. Policzymy, w których sklepach kupisz talię najtaniej razem z dostawą i ile kosztuje na Cardmarket."
+msgstr "Paste a list from Pokémon TCG Live or Limitless. We work out which shops sell the deck cheapest, delivery included, and what it costs on Cardmarket."
 
 #: lib/tcg_cheap_web/deck_text.ex:19
 #, elixir-autogen, elixir-format
@@ -6029,8 +6054,8 @@ msgstr "Cheapest tournament decks"
 
 #: lib/tcg_cheap_web/deck_text.ex:25
 #, elixir-autogen, elixir-format
-msgid "%{tournament}, %{date}, top 64. Ceny z dostawą, listy:"
-msgstr "%{tournament}, %{date}, top 64. Prices with delivery, lists:"
+msgid "%{tournament}, %{date}, top 64. Ceny w sklepach z dostawą, listy:"
+msgstr "%{tournament}, %{date}, top 64. Shop prices with delivery, lists:"
 
 #: lib/tcg_cheap_web/deck_text.ex:32
 #, elixir-autogen, elixir-format

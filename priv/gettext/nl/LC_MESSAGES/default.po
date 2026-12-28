@@ -5932,8 +5932,33 @@ msgstr "aankoop %{items}, verzending %{delivery}"
 
 #: lib/tcg_cheap_web/live/deck_live.ex:339
 #, elixir-autogen, elixir-format
-msgid "Z ilu sklepów kupić"
-msgstr "Bij hoeveel winkels kopen"
+msgid "Gdzie kupić talię"
+msgstr "Waar je het deck koopt"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:544
+#, elixir-autogen, elixir-format
+msgid "%{cards}, szacunek"
+msgstr "%{cards}, schatting"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:358
+#, elixir-autogen, elixir-format
+msgid "Jeden sprzedawca rzadko ma całą talię. Przy kilku zapłacisz też za kilka przesyłek."
+msgstr "Eén verkoper heeft zelden het hele deck. Bij meer verkopers betaal je meerdere keren verzending."
+
+#: lib/tcg_cheap_web/deck_text.ex:55
+#, elixir-autogen, elixir-format
+msgid "całość na Cardmarket ok. %{price}"
+msgstr "alles op Cardmarket ca. %{price}"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:559
+#, elixir-autogen, elixir-format
+msgid "do darmowej dostawy brakuje %{price}"
+msgstr "nog %{price} tot gratis verzending"
+
+#: lib/tcg_cheap_web/page_markdown.ex:636
+#, elixir-autogen, elixir-format
+msgid "Cardmarket (szacunek)"
+msgstr "Cardmarket (schatting)"
 
 #: lib/tcg_cheap_web/live/deck_live.ex:387
 #: lib/tcg_cheap_web/live/deck_live.ex:425
@@ -6027,8 +6052,8 @@ msgstr "Wat kost jouw deck"
 
 #: lib/tcg_cheap_web/deck_text.ex:14
 #, elixir-autogen, elixir-format
-msgid "Wklej listę z Pokémon TCG Live lub Limitless. Policzymy, w których sklepach kupisz talię najtaniej razem z dostawą."
-msgstr "Plak een lijst uit Pokémon TCG Live of Limitless. Wij berekenen bij welke winkels je het deck het goedkoopst koopt, incl. verzending."
+msgid "Wklej listę z Pokémon TCG Live lub Limitless. Policzymy, w których sklepach kupisz talię najtaniej razem z dostawą i ile kosztuje na Cardmarket."
+msgstr "Plak een lijst uit Pokémon TCG Live of Limitless. Wij berekenen bij welke winkels het deck het goedkoopst is, incl. verzending, en wat het op Cardmarket kost."
 
 #: lib/tcg_cheap_web/deck_text.ex:19
 #, elixir-autogen, elixir-format
@@ -6037,8 +6062,8 @@ msgstr "Goedkoopste toernooidecks"
 
 #: lib/tcg_cheap_web/deck_text.ex:25
 #, elixir-autogen, elixir-format
-msgid "%{tournament}, %{date}, top 64. Ceny z dostawą, listy:"
-msgstr "%{tournament}, %{date}, top 64. Prijzen incl. verzending, lijsten:"
+msgid "%{tournament}, %{date}, top 64. Ceny w sklepach z dostawą, listy:"
+msgstr "%{tournament}, %{date}, top 64. Winkelprijzen incl. verzending, lijsten:"
 
 #: lib/tcg_cheap_web/deck_text.ex:32
 #, elixir-autogen, elixir-format
