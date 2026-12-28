@@ -6,7 +6,15 @@ defmodule TcgCheap.Sealed.Shops.Hungary do
   """
 
   alias TcgCheap.Sealed.Shop
-  alias TcgCheap.Sealed.ShopFeed.{Shopify, ShopRenter, Shoptet, Unas, WooCommerce}
+
+  alias TcgCheap.Sealed.ShopFeed.{
+    JatekMakettCentrum,
+    Shopify,
+    ShopRenter,
+    Shoptet,
+    Unas,
+    WooCommerce
+  }
 
   @termek ~r|\A/termek/[a-z0-9]+(?:-[a-z0-9]+)*/\z|
   @bolt ~r|\A/bolt/[a-z0-9]+(?:-[a-z0-9]+)*/\z|
@@ -317,6 +325,28 @@ defmodule TcgCheap.Sealed.Shops.Hungary do
       shipping_from: Decimal.new("1490"),
       free_shipping_from: nil,
       pickup_city: "Budapest"
+    },
+    # Its Pokémon TCG category also lists Ultra Pro accessories. A "többféle"
+    # (assorted) mini tin comes in a random design, so it is no one product.
+    # https://jatekmakettcentrum.hu/Szallitas (2026-12-28), gross: GLS courier
+    # by the order's value, "10000 Ft-ig 1990 Ft", "10000 Ft-tól - 25.000Ft-ig
+    # 2090 Ft", "25.000.- Ft-tól 2190 Ft"; "Csomagpont, automata 1290 Ft". The
+    # middle courier rate is the one most of its single boxes pay. The page
+    # names no free delivery, and its store is closed: "személyes vásárlásra és
+    # átvételre már nincs lehetőség".
+    %Shop{
+      key: "jatekmakettcentrum",
+      name: "Játék Makett Centrum",
+      host: "jatekmakettcentrum.hu",
+      source: JatekMakettCentrum,
+      feed_path: "/Termekek/Jatekok.Pokemon-TCG-kartyak/c",
+      excluded_title_phrases: ["többféle", "ultra pro"],
+      currency: "HUF",
+      country: "HU",
+      max_pages: 1,
+      shipping_from: Decimal.new("2090"),
+      free_shipping_from: nil,
+      pickup_city: nil
     }
   ]
 
