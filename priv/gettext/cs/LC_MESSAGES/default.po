@@ -1194,9 +1194,9 @@ msgstr "v každém boosteru"
 #, elixir-autogen, elixir-format
 msgid "W %{count} paczce"
 msgid_plural "W %{count} paczkach"
-msgstr[0] "V %{count} boosteru"
-msgstr[1] "Ve %{count} boosterech"
-msgstr[2] "V %{count} boosterech"
+msgstr[0] "%{count} boosteru"
+msgstr[1] "%{count} boosterech"
+msgstr[2] "%{count} boosterech"
 
 #: lib/tcg_cheap_web/components/set_components.ex:54
 #, elixir-autogen, elixir-format

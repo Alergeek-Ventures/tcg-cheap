@@ -568,7 +568,7 @@ defmodule TcgCheapWeb.ContentsComponents do
               <tr>
                 <th scope="col">{gettext("Rzadkość")}</th>
                 <th scope="col">
-                  {ngettext("W %{count} paczce", "W %{count} paczkach", set.count)}
+                  {Format.in_packs(set.count)}
                 </th>
               </tr>
             </thead>
