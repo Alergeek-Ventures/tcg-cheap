@@ -735,11 +735,13 @@ defmodule TcgCheap.Cards.Matcher do
   end
 
   # A shop or a region names a print in the title; in a category it is a shelf.
+  # So does "(Sealed)", a promo still in its wrapper: it sells at a price of its
+  # own, above the loose card's.
   defp special_print?(text, title),
     do:
       Regex.match?(special_regex(), text) or
         Regex.match?(
-          CompiledRegex.get(fn -> ~r/\b(eb games|pokemon center|southeast asia)\b/ end),
+          CompiledRegex.get(fn -> ~r/\b(eb games|pokemon center|southeast asia|sealed)\b/ end),
           title
         )
 

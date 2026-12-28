@@ -68,7 +68,7 @@ defmodule TcgCheap.Cards.AgentTools do
     end
 
     action :assign_card_offer, :map do
-      description "Assign a single-card offer manually to its exact synced English card (TCGdex id or UUID) and variant normal/reverse/special. A patterned or stamped printing is special, with no reference price. Manual identities survive automatic matching. Atomic write under the singles lock; never recomputes sealed prices."
+      description "Assign a single-card offer manually to its exact synced English card (TCGdex id or UUID) and variant normal/reverse/special. A patterned or stamped printing, or a copy the title calls sealed, is special, with no reference price. Manual identities survive automatic matching. Atomic write under the singles lock; never recomputes sealed prices."
       argument :offer_id, :uuid, allow_nil?: false
       argument :card, :string, allow_nil?: false
 
