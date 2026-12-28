@@ -162,7 +162,8 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerce do
   # A WebP plugin on some shops (gralnia.org) replaces every image with a
   # 450 px `webp-450/<attachment id>.webp` copy, and the Store API reports only
   # that. The uploads the copies were made from are looked up in the WordPress
-  # media API, one request for the page's images; when it fails, the copies stay.
+  # media API, one request for the page's images; when it fails, the copies stay
+  # and, as it is `optional`, later steps of the fetch do not ask again.
   @webp_copy ~r|\A/wp-content/uploads/webp-[0-9]{1,4}/([0-9]{1,12})\.webp\z|
 
   defp with_originals(shop, products, req_options) do
@@ -197,7 +198,8 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerce do
   defp originals(shop, ids, req_options) do
     params = [include: Enum.join(ids, ","), per_page: @per_page, _fields: "id,source_url"]
 
-    with {:ok, response} <- ShopFeed.get(shop, "/wp-json/wp/v2/media", params, req_options),
+    with {:ok, response} <-
+           ShopFeed.get(shop, "/wp-json/wp/v2/media", params, req_options, optional: true),
          {:ok, media} when is_list(media) <- ShopFeed.decode(response) do
       {:ok,
        for(
