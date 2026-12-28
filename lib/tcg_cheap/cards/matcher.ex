@@ -722,10 +722,9 @@ defmodule TcgCheap.Cards.Matcher do
 
   defp variant(title, category, text, print_prefix) do
     normalized = Matcher.normalize(title)
-    named_reverse = named_reverse?(title)
 
     cond do
-      print_prefix or named_reverse or marked_print?(text, normalized) or sealed?(normalized) ->
+      print_prefix or special_print?(title, text, normalized) ->
         :special
 
       reverse?(normalized) ->
@@ -744,6 +743,9 @@ defmodule TcgCheap.Cards.Matcher do
         :normal
     end
   end
+
+  defp special_print?(title, text, normalized),
+    do: named_reverse?(title) or marked_print?(text, normalized) or sealed?(normalized)
 
   # A shop or a region names a print in the title; in a category it is a shelf.
   defp marked_print?(text, title),
