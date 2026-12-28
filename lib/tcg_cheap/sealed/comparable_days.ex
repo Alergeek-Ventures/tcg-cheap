@@ -64,15 +64,12 @@ defmodule TcgCheap.Sealed.ComparableDays do
   @doc """
   The days of `history` with a price, each with its `kind`: the `:same` as the
   `cheapest` offer's, the other one (`:with_delivery` or `:without_delivery`),
-  or `:unknown`. With nothing to compare (`nil`) the history as it is.
+  or `:unknown`. With nothing on sale (`nil`) the last day with a price is what
+  the others are compared with.
   """
   @spec mark([PriceGuide.day()], PriceGuide.offer() | nil, [offer()], Market.t()) ::
           [PriceGuide.day()]
-  def mark(history, nil, _offers, _market), do: history
-
   def mark(history, cheapest, offers, market) do
-    domestic? = Market.domestic?(cheapest.shop, market)
-
     offers =
       for offer <- offers do
         %{
@@ -83,18 +80,25 @@ defmodule TcgCheap.Sealed.ComparableDays do
         }
       end
 
-    for %{lowest_price: %Decimal{} = price, date: date} <- history do
-      kind = offers |> kinds(date, price) |> kind(domestic?)
-      %{date: date, lowest_price: price, kind: kind}
-    end
+    days =
+      for %{lowest_price: %Decimal{} = price, date: date} <- history,
+          do: {date, price, kinds(offers, date, price)}
+
+    reference =
+      if cheapest,
+        do: [Market.domestic?(cheapest.shop, market)],
+        else: days |> Enum.max_by(&elem(&1, 0), Date, fn -> {nil, nil, []} end) |> elem(2)
+
+    for {date, price, kinds} <- days,
+        do: %{date: date, lowest_price: price, kind: kind(kinds, reference)}
   end
 
   # Of a day by whether the shops that may have set its price are at home, and
-  # whether the shop of today's price is.
-  defp kind([same], same), do: :same
-  defp kind([true], false), do: :without_delivery
-  defp kind([false], true), do: :with_delivery
-  defp kind(_kinds, _domestic?), do: :unknown
+  # whether the shop of the price it is compared with is.
+  defp kind([same], [same]), do: :same
+  defp kind([true], [false]), do: :without_delivery
+  defp kind([false], [true]), do: :with_delivery
+  defp kind(_kinds, _reference), do: :unknown
 
   defp kinds(offers, date, price) do
     current =

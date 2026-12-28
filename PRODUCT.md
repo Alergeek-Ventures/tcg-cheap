@@ -128,7 +128,8 @@ as missing.
   behind a click. A price with delivery is never compared with one without:
   only the days of today's kind count, those on which a shop at home was the
   cheapest (without delivery) or those on which a shop abroad was (with it),
-  and the line is shown when they are at least half of the days with stock. A
+  and the line is shown when they are at least half of the days with stock; with
+  nothing in stock the last day with stock stands for today. A
   stored day does not say which; the product's offers of that time do, and
   where they leave a doubt that could change the usual price, the line is not
   shown. The good limit takes the lower of two medians, of the days of today's
