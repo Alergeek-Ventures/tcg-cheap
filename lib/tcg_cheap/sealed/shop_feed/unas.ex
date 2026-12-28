@@ -4,7 +4,7 @@ defmodule TcgCheap.Sealed.ShopFeed.Unas do
   (`listing_paths`, each read to its last page, `<path>,N`).
 
   UNAS themes differ in markup but share the product card
-  (`article#page_artlist_artlist_<sku>`), its link (whose `data-sku` is the
+  (`#page_artlist_artlist_<sku>`, an `article` or a `div.js-product`), its link (whose `data-sku` is the
   product's id and whose text or title is the name), its price (the consumer
   price in whole forints, grouped by dots or spaces: `price_akcio_brutto_…`
   when the product is on sale, else `price_net_brutto_…`) and its cart call
@@ -103,13 +103,16 @@ defmodule TcgCheap.Sealed.ShopFeed.Unas do
            ShopFeed.get(shop, page_path(path, number), [], req_options, pause_ms: @pause_ms),
          {:ok, document} <- ShopFeed.html(response),
          {:ok, last} <- last_page(shop, path, document, number, paging) do
-      cards =
-        document
-        |> Floki.find(~s(article[id^="page_artlist_artlist_"]))
-        |> Enum.map(&product(shop, &1))
+      cards = document |> cards() |> Enum.map(&product(shop, &1))
 
       with {:ok, total} <- total(document), do: described(cards, number, last, total)
     end
+  end
+
+  # Most themes make a card an `article`; one without any makes it a `div`.
+  defp cards(document) do
+    with [] <- Floki.find(document, ~s(article[id^="page_artlist_artlist_"])),
+         do: Floki.find(document, ~s(div.js-product[id^="page_artlist_artlist_"]))
   end
 
   defp page_path(path, 1), do: path
@@ -177,15 +180,16 @@ defmodule TcgCheap.Sealed.ShopFeed.Unas do
   defp next_link?(document),
     do: Floki.find(document, ~s|link[rel="next"], a.next-button:not(.inactive)|) != []
 
-  # The product count on themes that state it (nil on those that do not); a
-  # counter that is there but not a number is a layout this reader does not know.
+  # The product count on themes that state it (nil on those that do not), after
+  # a label for screen readers on some; a counter that is there but not a number
+  # is a layout this reader does not know.
   defp total(document) do
     case HtmlListing.first(document, ".product-num") do
       nil ->
         {:ok, nil}
 
       node ->
-        case Integer.parse(HtmlListing.text(node) || "") do
+        case Integer.parse(node |> Floki.filter_out(".sr-only") |> HtmlListing.text() || "") do
           {total, ""} -> {:ok, total}
           _ -> {:error, :malformed_pagination}
         end
@@ -201,7 +205,10 @@ defmodule TcgCheap.Sealed.ShopFeed.Unas do
       id: link && link |> Floki.attribute("data-sku") |> List.first(),
       title: title,
       path: link && link |> Floki.attribute("href") |> List.first() |> shop_path(shop),
-      image: HtmlListing.attr(card, "img[data-src]", "data-src"),
+      # The first images of a page may load at once, with no `data-src`.
+      image:
+        HtmlListing.attr(card, "img[data-src]", "data-src") ||
+          HtmlListing.attr(card, "img.js-main-img", "src"),
       price: price(shop, card),
       in_stock: availability(card, preorder),
       preorder: preorder

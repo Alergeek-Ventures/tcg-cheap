@@ -345,6 +345,28 @@ defmodule TcgCheap.Sealed.Shops.Hungary do
       shipping_from: Decimal.new("1290"),
       free_shipping_from: nil,
       pickup_city: nil
+    },
+    # https://www.tcgverse.hu/shop_contact.php?tab=shipping (2026-12-28), one
+    # price for every order: "ExpressOne futárszolgálat … 2 190 Ft",
+    # "ExpressOne csomagpont … 2 090 Ft". It names no free delivery and no
+    # pickup.
+    %Shop{
+      key: "tcgverse",
+      name: "TCGVerse",
+      host: "www.tcgverse.hu",
+      source: Unas,
+      listing_paths: [
+        "/Booster-pakkok",
+        "/Elite-Trainer-Boxok-ETB",
+        "/Booster-Boxok-Display",
+        "/Collection-Boxok-Szettek"
+      ],
+      currency: "HUF",
+      country: "HU",
+      max_pages: 5,
+      shipping_from: Decimal.new("2090"),
+      free_shipping_from: nil,
+      pickup_city: nil
     }
   ]
 
