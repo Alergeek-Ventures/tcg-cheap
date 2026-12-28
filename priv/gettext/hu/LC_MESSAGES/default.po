@@ -6009,8 +6009,8 @@ msgstr "Mennyibe kerül a decked"
 
 #: lib/tcg_cheap_web/deck_text.ex:14
 #, elixir-autogen, elixir-format
-msgid "Wklej listę z Pokémon TCG Live lub Limitless. Policzymy, w których sklepach kupisz ją najtaniej razem z dostawą."
-msgstr "Illeszd be a listát a Pokémon TCG Live-ból vagy a Limitlessről. Kiszámoljuk, mely boltokban veszed meg a legolcsóbban, szállítással együtt."
+msgid "Wklej listę z Pokémon TCG Live lub Limitless. Policzymy, w których sklepach kupisz talię najtaniej razem z dostawą."
+msgstr "Illeszd be a listát a Pokémon TCG Live-ból vagy a Limitlessről. Kiszámoljuk, mely boltokban veszed meg a decket a legolcsóbban, szállítással együtt."
 
 #: lib/tcg_cheap_web/deck_text.ex:19
 #, elixir-autogen, elixir-format
@@ -6051,8 +6051,8 @@ msgstr "A nehézség a saját értékelésünk 0-tól 3-ig: minél több a pont,
 #, elixir-autogen, elixir-format
 msgid "w tym %{number} karta z Cardmarket"
 msgid_plural "w tym %{number} karty z Cardmarket"
-msgstr[0] "ebből %{number} kártya a Cardmarketről"
-msgstr[1] "ebből %{number} kártya a Cardmarketről"
+msgstr[0] "benne %{number} kártya a Cardmarketről"
+msgstr[1] "benne %{number} kártya a Cardmarketről"
 
 #: lib/tcg_cheap_web/deck_text.ex:58
 #, elixir-autogen, elixir-format

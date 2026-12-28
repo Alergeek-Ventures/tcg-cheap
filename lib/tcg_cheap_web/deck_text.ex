@@ -12,7 +12,7 @@ defmodule TcgCheapWeb.DeckText do
   def lead,
     do:
       gettext(
-        "Wklej listę z Pokémon TCG Live lub Limitless. Policzymy, w których sklepach kupisz ją najtaniej razem z dostawą."
+        "Wklej listę z Pokémon TCG Live lub Limitless. Policzymy, w których sklepach kupisz talię najtaniej razem z dostawą."
       )
 
   @spec examples_title() :: String.t()

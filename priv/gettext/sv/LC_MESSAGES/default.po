@@ -6017,8 +6017,8 @@ msgstr "Vad kostar ditt deck"
 
 #: lib/tcg_cheap_web/deck_text.ex:14
 #, elixir-autogen, elixir-format
-msgid "Wklej listę z Pokémon TCG Live lub Limitless. Policzymy, w których sklepach kupisz ją najtaniej razem z dostawą."
-msgstr "Klistra in en lista från Pokémon TCG Live eller Limitless. Vi räknar ut i vilka butiker du köper den billigast med frakt."
+msgid "Wklej listę z Pokémon TCG Live lub Limitless. Policzymy, w których sklepach kupisz talię najtaniej razem z dostawą."
+msgstr "Klistra in en lista från Pokémon TCG Live eller Limitless. Vi räknar ut i vilka butiker du köper decket billigast med frakt."
 
 #: lib/tcg_cheap_web/deck_text.ex:19
 #, elixir-autogen, elixir-format
@@ -6059,8 +6059,8 @@ msgstr "Svårigheten är vår egen bedömning från 0 till 3: fler prickar betyd
 #, elixir-autogen, elixir-format
 msgid "w tym %{number} karta z Cardmarket"
 msgid_plural "w tym %{number} karty z Cardmarket"
-msgstr[0] "varav %{number} kort från Cardmarket"
-msgstr[1] "varav %{number} kort från Cardmarket"
+msgstr[0] "inkl. %{number} kort från Cardmarket"
+msgstr[1] "inkl. %{number} kort från Cardmarket"
 
 #: lib/tcg_cheap_web/deck_text.ex:58
 #, elixir-autogen, elixir-format
