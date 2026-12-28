@@ -330,9 +330,11 @@ defmodule TcgCheap.Sealed.AgentTools do
       description """
       Removes the whole day's shop price - the lowest price of all the shops that had the product
       that day, so also the other shops' prices when more than one had it - for the listed past
-      `dates` of one product (`slug` or `id`) in one market. Remove a day only when its lowest
-      price came from a wrongly matched offer: the day then reads as a day no shop had the
-      product (a gap), and a Polish day keeps its Cardmarket trend. Give explicit dates you have
+      `dates` of one product (`slug` or `id`) in one market. Remove a day only when evidence for
+      that very day shows its price is false, stale or misleading where the page shows it,
+      whatever left it there (a wrong match, a shop with a dead price list, a placeholder price,
+      a wrong source): the day then reads as a day no shop had the product (a gap), and a Polish
+      day keeps its Cardmarket trend. Give explicit dates you have
       seen with list_price_history (1 to 100, no ranges); a day without a stored shop price is
       reported back as nothing stored, not as an error. Today and later days (UTC) are refused:
       fixing the match recomputes today's price at once (assign_offer, exclude_offer), while a
@@ -357,7 +359,9 @@ defmodule TcgCheap.Sealed.AgentTools do
       argument :reason, :string,
         allow_nil?: false,
         constraints: [min_length: 1, max_length: 500],
-        description: "Why these days are wrong, e.g. the offer and the product it was matched to."
+        description:
+          "What is wrong with these days' prices and what shows it, e.g. the offer and the " <>
+            "product it was wrongly matched to, or the shop whose price list was dead."
 
       run {PriceHistory, action: :remove}
     end
