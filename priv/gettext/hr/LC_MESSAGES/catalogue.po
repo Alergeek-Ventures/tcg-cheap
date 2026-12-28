@@ -3277,7 +3277,10 @@ msgstr "paket za nadogradnju špila (10 karata)"
 
 #. contents item
 msgid "losowa karta z Classic Collection (30th Celebration)"
-msgstr "nasumična karta iz Classic Collection (30th Celebration)"
+msgid_plural "losowa karta z Classic Collection (30th Celebration)"
+msgstr[0] "nasumična karta iz Classic Collection (30th Celebration)"
+msgstr[1] "nasumične karte iz Classic Collection (30th Celebration)"
+msgstr[2] "nasumičnih karata iz Classic Collection (30th Celebration)"
 
 #. promo card
 msgid "losowa karta Pokémon V (1 z 9)"

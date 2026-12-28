@@ -1390,7 +1390,11 @@ defmodule TcgCheapWeb.BoosterPriceLive do
   end
 
   defp item_label(%{quantity: 1} = item), do: contents_item_label(item)
-  defp item_label(item), do: "#{contents_item_label(item)} (#{item.quantity})"
+
+  # The number stands in brackets after the name, so it does not govern the
+  # name's form: three gives the nominative plural in every language.
+  defp item_label(item),
+    do: "#{contents_item_label(%{item | quantity: 3})} (#{item.quantity})"
 
   defp booster_count_label(count),
     do: Format.boosters(count)

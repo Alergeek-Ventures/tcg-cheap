@@ -2992,7 +2992,9 @@ msgstr "deck upgrade pack (10 cards)"
 
 #. contents item
 msgid "losowa karta z Classic Collection (30th Celebration)"
-msgstr "random Classic Collection card (30th Celebration)"
+msgid_plural "losowa karta z Classic Collection (30th Celebration)"
+msgstr[0] "random Classic Collection card (30th Celebration)"
+msgstr[1] "random Classic Collection cards (30th Celebration)"
 
 #. promo card
 msgid "losowa karta Pokémon V (1 z 9)"
