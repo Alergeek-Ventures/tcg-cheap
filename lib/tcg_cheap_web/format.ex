@@ -430,23 +430,34 @@ defmodule TcgCheapWeb.Format do
     shops = ngettext("%{number} sklepie", "%{number} sklepach", count, number: number(count))
 
     case language() do
-      Languages.Czech -> czech_in_shops(count) <> " " <> shops
+      Languages.Czech -> czech_in(count) <> " " <> shops
       _language -> shops
+    end
+  end
+
+  @doc ~S'A heading over what so many packs hold: "W 9 paczkach". In Czech the phrase carries the preposition, as in `in_shops/1`: "Ve 12 boosterech".'
+  @spec in_packs(pos_integer()) :: String.t()
+  def in_packs(count) do
+    packs = ngettext("W %{count} paczce", "W %{count} paczkach", count)
+
+    case language() do
+      Languages.Czech -> String.capitalize(czech_in(count)) <> " " <> packs
+      _language -> packs
     end
   end
 
   # Czech writes "ve" before the numerals whose first word starts with dv-, tř-,
   # čt- or st- ("ve dvou obchodech", "ve dvanácti", "ve dvaceti", "ve stu") and
   # "v" before the rest ("v pěti obchodech").
-  defp czech_in_shops(count) when count >= 1000 do
+  defp czech_in(count) when count >= 1000 do
     thousands = div(count, 1000)
-    if thousands == 1, do: "v", else: czech_in_shops(thousands)
+    if thousands == 1, do: "v", else: czech_in(thousands)
   end
 
-  defp czech_in_shops(count) when count >= 100, do: czech_hundreds(div(count, 100))
-  defp czech_in_shops(count) when count >= 20, do: czech_tens(div(count, 10))
-  defp czech_in_shops(count) when count in [2, 3, 4, 12, 13, 14], do: "ve"
-  defp czech_in_shops(_count), do: "v"
+  defp czech_in(count) when count >= 100, do: czech_hundreds(div(count, 100))
+  defp czech_in(count) when count >= 20, do: czech_tens(div(count, 10))
+  defp czech_in(count) when count in [2, 3, 4, 12, 13, 14], do: "ve"
+  defp czech_in(_count), do: "v"
 
   defp czech_hundreds(hundreds) when hundreds in 1..4, do: "ve"
   defp czech_hundreds(_hundreds), do: "v"
