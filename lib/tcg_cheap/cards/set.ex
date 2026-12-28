@@ -216,7 +216,7 @@ defmodule TcgCheap.Cards.Set do
   end
 
   @doc ~S'Whether the set is a "… Black Star Promos" one: its cards were given out apart, never in boosters.'
-  @spec promo?(t()) :: boolean()
+  @spec promo?(%{:name => String.t() | nil, optional(any()) => any()}) :: boolean()
   def promo?(%{name: name}), do: is_binary(name) and String.ends_with?(name, "Black Star Promos")
 
   @doc """
