@@ -180,7 +180,12 @@ defmodule TcgCheap.Cards.SetCards do
 
   defp read_sets(sets, market, context) do
     pull_rates = set_pull_rates(sets)
-    cards = sets |> Enum.flat_map(& &1.cards) |> Guide.enrich(sets, market, context)
+
+    cards =
+      sets
+      |> Enum.flat_map(&dated_cards/1)
+      |> Guide.enrich(sets, market, context)
+
     rarities = by_rarity(cards)
 
     {pull_rates,
@@ -192,6 +197,11 @@ defmodule TcgCheap.Cards.SetCards do
        priced_on: priced_on(cards)
      }}
   end
+
+  # A set's cards with its release day, which says whether a card is an old one
+  # (`Expensive.old_card?/1`); the whole set on every card would fill the cache.
+  defp dated_cards(set),
+    do: Enum.map(set.cards, &%{&1 | tcgdex_set: %{released_on: set.released_on}})
 
   # An expansion's English sets, a set and its gallery subsets, with their cards.
   defp sets_with_cards(nil), do: []

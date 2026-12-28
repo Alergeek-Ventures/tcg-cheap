@@ -1484,7 +1484,8 @@ defmodule TcgCheap.Cards.Guide do
             :cardmarket_expansion_id,
             :card_images_url,
             :abbreviation,
-            :cards_source_url
+            :cards_source_url,
+            :released_on
           ]),
           struct(p, [:cardmarket_id, :trend])
         }
