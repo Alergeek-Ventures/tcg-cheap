@@ -370,12 +370,12 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
   end
 
   defp abroad_fact(%{abroad_shops: []} = rows, _paths) do
-    "Do Polski wysyła **#{Format.number(rows.abroad)}** " <>
+    "Do Polski #{abroad_verb(rows.abroad)} **#{Format.number(rows.abroad)}** " <>
       abroad_noun(rows.abroad) <> ", ale ceny dostawy nie znamy."
   end
 
   defp abroad_fact(%{abroad: count, abroad_shops: [%{delivery: delivery} | _]} = rows, paths) do
-    "Do Polski wysyła **#{Format.number(count)}** #{abroad_noun(count)}, " <>
+    "Do Polski #{abroad_verb(count)} **#{Format.number(count)}** #{abroad_noun(count)}, " <>
       "dostawa od **#{Format.price(delivery)}** (" <>
       ArticleText.link("sklepy z zagranicy", paths.shops) <>
       ")." <>
@@ -425,6 +425,7 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
   defp stock_lead(_rows), do: nil
 
   defp abroad_noun(count), do: ArticleText.plural(count, ["sklep", "sklepy", "sklepów"])
+  defp abroad_verb(count), do: ArticleText.plural(count, ["wysyła", "wysyłają", "wysyła"])
 
   @shown_shops 5
 

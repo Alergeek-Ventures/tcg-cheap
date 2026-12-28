@@ -97,7 +97,9 @@ defmodule TcgCheapWeb.Articles.Hungary.CardLanguages do
     else
       [
         {:h2, "Angol és japán booster egymás mellett"},
-        {:p, "A legolcsóbb angol és a legolcsóbb japán booster a mai készletből."}
+        {:p,
+         "A legolcsóbb angol és a legolcsóbb japán booster a mai készletből, a kisebb " <>
+           "csomagok (például Fun Pack) nélkül."}
       ] ++ pair_tiles(rows)
     end
   end

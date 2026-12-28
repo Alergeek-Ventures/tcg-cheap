@@ -173,7 +173,8 @@ defmodule TcgCheapWeb.Articles.Netherlands.ShippingCards do
       name: shop.name,
       url: shop.url,
       note: free_note(shop.free_from),
-      delivery: Layouts.delivery_price(shop, @delivery_text)
+      delivery: Layouts.delivery_price(shop, @delivery_text),
+      delivery_known?: shop.delivery_from != nil
     }
   end
 
