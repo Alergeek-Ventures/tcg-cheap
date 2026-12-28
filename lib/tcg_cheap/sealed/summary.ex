@@ -75,7 +75,11 @@ defmodule TcgCheap.Sealed.Summary do
       usual =
         histories
         |> Map.get(product.id, [])
-        |> ComparableDays.mark(cheapest(offers), Map.get(past_offers, product.id, []), market)
+        |> ComparableDays.mark(
+          cheapest(offers, market),
+          Map.get(past_offers, product.id, []),
+          market
+        )
         |> PriceGuide.usual_at_least(today)
 
       build(
@@ -92,8 +96,8 @@ defmodule TcgCheap.Sealed.Summary do
   The offer a product's summary rates, of its compared `offers`
   (`Market.compared/3`): the cheapest in stock, else the cheapest pre-order.
   """
-  @spec cheapest([Market.offer()]) :: Market.offer() | nil
-  def cheapest(offers), do: offers |> rated() |> elem(0) |> PriceGuide.cheapest()
+  @spec cheapest([Market.offer()], Market.t()) :: Market.offer() | nil
+  def cheapest(offers, market), do: offers |> rated() |> elem(0) |> PriceGuide.cheapest(market)
 
   # With nothing in stock, pre-orders are rated the same way.
   defp rated(offers) do
