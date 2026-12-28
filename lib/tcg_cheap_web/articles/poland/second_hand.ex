@@ -64,7 +64,6 @@ defmodule TcgCheapWeb.Articles.Poland.SecondHand do
     |> Map.fetch!(:shops)
     |> Enum.filter(&(&1.singles.in_stock > 0))
     |> Enum.sort_by(&{-&1.singles.in_stock, &1.name})
-    |> Enum.take(10)
     |> Enum.map(&singles_shop_row/1)
   end
 
