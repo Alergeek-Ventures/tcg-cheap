@@ -64,7 +64,7 @@ defmodule TcgCheapWeb.SingleLive do
            # The verdict is about one printing; a cheaper other one is named.
            cheaper_line: cheaper_printing_line(page),
            # A card with a shop at home, or none in stock, keeps the delivery in
-           # the price it compares; the others are priced without (`Guide.for_card/2`).
+           # its offers' prices; the others are priced without (`Guide.for_card/2`).
            with_delivery?: !page.abroad_only?,
            euro_rate: euro_rate,
            # Without a shop to buy from the Cardmarket trend is the answer.

@@ -904,9 +904,11 @@ defmodule TcgCheap.Cards.Guide do
   defp reference(price, variant, context),
     do: Reference.bare_in_market(price, variant, context.rate, context.market)
 
-  # A page still shows the bare trend when its delivered reference is unknown.
-  defp page_reference(price, variant, context) do
-    delivered = reference(price, variant, context)
+  # The reference a card's page shows: the one its shops are compared with, or
+  # the bare trend, the card's price everywhere else (`price/1`), where no shop
+  # has the card (`sold?`) or the delivered reference is unknown.
+  defp page_reference(price, variant, context, sold?) do
+    delivered = if sold?, do: reference(price, variant, context)
 
     {
       delivered || Reference.bare_in_market(price, variant, context.rate, context.market),
@@ -1042,7 +1044,8 @@ defmodule TcgCheap.Cards.Guide do
 
     offers = for {offer, item, _compared} <- priced, do: %{offer | price: item}
     compared = for {offer, _item, %Decimal{} = price} <- priced, do: %{offer | price: price}
-    context = market |> context(today) |> for_card(Enum.filter(compared, &counted_in_stock?/1))
+    counted = Enum.filter(compared, &counted_in_stock?/1)
+    context = market |> context(today) |> for_card(counted)
 
     variants =
       Enum.uniq(
@@ -1063,7 +1066,7 @@ defmodule TcgCheap.Cards.Guide do
         verdict = card_verdict(in_stock, card, variant, context)
 
         {reference, reference_with_delivery?} =
-          page_reference(card.cardmarket_price, variant, context)
+          page_reference(card.cardmarket_price, variant, context, counted != [])
 
         %{
           variant: variant,
