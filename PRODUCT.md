@@ -132,9 +132,9 @@ as missing.
   nothing in stock the last day with stock stands for today. A
   stored day does not say which; the product's offers of that time do, and
   where they leave a doubt that could change the usual price, the line is not
-  shown. The good limit takes the lower of two medians, of the days of today's
-  kind and of all days with stock (each from 7 days), so a price dearer than
-  usual either way is never good.
+  shown. The good limit takes the lower of that usual price, when the line is
+  shown, and the median of all days with stock (from 7 days), so a price dearer
+  than usual either way is never good.
 - Pre-orders (owner decision, 2026-11-02) never count as in stock. A
   product with nothing in stock but pre-orders is rated the same way on its
   pre-order offers and clearly marked as a pre-order, with the days until
