@@ -323,19 +323,24 @@ defmodule TcgCheap.Sealed.PriceGuide do
   end
 
   @doc """
-  What a good price is measured against for the last 30 days: the lower of the
-  usual price (`usual/2`), when there is one, and the median of all days with
-  stock, from 7 days; nil with neither. So a good price is never over what the
-  product usually cost at all, nor beside a line that calls it dear. The days of
-  the same kind alone do not count without a usual price: a day is known best
-  when it asked today's price, so after a drop they are mostly the days since.
+  What a good price is measured against for the last 30 days: the lowest of the
+  usual price (`usual/2`), when there is one, the median of all days with stock
+  and the median of those without the days known to have delivery that today's
+  price lacks, the medians from 7 days; nil with none. So a good price is never
+  over what the product usually cost at all, nor beside a line that calls it
+  dear, nor good only because past prices had delivery in them. The days of the
+  same kind alone do not count without a usual price: a day is known best when
+  it asked today's price, so after a drop they are mostly the days since.
   """
   @spec usual_at_least([day()], Date.t()) :: Decimal.t() | nil
   def usual_at_least(history, %Date{} = today) do
-    prices = window_prices(history, today, @kinds)
-    of_all = if length(prices) >= @min_days_with_stock, do: median(prices)
+    medians =
+      for kinds <- [@kinds, @kinds -- [:with_delivery]],
+          prices = window_prices(history, today, kinds),
+          length(prices) >= @min_days_with_stock,
+          do: median(prices)
 
-    [usual(history, today), of_all]
+    [usual(history, today) | medians]
     |> Enum.reject(&is_nil/1)
     |> Enum.min(Decimal, fn -> nil end)
   end

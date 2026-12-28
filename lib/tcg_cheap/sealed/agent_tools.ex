@@ -206,7 +206,8 @@ defmodule TcgCheap.Sealed.AgentTools do
       `typical_source` is then :cardmarket and `cardmarket_delivery_over_item` caps it at
       normal when the parcel costs more than the bare trend), insufficient_data or out_of_stock; cheapest in-stock offer,
       `shop_prices`, typical price and its source, price limits; good also needs the price at most
-      95% of the 30-day usual price and of the 30-day median of all days with stock, and of
+      95% of the 30-day usual price and of the 30-day median of all days with stock (also without
+      those with delivery when it has none), and of
       the Cardmarket trend with shipping when known,
       `good_limits` has each limit), `past`: the same cheapest price against the days of the
       last 30 whose lowest price is of its kind, without delivery or with it (`status`
