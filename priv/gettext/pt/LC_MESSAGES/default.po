@@ -5268,6 +5268,11 @@ msgstr "desconhecidos"
 msgid "od %{price}, darmowa od %{free}"
 msgstr "desde %{price}, grátis a partir de %{free}"
 
+#: lib/tcg_cheap_web/shops_text.ex:350
+#, elixir-autogen, elixir-format
+msgid "VAT i cło w cenie do 150 €"
+msgstr "IVA e direitos aduaneiros incluídos até 150 €"
+
 #: lib/tcg_cheap_web/shops_text.ex:211
 #: lib/tcg_cheap_web/shops_text.ex:220
 #, elixir-autogen, elixir-format

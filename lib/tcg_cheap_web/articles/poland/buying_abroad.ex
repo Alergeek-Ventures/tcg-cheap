@@ -18,7 +18,7 @@ defmodule TcgCheapWeb.Articles.Poland.BuyingAbroad do
 
   alias TcgCheap.Countries
   alias TcgCheapWeb.Article.Rows
-  alias TcgCheapWeb.{ArticleText, Format}
+  alias TcgCheapWeb.{ArticleText, Format, ShopsText}
 
   # Customs, VAT and the post's fee are checked on their own pages, not read
   # from the database.
@@ -235,12 +235,11 @@ defmodule TcgCheapWeb.Articles.Poland.BuyingAbroad do
     ]
   end
 
-  # https://unicorncards.co.uk/international_shipping (2026-12-26): orders to
-  # the EU come with VAT and duties prepaid (IOSS, so up to 150 EUR).
-  defp delivered_from(%{key: "unicorncards"} = row),
-    do: Countries.fetch!(row.country).shipped_from() <> " · VAT i cło w cenie do 150 €"
-
-  defp delivered_from(row), do: Countries.fetch!(row.country).shipped_from()
+  defp delivered_from(row) do
+    [Countries.fetch!(row.country).shipped_from(), ShopsText.import_note(row.key)]
+    |> Enum.reject(&is_nil/1)
+    |> Enum.join(" · ")
+  end
 
   # The customs rules, for parcels from outside the EU only: the flat duty and
   # what an item line is, then the three questions a buyer asks, each answered

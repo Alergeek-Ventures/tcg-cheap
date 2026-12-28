@@ -15,7 +15,8 @@ defmodule TcgCheapWeb.ShopsText do
 
   use Gettext, backend: TcgCheapWeb.Gettext
 
-  alias TcgCheapWeb.{Format, RegionText}
+  alias TcgCheap.Sealed.Shops
+  alias TcgCheapWeb.{Format, Region, RegionText}
 
   @doc """
   The page's answer: in how many shops of the market sealed products are in
@@ -289,6 +290,21 @@ defmodule TcgCheapWeb.ShopsText do
         price: Format.price(shipping),
         free: Format.price(free)
       )
+
+  @doc """
+  That a shop outside the EU has the import VAT and the duty in its price to the
+  current region (`TcgCheap.Sealed.Shop`'s `eu_duties_prepaid`), said wherever
+  its delivery is; nil for every other shop, and at the shop's own home.
+  """
+  @spec import_note(String.t()) :: String.t() | nil
+  def import_note(key) do
+    with {:ok, %{eu_duties_prepaid: true}} <- Shops.fetch(key),
+         false <- Shops.domestic?(key, Region.current().market) do
+      gettext("VAT i cło w cenie do 150 €")
+    else
+      _other_shop -> nil
+    end
+  end
 
   @doc ~S'Where a shop abroad ships from, in the page language: "z Holandii".'
   @spec origin(map()) :: String.t() | nil

@@ -113,9 +113,6 @@ defmodule TcgCheapWeb.Articles.Portugal.WhereToBuy do
       abroad_none: abroad_none(rows.abroad_total),
       abroad_basis: abroad_basis(rows.abroad),
       abroad_unpriced: abroad_unpriced(rows.unpriced_abroad),
-      # https://unicorncards.co.uk/international_shipping (2026-12-26): VAT and
-      # import duties are prepaid on orders to the EU (IOSS, so up to 150 EUR).
-      shop_notes: %{"unicorncards" => "IVA e direitos aduaneiros incluídos até 150 €"},
       basis_domestic: "sem portes",
       basis_abroad: "com envio para Portugal",
       in_stock: "produtos em stock: %{count}",

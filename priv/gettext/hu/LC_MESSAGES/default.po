@@ -5262,6 +5262,11 @@ msgstr "ismeretlen"
 msgid "od %{price}, darmowa od %{free}"
 msgstr "%{price}-tól, %{free} felett ingyenes"
 
+#: lib/tcg_cheap_web/shops_text.ex:350
+#, elixir-autogen, elixir-format
+msgid "VAT i cło w cenie do 150 €"
+msgstr "áfa és vám az árban 150 euróig"
+
 #: lib/tcg_cheap_web/shops_text.ex:211
 #: lib/tcg_cheap_web/shops_text.ex:220
 #, elixir-autogen, elixir-format

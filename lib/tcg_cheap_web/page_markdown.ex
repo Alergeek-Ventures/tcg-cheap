@@ -419,6 +419,7 @@ defmodule TcgCheapWeb.PageMarkdown do
         ShopsText.stock(shop),
         shop[:singles?] && ShopsText.singles(shop),
         ShopsText.delivery(shop),
+        ShopsText.import_note(shop.key),
         shop[:pickup_city] && ShopsText.pickup(shop)
       ]
       |> Enum.filter(&is_binary/1)

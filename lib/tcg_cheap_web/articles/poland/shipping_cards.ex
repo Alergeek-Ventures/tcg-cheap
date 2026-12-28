@@ -16,7 +16,7 @@ defmodule TcgCheapWeb.Articles.Poland.ShippingCards do
 
   alias TcgCheap.Countries
   alias TcgCheapWeb.Article.{Layouts, Rows}
-  alias TcgCheapWeb.{ArticleText, Format, Paths}
+  alias TcgCheapWeb.{ArticleText, Format, Paths, ShopsText}
 
   @facts_checked_on ~D[2026-12-12]
 
@@ -24,11 +24,6 @@ defmodule TcgCheapWeb.Articles.Poland.ShippingCards do
   # shop's blank delivery column reads the same on both pages.
   @delivery_text %{delivery_from: "od %{price}", delivery_unknown: "ceny dostawy nie znamy"}
   @shops_more "Pokaż pozostałe sklepy (%{count})"
-
-  # Shops outside the EU whose price holds the VAT and the duty, up to the
-  # 150 EUR IOSS covers (https://unicorncards.co.uk/international_shipping,
-  # 2026-12-26).
-  @import_prepaid ["unicorncards"]
 
   @description "Ile kosztuje wysyłka kart Pokémon i kiedy jest darmowa. Sprawdź, " <>
                  "co sklep oddaje z kosztów dostawy przy zwrocie."
@@ -257,7 +252,7 @@ defmodule TcgCheapWeb.Articles.Poland.ShippingCards do
   defp abroad_note(row) do
     [
       Countries.fetch!(row.country).shipped_from(),
-      row.key in @import_prepaid && "VAT i cło w cenie do 150 €",
+      ShopsText.import_note(row.key),
       row.free_from && "darmowa od " <> Format.price(row.free_from)
     ]
     |> Enum.filter(& &1)

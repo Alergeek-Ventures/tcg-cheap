@@ -322,7 +322,10 @@ defmodule TcgCheapWeb.ShopsLive do
             <td :if={@abroad}>{ShopsText.origin(shop)}</td>
             <td :if={@sealed?}>{ShopsText.stock_cell(shop)}</td>
             <td :if={@singles?}>{ShopsText.singles_cell(shop)}</td>
-            <td>{ShopsText.delivery_cell(shop)}</td>
+            <td>
+              {ShopsText.delivery_cell(shop)}
+              <span :if={note = ShopsText.import_note(shop.key)} class="shops-meta">{note}</span>
+            </td>
           </tr>
         </tbody>
       </table>

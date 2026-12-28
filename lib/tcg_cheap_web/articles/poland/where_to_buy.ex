@@ -25,7 +25,7 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
   alias TcgCheap.Cards.Rarities
   alias TcgCheap.Sealed.{BoosterGuide, Shops}
   alias TcgCheapWeb.Article.Rows
-  alias TcgCheapWeb.{ArticleText, Format, Paths}
+  alias TcgCheapWeb.{ArticleText, Format, Paths, ShopsText}
 
   @description "Sklepy internetowe i stacjonarne, Allegro, Cardmarket, sieci i sklepy z " <>
                  "zagranicy: co gdzie kupisz i jak sprawdzić sprzedawcę, dostawę i zwrot."
@@ -33,12 +33,6 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
   # The countries whose parcels reach Poland without customs or import VAT: a
   # shop outside them is an import, and the list says so at its row.
   @eu_countries ~w(AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE)
-
-  # Shops outside the EU whose price holds the VAT and the duty, up to the
-  # 150 EUR IOSS covers: orders to the
-  # EU "delivered with VAT and Import Duties prepaid under the IOSS scheme"
-  # (https://unicorncards.co.uk/international_shipping, 2026-12-26).
-  @import_prepaid ["unicorncards"]
 
   @events_locator "https://events.pokemon.com/EventLocator/"
 
@@ -392,7 +386,10 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
   # one, and the figure names the duty and the VAT it brings, unless the shop
   # has them in its price.
   defp import_sentence(shops, paths) do
-    if Enum.any?(shops, &(&1.country not in @eu_countries and &1.key not in @import_prepaid)) do
+    if Enum.any?(
+         shops,
+         &(&1.country not in @eu_countries and is_nil(ShopsText.import_note(&1.key)))
+       ) do
       " Do zamówienia ze sklepu spoza UE doliczysz " <>
         ArticleText.link("cło i VAT", paths.abroad) <> "."
     else
@@ -478,8 +475,7 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
   end
 
   defp import_line(%{country: country}) when country in @eu_countries, do: nil
-  defp import_line(%{key: key}) when key in @import_prepaid, do: "VAT i cło w cenie do 150 €"
-  defp import_line(_shop), do: "spoza UE: cło i VAT"
+  defp import_line(%{key: key}), do: ShopsText.import_note(key) || "spoza UE: cło i VAT"
 
   defp more_shops(0, _paths), do: nil
 
