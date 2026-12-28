@@ -124,17 +124,13 @@ defmodule TcgCheapWeb.SocialImage.Single do
     Answer.stack(badge, price, line, notes, x, width)
   end
 
-  # What the page answers for a card no shop has: where shops sell singles,
-  # the Cardmarket price with delivery that is its headline; elsewhere the
-  # trend. Both are the amount and its label as the page writes them.
+  # What the page answers for a card no shop has: its Cardmarket trend, the
+  # amount and its label as the page writes them.
   defp cardmarket_answer(page) do
     if Region.singles?(Region.current()) do
       with %Decimal{} = reference <- answer_row(page).reference do
         {Format.limit_price(reference),
-         if(answer_row(page).reference_with_delivery?,
-           do: gettext("na Cardmarket z wysyłką · wszystkie języki i stany kart"),
-           else: gettext("trend na Cardmarket, bez dostawy · wszystkie języki i stany kart")
-         )}
+         gettext("trend na Cardmarket, bez dostawy · wszystkie języki i stany kart")}
       end
     else
       with %Decimal{} = value <- cardmarket_price(page) do
