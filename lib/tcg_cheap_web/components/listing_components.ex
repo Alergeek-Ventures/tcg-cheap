@@ -38,7 +38,8 @@ defmodule TcgCheapWeb.ListingComponents do
   @doc """
   An offer's print of the named card: a patterned one by the pattern its title
   names ("wzór: Poké Ball"), a stamped one by its stamp ("stempel: Pikachu", or
-  "ze stemplem" when the title does not say whose), or by the general name of
+  "ze stemplem" when the title does not say whose or names only the Pokémon
+  Center, which stamps its copies of a promo), or by the general name of
   such prints when the title names none we know; another by its variant.
   """
   @spec print_label(map(), String.t()) :: String.t()
@@ -48,7 +49,7 @@ defmodule TcgCheapWeb.ListingComponents do
     cond do
       pattern = pattern(words) -> gettext("wzór: %{pattern}", pattern: pattern)
       stamp = stamp(words) -> gettext("stempel: %{stamp}", stamp: stamp)
-      words =~ ~r/\bstamp(ed)?\b/ -> gettext("ze stemplem")
+      words =~ ~r/\b(stamp(ed)?|pokemon center)\b/ -> gettext("ze stemplem")
       true -> card_variant_label(:special)
     end
   end
