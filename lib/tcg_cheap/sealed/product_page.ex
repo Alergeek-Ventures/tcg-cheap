@@ -158,7 +158,7 @@ defmodule TcgCheap.Sealed.ProductPage do
     comparable_days =
       history
       |> with_last_stocked_day(product.id, since, market)
-      |> ComparableDays.mark(Summary.cheapest(compared), past_offers, market)
+      |> ComparableDays.mark(Summary.cheapest(compared, market), past_offers, market)
 
     summary =
       Summary.of(

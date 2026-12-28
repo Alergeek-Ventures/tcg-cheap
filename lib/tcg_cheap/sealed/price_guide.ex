@@ -137,7 +137,7 @@ defmodule TcgCheap.Sealed.PriceGuide do
       |> Enum.map(fn {shop, prices} -> %{shop: shop, price: Enum.min(prices, Decimal)} end)
       |> Enum.sort_by(& &1.price, Decimal)
 
-    cheapest = cheapest(in_stock_offers)
+    cheapest = cheapest(in_stock_offers, market)
     with_delivery? = cheapest != nil and not Market.domestic?(cheapest.shop, market)
     typical_prices = typical_prices(in_stock_offers, with_delivery?, market)
     delivered = reference(references, :cardmarket)
@@ -173,9 +173,18 @@ defmodule TcgCheap.Sealed.PriceGuide do
     })
   end
 
-  @doc "The offer with the lowest compared price, nil without offers."
-  @spec cheapest([offer()]) :: offer() | nil
-  def cheapest(offers), do: Enum.min_by(offers, & &1.price, Decimal, fn -> nil end)
+  @doc """
+  The offer with the lowest compared price, nil without offers. Of equal prices
+  a shop at home's: whether the comparison has delivery in it must not hang on
+  the order of the offers.
+  """
+  @spec cheapest([offer()], Market.t()) :: offer() | nil
+  def cheapest(offers, market) do
+    # The first of equal prices is taken.
+    offers
+    |> Enum.sort_by(&(not Market.domestic?(&1.shop, market)))
+    |> Enum.min_by(& &1.price, Decimal, fn -> nil end)
+  end
 
   # The reference a price is rated against: the shops' median with enough
   # shops, else Cardmarket with delivery, else the bare trend as context.
