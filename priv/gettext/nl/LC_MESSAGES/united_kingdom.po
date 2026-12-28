@@ -229,5 +229,5 @@ msgstr "Prijzen van winkels in het buitenland zijn incl. verzending naar het Ver
 
 #: lib/tcg_cheap/countries/united_kingdom.ex:251
 #, elixir-autogen, elixir-format
-msgid "Przy mniej niż trzech sklepach oceniamy cenę względem trendu Cardmarket z wysyłką w funtach; gdy Cardmarket nie podaje ceny, oceny nie wystawiamy."
-msgstr "Bij minder dan drie winkels beoordelen we de prijs ten opzichte van de Cardmarket-trend met verzending in ponden; wanneer Cardmarket geen prijs geeft, geven we geen oordeel."
+msgid "Przy mniej niż trzech sklepach do porównania oceniamy cenę względem trendu Cardmarket z wysyłką w funtach; gdy Cardmarket nie podaje ceny, oceny nie wystawiamy."
+msgstr "Bij minder dan drie winkels om te vergelijken beoordelen we de prijs ten opzichte van de Cardmarket-trend met verzending in ponden; wanneer Cardmarket geen prijs geeft, geven we geen oordeel."

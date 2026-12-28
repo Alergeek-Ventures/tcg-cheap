@@ -229,5 +229,5 @@ msgstr "Cijene trgovina iz inozemstva uključuju dostavu u Veliku Britaniju."
 
 #: lib/tcg_cheap/countries/united_kingdom.ex:251
 #, elixir-autogen, elixir-format
-msgid "Przy mniej niż trzech sklepach oceniamy cenę względem trendu Cardmarket z wysyłką w funtach; gdy Cardmarket nie podaje ceny, oceny nie wystawiamy."
-msgstr "S manje od tri trgovine cijenu ocjenjujemo prema trendu Cardmarketa s dostavom u funtama; kada Cardmarket ne navodi cijenu, ne dajemo ocjenu."
+msgid "Przy mniej niż trzech sklepach do porównania oceniamy cenę względem trendu Cardmarket z wysyłką w funtach; gdy Cardmarket nie podaje ceny, oceny nie wystawiamy."
+msgstr "S manje od tri trgovine za usporedbu cijenu ocjenjujemo prema trendu Cardmarketa s dostavom u funtama; kada Cardmarket ne navodi cijenu, ne dajemo ocjenu."

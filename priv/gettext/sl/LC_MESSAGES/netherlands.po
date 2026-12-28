@@ -214,5 +214,5 @@ msgstr "Številke so izdelki iz zadnjega preverjanja trgovine; vsi morda niso na
 
 #: lib/tcg_cheap/countries/netherlands.ex:214
 #, elixir-autogen, elixir-format
-msgid "Przy mniej niż trzech sklepach oceniamy cenę względem trendu Cardmarket z wysyłką w euro; gdy Cardmarket nie podaje ceny, oceny nie wystawiamy."
-msgstr "Pri manj kot treh trgovinah ceno ocenjujemo glede na trend Cardmarketa z dostavo v evrih; ko Cardmarket ne navaja cene, ocene ne izdamo."
+msgid "Przy mniej niż trzech sklepach do porównania oceniamy cenę względem trendu Cardmarket z wysyłką w euro; gdy Cardmarket nie podaje ceny, oceny nie wystawiamy."
+msgstr "Pri manj kot treh trgovinah za primerjavo ceno ocenjujemo glede na trend Cardmarketa z dostavo v evrih; ko Cardmarket ne navaja cene, ocene ne izdamo."

@@ -213,5 +213,5 @@ msgstr "De cijfers zijn de producten uit de laatste controle van de winkel; niet
 
 #: lib/tcg_cheap/countries/czechia.ex:207
 #, elixir-autogen, elixir-format
-msgid "Przy mniej niż trzech sklepach oceniamy cenę względem trendu Cardmarket z wysyłką w koronach czeskich; gdy Cardmarket nie podaje ceny, oceny nie wystawiamy."
-msgstr "Bij minder dan drie winkels beoordelen we de prijs ten opzichte van de Cardmarket-trend met verzending in Tsjechische koruna; wanneer Cardmarket geen prijs geeft, geven we geen oordeel."
+msgid "Przy mniej niż trzech sklepach do porównania oceniamy cenę względem trendu Cardmarket z wysyłką w koronach czeskich; gdy Cardmarket nie podaje ceny, oceny nie wystawiamy."
+msgstr "Bij minder dan drie winkels om te vergelijken beoordelen we de prijs ten opzichte van de Cardmarket-trend met verzending in Tsjechische koruna; wanneer Cardmarket geen prijs geeft, geven we geen oordeel."

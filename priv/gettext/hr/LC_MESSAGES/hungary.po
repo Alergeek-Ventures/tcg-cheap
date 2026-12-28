@@ -213,5 +213,5 @@ msgstr "Brojke su proizvodi iz posljednje provjere trgovine; ne moraju svi biti 
 
 #: lib/tcg_cheap/countries/hungary.ex:204
 #, elixir-autogen, elixir-format
-msgid "Przy mniej niż trzech sklepach oceniamy cenę względem trendu Cardmarket z wysyłką w forintach; gdy Cardmarket nie podaje ceny, oceny nie wystawiamy."
-msgstr "S manje od tri trgovine cijenu ocjenjujemo prema trendu Cardmarketa s dostavom u forintama; kada Cardmarket ne navodi cijenu, ne dajemo ocjenu."
+msgid "Przy mniej niż trzech sklepach do porównania oceniamy cenę względem trendu Cardmarket z wysyłką w forintach; gdy Cardmarket nie podaje ceny, oceny nie wystawiamy."
+msgstr "S manje od tri trgovine za usporedbu cijenu ocjenjujemo prema trendu Cardmarketa s dostavom u forintama; kada Cardmarket ne navodi cijenu, ne dajemo ocjenu."

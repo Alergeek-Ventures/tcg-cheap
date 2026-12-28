@@ -207,7 +207,7 @@ defmodule TcgCheap.Countries.Slovenia do
       few_shops:
         dgettext(
           "slovenia",
-          "Przy mniej niż trzech sklepach oceniamy cenę względem trendu Cardmarket z wysyłką w euro; gdy Cardmarket nie podaje ceny, oceny nie wystawiamy."
+          "Przy mniej niż trzech sklepach do porównania oceniamy cenę względem trendu Cardmarket z wysyłką w euro; gdy Cardmarket nie podaje ceny, oceny nie wystawiamy."
         )
     }
 

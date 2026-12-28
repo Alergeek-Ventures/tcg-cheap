@@ -60,20 +60,7 @@ defmodule TcgCheapWeb.VerdictComponents do
       <p class="verdict-tip-body">
         <%!-- A pre-order is never rated against Cardmarket; anything else
         lands here only when Cardmarket has no price. --%>
-        {if(preorder?(@verdict),
-          do:
-            gettext(
-              "Ocenę pokażemy, gdy produkt będzie w przedsprzedaży w co najmniej %{count} sklepach.",
-              count: PriceGuide.min_shops()
-            ),
-          else:
-            gettext(
-              "Cenę oceniamy, gdy produkt jest w co najmniej %{minimum} sklepach. Przy mniejszej liczbie oceniamy ją względem Cardmarket z wysyłką, ale tutaj Cardmarket nie podaje ceny, więc na razie jej nie oceniamy.",
-              minimum: PriceGuide.min_shops()
-            )
-        )}
-        {unknown_deliveries_note(@verdict) ||
-          few_shops_now(length(@verdict.shop_prices), preorder?(@verdict))}
+        {no_verdict_note(@verdict, preorder?(@verdict), unknown_deliveries_note(@verdict))}
       </p>
     </details>
     """
@@ -81,6 +68,28 @@ defmodule TcgCheapWeb.VerdictComponents do
 
   defp preorder?(verdict),
     do: verdict.status == :cardmarket or match?(%{preorder: true}, verdict.cheapest)
+
+  defp no_verdict_note(verdict, true, nil),
+    do:
+      gettext(
+        "Ocenę pokażemy, gdy produkt będzie w przedsprzedaży w co najmniej %{count} sklepach.",
+        count: PriceGuide.min_shops()
+      ) <> " " <> few_shops_now(length(verdict.shop_prices), true)
+
+  defp no_verdict_note(verdict, false, nil),
+    do:
+      gettext(
+        "Cenę oceniamy, gdy produkt jest w co najmniej %{minimum} sklepach. Przy mniejszej liczbie oceniamy ją względem Cardmarket z wysyłką, ale tutaj Cardmarket nie podaje ceny, więc na razie jej nie oceniamy.",
+        minimum: PriceGuide.min_shops()
+      ) <> " " <> few_shops_now(length(verdict.shop_prices), false)
+
+  defp no_verdict_note(_verdict, true, unknown_deliveries), do: unknown_deliveries
+
+  defp no_verdict_note(_verdict, false, unknown_deliveries),
+    do:
+      unknown_deliveries <>
+        " " <>
+        gettext("Cardmarket nie podaje ceny tego produktu, więc na razie go nie oceniamy.")
 
   defp few_shops_now(0, _preorder?), do: gettext("Teraz nie ma go w żadnym sklepie.")
 
