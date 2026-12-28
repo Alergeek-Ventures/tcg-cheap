@@ -189,6 +189,9 @@ defmodule TcgCheap.Countries.Czechia do
       )
 
   @impl TcgCheapWeb.RegionText
+  def cardmarket_price_note, do: nil
+
+  @impl TcgCheapWeb.RegionText
   def markdown_method(window),
     do: %{
       prices:
