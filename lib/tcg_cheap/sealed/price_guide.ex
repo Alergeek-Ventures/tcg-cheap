@@ -129,7 +129,7 @@ defmodule TcgCheap.Sealed.PriceGuide do
     {typical, source, rated?} =
       typical_source(shop_prices, typical_prices, stand_in, cardmarket_price)
 
-    cheapest = Enum.min_by(in_stock_offers, & &1.price, Decimal, fn -> nil end)
+    cheapest = cheapest(in_stock_offers)
     with_delivery? = with_delivery?(source, rated?, with_delivery?)
     delivery_over_item? = delivery_over_item?(with_delivery?, cheapest)
 
@@ -153,6 +153,10 @@ defmodule TcgCheap.Sealed.PriceGuide do
       cardmarket_delivery_over_item: cardmarket_over?
     })
   end
+
+  @doc "The offer with the lowest compared price, nil without offers."
+  @spec cheapest([offer()]) :: offer() | nil
+  def cheapest(offers), do: Enum.min_by(offers, & &1.price, Decimal, fn -> nil end)
 
   # The reference a price is rated against: the shops' median with enough
   # shops, else Cardmarket with delivery, else the bare trend as context.
