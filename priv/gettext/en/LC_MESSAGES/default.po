@@ -6009,8 +6009,8 @@ msgstr "What your deck costs"
 
 #: lib/tcg_cheap_web/deck_text.ex:14
 #, elixir-autogen, elixir-format
-msgid "Wklej listę z Pokémon TCG Live lub Limitless. Policzymy, w których sklepach kupisz ją najtaniej razem z dostawą."
-msgstr "Paste a list from Pokémon TCG Live or Limitless. We work out which shops sell it cheapest, delivery included."
+msgid "Wklej listę z Pokémon TCG Live lub Limitless. Policzymy, w których sklepach kupisz talię najtaniej razem z dostawą."
+msgstr "Paste a list from Pokémon TCG Live or Limitless. We work out which shops sell the deck cheapest, delivery included."
 
 #: lib/tcg_cheap_web/deck_text.ex:19
 #, elixir-autogen, elixir-format

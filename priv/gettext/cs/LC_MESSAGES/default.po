@@ -6068,12 +6068,12 @@ msgstr "%{shop} má %{print} za %{price} bez dopravy"
 #: lib/tcg_cheap_web/deck_text.ex:9
 #, elixir-autogen, elixir-format
 msgid "Ile kosztuje twoja talia"
-msgstr "Kolik stojí tvůj balíček"
+msgstr "Kolik stojí tvůj herní balíček"
 
 #: lib/tcg_cheap_web/deck_text.ex:14
 #, elixir-autogen, elixir-format
-msgid "Wklej listę z Pokémon TCG Live lub Limitless. Policzymy, w których sklepach kupisz ją najtaniej razem z dostawą."
-msgstr "Vlož seznam z Pokémon TCG Live nebo Limitless. Spočítáme, ve kterých obchodech ho koupíš nejlevněji i s dopravou."
+msgid "Wklej listę z Pokémon TCG Live lub Limitless. Policzymy, w których sklepach kupisz talię najtaniej razem z dostawą."
+msgstr "Vlož seznam z Pokémon TCG Live nebo Limitless. Spočítáme, ve kterých obchodech herní balíček koupíš nejlevněji i s dopravou."
 
 #: lib/tcg_cheap_web/deck_text.ex:19
 #, elixir-autogen, elixir-format
@@ -6093,7 +6093,7 @@ msgstr "pro začátek"
 #: lib/tcg_cheap_web/deck_text.ex:33
 #, elixir-autogen, elixir-format
 msgid "łatwa"
-msgstr "lehký"
+msgstr "lehká"
 
 #: lib/tcg_cheap_web/deck_text.ex:34
 #, elixir-autogen, elixir-format
@@ -6103,7 +6103,7 @@ msgstr "střední"
 #: lib/tcg_cheap_web/deck_text.ex:35
 #, elixir-autogen, elixir-format
 msgid "trudna"
-msgstr "těžký"
+msgstr "těžká"
 
 #: lib/tcg_cheap_web/deck_text.ex:40
 #, elixir-autogen, elixir-format
@@ -6114,9 +6114,9 @@ msgstr "Obtížnost je náš odhad od 0 do 3: čím víc teček, tím víc rozho
 #, elixir-autogen, elixir-format
 msgid "w tym %{number} karta z Cardmarket"
 msgid_plural "w tym %{number} karty z Cardmarket"
-msgstr[0] "z toho %{number} karta z Cardmarketu"
-msgstr[1] "z toho %{number} karty z Cardmarketu"
-msgstr[2] "z toho %{number} karet z Cardmarketu"
+msgstr[0] "včetně %{number} karty z Cardmarketu"
+msgstr[1] "včetně %{number} karet z Cardmarketu"
+msgstr[2] "včetně %{number} karet z Cardmarketu"
 
 #: lib/tcg_cheap_web/deck_text.ex:58
 #, elixir-autogen, elixir-format
@@ -6136,7 +6136,7 @@ msgstr "%{found} z %{cards}"
 #: lib/tcg_cheap_web/seo/deck_price.ex:11
 #, elixir-autogen, elixir-format
 msgid "Ile kosztuje talia Pokémon TCG"
-msgstr "Kolik stojí balíček Pokémon TCG"
+msgstr "Kolik stojí herní balíček Pokémon TCG"
 
 #: lib/tcg_cheap_web/live/browse_live/banners.ex:140
 #, elixir-autogen, elixir-format

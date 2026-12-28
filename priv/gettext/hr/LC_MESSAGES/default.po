@@ -6072,8 +6072,8 @@ msgstr "Koliko košta tvoj špil"
 
 #: lib/tcg_cheap_web/deck_text.ex:14
 #, elixir-autogen, elixir-format
-msgid "Wklej listę z Pokémon TCG Live lub Limitless. Policzymy, w których sklepach kupisz ją najtaniej razem z dostawą."
-msgstr "Zalijepi popis iz Pokémon TCG Livea ili Limitlessa. Izračunat ćemo u kojim ga trgovinama kupuješ najjeftinije zajedno s dostavom."
+msgid "Wklej listę z Pokémon TCG Live lub Limitless. Policzymy, w których sklepach kupisz talię najtaniej razem z dostawą."
+msgstr "Zalijepi popis iz Pokémon TCG Livea ili Limitlessa. Izračunat ćemo u kojim trgovinama špil kupuješ najjeftinije zajedno s dostavom."
 
 #: lib/tcg_cheap_web/deck_text.ex:19
 #, elixir-autogen, elixir-format
@@ -6093,17 +6093,17 @@ msgstr "za početak"
 #: lib/tcg_cheap_web/deck_text.ex:33
 #, elixir-autogen, elixir-format
 msgid "łatwa"
-msgstr "lagan"
+msgstr "lagana"
 
 #: lib/tcg_cheap_web/deck_text.ex:34
 #, elixir-autogen, elixir-format
 msgid "średnia"
-msgstr "srednji"
+msgstr "srednja"
 
 #: lib/tcg_cheap_web/deck_text.ex:35
 #, elixir-autogen, elixir-format
 msgid "trudna"
-msgstr "težak"
+msgstr "velika"
 
 #: lib/tcg_cheap_web/deck_text.ex:40
 #, elixir-autogen, elixir-format
@@ -6114,9 +6114,9 @@ msgstr "Težina je naša procjena od 0 do 3: što više točkica, to više odluk
 #, elixir-autogen, elixir-format
 msgid "w tym %{number} karta z Cardmarket"
 msgid_plural "w tym %{number} karty z Cardmarket"
-msgstr[0] "od toga %{number} karta s Cardmarketa"
-msgstr[1] "od toga %{number} karte s Cardmarketa"
-msgstr[2] "od toga %{number} karata s Cardmarketa"
+msgstr[0] "uključujući %{number} kartu s Cardmarketa"
+msgstr[1] "uključujući %{number} karte s Cardmarketa"
+msgstr[2] "uključujući %{number} karata s Cardmarketa"
 
 #: lib/tcg_cheap_web/deck_text.ex:58
 #, elixir-autogen, elixir-format
