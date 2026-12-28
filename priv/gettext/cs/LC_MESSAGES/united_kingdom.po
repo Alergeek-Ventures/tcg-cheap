@@ -82,7 +82,7 @@ msgstr "Ceny karet Pokémon TCG ve Spojeném království"
 #: lib/tcg_cheap/countries/united_kingdom.ex:245
 #, elixir-autogen, elixir-format
 msgid "Dobra cena to najwyżej 95% typowej, normalna najwyżej 110%, powyżej jest drogo. Dobra cena musi też być najwyżej 95% zwykłej ceny produktu z ostatnich %{window} dni i trendu Cardmarket w funtach z przesyłką z Niemiec, gdy są znane."
-msgstr "Dobrá cena je nejvýše 95 % typické, běžná nejvýše 110 %, nad tím je draho. Dobrá cena musí být zároveň nejvýše 95 % obvyklé ceny produktu za posledních %{window} dnů a trendu Cardmarket v librách s dopravou z Německa, pokud jsou známé."
+msgstr "Dobrá cena je nejvýše 95 % typické, běžná nejvýše 110 %, nad tím je draho. Dobrá cena musí být zároveň nejvýše 95 % obvyklé ceny produktu za posledních %{window} dnů a trendu Cardmarketu v librách s dopravou z Německa, pokud jsou známé."
 
 #: lib/tcg_cheap/countries/united_kingdom.ex:97
 #, elixir-autogen, elixir-format
@@ -223,4 +223,4 @@ msgstr "U zahraničních obchodů je v ceně doprava do Spojeného království.
 #: lib/tcg_cheap/countries/united_kingdom.ex:251
 #, elixir-autogen, elixir-format
 msgid "Przy mniej niż trzech sklepach oceniamy cenę względem trendu Cardmarket z wysyłką w funtach; gdy Cardmarket nie podaje ceny, oceny nie wystawiamy."
-msgstr "Při méně než třech obchodech hodnotíme cenu podle trendu Cardmarket s dopravou v librách; když Cardmarket cenu neuvádí, verdikt nevystavujeme."
+msgstr "Při méně než třech obchodech hodnotíme cenu podle trendu Cardmarketu s dopravou v librách; když Cardmarket cenu neuvádí, verdikt nevystavujeme."

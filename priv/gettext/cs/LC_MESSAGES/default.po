@@ -4252,7 +4252,7 @@ msgstr "%{stock}, zkontrolováno %{when}"
 #: lib/tcg_cheap_web/page_markdown.ex:1331
 #, elixir-autogen
 msgid "%{title}: %{price} (trend Cardmarket, bez dostawy)"
-msgstr "%{title}: %{price} (trend Cardmarket, bez dopravy)"
+msgstr "%{title}: %{price} (trend Cardmarketu, bez dopravy)"
 
 #: lib/tcg_cheap_web/page_markdown.ex:1311
 #, elixir-autogen
@@ -4678,7 +4678,7 @@ msgstr "Typická cena je medián: z každého obchodu, který má produkt sklade
 #: lib/tcg_cheap_web/page_markdown.ex:1364
 #, elixir-autogen
 msgid "; trend Cardmarket, bez dostawy: %{price}"
-msgstr "; trend Cardmarket bez dopravy: %{price}"
+msgstr "; trend Cardmarketu bez dopravy: %{price}"
 
 #: lib/tcg_cheap_web/social_image/single.ex:124
 #, elixir-autogen, elixir-format
@@ -5658,7 +5658,7 @@ msgstr "Cena je trend na Cardmarketu v měně této země."
 #: lib/tcg_cheap_web/card_text.ex:36
 #, elixir-autogen, elixir-format
 msgid "Ceny z dziś podajemy dla kart od ery Sword & Shield (od listopada 2019). Przy starszych kartach trend Cardmarket miesza egzemplarze w różnym stanie i z oceną, więc nie mówi, ile kosztuje karta. Przykład z %{date}: zwykły Gengar ze Skyridge miał trend %{trend}, a najtańszy egzemplarz kosztował %{cheapest}."
-msgstr "Dnešní ceny se týkají karet od éry Sword & Shield (od listopadu 2019). U starších karet trend Cardmarket míchá kusy v různém stavu i gradované karty, takže neříká, kolik karta stojí. Příklad z %{date}: běžný Gengar ze Skyridge měl trend %{trend}, zatímco nejlevnější kus stál %{cheapest}."
+msgstr "Dnešní ceny se týkají karet od éry Sword & Shield (od listopadu 2019). U starších karet trend Cardmarketu míchá kusy v různém stavu i gradované karty, takže neříká, kolik karta stojí. Příklad z %{date}: běžný Gengar ze Skyridge měl trend %{trend}, zatímco nejlevnější kus stál %{cheapest}."
 
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:636
 #, elixir-autogen, elixir-format
@@ -5668,7 +5668,7 @@ msgstr "Dnes je nejdražší kartou skladem ve sledovaných obchodech %{card} (%
 #: lib/tcg_cheap_web/card_text.ex:24
 #, elixir-autogen, elixir-format
 msgid "Przy starszych kartach trend Cardmarket miesza egzemplarze w różnym stanie i z oceną, więc nie mówi, ile kosztuje karta. Przykład z %{date}: zwykły Gengar ze Skyridge miał trend %{trend}, a najtańszy egzemplarz kosztował %{cheapest}."
-msgstr "U starších karet trend Cardmarket míchá kusy v různém stavu i gradované karty, takže neříká, kolik karta stojí. Příklad z %{date}: běžný Gengar ze Skyridge měl trend %{trend}, zatímco nejlevnější kus stál %{cheapest}."
+msgstr "U starších karet trend Cardmarketu míchá kusy v různém stavu i gradované karty, takže neříká, kolik karta stojí. Příklad z %{date}: běžný Gengar ze Skyridge měl trend %{trend}, zatímco nejlevnější kus stál %{cheapest}."
 
 #: lib/tcg_cheap_web/live/single_live.ex:176
 #, elixir-autogen, elixir-format
@@ -5720,7 +5720,7 @@ msgstr "V tomto cenovém rozmezí nemáme žádnou kartu."
 #: lib/tcg_cheap_web/live/browse_live.ex:961
 #, elixir-autogen, elixir-format
 msgid "Przedziały liczą wszystkie karty. Karty bez ceny Cardmarket są poza przedziałami."
-msgstr "Rozmezí počítají všechny karty. Karty bez ceny Cardmarket jsou mimo rozmezí."
+msgstr "Rozmezí počítají všechny karty. Karty bez ceny z Cardmarketu jsou mimo rozmezí."
 
 #: lib/tcg_cheap_web/live/browse_live.ex:975
 #, elixir-autogen, elixir-format
@@ -5740,27 +5740,27 @@ msgstr "Taková karta teď není v obchodech."
 #: lib/tcg_cheap_web/page_markdown.ex:1224
 #, elixir-autogen, elixir-format
 msgid " (względem Cardmarket z wysyłką)"
-msgstr " (podle Cardmarket s dopravou)"
+msgstr " (podle Cardmarketu s dopravou)"
 
 #: lib/tcg_cheap_web/seo/product.ex:199
 #, elixir-autogen, elixir-format
 msgid "%{verdict} – ocena względem Cardmarket z wysyłką: %{typical}."
-msgstr "%{verdict} – hodnocení podle Cardmarket s dopravou: %{typical}."
+msgstr "%{verdict} – hodnocení podle Cardmarketu s dopravou: %{typical}."
 
 #: lib/tcg_cheap_web/components/verdict_components.ex:69
 #, elixir-autogen, elixir-format
 msgid "Cenę oceniamy, gdy produkt jest w co najmniej %{minimum} sklepach. Przy mniejszej liczbie oceniamy ją względem Cardmarket z wysyłką, ale tutaj Cardmarket nie podaje ceny, więc na razie jej nie oceniamy."
-msgstr "Cenu hodnotíme, když je produkt alespoň ve %{minimum} obchodech. Při menším počtu ji hodnotíme podle Cardmarket s dopravou, ale tady Cardmarket cenu neuvádí, takže ji zatím nehodnotíme."
+msgstr "Cenu hodnotíme, když je produkt alespoň ve %{minimum} obchodech. Při menším počtu ji hodnotíme podle Cardmarketu s dopravou, ale tady Cardmarket cenu neuvádí, takže ji zatím nehodnotíme."
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:278
 #, elixir-autogen, elixir-format
 msgid "Gdy produkt jest dziś w mniej niż %{minimum} sklepach, oceniamy go względem trendu Cardmarket z wysyłką z Niemiec w euro; dobra cena musi być też o co najmniej 5% niższa od zwykłej ceny z ostatnich %{window} dni, gdy ją znamy. Gdy sama wysyłka z Cardmarket kosztuje więcej niż produkt bez niej, cena nie może być dobra."
-msgstr "Když je produkt dnes v méně než %{minimum} obchodech, hodnotíme ho podle trendu Cardmarket s dopravou z Německa v eurech; dobrá cena musí být také alespoň o 5 % nižší než obvyklá cena z posledních %{window} dnů, pokud ji známe. Když samotná doprava z Cardmarketu stojí víc než produkt bez ní, cena nemůže být dobrá."
+msgstr "Když je produkt dnes v méně než %{minimum} obchodech, hodnotíme ho podle trendu Cardmarketu s dopravou z Německa v eurech; dobrá cena musí být také alespoň o 5 % nižší než obvyklá cena z posledních %{window} dnů, pokud ji známe. Když samotná doprava z Cardmarketu stojí víc než produkt bez ní, cena nemůže být dobrá."
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:283
 #, elixir-autogen, elixir-format
 msgid "Gdy produkt jest dziś w mniej niż %{minimum} sklepach, oceniamy go względem trendu Cardmarket z wysyłką z Niemiec, przeliczonego po kursie NBP; dobra cena musi być też o co najmniej 5% niższa od zwykłej ceny z ostatnich %{window} dni, gdy ją znamy. Gdy sama wysyłka z Cardmarket kosztuje więcej niż produkt bez niej, cena nie może być dobra."
-msgstr "Když je produkt dnes v méně než %{minimum} obchodech, hodnotíme ho podle trendu Cardmarket s dopravou z Německa přepočteného kurzem NBP; dobrá cena musí být také alespoň o 5 % nižší než obvyklá cena z posledních %{window} dnů, pokud ji známe. Když samotná doprava z Cardmarketu stojí víc než produkt bez ní, cena nemůže být dobrá."
+msgstr "Když je produkt dnes v méně než %{minimum} obchodech, hodnotíme ho podle trendu Cardmarketu s dopravou z Německa přepočteného kurzem NBP; dobrá cena musí být také alespoň o 5 % nižší než obvyklá cena z posledních %{window} dnů, pokud ji známe. Když samotná doprava z Cardmarketu stojí víc než produkt bez ní, cena nemůže být dobrá."
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:487
 #, elixir-autogen, elixir-format
@@ -5770,7 +5770,7 @@ msgstr "Na Cardmarket s dopravou: %{price}."
 #: lib/tcg_cheap_web/components/verdict_components.ex:137
 #, elixir-autogen, elixir-format
 msgid "Oceniamy względem Cardmarket z wysyłką (%{price}), bo dziś jest tylko w %{shops}."
-msgstr "Hodnotíme podle Cardmarket s dopravou (%{price}), protože je dnes jen %{shops}."
+msgstr "Hodnotíme podle Cardmarketu s dopravou (%{price}), protože je dnes jen %{shops}."
 
 #: lib/tcg_cheap_web/components/verdict_components.ex:147
 #, elixir-autogen, elixir-format
