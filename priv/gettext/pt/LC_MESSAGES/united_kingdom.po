@@ -65,6 +65,11 @@ msgstr "Neste momento, nenhuma loja que envia para o Reino Unido tem o booster %
 msgid "Brak w sklepach wysyłających do Wielkiej Brytanii"
 msgstr "Indisponível nas lojas que enviam para o Reino Unido"
 
+#: lib/tcg_cheap/countries/united_kingdom.ex:235
+#, elixir-autogen, elixir-format
+msgid "Cena Cardmarket jest bez brytyjskich opłat importowych."
+msgstr "O preço do Cardmarket não inclui as taxas de importação britânicas."
+
 #: lib/tcg_cheap/countries/united_kingdom.ex:222
 #, elixir-autogen, elixir-format
 msgid "Cena sklepu z zagranicy to ta, którą sklep podaje kupującym z Wielkiej Brytanii. Ceny w innej walucie niż funt przeliczamy po dziennych kursach NBP. Paczka spoza Wielkiej Brytanii może dojść z cłem, VAT-em i opłatą przewoźnika. Strona sklepu może być w innym języku."

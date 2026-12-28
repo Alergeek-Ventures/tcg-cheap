@@ -18,7 +18,17 @@ defmodule TcgCheapWeb.DeckLive do
   import TcgCheapWeb.SiteComponents
 
   alias TcgCheap.Cards.{Deck, DeckExamples, Guide}
-  alias TcgCheapWeb.{Analytics, DeckText, Format, Paths, SEO, SiteSearch, VerdictComponents}
+
+  alias TcgCheapWeb.{
+    Analytics,
+    DeckText,
+    Format,
+    Paths,
+    RegionText,
+    SEO,
+    SiteSearch,
+    VerdictComponents
+  }
 
   @sample "4 Dreepy TWM 128\n4 Drakloak TWM 129\n3 Dragapult ex TWM 130\n2 Boss's Orders MEG 114"
 
@@ -310,6 +320,7 @@ defmodule TcgCheapWeb.DeckLive do
         </li>
       </ul>
       <p class="guide-note">{DeckText.difficulty_note()}</p>
+      <p :if={note = DeckText.cardmarket_note(@examples)} class="guide-note">{note}</p>
     </section>
     """
   end
@@ -474,6 +485,7 @@ defmodule TcgCheapWeb.DeckLive do
           <span :if={@basket.cardmarket}>{gettext(
             "Ceny na Cardmarket to trend, a przesyłkę liczymy jak od jednego sprzedawcy."
           )}</span>
+          <span :if={@basket.cardmarket && RegionText.cardmarket_price_note()}>{RegionText.cardmarket_price_note()}</span>
           <span :if={@deck.energy > 0}>{energy(@deck.energy)}</span>
         </p>
       </div>
@@ -582,6 +594,8 @@ defmodule TcgCheapWeb.DeckLive do
 
   defp why_not_in_shops(%{offers: offers}, shown, cards) do
     offer = offers |> Map.values() |> Enum.min_by(& &1.price, Decimal)
+    shop = shop_name(offer)
+    price = Format.shop_price(offer.price)
 
     if offer.card_id == shown.id,
       do: gettext("%{shop} ma ją za %{price} bez dostawy", shop: shop, price: price),
@@ -593,5 +607,3 @@ defmodule TcgCheapWeb.DeckLive do
         )
   end
 end
-    shop = shop_name(offer)
-    price = Format.shop_price(offer.price)

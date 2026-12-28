@@ -95,6 +95,9 @@ defmodule TcgCheapWeb.RegionText do
   @doc "How prices abroad reach the region's currency, under a product's verdict; nil for none."
   @callback foreign_shops_note() :: String.t() | nil
 
+  @doc "What a Cardmarket price leaves out for the region's buyers, beside a sum with one in it; nil for nothing."
+  @callback cardmarket_price_note() :: String.t() | nil
+
   @doc "Which shop prices include delivery, under a product's verdict, with the Cardmarket parcel."
   @callback shop_prices_note(shipping :: String.t()) :: String.t()
 
@@ -214,6 +217,7 @@ defmodule TcgCheapWeb.RegionText do
   def cardmarket_delivery, do: country().cardmarket_delivery()
   def list_prices_note, do: country().list_prices_note()
   def foreign_shops_note, do: country().foreign_shops_note()
+  def cardmarket_price_note, do: country().cardmarket_price_note()
   def shop_prices_note(shipping), do: country().shop_prices_note(shipping)
   def markdown_method(window), do: country().markdown_method(window)
 

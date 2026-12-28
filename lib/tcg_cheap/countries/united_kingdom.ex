@@ -230,6 +230,14 @@ defmodule TcgCheap.Countries.UnitedKingdom do
   end
 
   @impl TcgCheapWeb.RegionText
+  def cardmarket_price_note,
+    do:
+      dgettext(
+        "united_kingdom",
+        "Cena Cardmarket jest bez brytyjskich opłat importowych."
+      )
+
+  @impl TcgCheapWeb.RegionText
   def markdown_method(window),
     do: %{
       prices:

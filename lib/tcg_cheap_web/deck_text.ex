@@ -3,7 +3,7 @@ defmodule TcgCheapWeb.DeckText do
 
   use Gettext, backend: TcgCheapWeb.Gettext
 
-  alias TcgCheapWeb.Format
+  alias TcgCheapWeb.{Format, RegionText}
 
   @spec title() :: String.t()
   def title, do: gettext("Ile kosztuje twoja talia")
@@ -40,6 +40,12 @@ defmodule TcgCheapWeb.DeckText do
       gettext(
         "Trudność to nasza ocena w skali od 0 do 3: im więcej kropek, tym więcej decyzji w każdej turze."
       )
+
+  @doc "What the Cardmarket cards in the examples' prices leave out for the region's buyers; nil for nothing."
+  @spec cardmarket_note(map()) :: String.t() | nil
+  def cardmarket_note(%{decks: decks}) do
+    if Enum.any?(decks, &(&1.from_cardmarket > 0)), do: RegionText.cardmarket_price_note()
+  end
 
   @doc ~S'What a price is for: "w tym 5 kart z Cardmarket", "cała talia" or "43 z 46 kart".'
   @spec priced_cards(map()) :: String.t()
