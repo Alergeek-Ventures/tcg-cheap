@@ -252,15 +252,25 @@ defmodule TcgCheapWeb.ListingComponents do
   @doc """
   A card's row in a list: image, name, number and set, and its price, the
   Cardmarket trend behind Cardmarket's logo (`TcgCheap.Cards.Guide.price/1`).
-  The card's page compares the shops' offers with it.
+  The card's page compares the shops' offers with it. A list of cards in stock
+  (`offer?`) shows the offer the card's page leads with instead: its price, its
+  shop and, unless it is the normal one, its print.
   """
   attr :id, :string, required: true
   attr :row, :map, required: true
   attr :placement, :string, default: "list", doc: "where the click came from, for analytics"
   attr :rarity?, :boolean, default: false, doc: "name the rarity, for printings of one card"
 
+  attr :offer?, :boolean,
+    default: false,
+    doc: "price the card at its shop offer, which it must have"
+
   def card_row(assigns) do
-    assigns = assign(assigns, :price, Cards.Guide.price(assigns.row))
+    assigns =
+      assign(assigns,
+        offer: assigns.offer? && assigns.row.offer,
+        price: Cards.Guide.price(assigns.row)
+      )
 
     ~H"""
     <li
@@ -290,10 +300,14 @@ defmodule TcgCheapWeb.ListingComponents do
         <div class="guide-product-copy">
           <h3 class="guide-product-name">{@row.card.name}</h3>
           <p class="guide-product-meta">
-            {card_meta(@row, @rarity?)}
+            {card_meta(@row, @rarity?, @offer && card_offer_note(@offer))}
           </p>
         </div>
-        <div class="guide-product-deal">
+        <div :if={@offer} class="guide-product-deal">
+          <span class="guide-product-shop">{card_row_name(@offer)}</span>
+          <p class="guide-product-price"><strong>{Format.price(@offer.price)}</strong></p>
+        </div>
+        <div :if={!@offer} class="guide-product-deal">
           <%!-- The row links to the card's page, so the logo marks the price
                rather than linking to Cardmarket; the card's page does. --%>
           <p class="guide-product-price">
@@ -314,9 +328,9 @@ defmodule TcgCheapWeb.ListingComponents do
     """
   end
 
-  defp card_meta(%{card: card, expansion_name: set}, rarity?) do
+  defp card_meta(%{card: card, expansion_name: set}, rarity?, print) do
     rarity = if rarity? && card.rarity, do: [Cards.Rarities.label(card.rarity)], else: []
-    join_terms(rarity ++ [card.number, set])
+    join_terms(rarity ++ [card.number, set] ++ List.wrap(print || nil))
   end
 
   @doc "A product's row in a list: photo, name, kind, cheapest shop, verdict and price."

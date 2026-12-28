@@ -625,6 +625,7 @@ defmodule TcgCheapWeb.SingleLive do
                 row={row}
                 placement="other_versions"
                 rarity?
+                offer?
               />
             </ul>
           </section>
