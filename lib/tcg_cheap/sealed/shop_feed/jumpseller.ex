@@ -1,7 +1,7 @@
 defmodule TcgCheap.Sealed.ShopFeed.Jumpseller do
   @moduledoc """
   Reads a Jumpseller shop's public HTML category listings (`listing_paths`),
-  including the three storefront themes used by the Portuguese shops. Some
+  including the four storefront themes used by the Portuguese shops. Some
   themes' pagers link only the previous and the next page, so pages are read
   with `?page=N` while a page links the next one on the same listing, at most
   `max_pages`; an empty page or one without a readable product is an error.
@@ -16,7 +16,7 @@ defmodule TcgCheap.Sealed.ShopFeed.Jumpseller do
   alias TcgCheap.Sealed.{Matcher, Shop, ShopFeed}
   alias TcgCheap.Sealed.ShopFeed.HtmlListing
 
-  @tiles "figure.product, .product-slide-entry, article.product-block"
+  @tiles "figure.product, .product-slide-entry, article.product-block, div.product-block"
   @stock_labels ".product-out-of-stock, .product-block__label--status, .product-image-label"
   @page_link ~r/(?:\A|&)page=(\d+)(?:&|\z)/
   @price ~r/\A€?([0-9]+(?:[\s\x{a0}][0-9]{3})*),([0-9]{2})€?\z/u
@@ -107,9 +107,10 @@ defmodule TcgCheap.Sealed.ShopFeed.Jumpseller do
       id: id(node, link),
       title: title,
       path: link && HtmlListing.attr(link, "a", "href"),
-      image: node |> HtmlListing.first("img") |> image(),
+      # A theme's first image may be the one it shows on hover, not the product's main one.
+      image: node |> HtmlListing.first("img:not(.product-block__image--overlap)") |> image(),
       price: node |> price_node() |> HtmlListing.text() |> price(),
-      in_stock: not sold_out?(node) and not preorder,
+      in_stock: not sold_out?(node) and available?(node) and not preorder,
       preorder: preorder
     }
   end
@@ -145,8 +146,20 @@ defmodule TcgCheap.Sealed.ShopFeed.Jumpseller do
     end)
   end
 
+  # Cubos Luminosos' tiles state the stock of every product, "Disponível" while
+  # there is some; any other statement is not in stock. The other themes have
+  # no such label.
+  defp available?(node) do
+    case HtmlListing.first(node, ".cl-pb-status") do
+      nil -> true
+      status -> HtmlListing.text(status) == "Disponível"
+    end
+  end
+
+  # A discounted product block shows the price to pay, then the regular one.
   defp price_node(node) do
-    HtmlListing.first(node, ".price .current, .product-price, .product-block__price")
+    HtmlListing.first(node, ".product-block__price--discount span") ||
+      HtmlListing.first(node, ".price .current, .product-price, .product-block__price")
   end
 
   defp price(nil), do: nil
@@ -174,7 +187,8 @@ defmodule TcgCheap.Sealed.ShopFeed.Jumpseller do
 
     case Enum.max_by(candidates, &elem(&1, 0), fn -> nil end) do
       {_width, url} -> url
-      nil -> List.first(Floki.attribute(node, "src"))
+      # An image loaded on scroll holds a placeholder in `src` until then.
+      nil -> List.first(Floki.attribute(node, "data-src") ++ Floki.attribute(node, "src"))
     end
   end
 

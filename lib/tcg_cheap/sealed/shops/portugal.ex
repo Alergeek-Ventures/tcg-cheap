@@ -355,6 +355,36 @@ defmodule TcgCheap.Sealed.Shops.Portugal do
       free_shipping_from: Decimal.new("250"),
       pickup_city: "Forte da Casa",
       pickup_location: {38.8736, -9.0576}
+    },
+    # A toy shop: its Pokémon page lists figures, plush and stationery beside
+    # the cards, so the title must name a sealed product and none of the toys
+    # whose names share its words ("Battle Figure Set", "Sticker Kit").
+    # https://cubosluminosos.pt/metodos-de-envio (2026-12-28): "CTT Correio
+    # Registado … Portugal Continental 6,99 €", the same to the Azores and
+    # Madeira, free from 49,99 € to mainland Portugal, Porto Santo and the
+    # Azores; "Click & Collect Grátis" at its two stores in Funchal.
+    %Shop{
+      key: "cubosluminosos",
+      name: "Cubos Luminosos",
+      host: "cubosluminosos.pt",
+      source: Jumpseller,
+      listing_paths: ["/personagens/pokemon"],
+      mixed_listing: true,
+      excluded_title_phrases: [
+        "battle figure",
+        "pokemon select",
+        "clip n go",
+        "carry case",
+        "crayola",
+        "color & sticker"
+      ],
+      currency: "EUR",
+      country: "PT",
+      # 5 listing pages in December 2026.
+      max_pages: 10,
+      shipping_from: Decimal.new("6.99"),
+      free_shipping_from: Decimal.new("49.99"),
+      pickup_city: "Funchal"
     }
   ]
 
