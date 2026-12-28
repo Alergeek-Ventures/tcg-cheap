@@ -139,10 +139,8 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
         range: price_range(verdict),
         reason: reason(verdict, past, assigns.page.offers),
         capped: capped_note(verdict),
-        # A capped price is under the good limit and still not good: the note says why.
         good_bound:
-          is_nil(capped_note(verdict)) &&
-            good_bound(verdict, assigns.page.cardmarket_delivered_price)
+          good_limit(verdict) && good_bound(verdict, assigns.page.cardmarket_delivered_price)
       )
 
     ~H"""
@@ -301,15 +299,16 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
   # range stays wide enough to read. A price far above the limits (a shop
   # abroad's with delivery against a typical price without it) stays at the
   # bar's end.
-  # With delivery over the item a price is rated normal at best: no bar, which
-  # could draw it in the good range.
-  defp price_range(%{delivery_over_item: true}), do: nil
-  defp price_range(%{cardmarket_delivery_over_item: true}), do: nil
-  defp price_range(%{good_max: nil}), do: nil
-
-  defp price_range(%{typical_source: source, cheapest: %{price: cheapest}} = verdict)
+  # Without a good limit there is no bar, which could draw the price in the good
+  # range.
+  defp price_range(%{typical_source: source, cheapest: %{price: _price}} = verdict)
        when source in [:shops, :cardmarket] do
-    good_max = to_float(verdict.good_max)
+    if good_limit = good_limit(verdict), do: price_range(verdict, to_float(good_limit))
+  end
+
+  defp price_range(_verdict), do: nil
+
+  defp price_range(%{cheapest: %{price: cheapest}} = verdict, good_max) do
     normal_max = to_float(verdict.normal_max)
     cheapest = Decimal.to_float(cheapest)
     margin = (normal_max - good_max) / 2
@@ -325,8 +324,6 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
       cheapest_at: min(at.(cheapest), 100.0)
     }
   end
-
-  defp price_range(_verdict), do: nil
 
   defp to_float(%Decimal{} = value), do: Decimal.to_float(value)
   defp to_float(value) when is_integer(value), do: value / 1

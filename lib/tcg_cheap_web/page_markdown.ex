@@ -1017,7 +1017,7 @@ defmodule TcgCheapWeb.PageMarkdown do
     ] ++
       cardmarket_facts(verdict) ++
       [
-        verdict.good_max && is_nil(VerdictComponents.capped_note(verdict)) &&
+        VerdictComponents.good_limit(verdict) &&
           gettext("Dobra cena do %{good}, normalna do %{normal}",
             good: Format.limit_price(verdict.good_max),
             normal: Format.limit_price(verdict.normal_max)

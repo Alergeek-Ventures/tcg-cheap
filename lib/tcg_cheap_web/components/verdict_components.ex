@@ -146,6 +146,15 @@ defmodule TcgCheapWeb.VerdictComponents do
     do: gettext("To nie „dobra cena”, bo sama wysyłka z Cardmarket kosztuje więcej niż produkt.")
 
   @doc """
+  The highest good price to name; nil when a delivery that costs more than the
+  product keeps every price of it from being rated good.
+  """
+  @spec good_limit(map()) :: integer() | Decimal.t() | nil
+  def good_limit(%{delivery_over_item: true}), do: nil
+  def good_limit(%{cardmarket_delivery_over_item: true}), do: nil
+  def good_limit(%{good_max: good_max}), do: good_max
+
+  @doc """
   Why a verdict is held at normal, one reason of the two; nil when it is not:
   a price above the good limit would not be rated good anyway.
   """
