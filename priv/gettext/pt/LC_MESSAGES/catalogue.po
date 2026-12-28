@@ -905,6 +905,12 @@ msgstr[0] "carta aleatória da expansão Battle Styles"
 msgstr[1] "cartas aleatórias da expansão Battle Styles"
 
 #. contents item
+msgid "losowa karta z dodatku Black & White"
+msgid_plural "losowa karta z dodatku Black & White"
+msgstr[0] "carta aleatória da expansão Black & White"
+msgstr[1] "cartas aleatórias da expansão Black & White"
+
+#. contents item
 msgid "losowa karta z dodatku Black Bolt"
 msgid_plural "losowa karta z dodatku Black Bolt"
 msgstr[0] "carta aleatória da expansão Black Bolt"
@@ -1001,6 +1007,12 @@ msgstr[0] "carta aleatória da expansão Collect 151 Journey (incluindo 7 holo)"
 msgstr[1] "cartas aleatórias da expansão Collect 151 Journey (incluindo 7 holo)"
 
 #. contents item
+msgid "losowa karta z dodatku Cosmic Eclipse"
+msgid_plural "losowa karta z dodatku Cosmic Eclipse"
+msgstr[0] "carta aleatória da expansão Cosmic Eclipse"
+msgstr[1] "cartas aleatórias da expansão Cosmic Eclipse"
+
+#. contents item
 msgid "losowa karta z dodatku Crimson Haze"
 msgid_plural "losowa karta z dodatku Crimson Haze"
 msgstr[0] "carta aleatória da expansão Crimson Haze"
@@ -1071,6 +1083,12 @@ msgid "losowa karta z dodatku Evolving Skies"
 msgid_plural "losowa karta z dodatku Evolving Skies"
 msgstr[0] "carta aleatória da expansão Evolving Skies"
 msgstr[1] "cartas aleatórias da expansão Evolving Skies"
+
+#. contents item
+msgid "losowa karta z dodatku Explosive Flame Walker"
+msgid_plural "losowa karta z dodatku Explosive Flame Walker"
+msgstr[0] "carta aleatória da expansão Explosive Flame Walker"
+msgstr[1] "cartas aleatórias da expansão Explosive Flame Walker"
 
 #. contents item
 msgid "losowa karta z dodatku Fearless Terastal (w tym 1 holo)"
@@ -1167,6 +1185,12 @@ msgid "losowa karta z dodatku Mask of Change"
 msgid_plural "losowa karta z dodatku Mask of Change"
 msgstr[0] "carta aleatória da expansão Mask of Change"
 msgstr[1] "cartas aleatórias da expansão Mask of Change"
+
+#. contents item
+msgid "losowa karta z dodatku Matchless Fighters"
+msgid_plural "losowa karta z dodatku Matchless Fighters"
+msgstr[0] "carta aleatória da expansão Matchless Fighters"
+msgstr[1] "cartas aleatórias da expansão Matchless Fighters"
 
 #. contents item
 msgid "losowa karta z dodatku Mega Brave"
@@ -1293,6 +1317,12 @@ msgid "losowa karta z dodatku Raging Surf"
 msgid_plural "losowa karta z dodatku Raging Surf"
 msgstr[0] "carta aleatória da expansão Raging Surf"
 msgstr[1] "cartas aleatórias da expansão Raging Surf"
+
+#. contents item
+msgid "losowa karta z dodatku Rapid Strike Master"
+msgid_plural "losowa karta z dodatku Rapid Strike Master"
+msgstr[0] "carta aleatória da expansão Rapid Strike Master"
+msgstr[1] "cartas aleatórias da expansão Rapid Strike Master"
 
 #. contents item
 msgid "losowa karta z dodatku Ruler of the Black Flame"
@@ -3003,3 +3033,29 @@ msgstr "Pokémon V (ao acaso, 1 de 9)"
 #. promo card
 msgid "losowa karta Pokémon V (1 z 5)"
 msgstr "Pokémon V (ao acaso, 1 de 5)"
+
+#. contents item
+msgid "losowa karta promo"
+msgid_plural "losowa karta promo"
+msgstr[0] "carta promo aleatória"
+msgstr[1] "cartas promo aleatórias"
+
+#. contents item
+msgid "arkusz znaczków pocztowych"
+msgid_plural "arkusz znaczków pocztowych"
+msgstr[0] "folha de selos postais"
+msgstr[1] "folhas de selos postais"
+
+#. contents item
+msgid "ozdobna karta wycinana"
+msgid_plural "ozdobna karta wycinana"
+msgstr[0] "carta decorativa recortada"
+msgstr[1] "cartas decorativas recortadas"
+
+#. contents item
+msgid "losowa karta z ilustracją elektrycznego Pokémona (1 z 7, w tym ukryty Pawmi)"
+msgstr "carta aleatória com ilustração de um Pokémon elétrico (1 de 7, incluindo o Pawmi secreto)"
+
+#. contents item
+msgid "losowa pluszowa maskotka pasująca do karty (1 z 7)"
+msgstr "peluche aleatório a condizer com a carta (1 de 7)"

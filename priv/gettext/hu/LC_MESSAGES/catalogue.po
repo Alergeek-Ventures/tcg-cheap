@@ -905,6 +905,12 @@ msgstr[0] "véletlenszerű kártya a Battle Styles szettből"
 msgstr[1] "véletlenszerű kártya a Battle Styles szettből"
 
 #. contents item
+msgid "losowa karta z dodatku Black & White"
+msgid_plural "losowa karta z dodatku Black & White"
+msgstr[0] "véletlenszerű kártya a Black & White szettből"
+msgstr[1] "véletlenszerű kártya a Black & White szettből"
+
+#. contents item
 msgid "losowa karta z dodatku Black Bolt"
 msgid_plural "losowa karta z dodatku Black Bolt"
 msgstr[0] "véletlenszerű kártya a Black Bolt szettből"
@@ -1001,6 +1007,12 @@ msgstr[0] "véletlenszerű kártya a Collect 151 Journey szettből (köztük 7 h
 msgstr[1] "véletlenszerű kártya a Collect 151 Journey szettből (köztük 7 holo)"
 
 #. contents item
+msgid "losowa karta z dodatku Cosmic Eclipse"
+msgid_plural "losowa karta z dodatku Cosmic Eclipse"
+msgstr[0] "véletlenszerű kártya a Cosmic Eclipse szettből"
+msgstr[1] "véletlenszerű kártya a Cosmic Eclipse szettből"
+
+#. contents item
 msgid "losowa karta z dodatku Crimson Haze"
 msgid_plural "losowa karta z dodatku Crimson Haze"
 msgstr[0] "véletlenszerű kártya a Crimson Haze szettből"
@@ -1071,6 +1083,12 @@ msgid "losowa karta z dodatku Evolving Skies"
 msgid_plural "losowa karta z dodatku Evolving Skies"
 msgstr[0] "véletlenszerű kártya az Evolving Skies szettből"
 msgstr[1] "véletlenszerű kártya az Evolving Skies szettből"
+
+#. contents item
+msgid "losowa karta z dodatku Explosive Flame Walker"
+msgid_plural "losowa karta z dodatku Explosive Flame Walker"
+msgstr[0] "véletlenszerű kártya az Explosive Flame Walker szettből"
+msgstr[1] "véletlenszerű kártya az Explosive Flame Walker szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Fearless Terastal (w tym 1 holo)"
@@ -1167,6 +1185,12 @@ msgid "losowa karta z dodatku Mask of Change"
 msgid_plural "losowa karta z dodatku Mask of Change"
 msgstr[0] "véletlenszerű kártya a Mask of Change szettből"
 msgstr[1] "véletlenszerű kártya a Mask of Change szettből"
+
+#. contents item
+msgid "losowa karta z dodatku Matchless Fighters"
+msgid_plural "losowa karta z dodatku Matchless Fighters"
+msgstr[0] "véletlenszerű kártya a Matchless Fighters szettből"
+msgstr[1] "véletlenszerű kártya a Matchless Fighters szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Mega Brave"
@@ -1293,6 +1317,12 @@ msgid "losowa karta z dodatku Raging Surf"
 msgid_plural "losowa karta z dodatku Raging Surf"
 msgstr[0] "véletlenszerű kártya a Raging Surf szettből"
 msgstr[1] "véletlenszerű kártya a Raging Surf szettből"
+
+#. contents item
+msgid "losowa karta z dodatku Rapid Strike Master"
+msgid_plural "losowa karta z dodatku Rapid Strike Master"
+msgstr[0] "véletlenszerű kártya a Rapid Strike Master szettből"
+msgstr[1] "véletlenszerű kártya a Rapid Strike Master szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Ruler of the Black Flame"
@@ -3003,3 +3033,29 @@ msgstr "véletlenszerű Pokémon V (9 közül 1)"
 #. promo card
 msgid "losowa karta Pokémon V (1 z 5)"
 msgstr "véletlenszerű Pokémon V (5 közül 1)"
+
+#. contents item
+msgid "losowa karta promo"
+msgid_plural "losowa karta promo"
+msgstr[0] "véletlenszerű promo kártya"
+msgstr[1] "véletlenszerű promo kártya"
+
+#. contents item
+msgid "arkusz znaczków pocztowych"
+msgid_plural "arkusz znaczków pocztowych"
+msgstr[0] "postabélyegív"
+msgstr[1] "postabélyegív"
+
+#. contents item
+msgid "ozdobna karta wycinana"
+msgid_plural "ozdobna karta wycinana"
+msgstr[0] "díszes, formára vágott kártya"
+msgstr[1] "díszes, formára vágott kártya"
+
+#. contents item
+msgid "losowa karta z ilustracją elektrycznego Pokémona (1 z 7, w tym ukryty Pawmi)"
+msgstr "véletlenszerű kártya egy elektromos Pokémon illusztrációjával (7 közül 1, köztük a titkos Pawmi)"
+
+#. contents item
+msgid "losowa pluszowa maskotka pasująca do karty (1 z 7)"
+msgstr "véletlenszerű, a kártyához illő plüssfigura (7 közül 1)"

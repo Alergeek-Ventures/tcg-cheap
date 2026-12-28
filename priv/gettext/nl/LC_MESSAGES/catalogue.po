@@ -905,6 +905,12 @@ msgstr[0] "willekeurige kaart uit Battle Styles"
 msgstr[1] "willekeurige kaarten uit Battle Styles"
 
 #. contents item
+msgid "losowa karta z dodatku Black & White"
+msgid_plural "losowa karta z dodatku Black & White"
+msgstr[0] "willekeurige kaart uit Black & White"
+msgstr[1] "willekeurige kaarten uit Black & White"
+
+#. contents item
 msgid "losowa karta z dodatku Black Bolt"
 msgid_plural "losowa karta z dodatku Black Bolt"
 msgstr[0] "willekeurige kaart uit Black Bolt"
@@ -1001,6 +1007,12 @@ msgstr[0] "willekeurige kaart uit Collect 151 Journey (waaronder 7 holo's)"
 msgstr[1] "willekeurige kaarten uit Collect 151 Journey (waaronder 7 holo's)"
 
 #. contents item
+msgid "losowa karta z dodatku Cosmic Eclipse"
+msgid_plural "losowa karta z dodatku Cosmic Eclipse"
+msgstr[0] "willekeurige kaart uit Cosmic Eclipse"
+msgstr[1] "willekeurige kaarten uit Cosmic Eclipse"
+
+#. contents item
 msgid "losowa karta z dodatku Crimson Haze"
 msgid_plural "losowa karta z dodatku Crimson Haze"
 msgstr[0] "willekeurige kaart uit Crimson Haze"
@@ -1071,6 +1083,12 @@ msgid "losowa karta z dodatku Evolving Skies"
 msgid_plural "losowa karta z dodatku Evolving Skies"
 msgstr[0] "willekeurige kaart uit Evolving Skies"
 msgstr[1] "willekeurige kaarten uit Evolving Skies"
+
+#. contents item
+msgid "losowa karta z dodatku Explosive Flame Walker"
+msgid_plural "losowa karta z dodatku Explosive Flame Walker"
+msgstr[0] "willekeurige kaart uit Explosive Flame Walker"
+msgstr[1] "willekeurige kaarten uit Explosive Flame Walker"
 
 #. contents item
 msgid "losowa karta z dodatku Fearless Terastal (w tym 1 holo)"
@@ -1167,6 +1185,12 @@ msgid "losowa karta z dodatku Mask of Change"
 msgid_plural "losowa karta z dodatku Mask of Change"
 msgstr[0] "willekeurige kaart uit Mask of Change"
 msgstr[1] "willekeurige kaarten uit Mask of Change"
+
+#. contents item
+msgid "losowa karta z dodatku Matchless Fighters"
+msgid_plural "losowa karta z dodatku Matchless Fighters"
+msgstr[0] "willekeurige kaart uit Matchless Fighters"
+msgstr[1] "willekeurige kaarten uit Matchless Fighters"
 
 #. contents item
 msgid "losowa karta z dodatku Mega Brave"
@@ -1293,6 +1317,12 @@ msgid "losowa karta z dodatku Raging Surf"
 msgid_plural "losowa karta z dodatku Raging Surf"
 msgstr[0] "willekeurige kaart uit Raging Surf"
 msgstr[1] "willekeurige kaarten uit Raging Surf"
+
+#. contents item
+msgid "losowa karta z dodatku Rapid Strike Master"
+msgid_plural "losowa karta z dodatku Rapid Strike Master"
+msgstr[0] "willekeurige kaart uit Rapid Strike Master"
+msgstr[1] "willekeurige kaarten uit Rapid Strike Master"
 
 #. contents item
 msgid "losowa karta z dodatku Ruler of the Black Flame"
@@ -3003,3 +3033,29 @@ msgstr "Pokémon V (willekeurig, 1 van 9)"
 #. promo card
 msgid "losowa karta Pokémon V (1 z 5)"
 msgstr "Pokémon V (willekeurig, 1 van 5)"
+
+#. contents item
+msgid "losowa karta promo"
+msgid_plural "losowa karta promo"
+msgstr[0] "willekeurige promokaart"
+msgstr[1] "willekeurige promokaarten"
+
+#. contents item
+msgid "arkusz znaczków pocztowych"
+msgid_plural "arkusz znaczków pocztowych"
+msgstr[0] "vel postzegels"
+msgstr[1] "vellen postzegels"
+
+#. contents item
+msgid "ozdobna karta wycinana"
+msgid_plural "ozdobna karta wycinana"
+msgstr[0] "gestanste sierkaart"
+msgstr[1] "gestanste sierkaarten"
+
+#. contents item
+msgid "losowa karta z ilustracją elektrycznego Pokémona (1 z 7, w tym ukryty Pawmi)"
+msgstr "willekeurige kaart met een illustratie van een elektrische Pokémon (1 van 7, waaronder de geheime Pawmi)"
+
+#. contents item
+msgid "losowa pluszowa maskotka pasująca do karty (1 z 7)"
+msgstr "willekeurige knuffel die bij de kaart past (1 van 7)"

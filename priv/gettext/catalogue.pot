@@ -901,6 +901,12 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. contents item
+msgid "losowa karta z dodatku Black & White"
+msgid_plural "losowa karta z dodatku Black & White"
+msgstr[0] ""
+msgstr[1] ""
+
+#. contents item
 msgid "losowa karta z dodatku Black Bolt"
 msgid_plural "losowa karta z dodatku Black Bolt"
 msgstr[0] ""
@@ -997,6 +1003,12 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. contents item
+msgid "losowa karta z dodatku Cosmic Eclipse"
+msgid_plural "losowa karta z dodatku Cosmic Eclipse"
+msgstr[0] ""
+msgstr[1] ""
+
+#. contents item
 msgid "losowa karta z dodatku Crimson Haze"
 msgid_plural "losowa karta z dodatku Crimson Haze"
 msgstr[0] ""
@@ -1065,6 +1077,12 @@ msgstr[1] ""
 #. contents item
 msgid "losowa karta z dodatku Evolving Skies"
 msgid_plural "losowa karta z dodatku Evolving Skies"
+msgstr[0] ""
+msgstr[1] ""
+
+#. contents item
+msgid "losowa karta z dodatku Explosive Flame Walker"
+msgid_plural "losowa karta z dodatku Explosive Flame Walker"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -1161,6 +1179,12 @@ msgstr[1] ""
 #. contents item
 msgid "losowa karta z dodatku Mask of Change"
 msgid_plural "losowa karta z dodatku Mask of Change"
+msgstr[0] ""
+msgstr[1] ""
+
+#. contents item
+msgid "losowa karta z dodatku Matchless Fighters"
+msgid_plural "losowa karta z dodatku Matchless Fighters"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -1287,6 +1311,12 @@ msgstr[1] ""
 #. contents item
 msgid "losowa karta z dodatku Raging Surf"
 msgid_plural "losowa karta z dodatku Raging Surf"
+msgstr[0] ""
+msgstr[1] ""
+
+#. contents item
+msgid "losowa karta z dodatku Rapid Strike Master"
+msgid_plural "losowa karta z dodatku Rapid Strike Master"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -2998,4 +3028,30 @@ msgstr ""
 
 #. promo card
 msgid "losowa karta Pokémon V (1 z 5)"
+msgstr ""
+
+#. contents item
+msgid "losowa karta promo"
+msgid_plural "losowa karta promo"
+msgstr[0] ""
+msgstr[1] ""
+
+#. contents item
+msgid "arkusz znaczków pocztowych"
+msgid_plural "arkusz znaczków pocztowych"
+msgstr[0] ""
+msgstr[1] ""
+
+#. contents item
+msgid "ozdobna karta wycinana"
+msgid_plural "ozdobna karta wycinana"
+msgstr[0] ""
+msgstr[1] ""
+
+#. contents item
+msgid "losowa karta z ilustracją elektrycznego Pokémona (1 z 7, w tym ukryty Pawmi)"
+msgstr ""
+
+#. contents item
+msgid "losowa pluszowa maskotka pasująca do karty (1 z 7)"
 msgstr ""

@@ -971,6 +971,13 @@ msgstr[1] "nasumične karte iz seta Battle Styles"
 msgstr[2] "nasumičnih karata iz seta Battle Styles"
 
 #. contents item
+msgid "losowa karta z dodatku Black & White"
+msgid_plural "losowa karta z dodatku Black & White"
+msgstr[0] "nasumična karta iz seta Black & White"
+msgstr[1] "nasumične karte iz seta Black & White"
+msgstr[2] "nasumičnih karata iz seta Black & White"
+
+#. contents item
 msgid "losowa karta z dodatku Black Bolt"
 msgid_plural "losowa karta z dodatku Black Bolt"
 msgstr[0] "nasumična karta iz seta Black Bolt"
@@ -1083,6 +1090,13 @@ msgstr[1] "nasumične karte iz seta Collect 151 Journey (od toga 7 holo)"
 msgstr[2] "nasumičnih karata iz seta Collect 151 Journey (od toga 7 holo)"
 
 #. contents item
+msgid "losowa karta z dodatku Cosmic Eclipse"
+msgid_plural "losowa karta z dodatku Cosmic Eclipse"
+msgstr[0] "nasumična karta iz seta Cosmic Eclipse"
+msgstr[1] "nasumične karte iz seta Cosmic Eclipse"
+msgstr[2] "nasumičnih karata iz seta Cosmic Eclipse"
+
+#. contents item
 msgid "losowa karta z dodatku Crimson Haze"
 msgid_plural "losowa karta z dodatku Crimson Haze"
 msgstr[0] "nasumična karta iz seta Crimson Haze"
@@ -1165,6 +1179,13 @@ msgid_plural "losowa karta z dodatku Evolving Skies"
 msgstr[0] "nasumična karta iz seta Evolving Skies"
 msgstr[1] "nasumične karte iz seta Evolving Skies"
 msgstr[2] "nasumičnih karata iz seta Evolving Skies"
+
+#. contents item
+msgid "losowa karta z dodatku Explosive Flame Walker"
+msgid_plural "losowa karta z dodatku Explosive Flame Walker"
+msgstr[0] "nasumična karta iz seta Explosive Flame Walker"
+msgstr[1] "nasumične karte iz seta Explosive Flame Walker"
+msgstr[2] "nasumičnih karata iz seta Explosive Flame Walker"
 
 #. contents item
 msgid "losowa karta z dodatku Fearless Terastal (w tym 1 holo)"
@@ -1277,6 +1298,13 @@ msgid_plural "losowa karta z dodatku Mask of Change"
 msgstr[0] "nasumična karta iz seta Mask of Change"
 msgstr[1] "nasumične karte iz seta Mask of Change"
 msgstr[2] "nasumičnih karata iz seta Mask of Change"
+
+#. contents item
+msgid "losowa karta z dodatku Matchless Fighters"
+msgid_plural "losowa karta z dodatku Matchless Fighters"
+msgstr[0] "nasumična karta iz seta Matchless Fighters"
+msgstr[1] "nasumične karte iz seta Matchless Fighters"
+msgstr[2] "nasumičnih karata iz seta Matchless Fighters"
 
 #. contents item
 msgid "losowa karta z dodatku Mega Brave"
@@ -1424,6 +1452,13 @@ msgid_plural "losowa karta z dodatku Raging Surf"
 msgstr[0] "nasumična karta iz seta Raging Surf"
 msgstr[1] "nasumične karte iz seta Raging Surf"
 msgstr[2] "nasumičnih karata iz seta Raging Surf"
+
+#. contents item
+msgid "losowa karta z dodatku Rapid Strike Master"
+msgid_plural "losowa karta z dodatku Rapid Strike Master"
+msgstr[0] "nasumična karta iz seta Rapid Strike Master"
+msgstr[1] "nasumične karte iz seta Rapid Strike Master"
+msgstr[2] "nasumičnih karata iz seta Rapid Strike Master"
 
 #. contents item
 msgid "losowa karta z dodatku Ruler of the Black Flame"
@@ -3289,3 +3324,32 @@ msgstr "Pokémon V (nasumično 1 od 9)"
 #. promo card
 msgid "losowa karta Pokémon V (1 z 5)"
 msgstr "Pokémon V (nasumično 1 od 5)"
+
+#. contents item
+msgid "losowa karta promo"
+msgid_plural "losowa karta promo"
+msgstr[0] "nasumična promo karta"
+msgstr[1] "nasumične promo karte"
+msgstr[2] "nasumičnih promo karata"
+
+#. contents item
+msgid "arkusz znaczków pocztowych"
+msgid_plural "arkusz znaczków pocztowych"
+msgstr[0] "list poštanskih maraka"
+msgstr[1] "lista poštanskih maraka"
+msgstr[2] "listova poštanskih maraka"
+
+#. contents item
+msgid "ozdobna karta wycinana"
+msgid_plural "ozdobna karta wycinana"
+msgstr[0] "ukrasna izrezana karta"
+msgstr[1] "ukrasne izrezane karte"
+msgstr[2] "ukrasnih izrezanih karata"
+
+#. contents item
+msgid "losowa karta z ilustracją elektrycznego Pokémona (1 z 7, w tym ukryty Pawmi)"
+msgstr "nasumična karta s ilustracijom električnog Pokémona (1 od 7, uključujući tajnog Pawmija)"
+
+#. contents item
+msgid "losowa pluszowa maskotka pasująca do karty (1 z 7)"
+msgstr "nasumična plišana igračka koja odgovara karti (1 od 7)"
