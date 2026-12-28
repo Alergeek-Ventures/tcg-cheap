@@ -4420,8 +4420,8 @@ msgstr ""
 
 #: lib/tcg_cheap_web/page_markdown.ex:54
 #, elixir-autogen, elixir-format
-msgid "Typowa cena to mediana cen samego produktu, bez dostawy, po jednej z każdego sklepu, który ma go na stanie (co najmniej %{minimum} sklepy); gdy produkt mają tylko sklepy za granicą, liczymy ceny z dostawą."
-msgstr "Typowa cena to mediana cen samego produktu, bez dostawy, po jednej z każdego sklepu, który ma go na stanie (co najmniej %{minimum} sklepy); gdy produkt mają tylko sklepy za granicą, liczymy ceny z dostawą."
+msgid "Typowa cena to mediana cen samego produktu, bez dostawy, po jednej z każdego sklepu, który ma go na stanie (co najmniej %{minimum} sklepy); gdy najtaniej jest w sklepie za granicą, liczymy ceny z dostawą, z pominięciem sklepów, które nie podają ceny dostawy."
+msgstr "Typowa cena to mediana cen samego produktu, bez dostawy, po jednej z każdego sklepu, który ma go na stanie (co najmniej %{minimum} sklepy); gdy najtaniej jest w sklepie za granicą, liczymy ceny z dostawą, z pominięciem sklepów, które nie podają ceny dostawy."
 
 #: lib/tcg_cheap_web/articles/netherlands/booster_prices.ex:137
 #: lib/tcg_cheap_web/page_markdown.ex:1003
@@ -4672,8 +4672,8 @@ msgstr[2] "%{number} sklepów"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:235
 #, elixir-autogen, elixir-format
-msgid "Typowa cena to środek stawki: z każdego sklepu, który ma produkt na stanie, bierzemy cenę samego produktu, bez dostawy; gdy produkt mają tylko sklepy za granicą, bierzemy cenę z dostawą (potrzebujemy co najmniej %{shops})."
-msgstr "Typowa cena to środek stawki: z każdego sklepu, który ma produkt na stanie, bierzemy cenę samego produktu, bez dostawy; gdy produkt mają tylko sklepy za granicą, bierzemy cenę z dostawą (potrzebujemy co najmniej %{shops})."
+msgid "Typowa cena to środek stawki: z każdego sklepu, który ma produkt na stanie, bierzemy cenę samego produktu, bez dostawy; gdy najtaniej jest w sklepie za granicą, bierzemy ceny z dostawą, a sklepy, które nie podają ceny dostawy, pomijamy (potrzebujemy co najmniej %{shops})."
+msgstr "Typowa cena to środek stawki: z każdego sklepu, który ma produkt na stanie, bierzemy cenę samego produktu, bez dostawy; gdy najtaniej jest w sklepie za granicą, bierzemy ceny z dostawą, a sklepy, które nie podają ceny dostawy, pomijamy (potrzebujemy co najmniej %{shops})."
 
 #: lib/tcg_cheap_web/page_markdown.ex:1364
 #, elixir-autogen
@@ -5754,12 +5754,12 @@ msgstr ""
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:278
 #, elixir-autogen, elixir-format
-msgid "Gdy produkt jest dziś w mniej niż %{minimum} sklepach, oceniamy go względem trendu Cardmarket z wysyłką z Niemiec w euro; dobra cena musi być też o co najmniej 5% niższa od zwykłej ceny z ostatnich %{window} dni, gdy ją znamy. Gdy sama wysyłka z Cardmarket kosztuje więcej niż produkt bez niej, cena nie może być dobra."
+msgid "Gdy możemy dziś porównać mniej niż %{minimum} sklepy, oceniamy produkt względem trendu Cardmarket z wysyłką z Niemiec w euro; dobra cena musi być też o co najmniej 5% niższa od zwykłej ceny z ostatnich %{window} dni, gdy ją znamy. Gdy sama wysyłka z Cardmarket kosztuje więcej niż produkt bez niej, cena nie może być dobra."
 msgstr ""
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:283
 #, elixir-autogen, elixir-format
-msgid "Gdy produkt jest dziś w mniej niż %{minimum} sklepach, oceniamy go względem trendu Cardmarket z wysyłką z Niemiec, przeliczonego po kursie NBP; dobra cena musi być też o co najmniej 5% niższa od zwykłej ceny z ostatnich %{window} dni, gdy ją znamy. Gdy sama wysyłka z Cardmarket kosztuje więcej niż produkt bez niej, cena nie może być dobra."
+msgid "Gdy możemy dziś porównać mniej niż %{minimum} sklepy, oceniamy produkt względem trendu Cardmarket z wysyłką z Niemiec, przeliczonego po kursie NBP; dobra cena musi być też o co najmniej 5% niższa od zwykłej ceny z ostatnich %{window} dni, gdy ją znamy. Gdy sama wysyłka z Cardmarket kosztuje więcej niż produkt bez niej, cena nie może być dobra."
 msgstr ""
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:487
@@ -5770,6 +5770,16 @@ msgstr ""
 #: lib/tcg_cheap_web/components/verdict_components.ex:137
 #, elixir-autogen, elixir-format
 msgid "Oceniamy względem Cardmarket z wysyłką (%{price}), bo dziś jest tylko w %{shops}."
+msgstr ""
+
+#: lib/tcg_cheap_web/components/verdict_components.ex
+#, elixir-autogen, elixir-format
+msgid "Oceniamy względem Cardmarket z wysyłką (%{price}), bo cenę z dostawą znamy dziś tylko w %{shops}."
+msgstr ""
+
+#: lib/tcg_cheap_web/components/verdict_components.ex
+#, elixir-autogen, elixir-format
+msgid "Cenę z dostawą znamy dziś tylko w %{shops}."
 msgstr ""
 
 #: lib/tcg_cheap_web/components/verdict_components.ex:147

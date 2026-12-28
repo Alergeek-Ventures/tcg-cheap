@@ -4362,8 +4362,8 @@ msgstr "Cardmarket-trend: %{price} szállítási díj nélkül, %{delivered} né
 
 #: lib/tcg_cheap_web/page_markdown.ex:54
 #, elixir-autogen, elixir-format
-msgid "Typowa cena to mediana cen samego produktu, bez dostawy, po jednej z każdego sklepu, który ma go na stanie (co najmniej %{minimum} sklepy); gdy produkt mają tylko sklepy za granicą, liczymy ceny z dostawą."
-msgstr "A jellemző ár magának a terméknek a szállítás nélküli árainak mediánja, boltonként egy ár, azokból a boltokból, ahol raktáron van (legalább %{minimum} bolt); ha csak külföldi boltoknál van, a szállítással együtt számoljuk."
+msgid "Typowa cena to mediana cen samego produktu, bez dostawy, po jednej z każdego sklepu, który ma go na stanie (co najmniej %{minimum} sklepy); gdy najtaniej jest w sklepie za granicą, liczymy ceny z dostawą, z pominięciem sklepów, które nie podają ceny dostawy."
+msgstr "A jellemző ár magának a terméknek a szállítás nélküli árainak mediánja, boltonként egy ár, azokból a boltokból, ahol raktáron van (legalább %{minimum} bolt); ha egy külföldi bolt a legolcsóbb, az árakat a szállítással együtt számoljuk, azok nélkül a boltok nélkül, amelyek nem adják meg a szállítás díját."
 
 #: lib/tcg_cheap_web/articles/netherlands/booster_prices.ex:137
 #: lib/tcg_cheap_web/page_markdown.ex:1003
@@ -4613,8 +4613,8 @@ msgstr[1] "%{number} bolt"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:235
 #, elixir-autogen, elixir-format
-msgid "Typowa cena to środek stawki: z każdego sklepu, który ma produkt na stanie, bierzemy cenę samego produktu, bez dostawy; gdy produkt mają tylko sklepy za granicą, bierzemy cenę z dostawą (potrzebujemy co najmniej %{shops})."
-msgstr "A jellemző ár a bolti árak középértéke. Minden boltból, ahol raktáron van a termék, magának a terméknek az árát vesszük figyelembe, szállítás nélkül; ha csak külföldi boltoknál van raktáron, a szállítással együtt vesszük (legalább %{shops} kell)."
+msgid "Typowa cena to środek stawki: z każdego sklepu, który ma produkt na stanie, bierzemy cenę samego produktu, bez dostawy; gdy najtaniej jest w sklepie za granicą, bierzemy ceny z dostawą, a sklepy, które nie podają ceny dostawy, pomijamy (potrzebujemy co najmniej %{shops})."
+msgstr "A jellemző ár a bolti árak középértéke. Minden boltból, ahol raktáron van a termék, magának a terméknek az árát vesszük figyelembe, szállítás nélkül; ha egy külföldi bolt a legolcsóbb, az árakat a szállítással együtt vesszük, és kihagyjuk azokat a boltokat, amelyek nem adják meg a szállítás díját (legalább %{shops} kell)."
 
 #: lib/tcg_cheap_web/page_markdown.ex:1364
 #, elixir-autogen
@@ -5694,13 +5694,13 @@ msgstr "Akkor értékelünk egy árat, ha a termék legalább %{minimum} boltban
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:278
 #, elixir-autogen, elixir-format
-msgid "Gdy produkt jest dziś w mniej niż %{minimum} sklepach, oceniamy go względem trendu Cardmarket z wysyłką z Niemiec w euro; dobra cena musi być też o co najmniej 5% niższa od zwykłej ceny z ostatnich %{window} dni, gdy ją znamy. Gdy sama wysyłka z Cardmarket kosztuje więcej niż produkt bez niej, cena nie może być dobra."
-msgstr "Ha a termék ma kevesebb mint %{minimum} boltban kapható, a németországi szállítással növelt Cardmarket-trendhez mérjük euróban; a jó árnak legalább 5%-kal alacsonyabbnak kell lennie az utolsó %{window} nap szokásos áránál is, ha ismerjük. Ha maga a Cardmarket-szállítás többe kerül, mint maga a termék, az ár nem lehet jó."
+msgid "Gdy możemy dziś porównać mniej niż %{minimum} sklepy, oceniamy produkt względem trendu Cardmarket z wysyłką z Niemiec w euro; dobra cena musi być też o co najmniej 5% niższa od zwykłej ceny z ostatnich %{window} dni, gdy ją znamy. Gdy sama wysyłka z Cardmarket kosztuje więcej niż produkt bez niej, cena nie może być dobra."
+msgstr "Ha ma kevesebb mint %{minimum} boltot tudunk összehasonlítani, a terméket a németországi szállítással növelt Cardmarket-trendhez mérjük euróban; a jó árnak legalább 5%-kal alacsonyabbnak kell lennie az utolsó %{window} nap szokásos áránál is, ha ismerjük. Ha maga a Cardmarket-szállítás többe kerül, mint maga a termék, az ár nem lehet jó."
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:283
 #, elixir-autogen, elixir-format
-msgid "Gdy produkt jest dziś w mniej niż %{minimum} sklepach, oceniamy go względem trendu Cardmarket z wysyłką z Niemiec, przeliczonego po kursie NBP; dobra cena musi być też o co najmniej 5% niższa od zwykłej ceny z ostatnich %{window} dni, gdy ją znamy. Gdy sama wysyłka z Cardmarket kosztuje więcej niż produkt bez niej, cena nie może być dobra."
-msgstr "Ha a termék ma kevesebb mint %{minimum} boltban kapható, a németországi szállítással növelt Cardmarket-trendhez mérjük az NBP-árfolyamon átszámítva; a jó árnak legalább 5%-kal alacsonyabbnak kell lennie az utolsó %{window} nap szokásos áránál is, ha ismerjük. Ha maga a Cardmarket-szállítás többe kerül, mint maga a termék, az ár nem lehet jó."
+msgid "Gdy możemy dziś porównać mniej niż %{minimum} sklepy, oceniamy produkt względem trendu Cardmarket z wysyłką z Niemiec, przeliczonego po kursie NBP; dobra cena musi być też o co najmniej 5% niższa od zwykłej ceny z ostatnich %{window} dni, gdy ją znamy. Gdy sama wysyłka z Cardmarket kosztuje więcej niż produkt bez niej, cena nie może być dobra."
+msgstr "Ha ma kevesebb mint %{minimum} boltot tudunk összehasonlítani, a terméket a németországi szállítással növelt Cardmarket-trendhez mérjük az NBP-árfolyamon átszámítva; a jó árnak legalább 5%-kal alacsonyabbnak kell lennie az utolsó %{window} nap szokásos áránál is, ha ismerjük. Ha maga a Cardmarket-szállítás többe kerül, mint maga a termék, az ár nem lehet jó."
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:487
 #, elixir-autogen, elixir-format
@@ -5711,6 +5711,16 @@ msgstr "A Cardmarket ára szállítással: %{price}."
 #, elixir-autogen, elixir-format
 msgid "Oceniamy względem Cardmarket z wysyłką (%{price}), bo dziś jest tylko w %{shops}."
 msgstr "A Cardmarket szállításos árához mérjük (%{price}), mert ma csak %{shops} kapható."
+
+#: lib/tcg_cheap_web/components/verdict_components.ex
+#, elixir-autogen, elixir-format
+msgid "Oceniamy względem Cardmarket z wysyłką (%{price}), bo cenę z dostawą znamy dziś tylko w %{shops}."
+msgstr "A Cardmarket szállításos árához mérjük (%{price}), mert ma csak %{shops} ismerjük a szállítással együtt fizetendő árat."
+
+#: lib/tcg_cheap_web/components/verdict_components.ex
+#, elixir-autogen, elixir-format
+msgid "Cenę z dostawą znamy dziś tylko w %{shops}."
+msgstr "A szállítással együtt fizetendő árat ma csak %{shops} ismerjük."
 
 #: lib/tcg_cheap_web/components/verdict_components.ex:147
 #, elixir-autogen, elixir-format

@@ -96,24 +96,26 @@ as missing.
   free-delivery threshold and pickup city where the shop publishes them.
 - Verdict: the cheapest in-stock price against today's market. Typical price =
   median of the shops' lowest in-stock prices (one per shop, at least 3 shops),
-  each without delivery; when no shop of the region itself has the product in
-  stock (or pre-order, when nothing is in stock), every offer is a shop
-  abroad's, priced with its delivery to the region (free above a shop's threshold,
-  where it offers that), so the typical price is the median of those prices, and the page
-  says so. Then a price is never rated good when its delivery costs more than
-  the product itself (the page says that instead and draws no good range). Good ≤ 95%, normal ≤ 110%, expensive above; a good price must also be ≤ 95% of
+  each without delivery; when the cheapest offer is a shop abroad's, its price
+  has the delivery to the region in it, so the typical price is the median of
+  the shops' prices with delivery (free above a shop's threshold, where it
+  offers that), and the page says so: a price with delivery is never compared
+  with one without. A shop of the region that publishes no delivery price is
+  left out of that median, never counted with a guessed one. Then a price is
+  never rated good when its delivery costs more than the product itself (the
+  page says that instead and draws no good range). Good ≤ 95%, normal ≤ 110%, expensive above; a good price must also be ≤ 95% of
   the 30-day usual price and of the Cardmarket trend in the region's currency
   plus a tracked parcel from Germany, when they are known (the page says which
   one lowered the limit). The limits are rounded down to whole units of the
   region's currency, or 0.10 euro in a euro region and 0.10 pound in the
-  United Kingdom, so a price seen in a physical shop can be judged too. With fewer than 3 shops the price
-  is instead rated against the Cardmarket trend in the region's currency plus
+  United Kingdom, so a price seen in a physical shop can be judged too. With fewer than 3 shops to
+  compare the price is instead rated against the Cardmarket trend in the region's currency plus
   a tracked parcel from Germany, with the same 95%/110% limits and the 30-day
   bound on a good price, and never rated good when that parcel costs more
   than the bare Cardmarket price; the product page and the list badge say the
   verdict is against Cardmarket with delivery and how few shops have the
-  product (owner decision, 2026-12-21). With no Cardmarket price known there
-  is no verdict: the list row and the product page say "Za mało sklepów",
+  product (owner decision, 2026-12-21), or in how few its price with delivery
+  is known. With no Cardmarket price known there is no verdict: the list row and the product page say "Za mało sklepów",
   which opens a short note on why and how many shops have the product now
   (owner decision, 2026-11-16), and the product page gives the Cardmarket
   trend in the region's currency as context. Pre-orders are the exception:

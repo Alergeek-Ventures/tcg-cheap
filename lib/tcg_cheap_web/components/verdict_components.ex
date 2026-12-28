@@ -7,6 +7,7 @@ defmodule TcgCheapWeb.VerdictComponents do
 
   import TcgCheapWeb.OfferComponents
 
+  alias TcgCheap.Sealed.PriceGuide
   alias TcgCheapWeb.{Format, Region, RegionText}
 
   @doc """
@@ -63,15 +64,16 @@ defmodule TcgCheapWeb.VerdictComponents do
           do:
             gettext(
               "Ocenę pokażemy, gdy produkt będzie w przedsprzedaży w co najmniej %{count} sklepach.",
-              count: TcgCheap.Sealed.PriceGuide.min_shops()
+              count: PriceGuide.min_shops()
             ),
           else:
             gettext(
               "Cenę oceniamy, gdy produkt jest w co najmniej %{minimum} sklepach. Przy mniejszej liczbie oceniamy ją względem Cardmarket z wysyłką, ale tutaj Cardmarket nie podaje ceny, więc na razie jej nie oceniamy.",
-              minimum: TcgCheap.Sealed.PriceGuide.min_shops()
+              minimum: PriceGuide.min_shops()
             )
         )}
-        {few_shops_now(length(@verdict.shop_prices), preorder?(@verdict))}
+        {unknown_deliveries_note(@verdict) ||
+          few_shops_now(length(@verdict.shop_prices), preorder?(@verdict))}
       </p>
     </details>
     """
@@ -126,18 +128,48 @@ defmodule TcgCheapWeb.VerdictComponents do
 
   def verdict_label(%{status: :out_of_stock}), do: gettext("Brak w sklepach")
 
-  @doc "Why a product only shops abroad have is not rated good: its delivery costs more than it does."
+  @doc "Why a price from a shop abroad is not rated good: its delivery costs more than the product does."
   @spec delivery_over_item_note() :: String.t()
   def delivery_over_item_note,
     do: gettext("To nie „dobra cena”, bo dostawa z zagranicy kosztuje więcej niż sam produkt.")
 
-  @doc "Why a price is rated against Cardmarket with delivery: too few shops have the product for their median."
+  @doc """
+  Why a price is rated against Cardmarket with delivery: too few shops have the
+  product for their median, or too few of them a known price with delivery.
+  """
   @spec cardmarket_basis_note(map()) :: String.t()
-  def cardmarket_basis_note(%{typical: typical, shop_prices: shops}) do
-    gettext("Oceniamy względem Cardmarket z wysyłką (%{price}), bo dziś jest tylko w %{shops}.",
-      price: Format.limit_price(typical),
-      shops: Format.in_shops(length(shops))
-    )
+  def cardmarket_basis_note(%{typical: typical, shop_prices: shops} = verdict) do
+    if unknown_deliveries?(verdict),
+      do:
+        gettext(
+          "Oceniamy względem Cardmarket z wysyłką (%{price}), bo cenę z dostawą znamy dziś tylko w %{shops}.",
+          price: Format.limit_price(typical),
+          shops: Format.in_shops(verdict.typical_shops)
+        ),
+      else:
+        gettext(
+          "Oceniamy względem Cardmarket z wysyłką (%{price}), bo dziś jest tylko w %{shops}.",
+          price: Format.limit_price(typical),
+          shops: Format.in_shops(length(shops))
+        )
+  end
+
+  @doc """
+  In how many shops the price with delivery is known, when that and not the
+  number of shops is why their prices are not compared; else nil.
+  """
+  @spec unknown_deliveries_note(map()) :: String.t() | nil
+  def unknown_deliveries_note(verdict) do
+    if unknown_deliveries?(verdict),
+      do:
+        gettext("Cenę z dostawą znamy dziś tylko w %{shops}.",
+          shops: Format.in_shops(verdict.typical_shops)
+        )
+  end
+
+  defp unknown_deliveries?(%{typical_shops: compared, shop_prices: shops}) do
+    minimum = PriceGuide.min_shops()
+    compared < minimum and length(shops) >= minimum
   end
 
   @doc "Why a price rated against Cardmarket is not rated good: the parcel costs more than the bare product."

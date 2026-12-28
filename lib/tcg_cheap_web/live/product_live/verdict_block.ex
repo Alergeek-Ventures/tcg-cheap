@@ -192,18 +192,19 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
         </span>
       </p>
       <p :if={@verdict.status == :cardmarket} id="verdict-pending" class="guide-note">
-        {if(@page.preorder?,
-          do:
-            gettext(
-              "Ocenę pokażemy, gdy produkt będzie w przedsprzedaży w co najmniej %{count} sklepach.",
-              count: PriceGuide.min_shops()
-            ),
-          else:
-            gettext(
-              "Ocenę pokażemy, gdy produkt będzie na stanie w co najmniej %{count} sklepach.",
-              count: PriceGuide.min_shops()
-            )
-        )}
+        {unknown_deliveries_note(@verdict) ||
+          if(@page.preorder?,
+            do:
+              gettext(
+                "Ocenę pokażemy, gdy produkt będzie w przedsprzedaży w co najmniej %{count} sklepach.",
+                count: PriceGuide.min_shops()
+              ),
+            else:
+              gettext(
+                "Ocenę pokażemy, gdy produkt będzie na stanie w co najmniej %{count} sklepach.",
+                count: PriceGuide.min_shops()
+              )
+          )}
       </p>
       <.nearby_line :if={@nearby} nearby={@nearby} />
       <div class="verdict-more">
@@ -225,7 +226,7 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
         <.verdict_method id="verdict-method">
           <p>
             {gettext(
-              "Typowa cena to środek stawki: z każdego sklepu, który ma produkt na stanie, bierzemy cenę samego produktu, bez dostawy; gdy produkt mają tylko sklepy za granicą, bierzemy cenę z dostawą (potrzebujemy co najmniej %{shops}).",
+              "Typowa cena to środek stawki: z każdego sklepu, który ma produkt na stanie, bierzemy cenę samego produktu, bez dostawy; gdy najtaniej jest w sklepie za granicą, bierzemy ceny z dostawą, a sklepy, które nie podają ceny dostawy, pomijamy (potrzebujemy co najmniej %{shops}).",
               shops: Format.shops(PriceGuide.min_shops())
             )}
             <span :if={@page.preorder?} id="verdict-method-preorder">
@@ -273,12 +274,12 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
 
     if euro_region?() do
       gettext(
-        "Gdy produkt jest dziś w mniej niż %{minimum} sklepach, oceniamy go względem trendu Cardmarket z wysyłką z Niemiec w euro; dobra cena musi być też o co najmniej 5% niższa od zwykłej ceny z ostatnich %{window} dni, gdy ją znamy. Gdy sama wysyłka z Cardmarket kosztuje więcej niż produkt bez niej, cena nie może być dobra.",
+        "Gdy możemy dziś porównać mniej niż %{minimum} sklepy, oceniamy produkt względem trendu Cardmarket z wysyłką z Niemiec w euro; dobra cena musi być też o co najmniej 5% niższa od zwykłej ceny z ostatnich %{window} dni, gdy ją znamy. Gdy sama wysyłka z Cardmarket kosztuje więcej niż produkt bez niej, cena nie może być dobra.",
         values
       )
     else
       gettext(
-        "Gdy produkt jest dziś w mniej niż %{minimum} sklepach, oceniamy go względem trendu Cardmarket z wysyłką z Niemiec, przeliczonego po kursie NBP; dobra cena musi być też o co najmniej 5% niższa od zwykłej ceny z ostatnich %{window} dni, gdy ją znamy. Gdy sama wysyłka z Cardmarket kosztuje więcej niż produkt bez niej, cena nie może być dobra.",
+        "Gdy możemy dziś porównać mniej niż %{minimum} sklepy, oceniamy produkt względem trendu Cardmarket z wysyłką z Niemiec, przeliczonego po kursie NBP; dobra cena musi być też o co najmniej 5% niższa od zwykłej ceny z ostatnich %{window} dni, gdy ją znamy. Gdy sama wysyłka z Cardmarket kosztuje więcej niż produkt bez niej, cena nie może być dobra.",
         values
       )
     end
@@ -363,7 +364,7 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
 
   defp reason(%{status: status, typical_source: :shops} = verdict, _past, _offers)
        when status in [:good, :normal, :expensive] do
-    shops = Format.in_shops(length(verdict.shop_prices))
+    shops = Format.in_shops(verdict.typical_shops)
     price = Format.limit_price(verdict.typical)
 
     if verdict.typical_with_delivery,
@@ -379,7 +380,7 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
   defp reason(%{status: :cardmarket}, _past, _offers), do: nil
 
   defp reason(%{status: :insufficient_data} = verdict, _past, _offers) do
-    today_missing(verdict) <>
+    (unknown_deliveries_note(verdict) || today_missing(verdict)) <>
       " " <>
       gettext("Cardmarket nie podaje ceny tego produktu, więc na razie go nie oceniamy.")
   end

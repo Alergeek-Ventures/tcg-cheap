@@ -4420,8 +4420,8 @@ msgstr "Cardmarket trend: %{price} bez dostave, %{delivered} s dostavom iz Njema
 
 #: lib/tcg_cheap_web/page_markdown.ex:54
 #, elixir-autogen, elixir-format
-msgid "Typowa cena to mediana cen samego produktu, bez dostawy, po jednej z każdego sklepu, który ma go na stanie (co najmniej %{minimum} sklepy); gdy produkt mają tylko sklepy za granicą, liczymy ceny z dostawą."
-msgstr "Tipična cijena je medijan cijena samog proizvoda, bez dostave, po jedna iz svake trgovine koja ga ima na stanju (barem %{minimum} trgovine); kad proizvod imaju samo trgovine iz inozemstva, računamo cijene s dostavom."
+msgid "Typowa cena to mediana cen samego produktu, bez dostawy, po jednej z każdego sklepu, który ma go na stanie (co najmniej %{minimum} sklepy); gdy najtaniej jest w sklepie za granicą, liczymy ceny z dostawą, z pominięciem sklepów, które nie podają ceny dostawy."
+msgstr "Tipična cijena je medijan cijena samog proizvoda, bez dostave, po jedna iz svake trgovine koja ga ima na stanju (barem %{minimum} trgovine); kad je najjeftinija trgovina iz inozemstva, računamo cijene s dostavom, bez trgovina koje cijenu dostave ne navode."
 
 #: lib/tcg_cheap_web/articles/netherlands/booster_prices.ex:137
 #: lib/tcg_cheap_web/page_markdown.ex:1003
@@ -4672,8 +4672,8 @@ msgstr[2] "%{number} trgovina"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:235
 #, elixir-autogen, elixir-format
-msgid "Typowa cena to środek stawki: z każdego sklepu, który ma produkt na stanie, bierzemy cenę samego produktu, bez dostawy; gdy produkt mają tylko sklepy za granicą, bierzemy cenę z dostawą (potrzebujemy co najmniej %{shops})."
-msgstr "Tipična cijena je sredina među trgovinama: iz svake trgovine koja ima proizvod na stanju uzimamo cijenu samog proizvoda, bez dostave; kad proizvod imaju samo trgovine iz inozemstva, uzimamo cijenu s dostavom (potrebno nam je barem %{shops})."
+msgid "Typowa cena to środek stawki: z każdego sklepu, który ma produkt na stanie, bierzemy cenę samego produktu, bez dostawy; gdy najtaniej jest w sklepie za granicą, bierzemy ceny z dostawą, a sklepy, które nie podają ceny dostawy, pomijamy (potrzebujemy co najmniej %{shops})."
+msgstr "Tipična cijena je sredina među trgovinama: iz svake trgovine koja ima proizvod na stanju uzimamo cijenu samog proizvoda, bez dostave; kad je najjeftinija trgovina iz inozemstva, uzimamo cijene s dostavom, a trgovine koje cijenu dostave ne navode izostavljamo (potrebno nam je barem %{shops})."
 
 #: lib/tcg_cheap_web/page_markdown.ex:1364
 #, elixir-autogen
@@ -5754,13 +5754,13 @@ msgstr "Cijenu ocjenjujemo kada je proizvod u najmanje %{minimum} trgovine. S ma
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:278
 #, elixir-autogen, elixir-format
-msgid "Gdy produkt jest dziś w mniej niż %{minimum} sklepach, oceniamy go względem trendu Cardmarket z wysyłką z Niemiec w euro; dobra cena musi być też o co najmniej 5% niższa od zwykłej ceny z ostatnich %{window} dni, gdy ją znamy. Gdy sama wysyłka z Cardmarket kosztuje więcej niż produkt bez niej, cena nie może być dobra."
-msgstr "Kada je proizvod danas u manje od %{minimum} trgovine, ocjenjujemo ga prema trendu Cardmarketa s dostavom iz Njemačke u eurima; dobra cijena mora biti i barem 5 % niža od uobičajene cijene iz posljednjih %{window} dana, kada je znamo. Kada sama dostava s Cardmarketa košta više od proizvoda bez nje, cijena ne može biti dobra."
+msgid "Gdy możemy dziś porównać mniej niż %{minimum} sklepy, oceniamy produkt względem trendu Cardmarket z wysyłką z Niemiec w euro; dobra cena musi być też o co najmniej 5% niższa od zwykłej ceny z ostatnich %{window} dni, gdy ją znamy. Gdy sama wysyłka z Cardmarket kosztuje więcej niż produkt bez niej, cena nie może być dobra."
+msgstr "Kada danas možemo usporediti manje od %{minimum} trgovine, ocjenjujemo proizvod prema trendu Cardmarketa s dostavom iz Njemačke u eurima; dobra cijena mora biti i barem 5 % niža od uobičajene cijene iz posljednjih %{window} dana, kada je znamo. Kada sama dostava s Cardmarketa košta više od proizvoda bez nje, cijena ne može biti dobra."
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:283
 #, elixir-autogen, elixir-format
-msgid "Gdy produkt jest dziś w mniej niż %{minimum} sklepach, oceniamy go względem trendu Cardmarket z wysyłką z Niemiec, przeliczonego po kursie NBP; dobra cena musi być też o co najmniej 5% niższa od zwykłej ceny z ostatnich %{window} dni, gdy ją znamy. Gdy sama wysyłka z Cardmarket kosztuje więcej niż produkt bez niej, cena nie może być dobra."
-msgstr "Kada je proizvod danas u manje od %{minimum} trgovine, ocjenjujemo ga prema trendu Cardmarketa s dostavom iz Njemačke preračunatog tečajem NBP; dobra cijena mora biti i barem 5 % niža od uobičajene cijene iz posljednjih %{window} dana, kada je znamo. Kada sama dostava s Cardmarketa košta više od proizvoda bez nje, cijena ne može biti dobra."
+msgid "Gdy możemy dziś porównać mniej niż %{minimum} sklepy, oceniamy produkt względem trendu Cardmarket z wysyłką z Niemiec, przeliczonego po kursie NBP; dobra cena musi być też o co najmniej 5% niższa od zwykłej ceny z ostatnich %{window} dni, gdy ją znamy. Gdy sama wysyłka z Cardmarket kosztuje więcej niż produkt bez niej, cena nie może być dobra."
+msgstr "Kada danas možemo usporediti manje od %{minimum} trgovine, ocjenjujemo proizvod prema trendu Cardmarketa s dostavom iz Njemačke preračunatog tečajem NBP; dobra cijena mora biti i barem 5 % niža od uobičajene cijene iz posljednjih %{window} dana, kada je znamo. Kada sama dostava s Cardmarketa košta više od proizvoda bez nje, cijena ne može biti dobra."
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:487
 #, elixir-autogen, elixir-format
@@ -5771,6 +5771,16 @@ msgstr "Na Cardmarketu s dostavom: %{price}."
 #, elixir-autogen, elixir-format
 msgid "Oceniamy względem Cardmarket z wysyłką (%{price}), bo dziś jest tylko w %{shops}."
 msgstr "Ocjenjujemo prema Cardmarketu s dostavom (%{price}), jer je danas samo u %{shops}."
+
+#: lib/tcg_cheap_web/components/verdict_components.ex
+#, elixir-autogen, elixir-format
+msgid "Oceniamy względem Cardmarket z wysyłką (%{price}), bo cenę z dostawą znamy dziś tylko w %{shops}."
+msgstr "Ocjenjujemo prema Cardmarketu s dostavom (%{price}), jer cijenu s dostavom danas znamo samo u %{shops}."
+
+#: lib/tcg_cheap_web/components/verdict_components.ex
+#, elixir-autogen, elixir-format
+msgid "Cenę z dostawą znamy dziś tylko w %{shops}."
+msgstr "Cijenu s dostavom danas znamo samo u %{shops}."
 
 #: lib/tcg_cheap_web/components/verdict_components.ex:147
 #, elixir-autogen, elixir-format

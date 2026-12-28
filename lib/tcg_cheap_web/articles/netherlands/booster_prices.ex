@@ -126,7 +126,7 @@ defmodule TcgCheapWeb.Articles.Netherlands.BoosterPrices do
   # The median on the basis its shops' prices have, exactly as the product page
   # prints it.
   defp typical_sentence(verdict) do
-    count = length(verdict.shop_prices)
+    count = verdict.typical_shops
     typical = Format.limit_price(verdict.typical)
 
     cond do

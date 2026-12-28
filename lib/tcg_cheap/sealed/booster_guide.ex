@@ -180,7 +180,7 @@ defmodule TcgCheap.Sealed.BoosterGuide do
     single =
       Map.new(
         page.boosters,
-        &{&1.product.set_name, %{typical: price(&1.verdict), cheapest: &1.verdict.cheapest.price}}
+        &{&1.product.set_name, %{typical: price(&1), cheapest: &1.verdict.cheapest.price}}
       )
 
     rate = Market.cardmarket_rate(market, page.today)
@@ -290,20 +290,26 @@ defmodule TcgCheap.Sealed.BoosterGuide do
     end
   end
 
-  defp price(%{typical_source: :shops, typical: typical}), do: typical
-  defp price(%{cheapest: %{price: price}}), do: price
+  defp price(summary), do: typical(summary) || summary.verdict.cheapest.price
 
   # The shop median only: Cardmarket's reference for a thin product is not a
-  # price the shops have, so the row leaves `typical` unset for it.
-  defp typical(%{typical_source: :shops, typical: typical}), do: typical
-  defp typical(_verdict), do: nil
+  # price the shops have, so the row leaves `typical` unset for it. The guide
+  # multiplies a booster's price by a box's boosters, so it takes the median
+  # without delivery wherever a shop at home has the product, also when the
+  # verdict compares prices with delivery.
+  defp typical(%{verdict: %{item_typical: nil}}), do: nil
+  defp typical(%{domestic: nil, verdict: %{typical: typical}}), do: typical
+  defp typical(%{verdict: %{item_typical: typical}}), do: typical
+
+  defp typical_source(nil, verdict), do: verdict.typical_source
+  defp typical_source(_typical, _verdict), do: :shops
 
   defp priced(%{product: product, verdict: verdict} = summary, single) do
-    price = price(verdict)
+    price = price(summary)
     cheapest = verdict.cheapest.price
-    typical = typical(verdict)
+    typical = typical(summary)
     packs = pack_count(product)
-    few_shops? = verdict.typical_source != :shops
+    few_shops? = is_nil(typical)
     {boosters, own_set?} = boosters(product)
 
     set_booster =
@@ -324,7 +330,7 @@ defmodule TcgCheap.Sealed.BoosterGuide do
       cheapest_per_pack: per_pack(cheapest, packs),
       typical: typical,
       typical_per_pack: per_pack(typical, packs),
-      typical_source: verdict.typical_source,
+      typical_source: typical_source(typical, verdict),
       few_shops?: few_shops?,
       boosters: boosters,
       single: set_booster,

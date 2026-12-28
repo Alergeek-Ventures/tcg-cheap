@@ -7,8 +7,9 @@ defmodule TcgCheap.Sealed.Deals do
   typical shop price (`PriceGuide`). A retail chain's price running today (`RetailDeal`) is a
   deal by the same measure: rated against that typical price as a price seen
   in a physical shop would be, and kept only when it is a good price. A
-  chain's deal without its product, or with too few shops to rate it, is
-  left out here; the booster price page and the product page still list it.
+  chain's deal without its product, with too few shops to rate it, or whose
+  product's typical price has delivery in it, is left out here; the booster
+  price page and the product page still list it.
   Chain prices never enter a product's verdict. The chains recorded are
   Poland's, so another market's row holds its shops' deals only.
   """
@@ -24,12 +25,11 @@ defmodule TcgCheap.Sealed.Deals do
           product: Sealed.Product.t(),
           price: Decimal.t(),
           typical: Decimal.t(),
-          # How far the price is under `typical`. A shop's delivered price is
-          # measured against a typical price with delivery, like with like; a
-          # chain's shelf price against one has no percent.
+          # How far the price is under `typical`, like with like: both with
+          # delivery or both without.
           percent: pos_integer() | nil,
-          # The typical price carries delivery (only shops abroad have the
-          # product): a price in a shop is not "usually" that, so no page says so.
+          # The typical price carries delivery (a shop abroad is the cheapest):
+          # a price in a shop is not "usually" that, so no page says so.
           delivered?: boolean(),
           photo: String.t() | nil
         }
@@ -132,8 +132,9 @@ defmodule TcgCheap.Sealed.Deals do
   end
 
   # Only a typical price from enough shops judges a chain's price: the
-  # Cardmarket fallback is context, not a verdict.
-  defp good_price?(price, %{typical_source: :shops, typical: %Decimal{}} = verdict),
+  # Cardmarket fallback is context, not a verdict. A shelf price has no
+  # delivery in it, so neither may the typical one.
+  defp good_price?(price, %{typical_source: :shops, typical_with_delivery: false} = verdict),
     do: PriceGuide.rate(price, verdict, {true, false, false})
 
   defp good_price?(_price, _verdict), do: false
@@ -157,11 +158,8 @@ defmodule TcgCheap.Sealed.Deals do
       product: product,
       price: deal.price,
       typical: verdict.typical,
-      delivered?: verdict.typical_with_delivery,
-      percent:
-        if(!verdict.typical_with_delivery,
-          do: PriceGuide.discount_percent(deal.price, verdict.typical)
-        )
+      delivered?: false,
+      percent: PriceGuide.discount_percent(deal.price, verdict.typical)
     }
   end
 

@@ -274,12 +274,39 @@ defmodule TcgCheap.Sealed.Market do
 
   @doc """
   An offer as the market compares it: `price` is its compared price,
-  `item_price` its item price. `PriceGuide.verdict/4` takes the typical price
-  from the item prices and rates the cheapest offer at the compared one.
+  `item_price` its item price. `PriceGuide.verdict/4` rates the cheapest offer
+  at the compared price against the shops' item prices or, when that offer is a
+  shop abroad's, against their prices with delivery (`delivered_price/2`).
   """
   @spec compared_offer(offer, Decimal.t(), Decimal.t()) :: offer when offer: offer()
   def compared_offer(offer, item, compared),
     do: offer |> Map.put(:item_price, item) |> Map.put(:price, compared)
+
+  @doc """
+  What a compared offer (`compared_offer/3`) costs with its delivery to a buyer
+  in the market: a shop abroad's compared price; a shop at home's item price
+  with its cheapest delivery, none from its free-delivery threshold. Nil for a
+  shop at home that publishes no delivery price.
+  """
+  @spec delivered_price(offer(), t()) :: Decimal.t() | nil
+  def delivered_price(offer, %__MODULE__{} = market) do
+    {:ok, shop} = Shops.fetch(offer.shop)
+
+    cond do
+      terms({:ok, shop}, market) != :domestic ->
+        offer.price
+
+      # A shop's delivery at home is in its own currency, the market's.
+      shop.free_shipping_from && not Decimal.lt?(offer.item_price, shop.free_shipping_from) ->
+        offer.item_price
+
+      shop.shipping_from ->
+        Decimal.add(offer.item_price, shop.shipping_from)
+
+      true ->
+        nil
+    end
+  end
 
   @doc """
   The order value from which a shop's delivery to the market is free, in the
