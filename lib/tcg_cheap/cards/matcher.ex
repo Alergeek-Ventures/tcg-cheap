@@ -15,7 +15,7 @@ defmodule TcgCheap.Cards.Matcher do
         [
           {"ja", ~r/\b(jp|jap|jpn|japanese|japonsk\w*|japonia)\b/u},
           {"zh", ~r/\b(cn|chn|chinese|chinsk\w*|cinsk\w*)\b/u},
-          {"ko", ~r/\b(kr|kor|korean|koreansk\w*|korejsk\w*)\b/u},
+          {"ko", ~r/\b(kr|kor|korea|korean|koreansk\w*|korejsk\w*)\b/u},
           {"pl", ~r/\b(polska|polski|polskie|polskiej|polska wersja)\b|\bpl\s*$/u},
           {"de", ~r/\b(ger|german|niemieck\w*)\b/u},
           {"fr", ~r/\b(french|francusk\w*)\b/u},
