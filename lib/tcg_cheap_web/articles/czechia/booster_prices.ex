@@ -50,7 +50,7 @@ defmodule TcgCheapWeb.Articles.Czechia.BoosterPrices do
   @impl true
   def description(nil) do
     "Kolik stojí Pokémon booster v Česku: dnešní ceny podle setů, ceny Booster Bundle, " <>
-      "Elite Trainer Box a Booster Box a kdy nekupovat."
+      "Elite Trainer Box a Booster Box a jak poznat padělek."
   end
 
   def description(%{cheapest: %{basis: :domestic, set: set, price: price}}) do
@@ -74,7 +74,7 @@ defmodule TcgCheapWeb.Articles.Czechia.BoosterPrices do
 
   def description(_no_offers) do
     "Kolik stojí Pokémon booster v Česku: dnešní ceny podle setů, ceny Booster Bundle, " <>
-      "Elite Trainer Box a Booster Box a kdy nekupovat."
+      "Elite Trainer Box a Booster Box a jak poznat padělek."
   end
 
   # The set and the price stay; a longer answer drops the general clause.
@@ -140,13 +140,11 @@ defmodule TcgCheapWeb.Articles.Czechia.BoosterPrices do
   def blocks(data) do
     Layouts.booster_prices(data.rows, text(data.rows)) ++
       [
-        {:h2, "Kdy booster nekupovat"},
-        {:list,
-         [
-           "Padělky: podle návodu Bubuobchod nemá pravý booster na okrajích zoubky " <>
-             "a grafiku má přesně uprostřed (ověřeno " <>
-             Format.date(data.facts_checked_on) <> ")."
-         ]},
+        {:h2, "Jak poznat padělek"},
+        {:p,
+         "Podle návodu Bubuobchod nemá pravý booster na okrajích zoubky " <>
+           "a grafiku má přesně uprostřed (ověřeno " <>
+           Format.date(data.facts_checked_on) <> ")."},
         {:h2, "Dovoz ze zahraničí"},
         {:p, customs(data)},
         {:note, "Clo a poplatky jsou ověřené " <> Format.date(data.facts_checked_on) <> "."},
