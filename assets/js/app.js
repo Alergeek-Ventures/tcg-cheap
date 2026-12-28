@@ -9,6 +9,7 @@ import Stuck from "./hooks/stuck"
 import VisitorLocation from "./hooks/visitor_location"
 import CardScanner from "./hooks/card_scanner"
 import PriceAlert from "./hooks/price_alert"
+import RarityGroups from "./hooks/rarity_groups"
 import initAnalytics from "./analytics"
 import initPreferences from "./preferences"
 import topbar from "../vendor/topbar"
@@ -122,11 +123,14 @@ const liveSocket = new LiveSocket("/live", Socket, {
   // No visitor location here: these params also go into the socket URL, which
   // proxies log. The VisitorLocation hook sends it as an event instead.
   params: () => ({...connectParams(), _guide_list: history.state?.guideList}),
-  hooks: {...colocatedHooks, Stuck, VisitorLocation, CardScanner, PriceAlert, LiveToast: createLiveToastHook(), ...BackpexHooks},
+  hooks: {...colocatedHooks, Stuck, VisitorLocation, CardScanner, PriceAlert, RarityGroups, LiveToast: createLiveToastHook(), ...BackpexHooks},
   dom: {
     onNodeAdded(el) {
+      if (!el.matches?.("details[id]")) return
+      // A patch renders before its address is in the history: until then the
+      // entry is still the page being left, and its list says nothing here.
       const saved = history.state?.guideList
-      if (el.matches?.("details[id]") && saved?.url === location.pathname + location.search) el.open = saved.open.includes(el.id)
+      if (saved && saved.url === el.closest("main")?.dataset.guideUrl) el.open = saved.open.includes(el.id)
     },
     // A loaded photo stays shown when LiveView patches it (the mark is set in the root layout).
     onBeforeElUpdated(from, to) {
