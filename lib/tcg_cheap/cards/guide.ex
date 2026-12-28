@@ -2,7 +2,7 @@ defmodule TcgCheap.Cards.Guide do
   @moduledoc "Bounded, local read models for public English single-card pages."
   import Ecto.Query
   alias TcgCheap.Cards
-  alias TcgCheap.Cards.{Bands, Card, Image, Offer, Price, Reference, Set}
+  alias TcgCheap.Cards.{Bands, Card, Expensive, Image, Offer, Price, Reference, Set}
   alias TcgCheap.{Repo, Storage}
 
   alias TcgCheap.Sealed.{Cache, Catalogue, ExpansionLogo, Expansions, Market, PriceGuide, Shops}
@@ -204,7 +204,7 @@ defmodule TcgCheap.Cards.Guide do
 
     Enum.map(page, fn %{cardmarket: cardmarket} = row ->
       name = Map.fetch!(names, row.set.cardmarket_expansion_id)
-      card = %{row.card | cardmarket_price: cardmarket}
+      card = %{row.card | cardmarket_price: cardmarket, tcgdex_set: row.set}
       card_offers = Map.get(offers, card.id, [])
       card_context = for_card(context, card_offers)
       {variant, variant_offers} = primary_offers(card_offers)
@@ -926,7 +926,8 @@ defmodule TcgCheap.Cards.Guide do
   expensive above. A good price must also be 95% of the card's bare
   Cardmarket price at most: under a cheap card's delivered reference the
   shipping, not the card, would make it look good. Without a reference there
-  is no verdict (`:unknown`).
+  is no verdict (`:unknown`), nor for an old card, whose trend does not say
+  what it costs (`Expensive.old_card?/1`).
   """
   def card_verdict([], _card, _variant, _context), do: :unavailable
 
@@ -937,6 +938,9 @@ defmodule TcgCheap.Cards.Guide do
     cond do
       # Special patterns and first editions have no reference of their own.
       variant == :special or "firstEdition" in card.variants or is_nil(reference) ->
+        :unknown
+
+      Expensive.old_card?(card) ->
         :unknown
 
       pennies?(cheapest, reference, card.cardmarket_price, variant, context) ->
