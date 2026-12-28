@@ -109,9 +109,9 @@ defmodule TcgCheap.Sealed.ShopFeed.Sote do
   end
 
   # The page must be the one asked for; returns the number of the last page. A
-  # long listing's pager shows only the numbers around the active page, so the
-  # last page is the one its "»|" link leads to, and the largest number shown
-  # where no such link names a page.
+  # long listing's pager shows only the numbers around the active page and leads
+  # to the last one with "»|". The largest number of all is the last page, so
+  # that no link can make the listing shorter than the pages shown.
   defp paging(document, page) do
     active =
       document |> Floki.find("ul.pagination li.active a") |> List.first() |> HtmlListing.text()
@@ -125,18 +125,16 @@ defmodule TcgCheap.Sealed.ShopFeed.Sote do
       |> Enum.map(&String.to_integer/1)
 
     if active == Integer.to_string(page) and numbers != [],
-      do: {:ok, linked_last(links) || Enum.max(numbers)},
+      do: {:ok, Enum.max(numbers ++ linked(links))},
       else: {:error, :malformed_pagination}
   end
 
-  defp linked_last(links) do
-    with link when link != nil <- Enum.find(links, &(HtmlListing.text(&1) == "»|")),
-         [_, number] <-
-           Regex.run(@page_address, HtmlListing.attr(link, "a", "href") || "") do
-      String.to_integer(number)
-    else
-      _ -> nil
-    end
+  # The pages the addresses of the "»|" links name.
+  defp linked(links) do
+    for link <- links,
+        HtmlListing.text(link) == "»|",
+        [_, number] <- [Regex.run(@page_address, HtmlListing.attr(link, "a", "href") || "")],
+        do: String.to_integer(number)
   end
 
   defp products(document) do
