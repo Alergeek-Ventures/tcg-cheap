@@ -247,10 +247,15 @@ defmodule TcgCheapWeb.BrowseLive do
     {expansion, _query} = key = rarity_choices_key(assigns)
     kept = Map.take(assigns.rarity_choices, [{expansion, ""}, key])
 
+    # A set without cards and pull rates has no groups to restore.
     choices =
-      if open = assigns.restored_open,
-        do: Map.put(kept, key, restored_choices(assigns.set_cards.rarities, open)),
-        else: kept
+      case assigns do
+        %{restored_open: open, set_cards: %{rarities: rarities}} when is_list(open) ->
+          Map.put(kept, key, restored_choices(rarities, open))
+
+        _nothing_to_restore ->
+          kept
+      end
 
     assign(socket, rarity_choices: choices, restored_open: nil)
   end
