@@ -13,6 +13,7 @@ defmodule TcgCheapWeb.ProductLive.PriceAlert do
 
   alias TcgCheap.Alerts
   alias TcgCheap.Alerts.WebPush
+  alias TcgCheap.Sealed.{Market, PriceGuide}
   alias TcgCheapWeb.{Analytics, Format}
 
   @doc "Assigns the page's alert: what it would wait for and its state in this browser."
@@ -24,18 +25,20 @@ defmodule TcgCheapWeb.ProductLive.PriceAlert do
   # knows when enough shops will have it.
   defp waits_for(%{verdict: %{status: :out_of_stock}}), do: :in_stock
 
-  # Nor does one whose delivery costs more than it: it is never rated good.
-  defp waits_for(%{
-         verdict: %{
-           status: status,
-           delivery_over_item: false,
-           cardmarket_delivery_over_item: false
-         }
-       })
+  defp waits_for(%{verdict: %{status: status} = verdict, market: market})
        when status in [:normal, :expensive],
-       do: :good_price
+       do: if(can_be_good?(verdict, market), do: :good_price)
 
   defp waits_for(_page), do: nil
+
+  # A price whose delivery costs more than the product is never rated good. With
+  # enough shops, one of them at home, that lasts only while a shop abroad is
+  # the cheapest.
+  defp can_be_good?(verdict, market) do
+    not (verdict.delivery_over_item or verdict.cardmarket_delivery_over_item) or
+      (length(verdict.shop_prices) >= PriceGuide.min_shops() and
+         Enum.any?(verdict.shop_prices, &Market.domestic?(&1.shop, market)))
+  end
 
   @doc "Handles the hook's events (`alert-*`)."
   @spec handle_event(String.t(), map(), Phoenix.LiveView.Socket.t()) ::
