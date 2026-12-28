@@ -45,7 +45,7 @@ defmodule TcgCheapWeb.PageMarkdown do
     if(String.ends_with?(path, "/"), do: path <> "index.md", else: path <> ".md") <> query
   end
 
-  @doc "How the guide rates a price, for the home page and llms.txt, in the current region."
+  @doc "How the guide rates a price, for the home page, in the current region."
   @spec method() :: [String.t()]
   def method do
     %{prices: prices, good_price: good_price, few_shops: few_shops} =
@@ -300,7 +300,7 @@ defmodule TcgCheapWeb.PageMarkdown do
     ])
   end
 
-  # llms.txt, which lists every set, is written in Polish.
+  # llms.txt lists the sets with their Polish pages.
   defp all_sets_line do
     if Region.poland?(Region.current()),
       do: gettext("Pełna lista rozszerzeń: %{url}", url: url(~p"/llms.txt"))
@@ -933,17 +933,10 @@ defmodule TcgCheapWeb.PageMarkdown do
   defp singles?, do: Region.singles?(Region.current())
 
   def not_found do
-    # llms.txt, the list of all pages, is written in Polish; a region's home
-    # page links its own.
-    pages =
-      if Region.poland?(Region.current()),
-        do: url(~p"/llms.txt"),
-        else: url_for(Paths.url(Paths.home()))
-
     """
     # #{gettext("Nie znaleziono")}
 
-    #{gettext("Tej strony nie ma w TCG Cheap. Spis stron: %{url}", url: pages)}
+    #{gettext("Tej strony nie ma w TCG Cheap. Spis stron: %{url}", url: url(~p"/llms.txt"))}
     """
   end
 

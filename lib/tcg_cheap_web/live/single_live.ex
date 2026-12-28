@@ -53,6 +53,8 @@ defmodule TcgCheapWeb.SingleLive do
          socket
          |> assign(
            primary: primary,
+           # The lowest price of any printing, as the page's description gives it.
+           lowest: Cards.Guide.cheapest_answer(page),
            page: page,
            shops?: shops?,
            # The badge its preview draws too.
@@ -163,6 +165,15 @@ defmodule TcgCheapWeb.SingleLive do
     <p id="single-old-card" class="guide-note">
       {CardText.old_card_note()}
     </p>
+    """
+  end
+
+  # Whoever prices one card of a deck can price the rest of it at once.
+  defp deck_link(assigns) do
+    ~H"""
+    <.link id="single-deck" class="verdict-more-link" navigate={Paths.page(:deck_price)}>{gettext(
+      "Policz całą talię"
+    )}</.link>
     """
   end
 
@@ -307,6 +318,15 @@ defmodule TcgCheapWeb.SingleLive do
             </div>
             <section class="product-identity single-identity" aria-labelledby="single-name">
               <h1 id="single-name">{@page.card.name}</h1>
+              <.lowest_price
+                :if={@lowest}
+                id="single-lowest-price"
+                offer={@lowest.cheapest}
+                shop={card_shop_name(@lowest.cheapest)}
+                print={
+                  if(@lowest.variant != :normal, do: print_label(@lowest.cheapest, @page.card.name))
+                }
+              />
               <p class="product-facts">
                 {if(@page.card.rarity,
                   do: Cards.Rarities.label(@page.card.rarity),
@@ -344,6 +364,7 @@ defmodule TcgCheapWeb.SingleLive do
               <p :if={!@trend} id="single-empty" class="guide-note">
                 {gettext("Brak ceny Cardmarket")}
               </p>
+              <div class="verdict-more"><.deck_link /></div>
             </.verdict_panel>
             <.verdict_panel
               :if={@shops?}
@@ -418,13 +439,13 @@ defmodule TcgCheapWeb.SingleLive do
               </p>
               <.old_card_note :if={@old_card? && (@primary.reference || @trend)} />
               <%!-- Without a price there is nothing the method would explain. --%>
-              <div
-                :if={
-                  @primary.cheapest || @primary.reference || @trend || @primary.variant == :special
-                }
-                class="verdict-more"
-              >
-                <.verdict_method id="single-method">
+              <div class="verdict-more">
+                <.verdict_method
+                  :if={
+                    @primary.cheapest || @primary.reference || @trend || @primary.variant == :special
+                  }
+                  id="single-method"
+                >
                   <%!-- It explains the cheapest offer's comparison, so not without one. --%>
                   <p :if={@primary.cheapest && @primary.verdict != :unknown}>
                     {card_method(@with_delivery?)}
@@ -460,6 +481,7 @@ defmodule TcgCheapWeb.SingleLive do
                     {euro_rate_note(@euro_rate)}
                   </p>
                 </.verdict_method>
+                <.deck_link />
               </div>
             </.verdict_panel>
           </div>

@@ -518,6 +518,16 @@ msgstr "cenu dopravy ukáže košík"
 msgid "najtaniej teraz:"
 msgstr "teď nejlevněji v obchodě"
 
+#: lib/tcg_cheap_web/components/verdict_components.ex:371
+#, elixir-autogen, elixir-format
+msgid "Najniższa cena teraz: %{price} w sklepie %{shop} (sprawdzona %{date})."
+msgstr "Nejnižší cena teď: %{price} v obchodě %{shop} (ověřeno %{date})."
+
+#: lib/tcg_cheap_web/components/verdict_components.ex:365
+#, elixir-autogen, elixir-format
+msgid "Najniższa cena w przedsprzedaży: %{price} w sklepie %{shop} (sprawdzona %{date})."
+msgstr "Nejnižší cena v předobjednávce: %{price} v obchodě %{shop} (ověřeno %{date})."
+
 #: lib/tcg_cheap_web/components/offer_components.ex:597
 #, elixir-autogen
 msgid "odbiór osobisty: %{city}"
@@ -813,6 +823,11 @@ msgstr "Jsme nezávislý srovnávač: produkty neprodáváme a obchody neprově�
 #, elixir-autogen, elixir-format
 msgid "%{name} – ceny i oferty Pokémon TCG"
 msgstr "%{name} – ceny a nabídky Pokémon TCG"
+
+#: lib/tcg_cheap_web/seo/product.ex:161
+#, elixir-autogen, elixir-format
+msgid "%{name} – ceny Pokémon TCG"
+msgstr "%{name} – ceny Pokémon TCG"
 
 #: lib/tcg_cheap_web/seo/product.ex:210
 #, elixir-autogen, elixir-format
@@ -4166,22 +4181,6 @@ msgid_plural "%{number} ceny z gazetek"
 msgstr[0] "%{number} cena z letáku"
 msgstr[1] "%{number} ceny z letáků"
 msgstr[2] "%{number} cen z letáků"
-
-#: lib/tcg_cheap_web/controllers/crawl_controller.ex:358
-#, elixir-autogen, elixir-format
-msgid "%{number} karta na stanie"
-msgid_plural "%{number} karty na stanie"
-msgstr[0] "%{number} karta skladem"
-msgstr[1] "%{number} karty skladem"
-msgstr[2] "%{number} karet skladem"
-
-#: lib/tcg_cheap_web/controllers/crawl_controller.ex:352
-#, elixir-autogen, elixir-format
-msgid "%{number} produkt na stanie"
-msgid_plural "%{number} produkty na stanie"
-msgstr[0] "%{number} produkt skladem"
-msgstr[1] "%{number} produkty skladem"
-msgstr[2] "%{number} produktů skladem"
 
 #: lib/tcg_cheap_web/components/site_components.ex:118
 #, elixir-autogen, elixir-format

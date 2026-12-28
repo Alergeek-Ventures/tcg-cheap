@@ -15,13 +15,13 @@ defmodule TcgCheapWeb.SiteComponents do
   own article is named as it is written, in its language, which the link states
   (the chrome around it stays the visitor's). A region that keeps its articles
   out of its menus shows only its own pages
-  (`TcgCheapWeb.Article.listed_topics/1`).
+  (`TcgCheapWeb.Article.listed_topics/1`). llms.txt asks for other `topics`.
   """
-  @spec guides() :: [%{path: String.t(), title: String.t(), lang: String.t() | false}]
-  def guides do
+  @spec guides([atom()]) :: [%{path: String.t(), title: String.t(), lang: String.t() | false}]
+  def guides(topics \\ Article.listed_topics(Region.current())) do
     region = Region.current()
 
-    for topic <- Article.listed_topics(region),
+    for topic <- topics,
         path = Paths.page_path(region, {:article, topic}) do
       own? = not Map.has_key?(region.pages, topic)
       %{path: path, title: guide_title(region, topic), lang: own? && region.language}

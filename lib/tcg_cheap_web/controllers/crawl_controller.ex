@@ -21,11 +21,12 @@ defmodule TcgCheapWeb.CrawlController do
 
   alias TcgCheapWeb.{
     Article,
-    Format,
     PageMarkdown,
     Paths,
     Region,
-    SEO
+    RegionText,
+    SEO,
+    SiteComponents
   }
 
   # Every region's pages: each lists its home page, card list and set pages
@@ -92,8 +93,7 @@ defmodule TcgCheapWeb.CrawlController do
     # date: the only daily card price we keep, the Cardmarket trend, moves a
     # little for most cards every day, and a date that is always today
     # teaches search engines to ignore the sitemap's dates altogether.
-    # Another region's product pages carry no date.
-    product_dates = products |> Enum.map(& &1.id) |> Sitemap.product_dates()
+    product_dates = products |> Enum.map(& &1.id) |> Sitemap.product_dates(Market.poland())
 
     # The guides read today's prices, so they change every day; the date
     # tells search engines to look again.
@@ -104,7 +104,7 @@ defmodule TcgCheapWeb.CrawlController do
         products =
           if Region.poland?(region),
             do: Enum.map(products, &{&1, product_dates[&1.id]}),
-            else: regional_products(stock[region.code])
+            else: regional_products(stock[region.code], region.market)
 
         # Another region's set pages still follow the cards its shops have.
         {expansions, cards} =
@@ -161,60 +161,6 @@ defmodule TcgCheapWeb.CrawlController do
       end)
   end
 
-  # Poland's released guides after its three pages above: the articles its
-  # sitemap lists (`Article.indexed_topics/1`), each linked as the other
-  # regions' lines link theirs.
-  defp polish_guides do
-    region = Region.poland()
-
-    Gettext.with_locale(TcgCheapWeb.Gettext, region.language, fn ->
-      for topic <- Article.indexed_topics(region),
-          not Map.has_key?(region.pages, topic),
-          module = Article.for_topic(region, topic),
-          into: "",
-          do: "\n- " <> title_line(region, module)
-    end)
-  end
-
-  # The other regions' articles, for the map: llms.txt is written in Polish, so
-  # each line names the region in Polish and links the article under its own
-  # title, in the language it is written in.
-  defp other_regions do
-    lines =
-      for region <- Region.all(),
-          not Region.poland?(region),
-          modules = Article.modules(region),
-          modules != [] do
-        # llms.txt is Polish, so the region is named as the Polish chrome names it.
-        name = Gettext.with_locale(TcgCheapWeb.Gettext, "pl", fn -> region.country.name() end)
-
-        "- #{name} (#{String.upcase(region.language)}): #{region_titles(region, modules)}"
-      end
-
-    case lines do
-      [] -> ""
-      lines -> "## Inne regiony\n\n" <> Enum.join(lines, "\n") <> "\n"
-    end
-  end
-
-  defp region_titles(region, modules) do
-    # Both the titles and the links are the region's: a title may format a
-    # date, and the URL is absolute like every other line of llms.txt.
-    Gettext.with_locale(TcgCheapWeb.Gettext, region.language, fn ->
-      Enum.map_join(modules, " · ", &title_line(region, &1))
-    end)
-  end
-
-  defp title_line(region, module) do
-    url =
-      region
-      |> Article.path(module.topic())
-      |> Paths.url()
-      |> PageMarkdown.url_for()
-
-    PageMarkdown.link(Article.link_title(module, region), url)
-  end
-
   defp guide_lastmod(region, topic, today) do
     case Article.for_topic(region, topic) do
       nil -> today
@@ -238,10 +184,13 @@ defmodule TcgCheapWeb.CrawlController do
     |> Enum.sort()
   end
 
-  defp regional_products(in_stock) do
-    [query: [filter: [id: [in: MapSet.to_list(in_stock)]], select: [:slug], sort: [:slug]]]
+  defp regional_products(in_stock, market) do
+    ids = MapSet.to_list(in_stock)
+    dates = Sitemap.product_dates(ids, market)
+
+    [query: [filter: [id: [in: ids]], select: [:slug], sort: [:slug]]]
     |> Sealed.list_products!()
-    |> Enum.map(&{&1, nil})
+    |> Enum.map(&{&1, dates[&1.id]})
   end
 
   # Only products and cards a compared shop has in stock now, and their
@@ -288,9 +237,10 @@ defmodule TcgCheapWeb.CrawlController do
     %{expansions: expansions, products: products, cards: cards}
   end
 
-  # A map of the guide for AI agents (llmstxt.org): what it is, how it rates
-  # a price, and the set pages of the sitemap, newest first, as markdown.
-  # Keep in sync with robots.txt and the sitemap.
+  # A map of the guide for AI agents (llmstxt.org), in English as it covers every
+  # region: what the guide is, each region's pages as Markdown under their own
+  # titles, and Poland's set pages, newest first. Keep in sync with robots.txt
+  # and the sitemap.
   def llms(conn, _params) do
     conn
     |> put_resp_content_type("text/plain")
@@ -298,66 +248,80 @@ defmodule TcgCheapWeb.CrawlController do
   end
 
   defp llms_body do
+    """
+    # TCG Cheap
+
+    > Independent price comparison for the Pokémon TCG in #{length(Region.all())} European countries. For sealed products and English single cards it shows which shop delivering to the buyer's country is cheapest now, and whether that is a good price. It is not a shop.
+
+    Each country has its own pages, in its language and currency, with the shops that deliver there. Prices come from the shops' public product feeds, read once a day. A sealed product's price is rated against what shops ask today and asked in the last 30 days, or against Cardmarket when too few shops have it; a card's price is rated against Cardmarket. The publisher's suggested price is never used. Missing data is shown as missing.
+
+    The product, set, card and guide pages also come as Markdown: add `.md` to the address, or send the header `Accept: text/markdown`.
+
+    #{Enum.map_join(Region.all(), "\n\n", &region_pages/1)}
+
+    ## Sets, prices in Poland
+
+    #{polish_sets()}
+
+    ## Optional
+
+    - [Sitemap](#{url(~p"/sitemap.xml")}): each country's pages, with its set pages and the products its shops have in stock; single card pages are listed for Poland only
+    """
+  end
+
+  defp region_pages(region) do
+    country = Gettext.with_locale(TcgCheapWeb.Gettext, "en", fn -> region.country.name() end)
+
+    pages =
+      Region.with(region, fn ->
+        Gettext.with_locale(TcgCheapWeb.Gettext, region.language, fn -> own_pages(region) end)
+      end)
+
+    links =
+      Enum.map_join(pages, "\n", fn {title, path} ->
+        "- " <> PageMarkdown.link(title, PageMarkdown.url_for(Paths.url(path)))
+      end)
+
+    "## #{country} (#{region.language}, #{region.market.currency})\n\n" <> links
+  end
+
+  # Titles and paths follow the current region and its locale.
+  defp own_pages(region) do
+    shops =
+      if ShopDirectory.available?(region.market),
+        do: [{RegionText.shops_title(), Paths.page(:shops)}],
+        else: []
+
+    guides =
+      for guide <- region |> Article.indexed_topics() |> SiteComponents.guides(),
+          do: {guide.title, guide.path}
+
+    [
+      {gettext("Ceny produktów"), Paths.products()},
+      {gettext("Ceny kart"), Paths.cards()},
+      {gettext("Cena talii"), Paths.page(:deck_price)}
+    ] ++ shops ++ guides
+  end
+
+  defp polish_sets do
     %{expansions: expansions, products: products, cards: cards} = listed_pages()
     products = Enum.frequencies_by(products, & &1.cardmarket_expansion_id)
     cards = Enum.frequencies_by(cards, &elem(&1, 0))
 
-    sets =
-      expansions
-      |> Enum.reverse()
-      |> Enum.map_join("\n", fn {id, name} ->
-        counts =
-          [
-            Map.get(products, id) && in_stock_products(Map.fetch!(products, id)),
-            Map.get(cards, id) && in_stock_cards(Map.fetch!(cards, id))
-          ]
-          |> Enum.reject(&is_nil/1)
-          |> Enum.join(", ")
+    expansions
+    |> Enum.reverse()
+    |> Enum.map_join("\n", fn {id, name} ->
+      counts =
+        [
+          Map.get(products, id) && "sealed products in stock: #{products[id]}",
+          Map.get(cards, id) && "cards in stock: #{cards[id]}"
+        ]
+        |> Enum.reject(&is_nil/1)
+        |> Enum.join(", ")
 
-        "- #{PageMarkdown.link(name, PageMarkdown.url_for(SEO.Expansion.url(id, name)))}: #{counts}"
-      end)
-
-    """
-    # TCG Cheap
-
-    > Niezależna porównywarka cen Pokémon TCG w sklepach wysyłających do Polski: dla każdego produktu zamkniętego (boostery, booster boxy, Elite Trainer Boxy, puszki, kolekcje) i angielskiej karty pokazuje, gdzie jest teraz najtaniej i czy to dobra cena.
-
-    #{Enum.join(PageMarkdown.method(), " ")} Bez kont. Strona jest po polsku.
-
-    Każda strona ma wersję markdown: dodaj `.md` do adresu (strona główna: #{PageMarkdown.url_for(Paths.url(Paths.home()))}) albo wyślij nagłówek `Accept: text/markdown`.
-
-    ## Strony
-
-    - [Strona główna](#{PageMarkdown.url_for(Paths.url(Paths.home()))}): dzisiejsze okazje w sklepach i sieciówkach, wyszukiwarka produktów i kart, poradniki
-    - [Ceny produktów](#{PageMarkdown.url_for(Paths.url(Paths.products()))}): produkty na stanie w sklepach z najniższą ceną i oceną
-    - [Ceny kart](#{PageMarkdown.url_for(Paths.url(Paths.cards()))}): wszystkie angielskie karty z trendem Cardmarket, bez wysyłki, w przedziałach cenowych; przełącznik „Tylko w sklepach” zawęża do kart na stanie w sklepach
-    - [Ile kosztuje booster Pokémon](#{PageMarkdown.url_for(Paths.url(Paths.page(:booster_prices)))}): poradnik zakupowy – co jest w blistrach, Booster Bundle, Elite Trainer Boxach, Booster Boxach, puszkach i kolekcjach, ile dopłacasz za dodatki ponad cenę boosterów (na przykładzie najnowszego setu) i kiedy co kupić; najtańszy booster każdego z ostatnich setów i okazje w sieciówkach
-    - [Najdroższe karty Pokémon](#{PageMarkdown.url_for(Paths.url(Paths.page(:expensive_cards)))}): rekordy aukcji ze źródłami i najdroższe angielskie karty dziś z cenami w polskich sklepach
-    - [Jak sprawdzić wartość karty Pokémon](#{PageMarkdown.url_for(Paths.url(Paths.page(:card_value)))}): jak znaleźć numer, wersję i stan karty, rozkład cen kart w polskich sklepach i kiedy opłaca się grading#{polish_guides()}
-
-    ## Rozszerzenia
-
-    #{sets}
-
-    #{other_regions()}
-
-    ## Optional
-
-    - [Sitemap](#{url(~p"/sitemap.xml")}): wszystkie strony produktów, rozszerzeń i kart z ofertą na stanie
-    """
+      "- #{PageMarkdown.link(name, PageMarkdown.url_for(SEO.Expansion.url(id, name)))}: #{counts}"
+    end)
   end
-
-  defp in_stock_products(count),
-    do:
-      ngettext("%{number} produkt na stanie", "%{number} produkty na stanie", count,
-        number: Format.number(count)
-      )
-
-  defp in_stock_cards(count),
-    do:
-      ngettext("%{number} karta na stanie", "%{number} karty na stanie", count,
-        number: Format.number(count)
-      )
 
   def robots(conn, _params) do
     body = """

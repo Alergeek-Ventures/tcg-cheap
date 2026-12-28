@@ -338,6 +338,46 @@ defmodule TcgCheapWeb.VerdictComponents do
     """
   end
 
+  attr :id, :string, required: true
+  attr :offer, :map, required: true
+  attr :shop, :string, required: true, doc: "the shop's name with what its price includes"
+  attr :preorder?, :boolean, default: false
+  attr :print, :string, default: nil, doc: "a card's print, when it is not the ordinary one"
+
+  @doc """
+  The page's answer in one sentence right under its name, with the day the price
+  was read. AI assistants quote a page from its heading on, and only about 200
+  characters of it, so the price stands before everything else said there.
+  """
+  def lowest_price(assigns) do
+    ~H"""
+    <p id={@id} class="lowest-price">{lowest_price_text(assigns)}</p>
+    """
+  end
+
+  defp lowest_price_text(%{offer: offer, shop: shop, print: print, preorder?: preorder?}) do
+    price = Format.price(offer.price) <> if(print, do: " (#{print})", else: "")
+    date = offer.last_seen_at |> DateTime.to_date() |> Format.date()
+
+    text =
+      if preorder?,
+        do:
+          gettext(
+            "Najniższa cena w przedsprzedaży: %{price} w sklepie %{shop} (sprawdzona %{date}).",
+            date: date,
+            price: price,
+            shop: shop
+          ),
+        else:
+          gettext("Najniższa cena teraz: %{price} w sklepie %{shop} (sprawdzona %{date}).",
+            date: date,
+            price: price,
+            shop: shop
+          )
+
+    text |> Format.sentence() |> glue_short_words()
+  end
+
   # What follows the shop's name: where its parcel ships from, with the
   # delivery in the price or not.
   defp shop_note(offer, true), do: card_shop_note(offer)

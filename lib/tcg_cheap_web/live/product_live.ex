@@ -208,6 +208,13 @@ defmodule TcgCheapWeb.ProductLive do
             />
             <section id="product-identity" class="product-identity" aria-labelledby="product-name">
               <h1 id="product-name">{@page.product.name}</h1>
+              <.lowest_price
+                :if={@page.verdict.cheapest}
+                id="product-lowest-price"
+                offer={@page.verdict.cheapest}
+                shop={priced_shop_name(@page.verdict.cheapest)}
+                preorder?={@page.preorder?}
+              />
               <p class="product-facts">
                 <span id="product-kind">{Kinds.label(@page.product.kind)}</span><span
                   :if={@page.product.set_name}

@@ -521,6 +521,16 @@ msgstr "fraktkostnaden visas i kassan"
 msgid "najtaniej teraz:"
 msgstr "billigast just nu hos"
 
+#: lib/tcg_cheap_web/components/verdict_components.ex:371
+#, elixir-autogen, elixir-format
+msgid "Najniższa cena teraz: %{price} w sklepie %{shop} (sprawdzona %{date})."
+msgstr "Lägsta pris nu: %{price} hos %{shop} (kontrollerat %{date})."
+
+#: lib/tcg_cheap_web/components/verdict_components.ex:365
+#, elixir-autogen, elixir-format
+msgid "Najniższa cena w przedsprzedaży: %{price} w sklepie %{shop} (sprawdzona %{date})."
+msgstr "Lägsta förbokningspris: %{price} hos %{shop} (kontrollerat %{date})."
+
 #: lib/tcg_cheap_web/components/offer_components.ex:597
 #, elixir-autogen
 msgid "odbiór osobisty: %{city}"
@@ -791,6 +801,11 @@ msgstr "Vi är en oberoende jämförelsetjänst: vi säljer inget och granskar i
 #, elixir-autogen, elixir-format
 msgid "%{name} – ceny i oferty Pokémon TCG"
 msgstr "%{name} – Pokémon TCG-priser och erbjudanden"
+
+#: lib/tcg_cheap_web/seo/product.ex:161
+#, elixir-autogen, elixir-format
+msgid "%{name} – ceny Pokémon TCG"
+msgstr "%{name} – Pokémon TCG-priser"
 
 #: lib/tcg_cheap_web/seo/product.ex:210
 #, elixir-autogen, elixir-format
@@ -4118,20 +4133,6 @@ msgid "%{number} cena z gazetki"
 msgid_plural "%{number} ceny z gazetek"
 msgstr[0] "%{number} pris från reklamblad"
 msgstr[1] "%{number} priser från reklamblad"
-
-#: lib/tcg_cheap_web/controllers/crawl_controller.ex:358
-#, elixir-autogen, elixir-format
-msgid "%{number} karta na stanie"
-msgid_plural "%{number} karty na stanie"
-msgstr[0] "%{number} kort i lager"
-msgstr[1] "%{number} kort i lager"
-
-#: lib/tcg_cheap_web/controllers/crawl_controller.ex:352
-#, elixir-autogen, elixir-format
-msgid "%{number} produkt na stanie"
-msgid_plural "%{number} produkty na stanie"
-msgstr[0] "%{number} produkt i lager"
-msgstr[1] "%{number} produkter i lager"
 
 #: lib/tcg_cheap_web/components/site_components.ex:118
 #, elixir-autogen, elixir-format

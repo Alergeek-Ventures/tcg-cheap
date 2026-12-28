@@ -719,6 +719,7 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
 .guide-world .product-hero-image img { box-sizing: border-box; padding: .5rem; }
 .guide-world .product-identity { grid-area: identity; min-width: 0; }
 .guide-world :is(#product-name, #single-name) { font-size: clamp(1.6rem, 6vw, 2.5rem); letter-spacing: -.03em; line-height: 1; overflow-wrap: anywhere; }
+.guide-world .lowest-price { font-size: .875rem; line-height: 1.5; margin: .5rem 0 0; overflow-wrap: anywhere; }
 .guide-world .product-facts { color: var(--muted); font-size: .875rem; line-height: 1.5; margin: .5rem 0 0; }
 .guide-world .product-facts span { overflow-wrap: anywhere; }
 .guide-world .product-facts #product-kind { color: var(--ink); }
@@ -1129,6 +1130,7 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
 .guide-world .price-alert:has(.price-alert-switch:active) { background: var(--bench); }
 @media (hover: hover) and (pointer: fine) { .guide-world .price-alert:hover { background: color-mix(in oklch, var(--bench) 70%, var(--paper)); } }
 @media (prefers-reduced-motion: no-preference) { .guide-world .price-alert-switch::before { transition: translate .16s ease-out; } }.guide-world .verdict-more { display: flex; flex-wrap: wrap; column-gap: 1.5rem; }
+.guide-world .verdict-more-link { align-items: center; color: inherit; display: inline-flex; font-size: .875rem; gap: .5rem; min-height: 3rem; text-decoration: underline; text-underline-offset: .2rem; }
 .guide-world .verdict-more details[open] { flex-basis: 100%; }
 .guide-world .verdict-more .price-chart { margin-block: .5rem; }
 .guide-world a:focus-visible, .guide-world input:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }

@@ -531,6 +531,16 @@ msgstr "strošek dostave v košarici"
 msgid "najtaniej teraz:"
 msgstr "najceneje zdaj v trgovini"
 
+#: lib/tcg_cheap_web/components/verdict_components.ex:371
+#, elixir-autogen, elixir-format
+msgid "Najniższa cena teraz: %{price} w sklepie %{shop} (sprawdzona %{date})."
+msgstr "Najnižja cena zdaj: %{price} v trgovini %{shop} (preverjeno %{date})."
+
+#: lib/tcg_cheap_web/components/verdict_components.ex:365
+#, elixir-autogen, elixir-format
+msgid "Najniższa cena w przedsprzedaży: %{price} w sklepie %{shop} (sprawdzona %{date})."
+msgstr "Najnižja cena v prednaročilu: %{price} v trgovini %{shop} (preverjeno %{date})."
+
 #: lib/tcg_cheap_web/components/offer_components.ex:597
 #, elixir-autogen
 msgid "odbiór osobisty: %{city}"
@@ -851,6 +861,11 @@ msgstr "Smo neodvisen primerjalnik cen: ne prodajamo izdelkov in ne preverjamo t
 #, elixir-autogen, elixir-format
 msgid "%{name} – ceny i oferty Pokémon TCG"
 msgstr "%{name} – cene in ponudbe Pokémon TCG"
+
+#: lib/tcg_cheap_web/seo/product.ex:161
+#, elixir-autogen, elixir-format
+msgid "%{name} – ceny Pokémon TCG"
+msgstr "%{name} – cene Pokémon TCG"
 
 #: lib/tcg_cheap_web/seo/product.ex:210
 #, elixir-autogen, elixir-format
@@ -4230,24 +4245,6 @@ msgstr[0] "%{number} cen iz letakov"
 msgstr[1] "%{number} cena iz letaka"
 msgstr[2] "%{number} ceni iz letakov"
 msgstr[3] "%{number} cene iz letakov"
-
-#: lib/tcg_cheap_web/controllers/crawl_controller.ex:358
-#, elixir-autogen, elixir-format
-msgid "%{number} karta na stanie"
-msgid_plural "%{number} karty na stanie"
-msgstr[0] "%{number} kart na zalogi"
-msgstr[1] "%{number} karta na zalogi"
-msgstr[2] "%{number} karti na zalogi"
-msgstr[3] "%{number} karte na zalogi"
-
-#: lib/tcg_cheap_web/controllers/crawl_controller.ex:352
-#, elixir-autogen, elixir-format
-msgid "%{number} produkt na stanie"
-msgid_plural "%{number} produkty na stanie"
-msgstr[0] "%{number} izdelkov na zalogi"
-msgstr[1] "%{number} izdelek na zalogi"
-msgstr[2] "%{number} izdelka na zalogi"
-msgstr[3] "%{number} izdelki na zalogi"
 
 #: lib/tcg_cheap_web/components/site_components.ex:118
 #, elixir-autogen, elixir-format
