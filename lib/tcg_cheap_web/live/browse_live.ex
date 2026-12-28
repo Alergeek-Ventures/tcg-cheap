@@ -71,6 +71,11 @@ defmodule TcgCheapWeb.BrowseLive do
        set_page: nil,
        set_cards: nil,
        set_card_count: nil,
+       # The rarity groups the visitor opened or closed, by set and search
+       # (`keep_rarity_choices/1`).
+       rarity_choices: %{},
+       # The sections a returning visitor left open, until the set page reads them.
+       restored_open: nil,
        cards_set_banner?: false,
        # A reconnect mounts the page again; its view was already counted.
        remount?: connected?(socket) and get_connect_params(socket)["_mounts"] != 0,
@@ -224,14 +229,43 @@ defmodule TcgCheapWeb.BrowseLive do
     set_cards = search_set_page(set_page, expansion, socket.assigns.filters.query)
     seo = SEO.Expansion.metadata(params, expansion, set_page)
 
-    assign(socket,
+    socket
+    |> assign(
       set_page: set_page,
       set_cards: set_cards || set_page.set,
       set_card_count: set_cards && Cards.SetCards.card_count(set_cards.rarities),
       seo: seo,
       page_title: seo.page_title
     )
+    |> keep_rarity_choices()
   end
+
+  # The choices outlive a visit to the card list, which is the same LiveView.
+  # Those of the whole set also outlive a search in it; another search or set
+  # starts afresh.
+  defp keep_rarity_choices(%{assigns: assigns} = socket) do
+    {expansion, _query} = key = rarity_choices_key(assigns)
+    kept = Map.take(assigns.rarity_choices, [{expansion, ""}, key])
+
+    choices =
+      if open = assigns.restored_open,
+        do: Map.put(kept, key, restored_choices(assigns.set_cards.rarities, open)),
+        else: kept
+
+    assign(socket, rarity_choices: choices, restored_open: nil)
+  end
+
+  defp rarity_choices_key(%{filters: %{expansion: expansion, query: query}}),
+    do: {expansion, query}
+
+  # The page's saved list names its open sections by their element ids.
+  defp restored_choices(rarities, open),
+    do:
+      for(
+        {group, index} <- Enum.with_index(rarities),
+        into: %{},
+        do: {group.rarity, "set-cards-#{index}" in open}
+      )
 
   # The chosen set's banner above the card list states the prices without
   # delivery exactly where it renders: a region whose shops sell singles, on a
@@ -412,6 +446,7 @@ defmodule TcgCheapWeb.BrowseLive do
 
     if path == url do
       socket
+      |> assign(:restored_open, if(socket.assigns.live_action == :expansion, do: open))
       |> restore_rows(saved["loaded"], :loaded, :more?, &load_more/1)
     else
       socket
@@ -546,6 +581,25 @@ defmodule TcgCheapWeb.BrowseLive do
 
   def handle_event("all-expansions", _params, socket),
     do: {:noreply, assign(socket, :all_expansions?, true)}
+
+  def handle_event(
+        "rarity-toggled",
+        %{"open" => open?} = params,
+        %{assigns: %{set_cards: %{rarities: rarities}} = assigns} = socket
+      )
+      when is_boolean(open?) do
+    rarity = params["rarity"]
+
+    if Enum.any?(rarities, &(&1.rarity == rarity)) do
+      choice = [Access.key(rarity_choices_key(assigns), %{}), rarity]
+      {:noreply, update(socket, :rarity_choices, &put_in(&1, choice, open?))}
+    else
+      {:noreply, socket}
+    end
+  end
+
+  # No set is open any more: the visitor left its page meanwhile.
+  def handle_event("rarity-toggled", _params, socket), do: {:noreply, socket}
 
   def handle_event("location-" <> _ = event, params, socket) do
     {:noreply, VisitorLocation.handle_event(event, params, socket)}
@@ -1125,6 +1179,7 @@ defmodule TcgCheapWeb.BrowseLive do
                   priced_on={@set_cards.priced_on}
                   logo_url={@set_cards.logo_url}
                   pulled?={!@set_cards.promo?}
+                  choices={Map.get(@rarity_choices, {@filters.expansion, @filters.query}, %{})}
                   query={@filters.query}
                   total={@set_page.set.card_count}
                 />

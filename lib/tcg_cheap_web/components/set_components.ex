@@ -188,6 +188,8 @@ defmodule TcgCheapWeb.SetComponents do
     default: true,
     doc: "the cards come in boosters, not a promo set's (`SetCards.read/3`)"
 
+  attr :choices, :map, default: nil, doc: "see `rarity_cards/1`"
+
   def set_cards(%{rarities: []} = assigns) do
     ~H"""
     <section id="product-cards" class="product-section" aria-labelledby="product-cards-title">
@@ -225,6 +227,7 @@ defmodule TcgCheapWeb.SetComponents do
         cards_source_url={@cards_source_url}
         priced_on={@priced_on}
         open_all?={@query != ""}
+        choices={@choices}
       />
     </section>
     """
@@ -264,6 +267,11 @@ defmodule TcgCheapWeb.SetComponents do
     default: false,
     doc: "every group is open, as a search's hits sit in any of them"
 
+  attr :choices, :map,
+    default: nil,
+    doc:
+      "the groups the visitor opened (true) or closed (false), by rarity; a page that keeps them handles the `rarity-toggled` event, nil on one that does not"
+
   def rarity_cards(assigns) do
     ~H"""
     <p :if={@cards_source_url} id={"#{@id}-unofficial"} class="guide-note pull-rates-estimate">
@@ -275,12 +283,14 @@ defmodule TcgCheapWeb.SetComponents do
         </a>
       </span>
     </p>
-    <div id={@id} class="set-cards">
+    <div id={@id} class="set-cards" phx-hook={@choices && "RarityGroups"}>
       <details
-        :for={{group, index} <- Enum.with_index(@rarities)}
+        :for={{group, index, open?} <- open_groups(@rarities, @choices, @open_all?, @open_first?)}
         id={"#{@id}-#{index}"}
         class="set-cards-group"
-        open={@open_all? or (@open_first? and index == 0)}
+        open={open?}
+        data-open={open?}
+        data-rarity={group.rarity}
       >
         <summary>
           <span class="set-cards-rarity">{group.rarity || gettext("Rzadkość nieznana")}</span>
@@ -303,6 +313,14 @@ defmodule TcgCheapWeb.SetComponents do
     </div>
     <p class="guide-note table-note">{gettext("Ceny na Cardmarket, bez dostawy.")}</p>
     """
+  end
+
+  # The visitor's choice, else every group of a search and the first of a set.
+  defp open_groups(rarities, choices, open_all?, open_first?) do
+    for {group, index} <- Enum.with_index(rarities) do
+      default = open_all? or (open_first? and index == 0)
+      {group, index, Map.get(choices || %{}, group.rarity, default)}
+    end
   end
 
   attr :card, :map, required: true
