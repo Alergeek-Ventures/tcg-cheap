@@ -6,7 +6,7 @@ defmodule TcgCheap.Cards.SinglesBanner do
   of them undercut Cardmarket.
   """
 
-  alias TcgCheap.Cards.Guide
+  alias TcgCheap.Cards.{Expensive, Guide}
   alias TcgCheap.Sealed.{Cache, Market, PriceGuide}
 
   # Cards under this Cardmarket trend (20 zł, or as much in the market's
@@ -67,8 +67,8 @@ defmodule TcgCheap.Cards.SinglesBanner do
 
   @doc """
   The card sold furthest under its Cardmarket price with delivery, nil when
-  there is none. First editions have no reference of their own (see
-  `Guide.card_verdict/4`).
+  there is none. First editions have no reference of their own, and an old
+  card's trend does not say what it costs (see `Guide.card_verdict/4`).
   """
   @spec best_deal([map()], Market.t()) :: map() | nil
   def best_deal(cards, %Market{} = market) do
@@ -82,6 +82,7 @@ defmodule TcgCheap.Cards.SinglesBanner do
     cards
     |> Enum.filter(
       &(cheaper?(&1) and "firstEdition" not in &1.variants and
+          not Expensive.old_card?(&1) and
           Decimal.gte?(&1.cardmarket_trend, floor))
     )
     |> Enum.map(&{&1, Decimal.div(&1.normal_offer.price, &1.cardmarket_delivered)})
