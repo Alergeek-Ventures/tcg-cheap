@@ -172,6 +172,7 @@ defmodule TcgCheap.Sealed.Shop do
                 deliveries: %{},
                 currency: "PLN",
                 singles_only: false,
+                eu_duties_prepaid: false,
                 images: true
               ]
 
@@ -214,6 +215,7 @@ defmodule TcgCheap.Sealed.Shop do
           edition: atom() | nil,
           currency: String.t(),
           singles_only: boolean(),
+          eu_duties_prepaid: boolean(),
           country: String.t(),
           home_market: boolean(),
           deliveries: %{String.t() => delivery()},

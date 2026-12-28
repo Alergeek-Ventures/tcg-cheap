@@ -24,6 +24,10 @@ defmodule TcgCheap.Sealed.Shops.UnitedKingdom do
       singles_categories: ["/pokemon-cards:1"],
       currency: "GBP",
       singles_only: true,
+      # https://unicorncards.co.uk/international_shipping (2026-12-26): orders to
+      # the EU are "delivered with VAT and Import Duties prepaid under the IOSS
+      # scheme", which covers parcels up to 150 EUR.
+      eu_duties_prepaid: true,
       country: "GB",
       max_pages: 40,
       shipping_from: nil,

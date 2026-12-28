@@ -28,7 +28,7 @@ defmodule TcgCheapWeb.Article.Layouts do
 
   alias TcgCheap.Countries
   alias TcgCheap.Sealed.Shops
-  alias TcgCheapWeb.{ArticleText, Format}
+  alias TcgCheapWeb.{ArticleText, Format, ShopsText}
 
   @typedoc """
   The price's basis of a row: the market's own shop (its item price, delivery
@@ -865,8 +865,7 @@ defmodule TcgCheapWeb.Article.Layouts do
   `abroad_unpriced` (`%{count}`), `basis_domestic`,
   `in_stock` (`%{count}`, the distinct products a shop has in stock, not its
   offers), `free_from` (`%{price}`), `delivery_from` (`%{price}`) and
-  optional `basis_abroad` and `shop_notes` (a shop abroad's key => what the page
-  adds about it).
+  optional `basis_abroad`.
 
   The singles figures count domestic shops only, so `singles_none` must not
   promise singles from shops abroad. `abroad` counts the shops abroad whose
@@ -1048,7 +1047,7 @@ defmodule TcgCheapWeb.Article.Layouts do
            key: row.key,
            name: row.name,
            url: row.url,
-           note: abroad_shop_note(row, text),
+           note: abroad_shop_note(row),
            delivery: row.delivery && Format.price(row.delivery)
          }
        end), %{more: text[:shops_more]}}
@@ -1076,7 +1075,7 @@ defmodule TcgCheapWeb.Article.Layouts do
   `customs_heading`, `customs` (a list of paragraphs), and optional
   `note`, `sources_heading` with `sources` (a list of `{label, url}`),
   `basis_abroad` and `none` (`%{count}`) for a market whose shops abroad
-  publish no delivery price today, and `shop_notes` as on the where-to-buy page.
+  publish no delivery price today.
   """
   @spec delivery_abroad(delivery_rows(), map()) :: [TcgCheapWeb.Article.block()]
   def delivery_abroad(%{cheapest: nil} = rows, text) do
@@ -1103,30 +1102,30 @@ defmodule TcgCheapWeb.Article.Layouts do
     [
       {:h2, text.heading},
       {:p, delivery_basis(rows, text)},
-      {:shops, Enum.map(rows.shops, &delivery_shop_row(&1, text)), %{more: text[:shops_more]}}
+      {:shops, Enum.map(rows.shops, &delivery_shop_row/1), %{more: text[:shops_more]}}
     ]
   end
 
   defp delivery_basis(rows, text),
     do: fill(text.basis, %{"count" => Format.number(rows.count)})
 
-  defp delivery_shop_row(row, text) do
+  defp delivery_shop_row(row) do
     %{
       key: row.key,
       name: row.name,
       url: row.url,
-      note: abroad_shop_note(row, text),
+      note: abroad_shop_note(row),
       delivery: Format.price(row.delivery)
     }
   end
 
   # Where a shop abroad ships from, whether it is read for single cards alone,
-  # and the page's own word about it (`shop_notes`, by the shop's key).
-  defp abroad_shop_note(row, text) do
+  # and whether its price holds the import VAT and duty.
+  defp abroad_shop_note(row) do
     [
       delivered_from(row.country),
       row.singles_only? && String.downcase(gettext("Tylko karty")),
-      text[:shop_notes][row.key]
+      ShopsText.import_note(row.key)
     ]
     |> Enum.filter(& &1)
     |> Enum.join(" · ")

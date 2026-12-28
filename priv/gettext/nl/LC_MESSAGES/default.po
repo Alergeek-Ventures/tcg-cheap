@@ -5270,6 +5270,11 @@ msgstr "onbekend"
 msgid "od %{price}, darmowa od %{free}"
 msgstr "vanaf %{price}, gratis vanaf %{free}"
 
+#: lib/tcg_cheap_web/shops_text.ex:350
+#, elixir-autogen, elixir-format
+msgid "VAT i cło w cenie do 150 €"
+msgstr "btw en invoerrechten inbegrepen tot € 150"
+
 #: lib/tcg_cheap_web/shops_text.ex:211
 #: lib/tcg_cheap_web/shops_text.ex:220
 #, elixir-autogen, elixir-format

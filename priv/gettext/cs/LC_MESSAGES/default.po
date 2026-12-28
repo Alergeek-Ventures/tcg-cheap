@@ -5321,6 +5321,11 @@ msgstr "neznámá"
 msgid "od %{price}, darmowa od %{free}"
 msgstr "od %{price}, zdarma od %{free}"
 
+#: lib/tcg_cheap_web/shops_text.ex:350
+#, elixir-autogen, elixir-format
+msgid "VAT i cło w cenie do 150 €"
+msgstr "DPH a clo v ceně do 150 eur"
+
 #: lib/tcg_cheap_web/shops_text.ex:211
 #: lib/tcg_cheap_web/shops_text.ex:220
 #, elixir-autogen, elixir-format

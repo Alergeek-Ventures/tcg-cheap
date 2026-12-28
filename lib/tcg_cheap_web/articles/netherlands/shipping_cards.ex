@@ -17,7 +17,7 @@ defmodule TcgCheapWeb.Articles.Netherlands.ShippingCards do
 
   alias TcgCheap.Sealed.ShopDirectory
   alias TcgCheapWeb.Article.{Layouts, Rows}
-  alias TcgCheapWeb.{Format, Paths}
+  alias TcgCheapWeb.{Format, Paths, ShopsText}
 
   # The same two wordings the where-to-buy page passes to the shared layout, so
   # a shop's blank delivery column reads the same on both pages.
@@ -78,7 +78,7 @@ defmodule TcgCheapWeb.Articles.Netherlands.ShippingCards do
   defp uk_shop(abroad) do
     case Enum.find(abroad, &(&1.country == "GB")) do
       nil -> nil
-      shop -> %{name: shop.name, delivery: shop.delivery}
+      shop -> %{key: shop.key, name: shop.name, delivery: shop.delivery}
     end
   end
 
@@ -207,7 +207,8 @@ defmodule TcgCheapWeb.Articles.Netherlands.ShippingCards do
          abroad_shops(data.abroad_total) <>
          "; de laagste bekende verzending is " <>
          Format.price(cheapest.delivery) <>
-         " bij " <> cheapest.name <> free_part(cheapest.free_from) <> "."},
+         " bij " <>
+         cheapest.name <> free_part(cheapest.free_from) <> import_part(cheapest.key) <> "."},
       uk_paragraph(data.uk, cheapest)
     ]
     |> Enum.reject(&is_nil/1)
@@ -219,8 +220,17 @@ defmodule TcgCheapWeb.Articles.Netherlands.ShippingCards do
   defp uk_paragraph(nil, _cheapest), do: nil
   defp uk_paragraph(%{name: name}, %{name: name}), do: nil
 
-  defp uk_paragraph(%{name: name, delivery: delivery}, _cheapest) do
-    {:p, "#{name} verstuurt uit het Verenigd Koninkrijk" <> uk_delivery(delivery) <> "."}
+  defp uk_paragraph(%{name: name, delivery: delivery} = shop, _cheapest) do
+    {:p,
+     "#{name} verstuurt uit het Verenigd Koninkrijk" <>
+       uk_delivery(delivery) <> import_part(shop.key) <> "."}
+  end
+
+  defp import_part(key) do
+    case ShopsText.import_note(key) do
+      nil -> ""
+      note -> ", " <> note
+    end
   end
 
   defp uk_delivery(nil), do: ""

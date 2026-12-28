@@ -8,7 +8,7 @@ defmodule TcgCheapWeb.OfferComponents do
   alias TcgCheap.Countries
   alias TcgCheap.Sealed.{Market, Shop, Shops}
   alias TcgCheap.Sealed.ShopFeed.Shopify
-  alias TcgCheapWeb.{Format, Region, VisitorLocation}
+  alias TcgCheapWeb.{Format, Region, ShopsText, VisitorLocation}
 
   @spec shop_name(map()) :: String.t()
   def shop_name(%{shop: shop}), do: Shops.name(shop)
@@ -397,7 +397,7 @@ defmodule TcgCheapWeb.OfferComponents do
       nil,
       false,
       %{shop | pickup_city: nil}
-    )
+    ) ++ List.wrap(ShopsText.import_note(shop.key))
   end
 
   @doc """
@@ -459,7 +459,15 @@ defmodule TcgCheapWeb.OfferComponents do
 
       caption =
         Enum.join(
-          Enum.filter([gettext("dostawa"), origin_term(shop.country), free], &is_binary/1),
+          Enum.filter(
+            [
+              gettext("dostawa"),
+              origin_term(shop.country),
+              free,
+              ShopsText.import_note(shop.key)
+            ],
+            &is_binary/1
+          ),
           " · "
         )
 
@@ -523,7 +531,10 @@ defmodule TcgCheapWeb.OfferComponents do
           ]
       end
 
-    Enum.filter([origin_term(shop.country) | included], &is_binary/1)
+    Enum.filter(
+      [origin_term(shop.country) | included] ++ [ShopsText.import_note(shop.key)],
+      &is_binary/1
+    )
   end
 
   defp market_delivery_terms(:domestic, shop, price, _compared, km, near?),
@@ -537,7 +548,8 @@ defmodule TcgCheapWeb.OfferComponents do
 
   # A shop abroad's row shows its price with delivery: say what that includes.
   defp polish_delivery_terms(
-         %{country: country, deliveries: %{"PL" => %{shipping_from: %Decimal{}} = delivery}},
+         %{country: country, deliveries: %{"PL" => %{shipping_from: %Decimal{}} = delivery}} =
+           shop,
          price,
          _km,
          _near?
@@ -555,7 +567,10 @@ defmodule TcgCheapWeb.OfferComponents do
           ]
       end
 
-    Enum.filter([abroad_term(country) | included], &is_binary/1)
+    Enum.filter(
+      [abroad_term(country) | included] ++ [ShopsText.import_note(shop.key)],
+      &is_binary/1
+    )
   end
 
   defp polish_delivery_terms(shop, price, km, near?),
