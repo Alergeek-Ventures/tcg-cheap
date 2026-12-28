@@ -2988,7 +2988,9 @@ msgstr ""
 
 #. contents item
 msgid "losowa karta z Classic Collection (30th Celebration)"
-msgstr ""
+msgid_plural "losowa karta z Classic Collection (30th Celebration)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. promo card
 msgid "losowa karta Pokémon V (1 z 9)"

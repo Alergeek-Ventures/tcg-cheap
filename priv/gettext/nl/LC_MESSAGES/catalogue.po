@@ -2992,7 +2992,9 @@ msgstr "pakje om het deck te verbeteren (10 kaarten)"
 
 #. contents item
 msgid "losowa karta z Classic Collection (30th Celebration)"
-msgstr "willekeurige kaart uit de Classic Collection (30th Celebration)"
+msgid_plural "losowa karta z Classic Collection (30th Celebration)"
+msgstr[0] "willekeurige kaart uit de Classic Collection (30th Celebration)"
+msgstr[1] "willekeurige kaarten uit de Classic Collection (30th Celebration)"
 
 #. promo card
 msgid "losowa karta Pokémon V (1 z 9)"
