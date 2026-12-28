@@ -5772,10 +5772,15 @@ msgstr "padrão: %{pattern}"
 msgid "stempel: %{stamp}"
 msgstr "carimbo: %{stamp}"
 
-#: lib/tcg_cheap_web/components/listing_components.ex:51
+#: lib/tcg_cheap_web/components/listing_components.ex:86
 #, elixir-autogen, elixir-format
 msgid "ze stemplem"
 msgstr "com carimbo"
+
+#: lib/tcg_cheap_web/components/listing_components.ex:49
+#, elixir-autogen, elixir-format
+msgid "zafoliowana"
+msgstr "selada"
 
 #: lib/tcg_cheap_web/format.ex:265
 #, elixir-autogen, elixir-format

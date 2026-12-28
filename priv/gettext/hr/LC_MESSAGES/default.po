@@ -5827,10 +5827,15 @@ msgstr "uzorak: %{pattern}"
 msgid "stempel: %{stamp}"
 msgstr "pečat: %{stamp}"
 
-#: lib/tcg_cheap_web/components/listing_components.ex:51
+#: lib/tcg_cheap_web/components/listing_components.ex:86
 #, elixir-autogen, elixir-format
 msgid "ze stemplem"
 msgstr "s pečatom"
+
+#: lib/tcg_cheap_web/components/listing_components.ex:49
+#, elixir-autogen, elixir-format
+msgid "zafoliowana"
+msgstr "zapečaćena"
 
 #: lib/tcg_cheap_web/format.ex:265
 #, elixir-autogen, elixir-format

@@ -5774,10 +5774,15 @@ msgstr "patroon: %{pattern}"
 msgid "stempel: %{stamp}"
 msgstr "stempel: %{stamp}"
 
-#: lib/tcg_cheap_web/components/listing_components.ex:51
+#: lib/tcg_cheap_web/components/listing_components.ex:86
 #, elixir-autogen, elixir-format
 msgid "ze stemplem"
 msgstr "met stempel"
+
+#: lib/tcg_cheap_web/components/listing_components.ex:49
+#, elixir-autogen, elixir-format
+msgid "zafoliowana"
+msgstr "verzegeld"
 
 #: lib/tcg_cheap_web/format.ex:265
 #, elixir-autogen, elixir-format
