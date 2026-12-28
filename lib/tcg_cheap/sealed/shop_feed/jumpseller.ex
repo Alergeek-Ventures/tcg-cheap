@@ -4,7 +4,9 @@ defmodule TcgCheap.Sealed.ShopFeed.Jumpseller do
   including the four storefront themes used by the Portuguese shops. Some
   themes' pagers link only the previous and the next page, so pages are read
   with `?page=N` while a page links the next one on the same listing, at most
-  `max_pages`; an empty page or one without a readable product is an error.
+  `max_pages`; an empty page or one without a readable product is an error. Where
+  the theme states how many products the listing holds, the pages together must
+  hold that many distinct ones.
 
   Tiles carry their title, link, euro price and an out-of-stock marker where
   the theme shows one. A product counts when its title names a sealed product.
@@ -40,13 +42,24 @@ defmodule TcgCheap.Sealed.ShopFeed.Jumpseller do
   defp read_pages(shop, path, req_options, number, acc) do
     with {:ok, page} <- request(shop, path, req_options, number),
          :ok <- check_products(page.products) do
-      acc = [page.products | acc]
+      acc = [page | acc]
 
       cond do
-        not page.next? -> {:ok, acc |> Enum.reverse() |> List.flatten()}
+        not page.next? -> acc |> Enum.reverse() |> complete()
         number >= shop.max_pages -> {:error, :too_many_pages}
         true -> read_pages(shop, path, req_options, number + 1, acc)
       end
+    end
+  end
+
+  defp complete(pages) do
+    products = Enum.flat_map(pages, & &1.products)
+    read = products |> Enum.uniq_by(& &1.id) |> length()
+
+    case pages |> Enum.map(& &1.total) |> Enum.uniq() do
+      [total] when total in [nil, read] -> {:ok, products}
+      [total] -> {:error, {:incomplete_listing, read, total, 1}}
+      _ -> {:error, :pagination_changed}
     end
   end
 
@@ -54,12 +67,29 @@ defmodule TcgCheap.Sealed.ShopFeed.Jumpseller do
     params = if number == 1, do: [], else: [page: number]
 
     with {:ok, response} <- ShopFeed.get(shop, path, params, req_options),
-         {:ok, document} <- ShopFeed.html(response) do
+         {:ok, document} <- ShopFeed.html(response),
+         {:ok, total} <- total(document) do
       {:ok,
        %{
+         total: total,
          next?: links_page?(document, path, number + 1),
          products: document |> Floki.find(@tiles) |> Enum.map(&product/1)
        }}
+    end
+  end
+
+  # The size of the whole listing, stated on every page by Cubos Luminosos'
+  # theme; nil on the themes that do not state it.
+  defp total(document) do
+    case HtmlListing.attr(document, "#cl-more-data", "data-total") do
+      nil ->
+        {:ok, nil}
+
+      text ->
+        case Integer.parse(text) do
+          {total, ""} -> {:ok, total}
+          _ -> {:error, :malformed_pagination}
+        end
     end
   end
 
