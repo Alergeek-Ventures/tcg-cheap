@@ -12,10 +12,9 @@ defmodule TcgCheap.Cards.Image do
 
   @host "assets.tcgdex.net"
   @limitless "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci"
-  # TCGdex lacks some Sword & Shield, Scarlet & Violet and Black & White promos
-  # (Special Delivery Bidoof SWSH177, Pikachu with Grey Felt Hat SVP 085,
-  # Tornadus-EX BW96) and Limitless TCG has no scan of them; pokemontcg.io has
-  # them.
+  # TCGdex lacks some Sword & Shield and Scarlet & Violet promos (Special
+  # Delivery Bidoof SWSH177, Pikachu with Grey Felt Hat SVP 085) and Limitless
+  # TCG has no scan of them; pokemontcg.io has them, and most Black & White ones.
   @pokemontcg "https://images.pokemontcg.io"
   # Limitless TCG's file names: a set's own code and three-digit number, the
   # Galarian Gallery's unpadded GG number, and the classic collections' CC
@@ -102,6 +101,14 @@ defmodule TcgCheap.Cards.Image do
   defp limitless_scan(%{tcgdex_id: "cel25cc"}, "CC" <> digits) do
     if Regex.match?(~r/\A\d{3}\z/, digits),
       do: card_source_url("#{@limitless}/CEL/CEL_CC#{String.to_integer(digits)}_R_EN_LG.png")
+  end
+
+  # Black & White promos are numbered BW01-BW101 on TCGdex and BWP_001-BWP_101
+  # on Limitless TCG.
+  defp limitless_scan(%{tcgdex_id: "bwp"}, "BW" <> digits) do
+    if Regex.match?(~r/\A\d{2,3}\z/, digits),
+      do:
+        card_source_url("#{@limitless}/BWP/BWP_#{String.pad_leading(digits, 3, "0")}_R_EN_LG.png")
   end
 
   # Other scans use the official set code and the number padded to three
