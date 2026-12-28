@@ -403,10 +403,8 @@ defmodule TcgCheap.Cards.Matcher do
     parsed =
       case agreed do
         [card] ->
-          # Without the code and number that found the card: "LOT 158" is Lost
-          # Thunder's, not a lot of cards.
           name = Map.get(card, :misspelt, card.name)
-          residual = parsed |> identity_title() |> print_words(name)
+          residual = parsed |> title_without_code(card, index) |> print_words(name)
 
           Map.merge(parsed, %{
             not_a_card: Regex.match?(not_card_regex(), residual),
@@ -427,6 +425,26 @@ defmodule TcgCheap.Cards.Matcher do
     })
   end
 
+  # The title without the code and number that found the card: "(LOT 158)" is
+  # Lost Thunder's, not a lot of cards. Out of brackets it is a lot ("LOT 4
+  # szt."), and "TOP 32" is no set's code but a print.
+  defp title_without_code(parsed, card, index) do
+    codes = parsed |> coded_sets(index) |> Enum.map(& &1.id)
+
+    if card.set in codes and (parsed.code != "lot" or bracketed_lot?(parsed.title)),
+      do: identity_title(parsed),
+      else: parsed.normalized_title
+  end
+
+  defp bracketed_lot?(title),
+    do: Regex.match?(CompiledRegex.get(fn -> ~r/[(\[]\s*LOT\s+\d+\s*[)\]]/i end), title)
+
+  defp coded_sets(parsed, index),
+    do:
+      Enum.uniq(
+        promo_code_sets(parsed, index.sets) ++ Enum.filter(index.sets, &code_matches?(&1, parsed))
+      )
+
   defp identity_title(%{code: nil} = parsed), do: parsed.normalized_title
 
   defp identity_title(parsed) do
@@ -436,10 +454,7 @@ defmodule TcgCheap.Cards.Matcher do
   end
 
   defp set_title(parsed, index) do
-    coded =
-      Enum.uniq(
-        promo_code_sets(parsed, index.sets) ++ Enum.filter(index.sets, &code_matches?(&1, parsed))
-      )
+    coded = coded_sets(parsed, index)
 
     cards =
       if coded == [],
