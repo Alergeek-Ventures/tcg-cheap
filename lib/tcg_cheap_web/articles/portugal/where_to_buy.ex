@@ -97,7 +97,7 @@ defmodule TcgCheapWeb.Articles.Portugal.WhereToBuy do
       shops_empty_heading: "Lojas portuguesas",
       shops_empty: "Hoje nenhuma loja portuguesa que acompanhamos tem produtos em stock.",
       shops_basis:
-        "%{shops} por número de produtos em stock; o valor é o porte mais baixo que " <>
+        "%{shops} por número de produtos em stock; o valor são os portes mais baixos que " <>
           "a loja indica.",
       singles_heading: "Cartas individuais",
       singles_none:

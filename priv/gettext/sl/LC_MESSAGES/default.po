@@ -2787,7 +2787,7 @@ msgstr "Rekordi vseh časov"
 #: lib/tcg_cheap_web/page_markdown.ex:1192
 #, elixir-autogen
 msgid "Rozszerzenie"
-msgstr "Razširitev"
+msgstr "Set"
 
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:717
 #, elixir-autogen, elixir-format

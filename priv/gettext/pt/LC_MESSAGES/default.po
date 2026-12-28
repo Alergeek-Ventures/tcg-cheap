@@ -5811,7 +5811,7 @@ msgstr "Avisa-me quando o preço for bom"
 #: lib/tcg_cheap_web/live/product_live/price_alert.ex:120
 #, elixir-autogen, elixir-format
 msgid "Daj znać, gdy znów będzie w sklepie"
-msgstr "Avisa-me quando voltar a haver em stock"
+msgstr "Avisa-me quando voltar a estar em stock"
 
 #: lib/tcg_cheap_web/live/product_live/price_alert.ex:118
 #, elixir-autogen, elixir-format
