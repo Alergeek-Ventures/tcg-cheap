@@ -311,8 +311,7 @@ defmodule TcgCheapWeb.SingleLive do
                 {if(@page.card.rarity,
                   do: Cards.Rarities.label(@page.card.rarity),
                   else: gettext("Rzadkość nieznana")
-                )} · {Cards.Guide.printed_number(@page.card)} ·
-                <.link navigate={
+                )} ·&nbsp;{Cards.Guide.printed_number(@page.card)} ·&nbsp;<.link navigate={
                   SEO.Expansion.path(
                     @page.card.tcgdex_set.cardmarket_expansion_id,
                     @page.expansion_name

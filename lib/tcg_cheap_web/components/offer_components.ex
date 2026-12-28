@@ -248,7 +248,7 @@ defmodule TcgCheapWeb.OfferComponents do
       <.shop_logo shop={@offer.shop} />
       <div class="offer-shop">
         <strong>{shop_name(@offer)}</strong>
-        <span :if={@tags != []} class="offer-delivery single-offer-tags">{Enum.join(@tags, " · ")}</span>
+        <span :if={@tags != []} class="offer-delivery single-offer-tags">{join_terms(@tags)}</span>
         <.offer_delivery
           offer={@offer}
           compared={@compared}
@@ -336,10 +336,9 @@ defmodule TcgCheapWeb.OfferComponents do
           )
       )
 
-    # A no-break space keeps each "·" at the end of a line, never at the start.
     ~H"""
     <span :if={@terms != []} class="offer-delivery">{@terms
-    |> Enum.join("\u00A0· ")
+    |> join_terms()
     |> glue_short_words()}</span>
     <span :if={@near?} class="offer-pickup-near">
       <.fluent_icon name={:location} />{gettext("odbiór: %{city}, %{distance}",
@@ -349,6 +348,13 @@ defmodule TcgCheapWeb.OfferComponents do
     </span>
     """
   end
+
+  @doc """
+  Short facts of a page as one line of text. A no-break space binds each "·" to
+  the term after it, so a line that wraps never ends with one.
+  """
+  @spec join_terms([String.t()]) :: String.t()
+  def join_terms(terms), do: Enum.join(terms, " ·\u00A0")
 
   # Poland's terms come from the shops' published delivery to Poland; another
   # market's from how its prices were compared (`Market.terms/2`).
