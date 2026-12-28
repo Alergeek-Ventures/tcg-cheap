@@ -123,7 +123,15 @@ as missing.
 - History bounds a good price only: the same price against the median
   daily lowest price of the last 30 days (≥ 7 days with stock), shown as one
   line ("Taniej / Tyle co / Drożej niż w ostatnich 30 dniach") and a chart
-  behind a click.
+  behind a click. A price with delivery is never compared with one without:
+  only the days of today's kind count, those on which a shop at home was the
+  cheapest (without delivery) or those on which a shop abroad was (with it),
+  and the line is shown when they are at least half of the days with stock. A
+  stored day does not say which; the product's offers of that time do, and
+  where they leave a doubt that could change the usual price, the line is not
+  shown. The good limit also counts a day in doubt, and a day without delivery
+  when today's price has it: both can only make the limit stricter, as a price
+  with delivery below what the product alone used to cost is lower for certain.
 - Pre-orders (owner decision, 2026-11-02) never count as in stock. A
   product with nothing in stock but pre-orders is rated the same way on its
   pre-order offers and clearly marked as a pre-order, with the days until

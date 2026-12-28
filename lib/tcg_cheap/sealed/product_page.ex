@@ -13,6 +13,7 @@ defmodule TcgCheap.Sealed.ProductPage do
 
   alias TcgCheap.Sealed.{
     Catalogue,
+    ComparableDays,
     ExpansionLogo,
     Expansions,
     Market,
@@ -38,7 +39,8 @@ defmodule TcgCheap.Sealed.ProductPage do
 
   @doc """
   Everything the product page shows: today's verdict, the comparison with
-  the product's history (`past`), offers, 90 days of history, REBEL's
+  the days of the product's history that today's price can be compared with
+  (`past`, `TcgCheap.Sealed.ComparableDays`), offers, 90 days of history, REBEL's
   suggested retail price when one matches, our single booster of the same
   edition for each set the contents name (`boosters`, by set name), their combined odds
   and cards (`booster_odds`) and, for any English single booster, its set's pull rates
@@ -151,13 +153,25 @@ defmodule TcgCheap.Sealed.ProductPage do
     since = Date.add(today, -(@history_days - 1))
     history = price_history(product.id, market, since)
 
-    summary = Summary.of(product, compared, PriceGuide.usual(history, today), {rate, market}, now)
+    past_offers = Map.get(ComparableDays.offers([product.id], market, today), product.id, [])
 
-    past_history = with_last_stocked_day(history, product.id, since, market)
+    comparable_days =
+      history
+      |> with_last_stocked_day(product.id, since, market)
+      |> ComparableDays.mark(Summary.cheapest(compared), past_offers, market)
+
+    summary =
+      Summary.of(
+        product,
+        compared,
+        PriceGuide.usual_at_least(comparable_days, today),
+        {rate, market},
+        now
+      )
 
     {:ok,
      Map.merge(summary, %{
-       past: PriceGuide.past(past_history, summary.verdict.cheapest, today, market),
+       past: PriceGuide.past(comparable_days, summary.verdict.cheapest, today, market),
        offers: offers,
        compared: Map.new(priced, fn {offer, _item, compared} -> {offer.id, compared} end),
        history: history,

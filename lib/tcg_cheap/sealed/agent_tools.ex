@@ -205,9 +205,10 @@ defmodule TcgCheap.Sealed.AgentTools do
       normal when the parcel costs more than the bare trend), insufficient_data or out_of_stock; cheapest in-stock offer,
       `shop_prices`, typical price and its source, price limits; good also needs the price at most
       95% of the 30-day usual price and of the Cardmarket trend with shipping when known,
-      `good_limits` has each limit), `past`: the same cheapest price against the 30-day history
-      (`status` low/usual/high, insufficient_data before 7 days with stock, or out_of_stock; usual
-      price, limits, last known price), `preorder` (true when nothing is in stock and the verdict
+      `good_limits` has each limit), `past`: the same cheapest price against the days of the
+      last 30 whose lowest price is of its kind, without delivery or with it (`status`
+      low/usual/high, insufficient_data before 7 such days, when they are under half of the days
+      with stock or when days whose kind is unknown could change the usual price, or out_of_stock; usual price, limits, last known price), `preorder` (true when nothing is in stock and the verdict
       rates the pre-order offers instead; `premiere`, the expansion's release day when still to
       come, is when shops ship them), the Cardmarket trend in PLN without and with shipping to
       Poland, every current offer assigned to it, with offer ids, the REBEL `suggested_price`

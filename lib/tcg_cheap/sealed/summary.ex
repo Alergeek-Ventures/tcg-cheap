@@ -8,7 +8,7 @@ defmodule TcgCheap.Sealed.Summary do
   """
 
   alias TcgCheap.Sealed
-  alias TcgCheap.Sealed.{Expansions, Market, PriceGuide, Product}
+  alias TcgCheap.Sealed.{ComparableDays, Expansions, Market, PriceGuide, Product}
 
   @type t :: %{
           product: Product.t(),
@@ -64,15 +64,23 @@ defmodule TcgCheap.Sealed.Summary do
       |> price_histories(market, since)
       |> Enum.group_by(& &1.product_id)
 
+    past_offers = ComparableDays.offers(ids, market, today)
+
     # The street date every shop ships pre-orders on.
     premieres = Expansions.released_on()
 
     Enum.map(products, fn product ->
-      usual = PriceGuide.usual(Map.get(histories, product.id, []), today)
+      offers = Map.get(offers, product.id, [])
+
+      usual =
+        histories
+        |> Map.get(product.id, [])
+        |> ComparableDays.mark(cheapest(offers), Map.get(past_offers, product.id, []), market)
+        |> PriceGuide.usual_at_least(today)
 
       build(
         product,
-        Map.get(offers, product.id, []),
+        offers,
         {rate, market},
         usual,
         {premieres, now}
@@ -81,8 +89,23 @@ defmodule TcgCheap.Sealed.Summary do
   end
 
   @doc """
+  The offer a product's summary rates, of its compared `offers`
+  (`Market.compared/3`): the cheapest in stock, else the cheapest pre-order.
+  """
+  @spec cheapest([Market.offer()]) :: Market.offer() | nil
+  def cheapest(offers), do: offers |> rated() |> elem(0) |> PriceGuide.cheapest()
+
+  # With nothing in stock, pre-orders are rated the same way.
+  defp rated(offers) do
+    in_stock = Enum.filter(offers, & &1.in_stock)
+    preorders = Enum.filter(offers, & &1.preorder)
+    if in_stock == [] and preorders != [], do: {preorders, true}, else: {in_stock, false}
+  end
+
+  @doc """
   The summary of one product from its compared `offers` (`Market.compared/3`)
-  and the usual price of its history (`PriceGuide.usual/2`).
+  and the usual price a good one must undercut (`PriceGuide.usual_at_least/2`), of
+  the past days its cheapest offer can be compared with (`ComparableDays.mark/4`).
   """
   @spec of(
           Product.t(),
@@ -119,10 +142,7 @@ defmodule TcgCheap.Sealed.Summary do
   # The verdict judges each shop at its compared price (`Market.compared/3`):
   # a shop abroad's includes delivery to the market.
   defp build(product, offers, {rate, market}, usual, {premieres, now}) do
-    in_stock = Enum.filter(offers, & &1.in_stock)
-    preorders = Enum.filter(offers, & &1.preorder)
-    # With nothing in stock, pre-orders are rated the same way.
-    preorder? = in_stock == [] and preorders != []
+    {rated, preorder?} = rated(offers)
     cardmarket_price = Market.in_market(product.cardmarket_trend, rate, market)
 
     cardmarket_delivered_price =
@@ -137,7 +157,7 @@ defmodule TcgCheap.Sealed.Summary do
       product: product,
       verdict:
         PriceGuide.verdict(
-          if(preorder?, do: preorders, else: in_stock),
+          rated,
           cardmarket_price,
           # Pre-orders keep the old rule: before the premiere the Cardmarket
           # trend is rare and unreliable, so they still need enough shops.

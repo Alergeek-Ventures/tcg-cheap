@@ -45,12 +45,17 @@ defmodule TcgCheap.Sealed.PriceGuide do
   of the daily lowest in-stock price over the last 30 days, counting only
   days when some shop had stock, when there are at least 7 such days; the
   same 95%/110% limits make it `:low`, `:usual` or `:high`. Beyond the good
-  limit above it does not change the verdict.
+  limit above it does not change the verdict. The usual price is only of the days
+  whose price is of the same kind as today's, both without delivery or both with
+  it (`TcgCheap.Sealed.ComparableDays`), when they are at least half of the days
+  with stock. Where the kind of some days cannot be told, it is known only when
+  they make no difference. The good limit counts more days (`usual_at_least/2`).
   """
 
   @min_shops 3
   @window_days 30
   @min_days_with_stock 7
+  @kinds [:same, :with_delivery, :without_delivery, :unknown]
   @good_factor Decimal.new("0.95")
   @normal_factor Decimal.new("1.10")
   @deal_min_ratio Decimal.new("0.6")
@@ -58,7 +63,14 @@ defmodule TcgCheap.Sealed.PriceGuide do
   @type status ::
           :good | :normal | :expensive | :cardmarket | :insufficient_data | :out_of_stock
   @type past_status :: :low | :usual | :high | :insufficient_data | :out_of_stock
-  @type day :: %{required(:date) => Date.t(), required(:lowest_price) => Decimal.t() | nil}
+
+  @typedoc "A day of a product's history; `kind` as `TcgCheap.Sealed.ComparableDays` marks it, else `:same`."
+  @type day :: %{
+          required(:date) => Date.t(),
+          required(:lowest_price) => Decimal.t() | nil,
+          optional(:kind) => :same | :with_delivery | :without_delivery | :unknown,
+          optional(atom()) => term()
+        }
   @type offer :: %{
           required(:price) => Decimal.t(),
           required(:shop) => String.t(),
@@ -98,7 +110,7 @@ defmodule TcgCheap.Sealed.PriceGuide do
   typical price is taken from the compared prices instead), the
   bare Cardmarket trend in the market's currency (context, and the price
   the Cardmarket parcel is weighed against) and the references a good price
-  must also undercut: `past:` the usual price (`usual/2`) and `cardmarket:`
+  must also undercut: `past:` the usual price (`usual_at_least/2`) and `cardmarket:`
   the Cardmarket trend with shipping in the market's currency, each nil when
   unknown. With fewer than 3 shops and a known `cardmarket:` reference that
   reference is the typical price (`typical_source: :cardmarket`,
@@ -254,8 +266,7 @@ defmodule TcgCheap.Sealed.PriceGuide do
   """
   @spec past([day()], offer() | nil, Date.t(), Market.t()) :: past()
   def past(history, cheapest, %Date{} = today, market \\ Market.poland()) do
-    prices = window_prices(history, today)
-    typical = usual_of(prices)
+    typical = usual(history, today)
     limits = limits(typical, market)
 
     status =
@@ -268,17 +279,46 @@ defmodule TcgCheap.Sealed.PriceGuide do
     Map.merge(limits, %{
       status: status,
       typical: typical,
-      days_with_stock: length(prices),
+      days_with_stock: history |> window_prices(today, [:same]) |> length(),
       last_known: last_known(history)
     })
   end
 
   @doc """
   The usual price up to `today`: the median daily lowest in-stock price of
-  the last 30 days, or nil with fewer than 7 days with stock.
+  the last 30 days, or nil with fewer than 7 days with stock. Only days of the
+  same kind as today's price count, and the price is nil when they are under
+  half of the days with stock, so that a few days are not called the usual of
+  30. With days of an unknown kind it is nil unless it is the same whichever of
+  them are of that kind.
   """
   @spec usual([day()], Date.t()) :: Decimal.t() | nil
-  def usual(history, %Date{} = today), do: history |> window_prices(today) |> usual_of()
+  def usual(history, %Date{} = today) do
+    prices = window_prices(history, today, [:same])
+
+    if length(prices) >= @min_days_with_stock and
+         length(prices) * 2 >= length(window_prices(history, today, @kinds)) do
+      unknown = window_prices(history, today, [:unknown])
+      usual = median(prices)
+      # The highest and the lowest the median can be with some of those days.
+      highest = median(prices ++ Enum.filter(unknown, &Decimal.gt?(&1, usual)))
+      lowest = median(prices ++ Enum.filter(unknown, &Decimal.lt?(&1, usual)))
+      if Decimal.equal?(highest, lowest), do: usual
+    end
+  end
+
+  @doc """
+  What a good price is measured against for the last 30 days: the usual price
+  with the days of an unknown kind and those without delivery counted too, or
+  nil with fewer than 7 days. A day's lowest price is at most the lowest one of
+  either kind, with delivery or without, so such a day can make the limit
+  stricter, never looser.
+  """
+  @spec usual_at_least([day()], Date.t()) :: Decimal.t() | nil
+  def usual_at_least(history, %Date{} = today) do
+    prices = window_prices(history, today, [:same, :unknown, :without_delivery])
+    if length(prices) >= @min_days_with_stock, do: median(prices)
+  end
 
   @doc """
   How many whole percent `price` is under `reference`; `nil` when it is not
@@ -306,15 +346,15 @@ defmodule TcgCheap.Sealed.PriceGuide do
   @spec deal_min_ratio() :: Decimal.t()
   def deal_min_ratio, do: @deal_min_ratio
 
-  defp window_prices(history, today) do
+  # The prices of the window's days of these kinds.
+  defp window_prices(history, today, kinds) do
     window_start = Date.add(today, -(@window_days - 1))
 
-    for %{date: date, lowest_price: %Decimal{} = price} <- history,
+    for %{date: date, lowest_price: %Decimal{} = price} = day <- history,
         Date.compare(date, window_start) != :lt and Date.compare(date, today) != :gt,
+        Map.get(day, :kind, :same) in kinds,
         do: price
   end
-
-  defp usual_of(prices), do: if(length(prices) >= @min_days_with_stock, do: median(prices))
 
   # A good price is good against every known reference.
   defp with_good_limits(limits, references, market, base \\ :shops) do
