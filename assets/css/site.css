@@ -1174,7 +1174,7 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
     grid-template-columns: minmax(0, 1fr) auto auto;
 
     & :is(.offer-shop, .offer-price) { display: contents; }
-    & .offer-shop strong { align-self: baseline; grid-area: 1 / 1; }
+    & .offer-shop strong { align-self: baseline; grid-area: 1 / 1; overflow-wrap: anywhere; }
     & .offer-preorder-label { grid-area: 1 / 2; }
     & .offer-price strong { align-self: baseline; grid-area: 1 / 3; justify-self: end; }
     & :is(.offer-delivery, .offer-pickup-near) { grid-column: 1 / -1; text-wrap: pretty; }
