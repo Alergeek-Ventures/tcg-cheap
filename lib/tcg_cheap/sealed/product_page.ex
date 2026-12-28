@@ -7,6 +7,7 @@ defmodule TcgCheap.Sealed.ProductPage do
   """
 
   alias TcgCheap.Cards
+  alias TcgCheap.Cards.Set
   alias TcgCheap.Repo
   alias TcgCheap.Sealed
 
@@ -350,14 +351,22 @@ defmodule TcgCheap.Sealed.ProductPage do
   # that of a box it comes in, unless its recorded contents name another draw,
   # as the 30th Celebration Classic Collection booster does ("3 losowe karty z
   # Classic Collection"). The set's pack is recorded as "losowa karta z dodatku
-  # <set>" or as that set's booster.
-  defp set_booster?(%Product{kind: :booster, edition: :en, contents: nil}), do: true
-
+  # <set>" or as that set's booster. A pack filed under a promo set holds none of
+  # that set's cards as such.
   defp set_booster?(%Product{kind: :booster, edition: :en, set_name: name, contents: contents}) do
-    name != nil and
-      Enum.any?(contents.items, fn item ->
-        item.type == :booster or String.contains?(item.name || "", "z dodatku #{name}")
-      end)
+    cond do
+      Set.promo?(%{name: name}) ->
+        false
+
+      is_nil(contents) ->
+        true
+
+      true ->
+        name != nil and
+          Enum.any?(contents.items, fn item ->
+            item.type == :booster or String.contains?(item.name || "", "z dodatku #{name}")
+          end)
+    end
   end
 
   defp set_booster?(_product), do: false

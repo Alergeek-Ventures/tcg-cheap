@@ -55,10 +55,15 @@ defmodule TcgCheap.Sealed.SetPage do
 
   @doc """
   An expansion's English single booster as a summary with its list row's
-  photos, nil when there is none. `name` is the expansion's name.
+  photos, nil when there is none or the expansion is a promo set, whose cards no
+  booster holds. `name` is the expansion's name.
   """
   @spec booster(integer(), String.t(), DateTime.t(), Market.t()) :: Summary.t() | nil
   def booster(id, name, %DateTime{} = now, %Market{} = market) do
+    if not Cards.Set.promo?(%{name: name}), do: read_booster(id, name, now, market)
+  end
+
+  defp read_booster(id, name, now, market) do
     [
       query: [
         filter: [kind: :booster, edition: :en, cardmarket_expansion_id: id],
