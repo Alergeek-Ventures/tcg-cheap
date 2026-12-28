@@ -7,13 +7,16 @@ defmodule TcgCheap.Sealed.PriceGuide do
   `verdict/4` is the guide's answer: is it a good price today? The typical
   price is the median of today's shops' item prices, one per shop (its lowest
   in-stock item price, the product alone, without delivery), when at least 3
-  shops have the product. When no shop of the market itself has it in
-  stock, the typical price is instead the median of the compared prices (a
-  shop abroad's with delivery), so that both sides of the comparison carry
-  delivery; the verdict then says `typical_with_delivery`. Then a price is
+  shops have the product. The cheapest offer is the lowest compared price: a
+  shop abroad's with delivery. When it is a shop abroad's, the typical price is
+  instead the median of the shops' prices with delivery
+  (`Market.delivered_price/2`), so that both sides of the comparison carry
+  delivery; the verdict then says `typical_with_delivery`. A shop at home that
+  publishes no delivery price is left out of that median, and `typical_shops`
+  says how many shops it is of (`item_typical` stays the median without
+  delivery, for sums of several products). Then a price is
   never rated good when delivery costs more than the product itself
-  (`delivery_over_item`): such an offer is rated normal at best. The cheapest
-  offer is the lowest compared price: a shop abroad's with delivery. A price
+  (`delivery_over_item`): such an offer is rated normal at best. A price
   is good up to 95% of it, normal up to 110%, and expensive above that, so
   the cheapest offer is good when it clearly undercuts the typical shop.
   A good price must also be at most 95% of each known reference: the usual
@@ -29,7 +32,7 @@ defmodule TcgCheap.Sealed.PriceGuide do
   is small (złoty, forints, kronor), and 0.10 euro in a euro market or 0.10
   pound in the United Kingdom.
 
-  With fewer than 3 shops the Cardmarket trend with a tracked parcel from
+  With fewer than 3 shops to compare the Cardmarket trend with a tracked parcel from
   Germany stands in for the shops' typical price (`:cardmarket`): good up to
   95% of it, normal up to 110%, with the same rounded-down limits, and a good
   price must also be at most 95% of the 30-day usual price when known. It is
@@ -82,6 +85,8 @@ defmodule TcgCheap.Sealed.PriceGuide do
           shop_prices: [%{shop: String.t(), price: Decimal.t()}],
           typical: Decimal.t() | nil,
           typical_source: :shops | :cardmarket | nil,
+          typical_shops: non_neg_integer(),
+          item_typical: Decimal.t() | nil,
           typical_with_delivery: boolean(),
           delivery_over_item: boolean(),
           cardmarket_delivery_over_item: boolean(),
@@ -106,8 +111,8 @@ defmodule TcgCheap.Sealed.PriceGuide do
   Today's verdict for a product given its current in-stock offers (each
   `price` its compared price; an offer that carries an `item_price`, as
   `Market.compared/3` makes it, has the typical price taken from that, else
-  from `price`; outside Poland, with no offer of the market's own shops, the
-  typical price is taken from the compared prices instead), the
+  from `price`; when the cheapest is a shop abroad's, the typical price is
+  taken from the prices with delivery instead), the
   bare Cardmarket trend in the market's currency (context, and the price
   the Cardmarket parcel is weighed against) and the references a good price
   must also undercut: `past:` the usual price (`usual_at_least/2`) and `cardmarket:`
@@ -132,16 +137,16 @@ defmodule TcgCheap.Sealed.PriceGuide do
       |> Enum.map(fn {shop, prices} -> %{shop: shop, price: Enum.min(prices, Decimal)} end)
       |> Enum.sort_by(& &1.price, Decimal)
 
-    {typical_prices, with_delivery?} = typical_prices(in_stock_offers, shop_prices, market)
+    cheapest = cheapest(in_stock_offers)
+    with_delivery? = cheapest != nil and not Market.domestic?(cheapest.shop, market)
+    typical_prices = typical_prices(in_stock_offers, with_delivery?, market)
     delivered = reference(references, :cardmarket)
     # Pre-orders still bound a good price by Cardmarket, but it does not
     # stand in for too few shops: before the premiere the trend is unreliable.
     stand_in = if Keyword.get(references, :stand_in?, true), do: delivered
 
-    {typical, source, rated?} =
-      typical_source(shop_prices, typical_prices, stand_in, cardmarket_price)
+    {typical, source, rated?} = typical_source(typical_prices, stand_in, cardmarket_price)
 
-    cheapest = cheapest(in_stock_offers)
     with_delivery? = with_delivery?(source, rated?, with_delivery?)
     delivery_over_item? = delivery_over_item?(with_delivery?, cheapest)
 
@@ -160,6 +165,8 @@ defmodule TcgCheap.Sealed.PriceGuide do
       shop_prices: shop_prices,
       typical: typical,
       typical_source: source,
+      typical_shops: length(typical_prices),
+      item_typical: item_typical(in_stock_offers, market),
       typical_with_delivery: with_delivery?,
       delivery_over_item: delivery_over_item?,
       cardmarket_delivery_over_item: cardmarket_over?
@@ -174,15 +181,15 @@ defmodule TcgCheap.Sealed.PriceGuide do
   # shops, else Cardmarket with delivery, else the bare trend as context.
   # With nothing in stock there is nothing to rate: the bare trend stays
   # context (as before Cardmarket could stand in at all), with no limits.
-  defp typical_source([], _typical_prices, _delivered, cardmarket_price) do
+  defp typical_source([], _delivered, cardmarket_price) do
     if match?(%Decimal{}, cardmarket_price),
       do: {cardmarket_price, :cardmarket, false},
       else: {nil, nil, false}
   end
 
-  defp typical_source(shop_prices, typical_prices, delivered, cardmarket_price) do
+  defp typical_source(typical_prices, delivered, cardmarket_price) do
     cond do
-      length(shop_prices) >= @min_shops -> {median(typical_prices), :shops, true}
+      length(typical_prices) >= @min_shops -> {median(typical_prices), :shops, true}
       match?(%Decimal{}, delivered) -> {delivered, :cardmarket, true}
       match?(%Decimal{}, cardmarket_price) -> {cardmarket_price, :cardmarket, false}
       true -> {nil, nil, false}
@@ -236,29 +243,28 @@ defmodule TcgCheap.Sealed.PriceGuide do
     end)
   end
 
-  # One price per shop. A shop's lowest item price, as `shop_prices` has its
-  # lowest compared one: they are the same offer unless free delivery from some
-  # order value makes a dearer offer the cheaper one delivered.
-  #
-  # A shop abroad carries its delivery in the compared price. With none of the
-  # market's own shops in stock, the item prices would leave delivery out of
-  # the reference the cheapest offer is rated against, so the compared prices
-  # are the typical ones.
-  defp typical_prices(in_stock_offers, shop_prices, market) do
-    if item_prices?(in_stock_offers, market) do
-      item_prices =
-        in_stock_offers
-        |> Enum.group_by(& &1.shop, &Map.get(&1, :item_price, &1.price))
-        |> Enum.map(fn {_shop, prices} -> Enum.min(prices, Decimal) end)
-
-      {item_prices, false}
-    else
-      {Enum.map(shop_prices, & &1.price), true}
-    end
+  defp item_typical(in_stock_offers, market) do
+    prices = typical_prices(in_stock_offers, false, market)
+    if length(prices) >= @min_shops, do: median(prices)
   end
 
-  defp item_prices?(in_stock_offers, market),
-    do: Enum.any?(in_stock_offers, &Market.domestic?(&1.shop, market))
+  # One price per shop, its lowest: of the item alone, or with delivery when the
+  # price rated against them has it. A shop whose delivery is unknown has no
+  # price with it.
+  defp typical_prices(in_stock_offers, with_delivery?, market) do
+    in_stock_offers
+    |> Enum.group_by(& &1.shop, fn offer ->
+      if with_delivery?,
+        do: Market.delivered_price(offer, market),
+        else: Map.get(offer, :item_price, offer.price)
+    end)
+    |> Enum.flat_map(fn {_shop, prices} ->
+      case Enum.reject(prices, &is_nil/1) do
+        [] -> []
+        known -> [Enum.min(known, Decimal)]
+      end
+    end)
+  end
 
   @doc """
   How the cheapest current offer (nil when out of stock) compares with the

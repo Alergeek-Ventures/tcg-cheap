@@ -19,7 +19,7 @@ defmodule TcgCheapWeb.SocialImage.Product do
       {product.name, product.stored_photo_page_url, product.kind, product.set_name,
        product.edition, verdict.status,
        verdict.cheapest && {verdict.cheapest.price, verdict.cheapest.shop}, verdict.typical,
-       length(verdict.shop_prices), page.past.last_known}
+       verdict.typical_with_delivery, verdict.typical_shops, page.past.last_known}
     )
   end
 
@@ -108,7 +108,7 @@ defmodule TcgCheapWeb.SocialImage.Product do
 
   # The Cardmarket comparison is already in the badge.
   defp typical_note(%{typical: %Decimal{} = typical, typical_source: :shops} = verdict) do
-    shops = Format.in_shops(length(verdict.shop_prices))
+    shops = Format.in_shops(verdict.typical_shops)
     price = Format.limit_price(typical)
 
     if verdict.typical_with_delivery,

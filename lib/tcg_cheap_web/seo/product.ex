@@ -188,7 +188,7 @@ defmodule TcgCheapWeb.SEO.Product do
         gettext("%{verdict} – typowa cena w %{shops} to %{typical}.",
           verdict: label,
           typical: price,
-          shops: Format.in_shops(length(verdict.shop_prices))
+          shops: Format.in_shops(verdict.typical_shops)
         )
   end
 

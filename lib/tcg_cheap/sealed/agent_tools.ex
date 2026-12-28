@@ -196,11 +196,13 @@ defmodule TcgCheap.Sealed.AgentTools do
       description """
       One catalogue product by `slug` or `id`: its catalogue data, the public verdict on today's
       market (`status` good/normal/expensive against the median of each in-stock shop's lowest
-      item price (the product alone, without delivery; with delivery when only shops abroad
-      have it in stock, then `typical_with_delivery` is true, and never good while `delivery_over_item`
-      is true, i.e. delivery costs more than the product; the cheapest offer, rated against the
+      item price (the product alone, without delivery; with delivery when the cheapest
+      offer is a shop abroad's, then `typical_with_delivery` is true, a shop at home that publishes
+      no delivery price is left out, and never good while `delivery_over_item`
+      is true, i.e. delivery costs more than the product; `typical_shops` says how many shops it is
+      of; the cheapest offer, rated against the
       limits, counts a shop abroad with delivery), cardmarket (compared with the Cardmarket
-      trend with shipping when fewer than 3 shops have stock and that price is known;
+      trend with shipping when `typical_shops` is under 3 and that price is known;
       `typical_source` is then :cardmarket and `cardmarket_delivery_over_item` caps it at
       normal when the parcel costs more than the bare trend), insufficient_data or out_of_stock; cheapest in-stock offer,
       `shop_prices`, typical price and its source, price limits; good also needs the price at most

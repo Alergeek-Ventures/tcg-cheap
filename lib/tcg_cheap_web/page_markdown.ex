@@ -54,7 +54,7 @@ defmodule TcgCheapWeb.PageMarkdown do
     [
       prices,
       gettext(
-        "Typowa cena to mediana cen samego produktu, bez dostawy, po jednej z każdego sklepu, który ma go na stanie (co najmniej %{minimum} sklepy); gdy produkt mają tylko sklepy za granicą, liczymy ceny z dostawą.",
+        "Typowa cena to mediana cen samego produktu, bez dostawy, po jednej z każdego sklepu, który ma go na stanie (co najmniej %{minimum} sklepy); gdy najtaniej jest w sklepie za granicą, liczymy ceny z dostawą, z pominięciem sklepów, które nie podają ceny dostawy.",
         minimum: PriceGuide.min_shops()
       ),
       good_price,
@@ -988,11 +988,11 @@ defmodule TcgCheapWeb.PageMarkdown do
 
   defp cell(text), do: String.replace(text, "|", "\\|")
 
-  # The typical price of each shop's item alone, or with delivery when shops
-  # abroad are the only ones in stock.
+  # The typical price of each shop's item alone, or with delivery when a shop
+  # abroad is the cheapest.
   defp typical_fact(verdict) do
     typical = Format.limit_price(verdict.typical)
-    count = length(verdict.shop_prices)
+    count = verdict.typical_shops
 
     if verdict.typical_with_delivery,
       do:
