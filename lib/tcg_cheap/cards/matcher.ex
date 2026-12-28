@@ -456,15 +456,31 @@ defmodule TcgCheap.Cards.Matcher do
       end)
 
     # These phrases describe a printing/era rather than independent set labels.
-    title =
-      if String.contains?(parsed.title, ["δ", "Δ"]),
-        do: String.replace(title, "delta species", " "),
-        else: title
-
     title
+    |> without_delta_species(parsed, index)
+    |> String.replace("team rocket reverse", " ")
     |> without_base_set_description()
     |> era_151_label()
     |> classic_collection_label()
+  end
+
+  # The card's own mark, also written out: "Nidoqueen (Delta Species) 7/101 - EX
+  # Dragon Frontiers". In brackets it is that mark only beside another set of
+  # the printed size; "Jolteon 7/113 (Delta Species)" names the set.
+  defp without_delta_species(title, parsed, index) do
+    without = String.replace(title, "delta species", " ")
+
+    if String.contains?(parsed.title, ["δ", "Δ"]) or
+         (Regex.match?(CompiledRegex.get(fn -> ~r/\(delta species\)/i end), parsed.title) and
+            names_sized_set?(without, parsed.total, index.sets)),
+       do: without,
+       else: title
+  end
+
+  defp names_sized_set?(title, total, sets) do
+    %{normalized_title: title, compact_title: String.replace(title, " ", ""), title: title}
+    |> title_named_sets(sets)
+    |> Enum.any?(&total?(&1, total))
   end
 
   defp without_base_set_description(text) do
