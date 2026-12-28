@@ -34,6 +34,7 @@ defmodule TcgCheap.Sealed.ShopFeed.Sote do
   @in_stock ["Duża ilość", "Średnia ilość", "Ostatnie sztuki"]
   @out_of_stock ["Brak", "Przedsprzedaż"]
   @page_number ~r/\A[0-9]{1,3}\z/
+  @page_address ~r|/([0-9]{1,3})\z|
 
   @typedoc "What a page of the listing held; `links` are its pager's, as text and address."
   @type arrived :: %{
@@ -107,21 +108,35 @@ defmodule TcgCheap.Sealed.ShopFeed.Sote do
     if distinct == length(products), do: {:ok, products}, else: {:error, :incomplete_listing}
   end
 
-  # The page must be the one asked for; returns the number of the last page.
+  # The page must be the one asked for; returns the number of the last page. A
+  # long listing's pager shows only the numbers around the active page, so the
+  # last page is the one its "»|" link leads to, and the largest number shown
+  # where no such link names a page.
   defp paging(document, page) do
     active =
       document |> Floki.find("ul.pagination li.active a") |> List.first() |> HtmlListing.text()
 
+    links = Floki.find(document, "ul.pagination li a")
+
     numbers =
-      document
-      |> Floki.find("ul.pagination li a")
+      links
       |> Enum.map(&HtmlListing.text/1)
       |> Enum.filter(&(is_binary(&1) and Regex.match?(@page_number, &1)))
       |> Enum.map(&String.to_integer/1)
 
     if active == Integer.to_string(page) and numbers != [],
-      do: {:ok, Enum.max(numbers)},
+      do: {:ok, linked_last(links) || Enum.max(numbers)},
       else: {:error, :malformed_pagination}
+  end
+
+  defp linked_last(links) do
+    with link when link != nil <- Enum.find(links, &(HtmlListing.text(&1) == "»|")),
+         [_, number] <-
+           Regex.run(@page_address, HtmlListing.attr(link, "a", "href") || "") do
+      String.to_integer(number)
+    else
+      _ -> nil
+    end
   end
 
   defp products(document) do
