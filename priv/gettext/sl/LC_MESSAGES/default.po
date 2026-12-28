@@ -5901,7 +5901,7 @@ msgstr "žig: %{stamp}"
 msgid "ze stemplem"
 msgstr "z žigom"
 
-#: lib/tcg_cheap_web/components/listing_components.ex:49
+#: lib/tcg_cheap_web/components/listing_components.ex:52
 #, elixir-autogen, elixir-format
 msgid "zafoliowana"
 msgstr "zapečatena"
