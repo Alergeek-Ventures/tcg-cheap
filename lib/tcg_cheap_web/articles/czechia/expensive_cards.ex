@@ -70,16 +70,16 @@ defmodule TcgCheapWeb.Articles.Czechia.ExpensiveCards do
   defp text do
     %{
       lead:
-        "Nejdražší karta od éry Sword & Shield (listopad 2019) je podle trendu Cardmarket " <>
+        "Nejdražší karta od éry Sword & Shield (listopad 2019) je podle trendu Cardmarketu " <>
           "%{name} z edice %{set}: %{price}. " <>
           "Nejlevnější nabídka skladem: %{shop}.",
       lead_no_offer:
-        "Nejdražší karta od éry Sword & Shield (listopad 2019) je podle trendu Cardmarket " <>
+        "Nejdražší karta od éry Sword & Shield (listopad 2019) je podle trendu Cardmarketu " <>
           "%{name} z edice %{set}: %{price}. " <>
           "Dnes ji nemá skladem žádný sledovaný obchod.",
       lead_empty: "Dnes nemá v našich datech trend žádná anglická karta.",
       lead_cardmarket:
-        "Nejdražší karta od éry Sword & Shield (listopad 2019) je podle trendu Cardmarket " <>
+        "Nejdražší karta od éry Sword & Shield (listopad 2019) je podle trendu Cardmarketu " <>
           "%{name} z edice %{set}: %{price}. " <>
           "Žádný sledovaný obchod ji dnes nemá skladem, proto u karet není nabídka.",
       market_unknown: "bez trendu Cardmarket",
@@ -114,7 +114,7 @@ defmodule TcgCheapWeb.Articles.Czechia.ExpensiveCards do
       reason_heading: "Jak je žebříček sestavený",
       reason_base:
         "Žebříček řadí anglické karty od éry Sword & Shield (listopad 2019), od každého " <>
-          "jména jen nejdražší, podle trendu Cardmarket bez dopravy; " <>
+          "jména jen nejdražší, podle trendu Cardmarketu bez dopravy; " <>
           "u karty, kterou obchod má skladem, uvádí i jeho nejlevnější nabídku.",
       reason_one: "Kusové karty z českých obchodů má skladem jediný obchod, %{name}.",
       reason_none:
