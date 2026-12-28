@@ -570,10 +570,12 @@ defmodule TcgCheap.Sealed.Shops.Sweden do
         currency: "EUR",
         price_currency: "SEK"
       },
+      # It charges buyers in Sweden kronor of its own (2026-12-28).
       "rarecards" => %{
         shipping_from: Decimal.new("11.95"),
         free_shipping_from: Decimal.new("350"),
-        currency: "EUR"
+        currency: "EUR",
+        price_currency: "SEK"
       },
       "tcgking" => %{
         shipping_from: Decimal.new("10.95"),
