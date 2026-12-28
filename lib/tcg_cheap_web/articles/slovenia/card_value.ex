@@ -58,7 +58,7 @@ defmodule TcgCheapWeb.Articles.Slovenia.CardValue do
     %{
       lead:
         "Cena karte je trend Cardmarket. Na njeni strani je zgoraj najnižja ponudba " <>
-          "trgovine na zalogi z oceno cene; na seznamu kart je cena trend. Če karte " <>
+          "običajne različice z oceno cene; na seznamu kart je cena trend. Če karte " <>
           "nihče nima na zalogi, ostane le trend.",
       lead_empty: "V naših podatkih danes nima cene nobena angleška karta.",
       lead_cardmarket:
@@ -92,14 +92,14 @@ defmodule TcgCheapWeb.Articles.Slovenia.CardValue do
       basis_domestic: "brez dostave",
       read_heading: "Kako brati ceno na strani karte",
       read_shops:
-        "Zgoraj je najnižja ponudba na zalogi in ocena cene; cena slovenske trgovine " <>
+        "Zgoraj je najnižja ponudba običajne različice in ocena cene; cena slovenske trgovine " <>
           "je brez dostave, ponudba iz tujine pa z dostavo, kadar karto prodaja tudi " <>
           "slovenska trgovina, sicer brez dostave. Če se tuja ponudba tudi z dostavo " <>
           "uvrsti pod slovensko ceno, stran pokaže njeno ponudbo. Cena na Cardmarketu je z " <>
           "dostavo, kadar karto prodaja tudi slovenska trgovina; kadar jo imajo samo " <>
           "trgovine v tujini, je brez dostave.",
       read_abroad:
-        "Zgoraj je najnižja ponudba trgovine v tujini na zalogi in ocena cene. Karto v " <>
+        "Zgoraj je najnižja ponudba običajne različice v tuji trgovini in ocena cene. Karto v " <>
           "naših podatkih prodajajo samo trgovine v tujini, zato sta cena ponudbe in " <>
           "cena na Cardmarketu brez dostave; dostava se plača posebej.",
       good_price: good_price(rows.basis),

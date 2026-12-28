@@ -185,7 +185,7 @@ defmodule TcgCheapWeb.Articles.Netherlands.SecondHand do
       link_or_text("kaartenlijst", data.cards_path) <>
       " of scan hem met de " <>
       link_or_text("scanner", data.scanner_path) <>
-      ". Bovenaan de kaartpagina staat de goedkoopste aanbieding met het oordeel; " <>
+      ". Bovenaan de kaartpagina staat de goedkoopste aanbieding van de gewone versie met het oordeel; " <>
       "daaronder staat de Cardmarket-prijs waarmee het oordeel vergelijkt, voor alle " <>
       "talen en kaartstaten. Het oordeel noemt een goede prijs minstens 5% onder de " <>
       "trend zonder verzending; meer dan 10% boven de prijs waarmee de pagina " <>
