@@ -632,7 +632,8 @@ defmodule TcgCheapWeb.PageMarkdown do
             gettext("Miejsce"),
             gettext("Trudność"),
             gettext("Cena z dostawą"),
-            gettext("Karty")
+            gettext("Karty"),
+            gettext("Cardmarket (szacunek)")
           ],
           for deck <- examples.decks do
             [
@@ -640,7 +641,8 @@ defmodule TcgCheapWeb.PageMarkdown do
               Integer.to_string(deck.place),
               DeckText.difficulty(deck.difficulty),
               Format.shop_price(deck.price),
-              DeckText.priced_cards(deck)
+              DeckText.priced_cards(deck),
+              if(deck.whole_order, do: Format.shop_price(deck.whole_order), else: "–")
             ]
           end
         ),

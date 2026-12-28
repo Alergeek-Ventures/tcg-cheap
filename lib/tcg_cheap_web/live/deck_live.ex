@@ -115,7 +115,7 @@ defmodule TcgCheapWeb.DeckLive do
 
   def handle_event("shops", %{"basket" => index}, socket) do
     case Integer.parse(index) do
-      {index, ""} when index in 0..3 -> {:noreply, assign(socket, :chosen, index)}
+      {index, ""} when index in 0..4 -> {:noreply, assign(socket, :chosen, index)}
       _other -> {:noreply, socket}
     end
   end
@@ -317,6 +317,7 @@ defmodule TcgCheapWeb.DeckLive do
             </small>
             <strong>{Format.shop_price(example.price)}</strong>
             <small>{DeckText.priced_cards(example)}</small>
+            <small :if={price = DeckText.whole_order(example)} class="deck-example-order">{price}</small>
           </span>
         </li>
       </ul>
@@ -342,7 +343,7 @@ defmodule TcgCheapWeb.DeckLive do
     <div class="deck-columns">
       <section class="deck-answer" aria-labelledby="deck-total">
         <p id="deck-total" class="verdict-price">{Format.shop_price(@basket.total)}</p>
-        <p :if={@basket.parcels == [] and not in_shops?(@basket)}>
+        <p :if={@basket.parcels == [] and @basket != @deck.whole_order and not in_shops?(@basket)}>
           {gettext("Żaden sklep, który sprawdzamy, nie ma dziś kart z tej listy.")}
         </p>
         <p class="deck-sum">{total_for(@basket.found, @deck.total)}</p>
@@ -352,12 +353,17 @@ defmodule TcgCheapWeb.DeckLive do
             delivery: Format.shop_price(@basket.deliveries)
           )}
         </p>
+        <p :if={@basket == @deck.whole_order} class="deck-estimate">
+          {gettext(
+            "Jeden sprzedawca rzadko ma całą talię. Przy kilku zapłacisz też za kilka przesyłek."
+          )}
+        </p>
         <div
           :if={length(@deck.baskets) > 1}
           id="deck-shops"
           class="deck-sizes"
           role="group"
-          aria-label={gettext("Z ilu sklepów kupić")}
+          aria-label={gettext("Gdzie kupić talię")}
         >
           <button
             :for={{basket, index} <- Enum.with_index(@deck.baskets)}
@@ -366,7 +372,9 @@ defmodule TcgCheapWeb.DeckLive do
             phx-value-basket={index}
             aria-pressed={to_string(index == @chosen)}
           >
-            <strong>{shops(length(basket.parcels))}</strong>
+            <strong>{if basket == @deck.whole_order,
+              do: "Cardmarket",
+              else: shops(length(basket.parcels))}</strong>
             <span>{priced_cards(basket, @deck)}</span>
             <span class="deck-size-price">{Format.shop_price(basket.total)}</span>
           </button>
@@ -532,6 +540,9 @@ defmodule TcgCheapWeb.DeckLive do
   defp shops(count),
     do: ngettext("%{number} sklep", "%{number} sklepy", count, number: Format.number(count))
 
+  defp priced_cards(basket, %{whole_order: basket, total: total}),
+    do: gettext("%{cards}, szacunek", cards: DeckText.found(basket.found, total))
+
   defp priced_cards(basket, deck),
     do:
       DeckText.priced_cards(%{
@@ -543,7 +554,11 @@ defmodule TcgCheapWeb.DeckLive do
   defp parcel_price(parcel) do
     origin = delivered_term(parcel) && glue_short_words(Format.ships_from(parcel.shop))
 
-    [with_delivery(parcel), origin, ShopsText.import_note(parcel.shop)]
+    to_free =
+      parcel.to_free &&
+        gettext("do darmowej dostawy brakuje %{price}", price: Format.shop_price(parcel.to_free))
+
+    [with_delivery(parcel), to_free, origin, ShopsText.import_note(parcel.shop)]
     |> Enum.filter(& &1)
     |> Enum.join(", ")
   end

@@ -5985,8 +5985,33 @@ msgstr "nákup %{items}, doprava %{delivery}"
 
 #: lib/tcg_cheap_web/live/deck_live.ex:339
 #, elixir-autogen, elixir-format
-msgid "Z ilu sklepów kupić"
-msgstr "Z kolika obchodů nakoupit"
+msgid "Gdzie kupić talię"
+msgstr "Kde herní balíček koupit"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:544
+#, elixir-autogen, elixir-format
+msgid "%{cards}, szacunek"
+msgstr "%{cards}, odhad"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:358
+#, elixir-autogen, elixir-format
+msgid "Jeden sprzedawca rzadko ma całą talię. Przy kilku zapłacisz też za kilka przesyłek."
+msgstr "Jeden prodejce má málokdy celý herní balíček. U více prodejců zaplatíš dopravu víckrát."
+
+#: lib/tcg_cheap_web/deck_text.ex:55
+#, elixir-autogen, elixir-format
+msgid "całość na Cardmarket ok. %{price}"
+msgstr "vše na Cardmarketu asi %{price}"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:559
+#, elixir-autogen, elixir-format
+msgid "do darmowej dostawy brakuje %{price}"
+msgstr "do dopravy zdarma chybí %{price}"
+
+#: lib/tcg_cheap_web/page_markdown.ex:636
+#, elixir-autogen, elixir-format
+msgid "Cardmarket (szacunek)"
+msgstr "Cardmarket (odhad)"
 
 #: lib/tcg_cheap_web/live/deck_live.ex:387
 #: lib/tcg_cheap_web/live/deck_live.ex:425
@@ -6082,8 +6107,8 @@ msgstr "Kolik stojí tvůj herní balíček"
 
 #: lib/tcg_cheap_web/deck_text.ex:14
 #, elixir-autogen, elixir-format
-msgid "Wklej listę z Pokémon TCG Live lub Limitless. Policzymy, w których sklepach kupisz talię najtaniej razem z dostawą."
-msgstr "Vlož seznam z Pokémon TCG Live nebo Limitless. Spočítáme, ve kterých obchodech herní balíček koupíš nejlevněji i s dopravou."
+msgid "Wklej listę z Pokémon TCG Live lub Limitless. Policzymy, w których sklepach kupisz talię najtaniej razem z dostawą i ile kosztuje na Cardmarket."
+msgstr "Vlož seznam z Pokémon TCG Live nebo Limitless. Spočítáme, ve kterých obchodech herní balíček koupíš nejlevněji i s dopravou a kolik stojí na Cardmarketu."
 
 #: lib/tcg_cheap_web/deck_text.ex:19
 #, elixir-autogen, elixir-format
@@ -6092,8 +6117,8 @@ msgstr "Nejlevnější turnajové balíčky"
 
 #: lib/tcg_cheap_web/deck_text.ex:25
 #, elixir-autogen, elixir-format
-msgid "%{tournament}, %{date}, top 64. Ceny z dostawą, listy:"
-msgstr "%{tournament}, %{date}, top 64. Ceny s dopravou, seznamy:"
+msgid "%{tournament}, %{date}, top 64. Ceny w sklepach z dostawą, listy:"
+msgstr "%{tournament}, %{date}, top 64. Ceny v obchodech s dopravou, seznamy:"
 
 #: lib/tcg_cheap_web/deck_text.ex:32
 #, elixir-autogen, elixir-format

@@ -8,7 +8,7 @@ defmodule TcgCheap.Cards.Deck do
   """
   import Ecto.Query
 
-  alias TcgCheap.Cards.{Card, Guide, Image, Reference, Set}
+  alias TcgCheap.Cards.{Card, Expensive, Guide, Image, Reference, Set}
   alias TcgCheap.{Repo, Sealed, Storage}
   alias TcgCheap.Sealed.{Cache, Market, Shops}
 
@@ -103,13 +103,18 @@ defmodule TcgCheap.Cards.Deck do
   @doc """
   The deck in the market's shops: the `baskets` of one shop, of two and so on,
   the place of the `cheapest` among them, and the cards of the list and their
-  pictures by card id (`cards`, `images`).
+  pictures by card id (`cards`, `images`). The whole deck in one order at
+  Cardmarket is `whole_order` and the last of the `baskets`, never the
+  `cheapest`: its price is an estimate, as one seller rarely has every card at
+  its trend. It is nil when Cardmarket has a price for fewer of the cards, or
+  when no shop is in the baskets and they are that order already.
 
   A basket's `parcels` hold the shop's `rows` (`{line, count, offer}`) and
   `boxes` (a sealed product with the lines it `covers`). The cards its shops
   do not sell are an order at Cardmarket (`cardmarket`, nil without one), and
   `left` are the lines without a price there either. `total` is all of it with
-  every delivery. Prices are in the market's currency.
+  every delivery. A parcel's `to_free` is what is missing to its free delivery
+  when that is less than the delivery. Prices are in the market's currency.
   """
   @spec price(decklist(), Market.t()) :: map()
   def price(%{cards: cards, energy: energy}, %Market{} = market) do
@@ -119,14 +124,17 @@ defmodule TcgCheap.Cards.Deck do
     all = lines |> Enum.flat_map(& &1.printings) |> Enum.uniq_by(& &1.id)
 
     baskets = baskets(lines, boxes(market, today), market, today)
+    cheapest = cheapest_basket(baskets)
+    whole_order = whole_order(lines, Enum.at(baskets, cheapest), market, today)
 
     %{
       total: copies(lines),
       energy: energy,
       cards: Map.new(all, &{&1.id, &1}),
       images: images(all),
-      baskets: baskets,
-      cheapest: cheapest_basket(baskets)
+      baskets: baskets ++ List.wrap(whole_order),
+      cheapest: cheapest,
+      whole_order: whole_order
     }
   end
 
@@ -206,11 +214,16 @@ defmodule TcgCheap.Cards.Deck do
     end
   end
 
+  # An old card's trend does not say what it costs, so it only stands in when no
+  # newer print has a price.
   defp cheapest_at_cardmarket(printings),
     do:
       printings
       |> Enum.filter(&Guide.price/1)
-      |> Enum.min_by(&Guide.price/1, Decimal, fn -> nil end)
+      |> Enum.min_by(
+        &{Expensive.old_card?(&1), cents(Guide.price(&1))},
+        fn -> nil end
+      )
 
   defp exact?(line, card),
     do:
@@ -390,10 +403,17 @@ defmodule TcgCheap.Cards.Deck do
 
   # A deck no shop has a card of, or only with a delivery that costs far more
   # than the cards, is ordered whole at Cardmarket.
-  defp or_none([], lines),
-    do: [%{box: nil, choices: Map.new(lines, &{&1.id, {&1.count, nil}})}]
-
+  defp or_none([], lines), do: [no_shops(lines)]
   defp or_none(plans, _lines), do: plans
+
+  defp no_shops(lines), do: %{box: nil, choices: Map.new(lines, &{&1.id, {&1.count, nil}})}
+
+  defp whole_order(_lines, %{parcels: []}, _market, _today), do: nil
+
+  defp whole_order(lines, basket, market, today) do
+    order = lines |> no_shops() |> basket(lines, %{}, market, today)
+    if order.found >= basket.found, do: order
+  end
 
   # The place of the cheapest basket among those with the most cards priced.
   defp cheapest_basket(baskets) do
@@ -583,6 +603,12 @@ defmodule TcgCheap.Cards.Deck do
   defp shipping({_price, free}, items) when is_integer(free) and items >= free, do: 0
   defp shipping({price, _free}, _items), do: price
 
+  defp to_free({price, free}, items)
+       when is_integer(free) and items < free and free - items < price,
+       do: amount(free - items)
+
+  defp to_free(_delivery, _items), do: nil
+
   defp basket(%{box: box, choices: choices}, lines, deliveries, market, today) do
     bought =
       for line <- lines, {need, shop} when shop != nil <- [choices[line.id]] do
@@ -615,7 +641,8 @@ defmodule TcgCheap.Cards.Deck do
           rows: rows,
           boxes: boxes,
           items: amount(items),
-          delivery: amount(shipping(deliveries[shop], items))
+          delivery: amount(shipping(deliveries[shop], items)),
+          to_free: to_free(deliveries[shop], items)
         }
       end
 

@@ -5985,7 +5985,32 @@ msgstr ""
 
 #: lib/tcg_cheap_web/live/deck_live.ex:339
 #, elixir-autogen, elixir-format
-msgid "Z ilu sklepów kupić"
+msgid "Gdzie kupić talię"
+msgstr ""
+
+#: lib/tcg_cheap_web/live/deck_live.ex:544
+#, elixir-autogen, elixir-format
+msgid "%{cards}, szacunek"
+msgstr ""
+
+#: lib/tcg_cheap_web/live/deck_live.ex:358
+#, elixir-autogen, elixir-format
+msgid "Jeden sprzedawca rzadko ma całą talię. Przy kilku zapłacisz też za kilka przesyłek."
+msgstr ""
+
+#: lib/tcg_cheap_web/deck_text.ex:55
+#, elixir-autogen, elixir-format
+msgid "całość na Cardmarket ok. %{price}"
+msgstr ""
+
+#: lib/tcg_cheap_web/live/deck_live.ex:559
+#, elixir-autogen, elixir-format
+msgid "do darmowej dostawy brakuje %{price}"
+msgstr ""
+
+#: lib/tcg_cheap_web/page_markdown.ex:636
+#, elixir-autogen, elixir-format
+msgid "Cardmarket (szacunek)"
 msgstr ""
 
 #: lib/tcg_cheap_web/live/deck_live.ex:387
@@ -6082,7 +6107,7 @@ msgstr ""
 
 #: lib/tcg_cheap_web/deck_text.ex:14
 #, elixir-autogen, elixir-format
-msgid "Wklej listę z Pokémon TCG Live lub Limitless. Policzymy, w których sklepach kupisz talię najtaniej razem z dostawą."
+msgid "Wklej listę z Pokémon TCG Live lub Limitless. Policzymy, w których sklepach kupisz talię najtaniej razem z dostawą i ile kosztuje na Cardmarket."
 msgstr ""
 
 #: lib/tcg_cheap_web/deck_text.ex:19
@@ -6092,7 +6117,7 @@ msgstr ""
 
 #: lib/tcg_cheap_web/deck_text.ex:25
 #, elixir-autogen, elixir-format
-msgid "%{tournament}, %{date}, top 64. Ceny z dostawą, listy:"
+msgid "%{tournament}, %{date}, top 64. Ceny w sklepach z dostawą, listy:"
 msgstr ""
 
 #: lib/tcg_cheap_web/deck_text.ex:32

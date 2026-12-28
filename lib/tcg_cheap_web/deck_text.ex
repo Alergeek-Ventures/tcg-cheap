@@ -12,7 +12,7 @@ defmodule TcgCheapWeb.DeckText do
   def lead,
     do:
       gettext(
-        "Wklej listę z Pokémon TCG Live lub Limitless. Policzymy, w których sklepach kupisz talię najtaniej razem z dostawą."
+        "Wklej listę z Pokémon TCG Live lub Limitless. Policzymy, w których sklepach kupisz talię najtaniej razem z dostawą i ile kosztuje na Cardmarket."
       )
 
   @spec examples_title() :: String.t()
@@ -22,7 +22,7 @@ defmodule TcgCheapWeb.DeckText do
   @spec tournament(map()) :: String.t()
   def tournament(%{name: name, date: date}),
     do:
-      gettext("%{tournament}, %{date}, top 64. Ceny z dostawą, listy:",
+      gettext("%{tournament}, %{date}, top 64. Ceny w sklepach z dostawą, listy:",
         tournament: name,
         date: Format.day_month(date)
       )
@@ -44,8 +44,16 @@ defmodule TcgCheapWeb.DeckText do
   @doc "What the Cardmarket cards in the examples' prices leave out for the region's buyers; nil for nothing."
   @spec cardmarket_note(map()) :: String.t() | nil
   def cardmarket_note(%{decks: decks}) do
-    if Enum.any?(decks, &(&1.from_cardmarket > 0)), do: RegionText.cardmarket_price_note()
+    if Enum.any?(decks, &(&1.from_cardmarket > 0 or &1.whole_order)),
+      do: RegionText.cardmarket_price_note()
   end
+
+  @doc "What an example costs in one order at Cardmarket; nil when not every card has a price there."
+  @spec whole_order(map()) :: String.t() | nil
+  def whole_order(%{whole_order: nil}), do: nil
+
+  def whole_order(%{whole_order: price}),
+    do: gettext("całość na Cardmarket ok. %{price}", price: Format.shop_price(price))
 
   @doc ~S'What a price is for: "w tym 5 kart z Cardmarket", "cała talia" or "43 z 46 kart".'
   @spec priced_cards(map()) :: String.t()

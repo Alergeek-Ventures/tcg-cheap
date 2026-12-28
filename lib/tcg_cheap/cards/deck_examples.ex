@@ -495,7 +495,8 @@ defmodule TcgCheap.Cards.DeckExamples do
   @doc """
   The tournament with its `decks`, the cheapest first: the `price` of the whole
   deck today, how many of its cards are in it (`found`, `from_cardmarket` of
-  them not in the market's shops) and pictures of its Pokémon (`fan`).
+  them not in the market's shops), what the whole deck costs in one order at
+  Cardmarket (`whole_order`, nil when not every card has a price there) and pictures of its Pokémon (`fan`).
   """
   @spec priced(Market.t()) :: map()
   def priced(market) do
@@ -521,7 +522,11 @@ defmodule TcgCheap.Cards.DeckExamples do
       total: deck.total,
       found: basket.found,
       from_cardmarket: Deck.from_cardmarket(basket),
-      price: basket.total
+      price: basket.total,
+      whole_order: whole_order(deck)
     })
   end
+
+  defp whole_order(%{whole_order: %{left: [], total: total}}), do: total
+  defp whole_order(_deck), do: nil
 end
