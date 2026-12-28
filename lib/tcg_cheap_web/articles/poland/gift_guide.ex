@@ -7,10 +7,11 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
 
   Every price and product comes at render time from
   `TcgCheap.Sealed.BoosterGuide.guide/1` for Poland's market, at the item
-  price a Polish shop prints, delivery not counted. A safe gift is a blister,
-  a tin, a collection or an Elite Trainer Box of a recent set, in stock at a
-  Polish shop, within the budget, carrying a card as well as boosters, and at a
-  price the guide does not call expensive today. Money left over buys at most
+  price a Polish shop prints, delivery not counted. A safe gift is a blister
+  (not a Premium Checklane one, whose cards are reprints), a tin, a collection
+  or an Elite Trainer Box of a recent set, in stock at a Polish shop, within the
+  budget, carrying a card as well as boosters, and at a price the guide does not
+  call expensive today. Money left over buys at most
   two loose boosters of a regular set at the same shop, so one gift never means
   two parcels. Of the gifts that hold more than the smaller budget's (no fewer
   boosters, no fewer certain cards, and more of one of them) the one with the
@@ -49,7 +50,9 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
   # certain inside, ordered by what a parent reaches for first on one price.
   @blister_types [:three_pack, :blister, :other_blister, :premium_checklane]
   @tin_types [:tin, :mini_tin]
-  @safe_types @blister_types ++
+  # A Premium Checklane blister's cards are commons printed again, so they save no
+  # gift.
+  @safe_types (@blister_types -- [:premium_checklane]) ++
                 @tin_types ++ [:collection, :elite_trainer_box, :pokemon_center_etb]
 
   @impl true
@@ -735,7 +738,8 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
   # contents the catalogue records and whose picture exists. A deck that is
   # not a League deck comes before one that is; a three-card Fun Pack the
   # catalogue files under boosters does not stand for a booster, nor a sticker
-  # collection it files under blisters for a blister.
+  # collection it files under blisters for a blister, nor a Premium Checklane
+  # blister, which holds no promo card.
   defp pick_kind(summaries, kind) do
     summaries
     |> Enum.filter(&(&1.product.kind == kind and typical?(&1.product)))
@@ -744,7 +748,10 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
   end
 
   defp typical?(%{kind: :booster} = product), do: BoosterGuide.regular_booster?(product)
-  defp typical?(%{kind: :blister} = product), do: blister?(product)
+
+  defp typical?(%{kind: :blister} = product),
+    do: blister?(product) and BoosterGuide.type(product) != :premium_checklane
+
   defp typical?(_product), do: true
 
   defp contents?(%{contents: %{items: [_ | _]}}), do: true
@@ -777,11 +784,14 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
     do: "Dziecko otwiera opakowanie samo, a karty od razu trafiają do kolekcji."
 
   defp kind_text(:blister, product) do
-    case held(product, :promo_card) do
-      0 -> "Dziecko otwiera boostery, a karty od razu trafiają do kolekcji."
-      1 -> "Dziecko otwiera boostery, a kartę promo odkłada od razu do kolekcji."
-      _many -> "Dziecko otwiera boostery, a karty promo odkłada od razu do kolekcji."
-    end
+    boosters = if held(product, :booster) == 1, do: "booster", else: "boostery"
+
+    "Dziecko otwiera #{boosters}, a " <>
+      case held(product, :promo_card) do
+        0 -> "karty od razu trafiają do kolekcji."
+        1 -> "kartę promo odkłada od razu do kolekcji."
+        _many -> "karty promo odkłada od razu do kolekcji."
+      end
   end
 
   defp kind_text(:elite_trainer_box, product) do
