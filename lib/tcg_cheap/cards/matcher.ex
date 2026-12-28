@@ -1115,14 +1115,17 @@ defmodule TcgCheap.Cards.Matcher do
 
   # The number is the key the card was found by: a Classic Collection card is
   # filed under the number printed on the original card. A set of another size
-  # than the title prints ("025/088") does not hold the card.
+  # than the title prints ("025/088") does not hold the card, unless it reprints
+  # cards with their own totals; a prefixed total ("TG30") tells no size.
   defp holds_card?(rival, card, parsed, sets) do
     name = identity_name(card.name)
     key = set_number(card.set, card.number)
 
     sets
     |> Enum.filter(
-      &(related_set?(&1.id, rival.id) and (is_nil(parsed.total) or total?(&1, parsed.total)))
+      &(related_set?(&1.id, rival.id) and
+          (&1.id in @sets_with_reprints or not plain_number?(parsed.total) or
+             total?(&1, parsed.total)))
     )
     |> Enum.any?(fn set ->
       set.cards
@@ -1130,6 +1133,9 @@ defmodule TcgCheap.Cards.Matcher do
       |> Enum.any?(&(identity_name(&1.name) == name))
     end)
   end
+
+  defp plain_number?(total),
+    do: is_binary(total) and Regex.match?(CompiledRegex.get(fn -> ~r/\A\d+\z/ end), total)
 
   # Google feeds separate a category path with ">", Shoper's Ceneo feed with " / ".
   defp category_sets(category, sets) do
