@@ -328,12 +328,10 @@ defmodule TcgCheap.Sealed.Shops.Hungary do
     },
     # Its Pokémon TCG category also lists Ultra Pro accessories. A "többféle"
     # (assorted) mini tin comes in a random design, so it is no one product.
-    # https://jatekmakettcentrum.hu/Szallitas (2026-12-28), gross: GLS courier
-    # by the order's value, "10000 Ft-ig 1990 Ft", "10000 Ft-tól - 25.000Ft-ig
-    # 2090 Ft", "25.000.- Ft-tól 2190 Ft"; "Csomagpont, automata 1290 Ft". The
-    # middle courier rate is the one most of its single boxes pay. The page
-    # names no free delivery, and its store is closed: "személyes vásárlásra és
-    # átvételre már nincs lehetőség".
+    # https://jatekmakettcentrum.hu/Szallitas (2026-12-28), gross: "Csomagpont,
+    # automata 1290 Ft"; the GLS courier costs 1990 to 2190 Ft by the order's
+    # value. The page names no free delivery, and its store is closed:
+    # "személyes vásárlásra és átvételre már nincs lehetőség".
     %Shop{
       key: "jatekmakettcentrum",
       name: "Játék Makett Centrum",
@@ -344,7 +342,7 @@ defmodule TcgCheap.Sealed.Shops.Hungary do
       currency: "HUF",
       country: "HU",
       max_pages: 1,
-      shipping_from: Decimal.new("2090"),
+      shipping_from: Decimal.new("1290"),
       free_shipping_from: nil,
       pickup_city: nil
     }
