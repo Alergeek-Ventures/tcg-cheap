@@ -159,6 +159,7 @@ defmodule TcgCheapWeb.SEO.Product do
   defp titles(%{product: product}),
     do: [
       gettext("%{name} – ceny i oferty Pokémon TCG", name: product.name),
+      gettext("%{name} – ceny Pokémon TCG", name: product.name),
       gettext("%{name} – ceny i oferty", name: product.name),
       product.name
     ]

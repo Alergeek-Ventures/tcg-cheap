@@ -75,10 +75,17 @@ defmodule TcgCheapWeb.SEO do
     if String.length(branded) <= @title_limit, do: branded, else: title
   end
 
-  @doc "The first title, from the fullest to the shortest, that fits a search result; the last one otherwise."
+  @doc """
+  The first title, from the fullest to the shortest, that fits a search result;
+  the last one otherwise. A title that does not name the game gets its name in
+  front when that fits: "151 Booster" alone does not say what it is.
+  """
   @spec fit_title([String.t(), ...]) :: String.t()
-  def fit_title(titles),
-    do: Enum.find(titles, List.last(titles), &(String.length(&1) <= @title_limit))
+  def fit_title(titles) do
+    titles
+    |> Enum.flat_map(&if(&1 =~ "Pokémon", do: [&1], else: ["Pokémon " <> &1, &1]))
+    |> Enum.find(List.last(titles), &(String.length(&1) <= @title_limit))
+  end
 
   @doc "The first sentences that fit a search result's snippet; a `nil` sentence is left out."
   @spec fit_description([String.t() | nil, ...]) :: String.t()

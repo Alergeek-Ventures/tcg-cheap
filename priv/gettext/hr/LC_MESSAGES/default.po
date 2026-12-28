@@ -518,6 +518,16 @@ msgstr "trošak dostave vidi se u košarici"
 msgid "najtaniej teraz:"
 msgstr "trenutačno najjeftinije u trgovini"
 
+#: lib/tcg_cheap_web/components/verdict_components.ex:371
+#, elixir-autogen, elixir-format
+msgid "Najniższa cena teraz: %{price} w sklepie %{shop} (sprawdzona %{date})."
+msgstr "Najniža cijena sada: %{price} u trgovini %{shop} (provjereno %{date})."
+
+#: lib/tcg_cheap_web/components/verdict_components.ex:365
+#, elixir-autogen, elixir-format
+msgid "Najniższa cena w przedsprzedaży: %{price} w sklepie %{shop} (sprawdzona %{date})."
+msgstr "Najniža cijena u prednarudžbi: %{price} u trgovini %{shop} (provjereno %{date})."
+
 #: lib/tcg_cheap_web/components/offer_components.ex:597
 #, elixir-autogen
 msgid "odbiór osobisty: %{city}"
@@ -813,6 +823,11 @@ msgstr "Neovisni smo agregator: ne prodajemo proizvode i ne provjeravamo trgovin
 #, elixir-autogen, elixir-format
 msgid "%{name} – ceny i oferty Pokémon TCG"
 msgstr "%{name} – cijene i ponude Pokémon TCG"
+
+#: lib/tcg_cheap_web/seo/product.ex:161
+#, elixir-autogen, elixir-format
+msgid "%{name} – ceny Pokémon TCG"
+msgstr "%{name} – cijene Pokémon TCG"
 
 #: lib/tcg_cheap_web/seo/product.ex:210
 #, elixir-autogen, elixir-format
@@ -4166,22 +4181,6 @@ msgid_plural "%{number} ceny z gazetek"
 msgstr[0] "%{number} cijena iz letka"
 msgstr[1] "%{number} cijene iz letaka"
 msgstr[2] "%{number} cijena iz letaka"
-
-#: lib/tcg_cheap_web/controllers/crawl_controller.ex:358
-#, elixir-autogen, elixir-format
-msgid "%{number} karta na stanie"
-msgid_plural "%{number} karty na stanie"
-msgstr[0] "%{number} karta na stanju"
-msgstr[1] "%{number} karte na stanju"
-msgstr[2] "%{number} karata na stanju"
-
-#: lib/tcg_cheap_web/controllers/crawl_controller.ex:352
-#, elixir-autogen, elixir-format
-msgid "%{number} produkt na stanie"
-msgid_plural "%{number} produkty na stanie"
-msgstr[0] "%{number} proizvod na stanju"
-msgstr[1] "%{number} proizvoda na stanju"
-msgstr[2] "%{number} proizvoda na stanju"
 
 #: lib/tcg_cheap_web/components/site_components.ex:118
 #, elixir-autogen, elixir-format

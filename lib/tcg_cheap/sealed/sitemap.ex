@@ -1,7 +1,7 @@
 defmodule TcgCheap.Sealed.Sitemap do
   @moduledoc """
   The sitemap's `lastmod` dates: the day a product page's lowest in-stock
-  price (`TcgCheap.Sealed.DailyPrice`) last changed. A page without history
+  price (`TcgCheap.Sealed.DailyPrice`, `TcgCheap.Sealed.MarketDailyPrice`) last changed. A page without history
   has no date. Card pages have none: their only daily history, the
   Cardmarket trend, changes slightly for most cards every day.
   """
@@ -9,14 +9,14 @@ defmodule TcgCheap.Sealed.Sitemap do
   import Ecto.Query
 
   alias TcgCheap.Repo
-  alias TcgCheap.Sealed.DailyPrice
+  alias TcgCheap.Sealed.{DailyPrice, Market, MarketDailyPrice}
 
-  @doc "The day each product's lowest price last changed, by product id."
-  @spec product_dates([Ecto.UUID.t()]) :: %{Ecto.UUID.t() => Date.t()}
-  def product_dates([]), do: %{}
+  @doc "The day each product's lowest price in the market last changed, by product id."
+  @spec product_dates([Ecto.UUID.t()], Market.t()) :: %{Ecto.UUID.t() => Date.t()}
+  def product_dates([], _market), do: %{}
 
-  def product_dates(ids) do
-    from(d in DailyPrice,
+  def product_dates(ids, market) do
+    from(d in history(market),
       where: d.product_id in ^ids,
       windows: [history: [partition_by: d.product_id, order_by: d.date]],
       select: %{
@@ -28,6 +28,13 @@ defmodule TcgCheap.Sealed.Sitemap do
       }
     )
     |> last_change()
+  end
+
+  # Poland's history is its own table, the other markets share one.
+  defp history(market) do
+    if market == Market.poland(),
+      do: DailyPrice,
+      else: from(d in MarketDailyPrice, where: d.market == ^market.code)
   end
 
   # The first day of a history counts as a change: the page got its price.
