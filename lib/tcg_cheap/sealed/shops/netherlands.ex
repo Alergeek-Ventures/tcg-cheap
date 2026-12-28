@@ -551,7 +551,9 @@ defmodule TcgCheap.Sealed.Shops.Netherlands do
       currency: "EUR",
       singles_only: true,
       country: "NL",
-      max_pages: 30,
+      # Its whole list, read for the prices of other countries, has 28 pages in
+      # December 2026.
+      max_pages: 40,
       shipping_from: Decimal.new("5.95"),
       free_shipping_from: Decimal.new("200"),
       pickup_city: nil
