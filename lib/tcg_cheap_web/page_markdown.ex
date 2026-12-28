@@ -1147,7 +1147,14 @@ defmodule TcgCheapWeb.PageMarkdown do
   # "Bangerpack (z wysyłką ze Szwecji)".
   defp offer_shop(offer), do: shop_with_note(offer, OfferComponents.delivered_term(offer))
 
-  defp card_offer_shop(offer), do: shop_with_note(offer, OfferComponents.card_shop_note(offer))
+  # A price with delivery in it has no delivery column to say that it holds the
+  # import charges too.
+  defp card_offer_shop(offer) do
+    note = OfferComponents.card_shop_note(offer)
+    import = !OfferComponents.bare_card_price?(offer) && ShopsText.import_note(offer.shop)
+
+    shop_with_note(offer, if(import, do: note <> ", " <> import, else: note))
+  end
 
   defp shop_with_note(offer, nil), do: OfferComponents.shop_name(offer)
   defp shop_with_note(offer, note), do: "#{OfferComponents.shop_name(offer)} (#{note})"
