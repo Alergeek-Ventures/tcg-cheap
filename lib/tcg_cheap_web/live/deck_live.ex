@@ -424,7 +424,11 @@ defmodule TcgCheapWeb.DeckLive do
                   data-track-cardmarket-id={line.market_card.cardmarket_id}
                   data-track-card={line.market_card.id}
                 >{line.name}</a>
-                <small>{print(line.market_card)} · {why_not_in_shops(line)}</small>
+                <small>{print(line.market_card)} · {why_not_in_shops(
+                  line,
+                  line.market_card,
+                  @deck.cards
+                )}</small>
               </span>
               <span class="deck-price">
                 <strong>
@@ -457,7 +461,7 @@ defmodule TcgCheapWeb.DeckLive do
                   navigate={Paths.localize(line.card.public_path)}
                 >{line.name}</.link>
                 <span :if={!line.card || !line.card.public_path}>{line.name}</span>
-                <small>{why_not_in_shops(line)}</small>
+                <small>{why_not_in_shops(line, line.card, @deck.cards)}</small>
               </span>
             </li>
           </ul>
@@ -562,23 +566,32 @@ defmodule TcgCheapWeb.DeckLive do
     if note, do: print <> " · " <> note, else: print
   end
 
-  defp why_not_in_shops(%{card: nil}), do: gettext("nie znamy tej karty")
+  # Why a line is not in a shop's parcel, beside the print it shows. A shop may
+  # have another print of the card, which the sentence then names.
+  defp why_not_in_shops(%{card: nil}, _shown, _cards), do: gettext("nie znamy tej karty")
 
-  defp why_not_in_shops(%{offers: offers, dear: %{price: price}}) when offers == %{},
-    do:
-      gettext("w sklepach tylko wersja kolekcjonerska za %{price}",
-        price: Format.shop_price(price)
-      )
+  defp why_not_in_shops(%{offers: offers, dear: %{price: price}}, _shown, _cards)
+       when offers == %{},
+       do:
+         gettext("w sklepach tylko wersja kolekcjonerska za %{price}",
+           price: Format.shop_price(price)
+         )
 
-  defp why_not_in_shops(%{offers: offers}) when offers == %{},
+  defp why_not_in_shops(%{offers: offers}, _shown, _cards) when offers == %{},
     do: gettext("nie ma jej dziś żaden sklep, który sprawdzamy")
 
-  defp why_not_in_shops(%{offers: offers}) do
+  defp why_not_in_shops(%{offers: offers}, shown, cards) do
     offer = offers |> Map.values() |> Enum.min_by(& &1.price, Decimal)
 
-    gettext("%{shop} ma ją za %{price} bez dostawy",
-      shop: shop_name(offer),
-      price: Format.shop_price(offer.price)
-    )
+    if offer.card_id == shown.id,
+      do: gettext("%{shop} ma ją za %{price} bez dostawy", shop: shop, price: price),
+      else:
+        gettext("%{shop} ma %{print} za %{price} bez dostawy",
+          shop: shop,
+          print: print(cards[offer.card_id]),
+          price: price
+        )
   end
 end
+    shop = shop_name(offer)
+    price = Format.shop_price(offer.price)
