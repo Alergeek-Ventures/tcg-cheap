@@ -1,4 +1,4 @@
-# TCGdex card id	Cardmarket product id (empty: none can be told apart)	evidence (checked 2026-11-12; basep, bwp, dpp, np and sma 2026-12-25; gym1, gym2, bog, sm115 and single cards of other sets 2026-12-26)
+# TCGdex card id	Cardmarket product id (empty: none can be told apart)	evidence (checked 2026-11-12; basep, bwp, dpp, np and sma 2026-12-25; gym1, gym2, bog, sm115 and single cards of other sets 2026-12-26; six promos without an id 2026-12-28)
 2021swsh-1		McDonald's holo and non-holo are separate Cardmarket products that nothing tells apart
 2021swsh-10		McDonald's holo and non-holo are separate Cardmarket products that nothing tells apart
 2021swsh-11		McDonald's holo and non-holo are separate Cardmarket products that nothing tells apart
@@ -82,7 +82,7 @@ basep-26	275445	Only product of this name and attacks in expansion 1607; Limitle
 basep-27	275446	Only product of this name and attacks in expansion 1607; Limitless €11.34 equals its 24 Dec trend.
 basep-28	275447	Only product of this name and attacks in expansion 1607; Limitless €41.65 equals its 25 Dec trend.
 basep-29	275448	Only product of this name and attacks in expansion 1607; Limitless €7.24 equals its 25 Dec trend.
-basep-3		2 products share name and attacks (275422, 275433) and Limitless €31.09 equals none of them.
+basep-3	275422	2 products share name and attacks and the other, 275433, is basep-14; Limitless €22.09, its trend €20.05 on 27 Dec (not the same day).
 basep-30	275449	Only product of this name and attacks in expansion 1607; Limitless €18.94 equals its 25 Dec trend.
 basep-31	275450	Only product of this name and attacks in expansion 1607; Limitless €11.67 equals its 25 Dec trend.
 basep-32	275451	Only product of this name and attacks in expansion 1607; Limitless €15.40 equals its 25 Dec trend.
@@ -400,7 +400,7 @@ bwp-BW07	279930	Only product of this name and attacks in expansion 1611; Limitle
 bwp-BW08	279929	Only product of this name and attacks in expansion 1611; Limitless €23.36 equals its 25 Dec trend.
 bwp-BW09	279928	Only product of this name and attacks in expansion 1611; Limitless €3.66, its trend €3.40 on 25 Dec (not the same day).
 bwp-BW10	279921	Limitless €12.17 equals product 279921 only (25 Dec trend; others: 279916 €18.15).
-bwp-BW100		2 products share name and attacks (279920, 371592) and Limitless €3.73 equals none of them.
+bwp-BW100	279920	Limitless €3.71 equals product 279920 only (27 Dec trend; others: 371592 €2.38).
 bwp-BW101	279914	Limitless €32.36 equals product 279914 only (25 Dec trend; others: 279890 €15.33).
 bwp-BW11	279913	Limitless €6.91 equals product 279913 only (25 Dec trend; others: 279915 €16.38).
 bwp-BW12	279912	Only product of this name and attacks in expansion 1611; Limitless €81.60 equals its 25 Dec trend.
@@ -411,9 +411,9 @@ bwp-BW16	279916	Limitless €18.15 equals product 279916 only (25 Dec trend; oth
 bwp-BW17	279919	Only product of this name and attacks in expansion 1611; Limitless €6.76 equals its 25 Dec trend.
 bwp-BW18	279918	Only product of this name and attacks in expansion 1611; Limitless €14.22 equals its 25 Dec trend.
 bwp-BW19	279917	Limitless €5.52 equals product 279917 only (25 Dec trend; others: 363651 €10.20).
-bwp-BW20		The only same-named product, 279931, lists other attacks ("Vine Whip | Leaf Storm"), though Limitless €2.04 equals its trend.
-bwp-BW21		The only same-named product, 279937, lists other attacks ("Heat Crash | Flare Blitz"), though Limitless €2.07 equals its trend.
-bwp-BW22		The only same-named product, 279946, lists other attacks ("Pike | Surf"), though Limitless €2.29 equals its trend.
+bwp-BW20	279931	Only Serperior in expansion 1611 and in the set; Cardmarket lists other attacks ("Vine Whip | Leaf Storm"); Limitless €2.04 equalled its trend when read.
+bwp-BW21	279937	Only Emboar in expansion 1611 and in the set; Cardmarket lists other attacks ("Heat Crash | Flare Blitz"); Limitless €2.07 equalled its trend when read.
+bwp-BW22	279946	Only Samurott in expansion 1611 and in the set; Cardmarket lists other attacks ("Pike | Surf"); Limitless €2.29 equalled its trend when read.
 bwp-BW23	279949	Limitless €11.46 equals product 279949 only (25 Dec trend; others: 279922 €5.14).
 bwp-BW24	279945	Limitless €14.40 equals product 279945 only (25 Dec trend; others: 279926 €1.32).
 bwp-BW25	279948	Only product of this name and attacks in expansion 1611; Limitless €27.08 equals its 25 Dec trend.
@@ -607,7 +607,7 @@ dpp-DP22	275557	Only product of this name and attacks in expansion 1609; Limitle
 dpp-DP23	275556	Only product of this name and attacks in expansion 1609; Limitless €9.52 equals its 25 Dec trend.
 dpp-DP24	275558	Limitless lists Enigma Berry with both attacks, only product 275558 names it, and Limitless €9.40 equals its 23 Dec trend (362912: €9.68).
 dpp-DP25	275559	Limitless €210.45 equals product 275559 only (25 Dec trend; others: 275534 €244.51, 275552 €587.01).
-dpp-DP26		2 products share name and attacks (275560, 362913) and Limitless €6.59 equals none of them.
+dpp-DP26	275560	Limitless €5.96 equals product 275560 only (27 Dec trend; others: 362913 €6.80).
 dpp-DP27	275541	Limitless €13.07 equals product 275541 only (25 Dec trend; others: 362914 €6.40).
 dpp-DP28	275540	Only product of this name and attacks in expansion 1609; Limitless €30.68 equals its 23 Dec trend.
 dpp-DP29	275522	Only product of this name and attacks in expansion 1609; Limitless €7.16 equals its 25 Dec trend.
