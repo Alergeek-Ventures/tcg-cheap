@@ -27,8 +27,8 @@ defmodule TcgCheapWeb.Articles.Hungary.CardValue do
 
   @impl true
   def description(nil) do
-    "A kártya ára a Cardmarket trendje; a kártya oldalán a legolcsóbb raktáron " <>
-      "lévő ajánlat áll. Példák és bolti árak."
+    "A kártya ára a Cardmarket trendje; a kártya oldalán a sima változat " <>
+      "legolcsóbb ajánlata áll. Példák és bolti árak."
   end
 
   def description(%{rows: %{spread: spread, basis: basis}}) when is_map(spread) do
@@ -38,8 +38,8 @@ defmodule TcgCheapWeb.Articles.Hungary.CardValue do
   end
 
   def description(_no_spread) do
-    "A kártya ára a Cardmarket trendje; a kártya oldalán a legolcsóbb raktáron " <>
-      "lévő ajánlat áll. Példák és bolti árak."
+    "A kártya ára a Cardmarket trendje; a kártya oldalán a sima változat " <>
+      "legolcsóbb ajánlata áll. Példák és bolti árak."
   end
 
   @impl true
@@ -102,14 +102,14 @@ defmodule TcgCheapWeb.Articles.Hungary.CardValue do
       examples_heading: "Példakártyák",
       read_heading: "Hogyan olvasd az árat a kártya oldalán",
       read_shops:
-        "Felül a legolcsóbb raktáron lévő ajánlat és az ár értékelése; a bolt ára " <>
+        "Felül a sima változat legolcsóbb ajánlata és az ár értékelése; a bolt ára " <>
           "magyar boltnál szállítás nélkül, külföldi ajánlatnál a szállítással " <>
           "együtt, ha a kártyát magyar bolt is árulja, különben szállítás nélkül. " <>
           "A Cardmarket ára szállítással, ha a kártyát magyar bolt is árulja; ha csak " <>
           "külföldi boltok, szállítás nélkül. A kártyák listáján az ár a trend, mindig " <>
           "szállítás nélkül.",
       read_abroad:
-        "Felül a legolcsóbb raktáron lévő ajánlat a külföldi boltból és az ár " <>
+        "Felül a sima változat legolcsóbb ajánlata a külföldi boltból és az ár " <>
           "értékelése; a szállítást az ajánlatnál látod. A Cardmarket ára szállítás " <>
           "nélkül, ha a kártyát csak külföldi boltok árulják; ha magyar bolt is, " <>
           "szállítással.",
