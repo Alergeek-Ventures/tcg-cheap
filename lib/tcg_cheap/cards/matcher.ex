@@ -220,10 +220,12 @@ defmodule TcgCheap.Cards.Matcher do
   @doc "Build once per batch from English synced sets with their loaded cards."
   def index(sets) do
     sets = Enum.filter(sets, &(&1.language == "en" and is_list(&1.cards) and &1.cards != []))
+    names = for set <- sets, card <- set.cards, into: MapSet.new(), do: identity_name(card.name)
 
     %{
       sets: Enum.map(sets, &set_index/1),
-      name_extensions: name_extensions(sets),
+      names: names,
+      name_extensions: name_extensions(names),
       cards_by_number: sets |> Enum.flat_map(& &1.cards) |> Enum.group_by(&number(&1.number)),
       set_words:
         sets
@@ -364,7 +366,7 @@ defmodule TcgCheap.Cards.Matcher do
       end)
 
     parsed = Map.put(parsed, :identity_title, identity)
-    cards = card_candidates(sets, parsed, index.name_extensions)
+    cards = sets |> card_candidates(parsed, index.name_extensions) |> with_misspelt(parsed, index)
     agreed = Enum.filter(cards, & &1.name_agrees)
 
     # The title's own code, set name or promo label may name the card outright.
@@ -399,7 +401,8 @@ defmodule TcgCheap.Cards.Matcher do
         [card] ->
           # Without the code and number that found the card: "LOT 158" is Lost
           # Thunder's, not a lot of cards.
-          residual = parsed |> identity_title() |> print_words(card.name)
+          name = Map.get(card, :misspelt, card.name)
+          residual = parsed |> identity_title() |> print_words(name)
 
           Map.merge(parsed, %{
             not_a_card: Regex.match?(not_card_regex(), residual),
@@ -1220,6 +1223,93 @@ defmodule TcgCheap.Cards.Matcher do
   defp contains_name?(title, name),
     do: String.contains?(" " <> title <> " ", " " <> name <> " ")
 
+  # When no candidate's name is in the title, a misspelling of exactly one of
+  # them still is that card: the set and the number name it, and the name only
+  # has to corroborate them ("011 Datrix – Perfect Order" is Dartrix).
+  defp with_misspelt(cards, parsed, index) do
+    with false <- Enum.any?(cards, & &1.name_agrees),
+         [{card, words}] <-
+           for(card <- cards, words = misspelt_name(card, parsed, index), do: {card, words}) do
+      Enum.map(cards, fn
+        ^card -> Map.merge(card, %{name_agrees: true, misspelt: words})
+        other -> other
+      end)
+    else
+      _ -> cards
+    end
+  end
+
+  # The title's words that misspell the card's name, or nil. Words that are a
+  # card's name themselves are that card ("Weedle" is not a misspelt Kakuna,
+  # "Latios" no Latias), and so are words as close to another card of the set.
+  # With the name put right, the title has to agree as any other does.
+  defp misspelt_name(candidate, parsed, index) do
+    set = Enum.find(index.sets, &(&1.id == candidate.set))
+    title = normalize_identity(title_in_set(set, parsed))
+    name = identity_name(candidate.name)
+
+    with {typos, words} when typos > 0 <- closest_words(title, name, allowed_typos(name)),
+         false <- MapSet.member?(index.names, words),
+         false <- Enum.any?(String.split(words) -- String.split(name), &(&1 in index.names)),
+         false <- Enum.any?(set.cards, &as_close?(&1, title, name, typos)),
+         corrected = String.replace(title, words, name, global: false),
+         true <- name_agrees?(candidate.name, corrected, index.name_extensions) do
+      words
+    else
+      _ -> nil
+    end
+  end
+
+  defp as_close?({_number, cards}, title, name, typos) do
+    Enum.any?(cards, fn card ->
+      other = identity_name(card.name)
+
+      other not in ["", name] and
+        closest_words(title, other, min(typos, allowed_typos(other))) != nil
+    end)
+  end
+
+  # A short name is a letter away from too many others.
+  defp allowed_typos(name) do
+    case name |> String.replace(" ", "") |> String.length() do
+      length when length >= 8 -> 2
+      length when length >= 5 -> 1
+      _ -> 0
+    end
+  end
+
+  # As many of the title's words as the name has that are closest to it, with
+  # their typos; nil when none is within the limit. Digits are never a typo.
+  defp closest_words(title, name, limit) do
+    title
+    |> String.split()
+    |> Enum.chunk_every(length(String.split(name)), 1, :discard)
+    |> Enum.map(&Enum.join(&1, " "))
+    |> Enum.filter(&(digits(&1) == digits(name)))
+    |> Enum.map(&{typos(String.graphemes(&1), String.graphemes(name), limit), &1})
+    |> Enum.filter(fn {typos, _words} -> typos <= limit end)
+    |> Enum.min(fn -> nil end)
+  end
+
+  defp digits(text), do: String.replace(text, CompiledRegex.get(fn -> ~r/\D/ end), "")
+
+  # Added, missing, changed and swapped letters; limit + 1 stands for any more.
+  defp typos([letter | a], [letter | b], limit), do: typos(a, b, limit)
+  defp typos([], [], _limit), do: 0
+  defp typos(_a, _b, 0), do: 1
+
+  defp typos(a, b, limit) do
+    swapped =
+      case {a, b} do
+        {[x, y | a], [y, x | b]} -> [{a, b}]
+        _ -> []
+      end
+
+    rest = [{Enum.drop(a, 1), b}, {a, Enum.drop(b, 1)}, {Enum.drop(a, 1), Enum.drop(b, 1)}]
+
+    1 + (Enum.map(swapped ++ rest, fn {a, b} -> typos(a, b, limit - 1) end) |> Enum.min())
+  end
+
   defp identity_name(name) do
     name
     |> String.replace(CompiledRegex.get(fn -> ~r/\s*\([^)]*\)/ end), "")
@@ -1240,9 +1330,7 @@ defmodule TcgCheap.Cards.Matcher do
   # Index catalogue names containing a shorter complete identity. This catches
   # owners, tag teams and distinguishing suffixes without scanning all cards
   # for each offer; mechanic spelling is normalized on both sides.
-  defp name_extensions(sets) do
-    names = for set <- sets, card <- set.cards, into: MapSet.new(), do: identity_name(card.name)
-
+  defp name_extensions(names) do
     Enum.reduce(names, %{}, fn name, acc ->
       tokens = String.split(name)
 
