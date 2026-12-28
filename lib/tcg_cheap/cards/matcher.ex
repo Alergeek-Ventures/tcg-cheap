@@ -204,6 +204,10 @@ defmodule TcgCheap.Cards.Matcher do
   # are numbered in sets of their own.
   @energy_sets ~w(sve mee)
 
+  # Words of a print or a condition a letter or two away from a card's name:
+  # Norman, Cosmog, Sealeo, Goldeen, Avery.
+  @print_words ~w(normal cosmo cosmos sealed golden very)
+
   # English promo set labels. A bare "SvP Promo" is left out: it also labels
   # Japanese "053/SV-P" numbering.
   defp promo_labels,
@@ -1339,8 +1343,9 @@ defmodule TcgCheap.Cards.Matcher do
     set = Enum.find(index.sets, &(&1.id == candidate.set))
     title = normalize_identity(title_in_set(set, parsed))
     name = identity_name(candidate.name)
+    named = without_described_words(title, name, set, index)
 
-    with {typos, words} when typos > 0 <- closest_words(title, name, allowed_typos(name)),
+    with {typos, words} when typos > 0 <- closest_words(named, name, allowed_typos(name)),
          false <- MapSet.member?(index.names, words),
          false <- Enum.any?(String.split(words) -- String.split(name), &(&1 in index.names)),
          false <- Enum.any?(set.cards, &as_close?(&1, title, name, typos)),
@@ -1350,6 +1355,24 @@ defmodule TcgCheap.Cards.Matcher do
     else
       _ -> nil
     end
+  end
+
+  # A word of a set's name or of a print is no misspelling: "Rivals" is not
+  # Rival, "Normal" not Norman. The card's own words stay, and so do the short
+  # ones that join them: "Friends of Galar" is Friends in Galar. A mark keeps
+  # the words on both sides apart.
+  defp without_described_words(title, name, set, index) do
+    own = String.split(name)
+    described = @print_words ++ String.split(Matcher.normalize(set.name))
+
+    title
+    |> String.split()
+    |> Enum.map_join(" ", fn word ->
+      if String.length(word) > 3 and word not in own and
+           (word in described or word in index.set_words),
+         do: "|",
+         else: word
+    end)
   end
 
   defp as_close?({_number, cards}, title, name, typos) do
