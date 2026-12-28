@@ -188,7 +188,9 @@ defmodule TcgCheap.Sealed.Editions do
   # release of it (the VMAX and V Starter Decks, the GX Tag Team and Family
   # sets, the Mega Battle and Half Decks, the Beginning Sets, the High-Class
   # Decks, the Start Decks, the VSTAR and ex products, the Deck Build Boxes and
-  # Special Sets), so those expansions stay English.
+  # Special Sets), so those expansions stay English, except two that
+  # `@known_by_hand` files as Japanese: the Ruler of the Black Flame Deck Build
+  # Box (5422) and the Venusaur & Charizard & Blastoise Special Deck Set ex (5525).
   @japanese_sealed_only [
     3389,
     3605,
@@ -346,6 +348,16 @@ defmodule TcgCheap.Sealed.Editions do
     5476 => :ja,
     5477 => :ja,
     4240 => :ja,
+    # Ruler of the Black Flame Deck Build Box (Japan, 2023-07-28,
+    # pokemon-card.com/ex/sv3) and Venusaur & Charizard & Blastoise Special Deck
+    # Set ex (Japan, 2023-11-10, pokemon-card.com/products/sv/svg.html), checked
+    # on 2026-12-28: neither was printed in English; Japanese as for the Terastal
+    # Starter Sets above.
+    5422 => :ja,
+    5525 => :ja,
+    # Lillie's Support Gift Box, a Simplified Chinese gift box
+    # (pokemon.cn/tcg/product/16365.html, checked on 2026-12-28).
+    6366 => :zh,
     # "CSVNC: Land of Kitakami Special Pack" and the four Ogerpon Gift Boxes
     # that hold it (Simplified Chinese, May 2026); one code in five names is
     # below the names' third.
@@ -393,6 +405,15 @@ defmodule TcgCheap.Sealed.Editions do
     # (post.japanpost.jp/kitte/collection/archive/2021/0825_01), filed with the
     # English Pokémon Products; checked on 2026-12-25
     580_605 => :ja,
+    # Japanese boxes filed with the English Pokémon Products, checked on
+    # 2026-12-28: It's Mimikyu (Pokémon Center, 2018-02-10) and Lillie & Cosmog
+    # (2017-06-17) Special Boxes (pokeboon.com), and the Nessa's Rest and Raihan's
+    # Indomitability Trainer Card Collections
+    # (pokemon-card.com/info/2021/20210712_002970.html).
+    575_117 => :ja,
+    575_119 => :ja,
+    573_766 => :ja,
+    573_763 => :ja,
     # 25th Anniversary Collection (S8a): the Booster, Booster Box, Special Set and
     # Special Set Bundle Box are the Japanese products released on 2021-10-22
     # (pokemon-card.com/ex/25th/products, checked on 2026-12-13). The six Premium
