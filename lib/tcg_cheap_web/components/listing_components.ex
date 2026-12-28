@@ -290,8 +290,7 @@ defmodule TcgCheapWeb.ListingComponents do
         <div class="guide-product-copy">
           <h3 class="guide-product-name">{@row.card.name}</h3>
           <p class="guide-product-meta">
-            <span :if={@rarity? && @row.card.rarity}>{Cards.Rarities.label(@row.card.rarity)} ·</span>
-            {@row.card.number} · {@row.expansion_name}
+            {card_meta(@row, @rarity?)}
           </p>
         </div>
         <div class="guide-product-deal">
@@ -313,6 +312,11 @@ defmodule TcgCheapWeb.ListingComponents do
       </.link>
     </li>
     """
+  end
+
+  defp card_meta(%{card: card, expansion_name: set}, rarity?) do
+    rarity = if rarity? && card.rarity, do: [Cards.Rarities.label(card.rarity)], else: []
+    join_terms(rarity ++ [card.number, set])
   end
 
   @doc "A product's row in a list: photo, name, kind, cheapest shop, verdict and price."

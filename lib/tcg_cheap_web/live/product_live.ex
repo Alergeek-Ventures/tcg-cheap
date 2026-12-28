@@ -212,7 +212,7 @@ defmodule TcgCheapWeb.ProductLive do
                 <span id="product-kind">{Kinds.label(@page.product.kind)}</span><span
                   :if={@page.product.set_name}
                   id="product-set"
-                > · <.link
+                > ·&nbsp;<.link
                   :if={@page.product.cardmarket_expansion_id}
                   navigate={
                     SEO.Expansion.path(@page.product.cardmarket_expansion_id, @page.product.set_name)

@@ -1164,9 +1164,24 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
   .guide-world .guide-product-deal .verdict-tip { position: static; }
   .guide-world .guide-product-deal .verdict-tip > summary { position: relative; z-index: 1; }
   .guide-world .guide-product-deal .verdict-tip-body { inline-size: auto; inset-block-start: calc(100% - .25rem); inset-inline: .5rem; max-inline-size: none; z-index: 2; }
-  .guide-world .offer { grid-template-areas: "shop price" "shop link"; grid-template-columns: minmax(0, 1fr) auto; }
   .guide-world .offer-link { justify-self: end; padding-inline-end: 0; }
-  .guide-world .offer-checked { max-inline-size: 10rem; }
+  /* The name and the price share a line, the delivery takes the whole width
+     under them, and a stale check stands beside the link: the shop's and the
+     price's boxes give their parts to the row's own grid. */
+  .guide-world .offer-list:not(.article-shops) .offer {
+    column-gap: .5rem;
+    grid-template-areas: none;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+
+    & :is(.offer-shop, .offer-price) { display: contents; }
+    & .offer-shop strong { align-self: baseline; grid-area: 1 / 1; }
+    & .offer-preorder-label { grid-area: 1 / 2; }
+    & .offer-price strong { align-self: baseline; grid-area: 1 / 3; justify-self: end; }
+    & :is(.offer-delivery, .offer-pickup-near) { grid-column: 1 / -1; text-wrap: pretty; }
+    & .offer-checked { grid-column: 1 / 3; text-align: start; }
+    /* Its touch area reaches into the row's own space, not adding to it. */
+    & .offer-link { grid-area: auto / 3; margin-block: -.5rem; }
+  }
   .guide-world .shop-logo { display: none; }
   /* The article shop rows keep the shop's logo on a phone, centred beside the
      whole row: the name and its stock, then the delivery, then the link. */
