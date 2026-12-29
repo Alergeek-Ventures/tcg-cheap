@@ -1387,8 +1387,7 @@ defmodule TcgCheapWeb.PageMarkdown do
   end
 
   defp single_answer(answer, print, page) do
-    condition = answer.cheapest && OfferComponents.condition_label(answer.cheapest.condition)
-    variant = if condition, do: "#{print}, #{condition}", else: print
+    variant = with_condition(print, answer.cheapest)
 
     verdict =
       cond do
@@ -1419,6 +1418,13 @@ defmodule TcgCheapWeb.PageMarkdown do
 
       "#{variant}: #{price}#{reference_note(answer)}#{verdict}"
     end
+  end
+
+  defp with_condition(print, nil), do: print
+
+  defp with_condition(print, offer) do
+    condition = OfferComponents.condition_label(offer.condition)
+    if condition, do: "#{print}, #{condition}", else: print
   end
 
   defp reference_note(%{reference: nil}), do: ""
