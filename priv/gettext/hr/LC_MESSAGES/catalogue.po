@@ -199,6 +199,10 @@ msgid "Mega Brave (2 booster boxy)"
 msgstr "Mega Brave (2 booster boxa)"
 
 #. booster
+msgid "Mega Symphonia (2 booster boxy)"
+msgstr "Mega Symphonia (2 booster boxa)"
+
+#. booster
 msgid "Mega Brave (5 kart)"
 msgid_plural "Mega Brave (5 kart)"
 msgstr[0] "Mega Brave (5 karata)"
@@ -2426,6 +2430,10 @@ msgstr "Astral Radiance Booster Box"
 #. contents item
 msgid "Booster Box z dodatku Chaos Rising"
 msgstr "Chaos Rising Booster Box"
+
+#. contents item
+msgid "Booster Box z dodatku Stellar Crown"
+msgstr "Stellar Crown Booster Box"
 
 #. contents item
 msgid "Booster Box z dodatku Chilling Reign"
