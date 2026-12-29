@@ -103,9 +103,9 @@ defmodule TcgCheapWeb.Articles.Croatia.ExpensiveCards do
       dearest: "Najviša cijena",
       singles: "Trgovine s pojedinačnim kartama",
       singles_caption: "na stanju od %{shops} hrvatskih trgovina koje pratimo",
-      graded: "Ponude u kućištu",
+      graded: "Ponude ocijenjenih karata",
       graded_caption: nil,
-      raw: "Ponude bez kućišta",
+      raw: "Ponude neocijenjenih karata",
       raw_caption: nil,
       delivery_domestic:
         "Pod trendom je najjeftinija ponuda hrvatske trgovine na stanju, bez dostave.",
@@ -122,8 +122,8 @@ defmodule TcgCheapWeb.Articles.Croatia.ExpensiveCards do
         "Pod trendom je najjeftinija ponuda na stanju; kod inozemne trgovine redak uz " <>
           "cijenu kaže je li dostava u Hrvatsku u cijeni.",
       graded_note:
-        "Ocijenjenih karata u popisu nema: trgovine imaju %{graded} ponuda u kućištu " <>
-          "i %{raw} bez kućišta.",
+        "Ocijenjenih karata u popisu nema: trgovine imaju %{graded} ponuda ocijenjenih " <>
+          "i %{raw} ponuda neocijenjenih karata.",
       read_note: "Što trend i ponuda znače, opisuje %{link}.",
       read_link: "tekst o provjeri vrijednosti karte",
       reason_heading: "Kako je popis sastavljen",
