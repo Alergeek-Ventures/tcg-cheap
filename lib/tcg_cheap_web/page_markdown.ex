@@ -11,7 +11,17 @@ defmodule TcgCheapWeb.PageMarkdown do
 
   alias TcgCheap.Cards
   alias TcgCheap.Cards.Expensive
-  alias TcgCheap.Sealed.{Catalogue, Editions, Kinds, Market, PriceGuide, RetailDeal, Shops}
+
+  alias TcgCheap.Sealed.{
+    Catalogue,
+    Editions,
+    Kinds,
+    Market,
+    PriceGuide,
+    RetailDeal,
+    ShopDirectory,
+    Shops
+  }
 
   alias TcgCheapWeb.{
     CardRecords,
@@ -74,7 +84,10 @@ defmodule TcgCheapWeb.PageMarkdown do
         gettext("Gdzie dalej"),
         list([
           link(gettext("Ceny produktów"), url_for(Paths.url(Paths.products()))),
-          link(gettext("Ceny kart"), url_for(Paths.url(Paths.cards())))
+          link(gettext("Ceny kart"), url_for(Paths.url(Paths.cards()))),
+          link(gettext("Cena talii"), url_for(Paths.url(Paths.page(:deck_price)))),
+          ShopDirectory.available?(Region.current().market) &&
+            link(gettext("Sklepy i dostawa"), url_for(Paths.url(Paths.page(:shops))))
           | Enum.map(SiteComponents.guides(), &link(&1.title, url_for(Paths.url(&1.path))))
         ])
       )
