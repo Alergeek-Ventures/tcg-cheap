@@ -395,6 +395,7 @@ defmodule TcgCheap.Cards.Guide do
     query
     |> expansions_filter(Map.get(filters, :expansions))
     |> rarity_filter(Map.get(filters, :rarity))
+    |> rated_filter(Map.get(filters, :rated?, false))
     |> band_filter(Map.get(filters, :band), market)
   end
 
@@ -410,6 +411,13 @@ defmodule TcgCheap.Cards.Guide do
   # One rarity, for a list that contrasts cards of the same class.
   defp rarity_filter(query, nil), do: query
   defp rarity_filter(query, rarity), do: where(query, [c], c.rarity == ^rarity)
+
+  # Only cards whose trend says what they cost (`Expensive.old_card?/1`), for a
+  # list that values cards by it.
+  defp rated_filter(query, false), do: query
+
+  defp rated_filter(query, true),
+    do: where(query, [_, s], is_nil(s.released_on) or s.released_on >= ^Expensive.since())
 
   # The amount a row shows, in SQL: the trend converted at the market's rate
   # and rounded as the row's price is – to the market's decimals and, from the
