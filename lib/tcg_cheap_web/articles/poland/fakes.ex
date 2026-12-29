@@ -378,7 +378,7 @@ defmodule TcgCheapWeb.Articles.Poland.Fakes do
   # Polish page, the Cardmarket price under it, with delivery whenever a Polish
   # shop has the card.
   defp page_price_sentence do
-    "Strona karty pokazuje u góry najtańszą ofertę zwykłej wersji, a pod nią cenę na " <>
+    "Strona karty pokazuje u góry najtańszą ofertę zwykłej wersji, jeśli jest na stanie, a pod nią cenę na " <>
       "Cardmarket, zwykle z wysyłką. Cena polskiego sklepu jest bez dostawy, a sklep " <>
       "z zagranicy ma ją w cenie albo podaje obok."
   end
