@@ -689,7 +689,7 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
 
   attr :delivery?, :boolean,
     default: false,
-    doc: "a price above holds a shop abroad's delivery, so the footnote excepts the marked ones"
+    doc: "a price above holds a shop abroad's delivery, so the footnote does not deny it"
 
   attr :pause?, :boolean, default: false
 
@@ -698,7 +698,7 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
     <p class="set-chase-foot">
       <span :if={@priced?}>{cond do
         !@pulled? -> gettext("Ceny bez dostawy.")
-        @delivery? -> RegionText.singles_prices_note() <> " " <> gettext("Szanse to szacunki.")
+        @delivery? -> gettext("Ceny sklepów, szanse to szacunki.")
         true -> gettext("Ceny bez dostawy, szanse to szacunki.")
       end}</span>
       <a :if={@count > 0} href={@href}>{if(@shops?,

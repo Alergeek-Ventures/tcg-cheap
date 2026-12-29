@@ -5756,8 +5756,8 @@ msgstr "Em função do Cardmarket com entrega: %{price}"
 
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:653
 #, elixir-autogen, elixir-format
-msgid "Szanse to szacunki."
-msgstr "As probabilidades são estimativas."
+msgid "Ceny sklepów, szanse to szacunki."
+msgstr "Preços nas lojas; as probabilidades são estimativas."
 
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:677
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:679
