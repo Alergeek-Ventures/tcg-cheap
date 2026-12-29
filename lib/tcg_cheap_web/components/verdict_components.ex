@@ -197,13 +197,17 @@ defmodule TcgCheapWeb.VerdictComponents do
 
   @doc """
   Why a verdict is held at normal, one reason of the two; nil when it is not:
-  a price above the good limit would not be rated good anyway.
+  a price above the good limit of the shops or Cardmarket would not be rated
+  good anyway. A limit from the history does not count: the price still stands
+  well below the reference beside it, and the page owes the reason.
   """
   @spec capped_note(map()) :: String.t() | nil
   def capped_note(%{status: :normal, cheapest: %{price: price}, good_max: good_max} = verdict)
       when not is_nil(good_max) do
+    limit = verdict.good_limits |> Map.delete(:past) |> Map.values() |> Enum.min(Decimal)
+
     cond do
-      Decimal.gt?(price, good_max) -> nil
+      Decimal.gt?(price, limit) -> nil
       verdict.delivery_over_item -> delivery_over_item_note()
       verdict.cardmarket_delivery_over_item -> cardmarket_delivery_over_item_note()
       true -> nil
