@@ -1213,8 +1213,8 @@ defmodule TcgCheap.Cards.Matcher do
   # just "holo" sells a foil from a pack we have no print or price for.
   defp unpriced_foil?(card, parsed),
     do:
-      pack_energy?(card) and parsed.variant == :normal and
-        Regex.match?(CompiledRegex.get(fn -> ~r/\bholo\b/ end), parsed.normalized_title)
+      card.set in @energy_sets and parsed.variant == :normal and
+        Regex.match?(CompiledRegex.get(fn -> ~r/(?<!non )\bholo\b/ end), parsed.normalized_title)
 
   defp promo_form?(parsed),
     do:
