@@ -19,7 +19,10 @@ defmodule TcgCheap.Sealed.Shop do
       `store_only_term` (`{attribute taxonomy, term slug}` with which the shop
       marks a product it sells only in its store; the Store API calls such a
       product in stock and purchasable, so it is not in stock online; nil for
-      none);
+      none) and
+      `category_languages` (the language word added to the title of a sealed
+      product in a category, by category slug, for a shop that names a
+      product's language only by its category; nil for none);
     * Shopify: `collection` (the Pokémon collection handle; nil reads the
       whole shop), `excluded_markers` (vendors, product types or tags, each
       compared whole and case-insensitively, that take a product out of the
@@ -149,6 +152,7 @@ defmodule TcgCheap.Sealed.Shop do
                 :bundle_only_text,
                 :normal_variant_terms,
                 :store_only_term,
+                :category_languages,
                 :product_path,
                 :collection,
                 :path_prefix,
@@ -197,6 +201,7 @@ defmodule TcgCheap.Sealed.Shop do
           bundle_only_text: String.t() | nil,
           normal_variant_terms: [String.t()] | nil,
           store_only_term: {String.t(), String.t()} | nil,
+          category_languages: %{String.t() => String.t()} | nil,
           product_path: Regex.t() | nil,
           collection: String.t() | nil,
           path_prefix: String.t() | nil,

@@ -18,6 +18,7 @@ defmodule TcgCheap.Sealed.Shops.Hungary do
 
   @termek ~r|\A/termek/[a-z0-9]+(?:-[a-z0-9]+)*/\z|
   @bolt ~r|\A/bolt/[a-z0-9]+(?:-[a-z0-9]+)*/\z|
+  @root_product ~r|\A/[a-z0-9]+(?:-[a-z0-9]+)*/\z|
 
   @shops [
     %Shop{
@@ -365,6 +366,26 @@ defmodule TcgCheap.Sealed.Shops.Hungary do
       country: "HU",
       max_pages: 5,
       shipping_from: Decimal.new("2090"),
+      free_shipping_from: nil,
+      pickup_city: nil
+    },
+    # It sells the Japanese and the English edition, and only a product's
+    # category says which. Its cart (2026-12-29), gross: "Foxpost" parcel
+    # locker 1490 Ft, home delivery from 2189 Ft; no free delivery is named.
+    # Pickup in Győr is only by prior arrangement, so none is recorded.
+    %Shop{
+      key: "tcgbros",
+      name: "TCG Bros",
+      host: "tcgbros.hu",
+      source: WooCommerce,
+      category: "33",
+      category_languages: %{"japan-termekek" => "JP"},
+      product_path: @root_product,
+      currency: "HUF",
+      country: "HU",
+      # 49 products in December 2026.
+      max_pages: 3,
+      shipping_from: Decimal.new("1490"),
       free_shipping_from: nil,
       pickup_city: nil
     }

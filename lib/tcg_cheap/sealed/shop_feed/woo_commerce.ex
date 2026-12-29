@@ -14,7 +14,8 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerce do
   closed. Not in stock either is a product whose button text is the
   shop's `bundle_only_text`. A product the shop's `store_only_term` marks
   is neither in stock nor a pre-order, and a sealed product or single whose variants' prices differ
-  is not read (see `price_range?/1`). A sealed product whose permalink slug holds one
+  is not read (see `price_range?/1`). The title of a sealed product in one of the
+  shop's `category_languages` gets that category's language word. A sealed product whose permalink slug holds one
   of the shop's `excluded_title_phrases` is left out like one whose title does,
   and so is one whose `description` (or `short_description`) holds one of its
   `excluded_description_phrases`; a description holding one of its
@@ -238,7 +239,7 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerce do
   end
 
   defp normalize(shop, {:sealed, %{} = product}) do
-    with {:ok, title} <- ShopFeed.title(product["name"]),
+    with {:ok, title} <- sealed_title(shop, product),
          true <- sealed?(shop, product["categories"], title) || :ignore,
          true <- not ShopFeed.excluded_slug?(shop, product["permalink"]) || :ignore,
          true <- not normal_variant?(shop, product["attributes"]) || :ignore,
@@ -265,6 +266,28 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerce do
   end
 
   defp normalize(_shop, _product), do: :invalid
+
+  # A shop that names a product's language only by its category sells sets of
+  # one name in several editions under the same title.
+  defp sealed_title(%Shop{category_languages: %{} = languages}, product) do
+    with {:ok, title} <- ShopFeed.title(product["name"]) do
+      case category_language(languages, product["categories"]) do
+        nil -> {:ok, title}
+        language -> {:ok, "#{title} #{language}"}
+      end
+    end
+  end
+
+  defp sealed_title(_shop, product), do: ShopFeed.title(product["name"])
+
+  defp category_language(languages, categories) when is_list(categories) do
+    Enum.find_value(categories, fn
+      %{"slug" => slug} -> languages[slug]
+      _ -> nil
+    end)
+  end
+
+  defp category_language(_languages, _categories), do: nil
 
   # A variable product's Store API price and stock are those of one variant,
   # not necessarily the undamaged one (Pokélio: "Běžný stav" beside variants
