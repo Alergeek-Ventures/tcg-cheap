@@ -65,9 +65,24 @@ defmodule TcgCheapWeb.ListingComponents do
   """
   @spec print_note(map(), String.t()) :: String.t() | nil
   def print_note(offer, card_name) do
-    print = if offer.variant != :normal, do: print_label(offer, card_name)
+    print =
+      if offer.variant != :normal,
+        do: offer |> print_label(card_name) |> print_in_sentence(offer.variant)
+
     notes = Enum.reject([print, condition_label(offer.condition)], &is_nil/1)
     if notes != [], do: Enum.join(notes, ", ")
+  end
+
+  # The note stands inside a sentence: a variant's name starts there in lower
+  # case ("24 Kč (reverse holo)"). A release's or a shop's name ("Prize Pack")
+  # keeps its capital.
+  defp print_in_sentence(label, variant) do
+    if String.starts_with?(label, card_variant_label(variant)) do
+      {first, rest} = String.split_at(label, 1)
+      String.downcase(first) <> rest
+    else
+      label
+    end
   end
 
   @doc "Whether an offer's print of the named card is a patterned reverse holo, as its title names it."
