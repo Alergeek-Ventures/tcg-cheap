@@ -4610,6 +4610,11 @@ msgstr ""
 msgid "tyle kosztuje najdroższa karta w sklepach"
 msgstr ""
 
+#: lib/tcg_cheap_web/live/home_live.ex:360
+#, elixir-autogen, elixir-format
+msgid "tyle kosztuje najdroższa karta w polskich sklepach"
+msgstr ""
+
 #: lib/tcg_cheap_web/live/home_live.ex:562
 #, elixir-autogen, elixir-format
 msgid "zwykle %{price} w sklepach"

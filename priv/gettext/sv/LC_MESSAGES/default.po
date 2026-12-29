@@ -4562,6 +4562,11 @@ msgstr "från"
 msgid "tyle kosztuje najdroższa karta w sklepach"
 msgstr "så mycket kostar det dyraste kortet i butikerna"
 
+#: lib/tcg_cheap_web/live/home_live.ex:360
+#, elixir-autogen, elixir-format
+msgid "tyle kosztuje najdroższa karta w polskich sklepach"
+msgstr "så mycket kostar det dyraste kortet i polska butiker"
+
 #: lib/tcg_cheap_web/live/home_live.ex:562
 #, elixir-autogen, elixir-format
 msgid "zwykle %{price} w sklepach"
