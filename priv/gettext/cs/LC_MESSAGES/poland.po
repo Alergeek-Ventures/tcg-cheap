@@ -179,3 +179,13 @@ msgstr "V Polsku"
 #, elixir-autogen, elixir-format
 msgid "Liczby to produkty z ostatniego sprawdzenia sklepu; nie wszystkie muszą być dostępne z dostawą do Polski."
 msgstr "Čísla jsou produkty z poslední kontroly obchodu; ne všechny musí být dostupné při dodání do Polska."
+
+#: lib/tcg_cheap_web/components/site_components.ex
+#, elixir-autogen, elixir-format
+msgid "TCG Cheap na TikToku"
+msgstr "TCG Cheap na TikToku"
+
+#: lib/tcg_cheap_web/components/site_components.ex
+#, elixir-autogen, elixir-format
+msgid "TCG Cheap na Facebooku"
+msgstr "TCG Cheap na Facebooku"

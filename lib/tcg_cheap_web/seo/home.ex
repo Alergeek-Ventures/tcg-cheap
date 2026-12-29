@@ -30,7 +30,8 @@ defmodule TcgCheapWeb.SEO.Home do
             "@type" => "Organization",
             "name" => "TCG Cheap",
             "url" => Paths.url(Paths.home()),
-            "logo" => static_url(TcgCheapWeb.Endpoint, ~p"/apple-touch-icon.png")
+            "logo" => static_url(TcgCheapWeb.Endpoint, ~p"/apple-touch-icon.png"),
+            "sameAs" => Map.values(SEO.profiles())
           }
         ])
     )

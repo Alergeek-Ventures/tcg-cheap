@@ -277,7 +277,8 @@ defmodule TcgCheapWeb.SiteComponents do
         guides: guides(),
         shops?: shops?,
         graded?: graded?,
-        graded_path: graded_path
+        graded_path: graded_path,
+        poland?: Region.poland?(region)
       )
 
     ~H"""
@@ -310,11 +311,28 @@ defmodule TcgCheapWeb.SiteComponents do
             <li :if={Paths.page(:bot)}>
               <.link navigate={Paths.page(:bot)}>{gettext("Dla sklepów: nasz bot")}</.link>
             </li>
+            <%!-- The profiles are in Polish, so only Poland's pages lead to them. --%>
+            <li :if={@poland?}>
+              <a
+                href={SEO.profiles().tiktok}
+                rel="me"
+                data-track="social_profile_opened"
+                data-track-to="tiktok"
+              >{dgettext("poland", "TCG Cheap na TikToku")}</a>
+            </li>
+            <li :if={@poland?}>
+              <a
+                href={SEO.profiles().facebook}
+                rel="me"
+                data-track="social_profile_opened"
+                data-track-to="facebook"
+              >{dgettext("poland", "TCG Cheap na Facebooku")}</a>
+            </li>
           </ul>
         </nav>
       </div>
       <%!-- Visitors abroad buy from shops in another country: say once we are none of them. --%>
-      <p :if={!Region.poland?(Region.current())} id="site-footer-about" class="site-footer-about">
+      <p :if={!@poland?} id="site-footer-about" class="site-footer-about">
         {gettext("Niezależna porównywarka cen, nie sklep.")}
       </p>
       <p>
