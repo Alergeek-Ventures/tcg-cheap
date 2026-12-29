@@ -37,11 +37,12 @@ defmodule TcgCheapWeb.ListingComponents do
 
   @doc """
   An offer's print of the named card: a patterned one by the pattern its title
-  names ("wzór: Poké Ball"), a stamped one by its stamp ("stempel: Pikachu", or
-  "ze stemplem" when the title does not say whose or names only a release whose
+  names ("wzór: Poké Ball"), one made for a release or a shop by that
+  ("Prize Pack"), a stamped one by its stamp ("stempel: Pikachu", or "ze
+  stemplem" when the title does not say whose or names only a release whose
   cards are all stamped, `TcgCheap.Cards.Matcher.stamped?/1`), one with both by
-  both ("wzór: Cosmos, ze stemplem"), or by the general name of such prints
-  when the title names none we know; another by its variant. A copy still in its
+  both ("wzór: Cosmos, Prize Pack"), or by the general name of such prints when
+  the title names none we know; another by its variant. A copy still in its
   wrapper also says so ("ze stemplem, zafoliowana").
   """
   @spec print_label(map(), String.t()) :: String.t()
@@ -97,6 +98,7 @@ defmodule TcgCheapWeb.ListingComponents do
 
     stamp =
       cond do
+        release = release(words) -> release
         stamp = stamp(words) -> gettext("stempel: %{stamp}", stamp: stamp)
         Cards.Matcher.stamped?(words) -> gettext("ze stemplem")
         true -> nil
@@ -126,6 +128,20 @@ defmodule TcgCheapWeb.ListingComponents do
         {~r/\b(galaxy|galactic)\b/, "Galaxy"},
         {~r/\b(cosmos?|cosmic)\b/, "Cosmos"},
         {~r/\btinsel\b/, "Tinsel"}
+      ],
+      fn {regex, name} -> if Regex.match?(regex, title), do: name end
+    )
+  end
+
+  # The release or the shop a print was made for, which tells it from the card's
+  # other special prints.
+  defp release(title) do
+    Enum.find_value(
+      [
+        {~r/\b(prize pack|pps\s*\d)/, "Prize Pack"},
+        {~r/\bsoutheast asia\b/, "Southeast Asia Promo"},
+        {~r/\bgamestop\b/, "GameStop"},
+        {~r/\beb games\b/, "EB Games"}
       ],
       fn {regex, name} -> if Regex.match?(regex, title), do: name end
     )
