@@ -413,7 +413,7 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToSell do
       {:p,
        "Sprzedaż karty z prywatnej kolekcji po pół roku od końca miesiąca, w którym " <>
          "ją nabyłeś, nie podlega PIT. Raport do KAS to co innego: gdy masz co najmniej 30 " <>
-         "sprzedaży albo ponad 2000 euro (około 8600 zł) w roku kalendarzowym na jednej " <>
+         "sprzedaży albo ponad 2000 euro w roku kalendarzowym na jednej " <>
          "platformie, przekazuje ona urzędowi skarbowemu dane o twojej sprzedaży. Sam " <>
          "raport nie oznacza, że musisz zapłacić podatek."},
       {:cases, tax_cases()},
