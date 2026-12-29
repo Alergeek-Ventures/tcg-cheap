@@ -866,8 +866,10 @@ defmodule TcgCheap.Sealed.Shops.Czechia do
         free_shipping_from: Decimal.new("35"),
         currency: "EUR"
       },
+      # Its product pages name no delivery price for Czechia; they say €20 for
+      # each of the three countries they name one for (2026-12-29).
       "psydeck" => %{
-        shipping_from: Decimal.new("15"),
+        shipping_from: Decimal.new("20"),
         free_shipping_from: nil,
         currency: "EUR",
         price_currency: "CZK"
