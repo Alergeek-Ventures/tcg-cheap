@@ -89,12 +89,17 @@ defmodule TcgCheapWeb.Articles.Netherlands.Bulk do
   # Two cards of the two lowest bands, with their trend as the tile's price:
   # the page's own basis, not a shop's asking price. One common and one
   # uncommon, the classes the page contrasts, so the bulk pair cannot be a
-  # rare card that the contrast side would also claim.
+  # rare card that the contrast side would also claim. The examples on both
+  # sides leave out old cards, whose trend does not say what they cost.
   defp bulk_rows(bands, market) do
     cards =
       Enum.flat_map(bands, fn band ->
         {cards, _more, _count} =
-          Guide.browse(%{query: "", stock: :in, expansion: nil, band: band}, 0, market)
+          Guide.browse(
+            %{query: "", stock: :in, expansion: nil, band: band, rated?: true},
+            0,
+            market
+          )
 
         Enum.filter(cards, &(from_boosters?(&1) and &1.card.rarity in @bulk_rarities))
       end)
@@ -121,6 +126,7 @@ defmodule TcgCheapWeb.Articles.Netherlands.Bulk do
             expansion: nil,
             band: {ceiling, nil},
             rarity: rarity,
+            rated?: true,
             sort: :desc
           },
           0,
@@ -256,7 +262,8 @@ defmodule TcgCheapWeb.Articles.Netherlands.Bulk do
     [
       {:p,
        "Bij bulk staat per zeldzaamheid een kaart uit de twee laagste banden; " <>
-         "boven bulk de duurste kaart op voorraad per zeldzaamheid (" <>
+         "boven bulk de duurste kaart op voorraad per zeldzaamheid vanaf het " <>
+         "Sword & Shield-tijdperk (" <>
          Enum.join(rarities, " en ") <>
          ") boven " <> Format.band_price(ceiling) <> "."}
     ]

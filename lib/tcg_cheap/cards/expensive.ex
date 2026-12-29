@@ -59,6 +59,10 @@ defmodule TcgCheap.Cards.Expensive do
 
   def old_card?(_card), do: false
 
+  @doc "The first release day of the cards whose trend prices them (`old_card?/1`)."
+  @spec since() :: Date.t()
+  def since, do: @since
+
   @doc """
   The example behind the caveat beside an old card's trend: its trend and the
   cheapest copy's price, in euro, and the day they were recorded, as recorded
