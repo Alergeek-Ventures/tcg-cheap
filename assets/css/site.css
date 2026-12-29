@@ -149,6 +149,15 @@
 .guide-world .site-footer a:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
 .guide-world .site-footer a:active { color: var(--orange); }
 @media (hover: hover) and (pointer: fine) { .guide-world .site-footer a:hover { color: var(--orange); } }
+/* Twice the gap above and below, less the 1rem the links' 3rem rows leave around their text. */
+.guide-world .site-footer-social { --gap: 1.5rem; display: flex; gap: var(--gap); justify-content: center; margin-block: calc(2 * var(--gap) - 1rem); }
+.guide-world .site-footer .site-footer-social a { border-radius: 50%; margin: 0; min-block-size: 0; padding: 0; }
+.guide-world .site-footer-social img { display: block; }
+.guide-world .site-footer-social a:active img { scale: .94; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .guide-world .site-footer-social img { transition: translate .15s ease-out; }
+  .guide-world .site-footer-social a:hover img { translate: 0 -3px; }
+}
 
 /* Cookie notice: bottom left, beside the report button. */
 .cookie-notice { --ink: #201d19; --orange: #b54125; --muted: #6d6256; background: #fffdf8; border: 1px solid var(--ink); box-shadow: .25rem .25rem 0 var(--ink); color: var(--ink); font: .875rem/1.5 "Azeret Mono", ui-monospace, monospace; inset-block-end: max(1rem, env(safe-area-inset-bottom)); inset-inline: 1rem auto; max-inline-size: 24rem; padding: .75rem 1rem; position: fixed; z-index: 10; }

@@ -311,25 +311,35 @@ defmodule TcgCheapWeb.SiteComponents do
             <li :if={Paths.page(:bot)}>
               <.link navigate={Paths.page(:bot)}>{gettext("Dla sklepów: nasz bot")}</.link>
             </li>
-            <%!-- The profiles are in Polish, so only Poland's pages lead to them. --%>
-            <li :if={@poland?}>
-              <a
-                href={SEO.profiles().tiktok}
-                rel="me"
-                data-track="social_profile_opened"
-                data-track-to="tiktok"
-              >{dgettext("poland", "TCG Cheap na TikToku")}</a>
-            </li>
-            <li :if={@poland?}>
-              <a
-                href={SEO.profiles().facebook}
-                rel="me"
-                data-track="social_profile_opened"
-                data-track-to="facebook"
-              >{dgettext("poland", "TCG Cheap na Facebooku")}</a>
-            </li>
           </ul>
         </nav>
+      </div>
+      <%!-- The profiles are in Polish, so only Poland's pages lead to them. --%>
+      <div :if={@poland?} id="site-footer-social" class="site-footer-social">
+        <a
+          href={SEO.profiles().tiktok}
+          rel="me"
+          data-track="social_profile_opened"
+          data-track-to="tiktok"
+        ><img
+          src={~p"/images/brands/tiktok-icon.svg"}
+          alt={dgettext("poland", "TCG Cheap na TikToku")}
+          width="44"
+          height="44"
+          loading="lazy"
+        /></a>
+        <a
+          href={SEO.profiles().facebook}
+          rel="me"
+          data-track="social_profile_opened"
+          data-track-to="facebook"
+        ><img
+          src={~p"/images/brands/facebook-icon.svg"}
+          alt={dgettext("poland", "TCG Cheap na Facebooku")}
+          width="44"
+          height="44"
+          loading="lazy"
+        /></a>
       </div>
       <%!-- Visitors abroad buy from shops in another country: say once we are none of them. --%>
       <p :if={!@poland?} id="site-footer-about" class="site-footer-about">
