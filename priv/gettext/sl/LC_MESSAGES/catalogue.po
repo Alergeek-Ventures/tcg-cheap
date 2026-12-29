@@ -308,6 +308,14 @@ msgstr[1] "True Mystery (5 kart)"
 msgstr[2] "True Mystery (5 kart)"
 msgstr[3] "True Mystery (5 kart)"
 
+#. booster
+msgid "Collect 151 Gathering (5 kart)"
+msgid_plural "Collect 151 Gathering (5 kart)"
+msgstr[0] "Collect 151 Gathering (5 kart)"
+msgstr[1] "Collect 151 Gathering (5 kart)"
+msgstr[2] "Collect 151 Gathering (5 kart)"
+msgstr[3] "Collect 151 Gathering (5 kart)"
+
 #. card
 msgid "Matching reverse holo card (random, matches the figure)"
 msgstr "karta reverse holo, ki ustreza figurici (naključna)"
@@ -1283,6 +1291,14 @@ msgstr[0] "naključnih kart iz seta Explosive Flame Walker"
 msgstr[1] "naključna karta iz seta Explosive Flame Walker"
 msgstr[2] "naključni karti iz seta Explosive Flame Walker"
 msgstr[3] "naključne karte iz seta Explosive Flame Walker"
+
+#. contents item
+msgid "losowa karta z dodatku Miracle Twin"
+msgid_plural "losowa karta z dodatku Miracle Twin"
+msgstr[0] "naključnih kart iz seta Miracle Twin"
+msgstr[1] "naključna karta iz seta Miracle Twin"
+msgstr[2] "naključni karti iz seta Miracle Twin"
+msgstr[3] "naključne karte iz seta Miracle Twin"
 
 #. contents item
 msgid "losowa karta z dodatku Fearless Terastal (w tym 1 holo)"
