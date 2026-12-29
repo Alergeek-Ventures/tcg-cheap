@@ -29,7 +29,7 @@ defmodule TcgCheapWeb.ListingComponents do
     if offer && price != Format.price(Cards.Guide.primary(page).cheapest.price),
       do:
         gettext("Taniej w innej wersji (%{print}): %{price} – %{shop}",
-          print: print_label(offer, page.card.name),
+          print: print_note(offer, page.card.name),
           price: price,
           shop: card_shop_name(offer)
         )
@@ -55,6 +55,18 @@ defmodule TcgCheapWeb.ListingComponents do
   end
 
   def print_label(%{variant: variant}, _card_name), do: card_variant_label(variant)
+
+  @doc """
+  What sets an offer that a page names as a price apart from an ordinary copy
+  in good condition: its print, unless it is the normal one, and the condition
+  its title states ("reverse holo, Light Played"); nil when nothing does.
+  """
+  @spec print_note(map(), String.t()) :: String.t() | nil
+  def print_note(offer, card_name) do
+    print = if offer.variant != :normal, do: print_label(offer, card_name)
+    notes = Enum.reject([print, condition_label(offer.condition)], &is_nil/1)
+    if notes != [], do: Enum.join(notes, ", ")
+  end
 
   @doc "Whether an offer's print of the named card is a patterned reverse holo, as its title names it."
   @spec patterned?(map(), String.t()) :: boolean()

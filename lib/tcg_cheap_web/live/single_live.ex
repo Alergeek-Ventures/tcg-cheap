@@ -60,9 +60,9 @@ defmodule TcgCheapWeb.SingleLive do
            # The badge its preview draws too.
            badge: badge,
            no_price?: no_price?(primary, badge),
-           # The answer's print, unless the badge itself names it.
-           print:
-             if(!Cards.Guide.misread_unknown?(page, primary), do: primary_print(primary, card)),
+           # The answer's print, unless the badge itself names it, and the
+           # condition its shop states.
+           print: answer_print(page, primary),
            # The verdict is about one printing; a cheaper other one is named.
            cheaper_line: cheaper_printing_line(page),
            # A card with a shop at home, or none in stock, keeps the delivery in
@@ -116,8 +116,19 @@ defmodule TcgCheapWeb.SingleLive do
     end
   end
 
-  defp primary_print(%{cheapest: %{} = offer}, card), do: print_label(offer, card.name)
-  defp primary_print(%{variant: variant}, _card), do: card_variant_label(variant)
+  defp answer_print(page, %{cheapest: offer} = primary) do
+    print =
+      cond do
+        Cards.Guide.misread_unknown?(page, primary) -> nil
+        offer -> print_label(offer, page.card.name)
+        true -> card_variant_label(primary.variant)
+      end
+
+    case Enum.reject([print, offer && condition_label(offer.condition)], &is_nil/1) do
+      [] -> nil
+      terms -> join_terms(terms)
+    end
+  end
 
   # Said once: not where the badge already does. A patterned print has a
   # sentence of its own.
@@ -323,9 +334,7 @@ defmodule TcgCheapWeb.SingleLive do
                 id="single-lowest-price"
                 offer={@lowest.cheapest}
                 shop={card_shop_name(@lowest.cheapest)}
-                print={
-                  if(@lowest.variant != :normal, do: print_label(@lowest.cheapest, @page.card.name))
-                }
+                print={print_note(@lowest.cheapest, @page.card.name)}
               />
               <p class="product-facts">
                 {if(@page.card.rarity,
@@ -384,7 +393,11 @@ defmodule TcgCheapWeb.SingleLive do
                 </span>
               </:header>
               <p
-                :if={@print && (@primary.variant != :normal || @cheaper_line)}
+                :if={
+                  @print &&
+                    (@primary.variant != :normal || @cheaper_line ||
+                       (@primary.cheapest && @primary.cheapest.condition))
+                }
                 class="guide-note"
               >
                 {@print}

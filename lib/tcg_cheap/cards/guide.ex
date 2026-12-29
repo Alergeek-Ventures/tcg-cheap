@@ -1425,6 +1425,7 @@ defmodule TcgCheap.Cards.Guide do
           :market_prices,
           :shop,
           :variant,
+          :condition,
           :in_stock,
           :grading
         ])
