@@ -402,47 +402,11 @@ defmodule TcgCheap.Cards.Matcher do
           no_rival?(category, card, parsed, index)
       end)
 
-    # Check every independent label against the final identity, not the union
-    # of candidates: two contradictory labels cannot validate each other.
-    possible_sets =
-      if agreed == [],
-        do: Enum.map(sets, fn {set, _} -> set.id end),
-        else: Enum.map(agreed, & &1.set)
-
     conflict =
       Enum.any?(agreed, &unpriced_foil?(&1, parsed)) or
-        (possible_sets != [] and not title_decided and
-           not Enum.any?(possible_sets, fn id ->
-             Enum.all?(named ++ promo_labels, &related_set?(id, &1.id)) and
-               category_agrees?(id, category)
-           end))
+        (not title_decided and sets_conflict?(sets, agreed, named ++ promo_labels, category))
 
-    parsed = Map.put(parsed, :set_conflict, conflict)
-
-    parsed =
-      case agreed do
-        [card] ->
-          name = Map.get(card, :misspelt, card.name)
-
-          residual =
-            parsed
-            |> title_without_code(card, index)
-            |> print_words(name)
-            |> without_promo_foil(card.set)
-
-          Map.merge(parsed, %{
-            not_a_card: Regex.match?(not_card_regex(), residual),
-            variant:
-              if(set_holo_promo?(residual, card.set),
-                do: :special,
-                else: variant_without_name(parsed, residual)
-              )
-          })
-
-        _ ->
-          parsed
-      end
-
+    parsed = parsed |> Map.put(:set_conflict, conflict) |> with_card_print(agreed, index)
     result = result(parsed, sets, cards)
 
     Map.merge(parsed, %{
@@ -451,6 +415,45 @@ defmodule TcgCheap.Cards.Matcher do
       candidates: Enum.map(cards, &Map.drop(&1, [:card])),
       result: result
     })
+  end
+
+  # Check every independent label against the final identity, not the union
+  # of candidates: two contradictory labels cannot validate each other.
+  defp sets_conflict?(sets, agreed, labels, category) do
+    possible_sets =
+      if agreed == [],
+        do: Enum.map(sets, fn {set, _} -> set.id end),
+        else: Enum.map(agreed, & &1.set)
+
+    possible_sets != [] and
+      not Enum.any?(possible_sets, fn id ->
+        Enum.all?(labels, &related_set?(id, &1.id)) and category_agrees?(id, category)
+      end)
+  end
+
+  # Once one card is found, the words left without its name and code tell its
+  # print, and whether the title sells a single card at all.
+  defp with_card_print(parsed, [card], index) do
+    name = Map.get(card, :misspelt, card.name)
+
+    residual =
+      parsed
+      |> title_without_code(card, index)
+      |> print_words(name)
+      |> without_promo_foil(card.set)
+
+    Map.merge(parsed, %{
+      not_a_card: Regex.match?(not_card_regex(), residual),
+      variant: card_variant(parsed, residual, card.set)
+    })
+  end
+
+  defp with_card_print(parsed, _agreed, _index), do: parsed
+
+  defp card_variant(parsed, residual, set) do
+    if set_holo_promo?(residual, set),
+      do: :special,
+      else: variant_without_name(parsed, residual)
   end
 
   # The title without the code and number that found the card: "(LOT 158)" is
