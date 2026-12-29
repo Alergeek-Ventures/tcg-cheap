@@ -347,18 +347,21 @@ defmodule TcgCheap.Sealed do
   @doc """
   Every current offer, or only those of the given products (see the module
   documentation). `select:` reads only these offer fields (besides `id`,
-  `shop` and `last_seen_at`).
+  `shop` and `last_seen_at`); `filter:` (an Ash filter) leaves the other
+  offers in the database.
   """
   @spec current_offers(DateTime.t(), [Ecto.UUID.t()] | :all, keyword()) :: [Offer.t()]
   def current_offers(%DateTime{} = now, product_ids \\ :all, opts \\ []) do
     since = DateTime.add(now, -@current_for_seconds, :second)
     latest = latest_shop_fetches!(since)
 
-    read =
+    query =
       case Keyword.fetch(opts, :select) do
-        {:ok, fields} -> [query: [select: [:shop, :last_seen_at | fields]]]
+        {:ok, fields} -> [select: [:shop, :last_seen_at | fields]]
         :error -> []
       end
+
+    read = [query: query ++ Keyword.take(opts, [:filter])]
 
     offers =
       case product_ids do
