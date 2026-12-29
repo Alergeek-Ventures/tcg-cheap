@@ -205,8 +205,10 @@ defmodule TcgCheap.Sealed.Shops.Netherlands do
       currency: "EUR",
       country: "NL",
       max_pages: 10,
-      shipping_from: nil,
-      free_shipping_from: nil,
+      # Its product pages (2026-12-29): "NL: Verzendkosten vanaf € 5,95. Gratis
+      # verzending bij besteding van € 149,-".
+      shipping_from: Decimal.new("5.95"),
+      free_shipping_from: Decimal.new("149"),
       pickup_city: nil
     },
     %Shop{
