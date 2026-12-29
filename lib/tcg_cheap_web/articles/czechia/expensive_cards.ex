@@ -34,7 +34,7 @@ defmodule TcgCheapWeb.Articles.Czechia.ExpensiveCards do
   @description_limit 160
 
   @description "Nejdražší Pokémon karty od éry Sword & Shield (listopad 2019) podle " <>
-                 "trendu Cardmarketu: ceny, edice a obchody, které je mají skladem."
+                 "trendu Cardmarketu: ceny, sety a obchody, které je mají skladem."
 
   @impl true
   def description(nil), do: @description
@@ -44,7 +44,7 @@ defmodule TcgCheapWeb.Articles.Czechia.ExpensiveCards do
   def description(%{rows: %{cards: [%{price: %Decimal{} = price} = first | _]}}) do
     full =
       "Nejdražší karta od éry Sword & Shield (listopad 2019) je podle trendu Cardmarketu " <>
-        "#{first.name} za #{Format.price(price)}. Žebříček karet s cenami a edicemi."
+        "#{first.name} za #{Format.price(price)}. Žebříček karet s cenami a sety."
 
     if String.length(full) <= @description_limit, do: full, else: @description
   end
@@ -71,16 +71,16 @@ defmodule TcgCheapWeb.Articles.Czechia.ExpensiveCards do
     %{
       lead:
         "Nejdražší karta od éry Sword & Shield (listopad 2019) je podle trendu Cardmarketu " <>
-          "%{name} z edice %{set}: %{price}. " <>
+          "%{name} ze setu %{set}: %{price}. " <>
           "Nejlevnější nabídka skladem: %{shop}.",
       lead_no_offer:
         "Nejdražší karta od éry Sword & Shield (listopad 2019) je podle trendu Cardmarketu " <>
-          "%{name} z edice %{set}: %{price}. " <>
+          "%{name} ze setu %{set}: %{price}. " <>
           "Dnes ji nemá skladem žádný sledovaný obchod.",
       lead_empty: "Dnes nemá v našich datech trend žádná anglická karta.",
       lead_cardmarket:
         "Nejdražší karta od éry Sword & Shield (listopad 2019) je podle trendu Cardmarketu " <>
-          "%{name} z edice %{set}: %{price}. " <>
+          "%{name} ze setu %{set}: %{price}. " <>
           "Žádný sledovaný obchod ji dnes nemá skladem, proto u karet není nabídka.",
       market_unknown: "bez trendu Cardmarket",
       no_offer: "žádná nabídka obchodu",
