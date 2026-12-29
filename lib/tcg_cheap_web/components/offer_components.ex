@@ -54,17 +54,37 @@ defmodule TcgCheapWeb.OfferComponents do
 
   @doc """
   The shop in a page's opening sentence, which is read without the page: a price
-  at a shop at home says there that it is without delivery, as any other price
-  with no delivery in it ("Gralnia, bez dostawy").
+  at a shop at home says there that it is without delivery, or that its delivery
+  is free, as any other price with no delivery in it ("Gralnia, bez dostawy").
   """
   @spec quoted_shop_name(map(), String.t() | nil) :: String.t()
   def quoted_shop_name(offer, note),
-    do: shop_name(offer) <> ", " <> (note || gettext("bez dostawy"))
+    do: shop_name(offer) <> ", " <> (note || bare_price_note(offer))
 
   @doc "What `card_shop_name/1` adds to the shop's name, nil for none."
   @spec card_shop_note(map()) :: String.t() | nil
   def card_shop_note(offer) do
-    if item_price?(offer), do: gettext("bez dostawy"), else: delivered_term(offer)
+    if item_price?(offer), do: bare_price_note(offer), else: delivered_term(offer)
+  end
+
+  # What to say of an item price: that nothing is added to it where it alone
+  # reaches the shop's free delivery.
+  defp bare_price_note(offer),
+    do: if(free_delivery?(offer), do: gettext("z darmową dostawą"), else: gettext("bez dostawy"))
+
+  @doc "Whether an offer's item price reaches by itself the order value the shop delivers free from."
+  @spec free_delivery?(map()) :: boolean()
+  def free_delivery?(%{shop: key, price: price}) do
+    market = Region.current().market
+    {:ok, shop} = Shops.fetch(key)
+
+    free_from =
+      case Market.terms({:ok, shop}, market) do
+        :domestic -> shop.free_shipping_from
+        terms -> Market.free_delivery_from(terms, market, Date.utc_today())
+      end
+
+    free_from != nil and Decimal.gte?(price, free_from)
   end
 
   @doc "Whether a card's price has no delivery in it: a shop at home's, or a shop abroad's item price."

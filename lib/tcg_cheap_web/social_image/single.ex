@@ -116,9 +116,14 @@ defmodule TcgCheapWeb.SocialImage.Single do
     # shop at home has no delivery in its shop price; its shop line says so too.
     notes =
       cond do
-        cheaper = ListingComponents.cheaper_printing_line(page) -> [cheaper]
-        cheapest && page.abroad_only? -> [gettext("Cena bez dostawy")]
-        true -> []
+        cheaper = ListingComponents.cheaper_printing_line(page) ->
+          [cheaper]
+
+        cheapest && page.abroad_only? && !OfferComponents.free_delivery?(cheapest) ->
+          [gettext("Cena bez dostawy")]
+
+        true ->
+          []
       end
 
     Answer.stack(badge, price, line, notes, x, width)

@@ -4666,6 +4666,11 @@ msgstr "Frakt från %{amount}."
 msgid "bez dostawy"
 msgstr "utan frakt"
 
+#: lib/tcg_cheap_web/components/offer_components.ex:80
+#, elixir-autogen, elixir-format
+msgid "z darmową dostawą"
+msgstr "med fri frakt"
+
 #: lib/tcg_cheap_web/components/offer_components.ex:452
 #, elixir-autogen
 msgid "dostawa"
@@ -4680,6 +4685,11 @@ msgstr "Cardmarket-trend, utan frakt"
 #, elixir-autogen, elixir-format
 msgid "%{name} %{number}: od %{price} bez dostawy."
 msgstr "%{name} %{number}: från %{price} utan frakt."
+
+#: lib/tcg_cheap_web/seo/single.ex:182
+#, elixir-autogen, elixir-format
+msgid "%{name} %{number}: od %{price} z darmową dostawą."
+msgstr "%{name} %{number}: från %{price} med fri frakt."
 
 #: lib/tcg_cheap_web/live/single_live.ex:324
 #: lib/tcg_cheap_web/live/single_live.ex:402
