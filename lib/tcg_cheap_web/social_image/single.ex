@@ -99,11 +99,18 @@ defmodule TcgCheapWeb.SocialImage.Single do
     # The badge the card's page shows, worded by the page itself.
     badge = ListingComponents.card_badge(page)
 
+    # Another print costs less: its note says so, and this one is not the cheapest.
+    cheaper = ListingComponents.cheaper_printing_line(page)
+
     {price, line} =
       case {cheapest, cardmarket_answer(page)} do
         {%{price: price}, _cardmarket} ->
           {{Format.price(price), 104, :ink},
-           gettext("najtaniej teraz: %{shop}", shop: OfferComponents.card_shop_name(cheapest))}
+           if(cheaper,
+             do: OfferComponents.card_shop_name(cheapest),
+             else:
+               gettext("najtaniej teraz: %{shop}", shop: OfferComponents.card_shop_name(cheapest))
+           )}
 
         {nil, {value, label}} ->
           {{value, 68, :muted}, label}
@@ -116,7 +123,7 @@ defmodule TcgCheapWeb.SocialImage.Single do
     # shop at home has no delivery in its shop price; its shop line says so too.
     notes =
       cond do
-        cheaper = ListingComponents.cheaper_printing_line(page) ->
+        cheaper ->
           [cheaper]
 
         cheapest && page.abroad_only? && !OfferComponents.free_delivery?(cheapest) ->

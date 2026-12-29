@@ -90,9 +90,7 @@ defmodule TcgCheapWeb.SEO.Single do
 
         SEO.fit_description([
           card_description(page, card.name, printed, answer),
-          unless(Cards.Guide.misread_unknown?(page, answer),
-            do: verdict_sentence(answer.verdict)
-          ),
+          if(rated_print?(page, answer), do: verdict_sentence(answer.verdict)),
           gettext("Ceny, stan i warianty karty.")
         ])
 
@@ -113,6 +111,13 @@ defmodule TcgCheapWeb.SEO.Single do
           gettext("Teraz żaden sklep nie ma tej karty na stanie.")
         ])
     end
+  end
+
+  # The page rates one print alone, so the price of another one stands without
+  # a verdict here too.
+  defp rated_print?(page, answer) do
+    answer.variant == Cards.Guide.primary(page).variant and
+      not Cards.Guide.misread_unknown?(page, answer)
   end
 
   # Only graded copies are in stock.

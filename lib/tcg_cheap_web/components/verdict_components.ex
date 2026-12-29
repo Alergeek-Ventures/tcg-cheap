@@ -302,6 +302,10 @@ defmodule TcgCheapWeb.VerdictComponents do
     default: nil,
     doc: "the shop's delivery, a line under the shop that stays above the link to it"
 
+  attr :cheapest?, :boolean,
+    default: true,
+    doc: "false where the page names a cheaper offer beside it, a card's other print"
+
   def verdict_now(assigns) do
     assigns = assign(assigns, :note, assigns.offer && shop_note(assigns.offer, assigns.card?))
 
@@ -310,10 +314,10 @@ defmodule TcgCheapWeb.VerdictComponents do
       <div>
         <p id={"#{@prefix}-price"} class="verdict-price">{Format.price(@offer.price)}</p>
         <p id={"#{@prefix}-shop"} class="verdict-shop">
-          {if(@preorder?,
+          <span :if={@cheapest?}>{if(@preorder?,
             do: gettext("najtaniej w przedsprzedaży:"),
             else: gettext("najtaniej teraz:")
-          )}&nbsp;<strong>{shop_name(@offer)}</strong><span :if={@note}>, {@note}</span>
+          )}&nbsp;</span><strong>{shop_name(@offer)}</strong><span :if={@note}>, {@note}</span>
         </p>
         <p :if={@delivery} id={"#{@prefix}-delivery"} class="guide-note verdict-delivery">
           {@delivery}

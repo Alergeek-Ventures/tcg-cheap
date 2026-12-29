@@ -407,6 +407,7 @@ defmodule TcgCheapWeb.SingleLive do
                 offer={@primary.cheapest}
                 prefix="single"
                 delivery={card_delivery_line(@primary.cheapest)}
+                cheapest?={!@cheaper_line}
                 card?
               />
               <p :if={@cheaper_line} id="single-cheaper-printing" class="verdict-reason">
