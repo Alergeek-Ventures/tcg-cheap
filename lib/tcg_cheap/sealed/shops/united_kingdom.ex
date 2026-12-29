@@ -164,6 +164,9 @@ defmodule TcgCheap.Sealed.Shops.UnitedKingdom do
         "japanese",
         "korean"
       ],
+      # A damaged box is stated only in the description ("Condition: Four small
+      # tears on the front … The price has been reduced to reflect this.").
+      excluded_description_phrases: ["small tears", "price has been reduced"],
       product_path: @product,
       currency: "GBP",
       country: "GB",

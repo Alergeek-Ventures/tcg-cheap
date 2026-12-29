@@ -599,6 +599,9 @@ defmodule TcgCheap.Sealed.Shops.Poland do
       host: "oscg.pl",
       source: WooCommerce,
       category: "44",
+      # The description of a damaged copy opens with "Produkt z Kategorii
+      # Outlet" and names its flaw ("Wada produktu – delikatnie naderwana folia").
+      excluded_description_phrases: ["produkt z kategorii outlet", "wada produktu"],
       product_path: @produkt,
       max_pages: 5,
       shipping_from: nil,
