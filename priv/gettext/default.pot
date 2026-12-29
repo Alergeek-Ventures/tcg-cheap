@@ -3507,7 +3507,7 @@ msgstr ""
 
 #: lib/tcg_cheap_web/live/booster_price_live.ex:312
 #, elixir-autogen, elixir-format
-msgid "Cena pudełka to jego typowa cena: mediana cen samego pudełka, bez dostawy, w sklepach, które je mają, a gdy mają je tylko sklepy za granicą – z dostawą. Porównujemy ją z typową ceną boostera z tego samego setu. Gdy pudełko ma mniej niż trzy sklepy, porównujemy najniższą cenę pudełka z najniższą ceną boostera."
+msgid "Pudełko porównujemy z boosterami z tego samego setu po cenach bez dostawy: jego typową cenę (medianę ze sklepów, które je mają) z typową ceną boostera. Gdy pudełko ma mniej niż trzy sklepy, porównujemy najniższą cenę pudełka z najniższą ceną boostera."
 msgstr ""
 
 #: lib/tcg_cheap_web/live/booster_price_live.ex:394
@@ -3983,6 +3983,11 @@ msgstr ""
 #: lib/tcg_cheap_web/live/booster_price_live.ex:586
 #, elixir-autogen, elixir-format
 msgid "mało sklepów, liczymy najniższe ceny"
+msgstr ""
+
+#: lib/tcg_cheap_web/live/booster_price_live.ex:590
+#, elixir-autogen, elixir-format
+msgid "ceny bez dostawy"
 msgstr ""
 
 #: lib/tcg_cheap_web/live/booster_price_live.ex:1072

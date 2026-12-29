@@ -77,7 +77,7 @@ defmodule TcgCheapWeb.BoosterPriceLive do
             shelf
             |> Enum.map(&elem(&1, 0))
             |> Enum.filter(& &1.extra)
-            |> Enum.sort_by(&(-ratio(&1.extra, &1.price))),
+            |> Enum.sort_by(&(-ratio(&1.extra, &1.item_price))),
           groups: groups(entries),
           fallback:
             examples
@@ -230,7 +230,7 @@ defmodule TcgCheapWeb.BoosterPriceLive do
                   <p class="boosters-today-text">
                     {gettext(
                       "Pojedynczy booster kosztuje tu %{single}. Ciemna część paska to boostery z pudełka po tej cenie, pomarańczowa to dopłata.",
-                      single: shelf_price(@latest_booster)
+                      single: compared_price(@latest_booster)
                     )
                     |> glue_short_words()}
                   </p>
@@ -310,7 +310,7 @@ defmodule TcgCheapWeb.BoosterPriceLive do
                   </li>
                   <li>
                     {gettext(
-                      "Cena pudełka to jego typowa cena: mediana cen samego pudełka, bez dostawy, w sklepach, które je mają, a gdy mają je tylko sklepy za granicą – z dostawą. Porównujemy ją z typową ceną boostera z tego samego setu. Gdy pudełko ma mniej niż trzy sklepy, porównujemy najniższą cenę pudełka z najniższą ceną boostera."
+                      "Pudełko porównujemy z boosterami z tego samego setu po cenach bez dostawy: jego typową cenę (medianę ze sklepów, które je mają) z typową ceną boostera. Gdy pudełko ma mniej niż trzy sklepy, porównujemy najniższą cenę pudełka z najniższą ceną boostera."
                     )}
                   </li>
                   <li>
@@ -525,7 +525,7 @@ defmodule TcgCheapWeb.BoosterPriceLive do
   # so boxes of any price compare by share. A box cheaper than its boosters
   # shows the saving as an outline past its price.
   defp extras_chart(assigns) do
-    top = assigns.boxes |> Enum.map(&max(1.0, ratio(&1.loose, &1.price))) |> Enum.max()
+    top = assigns.boxes |> Enum.map(&max(1.0, ratio(&1.loose, &1.item_price))) |> Enum.max()
     assigns = assign(assigns, top: top)
 
     ~H"""
@@ -542,14 +542,14 @@ defmodule TcgCheapWeb.BoosterPriceLive do
           </a>
           <span
             class="boosters-extras-track"
-            style={"--loose: #{Float.round(min(1.0, ratio(box.loose, box.price)) / @top, 4)}; --extra: #{Float.round(abs(ratio(box.extra, box.price)) / @top, 4)}"}
+            style={"--loose: #{Float.round(min(1.0, ratio(box.loose, box.item_price)) / @top, 4)}; --extra: #{Float.round(abs(ratio(box.extra, box.item_price)) / @top, 4)}"}
           >
             <span class="boosters-extras-loose"></span>
             <span class={[
               "boosters-extras-rest",
               if(Decimal.negative?(box.extra), do: "is-saving", else: "is-extra")
             ]}></span>
-            <strong>{whole(box.price)}</strong>
+            <strong>{whole(box.item_price)}</strong>
           </span>
           <span class="boosters-extras-note">{extra_line(box)}</span>
         </li>
@@ -577,7 +577,7 @@ defmodule TcgCheapWeb.BoosterPriceLive do
         true ->
           gettext("dopłata %{amount} (%{percent}% ceny)",
             amount: whole(box.extra),
-            percent: round(ratio(box.extra, box.price) * 100)
+            percent: round(ratio(box.extra, box.item_price) * 100)
           )
       end
 
@@ -586,8 +586,15 @@ defmodule TcgCheapWeb.BoosterPriceLive do
         do: " · " <> gettext("mało sklepów, liczymy najniższe ceny"),
         else: ""
 
-    loose <> " · " <> rest <> few
+    # The one row whose price differs from the product's page says why.
+    bare = if bare_basis?(box), do: " · " <> gettext("ceny bez dostawy"), else: ""
+
+    loose <> " · " <> rest <> few <> bare
   end
+
+  # Only shops abroad have the box, so its price elsewhere has delivery in it,
+  # while a box is compared with its boosters without.
+  defp bare_basis?(box), do: not Decimal.equal?(box.item_price, box.price)
 
   attr :entry, :map, required: true
   attr :logos, :map, required: true
@@ -782,6 +789,13 @@ defmodule TcgCheapWeb.BoosterPriceLive do
     if box.few_shops?,
       do: gettext("od %{price}", price: Format.shop_price(box.verdict.cheapest.price)),
       else: gettext("zwykle %{price}", price: whole(box.price))
+  end
+
+  # The booster's price the boxes are compared with, without delivery.
+  defp compared_price(box) do
+    if box.few_shops?,
+      do: gettext("od %{price}", price: Format.shop_price(box.item_price)),
+      else: gettext("zwykle %{price}", price: whole(box.item_price))
   end
 
   attr :page, :map, required: true
@@ -1023,7 +1037,7 @@ defmodule TcgCheapWeb.BoosterPriceLive do
     base("booster-bundle", gettext("Booster Bundle"), box)
     |> Map.merge(%{
       what: gettext("Sześć boosterów w kartonowym pudełku. Bez dodatków."),
-      today: List.wrap(box && box.extra && bundle_note(box)),
+      today: List.wrap(box && box.extra && box |> bundle_note() |> with_basis(box)),
       yes: gettext("wychodzi taniej niż sześć boosterów osobno."),
       no: gettext("wychodzi drożej. Wtedy weź pojedyncze.")
     })
@@ -1070,7 +1084,7 @@ defmodule TcgCheapWeb.BoosterPriceLive do
         gettext(
           "36 boosterów w zafoliowanym kartonie. Wychodzi tylko do zwykłych setów, sety specjalne go nie mają. Do niektórych setów jest też Enhanced Booster Display z dodatkową kartą promo."
         ),
-      today: List.wrap(box && box.extra && box_per_booster(box)),
+      today: List.wrap(box && box.extra && box |> box_per_booster() |> with_basis(box)),
       yes: gettext("otwierasz dużo albo bierzesz karton na spółkę ze znajomymi."),
       no: gettext("nie chcesz wydawać kilkuset złotych na jeden set.")
     })
@@ -1078,7 +1092,7 @@ defmodule TcgCheapWeb.BoosterPriceLive do
 
   # Typical against typical; with few shops, cheapest against cheapest.
   defp box_per_booster(box) do
-    per = Format.price(box.price |> Decimal.div(box.boosters) |> Decimal.round(2))
+    per = Format.price(box.item_price |> Decimal.div(box.boosters) |> Decimal.round(2))
 
     if box.few_shops?,
       do:
@@ -1103,7 +1117,13 @@ defmodule TcgCheapWeb.BoosterPriceLive do
         ),
       unique: gettext("karta promo pokazana na opakowaniu."),
       today:
-        Enum.filter([box && box.extra && extra_note(box), premium && premium_note(premium)], & &1),
+        Enum.filter(
+          [
+            box && box.extra && box |> extra_note() |> with_basis(box),
+            premium && premium_note(premium)
+          ],
+          & &1
+        ),
       cards: own_cards(box),
       compare: compare(all, box),
       yes:
@@ -1136,7 +1156,7 @@ defmodule TcgCheapWeb.BoosterPriceLive do
     |> Map.merge(%{
       what: gettext("Trzy boostery i karta promo w jednym opakowaniu."),
       unique: gettext("karta promo z opakowania."),
-      today: List.wrap(box && box.extra && extra_note(box)),
+      today: List.wrap(box && box.extra && box |> extra_note() |> with_basis(box)),
       cards: own_cards(box),
       compare: compare(all, box),
       yes:
@@ -1155,7 +1175,7 @@ defmodule TcgCheapWeb.BoosterPriceLive do
           "Pudełko na turniej przedpremierowy: gotowa talia 40 kart i cztery boostery, którymi ją ulepszasz. Przed premierą kupisz je tylko jako wejściówkę na prerelease, po premierze trafia do zwykłej sprzedaży. Talia 40 kart służy do krótszej odmiany gry; do zwykłej gry 60 kartami są gotowe talie, na przykład League Battle Deck."
         ),
       unique: gettext("jedna z czterech kart promo przygotowanych do tego pudełka."),
-      today: List.wrap(box && box.extra && extra_note(box)),
+      today: List.wrap(box && box.extra && box |> extra_note() |> with_basis(box)),
       yes: gettext("idziesz na prerelease albo chcesz od razu zagrać z kimś krótką partię."),
       no: gettext("chcesz tylko otwierać boostery.")
     })
@@ -1178,7 +1198,8 @@ defmodule TcgCheapWeb.BoosterPriceLive do
         gettext(
           "karta promo. Poza nim ma ją tylko Pokémon Center Elite Trainer Box, wersja ze sklepu wydawcy. Tamta ma 11 boosterów zamiast 9 i drugą kartę promo, z logo Pokémon Center."
         ),
-      today: Enum.filter([box && box.extra && extra_note(box), more], & &1),
+      today:
+        Enum.filter([box && box.extra && box |> extra_note() |> with_basis(box), more], & &1),
       cards: own_cards(box),
       compare: compare(all, box),
       yes:
@@ -1202,7 +1223,7 @@ defmodule TcgCheapWeb.BoosterPriceLive do
       today:
         Enum.filter(
           [
-            box && box.extra && extra_note(box),
+            box && box.extra && box |> extra_note() |> with_basis(box),
             shared &&
               gettext("Ta sama karta %{card} jest też w pudełku %{product}.",
                 card: shared,
@@ -1230,7 +1251,7 @@ defmodule TcgCheapWeb.BoosterPriceLive do
           "Pudełko z kilkoma boosterami i kartą promo, często też z jej dużą wersją. W droższych kolekcjach bywa figurka, przypinka, plakat albo segregator. Najwięcej kolekcji wychodzi do setów specjalnych."
         ),
       unique: gettext("karty promo i gadżety z tego pudełka."),
-      today: List.wrap(box && box.extra && extra_note(box)),
+      today: List.wrap(box && box.extra && box |> extra_note() |> with_basis(box)),
       cards: own_cards(box),
       yes: gettext("chcesz mieć konkretnego Pokémona na półce."),
       no: gettext("liczysz, że karty z pudełka będą coś warte.")
@@ -1324,6 +1345,9 @@ defmodule TcgCheapWeb.BoosterPriceLive do
         )
     end
   end
+
+  defp with_basis(note, box),
+    do: if(bare_basis?(box), do: note <> " " <> gettext("Ceny bez dostawy."), else: note)
 
   # Within half a złoty either way: we say prices in whole złoty.
   defp no_extra?(box), do: Decimal.equal?(Decimal.round(box.extra, 0), 0)
