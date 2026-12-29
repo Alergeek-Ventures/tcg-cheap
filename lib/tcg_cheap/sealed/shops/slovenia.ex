@@ -7,7 +7,7 @@ defmodule TcgCheap.Sealed.Shops.Slovenia do
   """
 
   alias TcgCheap.Sealed.Shop
-  alias TcgCheap.Sealed.ShopFeed.{RajZaIgrace, Shopify, TcgPark, WooCommerce, ZberiVse}
+  alias TcgCheap.Sealed.ShopFeed.{Igraj, RajZaIgrace, Shopify, TcgPark, WooCommerce, ZberiVse}
 
   @shops [
     %Shop{
@@ -131,6 +131,27 @@ defmodule TcgCheap.Sealed.Shops.Slovenia do
       shipping_from: nil,
       free_shipping_from: nil,
       pickup_city: nil
+    },
+    # https://www.igraj.si/pages/pogoji-poslovanja (2026-12-28): "Stroški dostave
+    # preko paketne službe znašajo 4,90 € in so enotni za celo Slovenijo.
+    # POŠTNINA JE BREZPLAČNA PRI NAROČILIH NAD 100€"; it names no price for a
+    # delivery abroad. Orders are picked up at its warehouse in Škofljica.
+    %Shop{
+      key: "igraj",
+      name: "igraj.si",
+      host: "www.igraj.si",
+      source: Igraj,
+      feed_path: "/t/kategorije/zbirateljske-karte/pokemon",
+      # Several products sold together: the four World Championship decks, the
+      # five Lumiose City tins, and a blister's two artworks ("DOUBLE PACK": "2 X
+      # SCARLET AND VIOLET 3-PACK BLISTER"; "3 pack DUAL Blister").
+      excluded_title_phrases: ["set of", "mini tin set", "double pack", "dual blister"],
+      currency: "EUR",
+      country: "SI",
+      max_pages: 8,
+      shipping_from: Decimal.new("4.90"),
+      free_shipping_from: Decimal.new("100"),
+      pickup_city: "Škofljica"
     }
   ]
 
