@@ -340,7 +340,7 @@ defmodule TcgCheapWeb.VerdictComponents do
 
   attr :id, :string, required: true
   attr :offer, :map, required: true
-  attr :shop, :string, required: true, doc: "the shop's name with what its price includes"
+  attr :card?, :boolean, default: false, doc: "as `verdict_now/1` takes it"
   attr :preorder?, :boolean, default: false
   attr :print, :string, default: nil, doc: "a card's print, when it is not the ordinary one"
 
@@ -355,7 +355,8 @@ defmodule TcgCheapWeb.VerdictComponents do
     """
   end
 
-  defp lowest_price_text(%{offer: offer, shop: shop, print: print, preorder?: preorder?}) do
+  defp lowest_price_text(%{offer: offer, print: print, preorder?: preorder?} = assigns) do
+    shop = quoted_shop_name(offer, shop_note(offer, assigns.card?))
     price = Format.price(offer.price) <> if(print, do: " (#{print})", else: "")
     date = offer.last_seen_at |> DateTime.to_date() |> Format.date()
 
