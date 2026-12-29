@@ -99,18 +99,12 @@ defmodule TcgCheapWeb.SocialImage.Single do
     # The badge the card's page shows, worded by the page itself.
     badge = ListingComponents.card_badge(page)
 
-    # Another print costs less: its note says so, and this one is not the cheapest.
     cheaper = ListingComponents.cheaper_printing_line(page)
 
     {price, line} =
       case {cheapest, cardmarket_answer(page)} do
         {%{price: price}, _cardmarket} ->
-          {{Format.price(price), 104, :ink},
-           if(cheaper,
-             do: OfferComponents.card_shop_name(cheapest),
-             else:
-               gettext("najtaniej teraz: %{shop}", shop: OfferComponents.card_shop_name(cheapest))
-           )}
+          {{Format.price(price), 104, :ink}, shop_line(cheapest, cheaper)}
 
         {nil, {value, label}} ->
           {{value, 68, :muted}, label}
@@ -135,6 +129,13 @@ defmodule TcgCheapWeb.SocialImage.Single do
 
     Answer.stack(badge, price, line, notes, x, width)
   end
+
+  # Where another print costs less, its note says so, and this one is not the
+  # cheapest.
+  defp shop_line(offer, nil),
+    do: gettext("najtaniej teraz: %{shop}", shop: OfferComponents.card_shop_name(offer))
+
+  defp shop_line(offer, _cheaper), do: OfferComponents.card_shop_name(offer)
 
   # What the page answers for a card no shop has: its Cardmarket trend, the
   # amount and its label as the page writes them.
