@@ -316,7 +316,7 @@ defmodule TcgCheap.Sealed.ShopFeed.ShopRenter do
   defp description(shop, product, req_options) do
     case ShopFeed.get(shop, product.path, [], req_options,
            pause_ms: @pause_ms,
-           kept_statuses: @gone
+           kept_failures: @gone
          ) do
       {:error, {:http_status, status}} when status in @gone ->
         :unread
