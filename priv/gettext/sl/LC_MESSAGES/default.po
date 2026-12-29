@@ -6061,6 +6061,11 @@ msgstr "%{cards}, ocena"
 
 #: lib/tcg_cheap_web/live/deck_live.ex:358
 #, elixir-autogen, elixir-format
+msgid "Na Cardmarket wyjdzie ok. %{price} taniej, jeśli wszystko kupisz u jednego sprzedawcy."
+msgstr "Na Cardmarketu je približno %{price} ceneje, če vse kupiš pri enem prodajalcu."
+
+#: lib/tcg_cheap_web/live/deck_live.ex:358
+#, elixir-autogen, elixir-format
 msgid "Jeden sprzedawca rzadko ma całą talię. Przy kilku zapłacisz też za kilka przesyłek."
 msgstr "En prodajalec ima redko cel deck. Pri več prodajalcih dostavo plačaš večkrat."
 
@@ -6151,7 +6156,20 @@ msgstr "te karte ne poznamo"
 #: lib/tcg_cheap_web/live/deck_live.ex:548
 #, elixir-autogen, elixir-format
 msgid "w sklepach tylko wersja kolekcjonerska za %{price}"
-msgstr "v trgovinah je samo zbirateljska različica za %{price}"
+msgid_plural "w sklepach tylko wersja kolekcjonerska po %{price}"
+msgstr[0] "v trgovinah je samo zbirateljska različica po %{price}"
+msgstr[1] "v trgovinah je samo zbirateljska različica za %{price}"
+msgstr[2] "v trgovinah je samo zbirateljska različica po %{price}"
+msgstr[3] "v trgovinah je samo zbirateljska različica po %{price}"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:548
+#, elixir-autogen, elixir-format
+msgid "z setu %{set} w sklepach tylko wersja kolekcjonerska za %{price}"
+msgid_plural "z setu %{set} w sklepach tylko wersja kolekcjonerska po %{price}"
+msgstr[0] "iz seta %{set} je v trgovinah samo zbirateljska različica po %{price}"
+msgstr[1] "iz seta %{set} je v trgovinah samo zbirateljska različica za %{price}"
+msgstr[2] "iz seta %{set} je v trgovinah samo zbirateljska različica po %{price}"
+msgstr[3] "iz seta %{set} je v trgovinah samo zbirateljska različica po %{price}"
 
 #: lib/tcg_cheap_web/live/deck_live.ex:553
 #, elixir-autogen, elixir-format
@@ -6161,12 +6179,20 @@ msgstr "danes je nima nobena trgovina, ki jo preverjamo"
 #: lib/tcg_cheap_web/live/deck_live.ex:558
 #, elixir-autogen, elixir-format
 msgid "%{shop} ma ją za %{price} bez dostawy"
-msgstr "%{shop} jo ima za %{price} brez dostave"
+msgid_plural "%{shop} ma ją po %{price} bez dostawy"
+msgstr[0] "%{shop} jo ima po %{price} brez dostave"
+msgstr[1] "%{shop} jo ima za %{price} brez dostave"
+msgstr[2] "%{shop} jo ima po %{price} brez dostave"
+msgstr[3] "%{shop} jo ima po %{price} brez dostave"
 
 #: lib/tcg_cheap_web/live/deck_live.ex:593
 #, elixir-autogen, elixir-format
 msgid "%{shop} ma %{print} za %{price} bez dostawy"
-msgstr "%{shop} ima %{print} za %{price} brez dostave"
+msgid_plural "%{shop} ma %{print} po %{price} bez dostawy"
+msgstr[0] "%{shop} ima %{print} po %{price} brez dostave"
+msgstr[1] "%{shop} ima %{print} za %{price} brez dostave"
+msgstr[2] "%{shop} ima %{print} po %{price} brez dostave"
+msgstr[3] "%{shop} ima %{print} po %{price} brez dostave"
 
 #: lib/tcg_cheap_web/deck_text.ex:9
 #, elixir-autogen, elixir-format
@@ -6218,7 +6244,7 @@ msgstr "Zahtevnost je naša ocena od 0 do 3: več pik pomeni več odločitev v v
 msgid "w tym %{number} karta z Cardmarket"
 msgid_plural "w tym %{number} karty z Cardmarket"
 msgstr[0] "vklj. %{number} kart s Cardmarketa"
-msgstr[1] "vklj. %{number} karta s Cardmarketa"
+msgstr[1] "vklj. %{number} karto s Cardmarketa"
 msgstr[2] "vklj. %{number} karti s Cardmarketa"
 msgstr[3] "vklj. %{number} karte s Cardmarketa"
 

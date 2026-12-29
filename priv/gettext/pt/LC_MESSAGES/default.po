@@ -5941,6 +5941,11 @@ msgstr "%{cards}, estimativa"
 
 #: lib/tcg_cheap_web/live/deck_live.ex:358
 #, elixir-autogen, elixir-format
+msgid "Na Cardmarket wyjdzie ok. %{price} taniej, jeśli wszystko kupisz u jednego sprzedawcy."
+msgstr "No Cardmarket fica cerca de %{price} mais barato, se comprares tudo a um só vendedor."
+
+#: lib/tcg_cheap_web/live/deck_live.ex:358
+#, elixir-autogen, elixir-format
 msgid "Jeden sprzedawca rzadko ma całą talię. Przy kilku zapłacisz też za kilka przesyłek."
 msgstr "Um só vendedor raramente tem o baralho completo. Com vários, pagas portes várias vezes."
 
@@ -5952,7 +5957,7 @@ msgstr "tudo no Cardmarket: cerca de %{price}"
 #: lib/tcg_cheap_web/live/deck_live.ex:559
 #, elixir-autogen, elixir-format
 msgid "do darmowej dostawy brakuje %{price}"
-msgstr "mais %{price} para ter portes grátis"
+msgstr "faltam %{price} para portes grátis"
 
 #: lib/tcg_cheap_web/page_markdown.ex:636
 #, elixir-autogen, elixir-format
@@ -6027,7 +6032,16 @@ msgstr "não conhecemos esta carta"
 #: lib/tcg_cheap_web/live/deck_live.ex:548
 #, elixir-autogen, elixir-format
 msgid "w sklepach tylko wersja kolekcjonerska za %{price}"
-msgstr "as lojas só têm uma versão de coleção por %{price}"
+msgid_plural "w sklepach tylko wersja kolekcjonerska po %{price}"
+msgstr[0] "as lojas só têm uma versão de coleção por %{price}"
+msgstr[1] "as lojas só têm uma versão de coleção por %{price} cada"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:548
+#, elixir-autogen, elixir-format
+msgid "z setu %{set} w sklepach tylko wersja kolekcjonerska za %{price}"
+msgid_plural "z setu %{set} w sklepach tylko wersja kolekcjonerska po %{price}"
+msgstr[0] "da expansão %{set}, as lojas só têm uma versão de coleção por %{price}"
+msgstr[1] "da expansão %{set}, as lojas só têm uma versão de coleção por %{price} cada"
 
 #: lib/tcg_cheap_web/live/deck_live.ex:553
 #, elixir-autogen, elixir-format
@@ -6037,12 +6051,16 @@ msgstr "hoje nenhuma loja que verificamos a tem"
 #: lib/tcg_cheap_web/live/deck_live.ex:558
 #, elixir-autogen, elixir-format
 msgid "%{shop} ma ją za %{price} bez dostawy"
-msgstr "%{shop} tem-na por %{price} sem portes"
+msgid_plural "%{shop} ma ją po %{price} bez dostawy"
+msgstr[0] "%{shop} tem-na por %{price} sem portes"
+msgstr[1] "%{shop} tem-na por %{price} cada, sem portes"
 
 #: lib/tcg_cheap_web/live/deck_live.ex:593
 #, elixir-autogen, elixir-format
 msgid "%{shop} ma %{print} za %{price} bez dostawy"
-msgstr "%{shop} tem %{print} por %{price} sem portes"
+msgid_plural "%{shop} ma %{print} po %{price} bez dostawy"
+msgstr[0] "%{shop} tem %{print} por %{price} sem portes"
+msgstr[1] "%{shop} tem %{print} por %{price} cada, sem portes"
 
 #: lib/tcg_cheap_web/deck_text.ex:9
 #, elixir-autogen, elixir-format

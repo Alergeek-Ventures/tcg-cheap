@@ -5943,6 +5943,11 @@ msgstr "%{cards}, uppskattning"
 
 #: lib/tcg_cheap_web/live/deck_live.ex:358
 #, elixir-autogen, elixir-format
+msgid "Na Cardmarket wyjdzie ok. %{price} taniej, jeśli wszystko kupisz u jednego sprzedawcy."
+msgstr "På Cardmarket blir det cirka %{price} billigare om du köper allt av en säljare."
+
+#: lib/tcg_cheap_web/live/deck_live.ex:358
+#, elixir-autogen, elixir-format
 msgid "Jeden sprzedawca rzadko ma całą talię. Przy kilku zapłacisz też za kilka przesyłek."
 msgstr "En säljare har sällan hela decket. Med flera säljare betalar du frakt flera gånger."
 
@@ -6029,7 +6034,16 @@ msgstr "vi känner inte till kortet"
 #: lib/tcg_cheap_web/live/deck_live.ex:548
 #, elixir-autogen, elixir-format
 msgid "w sklepach tylko wersja kolekcjonerska za %{price}"
-msgstr "butikerna har bara en samlarversion för %{price}"
+msgid_plural "w sklepach tylko wersja kolekcjonerska po %{price}"
+msgstr[0] "butikerna har bara en samlarversion för %{price}"
+msgstr[1] "butikerna har bara en samlarversion för %{price} styck"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:548
+#, elixir-autogen, elixir-format
+msgid "z setu %{set} w sklepach tylko wersja kolekcjonerska za %{price}"
+msgid_plural "z setu %{set} w sklepach tylko wersja kolekcjonerska po %{price}"
+msgstr[0] "från setet %{set} har butikerna bara en samlarversion för %{price}"
+msgstr[1] "från setet %{set} har butikerna bara en samlarversion för %{price} styck"
 
 #: lib/tcg_cheap_web/live/deck_live.ex:553
 #, elixir-autogen, elixir-format
@@ -6039,12 +6053,16 @@ msgstr "ingen butik vi kontrollerar har det i dag"
 #: lib/tcg_cheap_web/live/deck_live.ex:558
 #, elixir-autogen, elixir-format
 msgid "%{shop} ma ją za %{price} bez dostawy"
-msgstr "%{shop} har det för %{price} utan frakt"
+msgid_plural "%{shop} ma ją po %{price} bez dostawy"
+msgstr[0] "%{shop} har det för %{price} utan frakt"
+msgstr[1] "%{shop} har det för %{price} styck, utan frakt"
 
 #: lib/tcg_cheap_web/live/deck_live.ex:593
 #, elixir-autogen, elixir-format
 msgid "%{shop} ma %{print} za %{price} bez dostawy"
-msgstr "%{shop} har %{print} för %{price} utan frakt"
+msgid_plural "%{shop} ma %{print} po %{price} bez dostawy"
+msgstr[0] "%{shop} har %{print} för %{price} utan frakt"
+msgstr[1] "%{shop} har %{print} för %{price} styck, utan frakt"
 
 #: lib/tcg_cheap_web/deck_text.ex:9
 #, elixir-autogen, elixir-format

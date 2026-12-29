@@ -5943,6 +5943,11 @@ msgstr "%{cards}, schatting"
 
 #: lib/tcg_cheap_web/live/deck_live.ex:358
 #, elixir-autogen, elixir-format
+msgid "Na Cardmarket wyjdzie ok. %{price} taniej, jeśli wszystko kupisz u jednego sprzedawcy."
+msgstr "Op Cardmarket ben je ongeveer %{price} goedkoper uit als je alles bij één verkoper koopt."
+
+#: lib/tcg_cheap_web/live/deck_live.ex:358
+#, elixir-autogen, elixir-format
 msgid "Jeden sprzedawca rzadko ma całą talię. Przy kilku zapłacisz też za kilka przesyłek."
 msgstr "Eén verkoper heeft zelden het hele deck. Bij meer verkopers betaal je meerdere keren verzending."
 
@@ -6029,7 +6034,16 @@ msgstr "deze kaart kennen we niet"
 #: lib/tcg_cheap_web/live/deck_live.ex:548
 #, elixir-autogen, elixir-format
 msgid "w sklepach tylko wersja kolekcjonerska za %{price}"
-msgstr "winkels hebben alleen een verzamelversie voor %{price}"
+msgid_plural "w sklepach tylko wersja kolekcjonerska po %{price}"
+msgstr[0] "winkels hebben alleen een verzamelversie voor %{price}"
+msgstr[1] "winkels hebben alleen een verzamelversie voor %{price} per stuk"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:548
+#, elixir-autogen, elixir-format
+msgid "z setu %{set} w sklepach tylko wersja kolekcjonerska za %{price}"
+msgid_plural "z setu %{set} w sklepach tylko wersja kolekcjonerska po %{price}"
+msgstr[0] "uit de set %{set} hebben winkels alleen een verzamelversie voor %{price}"
+msgstr[1] "uit de set %{set} hebben winkels alleen een verzamelversie voor %{price} per stuk"
 
 #: lib/tcg_cheap_web/live/deck_live.ex:553
 #, elixir-autogen, elixir-format
@@ -6039,12 +6053,16 @@ msgstr "vandaag bij geen enkele winkel die we controleren"
 #: lib/tcg_cheap_web/live/deck_live.ex:558
 #, elixir-autogen, elixir-format
 msgid "%{shop} ma ją za %{price} bez dostawy"
-msgstr "%{shop} heeft hem voor %{price} zonder verzending"
+msgid_plural "%{shop} ma ją po %{price} bez dostawy"
+msgstr[0] "%{shop} heeft hem voor %{price} zonder verzending"
+msgstr[1] "%{shop} heeft hem voor %{price} per stuk, zonder verzending"
 
 #: lib/tcg_cheap_web/live/deck_live.ex:593
 #, elixir-autogen, elixir-format
 msgid "%{shop} ma %{print} za %{price} bez dostawy"
-msgstr "%{shop} heeft %{print} voor %{price} zonder verzending"
+msgid_plural "%{shop} ma %{print} po %{price} bez dostawy"
+msgstr[0] "%{shop} heeft %{print} voor %{price} zonder verzending"
+msgstr[1] "%{shop} heeft %{print} voor %{price} per stuk, zonder verzending"
 
 #: lib/tcg_cheap_web/deck_text.ex:9
 #, elixir-autogen, elixir-format

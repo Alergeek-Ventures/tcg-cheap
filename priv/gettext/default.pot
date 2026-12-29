@@ -5942,6 +5942,11 @@ msgstr ""
 
 #: lib/tcg_cheap_web/live/deck_live.ex:358
 #, elixir-autogen, elixir-format
+msgid "Na Cardmarket wyjdzie ok. %{price} taniej, jeśli wszystko kupisz u jednego sprzedawcy."
+msgstr ""
+
+#: lib/tcg_cheap_web/live/deck_live.ex:358
+#, elixir-autogen, elixir-format
 msgid "Jeden sprzedawca rzadko ma całą talię. Przy kilku zapłacisz też za kilka przesyłek."
 msgstr ""
 
@@ -6028,7 +6033,16 @@ msgstr ""
 #: lib/tcg_cheap_web/live/deck_live.ex:548
 #, elixir-autogen, elixir-format
 msgid "w sklepach tylko wersja kolekcjonerska za %{price}"
-msgstr ""
+msgid_plural "w sklepach tylko wersja kolekcjonerska po %{price}"
+msgstr[0] ""
+msgstr[1] ""
+
+#: lib/tcg_cheap_web/live/deck_live.ex:548
+#, elixir-autogen, elixir-format
+msgid "z setu %{set} w sklepach tylko wersja kolekcjonerska za %{price}"
+msgid_plural "z setu %{set} w sklepach tylko wersja kolekcjonerska po %{price}"
+msgstr[0] ""
+msgstr[1] ""
 
 #: lib/tcg_cheap_web/live/deck_live.ex:553
 #, elixir-autogen, elixir-format
@@ -6038,12 +6052,16 @@ msgstr ""
 #: lib/tcg_cheap_web/live/deck_live.ex:558
 #, elixir-autogen, elixir-format
 msgid "%{shop} ma ją za %{price} bez dostawy"
-msgstr ""
+msgid_plural "%{shop} ma ją po %{price} bez dostawy"
+msgstr[0] ""
+msgstr[1] ""
 
 #: lib/tcg_cheap_web/live/deck_live.ex:593
 #, elixir-autogen, elixir-format
 msgid "%{shop} ma %{print} za %{price} bez dostawy"
-msgstr ""
+msgid_plural "%{shop} ma %{print} po %{price} bez dostawy"
+msgstr[0] ""
+msgstr[1] ""
 
 #: lib/tcg_cheap_web/deck_text.ex:9
 #, elixir-autogen, elixir-format
