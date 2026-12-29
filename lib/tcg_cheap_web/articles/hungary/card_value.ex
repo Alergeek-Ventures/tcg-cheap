@@ -116,7 +116,7 @@ defmodule TcgCheapWeb.Articles.Hungary.CardValue do
       good_price:
         "A jó ár legalább 5%-kal a Cardmarket ára alatt van, magyar ajánlatnál a " <>
           "szállítás nélküli trend alatt is. Különleges mintáknál, " <>
-          "első kiadásoknál és Cardmarket-ár nélkül nincs ár értékelve.",
+          "első kiadásoknál, a Sword & Shield-korszak előtti kártyáknál és Cardmarket-ár nélkül nincs ár értékelve.",
       scanner: "A kártyát a %{link} is felismeri.",
       scanner_link: "kártyaszkenner",
       where:

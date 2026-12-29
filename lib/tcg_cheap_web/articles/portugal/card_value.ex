@@ -123,12 +123,12 @@ defmodule TcgCheapWeb.Articles.Portugal.CardValue do
     "Um bom preço fica pelo menos 5 % abaixo da referência do Cardmarket; quando a " <>
       "carta também é vendida por uma loja portuguesa, fica ainda pelo menos 5 % abaixo " <>
       "do preço da carta sem envio. Padrões especiais, primeiras " <>
-      "edições e cartas sem preço do Cardmarket não têm avaliação de preço."
+      "edições, cartas anteriores à era Sword & Shield e cartas sem preço do Cardmarket não têm avaliação de preço."
   end
 
   defp good_price(_abroad) do
     "Um bom preço fica pelo menos 5 % abaixo do preço do Cardmarket, que é sem " <>
       "envio, tal como o preço da oferta. Padrões especiais, " <>
-      "primeiras edições e cartas sem preço do Cardmarket não têm avaliação de preço."
+      "primeiras edições, cartas anteriores à era Sword & Shield e cartas sem preço do Cardmarket não têm avaliação de preço."
   end
 end

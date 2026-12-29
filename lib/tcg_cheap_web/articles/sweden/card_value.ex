@@ -144,7 +144,7 @@ defmodule TcgCheapWeb.Articles.Sweden.CardValue do
         "Ett bra pris är minst 5 % lägre än Cardmarket-priset; när en svensk butik också " <>
           "säljer kortet är priset med frakt, och butikens pris ska dessutom vara minst " <>
           "5 % lägre än trenden utan frakt. Specialmönster, " <>
-          "första upplagor och kort utan trend får ingen prisbedömning. Butikens pris är " <>
+          "första upplagor, kort från före Sword & Shield-eran och kort utan trend får ingen prisbedömning. Butikens pris är " <>
           "ett begärt pris, inte ett slutpris.",
       delivery_included: "med frakt till Sverige",
       delivery_separate: "frakt på kortets sida",

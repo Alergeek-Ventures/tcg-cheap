@@ -115,7 +115,7 @@ defmodule TcgCheapWeb.Articles.Czechia.CardValue do
       good_price:
         "Dobrá cena je aspoň o 5 % nižší než cena Cardmarketu; u karty, kterou prodává " <>
           "i český obchod, navíc aspoň o 5 % nižší než její cena bez dopravy. U " <>
-          "speciálních vzorů, prvních edicí a bez ceny Cardmarketu se cena " <>
+          "speciálních vzorů, prvních edicí, karet starších než éra Sword & Shield a bez ceny Cardmarketu se cena " <>
           "nehodnotí.",
       scanner: "Kartu pozná i %{link}.",
       scanner_link: "skener kamerou",

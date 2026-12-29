@@ -130,12 +130,12 @@ defmodule TcgCheapWeb.Articles.Croatia.CardValue do
   defp good_price(:shops) do
     "Dobra cijena je najmanje 5 % niža od trenda Cardmarketa bez dostave, i kad " <>
       "stranica karte uz ponudu pokazuje cijenu s dostavom. Posebni " <>
-      "uzorci, prva izdanja i karte bez trenda ne dobivaju ocjenu cijene."
+      "uzorci, prva izdanja, karte starije od ere Sword & Shield i karte bez trenda ne dobivaju ocjenu cijene."
   end
 
   defp good_price(_abroad) do
     "Dobra cijena je najmanje 5 % niža od trenda Cardmarketa, koji je bez dostave, " <>
-      "kao i cijena ponude. Posebni uzorci, prva izdanja i karte bez " <>
+      "kao i cijena ponude. Posebni uzorci, prva izdanja, karte starije od ere Sword & Shield i karte bez " <>
       "trenda ne dobivaju ocjenu cijene."
   end
 
