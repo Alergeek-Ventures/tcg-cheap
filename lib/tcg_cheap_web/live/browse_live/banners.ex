@@ -342,7 +342,7 @@ defmodule TcgCheapWeb.BrowseLive.Banners do
       trend_note: RegionText.cardmarket_card_delivery(deal.abroad_only?),
       buy_label: gettext("Kupisz ją za"),
       price: Format.price(deal.price),
-      source: chase_source({:shop, %{shop: deal.shop, abroad_only?: deal.abroad_only?}})
+      source: chase_source({:shop, deal})
     }
   end
 
