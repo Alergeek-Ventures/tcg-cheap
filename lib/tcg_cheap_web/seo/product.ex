@@ -135,7 +135,14 @@ defmodule TcgCheapWeb.SEO.Product do
           )
       end
 
-    [lead, comparison(verdict) | set_content(page)]
+    comparison = comparison(verdict)
+
+    [
+      lead,
+      # A long comparison leaves at least the verdict's word.
+      comparison && [comparison, VerdictComponents.verdict_label(verdict) <> "."]
+      | set_content(page)
+    ]
     |> Enum.reject(&is_nil/1)
     |> SEO.fit_description()
   end
