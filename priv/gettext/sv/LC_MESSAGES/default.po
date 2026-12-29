@@ -5758,8 +5758,8 @@ msgstr "Mot Cardmarket med frakt: %{price}"
 
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:653
 #, elixir-autogen, elixir-format
-msgid "Szanse to szacunki."
-msgstr "Chanserna är uppskattningar."
+msgid "Ceny sklepów, szanse to szacunki."
+msgstr "Butikernas priser; chanserna är uppskattningar."
 
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:677
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:679
