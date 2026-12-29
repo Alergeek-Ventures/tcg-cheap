@@ -68,7 +68,7 @@ defmodule TcgCheap.Cards.Matcher do
   defp special_regex,
     do:
       CompiledRegex.get(fn ->
-        ~r/\b((poke|master|quick|dusk|friend|love)\s*ball(pattern)?|ball pattern|energy\s*(symbol|pattern)|stamped|stamp|cosmos|cosmic holo|galaxy holo|galactic holo|holo energy pattern|rocket reverse|prize pack|pps\s*\d+|pokemon day|snowflake|gamestop|cracked ice|alt(ernate)? holo|thank you|peelable|top\s*(4|8|16|32|64|128))\b/
+        ~r/\b((poke|master|quick|dusk|friend|love)\s*ball(pattern)?|ball pattern|energy\s*(symbol|pattern)|stamped|stamp|cosmos?|cosmic holo|galaxy holo|galactic holo|holo energy pattern|rocket reverse|prize pack|pps\s*\d+|pokemon day|snowflake|gamestop|cracked ice|alt(ernate)? holo|thank you|peelable|top\s*(4|8|16|32|64|128))\b/
       end)
 
   # Celebrations' Classic Collection is 25 reprints of older cards, and shops
@@ -413,7 +413,11 @@ defmodule TcgCheap.Cards.Matcher do
 
           Map.merge(parsed, %{
             not_a_card: Regex.match?(not_card_regex(), residual),
-            variant: variant_without_name(parsed, residual)
+            variant:
+              if(set_holo_promo?(residual, card.set),
+                do: :special,
+                else: variant_without_name(parsed, residual)
+              )
           })
 
         _ ->
@@ -561,6 +565,22 @@ defmodule TcgCheap.Cards.Matcher do
   @doc "Whether `print_words/2` name a patterned or stamped print."
   @spec marked_print?(String.t()) :: boolean()
   def marked_print?(words), do: marked_print?(words, words)
+
+  @doc """
+  Whether `print_words/2` name a print that carries a stamp: they say so, or
+  they name a release whose cards all have one (the Pokémon Center's copies, Play!
+  Pokémon prize packs, Pokémon Day, and the events of `event_stamp?/1`).
+  """
+  @spec stamped?(String.t()) :: boolean()
+  def stamped?(words),
+    do:
+      event_stamp?(words) or
+        Regex.match?(
+          CompiledRegex.get(fn ->
+            ~r/\b(stamp(ed)?|pokemon center|prize pack|pps\s*\d+|pokemon day)\b/
+          end),
+          words
+        )
 
   @doc """
   Whether a normalized title calls the copy sealed: a promo still in its
@@ -727,10 +747,11 @@ defmodule TcgCheap.Cards.Matcher do
   end
 
   # "xWHT 081": the shop's own marker of a pattern print, next to the plain
-  # print of the same set and number. It is a lower-case x directly before an
-  # upper-case set code; "XYP 12" and "Xatu 25/75" are a code and a name.
+  # print of the same set and number, which may also stand first ("008
+  # Whimsicott – xPRE"). It is a lower-case x directly before an upper-case set
+  # code; "XYP 12" and "Xatu 25/75" are a code and a name.
   defp print_prefix?(title),
-    do: Regex.match?(CompiledRegex.get(fn -> ~r/\bx[A-Z]{2,5}\s+\d/ end), title)
+    do: Regex.match?(CompiledRegex.get(fn -> ~r/\bx[A-Z]{2,5}\b/ end), title)
 
   defp named_reverse?(title),
     do:
@@ -754,7 +775,12 @@ defmodule TcgCheap.Cards.Matcher do
       Regex.match?(CompiledRegex.get(fn -> ~r/\b(holo|normal|non holo|zwykla)\b/ end), normalized) ->
         :normal
 
-      Regex.match?(CompiledRegex.get(fn -> ~r/holo\s*\/\s*reverse/i end), category) ->
+      # A shelf of reverse holos and other prints names neither: "Holo /
+      # Reverse", "C,U i Reverse Holo".
+      Regex.match?(
+        CompiledRegex.get(fn -> ~r/holo\s*\/\s*reverse|\bi\s+reverse/i end),
+        category
+      ) ->
         :normal
 
       reverse?(Matcher.normalize(category)) ->
@@ -768,17 +794,41 @@ defmodule TcgCheap.Cards.Matcher do
   defp special_print?(title, text, normalized),
     do: named_reverse?(title) or marked_print?(text, normalized) or sealed?(normalized)
 
-  # A shop or a region names a print in the title; in a category it is a shelf.
+  # A shop, a region or an event names a print in the title; in a category it is
+  # a shelf.
   defp marked_print?(text, title),
     do:
-      Regex.match?(special_regex(), text) or
+      Regex.match?(special_regex(), text) or event_stamp?(title) or
         Regex.match?(
           CompiledRegex.get(fn -> ~r/\b(eb games|pokemon center|southeast asia)\b/ end),
           title
         )
 
+  # The stamped reprints of Trick or Trade packs (shops also say "Halloween"),
+  # of the holiday calendars and of the Pokémon League.
+  defp event_stamp?(words),
+    do:
+      Regex.match?(
+        CompiledRegex.get(fn ->
+          ~r/\b(halloween|trick or trade|holiday calendar|pokemon league)\b/
+        end),
+        words
+      )
+
+  # A set's card sold as a "Holo Promo" is a print in another foil than the
+  # set's own, from a collection or a blister; a Black Star Promo is just that.
+  defp set_holo_promo?(words, set),
+    do:
+      set not in Map.values(@promo_sets) and not is_map_key(@promo_abbreviations, set) and
+        Regex.match?(CompiledRegex.get(fn -> ~r/\bholo promo/ end), words)
+
   defp reverse?(text),
-    do: Regex.match?(CompiledRegex.get(fn -> ~r/\b(reverse|rev holo|rh)\b/ end), text)
+    do:
+      Regex.match?(
+        # Also "Reverseholo", "Revers Holo" and "reverese holo".
+        CompiledRegex.get(fn -> ~r/\b(reverse|rever[se]{1,3} ?holo|rev holo|rh)\b/ end),
+        text
+      )
 
   # A Classic Collection reprint is labelled "30C BS 4": the subset's code, the
   # original set's and the original number, which the reprint still prints.
