@@ -260,6 +260,10 @@ defmodule TcgCheap.Sealed.Shops.Czechia do
       host: "www.pokemall.cz",
       source: Shoptet,
       listing_paths: ["/pokemon-tcg/"],
+      # It sells a box in two conditions, "TOP stav (sběratelský)" and the
+      # cheaper "Běžný stav", whose packaging, its page says, may have small
+      # cosmetic flaws.
+      excluded_title_phrases: ["běžný stav"],
       currency: "CZK",
       country: "CZ",
       max_pages: 40,
