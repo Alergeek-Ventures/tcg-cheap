@@ -68,7 +68,7 @@ defmodule TcgCheap.Cards.Matcher do
   defp special_regex,
     do:
       CompiledRegex.get(fn ->
-        ~r/\b((poke|master|quick|dusk|friend|love)\s*ball(pattern)?|ball pattern|energy\s*(symbol|pattern)|stamped|stamp|cosmos?|cosmic holo|galaxy holo|galactic holo|holo energy pattern|rocket reverse|prize pack|pps\s*\d+|pokemon day|snowflake|gamestop|cracked ice|alt(ernate)? holo|thank you|peelable|top\s*(4|8|16|32|64|128))\b/
+        ~r/\b((poke|master|quick|dusk|friend|love)\s*ball(pattern)?|ball pattern|energy\s*(symbol|pattern)|stamped|stamp|cosmos?|tinsel|cosmic holo|galaxy holo|galactic holo|holo energy pattern|rocket reverse|prize pack|pps\s*\d+|pokemon day|snowflake|gamestop|cracked ice|alt(ernate)? holo|thank you|peelable|top\s*(4|8|16|32|64|128))\b/
       end)
 
   # Celebrations' Classic Collection is 25 reprints of older cards, and shops
@@ -409,7 +409,12 @@ defmodule TcgCheap.Cards.Matcher do
       case agreed do
         [card] ->
           name = Map.get(card, :misspelt, card.name)
-          residual = parsed |> title_without_code(card, index) |> print_words(name)
+
+          residual =
+            parsed
+            |> title_without_code(card, index)
+            |> print_words(name)
+            |> without_promo_foil(card.set)
 
           Map.merge(parsed, %{
             not_a_card: Regex.match?(not_card_regex(), residual),
@@ -808,13 +813,15 @@ defmodule TcgCheap.Cards.Matcher do
   defp special_print?(title, text, normalized),
     do: named_reverse?(title) or marked_print?(text, normalized) or sealed?(normalized)
 
-  # A shop, a region or an event names a print in the title; in a category it is
-  # a shelf.
+  # A shop, a region, an event or the metal a card is made of names a print in
+  # the title; in a category it is a shelf.
   defp marked_print?(text, title),
     do:
       Regex.match?(special_regex(), text) or event_stamp?(title) or
         Regex.match?(
-          CompiledRegex.get(fn -> ~r/\b(eb games|pokemon center|southeast asia)\b/ end),
+          CompiledRegex.get(fn ->
+            ~r/\b(eb games|pokemon center|southeast asia|metal (card|promo)|metal$)\b/
+          end),
           title
         )
 
@@ -833,8 +840,20 @@ defmodule TcgCheap.Cards.Matcher do
   # set's own, from a collection or a blister; a Black Star Promo is just that.
   defp set_holo_promo?(words, set),
     do:
-      set not in Map.values(@promo_sets) and not is_map_key(@promo_abbreviations, set) and
+      not promo_set?(set) and
         Regex.match?(CompiledRegex.get(fn -> ~r/\bholo promo/ end), words)
+
+  # A Black Star Promo comes in one foil, which some shops name and others do
+  # not: "Yanma (SVP 185) - Promo - Cosmos Holo" is the promo "SVP 185 Yanma".
+  defp without_promo_foil(words, set),
+    do:
+      if(promo_set?(set),
+        do: Regex.replace(CompiledRegex.get(fn -> ~r/\b(cosmos?|tinsel)\b/ end), words, " "),
+        else: words
+      )
+
+  defp promo_set?(set),
+    do: set in Map.values(@promo_sets) or is_map_key(@promo_abbreviations, set)
 
   defp reverse?(text),
     do:
