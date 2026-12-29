@@ -2,7 +2,9 @@ defmodule TcgCheap.Sealed.AgentTools.OfferList do
   @moduledoc """
   One page of current unmatched offers, current automatically matched offers,
   current held offers or manual decisions (`list:` option), filtered by shop,
-  title and product.
+  title and product. Everything but the title, which is compared normalized, is
+  filtered in the database: an audit asks for one shop after another, and every
+  shop's offers read for each answer would hold the pool's connections.
   """
 
   use Ash.Resource.Actions.Implementation
@@ -18,32 +20,42 @@ defmodule TcgCheap.Sealed.AgentTools.OfferList do
 
     offers =
       opts[:list]
-      |> offers(now)
-      |> Enum.filter(&wanted?(&1, args))
+      |> offers(now, wanted(args))
+      |> Enum.filter(&title_wanted?(&1, args))
       |> Enum.sort_by(&{&1.shop, &1.title, &1.id})
 
     {:ok, page(opts[:list], offers, args, now)}
   end
 
-  defp offers(:unmatched, now),
-    do:
-      now
-      |> Sealed.current_offers()
-      |> Enum.reject(&(&1.product_id || &1.held_product_id || &1.manual?))
+  defp offers(:unmatched, now, wanted) do
+    unmatched = [product_id: [is_nil: true], held_product_id: [is_nil: true], manual?: false]
+    Sealed.current_offers(now, :all, filter: [and: [unmatched | wanted]])
+  end
 
-  defp offers(:held, now), do: now |> Sealed.current_offers() |> Enum.filter(& &1.held_product_id)
+  defp offers(:held, now, wanted) do
+    held = [held_product_id: [is_nil: false]]
+    Sealed.current_offers(now, :all, filter: [and: [held | wanted]])
+  end
 
-  defp offers(:matched, now),
-    do: now |> Sealed.current_offers() |> Enum.filter(&(&1.product_id && not &1.manual?))
+  defp offers(:matched, now, wanted) do
+    matched = [product_id: [is_nil: false], manual?: false]
+    Sealed.current_offers(now, :all, filter: [and: [matched | wanted]])
+  end
 
-  defp offers(:manual, _now), do: Sealed.list_manual_offers!()
+  defp offers(:manual, _now, wanted),
+    do: Sealed.list_manual_offers!(query: [filter: [and: [[manual?: true] | wanted]]])
 
-  defp wanted?(offer, args) do
-    (is_nil(args[:shop]) or offer.shop == args.shop) and
-      (is_nil(args[:product_id]) or
-         args.product_id in [offer.product_id, offer.held_product_id]) and
-      (is_nil(args[:title]) or
-         String.contains?(Matcher.normalize(offer.title), Matcher.normalize(args.title)))
+  defp wanted(args), do: shop(args[:shop]) ++ product(args[:product_id])
+
+  defp shop(nil), do: []
+  defp shop(shop), do: [[shop: shop]]
+
+  defp product(nil), do: []
+  defp product(id), do: [[or: [[product_id: id], [held_product_id: id]]]]
+
+  defp title_wanted?(offer, args) do
+    is_nil(args[:title]) or
+      String.contains?(Matcher.normalize(offer.title), Matcher.normalize(args.title))
   end
 
   defp page(:unmatched, offers, args, _now) do
@@ -83,12 +95,20 @@ defmodule TcgCheap.Sealed.AgentTools.OfferList do
   # (`shops`) or the product's Cardmarket trend (`cardmarket`), nil when
   # neither can judge it.
   defp page(:held, offers, args, now) do
-    current = Sealed.current_offers(now)
     today = DateTime.to_date(now)
     rate = Market.eur_pln(today)
 
     slice =
       offers |> Enum.slice(args.offset, args.limit) |> Ash.load!(:held_product, domain: Sealed)
+
+    # The offers of the same products, which the references are made of.
+    ids = slice |> Enum.map(& &1.held_product_id) |> Enum.uniq()
+
+    current =
+      Sealed.current_offers(now, :all,
+        select: [:price, :in_stock, :product_id, :held_product_id],
+        filter: [or: [[product_id: [in: ids]], [held_product_id: [in: ids]]]]
+      )
 
     paged(offers, slice, args, fn offer ->
       reference =
@@ -104,8 +124,13 @@ defmodule TcgCheap.Sealed.AgentTools.OfferList do
   end
 
   defp page(:manual, offers, args, now) do
-    current = now |> Sealed.current_offers(:all, select: []) |> MapSet.new(& &1.id)
     slice = offers |> Enum.slice(args.offset, args.limit) |> Ash.load!(:product, domain: Sealed)
+
+    current =
+      now
+      |> Sealed.current_offers(:all, select: [], filter: [id: [in: Enum.map(slice, & &1.id)]])
+      |> MapSet.new(& &1.id)
+
     paged(offers, slice, args, &Map.put(Json.offer(&1), :current, MapSet.member?(current, &1.id)))
   end
 
