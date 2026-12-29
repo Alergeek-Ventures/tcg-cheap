@@ -722,8 +722,7 @@ defmodule TcgCheap.Cards.Matcher do
           ""
         )
       )
-      |> String.trim()
-      |> String.trim_trailing("-")
+      |> String.replace(CompiledRegex.get(fn -> ~r/[\s\x{2013}\x{2014}-]+$/u end), "")
       |> String.trim()
 
     # A condition must be explicitly labelled or form a separated suffix, after
