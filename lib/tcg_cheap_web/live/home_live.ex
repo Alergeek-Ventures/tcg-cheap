@@ -605,13 +605,21 @@ defmodule TcgCheapWeb.HomeLive do
   end
 
   defp article_cover(%{article: %{cover: %{cheapest: _} = cover}} = assigns) do
-    assigns = assign(assigns, cover: cover)
+    # The price is set large between its words: "od" before it, or an ending on it.
+    price = cover.cheapest && Format.price(leaflet_price(cover.cheapest))
+
+    [before, ending] =
+      if price,
+        do: String.split(gettext("od %{price}", price: price), price, parts: 2),
+        else: ["", ""]
+
+    assigns = assign(assigns, cover: cover, before: before, price: price && price <> ending)
 
     ~H"""
     <div class="home-article-cover home-cover-leaflet" aria-hidden="true">
-      <p :if={@cover.cheapest} class="home-cover-price">
-        <span>{gettext("od")}</span>
-        <strong>{Format.price(leaflet_price(@cover.cheapest))}</strong>
+      <p :if={@price} class="home-cover-price">
+        <span :if={@before != ""}>{@before}</span>
+        <strong>{@price}</strong>
         <span :if={@cover[:edition]} class="home-cover-edition">{edition_label(@cover.edition)}</span>
       </p>
       <%!-- Drawn foil packs: shop photos of packs vary too much to stand side by side. --%>
