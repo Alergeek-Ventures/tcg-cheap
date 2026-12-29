@@ -370,11 +370,7 @@ defmodule TcgCheapWeb.ListingComponents do
         <div class="guide-product-copy">
           <h3 class="guide-product-name">{@row.card.name}</h3>
           <p class="guide-product-meta">
-            {card_meta(
-              @row,
-              @rarity?,
-              if(@offer && @offer.variant != :normal, do: print_label(@offer, @row.card.name))
-            )}
+            {card_meta(@row, @rarity?, @offer && offer_terms(@offer, @row.card.name))}
           </p>
         </div>
         <div :if={@offer} class="guide-product-deal">
@@ -400,6 +396,13 @@ defmodule TcgCheapWeb.ListingComponents do
       </.link>
     </li>
     """
+  end
+
+  # The print and the stated condition the row's price is for, named as on the
+  # card's own page.
+  defp offer_terms(offer, card_name) do
+    print = if offer.variant != :normal, do: print_label(offer, card_name)
+    Enum.reject([print, condition_label(offer.condition)], &is_nil/1)
   end
 
   defp card_meta(%{card: card, expansion_name: set}, rarity?, print) do
