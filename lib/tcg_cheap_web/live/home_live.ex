@@ -354,7 +354,12 @@ defmodule TcgCheapWeb.HomeLive do
     %{
       title: gettext("Ile jest warta twoja karta?"),
       text: gettext("Jak w kilka minut sprawdzić cenę karty, którą masz."),
-      cover: %{spread: spread, bars: spread && ArticleLayouts.spread_bars(spread)}
+      cover: %{
+        spread: spread,
+        bars: spread && ArticleLayouts.spread_bars(spread),
+        # The spread counts the shops at home alone.
+        label: gettext("tyle kosztuje najdroższa karta w polskich sklepach")
+      }
     }
   end
 
@@ -657,7 +662,7 @@ defmodule TcgCheapWeb.HomeLive do
     <div class="home-article-cover home-cover-spread" aria-hidden="true">
       <p :if={@cover.spread} class="home-cover-half">
         <strong>{gettext("nawet %{price}", price: Format.whole_price(@cover.spread.max))}</strong>
-        <span>{gettext("tyle kosztuje najdroższa karta w sklepach")}</span>
+        <span>{Map.get(@cover, :label, gettext("tyle kosztuje najdroższa karta w sklepach"))}</span>
       </p>
       <ol :if={@cover.bars} class="home-cover-bars">
         <li

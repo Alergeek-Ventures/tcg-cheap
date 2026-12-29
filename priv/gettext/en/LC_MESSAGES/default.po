@@ -4554,6 +4554,11 @@ msgstr "from"
 msgid "tyle kosztuje najdroższa karta w sklepach"
 msgstr "what the priciest card in shops costs"
 
+#: lib/tcg_cheap_web/live/home_live.ex:360
+#, elixir-autogen, elixir-format
+msgid "tyle kosztuje najdroższa karta w polskich sklepach"
+msgstr "what the priciest card in Polish shops costs"
+
 #: lib/tcg_cheap_web/live/home_live.ex:562
 #, elixir-autogen, elixir-format
 msgid "zwykle %{price} w sklepach"
