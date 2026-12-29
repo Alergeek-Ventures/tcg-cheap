@@ -124,14 +124,16 @@ defmodule TcgCheapWeb.SEO.Product do
           gettext("%{name}: przedsprzedaż od %{price} – %{shop}.",
             name: product.name,
             price: Format.price(cheapest.price),
-            shop: OfferComponents.priced_shop_name(cheapest)
+            shop:
+              OfferComponents.quoted_shop_name(cheapest, OfferComponents.delivered_term(cheapest))
           )
 
         {cheapest, false} ->
           gettext("%{name}: najtaniej teraz %{price} – %{shop}.",
             name: product.name,
             price: Format.price(cheapest.price),
-            shop: OfferComponents.priced_shop_name(cheapest)
+            shop:
+              OfferComponents.quoted_shop_name(cheapest, OfferComponents.delivered_term(cheapest))
           )
       end
 
