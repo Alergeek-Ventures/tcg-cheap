@@ -4,7 +4,8 @@ defmodule TcgCheap.Cards.Sync do
   (`TcgCheap.Cards.Set`) into `TcgCheap.Cards.Card`, for the
   lists of cards on single booster pages. TCGdex's set documents list cards
   without their rarity, so one GraphQL query per set reads every card's
-  number, name, rarity and variant flags. One REST set document supplies its
+  number, name, rarity, variant flags and printed text, which becomes its
+  `play_key`. One REST set document supplies its
   official abbreviation, printed card count and the directory of its card
   images. Sets copied before these identity fields existed are copied again
   once, including old releases.
@@ -40,7 +41,25 @@ defmodule TcgCheap.Cards.Sync do
 
   require Logger
 
-  @query "query($id: ID!) { cards(filters: {id: $id}) { id localId name rarity variants { normal reverse holo firstEdition } set { id } } }"
+  # A Pokémon's printed text is asked for with `$text`: a few old cards have an
+  # attack without a name, which TCGdex answers with an error for the whole set.
+  @query """
+  query($id: ID!, $text: Boolean!) {
+    cards(filters: {id: $id}) {
+      id localId name rarity category
+      variants { normal reverse holo firstEdition }
+      set { id }
+      hp @include(if: $text)
+      types @include(if: $text)
+      stage @include(if: $text)
+      retreat @include(if: $text)
+      abilities @include(if: $text) { name effect }
+      attacks @include(if: $text) { cost name effect damage }
+      weaknesses @include(if: $text) { type value }
+      resistances @include(if: $text) { type value }
+    }
+  }
+  """
   @recent_days 183
   @retry_after_hours 20
   @cardmarket_retry_days 7
@@ -243,7 +262,7 @@ defmodule TcgCheap.Cards.Sync do
          {:ok, cards} <- fetch_cards(set.tcgdex_id),
          cards = Enum.map(cards, &subset_rarity(&1, set)),
          :ok <- replaces_unofficial(set, cards, now),
-         :ok <- grows(set, cards),
+         :ok <- grows(set, cards, now),
          {:ok, _set} <- Cards.record_set_cards(set, cards, metadata) do
       :ok
     else
@@ -274,20 +293,31 @@ defmodule TcgCheap.Cards.Sync do
       else: {:error, {:fewer_than_unofficial, length(cards), unofficial}}
   end
 
-  # A set copied again because it grew (`grown_sets/1` loads its count) must not
-  # lose cards to a short answer.
-  defp grows(%{card_count: held}, cards) when is_integer(held) and length(cards) < held,
-    do: {:error, {:fewer_than_held, length(cards), held}}
+  # An older set copied again, because it grew or for its cards' play keys, must
+  # not lose cards to a short answer. A recent one follows TCGdex's corrections.
+  defp grows(%{cards_source_url: nil} = set, cards, now) do
+    %{card_count: held} = Ash.load!(set, :card_count, lazy?: true)
 
-  defp grows(_set, _cards), do: :ok
+    recent? =
+      not is_nil(set.released_on) and
+        Date.diff(DateTime.to_date(now), set.released_on) <= @recent_days
+
+    if recent? or length(cards) >= held,
+      do: :ok,
+      else: {:error, {:fewer_than_held, length(cards), held}}
+  end
+
+  defp grows(_unofficial, _cards, _now), do: :ok
 
   # TCGdex filters ids by substring, so cards of other sets are dropped. A
   # response with errors or an incomplete card of the set may lack cards, so
   # it is refused rather than replacing the set's cards.
-  defp fetch_cards(set_id) do
-    case Tcgdex.graphql(@query, %{id: "#{set_id}-"}, @set_timeout) do
+  defp fetch_cards(set_id, text? \\ true) do
+    case Tcgdex.graphql(@query, %{id: "#{set_id}-", text: text?}, @set_timeout) do
       {:ok, %{status: 200, body: %{"errors" => [_ | _] = errors}}} ->
-        {:error, {:graphql_errors, errors |> inspect() |> String.slice(0, 200)}}
+        if text? and Enum.all?(errors, &match?(%{"path" => ["cards", _, "attacks" | _]}, &1)),
+          do: fetch_cards(set_id, false),
+          else: {:error, {:graphql_errors, errors |> inspect() |> String.slice(0, 200)}}
 
       {:ok, %{status: 200, body: %{"data" => %{"cards" => cards}}}}
       when is_list(cards) and length(cards) <= @max_cards ->
@@ -369,10 +399,37 @@ defmodule TcgCheap.Cards.Sync do
          number: number,
          name: english_name(name),
          rarity: rarity(card["rarity"]),
-         variants: variants(card["variants"])
+         variants: variants(card["variants"]),
+         play_key: play_key(card)
        }
 
   defp card(_incomplete, _set_id), do: nil
+
+  # A Pokémon TCGdex gives no text plays like no other card we could name, so
+  # its key is its own id.
+  defp play_key(%{"category" => "Pokemon", "id" => id} = card) do
+    abilities = for ability <- card["abilities"] || [], do: [ability["name"], ability["effect"]]
+
+    attacks =
+      for attack <- card["attacks"] || [],
+          do: Enum.map(~w(cost name effect damage), &attack[&1])
+
+    if abilities == [] and attacks == [] do
+      id
+    else
+      against =
+        for list <- ~w(weaknesses resistances),
+            do: Enum.map(card[list] || [], &[&1["type"], &1["value"]])
+
+      [Enum.map(~w(hp types stage retreat), &card[&1]), abilities, attacks, against]
+      |> Jason.encode!()
+      |> then(&:crypto.hash(:sha256, &1))
+      |> Base.encode16(case: :lower)
+    end
+  end
+
+  defp play_key(%{"category" => category}) when category in ["Trainer", "Energy"], do: category
+  defp play_key(%{"id" => id}), do: id
 
   # TCGdex names a few English cards in Japanese, with the English name in
   # brackets: "ナッシー[Exeggutor]".

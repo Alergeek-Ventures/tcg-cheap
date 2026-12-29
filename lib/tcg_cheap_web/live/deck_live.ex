@@ -621,9 +621,8 @@ defmodule TcgCheapWeb.DeckLive do
        when offers == %{} do
     price = Format.shop_price(price)
 
-    # A Pokémon is looked for in one set, so the shops may well have its
-    # reprint from another.
-    if Deck.any_set?(line),
+    # Looked for in one set only, a card may be in the shops as another's reprint.
+    if line.every_set?,
       do:
         ngettext(
           "w sklepach tylko wersja kolekcjonerska za %{price}",

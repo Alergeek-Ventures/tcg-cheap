@@ -155,7 +155,8 @@ defmodule TcgCheap.Cards.Deck do
     cards |> Enum.map(&images[&1.id]) |> Enum.reject(&is_nil/1) |> Enum.reverse()
   end
 
-  # Each line with the cards it may be played as (`printings`), the one it
+  # Each line with the cards it may be played as (`printings`, and `every_set?`
+  # when they were looked for in all of them), the one it
   # names (`card`), nil for a card the guide does not know, and the cheapest at
   # Cardmarket (`market_card`), nil when none has a price there.
   defp printings(lines, market) do
@@ -179,34 +180,37 @@ defmodule TcgCheap.Cards.Deck do
       |> Enum.group_by(&(&1.name |> plain() |> String.downcase()))
 
     for line <- lines do
-      printings = line |> playable(Map.get(by_name, String.downcase(line.name), []))
+      {printings, every_set?} =
+        playable(line, Map.get(by_name, String.downcase(line.name), []))
+
       market_card = cheapest_at_cardmarket(printings)
 
       Map.merge(line, %{
         printings: printings,
+        every_set?: every_set?,
         market_card: market_card,
         card: Enum.find(printings, &exact?(line, &1)) || market_card || List.first(printings)
       })
     end
   end
 
-  # A Trainer or a special Energy plays the same from any set. Two Pokémon of
-  # one name can differ, also within a set (four Deoxys in Chaos Rising), so a
-  # Pokémon is the print the list names, or another print of it where its set
-  # numbers only one card of the name.
+  # The prints the line may be played as, and whether they were looked for in
+  # every set. A Trainer or a special Energy plays the same from any set. Two
+  # Pokémon of one name can differ, also within a set (four Deoxys in Chaos
+  # Rising), so a Pokémon is any print with the text of the one the list names.
+  # Where that text is not known, it is the named print, or another of its set
+  # where the set numbers only one card of the name.
   defp playable(line, cards) do
     in_set = Enum.filter(cards, &(&1.tcgdex_set.abbreviation == line.set))
+    key = Enum.find_value(in_set, &(exact?(line, &1) && &1.play_key))
 
     cond do
-      any_set?(line) -> cards
-      Enum.count(in_set, &numbered?/1) > 1 -> Enum.filter(in_set, &exact?(line, &1))
-      true -> in_set
+      key -> {Enum.filter(cards, &(&1.play_key == key)), true}
+      is_nil(line.set) or line.kind in [:trainer, :energy] -> {cards, true}
+      Enum.count(in_set, &numbered?/1) > 1 -> {Enum.filter(in_set, &exact?(line, &1)), false}
+      true -> {in_set, false}
     end
   end
-
-  @doc "Whether the line's card is looked for in every set, not only in the one the list names."
-  @spec any_set?(map()) :: boolean()
-  def any_set?(%{set: set, kind: kind}), do: is_nil(set) or kind in [:trainer, :energy]
 
   # Whether the card is within its set's printed count: secret rares, which
   # reprint its cards, come after it. Promos have no such count.
@@ -492,12 +496,13 @@ defmodule TcgCheap.Cards.Deck do
   end
 
   # What a basket pays, in comparison only, for a card it does not have: half
-  # as much again as the card and a usual delivery. So a card joins the basket
-  # when a shop sells it near its price, and not with a parcel from abroad that
-  # costs more than the card.
+  # as much again as the card and half a usual delivery, as the cards ordered at
+  # Cardmarket share one. So a card joins the basket when a shop sells it near
+  # its price, and not with a parcel from abroad that costs more than the card.
+  # With a smaller share nearly every deck would be a Cardmarket order alone.
   # One without a price at Cardmarket comes from a shop or not at all.
   defp gap({%{market_card: nil}, _need}, _delivery), do: @no_other_way
-  defp gap({line, need}, delivery), do: div(worth(line) * need * 3, 2) + delivery
+  defp gap({line, need}, delivery), do: div(worth(line) * need * 3 + delivery, 2)
 
   # The middle one of the deliveries, in cents.
   defp usual_delivery(deliveries) when deliveries == %{}, do: 0
