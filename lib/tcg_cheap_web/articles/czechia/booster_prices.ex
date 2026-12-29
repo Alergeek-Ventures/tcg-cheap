@@ -55,19 +55,19 @@ defmodule TcgCheapWeb.Articles.Czechia.BoosterPrices do
 
   def description(%{cheapest: %{basis: :domestic, set: set, price: price}}) do
     clip(
-      "Booster z edice #{set} stojí dnes od #{Format.price(price)} " <>
+      "Booster ze setu #{set} stojí dnes od #{Format.price(price)} " <>
         "v českém obchodě. Ceny boosterů podle setů a boxů pro Česko.",
-      "Booster z edice #{set} stojí dnes od #{Format.price(price)} " <>
+      "Booster ze setu #{set} stojí dnes od #{Format.price(price)} " <>
         "v českém obchodě."
     )
   end
 
   def description(%{cheapest: %{basis: :abroad, set: set, price: price}}) do
     clip(
-      "Booster z edice #{set} mají dnes jen zahraniční obchody: " <>
+      "Booster ze setu #{set} mají dnes jen zahraniční obchody: " <>
         "s dopravou do Česka od #{Format.price(price)}. Ceny boosterů podle setů " <>
         "a boxů pro Česko.",
-      "Booster z edice #{set} mají dnes jen zahraniční obchody: " <>
+      "Booster ze setu #{set} mají dnes jen zahraniční obchody: " <>
         "s dopravou do Česka od #{Format.price(price)}."
     )
   end
