@@ -1138,10 +1138,13 @@ defmodule TcgCheapWeb.PageMarkdown do
     do: gettext("Żaden sklep nie ma teraz tej oferty.")
 
   # At the compared price, as the HTML rows: a shop abroad's with delivery.
+  # In its order too: in stock, pre-orders, then the shops without it.
   defp offers_table(offers, compared, today) do
     table(
       [gettext("Sklep"), pgettext("markdown", "Cena"), gettext("Dostępność")],
-      Enum.map(offers, fn offer ->
+      offers
+      |> Enum.sort_by(&{not &1.in_stock, not &1.preorder})
+      |> Enum.map(fn offer ->
         [
           link(offer_shop(offer), OfferComponents.offer_url(offer)),
           Format.price(compared[offer.id] || offer.price),
