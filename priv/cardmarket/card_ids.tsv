@@ -1,4 +1,4 @@
-# TCGdex card id	Cardmarket product id (empty: none can be told apart)	evidence (checked 2026-11-12; basep, bwp, dpp, np and sma 2026-12-25; gym1, gym2, bog, sm115 and single cards of other sets 2026-12-26; six promos without an id 2026-12-28)
+# TCGdex card id	Cardmarket product id (empty: none can be told apart)	evidence (checked 2026-11-12; basep, bwp, dpp, np and sma 2026-12-25; gym1, gym2, bog, sm115 and single cards of other sets 2026-12-26; six promos without an id 2026-12-28; bog-8 2026-12-29)
 2021swsh-1		McDonald's holo and non-holo are separate Cardmarket products that nothing tells apart
 2021swsh-10		McDonald's holo and non-holo are separate Cardmarket products that nothing tells apart
 2021swsh-11		McDonald's holo and non-holo are separate Cardmarket products that nothing tells apart
@@ -115,6 +115,7 @@ basep-8	275427	Limitless €10.50 equals product 275427 only (24 Dec trend; othe
 basep-9	275428	Limitless €58.90 equals product 275428 only (24 Dec trend; others: 275427 €10.50).
 bog-4	275414	Limitless €68.17 equals product 275414 only (26 Dec trend; others: 280570 €92.58, 362862 €90.46).
 bog-5	275415	Limitless €19.13 equals product 275415 only (26 Dec trend; others: 280571 €61.88, 362863 €71.49).
+bog-8	275418	Limitless €1,028.59 equals product 275418 only (27 Dec trend; others: 280574 €204.21, 362866 €139.57).
 bog-9	275419	Limitless €258.40 equals product 275419 only (26 Dec trend; others: 280575 €75.31, 362867 no trend).
 bw1-1	279739	Attacks Tackle|Vine Whip match; trend equals Limitless 0.29.
 bw1-11	279749	Attacks Mega Drain|Pin Missile match; trend equals Limitless 0.24.
