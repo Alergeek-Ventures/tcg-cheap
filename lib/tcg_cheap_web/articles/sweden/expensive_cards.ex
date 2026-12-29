@@ -73,9 +73,9 @@ defmodule TcgCheapWeb.Articles.Sweden.ExpensiveCards do
       dearest: "Högsta trenden",
       singles: "Butiker med löskort",
       singles_caption: "i lager av de %{shops} svenska butikerna vi följer",
-      graded: "Erbjudanden i fodral",
+      graded: "Graderade erbjudanden",
       graded_caption: nil,
-      raw: "Erbjudanden utan fodral",
+      raw: "Ograderade erbjudanden",
       raw_caption: nil,
       delivery_domestic:
         "Under trenden står det billigaste erbjudandet i lager från en svensk butik, " <>
@@ -93,8 +93,8 @@ defmodule TcgCheapWeb.Articles.Sweden.ExpensiveCards do
         "Under trenden står det billigaste erbjudandet i lager; hos en butik utomlands " <>
           "står det vid priset om frakten till Sverige ingår.",
       graded_note:
-        "Graderade kort finns inte med i listan: antalet erbjudanden är %{graded} i " <>
-          "fodral och %{raw} utan fodral.",
+        "Graderade kort finns inte med i listan: antalet erbjudanden är %{graded} " <>
+          "graderade och %{raw} ograderade.",
       read_note: "Hur du läser trenden och erbjudandet står i %{link}.",
       read_link: "Vad är ditt Pokémonkort värt?",
       reason_heading: "Så är listan gjord",

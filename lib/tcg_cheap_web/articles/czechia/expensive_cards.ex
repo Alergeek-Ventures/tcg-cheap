@@ -90,9 +90,9 @@ defmodule TcgCheapWeb.Articles.Czechia.ExpensiveCards do
       dearest: "Nejvyšší cena",
       singles: "Obchody s kusovkami",
       singles_caption: "skladem z %{shops} českých obchodů",
-      graded: "Nabídky v pouzdře",
+      graded: "Nabídky gradovaných karet",
       graded_caption: nil,
-      raw: "Nabídky bez pouzdra",
+      raw: "Nabídky negradovaných karet",
       raw_caption: nil,
       delivery_domestic: "Pod trendem je nejlevnější nabídka českého obchodu, bez dopravy.",
       delivery_mixed:
@@ -107,8 +107,8 @@ defmodule TcgCheapWeb.Articles.Czechia.ExpensiveCards do
         "Pod trendem je nejlevnější nabídka skladem; u zahraničního obchodu říká " <>
           "řádek, jestli je doprava do Česka v ceně.",
       graded_note:
-        "Gradované karty v tabulce nejsou: nabídek v pouzdře je ve skladech " <>
-          "%{graded}, surových %{raw}.",
+        "Gradované karty v tabulce nejsou: nabídek gradovaných karet je ve skladech " <>
+          "%{graded}, negradovaných %{raw}.",
       read_note: "Jak cenu včetně trendu číst, popisuje %{link}.",
       read_link: "článek o zjištění ceny",
       reason_heading: "Jak je žebříček sestavený",
