@@ -140,7 +140,8 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
         reason: reason(verdict, past, assigns.page.offers),
         capped: capped_note(verdict),
         good_bound:
-          good_limit(verdict) && good_bound(verdict, assigns.page.cardmarket_delivered_price)
+          good_limit(verdict) &&
+            good_bound(shown_limits(verdict, past), assigns.page.cardmarket_delivered_price)
       )
 
     ~H"""
@@ -405,6 +406,13 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
         date: Format.day_month(premiere)
       )
 
+  # A limit from the history is no reason the page can give where it does not
+  # show the usual price beside it.
+  defp shown_limits(verdict, %{typical: nil}),
+    do: Map.update!(verdict, :good_limits, &Map.delete(&1, :past))
+
+  defp shown_limits(verdict, _past), do: verdict
+
   # Why the good limit is below the shops' one, when the history or
   # Cardmarket lowers it.
   defp good_bound(
@@ -440,6 +448,9 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
             price: Format.limit_price(good_max),
             cardmarket: Format.limit_price(cardmarket)
           )
+
+        nil ->
+          nil
       end
     end
   end
