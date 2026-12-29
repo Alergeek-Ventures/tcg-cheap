@@ -5798,6 +5798,11 @@ msgstr "tendência do Cardmarket: %{price}"
 msgid "wzór: %{pattern}"
 msgstr "padrão: %{pattern}"
 
+#: lib/tcg_cheap_web/components/listing_components.ex:100
+#, elixir-autogen, elixir-format
+msgid "wzór: energia"
+msgstr "padrão: energia"
+
 #: lib/tcg_cheap_web/components/listing_components.ex:50
 #, elixir-autogen, elixir-format
 msgid "stempel: %{stamp}"
