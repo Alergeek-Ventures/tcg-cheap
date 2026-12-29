@@ -22,7 +22,8 @@ defmodule TcgCheap.Sealed.ShopFeed.Shoptet do
   cannot be read with certainty keeps its microdata.
   A card showing a variant code (`product/variant`) that would be an offer in
   stock costs one more request: the product's page, which lists the variants
-  and takes the cheapest variant that can be bought as new. Images
+  and takes the cheapest variant that can be bought as new: one whose name
+  states no damage and holds none of the shop's `excluded_title_phrases`. Images
   (`data-micro-image`) come from the shop's host or Shoptet's CDN
   (`cdn.myshoptet.com`);
   listings carry no EAN. The pages must form a complete listing, the total
@@ -183,7 +184,7 @@ defmodule TcgCheap.Sealed.ShopFeed.Shoptet do
         {:ok, [_ | _] = variants} ->
           {:ok,
            variants
-           |> Enum.filter(&(&1.available? and not unsafe_variant?(&1.name)))
+           |> Enum.filter(&(&1.available? and not unsafe_variant?(shop, &1.name)))
            |> Enum.min_by(& &1.price, Decimal, fn -> nil end)}
 
         _none ->
@@ -315,10 +316,12 @@ defmodule TcgCheap.Sealed.ShopFeed.Shoptet do
   end
 
   # A variant name carries the condition of the copy ("Lehké poškození"); the
-  # words that deny it ("Bez poškození", "Nepoškozený obal") do not.
-  defp unsafe_variant?(name) do
-    name = name |> Matcher.normalize() |> String.replace(~r/\bbez \w+/, "")
-    Regex.match?(@unsafe_flags, name)
+  # words that deny it ("Bez poškození", "Nepoškozený obal") do not. A shop's
+  # own name for a lesser copy that says nothing of damage ("Běžný stav" beside
+  # "TOP stav") is one of its `excluded_title_phrases`.
+  defp unsafe_variant?(shop, name) do
+    stated = name |> Matcher.normalize() |> String.replace(~r/\bbez \w+/, "")
+    Regex.match?(@unsafe_flags, stated) or ShopFeed.excluded_text?(shop, name)
   end
 
   defp sealed_products(%Shop{singles_only: true}, _req_options), do: {:ok, []}

@@ -30,7 +30,8 @@ defmodule TcgCheap.Sealed.Shop do
       `excluded_title_phrases` (the same, looked for in the title and handle
       (a WooCommerce shop's permalink slug) only, for a phrase that ordinary descriptions also use; nil for none;
       every reader also drops an offer whose title holds one, see
-      `TcgCheap.Sealed.ShopFeed.offers/3`)
+      `TcgCheap.Sealed.ShopFeed.offers/3`, and Shoptet never prices a product
+      by a variant whose name holds one)
       and
       `singles_markers` (the same kind of values; a shop with them reads its
       whole list for singles, and a product is a single when it says Pokémon
