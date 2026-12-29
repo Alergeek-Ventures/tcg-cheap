@@ -232,6 +232,12 @@ msgid_plural "True Mystery (5 kart)"
 msgstr[0] ""
 msgstr[1] ""
 
+#. booster
+msgid "Collect 151 Gathering (5 kart)"
+msgid_plural "Collect 151 Gathering (5 kart)"
+msgstr[0] ""
+msgstr[1] ""
+
 #. card
 msgid "Matching reverse holo card (random, matches the figure)"
 msgstr ""
@@ -1083,6 +1089,12 @@ msgstr[1] ""
 #. contents item
 msgid "losowa karta z dodatku Explosive Flame Walker"
 msgid_plural "losowa karta z dodatku Explosive Flame Walker"
+msgstr[0] ""
+msgstr[1] ""
+
+#. contents item
+msgid "losowa karta z dodatku Miracle Twin"
+msgid_plural "losowa karta z dodatku Miracle Twin"
 msgstr[0] ""
 msgstr[1] ""
 

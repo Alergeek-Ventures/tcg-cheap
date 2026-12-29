@@ -236,6 +236,12 @@ msgid_plural "True Mystery (5 kart)"
 msgstr[0] "True Mystery (5 lapos)"
 msgstr[1] "True Mystery (5 lapos)"
 
+#. booster
+msgid "Collect 151 Gathering (5 kart)"
+msgid_plural "Collect 151 Gathering (5 kart)"
+msgstr[0] "Collect 151 Gathering (5 lapos)"
+msgstr[1] "Collect 151 Gathering (5 lapos)"
+
 #. card
 msgid "Matching reverse holo card (random, matches the figure)"
 msgstr "a figurához illő véletlenszerű reverse holo"
@@ -1089,6 +1095,12 @@ msgid "losowa karta z dodatku Explosive Flame Walker"
 msgid_plural "losowa karta z dodatku Explosive Flame Walker"
 msgstr[0] "véletlenszerű kártya az Explosive Flame Walker szettből"
 msgstr[1] "véletlenszerű kártya az Explosive Flame Walker szettből"
+
+#. contents item
+msgid "losowa karta z dodatku Miracle Twin"
+msgid_plural "losowa karta z dodatku Miracle Twin"
+msgstr[0] "véletlenszerű kártya a Miracle Twin szettből"
+msgstr[1] "véletlenszerű kártya a Miracle Twin szettből"
 
 #. contents item
 msgid "losowa karta z dodatku Fearless Terastal (w tym 1 holo)"
