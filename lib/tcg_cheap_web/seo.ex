@@ -87,17 +87,23 @@ defmodule TcgCheapWeb.SEO do
     |> Enum.find(List.last(titles), &(String.length(&1) <= @title_limit))
   end
 
-  @doc "The first sentences that fit a search result's snippet; a `nil` sentence is left out."
-  @spec fit_description([String.t() | nil, ...]) :: String.t()
+  @doc """
+  The first sentences that fit a search result's snippet; a `nil` sentence is
+  left out. A sentence given as a list of wordings, longest first, is the first
+  of them that fits.
+  """
+  @spec fit_description([String.t() | [String.t(), ...] | nil, ...]) :: String.t()
   def fit_description([first | rest]) do
     rest
-    |> Enum.filter(&is_binary/1)
-    |> Enum.reduce_while(first, fn sentence, description ->
-      longer = description <> " " <> sentence
+    |> Enum.reject(&is_nil/1)
+    |> Enum.reduce_while(first, fn wordings, description ->
+      longer =
+        wordings
+        |> List.wrap()
+        |> Enum.map(&(description <> " " <> &1))
+        |> Enum.find(&(String.length(&1) <= @description_limit))
 
-      if String.length(longer) <= @description_limit,
-        do: {:cont, longer},
-        else: {:halt, description}
+      if longer, do: {:cont, longer}, else: {:halt, description}
     end)
   end
 
