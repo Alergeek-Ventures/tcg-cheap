@@ -132,9 +132,9 @@ defmodule TcgCheapWeb.Articles.Slovenia.CardValue do
   defp count_caption(%{count: count}),
     do:
       ArticleText.plural(count, [
+        "angleških kart",
         "angleška karta",
         "angleški karti",
-        "angleške karte",
-        "angleških kart"
+        "angleške karte"
       ])
 end
