@@ -118,11 +118,12 @@ defmodule TcgCheap.Sealed.ShopFeed do
   journal holds is returned without a request or a pause. With `optional: true`
   (a request the fetch can do without) the journal also keeps a failure, so the
   request is not made again in the same fetch. A required request whose reader
-  goes on without a page that is not there names those answers in
-  `kept_statuses`, and the journal keeps them the same way.
+  goes on without it names the failures the journal keeps the same way in
+  `kept_failures`: HTTP statuses, or `:all`. A refusal or a wait the shop asks
+  for still ends the fetch.
   """
   @spec get(Shop.t(), String.t(), keyword(), keyword(), [
-          {:kept_statuses, [pos_integer()]}
+          {:kept_failures, [pos_integer()] | :all}
           | {:max_body_bytes, pos_integer()}
           | {:max_retry_after_ms, pos_integer()}
           | {:optional, boolean()}
@@ -133,7 +134,7 @@ defmodule TcgCheap.Sealed.ShopFeed do
   def get(%Shop{} = shop, path, params, req_options, opts \\ []) do
     {journal, req_options} = Keyword.pop(req_options, :journal)
     {optional, opts} = Keyword.pop(opts, :optional, false)
-    {kept_statuses, opts} = Keyword.pop(opts, :kept_statuses, [])
+    {kept_failures, opts} = Keyword.pop(opts, :kept_failures, [])
 
     case FetchJournal.through(
            journal,
@@ -141,7 +142,7 @@ defmodule TcgCheap.Sealed.ShopFeed do
            params,
            fn -> request(shop, path, params, req_options, opts, optional) end,
            optional: optional,
-           kept_statuses: kept_statuses
+           kept_failures: kept_failures
          ) do
       {:ok, %Req.Response{} = response} -> {:ok, response}
       {:error, reason} -> {:error, reason}
