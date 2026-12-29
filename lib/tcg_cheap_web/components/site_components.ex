@@ -294,7 +294,7 @@ defmodule TcgCheapWeb.SiteComponents do
         </nav>
         <nav id="site-footer-pages" aria-labelledby="site-footer-pages-title">
           <h2 id="site-footer-pages-title">{gettext("Ważne linki")}</h2>
-          <ul class="site-footer-links">
+          <ul class="site-footer-links site-footer-pages">
             <li :if={@shops?}>
               <.link navigate={Paths.page(:shops)}>{gettext("Sklepy i dostawa")}</.link>
             </li>
