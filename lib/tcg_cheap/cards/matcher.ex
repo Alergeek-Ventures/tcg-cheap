@@ -205,6 +205,19 @@ defmodule TcgCheap.Cards.Matcher do
   # are numbered in sets of their own.
   @energy_sets ~w(sve mee)
 
+  # The letters the cards' texts are quoted with: [W] is Water.
+  @energy_letters %{
+    "grass" => "g",
+    "fire" => "r",
+    "water" => "w",
+    "lightning" => "l",
+    "psychic" => "p",
+    "fighting" => "f",
+    "darkness" => "d",
+    "metal" => "m"
+  }
+  @energy_types @energy_letters |> Map.keys() |> Enum.join("|")
+
   # Words of a print or a condition a letter or two away from a card's name:
   # Norman, Cosmog, Sealeo, Goldeen, Avery.
   @print_words ~w(normal cosmo cosmos sealed golden very)
@@ -375,7 +388,7 @@ defmodule TcgCheap.Cards.Matcher do
 
     parsed = Map.put(parsed, :identity_title, identity)
     {sets, cards} = card_by_total(sets, parsed, index)
-    cards = with_misspelt(cards, parsed, index)
+    cards = cards |> with_short_energy(parsed) |> with_misspelt(parsed, index)
     agreed = Enum.filter(cards, & &1.name_agrees)
 
     # The title's own code, set name or promo label may name the card outright.
@@ -1403,6 +1416,37 @@ defmodule TcgCheap.Cards.Matcher do
 
   defp contains_name?(title, name),
     do: String.contains?(" " <> title <> " ", " " <> name <> " ")
+
+  # Shops write an energy's type as its letter or leave it out: "Bubbly [W]
+  # Energy", "Growing Energy", "Basic Energy SVE 001". That alone names no card,
+  # so the set and the number have to find that one energy, and the title may
+  # not name another type.
+  defp with_short_energy([%{name_agrees: false} = card], parsed) do
+    case short_energy(card.name, parsed.identity_title) do
+      nil -> [card]
+      words -> [Map.merge(card, %{name_agrees: true, misspelt: words})]
+    end
+  end
+
+  defp with_short_energy(cards, _parsed), do: cards
+
+  defp short_energy(name, title) do
+    with [_, first, type] <-
+           Regex.run(
+             CompiledRegex.get(fn -> ~r/^(?:(.+) )?(#{@energy_types}) energy$/ end),
+             Matcher.normalize(name)
+           ),
+         false <- Regex.match?(CompiledRegex.get(fn -> ~r/\b(#{@energy_types})\b/ end), title) do
+      first = if first == "", do: "basic", else: first
+
+      Enum.find(
+        ["#{first} energy", "#{first} #{@energy_letters[type]} energy"],
+        &contains_name?(title, &1)
+      )
+    else
+      _ -> nil
+    end
+  end
 
   # When no candidate's name is in the title, a misspelling of exactly one of
   # them still is that card: the set and the number name it, and the name only
