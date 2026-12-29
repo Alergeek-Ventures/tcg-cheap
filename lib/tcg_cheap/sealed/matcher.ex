@@ -148,6 +148,8 @@ defmodule TcgCheap.Sealed.Matcher do
     {"30 rocznica", "30 th"},
     {"30 rocznicy", "30 th"},
     {"30 rocznice", "30 th"},
+    # Portuguese "30.º Aniversário".
+    {"30 aniversario", "30 th celebration"},
     {"30 th anniversary celebrations", "30 th celebration"},
     {"30 th anniversary celebration", "30 th celebration"},
     {"30 th celebrations", "30 th celebration"},
@@ -162,6 +164,10 @@ defmodule TcgCheap.Sealed.Matcher do
     # Titles without the apostrophe of "Champion's Path", "Team Rocket's".
     {"champions path", "champion path"},
     {"team rockets", "team rocket"},
+    # The Japanese names of sets Cardmarket translates: "Munikis Zero" (ムニキスゼロ)
+    # is its Nihil Zero and "Hado Seeker" (波導シーカー) its Aura Seeker.
+    {"munikis zero", "nihil zero"},
+    {"hado seeker", "aura seeker"},
     # A shop pluralising the Japanese set name ("Shiny Treasures ex") and
     # Coolcard's translations of the Simplified Chinese set names: Blade
     # Awakening, Brilliant Fantasy, Dark Crystal Blaze and True Mystery, whose
@@ -2373,7 +2379,7 @@ defmodule TcgCheap.Sealed.Matcher do
     "m1l" => " mega brave ",
     "m1s" => " mega symphonia ",
     "m2" => " inferno x ",
-    "m2a" => " mega dream ex ",
+    "m2a" => " mega dream ",
     "m3" => " nihil zero ",
     "m4" => " ninja spinner ",
     "m5" => " abyss eye ",
