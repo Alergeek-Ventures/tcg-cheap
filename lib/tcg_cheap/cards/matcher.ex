@@ -583,6 +583,20 @@ defmodule TcgCheap.Cards.Matcher do
         )
 
   @doc """
+  The words of a title that can tell two listings of one shop apart, whatever
+  their order: "Karta Pokemon 146/193 Grafaiai [Paldea Evolved]" is "146/193
+  Grafaiai | Paldea Evolved".
+  """
+  @spec listing_words(String.t()) :: MapSet.t(String.t())
+  def listing_words(title),
+    do:
+      title
+      |> Matcher.normalize()
+      |> String.split()
+      |> MapSet.new(&number/1)
+      |> MapSet.difference(MapSet.new(~w(karta pokemon)))
+
+  @doc """
   Whether a normalized title calls the copy sealed: a promo still in its
   wrapper, which sells at a price of its own beside the loose card's.
   """

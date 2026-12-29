@@ -2,7 +2,7 @@ defmodule TcgCheap.Cards.Guide do
   @moduledoc "Bounded, local read models for public English single-card pages."
   import Ecto.Query
   alias TcgCheap.Cards
-  alias TcgCheap.Cards.{Bands, Card, Expensive, Image, Offer, Price, Reference, Set}
+  alias TcgCheap.Cards.{Bands, Card, Expensive, Image, Matcher, Offer, Price, Reference, Set}
   alias TcgCheap.{Repo, Storage}
 
   alias TcgCheap.Sealed.{Cache, Catalogue, ExpansionLogo, Expansions, Market, PriceGuide, Shops}
@@ -1045,6 +1045,7 @@ defmodule TcgCheap.Cards.Guide do
       |> Enum.sort_by(fn {offer, item, compared} ->
         {not offer.in_stock, Decimal.to_float(compared || item), offer.shop, offer.id}
       end)
+      |> Enum.uniq_by(fn {offer, _item, _compared} -> listing(offer) end)
 
     offers = for {offer, item, _compared} <- priced, do: %{offer | price: item}
     compared = for {offer, _item, %Decimal{} = price} <- priced, do: %{offer | price: price}
@@ -1096,6 +1097,14 @@ defmodule TcgCheap.Cards.Guide do
       price: card.cardmarket_price
     }
   end
+
+  # What a buyer can tell a shop's offers of one card apart by. A shop lists the
+  # same card on several pages, at times at different prices; the page shows such
+  # a listing once, at its cheapest in stock.
+  defp listing(offer),
+    do:
+      {offer.shop, offer.variant, offer.condition, offer.grading,
+       Matcher.listing_words(offer.title)}
 
   defp image(card) do
     sources = Image.single_sources(card.tcgdex_set, card.number)
