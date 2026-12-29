@@ -20,6 +20,7 @@ defmodule TcgCheapWeb.Articles.Slovenia.CardValue do
   use TcgCheapWeb.Article
 
   alias TcgCheapWeb.Article.{Layouts, Rows}
+  alias TcgCheapWeb.ArticleText
 
   @impl true
   def topic, do: :card_value
@@ -77,7 +78,7 @@ defmodule TcgCheapWeb.Articles.Slovenia.CardValue do
       max_caption: "ena karta",
       over_detail: "%{cards} nad %{price}",
       count: "Kart na zalogi",
-      count_caption: "angleških kart",
+      count_caption: count_caption(rows.spread),
       where_shops: "v slovenskih trgovinah",
       where_abroad: "v ponudbi trgovin v tujini",
       prices_heading: "Koliko karte stanejo",
@@ -124,4 +125,16 @@ defmodule TcgCheapWeb.Articles.Slovenia.CardValue do
       "enako kot cena ponudbe. Pri posebnih vzorcih, prvih izdajah, kartah izpred ere Sword & Shield in " <>
       "kartah brez cene na Cardmarketu se cena ne oceni."
   end
+
+  # The caption stands under the count, so its form agrees with the number.
+  defp count_caption(nil), do: nil
+
+  defp count_caption(%{count: count}),
+    do:
+      ArticleText.plural(count, [
+        "angleška karta",
+        "angleški karti",
+        "angleške karte",
+        "angleških kart"
+      ])
 end

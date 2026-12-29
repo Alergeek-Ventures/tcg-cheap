@@ -79,7 +79,7 @@ defmodule TcgCheapWeb.Articles.Croatia.CardValue do
       max_caption: "jedna karta",
       over_detail: "%{cards} iznad %{price}",
       count: "Karata na stanju",
-      count_caption: "engleskih karata",
+      count_caption: count_caption(rows.spread),
       where_shops: "u hrvatskim trgovinama",
       where_abroad: "u trgovinama iz inozemstva",
       prices_heading: "Koliko karte danas stoje",
@@ -151,4 +151,10 @@ defmodule TcgCheapWeb.Articles.Croatia.CardValue do
     "Cijene na stanju za %{count} #{cards} %{where}; cijena trgovine bez " <>
       "dostave, ne procjena tvoje karte."
   end
+
+  # The caption stands under the count, so its form agrees with the number.
+  defp count_caption(nil), do: nil
+
+  defp count_caption(%{count: count}),
+    do: ArticleText.plural(count, ["engleska karta", "engleske karte", "engleskih karata"])
 end
