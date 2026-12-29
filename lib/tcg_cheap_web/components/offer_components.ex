@@ -53,7 +53,7 @@ defmodule TcgCheapWeb.OfferComponents do
   end
 
   @doc """
-  The shop in a page's opening sentence, which is read without the page: a price
+  The shop in a page's opening sentence or description, read without the page: a price
   at a shop at home says there that it is without delivery, or that its delivery
   is free, as any other price with no delivery in it ("Gralnia, bez dostawy").
   """

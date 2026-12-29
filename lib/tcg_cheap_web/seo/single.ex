@@ -89,7 +89,7 @@ defmodule TcgCheapWeb.SEO.Single do
         printed = if note, do: "#{number} (#{note})", else: number
 
         SEO.fit_description([
-          card_description(page, card.name, printed, answer),
+          card_description(card.name, printed, answer),
           if(rated_print?(page, answer), do: verdict_sentence(answer.verdict)),
           gettext("Ceny, stan i warianty karty.")
         ])
@@ -152,13 +152,13 @@ defmodule TcgCheapWeb.SEO.Single do
 
   defp cardmarket_price?(page), do: Enum.any?(page.answers, & &1.reference)
 
-  # A card no shop at home sells is priced without delivery: no "delivering
-  # to <country>" where shops at home sell singles.
-  defp card_description(page, name, number, answer) do
+  # The description is read without the page, so a price with no delivery in it
+  # says so.
+  defp card_description(name, number, answer) do
     price = Format.price(answer.cheapest.price)
 
     cond do
-      not (page.abroad_only? and Region.own_singles?(Region.current())) ->
+      not OfferComponents.bare_card_price?(answer.cheapest) ->
         RegionText.card_description(name, number, price)
 
       OfferComponents.free_delivery?(answer.cheapest) ->
