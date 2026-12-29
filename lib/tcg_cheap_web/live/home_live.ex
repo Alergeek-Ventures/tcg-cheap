@@ -613,13 +613,13 @@ defmodule TcgCheapWeb.HomeLive do
         do: String.split(gettext("od %{price}", price: price), price, parts: 2),
         else: ["", ""]
 
-    assigns = assign(assigns, cover: cover, before: before, price: price && price <> ending)
+    assigns = assign(assigns, cover: cover, before: before, price: price, ending: ending)
 
     ~H"""
     <div class="home-article-cover home-cover-leaflet" aria-hidden="true">
       <p :if={@price} class="home-cover-price">
         <span :if={@before != ""}>{@before}</span>
-        <strong>{@price}</strong>
+        <strong>{@price}<span :if={@ending != ""}>{@ending}</span></strong>
         <span :if={@cover[:edition]} class="home-cover-edition">{edition_label(@cover.edition)}</span>
       </p>
       <%!-- Drawn foil packs: shop photos of packs vary too much to stand side by side. --%>
