@@ -131,13 +131,17 @@ defmodule TcgCheapWeb.ListingComponents do
         true -> nil
       end
 
-    [pattern && gettext("wzór: %{pattern}", pattern: pattern), release, stamp]
+    [pattern && pattern_label(pattern), release, stamp]
     |> Enum.reject(&is_nil/1)
     |> case do
       [] -> card_variant_label(:special)
       names -> Enum.join(names, ", ")
     end
   end
+
+  # The energy pattern is an ordinary noun, the others are names.
+  defp pattern_label("Energy"), do: gettext("wzór: energia")
+  defp pattern_label(pattern), do: gettext("wzór: %{pattern}", pattern: pattern)
 
   defp pattern(title) do
     Enum.find_value(
