@@ -410,11 +410,12 @@ defmodule TcgCheap.Cards.Matcher do
         else: Enum.map(agreed, & &1.set)
 
     conflict =
-      possible_sets != [] and not title_decided and
-        not Enum.any?(possible_sets, fn id ->
-          Enum.all?(named ++ promo_labels, &related_set?(id, &1.id)) and
-            category_agrees?(id, category)
-        end)
+      Enum.any?(agreed, &unpriced_foil?(&1, parsed)) or
+        (possible_sets != [] and not title_decided and
+           not Enum.any?(possible_sets, fn id ->
+             Enum.all?(named ++ promo_labels, &related_set?(id, &1.id)) and
+               category_agrees?(id, category)
+           end))
 
     parsed = Map.put(parsed, :set_conflict, conflict)
 
@@ -1202,18 +1203,19 @@ defmodule TcgCheap.Cards.Matcher do
   # has to be the card's own set.
   defp title_labels_agree?(labels, card, parsed, index) do
     Enum.all?(labels, &related_set?(card.set, &1.id)) or
-      (((card.why == :promo and promo_form?(parsed)) or pack_energy?(card, parsed)) and
+      (((card.why == :promo and promo_form?(parsed)) or pack_energy?(card)) and
          no_rival?(labels, card, parsed, index))
   end
 
-  # The energy sets list a plain and a reverse print only, so a title that says
-  # just "holo" beside a pack's set sells a foil we have no print or price for.
-  defp pack_energy?(%{why: :abbreviation, set: set}, parsed) when set in @energy_sets,
-    do:
-      parsed.variant != :normal or
-        not Regex.match?(CompiledRegex.get(fn -> ~r/\bholo\b/ end), parsed.normalized_title)
+  # An energy found by its own code, whatever pack it came in.
+  defp pack_energy?(card), do: card.why == :abbreviation and card.set in @energy_sets
 
-  defp pack_energy?(_card, _parsed), do: false
+  # The energy sets list a plain and a reverse print only, so a title that says
+  # just "holo" sells a foil from a pack we have no print or price for.
+  defp unpriced_foil?(card, parsed),
+    do:
+      pack_energy?(card) and parsed.variant == :normal and
+        Regex.match?(CompiledRegex.get(fn -> ~r/\bholo\b/ end), parsed.normalized_title)
 
   defp promo_form?(parsed),
     do:
