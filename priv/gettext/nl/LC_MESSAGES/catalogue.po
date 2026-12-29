@@ -1748,7 +1748,9 @@ msgstr "Pikachu-knuffel"
 
 #. contents item
 msgid "podstawka ekspozycyjna z uchwytem na kartę"
-msgstr "displaystandaard met kaarthouder"
+msgid_plural "podstawka ekspozycyjna z uchwytem na kartę"
+msgstr[0] "displaystandaard met kaarthouder"
+msgstr[1] "displaystandaards met kaarthouder"
 
 #. contents item
 msgid "podświetlana lampka w formie ramki"

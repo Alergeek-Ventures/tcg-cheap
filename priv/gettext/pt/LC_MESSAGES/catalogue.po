@@ -1748,7 +1748,9 @@ msgstr "peluche de Pikachu"
 
 #. contents item
 msgid "podstawka ekspozycyjna z uchwytem na kartę"
-msgstr "suporte de exposição com porta-cartas"
+msgid_plural "podstawka ekspozycyjna z uchwytem na kartę"
+msgstr[0] "suporte de exposição com porta-cartas"
+msgstr[1] "suportes de exposição com porta-cartas"
 
 #. contents item
 msgid "podświetlana lampka w formie ramki"

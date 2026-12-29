@@ -1927,7 +1927,10 @@ msgstr "plišani Pikachu"
 
 #. contents item
 msgid "podstawka ekspozycyjna z uchwytem na kartę"
-msgstr "stalak za izlaganje s držačem za kartu"
+msgid_plural "podstawka ekspozycyjna z uchwytem na kartę"
+msgstr[0] "stalak za izlaganje s držačem za kartu"
+msgstr[1] "stalka za izlaganje s držačem za kartu"
+msgstr[2] "stalaka za izlaganje s držačem za kartu"
 
 #. contents item
 msgid "podświetlana lampka w formie ramki"
