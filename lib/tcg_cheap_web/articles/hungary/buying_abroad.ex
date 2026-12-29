@@ -1,6 +1,6 @@
 defmodule TcgCheapWeb.Articles.Hungary.BuyingAbroad do
   @moduledoc """
-  Hungary's "Külföldi kártyarendelés: mennyi vám jön rá 2026-ban?": which
+  Hungary's "Külföldi kártyarendelés: mennyi vám jön rá?": which
   foreign orders reach the reader duty-free and which do not, what the two
   charges of 2026 are, and what delivery costs at the shops abroad the guide
   already knows.
@@ -29,7 +29,7 @@ defmodule TcgCheapWeb.Articles.Hungary.BuyingAbroad do
   def slug, do: "kulfoldi-kartyarendeles-vam"
 
   @impl true
-  def title(_data), do: "Külföldi kártyarendelés: mennyi vám jön rá 2026-ban?"
+  def title(_data), do: "Külföldi kártyarendelés: mennyi vám jön rá?"
 
   @impl true
   def description(nil), do: fallback_description()
@@ -43,7 +43,7 @@ defmodule TcgCheapWeb.Articles.Hungary.BuyingAbroad do
   def description(_no_data), do: fallback_description()
 
   defp fallback_description do
-    "Külföldi kártyarendelés 2026-ban: mikor jön rá vám és uniós kezelési díj, és " <>
+    "Külföldi kártyarendelés: mikor jön rá vám és uniós kezelési díj, és " <>
       "mennyi a szállítás az útmutató külföldi boltjaiból."
   end
 
