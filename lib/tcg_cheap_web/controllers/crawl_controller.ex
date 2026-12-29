@@ -296,11 +296,17 @@ defmodule TcgCheapWeb.CrawlController do
       for guide <- region |> Article.indexed_topics() |> SiteComponents.guides(),
           do: {guide.title, guide.path}
 
+    graded =
+      if Cards.Graded.any?(region.market),
+        do: [{gettext("Gradowane karty Pokémon w sklepach"), Paths.graded_cards()}],
+        else: []
+
     [
+      {gettext("Pokémon TCG – ceny kart, boosterów i boxów"), Paths.home()},
       {gettext("Ceny produktów"), Paths.products()},
       {gettext("Ceny kart"), Paths.cards()},
       {gettext("Cena talii"), Paths.page(:deck_price)}
-    ] ++ shops ++ guides
+    ] ++ graded ++ shops ++ guides
   end
 
   defp polish_sets do
