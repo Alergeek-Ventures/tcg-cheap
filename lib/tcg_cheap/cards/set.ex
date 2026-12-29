@@ -52,8 +52,9 @@ defmodule TcgCheap.Cards.Set do
     read :cards_due do
       description """
       English sets of a Cardmarket expansion whose cards were never copied,
-      or were copied before `checked_before` from a set released since
-      `released_since`, newest first.
+      were copied without their `play_key`, or were copied before
+      `checked_before` from a set released since `released_since`, newest
+      first.
       """
 
       argument :released_since, :date, allow_nil?: false
@@ -62,6 +63,7 @@ defmodule TcgCheap.Cards.Set do
       filter expr(
                language == "en" and not is_nil(cardmarket_expansion_id) and
                  (is_nil(official_card_count) or is_nil(cards_checked_at) or
+                    exists(cards, is_nil(play_key)) or
                     (released_on >= ^arg(:released_since) and
                        cards_checked_at < ^arg(:checked_before)))
              )
@@ -144,7 +146,8 @@ defmodule TcgCheap.Cards.Set do
                         number: [type: :string, allow_nil?: false],
                         name: [type: :string, allow_nil?: false],
                         rarity: [type: :string],
-                        variants: [type: {:array, :string}]
+                        variants: [type: {:array, :string}],
+                        play_key: [type: :string, allow_nil?: false]
                       ]
                     ]
       end

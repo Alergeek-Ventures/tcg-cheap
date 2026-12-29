@@ -40,10 +40,10 @@ defmodule TcgCheap.Cards.Card do
     defaults [:read]
 
     create :record do
-      accept [:tcgdex_set_id, :tcgdex_id, :number, :name, :rarity, :variants]
+      accept [:tcgdex_set_id, :tcgdex_id, :number, :name, :rarity, :variants, :play_key]
       upsert? true
       upsert_identity :tcgdex_id
-      upsert_fields [:number, :name, :rarity, :variants, :updated_at]
+      upsert_fields [:number, :name, :rarity, :variants, :play_key, :updated_at]
     end
 
     create :record_unofficial do
@@ -121,6 +121,16 @@ defmodule TcgCheap.Cards.Card do
     end
 
     attribute :variants, {:array, :string}, public?: true, default: []
+
+    attribute :play_key, :string do
+      description """
+      Cards of one name with one key play the same: a Pokémon's is made of its
+      printed text, a Trainer's or an Energy's is the same for all. Nil in an
+      unofficial list and until the set is copied again.
+      """
+
+      constraints max_length: 64
+    end
 
     attribute :cardmarket_id, :integer do
       description """
