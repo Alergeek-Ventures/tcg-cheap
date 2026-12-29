@@ -188,11 +188,11 @@ defmodule TcgCheapWeb.Articles.Slovenia.SoldOut do
   end
 
   defp promise(%{tiles: []}) do
-    "Spodaj so cene v teh trgovinah in trgovine z zalogo."
+    "Spodaj so cene v slovenskih trgovinah in trgovine z zalogo."
   end
 
   defp promise(_data) do
-    "Spodaj so cene v teh trgovinah, trgovine z zalogo in izdelki najnovejšega seta."
+    "Spodaj so cene v slovenskih trgovinah, trgovine z zalogo in izdelki najnovejšega seta."
   end
 
   # Every chip a different fact: how many sets have a booster, the cheapest
