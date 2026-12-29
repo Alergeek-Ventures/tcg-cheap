@@ -1748,7 +1748,9 @@ msgstr "Pikachu plush"
 
 #. contents item
 msgid "podstawka ekspozycyjna z uchwytem na kartę"
-msgstr "display stand with card holder"
+msgid_plural "podstawka ekspozycyjna z uchwytem na kartę"
+msgstr[0] "display stand with card holder"
+msgstr[1] "display stands with card holder"
 
 #. contents item
 msgid "podświetlana lampka w formie ramki"

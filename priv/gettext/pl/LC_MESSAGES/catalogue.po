@@ -1927,7 +1927,10 @@ msgstr ""
 
 #. contents item
 msgid "podstawka ekspozycyjna z uchwytem na kartę"
-msgstr ""
+msgid_plural "podstawka ekspozycyjna z uchwytem na kartę"
+msgstr[0] "podstawka ekspozycyjna z uchwytem na kartę"
+msgstr[1] "podstawki ekspozycyjne z uchwytem na kartę"
+msgstr[2] "podstawek ekspozycyjnych z uchwytem na kartę"
 
 #. contents item
 msgid "podświetlana lampka w formie ramki"

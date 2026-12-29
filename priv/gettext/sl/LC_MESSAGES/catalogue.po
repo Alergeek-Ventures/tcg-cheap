@@ -2106,7 +2106,11 @@ msgstr "plišasti Pikachu"
 
 #. contents item
 msgid "podstawka ekspozycyjna z uchwytem na kartę"
-msgstr "razstavno stojalo z držalom za karto"
+msgid_plural "podstawka ekspozycyjna z uchwytem na kartę"
+msgstr[0] "razstavnih stojal z držalom za karto"
+msgstr[1] "razstavno stojalo z držalom za karto"
+msgstr[2] "razstavni stojali z držalom za karto"
+msgstr[3] "razstavna stojala z držalom za karto"
 
 #. contents item
 msgid "podświetlana lampka w formie ramki"

@@ -1748,7 +1748,9 @@ msgstr "plüss Pikachu"
 
 #. contents item
 msgid "podstawka ekspozycyjna z uchwytem na kartę"
-msgstr "bemutatóállvány kártyatartóval"
+msgid_plural "podstawka ekspozycyjna z uchwytem na kartę"
+msgstr[0] "bemutatóállvány kártyatartóval"
+msgstr[1] "bemutatóállvány kártyatartóval"
 
 #. contents item
 msgid "podświetlana lampka w formie ramki"

@@ -1748,7 +1748,9 @@ msgstr "Pikachu-gosedjur"
 
 #. contents item
 msgid "podstawka ekspozycyjna z uchwytem na kartę"
-msgstr "displayställ med korthållare"
+msgid_plural "podstawka ekspozycyjna z uchwytem na kartę"
+msgstr[0] "displayställ med korthållare"
+msgstr[1] "displayställ med korthållare"
 
 #. contents item
 msgid "podświetlana lampka w formie ramki"
