@@ -60,10 +60,8 @@ defmodule TcgCheap.Sealed.ShopFeed.Igraj do
   end
 
   defp products(document) do
-    case Floki.find(document, "div.product-card") do
-      [] -> {:error, :unrecognised_listing}
-      cards -> {:ok, Enum.map(cards, &product/1)}
-    end
+    products = document |> Floki.find("div.product-card") |> Enum.map(&product/1)
+    with :ok <- HtmlListing.check_products(%{products: products}), do: {:ok, products}
   end
 
   # Only a page without the frame is the last one; a frame whose address is not

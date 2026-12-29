@@ -175,11 +175,18 @@ defmodule TcgCheap.Sealed.ShopFeed.HtmlListing do
 
   defp valid_promoted?(ids), do: Enum.all?(ids, &(is_binary(&1) and &1 != ""))
 
-  defp check_products(%{products: [], total: 0}), do: :ok
-  defp check_products(%{products: []}), do: {:error, :empty_page}
-  defp check_products(%{recognised: true}), do: :ok
+  @doc """
+  Whether a page's products can be read at all: at least one card has an id, a
+  title, a path and a price, unless the page is an empty listing's (`total: 0`)
+  or was recognised by other means. A theme whose markup changed fails here
+  instead of losing its offers.
+  """
+  @spec check_products(map()) :: :ok | {:error, :empty_page | :unrecognised_listing}
+  def check_products(%{products: [], total: 0}), do: :ok
+  def check_products(%{products: []}), do: {:error, :empty_page}
+  def check_products(%{recognised: true}), do: :ok
 
-  defp check_products(%{products: products}) do
+  def check_products(%{products: products}) do
     if Enum.any?(products, &readable?/1), do: :ok, else: {:error, :unrecognised_listing}
   end
 
