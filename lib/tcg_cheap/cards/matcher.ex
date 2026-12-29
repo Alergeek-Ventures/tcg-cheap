@@ -861,7 +861,8 @@ defmodule TcgCheap.Cards.Matcher do
   defp without_promo_foil(words, set),
     do:
       if(promo_set?(set),
-        do: Regex.replace(CompiledRegex.get(fn -> ~r/\b(cosmos?|tinsel)\b/ end), words, " "),
+        do:
+          Regex.replace(CompiledRegex.get(fn -> ~r/\b(cosmos?|cosmic|tinsel)\b/ end), words, " "),
         else: words
       )
 
