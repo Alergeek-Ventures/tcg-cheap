@@ -1386,7 +1386,10 @@ defmodule TcgCheapWeb.PageMarkdown do
     line && "#{Shops.name(offer.shop)}: #{line}"
   end
 
-  defp single_answer(answer, variant, page) do
+  defp single_answer(answer, print, page) do
+    condition = answer.cheapest && OfferComponents.condition_label(answer.cheapest.condition)
+    variant = if condition, do: "#{print}, #{condition}", else: print
+
     verdict =
       cond do
         # The print is named here, so this cannot read as said of the card.

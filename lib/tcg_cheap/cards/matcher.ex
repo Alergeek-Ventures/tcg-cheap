@@ -30,7 +30,7 @@ defmodule TcgCheap.Cards.Matcher do
     do:
       CompiledRegex.get(fn ->
         [
-          {:near_mint, ~r/\b(nm|near mint)\b/},
+          {:near_mint, ~r/\b(nm\d?|near mint)\b/},
           {:light_played, ~r/\b(lp|light played|lightly played)\b/},
           {:excellent, ~r/\b(excellent|exc)\b/},
           {:good, ~r/\b(gd|good)\b/},
@@ -673,10 +673,11 @@ defmodule TcgCheap.Cards.Matcher do
       |> String.trim_trailing("-")
       |> String.trim()
 
-    # A condition must be explicitly labelled or form a separated suffix.
+    # A condition must be explicitly labelled or form a separated suffix, after
+    # a hyphen or a dash. "NM7" and "NM8-7" are near mint with its grade.
     case Regex.run(
            CompiledRegex.get(fn ->
-             ~r/(?:\b(?:stan|stav|condition)\s*:?\s*|\s+-\s+|[\[(])((?:NM|Near Mint|LP|Light(?:ly)? Played|EX|Excellent|Exc|GD|Good|HP|Heavily Played|Played|PO|Poor|Damaged|Mint)(?:\s*\/\s*(?:EX|NM|GD))?)(?:[\])]|\s*$)/i
+             ~r/(?:\b(?:stan|stav|condition)\s*:?\s*|\s+[-\x{2013}\x{2014}]\s+|[\[(])((?:NM(?:\d(?:-\d)?)?|Near Mint|LP|Light(?:ly)? Played|EX|Excellent|Exc|GD|Good|HP|Heavily Played|Played|PO|Poor|Damaged|Mint)(?:\s*\/\s*(?:EX|NM|GD))?)(?:[\])]|\s*$)/iu
            end),
            title
          ) do

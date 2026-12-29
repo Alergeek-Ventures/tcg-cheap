@@ -82,11 +82,10 @@ defmodule TcgCheapWeb.SEO.Single do
         unoffered_card(page, number)
 
       answer ->
-        # The price of any printing but the normal one names its printing.
-        printed =
-          if answer.variant == :normal,
-            do: number,
-            else: "#{number} (#{ListingComponents.print_label(answer.cheapest, card.name)})"
+        # The price of any printing but the normal one names its printing, and
+        # that of a copy in a stated condition its condition.
+        note = ListingComponents.print_note(answer.cheapest, card.name)
+        printed = if note, do: "#{number} (#{note})", else: number
 
         SEO.fit_description([
           card_description(page, card.name, printed, answer),
