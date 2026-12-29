@@ -1435,6 +1435,7 @@ defmodule TcgCheap.Cards.Guide do
           :currency,
           :market_prices,
           :shop,
+          :title,
           :variant,
           :condition,
           :in_stock,

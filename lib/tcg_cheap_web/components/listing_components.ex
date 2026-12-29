@@ -370,11 +370,15 @@ defmodule TcgCheapWeb.ListingComponents do
         <div class="guide-product-copy">
           <h3 class="guide-product-name">{@row.card.name}</h3>
           <p class="guide-product-meta">
-            {card_meta(@row, @rarity?, @offer && card_offer_note(@offer))}
+            {card_meta(
+              @row,
+              @rarity?,
+              if(@offer && @offer.variant != :normal, do: print_label(@offer, @row.card.name))
+            )}
           </p>
         </div>
         <div :if={@offer} class="guide-product-deal">
-          <span class="guide-product-shop">{card_row_name(@offer)}</span>
+          <span class="guide-product-shop">{card_shop_name(@offer)}</span>
           <p class="guide-product-price"><strong>{Format.price(@offer.price)}</strong></p>
         </div>
         <div :if={!@offer} class="guide-product-deal">
