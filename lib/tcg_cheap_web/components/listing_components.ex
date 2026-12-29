@@ -38,10 +38,11 @@ defmodule TcgCheapWeb.ListingComponents do
   @doc """
   An offer's print of the named card: a patterned one by the pattern its title
   names ("wzór: Poké Ball"), a stamped one by its stamp ("stempel: Pikachu", or
-  "ze stemplem" when the title does not say whose or names only the Pokémon
-  Center, which stamps its copies of a promo), or by the general name of
-  such prints when the title names none we know; another by its variant. A copy
-  still in its wrapper also says so ("ze stemplem, zafoliowana").
+  "ze stemplem" when the title does not say whose or names only a release whose
+  cards are all stamped, `TcgCheap.Cards.Matcher.stamped?/1`), one with both by
+  both ("wzór: Cosmos, ze stemplem"), or by the general name of such prints
+  when the title names none we know; another by its variant. A copy still in its
+  wrapper also says so ("ze stemplem, zafoliowana").
   """
   @spec print_label(map(), String.t()) :: String.t()
   def print_label(%{variant: :special, title: title}, card_name) do
@@ -90,13 +91,22 @@ defmodule TcgCheapWeb.ListingComponents do
       else: badge
   end
 
-  # The pattern or stamp the title names, else the general name of such prints.
+  # The pattern and the stamp the title names, else the general name of such prints.
   defp special_print(words) do
-    cond do
-      pattern = pattern(words) -> gettext("wzór: %{pattern}", pattern: pattern)
-      stamp = stamp(words) -> gettext("stempel: %{stamp}", stamp: stamp)
-      words =~ ~r/\b(stamp(ed)?|pokemon center)\b/ -> gettext("ze stemplem")
-      true -> card_variant_label(:special)
+    pattern = pattern(words)
+
+    stamp =
+      cond do
+        stamp = stamp(words) -> gettext("stempel: %{stamp}", stamp: stamp)
+        Cards.Matcher.stamped?(words) -> gettext("ze stemplem")
+        true -> nil
+      end
+
+    [pattern && gettext("wzór: %{pattern}", pattern: pattern), stamp]
+    |> Enum.reject(&is_nil/1)
+    |> case do
+      [] -> card_variant_label(:special)
+      names -> Enum.join(names, ", ")
     end
   end
 
@@ -114,7 +124,7 @@ defmodule TcgCheapWeb.ListingComponents do
         {~r/\b(energy (reverse|pattern|symbol)|reverse energy)\b/, "Energy"},
         {~r/\b(rocket reverse|team rocket s reverse)\b/, "Team Rocket"},
         {~r/\b(galaxy|galactic)\b/, "Galaxy"},
-        {~r/\b(cosmos|cosmic)\b/, "Cosmos"}
+        {~r/\b(cosmos?|cosmic)\b/, "Cosmos"}
       ],
       fn {regex, name} -> if Regex.match?(regex, title), do: name end
     )
