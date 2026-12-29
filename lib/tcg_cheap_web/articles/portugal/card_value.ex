@@ -21,7 +21,7 @@ defmodule TcgCheapWeb.Articles.Portugal.CardValue do
   alias TcgCheapWeb.Article.{Layouts, Rows}
 
   @description "O preço de uma carta é a tendência do Cardmarket, sem portes; na página " <>
-                 "da carta vês a oferta mais barata da versão normal, se houver stock, e a avaliação do preço."
+                 "da carta vês a oferta mais barata e a avaliação do preço."
 
   @impl true
   def topic, do: :card_value
