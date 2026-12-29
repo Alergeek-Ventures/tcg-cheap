@@ -14,7 +14,10 @@ defmodule TcgCheap.Sealed.FetchJournal do
 
   A request that is only an extra (`optional: true`) keeps its failure as well:
   the fetch goes on without it, so a later step must not ask for it again, and
-  a shop that answers errors slowly cannot hold the fetch back.
+  a shop that answers errors slowly cannot hold the fetch back. A required
+  request keeps only the answers its reader goes on without (`kept_statuses`: a
+  page that is no longer there); any other failure of it ends the fetch, and the
+  next attempt asks again.
 
   Nothing but the requests is kept: the fetch is parsed, and its offers
   stored, only by the step that reads the last response, so a fetch that has
@@ -90,7 +93,9 @@ defmodule TcgCheap.Sealed.FetchJournal do
   pause) and returns `{:ok, response}` or an error, and stores a successful
   response. Without a journal (`nil`) it is just `live`. With `optional: true`
   a failure is stored too and answered as `{:error, :failed_earlier}` to the
-  replays of the request.
+  replays of the request. With `kept_statuses: [404, ...]` an answer with one of
+  these statuses is stored and replayed as the `{:error, {:http_status, status}}`
+  it was.
 
   Throws to `catch_pause/1` instead of calling `live` once the step has used
   its time budget, but not before the step has made one request of its own, so
@@ -118,7 +123,7 @@ defmodule TcgCheap.Sealed.FetchJournal do
       _unread ->
         pause_when_over_budget(journal)
 
-        live |> ask() |> remember(journal, request, Keyword.get(opts, :optional, false))
+        live |> ask() |> remember(journal, request, opts)
     end
   end
 
@@ -136,15 +141,25 @@ defmodule TcgCheap.Sealed.FetchJournal do
     end
   end
 
-  defp remember({:ok, response} = read, journal, request, _optional) do
+  defp remember({:ok, response} = read, journal, request, _opts) do
     store(journal, request, {response.headers, response.body})
     read
   end
 
-  defp remember({:error, _reason} = error, journal, request, optional) do
-    if optional, do: store(journal, request, :failed)
+  defp remember({:error, reason} = error, journal, request, opts) do
+    cond do
+      Keyword.get(opts, :optional, false) -> store(journal, request, :failed)
+      kept_status?(reason, opts) -> store(journal, request, reason)
+      true -> :ok
+    end
+
     error
   end
+
+  defp kept_status?({:http_status, status}, opts),
+    do: status in Keyword.get(opts, :kept_statuses, [])
+
+  defp kept_status?(_reason, _opts), do: false
 
   # Names what `live` may answer, so callers keep knowing they get a response.
   defp ask(live) do
@@ -188,6 +203,7 @@ defmodule TcgCheap.Sealed.FetchJournal do
   defp decode(stored) do
     case :erlang.binary_to_term(stored, [:safe]) do
       :failed -> {:error, :failed_earlier}
+      {:http_status, _status} = reason -> {:error, reason}
       {headers, body} -> {:ok, %Req.Response{status: 200, headers: headers, body: body}}
     end
   end

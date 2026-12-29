@@ -311,9 +311,13 @@ defmodule TcgCheap.Sealed.ShopFeed.ShopRenter do
   # and the worker's own wait and retry apply. The request is required, not
   # `optional`: an optional page a host rate-limits with a long `Retry-After`
   # is only remembered, and every page after it would be skipped while the
-  # fetch still succeeded.
+  # fetch still succeeded. The journal keeps the answers of a page that is not
+  # here, so a later step of the fetch does not ask for it again.
   defp description(shop, product, req_options) do
-    case ShopFeed.get(shop, product.path, [], req_options, pause_ms: @pause_ms) do
+    case ShopFeed.get(shop, product.path, [], req_options,
+           pause_ms: @pause_ms,
+           kept_statuses: @gone
+         ) do
       {:error, {:http_status, status}} when status in @gone ->
         :unread
 
