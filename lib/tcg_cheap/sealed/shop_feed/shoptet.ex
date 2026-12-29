@@ -60,6 +60,7 @@ defmodule TcgCheap.Sealed.ShopFeed.Shoptet do
   # Failed variant-page requests after which the shop's remaining cards keep
   # the listing's price and stock.
   @max_failed_pages 3
+  @no_variants_read %{pages: %{}, failed: 0}
   @variant_key ~r/\A\d+(?:-\d+)*\z/
 
   @impl true
@@ -68,24 +69,38 @@ defmodule TcgCheap.Sealed.ShopFeed.Shoptet do
   @impl true
   def fetch(%Shop{} = shop, req_options) do
     with {:ok, sealed} <- sealed_products(shop, req_options) do
-      singles =
-        HtmlListing.read_singles(shop, fn path, _max_pages ->
-          read_category(shop, path, req_options)
-        end)
+      sealed = Enum.map(sealed, &{:sealed, &1})
+      {sealed, variants} = buyable_variants(shop, sealed, @no_variants_read, req_options)
+      {singles, variants} = singles(shop, variants, req_options)
 
-      sealed
-      |> Enum.map(&{:sealed, &1})
-      |> ShopFeed.with_singles(singles, &offers(shop, &1, req_options))
+      log_variant_pages(shop, variants.pages, variants.failed)
+      ShopFeed.with_singles(sealed, singles, &offers(shop, &1))
+    end
+  end
+
+  # Read after the sealed products' variant pages, so that a singles listing
+  # that fails is the last request of the fetch: a failure is not in the
+  # journal, and a step of the fetch after it would ask for the listing again.
+  defp singles(shop, variants, req_options) do
+    read =
+      HtmlListing.read_singles(shop, fn path, _max_pages ->
+        read_category(shop, path, req_options)
+      end)
+
+    case read do
+      {:ok, singles} ->
+        {singles, variants} = buyable_variants(shop, singles, variants, req_options)
+        {{:ok, singles}, variants}
+
+      {:error, reason} ->
+        {{:error, reason}, variants}
     end
   end
 
   # The price check runs after the variant pages: a card priced by its
   # product page is not held to the price its listing shows.
-  defp offers(shop, products, req_options) do
-    {conflicts, products} =
-      shop
-      |> buyable_variants(products, req_options)
-      |> Enum.split_with(&price_conflict?(shop, &1))
+  defp offers(shop, products) do
+    {conflicts, products} = Enum.split_with(products, &price_conflict?(shop, &1))
 
     if conflicts != [] do
       Logger.warning(
@@ -103,22 +118,17 @@ defmodule TcgCheap.Sealed.ShopFeed.Shoptet do
   # none. A page that cannot be read leaves the card as it is: the card's own
   # price and stock are still the best reading. A product is asked for once
   # per fetch however many listings show it, and once `@max_failed_pages`
-  # requests have failed the shop's other cards are not asked for.
-  defp buyable_variants(shop, products, req_options) do
-    initial = %{pages: %{}, failed: 0}
-
-    {products, state} =
-      Enum.map_reduce(products, initial, fn {kind, product} = tagged, state ->
-        if product.variants? and offer_in_stock?(shop, tagged) do
-          {state, page} = variant_page(shop, kind, product, state, req_options)
-          {{kind, apply_variant(product, page)}, state}
-        else
-          {tagged, state}
-        end
-      end)
-
-    log_variant_pages(shop, state.pages, state.failed)
-    products
+  # requests have failed the shop's other cards are not asked for: `state` is
+  # what the fetch has read of them so far.
+  defp buyable_variants(shop, products, state, req_options) do
+    Enum.map_reduce(products, state, fn {kind, product} = tagged, state ->
+      if product.variants? and offer_in_stock?(shop, tagged) do
+        {state, page} = variant_page(shop, kind, product, state, req_options)
+        {{kind, apply_variant(product, page)}, state}
+      else
+        {tagged, state}
+      end
+    end)
   end
 
   defp variant_page(shop, kind, product, state, req_options) do
