@@ -115,13 +115,13 @@ defmodule TcgCheapWeb.Articles.Slovenia.CardValue do
   defp good_price(:shops) do
     "Dobra cena je vsaj 5 % nižja od cene na Cardmarketu; kadar karto prodaja tudi " <>
       "slovenska trgovina, tudi vsaj 5 % nižja od cene na Cardmarketu brez dostave. Pri " <>
-      "posebnih vzorcih, prvih izdajah in kartah brez cene na Cardmarketu " <>
+      "posebnih vzorcih, prvih izdajah, kartah izpred ere Sword & Shield in kartah brez cene na Cardmarketu " <>
       "se cena ne oceni."
   end
 
   defp good_price(_abroad) do
     "Dobra cena je vsaj 5 % nižja od cene na Cardmarketu, ki je brez dostave, " <>
-      "enako kot cena ponudbe. Pri posebnih vzorcih, prvih izdajah in " <>
+      "enako kot cena ponudbe. Pri posebnih vzorcih, prvih izdajah, kartah izpred ere Sword & Shield in " <>
       "kartah brez cene na Cardmarketu se cena ne oceni."
   end
 end

@@ -187,9 +187,9 @@ defmodule TcgCheapWeb.Articles.Netherlands.SecondHand do
       link_or_text("scanner", data.scanner_path) <>
       ". Bovenaan de kaartpagina staat de goedkoopste aanbieding van de gewone versie, als die op voorraad is, met het oordeel; " <>
       "daaronder staat de Cardmarket-prijs waarmee het oordeel vergelijkt, voor alle " <>
-      "talen en kaartstaten. Het oordeel noemt een goede prijs minstens 5% onder de " <>
-      "trend zonder verzending; meer dan 10% boven de prijs waarmee de pagina " <>
-      "vergelijkt, is duur."
+      "talen en kaartstaten. Een prijs is goed als hij minstens 5% onder de trend zonder " <>
+      "verzending ligt; meer dan 10% boven de prijs waarmee de pagina vergelijkt, is " <>
+      "duur. Kaarten van vóór Sword & Shield krijgen geen oordeel."
   end
 
   defp private_text do
