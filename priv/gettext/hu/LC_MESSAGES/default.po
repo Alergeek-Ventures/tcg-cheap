@@ -5755,8 +5755,8 @@ msgstr "A Cardmarket szállításos ára: %{price}"
 
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:653
 #, elixir-autogen, elixir-format
-msgid "Ceny sklepów, szanse to szacunki."
-msgstr "Az üzletek árai; az esélyek becslések."
+msgid "Szanse to szacunki."
+msgstr "Az esélyek becslések."
 
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:677
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:679

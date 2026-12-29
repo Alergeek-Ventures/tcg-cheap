@@ -5813,8 +5813,8 @@ msgstr ""
 
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:653
 #, elixir-autogen, elixir-format
-msgid "Ceny sklepów, szanse to szacunki."
-msgstr "Ceny sklepów, szanse to szacunki."
+msgid "Szanse to szacunki."
+msgstr ""
 
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:677
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:679

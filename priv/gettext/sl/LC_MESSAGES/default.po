@@ -5879,8 +5879,8 @@ msgstr "Glede na Cardmarket z dostavo: %{price}"
 
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:653
 #, elixir-autogen, elixir-format
-msgid "Ceny sklepów, szanse to szacunki."
-msgstr "Cene v trgovinah; verjetnosti so ocene."
+msgid "Szanse to szacunki."
+msgstr "Verjetnosti so ocene."
 
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:677
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:679
