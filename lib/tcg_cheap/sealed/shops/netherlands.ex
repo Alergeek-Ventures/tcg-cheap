@@ -1037,8 +1037,10 @@ defmodule TcgCheap.Sealed.Shops.Netherlands do
         free_shipping_from: Decimal.new("35"),
         currency: "EUR"
       },
+      # Its product pages (2026-12-28): "Shipping to Netherlands: €20 Tracked. You see
+      # the final cost at checkout, before you pay."
       "psydeck" => %{
-        shipping_from: Decimal.new("15"),
+        shipping_from: Decimal.new("20"),
         free_shipping_from: nil,
         currency: "EUR",
         price_currency: "EUR"

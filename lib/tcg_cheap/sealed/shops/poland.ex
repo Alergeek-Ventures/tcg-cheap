@@ -1834,8 +1834,10 @@ defmodule TcgCheap.Sealed.Shops.Poland do
         currency: "PLN"
       },
       "psydeck" => %{
-        # €15, converted to PLN and rounded up.
-        shipping_from: Decimal.new("66.11"),
+        # €20, converted to PLN and rounded up. Its product pages name no
+        # delivery price for Poland; they say €20 for each of the three
+        # countries they name one for (2026-12-29).
+        shipping_from: Decimal.new("88.53"),
         free_shipping_from: nil,
         currency: "PLN",
         price_currency: "PLN"
