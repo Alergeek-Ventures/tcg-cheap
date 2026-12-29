@@ -1,7 +1,8 @@
 defmodule TcgCheap.Sealed.Sitemap do
   @moduledoc """
   The sitemap's `lastmod` dates: the day a product page's lowest in-stock
-  price (`TcgCheap.Sealed.DailyPrice`, `TcgCheap.Sealed.MarketDailyPrice`) last changed. A page without history
+  price (`TcgCheap.Sealed.DailyPrice`, `TcgCheap.Sealed.MarketDailyPrice`)
+  last changed by more than an exchange rate moves it. A page without history
   has no date. Card pages have none: their only daily history, the
   Cardmarket trend, changes slightly for most cards every day.
   """
@@ -10,6 +11,10 @@ defmodule TcgCheap.Sealed.Sitemap do
 
   alias TcgCheap.Repo
   alias TcgCheap.Sealed.{DailyPrice, Market, MarketDailyPrice}
+
+  # A shop abroad has its price converted at the day's rate, which moves it by
+  # well under one percent; a shop's own change is hardly ever that small.
+  @rate_step Decimal.new("0.01")
 
   @doc "The day each product's lowest price in the market last changed, by product id."
   @spec product_dates([Ecto.UUID.t()], Market.t()) :: %{Ecto.UUID.t() => Date.t()}
@@ -40,7 +45,9 @@ defmodule TcgCheap.Sealed.Sitemap do
   # The first day of a history counts as a change: the page got its price.
   defp last_change(history) do
     from(h in subquery(history),
-      where: h.nth == 1 or fragment("? IS DISTINCT FROM ?", h.price, h.previous),
+      where:
+        h.nth == 1 or is_nil(h.price) != is_nil(h.previous) or
+          fragment("abs(? - ?)", h.price, h.previous) > h.previous * ^@rate_step,
       group_by: h.key,
       select: {h.key, max(h.day)}
     )
