@@ -194,16 +194,19 @@ defmodule TcgCheap.Cards.Deck do
   # one name can differ, also within a set (four Deoxys in Chaos Rising), so a
   # Pokémon is the print the list names, or another print of it where its set
   # numbers only one card of the name.
-  defp playable(%{set: nil}, cards), do: cards
-  defp playable(%{kind: kind}, cards) when kind in [:trainer, :energy], do: cards
-
   defp playable(line, cards) do
     in_set = Enum.filter(cards, &(&1.tcgdex_set.abbreviation == line.set))
 
-    if Enum.count(in_set, &numbered?/1) > 1,
-      do: Enum.filter(in_set, &exact?(line, &1)),
-      else: in_set
+    cond do
+      any_set?(line) -> cards
+      Enum.count(in_set, &numbered?/1) > 1 -> Enum.filter(in_set, &exact?(line, &1))
+      true -> in_set
+    end
   end
+
+  @doc "Whether the line's card is looked for in every set, not only in the one the list names."
+  @spec any_set?(map()) :: boolean()
+  def any_set?(%{set: set, kind: kind}), do: is_nil(set) or kind in [:trainer, :energy]
 
   # Whether the card is within its set's printed count: secret rares, which
   # reprint its cards, come after it. Promos have no such count.

@@ -353,6 +353,12 @@ defmodule TcgCheapWeb.DeckLive do
             delivery: Format.shop_price(@basket.deliveries)
           )}
         </p>
+        <p :if={saving = cardmarket_saving(@basket, @deck)} class="deck-estimate">
+          {gettext(
+            "Na Cardmarket wyjdzie ok. %{price} taniej, jeśli wszystko kupisz u jednego sprzedawcy.",
+            price: Format.rough_price(saving)
+          )}
+        </p>
         <p :if={@basket == @deck.whole_order} class="deck-estimate">
           {gettext(
             "Jeden sprzedawca rzadko ma całą talię. Przy kilku zapłacisz też za kilka przesyłek."
@@ -491,10 +497,10 @@ defmodule TcgCheapWeb.DeckLive do
           <span :if={@basket.parcels != []}>{gettext(
             "Sklepy nie podają liczby sztuk, więc sprawdź ją w koszyku."
           )}</span>
-          <span :if={@basket.cardmarket}>{gettext(
+          <span :if={@basket.cardmarket || @deck.whole_order}>{gettext(
             "Ceny na Cardmarket to trend, a przesyłkę liczymy jak od jednego sprzedawcy."
           )}</span>
-          <span :if={@basket.cardmarket && RegionText.cardmarket_price_note()}>{RegionText.cardmarket_price_note()}</span>
+          <span :if={(@basket.cardmarket || @deck.whole_order) && RegionText.cardmarket_price_note()}>{RegionText.cardmarket_price_note()}</span>
           <span :if={@deck.energy > 0}>{energy(@deck.energy)}</span>
         </p>
       </div>
@@ -558,9 +564,19 @@ defmodule TcgCheapWeb.DeckLive do
       parcel.to_free &&
         gettext("do darmowej dostawy brakuje %{price}", price: Format.shop_price(parcel.to_free))
 
-    [with_delivery(parcel), to_free, origin, ShopsText.import_note(parcel.shop)]
+    delivery = [with_delivery(parcel), origin] |> Enum.filter(& &1) |> Enum.join(" ")
+
+    [delivery, to_free, ShopsText.import_note(parcel.shop)]
     |> Enum.filter(& &1)
     |> Enum.join(", ")
+  end
+
+  # How much less the whole deck costs in one order at Cardmarket than in the
+  # basket shown; nil when it does not cost less.
+  defp cardmarket_saving(_basket, %{whole_order: nil}), do: nil
+
+  defp cardmarket_saving(basket, %{whole_order: order}) do
+    if Decimal.lt?(order.total, basket.total), do: Decimal.sub(basket.total, order.total)
   end
 
   defp with_delivery(%{items: items, delivery: delivery}) do
@@ -597,28 +613,56 @@ defmodule TcgCheapWeb.DeckLive do
   end
 
   # Why a line is not in a shop's parcel, beside the print it shows. A shop may
-  # have another print of the card, which the sentence then names.
+  # have another print of the card, which the sentence then names. The price is
+  # of one copy, and says so where the row's own price is of more.
   defp why_not_in_shops(%{card: nil}, _shown, _cards), do: gettext("nie znamy tej karty")
 
-  defp why_not_in_shops(%{offers: offers, dear: %{price: price}}, _shown, _cards)
-       when offers == %{},
-       do:
-         gettext("w sklepach tylko wersja kolekcjonerska za %{price}",
-           price: Format.shop_price(price)
-         )
+  defp why_not_in_shops(%{offers: offers, dear: %{price: price}} = line, _shown, _cards)
+       when offers == %{} do
+    price = Format.shop_price(price)
+
+    # A Pokémon is looked for in one set, so the shops may well have its
+    # reprint from another.
+    if Deck.any_set?(line),
+      do:
+        ngettext(
+          "w sklepach tylko wersja kolekcjonerska za %{price}",
+          "w sklepach tylko wersja kolekcjonerska po %{price}",
+          line.count,
+          price: price
+        ),
+      else:
+        ngettext(
+          "z setu %{set} w sklepach tylko wersja kolekcjonerska za %{price}",
+          "z setu %{set} w sklepach tylko wersja kolekcjonerska po %{price}",
+          line.count,
+          set: line.set,
+          price: price
+        )
+  end
 
   defp why_not_in_shops(%{offers: offers}, _shown, _cards) when offers == %{},
     do: gettext("nie ma jej dziś żaden sklep, który sprawdzamy")
 
-  defp why_not_in_shops(%{offers: offers}, shown, cards) do
+  defp why_not_in_shops(%{offers: offers, count: count}, shown, cards) do
     offer = offers |> Map.values() |> Enum.min_by(& &1.price, Decimal)
     shop = shop_name(offer)
     price = Format.shop_price(offer.price)
 
     if offer.card_id == shown.id,
-      do: gettext("%{shop} ma ją za %{price} bez dostawy", shop: shop, price: price),
+      do:
+        ngettext(
+          "%{shop} ma ją za %{price} bez dostawy",
+          "%{shop} ma ją po %{price} bez dostawy",
+          count,
+          shop: shop,
+          price: price
+        ),
       else:
-        gettext("%{shop} ma %{print} za %{price} bez dostawy",
+        ngettext(
+          "%{shop} ma %{print} za %{price} bez dostawy",
+          "%{shop} ma %{print} po %{price} bez dostawy",
+          count,
           shop: shop,
           print: print(cards[offer.card_id]),
           price: price

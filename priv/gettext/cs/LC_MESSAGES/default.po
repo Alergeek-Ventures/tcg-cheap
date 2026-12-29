@@ -5994,6 +5994,11 @@ msgstr "%{cards}, odhad"
 
 #: lib/tcg_cheap_web/live/deck_live.ex:358
 #, elixir-autogen, elixir-format
+msgid "Na Cardmarket wyjdzie ok. %{price} taniej, jeśli wszystko kupisz u jednego sprzedawcy."
+msgstr "Na Cardmarketu to vyjde asi o %{price} levněji, když všechno koupíš u jednoho prodejce."
+
+#: lib/tcg_cheap_web/live/deck_live.ex:358
+#, elixir-autogen, elixir-format
 msgid "Jeden sprzedawca rzadko ma całą talię. Przy kilku zapłacisz też za kilka przesyłek."
 msgstr "Jeden prodejce má málokdy celý herní balíček. U více prodejců zaplatíš dopravu víckrát."
 
@@ -6082,7 +6087,18 @@ msgstr "tuto kartu neznáme"
 #: lib/tcg_cheap_web/live/deck_live.ex:548
 #, elixir-autogen, elixir-format
 msgid "w sklepach tylko wersja kolekcjonerska za %{price}"
-msgstr "obchody mají jen sběratelskou verzi za %{price}"
+msgid_plural "w sklepach tylko wersja kolekcjonerska po %{price}"
+msgstr[0] "obchody mají jen sběratelskou verzi za %{price}"
+msgstr[1] "obchody mají jen sběratelskou verzi po %{price}"
+msgstr[2] "obchody mají jen sběratelskou verzi po %{price}"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:548
+#, elixir-autogen, elixir-format
+msgid "z setu %{set} w sklepach tylko wersja kolekcjonerska za %{price}"
+msgid_plural "z setu %{set} w sklepach tylko wersja kolekcjonerska po %{price}"
+msgstr[0] "ze setu %{set} mají obchody jen sběratelskou verzi za %{price}"
+msgstr[1] "ze setu %{set} mají obchody jen sběratelskou verzi po %{price}"
+msgstr[2] "ze setu %{set} mají obchody jen sběratelskou verzi po %{price}"
 
 #: lib/tcg_cheap_web/live/deck_live.ex:553
 #, elixir-autogen, elixir-format
@@ -6092,12 +6108,18 @@ msgstr "dnes ji nemá žádný obchod, který kontrolujeme"
 #: lib/tcg_cheap_web/live/deck_live.ex:558
 #, elixir-autogen, elixir-format
 msgid "%{shop} ma ją za %{price} bez dostawy"
-msgstr "%{shop} ji má za %{price} bez dopravy"
+msgid_plural "%{shop} ma ją po %{price} bez dostawy"
+msgstr[0] "%{shop} ji má za %{price} bez dopravy"
+msgstr[1] "%{shop} ji má po %{price} bez dopravy"
+msgstr[2] "%{shop} ji má po %{price} bez dopravy"
 
 #: lib/tcg_cheap_web/live/deck_live.ex:593
 #, elixir-autogen, elixir-format
 msgid "%{shop} ma %{print} za %{price} bez dostawy"
-msgstr "%{shop} má %{print} za %{price} bez dopravy"
+msgid_plural "%{shop} ma %{print} po %{price} bez dostawy"
+msgstr[0] "%{shop} má %{print} za %{price} bez dopravy"
+msgstr[1] "%{shop} má %{print} po %{price} bez dopravy"
+msgstr[2] "%{shop} má %{print} po %{price} bez dopravy"
 
 #: lib/tcg_cheap_web/deck_text.ex:9
 #, elixir-autogen, elixir-format

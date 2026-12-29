@@ -5935,6 +5935,11 @@ msgstr "%{cards}, becslés"
 
 #: lib/tcg_cheap_web/live/deck_live.ex:358
 #, elixir-autogen, elixir-format
+msgid "Na Cardmarket wyjdzie ok. %{price} taniej, jeśli wszystko kupisz u jednego sprzedawcy."
+msgstr "A Cardmarketen kevesebbe kerül (kb. %{price} a különbség), ha mindent egy eladótól veszel."
+
+#: lib/tcg_cheap_web/live/deck_live.ex:358
+#, elixir-autogen, elixir-format
 msgid "Jeden sprzedawca rzadko ma całą talię. Przy kilku zapłacisz też za kilka przesyłek."
 msgstr "Egy eladónál ritkán van meg az egész deck. Több eladónál többször fizetsz szállítást."
 
@@ -6021,7 +6026,16 @@ msgstr "ezt a kártyát nem ismerjük"
 #: lib/tcg_cheap_web/live/deck_live.ex:548
 #, elixir-autogen, elixir-format
 msgid "w sklepach tylko wersja kolekcjonerska za %{price}"
-msgstr "a boltokban csak gyűjtői változat van, %{price}"
+msgid_plural "w sklepach tylko wersja kolekcjonerska po %{price}"
+msgstr[0] "a boltokban csak gyűjtői változat van, %{price}"
+msgstr[1] "a boltokban csak gyűjtői változat van, %{price}/db"
+
+#: lib/tcg_cheap_web/live/deck_live.ex:548
+#, elixir-autogen, elixir-format
+msgid "z setu %{set} w sklepach tylko wersja kolekcjonerska za %{price}"
+msgid_plural "z setu %{set} w sklepach tylko wersja kolekcjonerska po %{price}"
+msgstr[0] "a boltokban a(z) %{set} szettből csak gyűjtői változat van, %{price}"
+msgstr[1] "a boltokban a(z) %{set} szettből csak gyűjtői változat van, %{price}/db"
 
 #: lib/tcg_cheap_web/live/deck_live.ex:553
 #, elixir-autogen, elixir-format
@@ -6031,12 +6045,16 @@ msgstr "ma egyik általunk ellenőrzött boltban sincs"
 #: lib/tcg_cheap_web/live/deck_live.ex:558
 #, elixir-autogen, elixir-format
 msgid "%{shop} ma ją za %{price} bez dostawy"
-msgstr "%{shop}: %{price} szállítási díj nélkül"
+msgid_plural "%{shop} ma ją po %{price} bez dostawy"
+msgstr[0] "%{shop}: %{price} szállítási díj nélkül"
+msgstr[1] "%{shop}: %{price}/db, szállítási díj nélkül"
 
 #: lib/tcg_cheap_web/live/deck_live.ex:593
 #, elixir-autogen, elixir-format
 msgid "%{shop} ma %{print} za %{price} bez dostawy"
-msgstr "%{shop}: %{print}, %{price} szállítási díj nélkül"
+msgid_plural "%{shop} ma %{print} po %{price} bez dostawy"
+msgstr[0] "%{shop}: %{print}, %{price} szállítási díj nélkül"
+msgstr[1] "%{shop}: %{print}, %{price}/db, szállítási díj nélkül"
 
 #: lib/tcg_cheap_web/deck_text.ex:9
 #, elixir-autogen, elixir-format
