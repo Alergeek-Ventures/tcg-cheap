@@ -165,7 +165,8 @@ as missing.
   reference, expensive above, without the shops' median or "Za mało
   sklepów". The verdict is about one print (the normal one when a shop has
   it); when another print in stock costs less, the page names both prints and
-  that offer. Search
+  that offer. A condition the shop states stands beside the price it is for, and
+  a shop's repeated offer of one print is listed once, at its cheapest. Search
   texts keep their wording. A card search also
   finds cards no shop has in stock, after those that are. Pages state the answer in their first sentence and
   search metadata, so search engines and AI assistants can quote it.
