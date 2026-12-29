@@ -102,20 +102,21 @@ defmodule TcgCheapWeb.ListingComponents do
 
   defp any_ball(words, _shop), do: words
 
-  # The pattern and the release or the stamp the title names, else the general
-  # name of such prints.
+  # The pattern, the release and the stamp the title names, else the general name
+  # of such prints. Beside a release, a stamp the title does not describe says
+  # nothing more.
   defp special_print(words) do
     pattern = pattern(words)
+    release = release(words)
 
     stamp =
       cond do
-        release = release(words) -> release
         stamp = stamp(words) -> gettext("stempel: %{stamp}", stamp: stamp)
-        Cards.Matcher.stamped?(words) -> gettext("ze stemplem")
+        is_nil(release) and Cards.Matcher.stamped?(words) -> gettext("ze stemplem")
         true -> nil
       end
 
-    [pattern && gettext("wzór: %{pattern}", pattern: pattern), stamp]
+    [pattern && gettext("wzór: %{pattern}", pattern: pattern), release, stamp]
     |> Enum.reject(&is_nil/1)
     |> case do
       [] -> card_variant_label(:special)
