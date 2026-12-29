@@ -92,10 +92,11 @@ defmodule TcgCheapWeb.ListingComponents do
       else: badge
   end
 
-  # Each reverse of Ascended Heroes has one ball out of five, and these shops call
+  # Each reverse of Ascended Heroes (ME2.5) has one ball out of five, and these
+  # shops call
   # every one a Poké Ball, so theirs is a ball and does not say which.
   defp any_ball(words, shop) when shop in ~w(kantodrop pokemagic) do
-    if String.contains?(words, "ascended heroes"),
+    if Regex.match?(~r/\b(ascended heroes|me0?2 5)\b/, words),
       do: String.replace(words, ~r/\bpoke\s*ball/, "ball pattern"),
       else: words
   end
