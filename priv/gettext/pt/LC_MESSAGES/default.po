@@ -4550,11 +4550,6 @@ msgstr "até %{price}"
 msgid "np. ETB albo Pikachu"
 msgstr "ex.: ETB ou Pikachu"
 
-#: lib/tcg_cheap_web/live/home_live.ex:601
-#, elixir-autogen, elixir-format
-msgid "od"
-msgstr "desde"
-
 #: lib/tcg_cheap_web/live/home_live.ex:653
 #, elixir-autogen, elixir-format
 msgid "tyle kosztuje najdroższa karta w sklepach"
