@@ -387,7 +387,8 @@ defmodule TcgCheap.Sealed.Shops.Portugal do
       pickup_city: "Funchal"
     },
     # Plush toys, bags and stationery carry no sealed title. Its "Duelo de
-    # Boosters" is a lot of ten mixed packs, and "Pequeno dano" marks a
+    # Boosters" and "Pack de 30 Boosters" are lots of mixed packs, its "Par de
+    # Decks" two decks taken out of their box, and "Pequeno dano" marks a
     # damaged box.
     # https://madeofcards.com (2026-12-28): "Portugal Continental: portes de
     # 4,90 € em encomendas inferiores a 20 €; 3,90 € de 20 € a 119,99 €; 2,49 €
@@ -400,7 +401,7 @@ defmodule TcgCheap.Sealed.Shops.Portugal do
       host: "madeofcards.com",
       source: Shopify,
       excluded_markers: ["Singles Pokémon", "Mystery Boxes"],
-      excluded_title_phrases: ["duelo de boosters", "pequeno dano"],
+      excluded_title_phrases: ["duelo de boosters", "pack de", "par de decks", "pequeno dano"],
       currency: "EUR",
       country: "PT",
       max_pages: 10,
