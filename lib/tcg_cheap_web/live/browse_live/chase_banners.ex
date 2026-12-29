@@ -473,7 +473,11 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
                child would land on the third's row. --%>
           <span class="set-chase-detail">
             {gettext("w %{shop}",
-              shop: if(@bare?, do: shop_name(@top.offer), else: card_shop_name(@top.offer))
+              shop:
+                if(@bare? && !free_delivery?(@top.offer),
+                  do: shop_name(@top.offer),
+                  else: card_shop_name(@top.offer)
+                )
             )},<br />{gettext(
               "trend na Cardmarket: %{price}",
               price: Format.price(@top.price)

@@ -4666,6 +4666,11 @@ msgstr "Verzending vanaf %{amount}."
 msgid "bez dostawy"
 msgstr "zonder verzending"
 
+#: lib/tcg_cheap_web/components/offer_components.ex:80
+#, elixir-autogen, elixir-format
+msgid "z darmową dostawą"
+msgstr "met gratis verzending"
+
 #: lib/tcg_cheap_web/components/offer_components.ex:452
 #, elixir-autogen
 msgid "dostawa"
@@ -4680,6 +4685,11 @@ msgstr "Cardmarket-trend, zonder verzending"
 #, elixir-autogen, elixir-format
 msgid "%{name} %{number}: od %{price} bez dostawy."
 msgstr "%{name} %{number}: vanaf %{price} zonder verzending."
+
+#: lib/tcg_cheap_web/seo/single.ex:182
+#, elixir-autogen, elixir-format
+msgid "%{name} %{number}: od %{price} z darmową dostawą."
+msgstr "%{name} %{number}: vanaf %{price} met gratis verzending."
 
 #: lib/tcg_cheap_web/live/single_live.ex:324
 #: lib/tcg_cheap_web/live/single_live.ex:402

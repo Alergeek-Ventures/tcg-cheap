@@ -13,6 +13,7 @@ defmodule TcgCheapWeb.SEO.Single do
   alias TcgCheapWeb.{
     Format,
     ListingComponents,
+    OfferComponents,
     Paths,
     Region,
     RegionText,
@@ -151,14 +152,24 @@ defmodule TcgCheapWeb.SEO.Single do
   defp card_description(page, name, number, answer) do
     price = Format.price(answer.cheapest.price)
 
-    if page.abroad_only? and Region.own_singles?(Region.current()),
-      do:
+    cond do
+      not (page.abroad_only? and Region.own_singles?(Region.current())) ->
+        RegionText.card_description(name, number, price)
+
+      OfferComponents.free_delivery?(answer.cheapest) ->
+        gettext("%{name} %{number}: od %{price} z darmową dostawą.",
+          name: name,
+          number: number,
+          price: price
+        )
+
+      true ->
         gettext("%{name} %{number}: od %{price} bez dostawy.",
           name: name,
           number: number,
           price: price
-        ),
-      else: RegionText.card_description(name, number, price)
+        )
+    end
   end
 
   defp verdict_sentence(verdict), do: VerdictComponents.single_verdict_label(verdict) <> "."
