@@ -52,8 +52,8 @@ defmodule TcgCheap.Sealed.ShopFeed.Igraj do
       products = products ++ page
 
       case next_page(document) do
-        nil -> complete(products, available(document))
-        next when next == number + 1 -> read(shop, req_options, next, products)
+        :none -> complete(products, available(document))
+        {:ok, next} when next == number + 1 -> read(shop, req_options, next, products)
         _other -> {:error, :pagination_changed}
       end
     end
@@ -66,10 +66,20 @@ defmodule TcgCheap.Sealed.ShopFeed.Igraj do
     end
   end
 
+  # Only a page without the frame is the last one; a frame whose address is not
+  # understood names a page that would be missed.
   defp next_page(document) do
-    case Regex.run(@next_page, HtmlListing.attr(document, "turbo-frame#next_page", "src") || "") do
-      [_, number] -> String.to_integer(number)
-      nil -> nil
+    case Floki.find(document, "turbo-frame#next_page") do
+      [] ->
+        :none
+
+      frame ->
+        src = frame |> Floki.attribute("src") |> List.first()
+
+        case Regex.run(@next_page, src || "") do
+          [_, number] -> {:ok, String.to_integer(number)}
+          nil -> :unknown
+        end
     end
   end
 
