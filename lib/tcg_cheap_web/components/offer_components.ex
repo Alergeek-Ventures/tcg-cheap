@@ -52,6 +52,15 @@ defmodule TcgCheapWeb.OfferComponents do
     end
   end
 
+  @doc """
+  The shop in a page's opening sentence, which is read without the page: a price
+  at a shop at home says there that it is without delivery, as any other price
+  with no delivery in it ("Gralnia, bez dostawy").
+  """
+  @spec quoted_shop_name(map(), String.t() | nil) :: String.t()
+  def quoted_shop_name(offer, note),
+    do: shop_name(offer) <> ", " <> (note || gettext("bez dostawy"))
+
   @doc "What `card_shop_name/1` adds to the shop's name, nil for none."
   @spec card_shop_note(map()) :: String.t() | nil
   def card_shop_note(offer) do

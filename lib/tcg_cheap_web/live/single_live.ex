@@ -333,7 +333,7 @@ defmodule TcgCheapWeb.SingleLive do
                 :if={@lowest}
                 id="single-lowest-price"
                 offer={@lowest.cheapest}
-                shop={card_shop_name(@lowest.cheapest)}
+                card?
                 print={print_note(@lowest.cheapest, @page.card.name)}
               />
               <p class="product-facts">

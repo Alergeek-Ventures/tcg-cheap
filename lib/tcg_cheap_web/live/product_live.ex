@@ -212,7 +212,6 @@ defmodule TcgCheapWeb.ProductLive do
                 :if={@page.verdict.cheapest}
                 id="product-lowest-price"
                 offer={@page.verdict.cheapest}
-                shop={priced_shop_name(@page.verdict.cheapest)}
                 preorder?={@page.preorder?}
               />
               <p class="product-facts">
