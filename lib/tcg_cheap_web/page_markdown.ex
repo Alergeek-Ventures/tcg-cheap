@@ -486,7 +486,7 @@ defmodule TcgCheapWeb.PageMarkdown do
       for box <- products, box.extra do
         [
           link(box.product.name, Paths.url(Paths.product(box.product.slug))),
-          Format.whole_price(box.price) <>
+          Format.whole_price(box.item_price) <>
             if(box.few_shops?, do: " (najniższa, mało sklepów)", else: ""),
           "#{Format.boosters(box.boosters)} po #{Format.whole_price(box.single)}: #{Format.whole_price(box.loose)}",
           if(Decimal.negative?(box.extra),
@@ -499,7 +499,7 @@ defmodule TcgCheapWeb.PageMarkdown do
     if rows != [],
       do:
         section("Za co dopłacasz w pudełku – #{set}", [
-          "W pudełkach jednego setu są te same boostery, które kupisz osobno. Reszta ceny to dopłata za dodatki: kartę promo, akcesoria, talię albo samo opakowanie. Cena to typowa cena w sklepach (mediana cen samego pudełka, bez dostawy, a gdy mają je tylko sklepy za granicą – z dostawą); gdy pudełko ma mniej niż trzy sklepy – najniższa, i wtedy boostery też liczymy po najniższej cenie.",
+          "W pudełkach jednego setu są te same boostery, które kupisz osobno. Reszta ceny to dopłata za dodatki: kartę promo, akcesoria, talię albo samo opakowanie. Ceny są bez dostawy: typowa cena w sklepach (mediana), a gdy pudełko ma mniej niż trzy sklepy – najniższa, i wtedy boostery też liczymy po najniższej cenie.",
           table(["Pudełko", "Cena", "Te same boostery osobno", "Dopłata"], rows)
         ])
   end

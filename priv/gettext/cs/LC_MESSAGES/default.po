@@ -3552,8 +3552,8 @@ msgstr "Build & Battle Box"
 
 #: lib/tcg_cheap_web/live/booster_price_live.ex:312
 #, elixir-autogen, elixir-format
-msgid "Cena pudełka to jego typowa cena: mediana cen samego pudełka, bez dostawy, w sklepach, które je mają, a gdy mają je tylko sklepy za granicą – z dostawą. Porównujemy ją z typową ceną boostera z tego samego setu. Gdy pudełko ma mniej niż trzy sklepy, porównujemy najniższą cenę pudełka z najniższą ceną boostera."
-msgstr "Cena boxu je jeho typická cena: medián cen samotného boxu bez dopravy v obchodech, které ho mají skladem, a když ho mají jen obchody v zahraničí, s dopravou. Porovnáváme ji s typickou cenou boosteru ze stejného setu. Když box mají méně než tři obchody, porovnáváme jeho nejnižší cenu s nejnižší cenou boosteru."
+msgid "Pudełko porównujemy z boosterami z tego samego setu po cenach bez dostawy: jego typową cenę (medianę ze sklepów, które je mają) z typową ceną boostera. Gdy pudełko ma mniej niż trzy sklepy, porównujemy najniższą cenę pudełka z najniższą ceną boostera."
+msgstr "Box porovnáváme s boostery ze stejného setu v cenách bez dopravy: jeho typickou cenu (medián obchodů, které ho mají) s typickou cenou boosteru. Když ho mají méně než tři obchody, porovnáváme jeho nejnižší cenu s nejnižší cenou boosteru."
 
 #: lib/tcg_cheap_web/live/booster_price_live.ex:394
 #, elixir-autogen, elixir-format
@@ -4029,6 +4029,11 @@ msgstr "spoléháš na to, že karty z boxu budou mít hodnotu."
 #, elixir-autogen, elixir-format
 msgid "mało sklepów, liczymy najniższe ceny"
 msgstr "málo obchodů, používáme nejnižší ceny"
+
+#: lib/tcg_cheap_web/live/booster_price_live.ex:590
+#, elixir-autogen, elixir-format
+msgid "ceny bez dostawy"
+msgstr "ceny bez dopravy"
 
 #: lib/tcg_cheap_web/live/booster_price_live.ex:1072
 #, elixir-autogen, elixir-format

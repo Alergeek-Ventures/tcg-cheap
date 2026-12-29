@@ -3506,8 +3506,8 @@ msgstr "Build & Battle Box"
 
 #: lib/tcg_cheap_web/live/booster_price_live.ex:312
 #, elixir-autogen, elixir-format
-msgid "Cena pudełka to jego typowa cena: mediana cen samego pudełka, bez dostawy, w sklepach, które je mają, a gdy mają je tylko sklepy za granicą – z dostawą. Porównujemy ją z typową ceną boostera z tego samego setu. Gdy pudełko ma mniej niż trzy sklepy, porównujemy najniższą cenę pudełka z najniższą ceną boostera."
-msgstr "O preço da caixa é o seu preço típico: a mediana dos preços da própria caixa, sem portes, nas lojas que a têm e, quando só lojas no estrangeiro a têm, com portes. Comparamo-lo com o preço típico do booster da mesma expansão. Quando a caixa está em menos de três lojas, comparamos o preço mais baixo da caixa com o preço mais baixo do booster."
+msgid "Pudełko porównujemy z boosterami z tego samego setu po cenach bez dostawy: jego typową cenę (medianę ze sklepów, które je mają) z typową ceną boostera. Gdy pudełko ma mniej niż trzy sklepy, porównujemy najniższą cenę pudełka z najniższą ceną boostera."
+msgstr "Comparamos a caixa com os boosters da mesma expansão a preços sem portes: o seu preço típico (a mediana das lojas que a têm) com o preço típico do booster. Quando menos de três lojas têm a caixa, comparamos o seu preço mais baixo com o preço mais baixo do booster."
 
 #: lib/tcg_cheap_web/live/booster_price_live.ex:394
 #, elixir-autogen, elixir-format
@@ -3983,6 +3983,11 @@ msgstr "esperas que as cartas da caixa venham a valer alguma coisa."
 #, elixir-autogen, elixir-format
 msgid "mało sklepów, liczymy najniższe ceny"
 msgstr "poucas lojas, contamos os preços mais baixos"
+
+#: lib/tcg_cheap_web/live/booster_price_live.ex:590
+#, elixir-autogen, elixir-format
+msgid "ceny bez dostawy"
+msgstr "preços sem portes"
 
 #: lib/tcg_cheap_web/live/booster_price_live.ex:1072
 #, elixir-autogen, elixir-format

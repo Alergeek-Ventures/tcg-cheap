@@ -27,7 +27,9 @@ defmodule TcgCheap.Sealed.BoosterGuide do
 
   Its boosters bought one by one (`loose`) cost as many of its set's single
   boosters at the same kind of price (`single`: typical against typical,
-  cheapest against cheapest); `extra` is what the rest of the box costs on
+  cheapest against cheapest). Both sides are without delivery, so the box
+  stands there at its `item_price`, which differs from `price` where only shops
+  abroad have it; `extra` is what the rest of the box costs on
   top, negative when the box is cheaper than its boosters. The cards it
   holds beside them (`cards`) carry their Cardmarket trend in the market's
   currency when we know their Cardmarket product. A set's Booster Box is its
@@ -180,7 +182,8 @@ defmodule TcgCheap.Sealed.BoosterGuide do
     single =
       Map.new(
         page.boosters,
-        &{&1.product.set_name, %{typical: price(&1), cheapest: &1.verdict.cheapest.price}}
+        &{&1.product.set_name,
+         %{typical: item_price(&1), cheapest: &1.verdict.cheapest.item_price}}
       )
 
     rate = Market.cardmarket_rate(market, page.today)
@@ -301,11 +304,17 @@ defmodule TcgCheap.Sealed.BoosterGuide do
   defp typical(%{domestic: nil, verdict: %{typical: typical}}), do: typical
   defp typical(%{verdict: %{item_typical: typical}}), do: typical
 
+  # The figure a box and a booster are compared at: the same kind of price,
+  # never with delivery.
+  defp item_price(%{verdict: %{item_typical: nil, cheapest: cheapest}}), do: cheapest.item_price
+  defp item_price(%{verdict: %{item_typical: typical}}), do: typical
+
   defp typical_source(nil, verdict), do: verdict.typical_source
   defp typical_source(_typical, _verdict), do: :shops
 
   defp priced(%{product: product, verdict: verdict} = summary, single) do
     price = price(summary)
+    item_price = item_price(summary)
     cheapest = verdict.cheapest.price
     typical = typical(summary)
     packs = pack_count(product)
@@ -325,6 +334,7 @@ defmodule TcgCheap.Sealed.BoosterGuide do
     Map.merge(summary, %{
       type: type(product),
       price: price,
+      item_price: item_price,
       per_pack: per_pack(price, packs),
       cheapest: cheapest,
       cheapest_per_pack: per_pack(cheapest, packs),
@@ -335,7 +345,7 @@ defmodule TcgCheap.Sealed.BoosterGuide do
       boosters: boosters,
       single: set_booster,
       loose: loose,
-      extra: loose && surcharge(price, loose),
+      extra: loose && surcharge(item_price, loose),
       items: items(product)
     })
   end
@@ -347,7 +357,7 @@ defmodule TcgCheap.Sealed.BoosterGuide do
 
   # What a box costs over its loose boosters: positive for the extras it adds, a
   # negative amount when the box is cheaper than its boosters bought one by one.
-  defp surcharge(%Decimal{} = price, %Decimal{} = loose), do: Decimal.sub(price, loose)
+  defp surcharge(%Decimal{} = item_price, %Decimal{} = loose), do: Decimal.sub(item_price, loose)
 
   defp per_pack(%Decimal{} = price, boosters) when is_integer(boosters) and boosters > 0,
     do: price |> Decimal.div(boosters) |> Decimal.round(2)
