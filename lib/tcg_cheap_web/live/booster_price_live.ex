@@ -793,9 +793,12 @@ defmodule TcgCheapWeb.BoosterPriceLive do
 
   # The booster's price the boxes are compared with, without delivery.
   defp compared_price(box) do
-    if box.few_shops?,
-      do: gettext("od %{price}", price: Format.shop_price(box.item_price)),
-      else: gettext("zwykle %{price}", price: whole(box.item_price))
+    price =
+      if box.few_shops?,
+        do: gettext("od %{price}", price: Format.shop_price(box.item_price)),
+        else: gettext("zwykle %{price}", price: whole(box.item_price))
+
+    if bare_basis?(box), do: price <> " " <> gettext("bez dostawy"), else: price
   end
 
   attr :page, :map, required: true
