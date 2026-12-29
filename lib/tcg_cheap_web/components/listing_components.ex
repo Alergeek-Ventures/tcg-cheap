@@ -124,7 +124,8 @@ defmodule TcgCheapWeb.ListingComponents do
         {~r/\b(energy (reverse|pattern|symbol)|reverse energy)\b/, "Energy"},
         {~r/\b(rocket reverse|team rocket s reverse)\b/, "Team Rocket"},
         {~r/\b(galaxy|galactic)\b/, "Galaxy"},
-        {~r/\b(cosmos?|cosmic)\b/, "Cosmos"}
+        {~r/\b(cosmos?|cosmic)\b/, "Cosmos"},
+        {~r/\btinsel\b/, "Tinsel"}
       ],
       fn {regex, name} -> if Regex.match?(regex, title), do: name end
     )
