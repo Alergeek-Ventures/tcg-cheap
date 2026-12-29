@@ -1037,13 +1037,15 @@ defmodule TcgCheap.Cards.Guide do
     today = Date.utc_today()
 
     # By the price compared in the answers: a shop abroad's with delivery,
-    # unless the card has no shop at home (`for_card/2`).
+    # unless the card has no shop at home (`for_card/2`). At one price, in the
+    # order the page answers with the printings.
     priced =
       [card.id]
       |> current_offers()
       |> priced_offers(market, today)
       |> Enum.sort_by(fn {offer, item, compared} ->
-        {not offer.in_stock, Decimal.to_float(compared || item), offer.shop, offer.id}
+        {not offer.in_stock, Decimal.to_float(compared || item),
+         Enum.find_index(@printings, &(&1 == offer.variant)), offer.shop, offer.id}
       end)
       |> Enum.uniq_by(fn {offer, _item, _compared} -> listing(offer) end)
 
