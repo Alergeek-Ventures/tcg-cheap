@@ -206,6 +206,15 @@ defmodule TcgCheapWeb.SEO do
   @spec cards_crumb() :: {String.t(), String.t()}
   def cards_crumb, do: {gettext("Karty"), Paths.url(Paths.cards())}
 
+  @doc "The guide's own profiles on social networks, all written in Polish."
+  @spec profiles() :: %{tiktok: String.t(), facebook: String.t()}
+  def profiles do
+    %{
+      tiktok: "https://www.tiktok.com/@tcg.cheap",
+      facebook: "https://www.facebook.com/1443815225491503"
+    }
+  end
+
   @doc "An article by us, last changed on `modified_on` (nil when no data says)."
   @spec article(String.t(), Date.t() | nil, String.t()) :: map()
   def article(headline, modified_on, canonical) do

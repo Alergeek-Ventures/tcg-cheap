@@ -185,3 +185,13 @@ msgstr "Na Polónia"
 #, elixir-autogen, elixir-format
 msgid "Liczby to produkty z ostatniego sprawdzenia sklepu; nie wszystkie muszą być dostępne z dostawą do Polski."
 msgstr "Os números são os produtos da última verificação da loja; não têm de estar todos disponíveis para entrega na Polónia."
+
+#: lib/tcg_cheap_web/components/site_components.ex
+#, elixir-autogen, elixir-format
+msgid "TCG Cheap na TikToku"
+msgstr "TCG Cheap no TikTok"
+
+#: lib/tcg_cheap_web/components/site_components.ex
+#, elixir-autogen, elixir-format
+msgid "TCG Cheap na Facebooku"
+msgstr "TCG Cheap no Facebook"
