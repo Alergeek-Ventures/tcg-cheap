@@ -1680,7 +1680,7 @@ msgstr "Átlagosan ennyibe kerül kihúzni"
 
 #: lib/tcg_cheap_web/live/single_live.ex:427
 #, elixir-autogen, elixir-format
-msgid "Wzory specjalne nie mają wspólnej ceny referencyjnej."
+msgid "Specjalne wersje nie mają wspólnej ceny referencyjnej."
 msgstr "A különleges változatoknak nincs közös referenciaáruk."
 
 #: lib/tcg_cheap_web/components/listing_components.ex:17

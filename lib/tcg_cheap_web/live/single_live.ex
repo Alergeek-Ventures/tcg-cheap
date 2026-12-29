@@ -481,7 +481,7 @@ defmodule TcgCheapWeb.SingleLive do
                     )}
                   </p>
                   <p :if={@primary.variant == :special}>
-                    {gettext("Wzory specjalne nie mają wspólnej ceny referencyjnej.")}
+                    {gettext("Specjalne wersje nie mają wspólnej ceny referencyjnej.")}
                   </p>
                   <p :if={"firstEdition" in @page.card.variants}>
                     {gettext(

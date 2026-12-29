@@ -1688,7 +1688,7 @@ msgstr "Du får det i snitt för"
 
 #: lib/tcg_cheap_web/live/single_live.ex:427
 #, elixir-autogen, elixir-format
-msgid "Wzory specjalne nie mają wspólnej ceny referencyjnej."
+msgid "Specjalne wersje nie mają wspólnej ceny referencyjnej."
 msgstr "Specialvarianter har inget gemensamt referenspris."
 
 #: lib/tcg_cheap_web/components/listing_components.ex:17

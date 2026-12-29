@@ -1770,8 +1770,8 @@ msgstr "V povprečju jo dobiš za"
 
 #: lib/tcg_cheap_web/live/single_live.ex:427
 #, elixir-autogen, elixir-format
-msgid "Wzory specjalne nie mają wspólnej ceny referencyjnej."
-msgstr "Posebni vzorci nimajo skupne referenčne cene."
+msgid "Specjalne wersje nie mają wspólnej ceny referencyjnej."
+msgstr "Posebne različice nimajo skupne referenčne cene."
 
 #: lib/tcg_cheap_web/components/listing_components.ex:17
 #, elixir-autogen, elixir-format
