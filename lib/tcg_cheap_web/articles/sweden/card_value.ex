@@ -130,14 +130,14 @@ defmodule TcgCheapWeb.Articles.Sweden.CardValue do
       examples_heading: "Exempel på kort",
       read_heading: "Så läser du priset på kortets sida",
       read_shops:
-        "Högst upp står den vanliga versionens lägsta erbjudande och en prisbedömning; en svensk " <>
+        "Högst upp står den vanliga versionens lägsta erbjudande, om den finns i lager, och en prisbedömning; en svensk " <>
           "butiks pris är utan frakt, och erbjudandet från en butik utomlands är med frakt " <>
           "till Sverige när en svensk butik också säljer kortet, annars utan. " <>
           "Prisbedömningen jämför med Cardmarket-priset: det är med frakt när en svensk " <>
           "butik också säljer kortet, och utan frakt när bara butiker utomlands har det. " <>
           "Kortets pris i listan är trenden, som alltid är utan frakt.",
       read_abroad:
-        "Högst upp står den vanliga versionens lägsta erbjudande från en butik utomlands och en " <>
+        "Högst upp står den vanliga versionens lägsta erbjudande från en butik utomlands, om den finns i lager, och en " <>
           "prisbedömning; frakten till Sverige står vid kortets pris. Kortets pris i " <>
           "listan är Cardmarkets trend, som är utan frakt.",
       good_price:
