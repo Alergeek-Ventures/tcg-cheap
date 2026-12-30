@@ -1133,6 +1133,8 @@ defmodule TcgCheap.Cards.Guide do
 
   # Keep freshness (including successful empty fetches) owned by Sealed.
   # The OR predicate is bounded by shop count, and card_id remains in SQL.
+  # A poor or damaged copy is no offer of its card, even one assigned by hand
+  # before its shop changed the title.
   @doc false
   def current_query do
     since = DateTime.add(DateTime.utc_now(), -3 * 86_400, :second)
@@ -1145,7 +1147,8 @@ defmodule TcgCheap.Cards.Guide do
 
     from(o in Offer,
       where: ^current,
-      where: is_nil(o.language) or o.language == "en"
+      where: is_nil(o.language) or o.language == "en",
+      where: is_nil(o.condition) or o.condition != :poor
     )
   end
 
