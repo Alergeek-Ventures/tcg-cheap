@@ -1562,11 +1562,6 @@ msgstr "Sem preço no Cardmarket"
 msgid "Cardmarket nie rozdziela edycji. Nie wystawiamy werdyktu dla pierwszej edycji."
 msgstr "O Cardmarket não separa as edições. Por isso, não avaliamos o preço da primeira edição."
 
-#: lib/tcg_cheap_web/components/verdict_components.ex:311
-#, elixir-autogen, elixir-format
-msgid "Cena na Cardmarket z wysyłką"
-msgstr "Preço no Cardmarket com portes"
-
 #: lib/tcg_cheap_web/page_markdown.ex:1199
 #, elixir-autogen
 msgid "Cena nieznana"
@@ -1737,8 +1732,8 @@ msgstr "disponível por "
 #: lib/tcg_cheap_web/live/single_live.ex:401
 #: lib/tcg_cheap_web/social_image/single.ex:139
 #, elixir-autogen, elixir-format
-msgid "na Cardmarket z wysyłką · wszystkie języki i stany kart"
-msgstr "no Cardmarket, com portes · todas as línguas e estados"
+msgid "trend na Cardmarket · wszystkie języki i stany kart"
+msgstr "tendência no Cardmarket · todas as línguas e estados"
 
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:621
 #, elixir-autogen, elixir-format
@@ -2138,7 +2133,7 @@ msgstr "portes grátis"
 #: lib/tcg_cheap_web/shops_text.ex:109
 #, elixir-autogen
 msgid "z dostawą"
-msgstr "com entrega"
+msgstr "com portes"
 
 #: lib/tcg_cheap_web/components/offer_components.ex:511
 #: lib/tcg_cheap_web/components/offer_components.ex:543
@@ -6173,6 +6168,11 @@ msgstr "Quanto custa um baralho Pokémon TCG"
 #, elixir-autogen, elixir-format
 msgid "Policz całą talię"
 msgstr "Calcular um baralho inteiro"
+
+#: lib/tcg_cheap_web/live/single_live.ex
+#, elixir-autogen, elixir-format
+msgid "Gdzie sprzedać karty"
+msgstr "Onde vender cartas"
 
 #: lib/tcg_cheap_web/components/site_components.ex:304
 #, elixir-autogen, elixir-format

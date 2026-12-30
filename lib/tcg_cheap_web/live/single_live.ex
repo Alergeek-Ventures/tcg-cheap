@@ -75,6 +75,7 @@ defmodule TcgCheapWeb.SingleLive do
                do: regional_trend(page.price, primary.variant, euro_rate, market)
              ),
            ordinary_trend: Cards.Guide.ordinary_trend(page),
+           selling_path: Paths.page_path(region, {:article, :where_to_sell}),
            booster:
              SetPage.booster(
                card.tcgdex_set.cardmarket_expansion_id,
@@ -344,6 +345,7 @@ defmodule TcgCheapWeb.SingleLive do
                 offer={@lowest.cheapest}
                 card?
                 print={print_note(@lowest.cheapest, @page.card.name)}
+                trend={Cards.Guide.answer_trend(@page, @lowest)}
               />
               <p class="product-facts">
                 {if(@page.card.rarity,
@@ -444,8 +446,33 @@ defmodule TcgCheapWeb.SingleLive do
               >
                 {gettext("Brak ceny Cardmarket")}
               </p>
+              <%!-- Beside the compared price, the card's own: what an owner of one asks for. --%>
+              <div
+                :if={@primary.reference_with_delivery?}
+                class="verdict-cardmarket verdict-cardmarket-pair"
+              >
+                <p>
+                  <.cardmarket_price
+                    id="single-card-trend"
+                    price={@primary.trend}
+                    href={cardmarket_url(@page.card.cardmarket_id)}
+                    placement="single_reference"
+                    cardmarket_id={@page.card.cardmarket_id}
+                    card={@page.card.id}
+                  />
+                  <span>{gettext("bez dostawy")}</span>
+                </p>
+                <p>
+                  <strong>{Format.limit_price(@primary.reference)}</strong>
+                  <span>{gettext("z dostawą")}</span>
+                </p>
+                <span>{gettext("trend na Cardmarket · wszystkie języki i stany kart")}</span>
+              </div>
               <p
-                :if={@primary.reference && (@primary.cheapest || @with_delivery?)}
+                :if={
+                  @primary.reference && !@primary.reference_with_delivery? &&
+                    (@primary.cheapest || @with_delivery?)
+                }
                 class="verdict-cardmarket"
               >
                 <.cardmarket_price
@@ -454,11 +481,7 @@ defmodule TcgCheapWeb.SingleLive do
                   placement="single_reference"
                   cardmarket_id={@page.card.cardmarket_id}
                   card={@page.card.id}
-                  shipping={@primary.reference_with_delivery?}
-                /><span>{if(@primary.reference_with_delivery?,
-                  do: gettext("na Cardmarket z wysyłką · wszystkie języki i stany kart"),
-                  else: gettext("trend na Cardmarket, bez dostawy · wszystkie języki i stany kart")
-                )}</span>
+                /><span>{gettext("trend na Cardmarket, bez dostawy · wszystkie języki i stany kart")}</span>
               </p>
               <p :if={@ordinary_trend} id="single-ordinary-trend" class="verdict-cardmarket">
                 <.cardmarket_price
@@ -514,6 +537,12 @@ defmodule TcgCheapWeb.SingleLive do
                   </p>
                 </.verdict_method>
                 <.deck_link />
+                <.link
+                  :if={@selling_path}
+                  id="single-selling"
+                  class="verdict-more-link"
+                  navigate={@selling_path}
+                >{gettext("Gdzie sprzedać karty")}</.link>
               </div>
             </.verdict_panel>
           </div>

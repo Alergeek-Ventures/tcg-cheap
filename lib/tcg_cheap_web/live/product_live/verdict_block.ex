@@ -500,8 +500,5 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
   defp unknown_price(_past, _offers), do: nil
 
   defp cardmarket_typical(typical),
-    do:
-      gettext("Na Cardmarket %{price} (bez wysyłki).",
-        price: Format.limit_price(typical)
-      )
+    do: cardmarket_sentence(typical)
 end

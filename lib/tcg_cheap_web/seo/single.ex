@@ -108,6 +108,7 @@ defmodule TcgCheapWeb.SEO.Single do
         SEO.fit_description([
           card.name |> card_description(printed, answer) |> with_delivery(delivery),
           if(rated_print?(page, answer), do: verdict_sentence(answer.verdict)),
+          trend_sentence(Cards.Guide.answer_trend(page, answer)),
           gettext("Ceny, stan i warianty karty.")
         ])
 
@@ -198,6 +199,9 @@ defmodule TcgCheapWeb.SEO.Single do
         )
     end
   end
+
+  defp trend_sentence(nil), do: nil
+  defp trend_sentence(trend), do: VerdictComponents.cardmarket_sentence(trend)
 
   defp verdict_sentence(verdict), do: VerdictComponents.single_verdict_label(verdict) <> "."
 
