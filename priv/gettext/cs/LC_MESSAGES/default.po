@@ -5856,6 +5856,11 @@ msgstr "vzor: %{pattern}"
 msgid "wzór: energia"
 msgstr "vzor: energie"
 
+#: lib/tcg_cheap_web/components/listing_components.ex:195
+#, elixir-autogen, elixir-format
+msgid "płatek śniegu"
+msgstr "sněhová vločka"
+
 #: lib/tcg_cheap_web/components/listing_components.ex:50
 #, elixir-autogen, elixir-format
 msgid "stempel: %{stamp}"
