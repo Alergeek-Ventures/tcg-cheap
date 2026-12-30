@@ -712,7 +712,17 @@ defmodule TcgCheap.Cards.Matcher do
     Enum.find(languages, &(&1 != "en")) || Enum.find(languages, &(&1 == "en"))
   end
 
+  # A copy called poor or damaged anywhere in its title is one ("- Poor/Played").
   defp condition(title) do
+    if Regex.match?(poor_regex(), Matcher.normalize(title)),
+      do: :poor,
+      else: labelled_condition(title)
+  end
+
+  defp poor_regex,
+    do: CompiledRegex.get(fn -> ~r/\b(poor|damaged|poskozen\w*|uszkodzon\w*)\b/ end)
+
+  defp labelled_condition(title) do
     title =
       title
       |> then(&Regex.replace(grading_regex(), &1, ""))
