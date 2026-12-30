@@ -80,7 +80,8 @@ defmodule TcgCheapWeb.Articles.Netherlands.CardValue do
   defp lead do
     "Een oude kaart herken je aan haar naam, het set-symbool en het " <>
       "kaartnummer. Daarmee zoek je precies dezelfde druk op in de " <>
-      "kaartenlijst, waar de trend van Cardmarket de prijs is."
+      "kaartenlijst. Daar staat de Cardmarket-trend; bij oude kaarten is dat " <>
+      "hooguit een richtprijs."
   end
 
   # The five points a reader reads on an old card, in the drawing's own order.

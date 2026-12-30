@@ -40,9 +40,9 @@ defmodule TcgCheapWeb.Articles.Netherlands.WhereToBuy do
       })
       when is_binary(shop) do
     clip(
-      "De goedkoopste booster van de nieuwste sets #{price_place(basis)} is vandaag #{product}: " <>
+      "De goedkoopste booster van de nieuwste sets #{price_place(basis)} is vandaag de #{product}: " <>
         "#{Format.price(price)} #{basis(basis)} bij #{Shops.name(shop)}.",
-      "De goedkoopste booster van de nieuwste sets #{price_place(basis)} is vandaag #{product}: " <>
+      "De goedkoopste booster van de nieuwste sets #{price_place(basis)} is vandaag de #{product}: " <>
         "#{Format.price(price)}."
     )
   end
@@ -102,7 +102,7 @@ defmodule TcgCheapWeb.Articles.Netherlands.WhereToBuy do
       lead:
         "De goedkoopste booster van de nieuwste sets " <>
           price_place(rows.cheapest && rows.cheapest.basis) <>
-          " is vandaag %{product}: %{price} (%{basis}). Hieronder de Nederlandse winkels " <>
+          " is vandaag de %{product}: %{price} (%{basis}). Hieronder de Nederlandse winkels " <>
           "met sealed producten of losse kaarten en hun verzendkosten.",
       lead_none:
         "Vandaag heeft geen Nederlandse winkel in onze lijst een Engelse booster op voorraad.",
