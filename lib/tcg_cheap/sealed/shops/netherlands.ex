@@ -951,7 +951,7 @@ defmodule TcgCheap.Sealed.Shops.Netherlands do
         "willekeurig type",
         "blind box",
         "figure set",
-        "binder",
+        "vault x",
         "toploaders",
         "acryl",
         "opbergboxen"
