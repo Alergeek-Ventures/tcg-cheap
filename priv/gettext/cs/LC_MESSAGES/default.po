@@ -1046,14 +1046,14 @@ msgstr "%{hits} z %{packs} boosterů"
 #, elixir-autogen
 msgid "1 na %{number} paczkę"
 msgid_plural "1 na %{number} paczki"
-msgstr[0] "1 z %{number} boosteru"
-msgstr[1] "1 ze %{number} boosterů"
-msgstr[2] "1 z %{number} boosterů"
+msgstr[0] "1 na %{number} booster"
+msgstr[1] "1 na %{number} boostery"
+msgstr[2] "1 na %{number} boosterů"
 
 #: lib/tcg_cheap_web/format.ex:492
 #, elixir-autogen
 msgid "1 na %{packs} paczki"
-msgstr "1 z %{packs} boosteru"
+msgstr "1 na %{packs} boosteru"
 
 #: lib/tcg_cheap_web/components/site_components.ex:368
 #, elixir-autogen, elixir-format
@@ -4431,13 +4431,13 @@ msgstr "Typická cena je medián cen samotného produktu bez dopravy, jedna z ka
 #: lib/tcg_cheap_web/page_markdown.ex:1003
 #, elixir-autogen
 msgid "Typowa cena w sklepach: %{typical} (mediana z %{count} sklepów, z dostawą)"
-msgstr "Typická cena v obchodech: %{typical} (medián z %{count} obchodů, s dopravou)"
+msgstr "Typická cena v obchodech: %{typical} (medián %{count} obchodů, s dopravou)"
 
 #: lib/tcg_cheap_web/articles/netherlands/booster_prices.ex:143
 #: lib/tcg_cheap_web/page_markdown.ex:1008
 #, elixir-autogen
 msgid "Typowa cena w sklepach: %{typical} (mediana cen produktu bez dostawy z %{count} sklepów)"
-msgstr "Typická cena v obchodech: %{typical} (medián cen produktu bez dopravy z %{count} obchodů)"
+msgstr "Typická cena v obchodech: %{typical} (medián cen produktu bez dopravy, počet obchodů: %{count})"
 
 #: lib/tcg_cheap_web/page_markdown.ex:738
 #, elixir-autogen
