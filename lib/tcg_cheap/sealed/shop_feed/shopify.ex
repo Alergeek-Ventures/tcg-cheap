@@ -101,7 +101,15 @@ defmodule TcgCheap.Sealed.ShopFeed.Shopify do
 
   defp without_backorders(result, shop, req_options) do
     offers = elem(result, 1)
-    ids = for offer <- offers, offer.in_stock, do: offer.shop_product_id
+
+    # A pre-order the title alone tells is marked later, from an offer in stock
+    # (`TcgCheap.Sealed.Refresh`).
+    ids =
+      for offer <- offers,
+          offer.in_stock,
+          not Matcher.preorder_title?(offer.title),
+          do: offer.shop_product_id
+
     backordered = backordered(shop, ids, req_options)
 
     offers =
