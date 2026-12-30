@@ -479,7 +479,7 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
                   else: card_shop_name(@top.offer)
                 )
             )},<br />{gettext(
-              "trend na Cardmarket: %{price}",
+              "trend Cardmarket: %{price}",
               price: Format.price(@top.price)
             )}
           </span>
@@ -553,7 +553,7 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
                 <%= if @variant == :shops do %>
                   <span class="sr-only">{gettext("kupisz za ")}</span>{Format.price(top.offer.price)}
                 <% else %>
-                  {gettext("trend na Cardmarket: %{price}", price: Format.price(top.price))}
+                  {gettext("trend Cardmarket: %{price}", price: Format.price(top.price))}
                 <% end %>
               </.link>
             </span>
