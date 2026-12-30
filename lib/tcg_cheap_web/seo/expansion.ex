@@ -30,7 +30,7 @@ defmodule TcgCheapWeb.SEO.Expansion do
 
     SEO.compose(
       SEO.fit_title(titles(name, page)),
-      SEO.fit_description(answer(name, page)),
+      SEO.fit_description(snippet(name, page)),
       canonical,
       social_image:
         if(Region.singles?(Region.current()),
@@ -113,10 +113,15 @@ defmodule TcgCheapWeb.SEO.Expansion do
           :booster => map() | nil,
           optional(atom()) => any()
         }) :: [String.t()]
-  def answer(name, %{set: set, booster: booster}) do
+  def answer(name, page),
+    do: Enum.map(snippet(name, page), &(&1 |> List.wrap() |> hd()))
+
+  # The answer's sentences as `SEO.fit_description/1` takes them: the pull rates
+  # in two wordings, the longer first.
+  defp snippet(name, %{set: set, booster: booster}) do
     [
       booster_sentence(name, booster),
-      set && pull_rates_summary(set.pull_rates),
+      set && pull_rates_wordings(set.pull_rates),
       set && cards_sentence(set)
     ]
     |> Enum.reject(&is_nil/1)
@@ -151,19 +156,24 @@ defmodule TcgCheapWeb.SEO.Expansion do
       )
 
   @doc """
-  The two rarest pull rates, as the page's table states them; nil without
+  The two rarest pull rates, as the page's table states them, and the rarest
+  alone, for a snippet with less room (`SEO.fit_description/1`); nil without
   rates, and for another set's rates standing in: a snippet has no room for
   the table's caveat.
   """
-  @spec pull_rates_summary(map() | nil) :: String.t() | nil
-  def pull_rates_summary(%{borrowed_from: borrowed}) when not is_nil(borrowed), do: nil
+  @spec pull_rates_wordings(map() | nil) :: [String.t(), ...] | nil
+  def pull_rates_wordings(%{borrowed_from: borrowed}) when not is_nil(borrowed), do: nil
 
-  def pull_rates_summary(%{rates: [_ | _] = rates}) do
-    odds = Enum.map_join(Enum.take(rates, 2), ", ", &"#{&1.rarity} #{Format.odds(&1.rate)}")
-    gettext("Szansa na drop (pull rates): %{odds}.", odds: odds)
+  def pull_rates_wordings(%{rates: [_ | _] = rates}) do
+    for count <- [2, 1] do
+      odds =
+        Enum.map_join(Enum.take(rates, count), ", ", &"#{&1.rarity} #{Format.odds(&1.rate)}")
+
+      gettext("Szansa na drop (pull rates): %{odds}.", odds: odds)
+    end
   end
 
-  def pull_rates_summary(_pull_rates), do: nil
+  def pull_rates_wordings(_pull_rates), do: nil
 
   defp cards_sentence(%{card_count: 0}), do: nil
 
