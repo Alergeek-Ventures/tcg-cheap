@@ -337,11 +337,12 @@ defmodule TcgCheap.Sealed.ShopFeed.Shoptet do
   end
 
   # A variant name carries the condition of the copy ("Lehké poškození"); the
-  # words that deny it ("Bez poškození", "Nepoškozený obal") do not. A shop's
+  # words that deny it ("Bez poškození", "Nepoškozený obal") do not, but
+  # "Bez fólie" is a copy without its wrap. A shop's
   # own name for a lesser copy that says nothing of damage ("Běžný stav" beside
   # "TOP stav") is one of its `excluded_title_phrases`.
   defp unsafe_variant?(shop, name) do
-    stated = name |> Matcher.normalize() |> String.replace(~r/\bbez \w+/, "")
+    stated = name |> Matcher.normalize() |> String.replace(~r/\bbez (?!folie\b)\w+/, "")
     Regex.match?(@unsafe_flags, stated) or ShopFeed.excluded_text?(shop, name)
   end
 
