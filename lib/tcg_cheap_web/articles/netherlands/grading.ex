@@ -82,11 +82,11 @@ defmodule TcgCheapWeb.Articles.Netherlands.Grading do
       Format.price(@value_fee) <>
       " (Value) of " <>
       Format.price(@standard_fee) <>
-      " (Standard) per kaart, zonder de verzending van de zending; daarvoor " <>
+      " (Standard) per kaart, zonder verzendkosten; daarvoor " <>
       "beoordeelt het echtheid en conditie en sluit de kaart in een doorzichtige, " <>
-      "verzegelde houder. Of graden loont, hangt af van het verschil tussen de ruwe " <>
-      "kaart en de slab, en dat verschil kent deze gids niet: de kaartenlijst prijst " <>
-      "alleen ruwe kaarten."
+      "verzegelde houder. Of graden loont, hangt af van het verschil tussen de " <>
+      "niet-gegradeerde kaart en de slab, en dat verschil kent deze gids niet: de " <>
+      "kaartenlijst toont alleen prijzen van niet-gegradeerde kaarten."
   end
 
   # The drawing's spots, in its own order: the label, the card, the seal at the
