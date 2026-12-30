@@ -91,14 +91,14 @@ defmodule TcgCheapWeb.Articles.Portugal.CardValue do
       basis_domestic: "sem portes",
       read_heading: "Como ler o preço na página da carta",
       read_shops:
-        "No topo está a oferta mais barata da versão normal, se houver stock, e a avaliação do preço; o preço de " <>
+        "No topo está a oferta mais barata em stock e, por baixo, a avaliação do preço; o preço de " <>
           "uma loja portuguesa é sem portes, e a oferta de uma loja estrangeira é com " <>
           "envio quando a carta também é vendida por uma loja portuguesa, e sem envio " <>
           "quando não é. A referência do Cardmarket é com envio quando a carta também é " <>
           "vendida por uma loja portuguesa; quando só as lojas estrangeiras a têm, é sem " <>
           "envio.",
       read_abroad:
-        "No topo está a oferta mais barata da versão normal numa loja estrangeira, se houver stock, e a " <>
+        "No topo está a oferta mais barata em stock numa loja estrangeira e, por baixo, a " <>
           "avaliação do preço. Nos nossos dados, a carta só se vende em lojas " <>
           "estrangeiras, por isso o preço da oferta e a referência do Cardmarket são sem " <>
           "envio; o envio paga-se à parte.",

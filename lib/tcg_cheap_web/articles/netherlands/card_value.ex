@@ -129,14 +129,14 @@ defmodule TcgCheapWeb.Articles.Netherlands.CardValue do
       },
       %{
         title: "Lees de kaartpagina",
-        text: "Daar staat de goedkoopste aanbieding van de gewone versie, als die op voorraad is."
+        text: "Daar staat de goedkoopste aanbieding op voorraad."
       }
     ]
   end
 
   defp price_text do
-    "Op de kaartpagina staat de goedkoopste aanbieding van de gewone versie " <>
-      "bovenaan, als die op voorraad is, met haar oordeel; dat oordeel vergelijkt haar met " <>
+    "Op de kaartpagina staat de goedkoopste aanbieding op voorraad bovenaan, " <>
+      "met daaronder het oordeel over de prijs; dat oordeel vergelijkt met " <>
       "de Cardmarket-prijs met de verzending naar Nederland, of zonder die verzending " <>
       "als geen Nederlandse winkel de kaart heeft. Kaarten van vóór Sword & Shield krijgen " <>
       "geen oordeel. De trend zegt wat de markt vraagt, " <>
