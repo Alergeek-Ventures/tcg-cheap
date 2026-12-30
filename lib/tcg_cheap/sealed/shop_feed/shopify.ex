@@ -295,7 +295,7 @@ defmodule TcgCheap.Sealed.ShopFeed.Shopify do
         title: title,
         url: "https://#{shop.host}#{shop.path_prefix}/products/#{handle}",
         image_url: image_url(shop, product["images"]),
-        image_hosts: image_hosts(shop),
+        image_hosts: ShopFeed.image_hosts(shop),
         single?: match?([_], variants),
         preorder?: mark == :preorder,
         store_only?: mark == :store_only
@@ -424,7 +424,9 @@ defmodule TcgCheap.Sealed.ShopFeed.Shopify do
     end
   end
 
-  defp image_url(shop, [%{"src" => src} | _]), do: ShopFeed.image_url(src, image_hosts(shop))
+  defp image_url(shop, [%{"src" => src} | _]),
+    do: ShopFeed.image_url(src, ShopFeed.image_hosts(shop))
+
   defp image_url(_shop, _images), do: nil
 
   defp variant_image_url(product, %{"src" => src}),

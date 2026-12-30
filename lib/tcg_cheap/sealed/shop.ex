@@ -129,8 +129,9 @@ defmodule TcgCheap.Sealed.Shop do
       the shop sells, nil for a shop of several or unknown ones. Its offers
       match products of that edition only, whatever their titles say
       (`TcgCheap.Sealed.Matcher.index/3`); manual decisions are not limited;
-    * `images` – false when the shop's images cannot be shown elsewhere
-      (its bot check answers them with a page; PrestaShop);
+    * `images` – false when the shop's images cannot be shown elsewhere (its
+      bot check answers them with a page, or they carry its watermark): its
+      offers get none (`TcgCheap.Sealed.ShopFeed.image_hosts/1`);
     * `pickup_location` – `{latitude, longitude}` of that store, for distances
       to visitors; nil when the shop has no pickup. Without it, `Shops` sets
       the place of the `pickup_city` in its country's list

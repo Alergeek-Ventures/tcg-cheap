@@ -207,7 +207,7 @@ defmodule TcgCheap.Sealed.ShopFeed.ZboziFeed do
            shop_product_id: reading.id,
            title: title,
            url: text.("URL"),
-           image_url: ShopFeed.image_url(text.("IMGURL"), image_hosts(shop)),
+           image_url: ShopFeed.image_url(text.("IMGURL"), ShopFeed.image_hosts(shop)),
            ean: Ean.normalize(text.("EAN")),
            price: price,
            in_stock: reading.availability == :in_stock and not preorder,
