@@ -324,6 +324,7 @@ defmodule TcgCheap.Sealed.Shops.Poland do
       host: "grovetcg.pl",
       source: WooCommerceListing,
       listing_paths: ["/kategoria-produktu/pokemon/"],
+      mixed_listing: false,
       product_path: @produkt,
       # Nine pages in December 2026.
       max_pages: 20,

@@ -114,7 +114,8 @@ defmodule TcgCheap.Sealed.Shop do
       for PrestaShop, shopGold, Sellaio, Selly, SOTE, Shoptet, ShopRenter, Storeborn, Unas, Jumpseller, WooCommerceListing and Empik (beside its `feed_path` read with a licence filter),
       `listing_paths` (the Pokémon category listings, each read to its last
       page); Shoper listings, Jumpseller, WooCommerce and Shopify: `mixed_listing` (true when the
-      category also lists other games, so a title must say Pokémon); Shoper
+      category also lists other games, so a title must say Pokémon;
+      WooCommerceListing asks that of every title unless it is false); Shoper
       listings: `preorder_path` (the shop's own listing of pre-orders, which
       never count as in stock);
     * `shipping_from` – the cheapest delivery price within the shop's home

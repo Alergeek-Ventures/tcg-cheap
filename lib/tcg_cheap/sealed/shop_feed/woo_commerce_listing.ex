@@ -18,7 +18,9 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerceListing do
   pre-orders (`TcgCheap.Sealed.Matcher.preorder_title?/1`) is a pre-order. A
   Woodmart card's analytics attribute supplies the full title and SKU; only
   checksum-valid EANs survive normalization. A Blocksy card has no EAN, and its
-  photo is the upload its thumbnail was made from. Singles are not read.
+  photo is the upload its thumbnail was made from. Singles are not read. A
+  title must say Pokémon, unless the shop declares its categories to hold
+  nothing else (`mixed_listing: false`).
   """
 
   @behaviour TcgCheap.Sealed.ShopFeed
@@ -44,9 +46,12 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerceListing do
                shop.max_pages
              )
            end) do
-      {:ok, HtmlListing.offers(shop, products, &ShopFeed.sealed_pokemon?(&1, nil))}
+      {:ok, HtmlListing.offers(shop, products, &sealed?(shop, &1))}
     end
   end
+
+  defp sealed?(%Shop{mixed_listing: false}, title), do: Matcher.sealed_title?(title)
+  defp sealed?(_shop, title), do: ShopFeed.sealed_pokemon?(title, nil)
 
   defp request(shop, path, number, req_options) do
     with {:ok, document} <-
@@ -118,13 +123,17 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerceListing do
     end
   end
 
-  # Products in stock and not one button to buy them: the button changed, and
-  # every such product would be skipped.
+  # Products in stock and not one button to buy them, or products to buy and not
+  # one price: the theme changed, and every such product would be skipped.
   defp blocksy_products(shop, cards) do
-    if Enum.any?(cards, &("instock" in classes(&1))) and
-         Floki.find(cards, ".add_to_cart_button") == [],
+    products = Enum.map(cards, &blocksy(shop, &1))
+    buyable = Enum.filter(products, &(&1.in_stock || &1.preorder))
+
+    if (Enum.any?(cards, &("instock" in classes(&1))) and
+          Floki.find(cards, ".add_to_cart_button") == []) or
+         (buyable != [] and Enum.all?(buyable, &is_nil(&1.price))),
        do: {:error, :unrecognised_listing},
-       else: {:ok, Enum.map(cards, &blocksy(shop, &1))}
+       else: {:ok, products}
   end
 
   defp blocksy(shop, node) do
