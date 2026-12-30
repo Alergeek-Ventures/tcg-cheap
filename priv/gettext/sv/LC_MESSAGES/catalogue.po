@@ -1933,6 +1933,10 @@ msgid "Basic Energy lub znacznik VSTAR"
 msgstr "grundenergi eller VSTAR-markör"
 
 #. oversize card
+msgid "Koraidon ex lub Miraidon ex"
+msgstr "Koraidon ex eller Miraidon ex"
+
+#. oversize card
 msgid "Koraidon ex lub Miraidon ex (losowo)"
 msgstr "Koraidon ex eller Miraidon ex (slumpvis)"
 

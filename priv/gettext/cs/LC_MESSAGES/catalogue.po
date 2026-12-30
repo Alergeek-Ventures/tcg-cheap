@@ -2119,6 +2119,10 @@ msgid "Basic Energy lub znacznik VSTAR"
 msgstr "základní energie nebo žeton VSTAR"
 
 #. oversize card
+msgid "Koraidon ex lub Miraidon ex"
+msgstr "Koraidon ex nebo Miraidon ex"
+
+#. oversize card
 msgid "Koraidon ex lub Miraidon ex (losowo)"
 msgstr "Koraidon ex nebo Miraidon ex (náhodně)"
 
