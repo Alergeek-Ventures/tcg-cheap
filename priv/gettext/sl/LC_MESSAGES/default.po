@@ -5910,8 +5910,8 @@ msgstr "Najvrednejše karte, ki jih lahko izvlečeš ali kupiš"
 
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:450
 #, elixir-autogen, elixir-format
-msgid "trend na Cardmarket: %{price}"
-msgstr "trend na Cardmarketu: %{price}"
+msgid "trend Cardmarket: %{price}"
+msgstr "trend Cardmarket: %{price}"
 
 #: lib/tcg_cheap_web/components/listing_components.ex:51
 #, elixir-autogen, elixir-format

@@ -5843,7 +5843,7 @@ msgstr "Najcenniejsze karty, które wylosujesz albo kupisz"
 
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:450
 #, elixir-autogen, elixir-format
-msgid "trend na Cardmarket: %{price}"
+msgid "trend Cardmarket: %{price}"
 msgstr "trend na Cardmarket: %{price}"
 
 #: lib/tcg_cheap_web/components/listing_components.ex:51

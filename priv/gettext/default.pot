@@ -5791,7 +5791,7 @@ msgstr ""
 
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:450
 #, elixir-autogen, elixir-format
-msgid "trend na Cardmarket: %{price}"
+msgid "trend Cardmarket: %{price}"
 msgstr ""
 
 #: lib/tcg_cheap_web/components/listing_components.ex:51
