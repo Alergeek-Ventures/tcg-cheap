@@ -16,9 +16,9 @@ defmodule TcgCheap.Sealed.ShopFeed.Xzone do
 
   The page states how many products the category has, and as many must be read:
   a further page, whose address is not known, would otherwise go unnoticed. A
-  page without card products and a card product that cannot be read, a new stock
-  word among them, fail the fetch too. See `TcgCheap.Sealed.ShopFeed` for the
-  shared limits.
+  page without card products, a tile without a title and a card product that
+  cannot be read, a new stock word among them, fail the fetch too. See
+  `TcgCheap.Sealed.ShopFeed` for the shared limits.
   """
 
   @behaviour TcgCheap.Sealed.ShopFeed
@@ -31,7 +31,7 @@ defmodule TcgCheap.Sealed.ShopFeed.Xzone do
   @product_number ~r/[?&]kod=(\d+)\z/
   @product_path ~r|\A/[a-z0-9]+(?:-[a-z0-9]+)*\z|
   @price ~r/\A(\d{1,3}(?: \d{3})*) Ft\z/
-  @in_stock ~r/\AKészleten(?: \(\d+ db\))?\z/u
+  @in_stock ~r/\AKészleten(?: \([1-9]\d* db\))?\z/u
   @not_in_stock ~r/\A(?:ELFOGYOTT|Hamarosan|Nincs készleten(?: \(.+\))?)\z/u
 
   @impl true
@@ -64,9 +64,11 @@ defmodule TcgCheap.Sealed.ShopFeed.Xzone do
   end
 
   defp card_games(products) do
+    untitled = Enum.find(products, &is_nil(&1.title))
     card_games = Enum.filter(products, &String.starts_with?(&1.title || "", @card_game))
 
     cond do
+      untitled -> {:error, {:unreadable_product, untitled.id}}
       card_games == [] -> {:error, :unrecognised_listing}
       unread = Enum.find(card_games, &unread?/1) -> {:error, {:unreadable_product, unread.title}}
       true -> {:ok, card_games}
