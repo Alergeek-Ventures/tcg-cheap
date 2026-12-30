@@ -53,8 +53,8 @@ mix dev.seed                 # copy the data of the main checkout's database
 mix dev.seed ecto://…        # or of any other local database
 ```
 
-`SCHEDULED_FETCHES=1` in `.env.local` turns the nightly schedule on for one
-checkout; the agent tools at `/mcp` (`enqueue_catalogue_import`,
+`SCHEDULED_FETCHES=1` in `.env.local` turns the nightly schedule and the
+copying of the shops' photos on for one checkout; the agent tools at `/mcp` (`enqueue_catalogue_import`,
 `enqueue_shop_fetch`, …) run a single job on request.
 
 To create a local administrator:
