@@ -141,7 +141,8 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
         capped: capped_note(verdict),
         good_bound:
           good_limit(verdict) &&
-            good_bound(shown_limits(verdict, past), assigns.page.cardmarket_delivered_price)
+            (history_limit_note(verdict, past) ||
+               good_bound(shown_limits(verdict, past), assigns.page.cardmarket_delivered_price))
       )
 
     ~H"""
@@ -406,8 +407,8 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
         date: Format.day_month(premiere)
       )
 
-  # A limit from the history is no reason the page can give where it does not
-  # show the usual price beside it.
+  # A limit from the history is not called the usual price's where the page does
+  # not show that price (`history_limit_note/2`).
   defp shown_limits(verdict, %{typical: nil}),
     do: Map.update!(verdict, :good_limits, &Map.delete(&1, :past))
 

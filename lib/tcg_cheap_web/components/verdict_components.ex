@@ -196,6 +196,29 @@ defmodule TcgCheapWeb.VerdictComponents do
   def good_limit(%{good_max: good_max}), do: good_max
 
   @doc """
+  Why the good limit is as low as it is, where the last 30 days alone decide it
+  and the page shows no usual price to explain it by: the price it is taken
+  from and how many days that rests on. Nil otherwise.
+  """
+  @spec history_limit_note(map(), map()) :: String.t() | nil
+  def history_limit_note(%{good_limits: limits} = verdict, %{typical: nil, bound: %{} = bound}) do
+    {past, others} = Map.pop(limits, :past)
+
+    if past && good_limit(verdict) &&
+         Enum.all?(Map.values(others), &(Decimal.compare(past, &1) == :lt)),
+       do:
+         gettext(
+           "Dobra cena: do %{price}, bo w ostatnich %{window} dniach przez co najmniej połowę policzonych dni produkt kosztował najwyżej ok. %{median} (policzone dni: %{days}).",
+           price: Format.limit_price(past),
+           window: PriceGuide.window_days(),
+           median: Format.limit_price(bound.price),
+           days: bound.days
+         )
+  end
+
+  def history_limit_note(_verdict, _past), do: nil
+
+  @doc """
   Why a verdict is held at normal, one reason of the two; nil when it is not:
   a price above the good limit of the shops or Cardmarket would not be rated
   good anyway. A limit from the history does not count: the price still stands
