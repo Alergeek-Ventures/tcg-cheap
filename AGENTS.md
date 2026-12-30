@@ -20,12 +20,13 @@ TCG Cheap is a Phoenix/Ash application using standard Phoenix LiveView.
   Scripts use the REST API at `http://localhost:{PORT}/api/v1` instead
   (OpenAPI spec at `/api/v1/open_api`, Bearer `API_TOKEN`); AI agents use MCP.
 - A development server does not run the nightly catalogue import and shop
-  fetches by itself, nor copy product photos from the shops (the photo
-  mirror), so a new worktree's database has no products. Copy
-  another local database's data with `mix dev.seed` (it refuses a database
-  that already has products or another migration version), or run single jobs
-  with the `enqueue_*` MCP tools. `SCHEDULED_FETCHES=1` in `.env.local` turns
-  the nightly schedule and the photo mirror on for one checkout.
+  fetches by itself, nor copy photos from the shops (the photo mirror, and
+  the image mirror beyond the card databases' scans), so a new worktree's
+  database has no products. Copy another local database's data with
+  `mix dev.seed` (it refuses a database that already has products or another
+  migration version), or run single jobs with the `enqueue_*` MCP tools.
+  `SCHEDULED_FETCHES=1` in `.env.local` turns the nightly schedule and the
+  shops' photos on for one checkout.
 - Every coding agent gets the same MCP servers. Each harness reads its own
   file: `.mcp.json` (Claude Code), `.codex/config.toml` (Codex) and
   `opencode.json` (OpenCode); add, change or remove a server in all three.

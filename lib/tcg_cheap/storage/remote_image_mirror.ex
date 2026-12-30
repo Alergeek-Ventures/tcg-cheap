@@ -182,10 +182,12 @@ defmodule TcgCheap.Storage.RemoteImageMirror do
 
   @doc """
   Mirrors due images and returns how many were attempted. A failing source
-  backs off (1, 2, 4, then every 8 days) while fresh images continue.
+  backs off (1, 2, 4, then every 8 days) while fresh images continue. With
+  `scans_only?` only the card databases' images are asked for: the others
+  are photos of shops and logos of other sites.
   """
-  @spec run(pos_integer(), keyword()) :: non_neg_integer()
-  def run(limit, req_options \\ []) do
+  @spec run(pos_integer(), boolean(), keyword()) :: non_neg_integer()
+  def run(limit, scans_only? \\ false, req_options \\ []) do
     # Register offered cards before the catalogue keyset scan reaches them.
     # The same priority is applied when selecting due work, including resumed jobs.
     sources = offered_sources()
@@ -211,6 +213,9 @@ defmodule TcgCheap.Storage.RemoteImageMirror do
         on: image.source_url == s.source_url,
         where:
           is_nil(image.thumbnail_key) or is_nil(image.detail_key) or is_nil(image.attempted_at),
+        where:
+          not (^scans_only?) or
+            fragment("split_part(?, '/', 3) = ANY(?)", image.source_url, ^@scan_hosts),
         # A failing source backs off: n failures wait min(2^(n-1), 8) days, so a
         # missing scan is not fetched every day forever. Rows with no counted
         # failures wait a day.
