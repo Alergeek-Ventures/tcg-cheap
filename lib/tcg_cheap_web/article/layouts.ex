@@ -187,6 +187,39 @@ defmodule TcgCheapWeb.Article.Layouts do
           cheapest_booster: map() | nil
         }
 
+  @typedoc """
+  The rows of releases/2: the next coming set (next, with its pre-order tiles
+  and the shops taking its pre-orders), every coming set (upcoming, nearest
+  first) and the recent released sets, newest first (recent), with today's
+  cheapest in-stock booster, or booster nil when no shop has one in stock.
+  """
+  @type releases_rows :: %{
+          today: Date.t(),
+          next: upcoming_set() | nil,
+          upcoming: [upcoming_set()],
+          recent: [recent_set()]
+        }
+
+  @typedoc "One coming set: its release day, its page and its pre-order tiles."
+  @type upcoming_set :: %{
+          name: String.t(),
+          released_on: Date.t(),
+          path: String.t(),
+          tiles: [product_row()],
+          preorder_shops: non_neg_integer()
+        }
+
+  @typedoc """
+  One released set: its release day, its page and today's cheapest in-stock
+  booster (offer_row() or nil).
+  """
+  @type recent_set :: %{
+          name: String.t(),
+          released_on: Date.t(),
+          path: String.t(),
+          booster: offer_row() | nil
+        }
+
   @typedoc "One shop at home: its stock, free-delivery threshold and delivery floor."
   @type shop_row :: %{
           key: String.t(),
@@ -882,6 +915,175 @@ defmodule TcgCheapWeb.Article.Layouts do
       shops_section(rows, text) ++
       singles_section(rows, text) ++
       abroad_section(rows, text)
+  end
+
+  @doc """
+  The releases page: the next set's day and its cheapest pre-order, one tile
+  row per coming set (nearest first), then the last releases.
+
+  Text keys: lead_booster (set, day, days, price, basis), lead_other (the
+  same with product, for the cheapest pre-order of another kind),
+  lead_no_preorder (set, day, days), lead_last (set, day) and lead_none,
+  day_label, days_label, cheapest_label, cheapest_other_label, shops_label,
+  set_heading (set, day), recent_heading, set_column, day_column,
+  booster_column, recent_booster (price, basis), recent_none,
+  basis_domestic and optional basis_abroad, and note. Placeholders are
+  written %{name} in the templates.
+
+  The days figure is the site's own days-until wording (today, tomorrow, or
+  in N days in the region's language), so a release day today reads as today,
+  not as in zero days. A coming set without pre-orders keeps its heading out
+  of the page with its empty tiles; its lead still names it.
+  """
+  @spec releases(releases_rows(), map()) :: [TcgCheapWeb.Article.block()]
+  def releases(rows, text) do
+    [{:lead, releases_lead(rows, text)}] ++
+      chips_block(releases_chips(rows, text)) ++
+      upcoming_sections(rows.upcoming, text) ++
+      recent_section(rows.recent, text) ++
+      [{:note, text.note}]
+  end
+
+  # Nothing coming: the lead names the last released set, when there is one.
+  defp releases_lead(%{next: nil, recent: [%{name: name, released_on: day} | _]}, text) do
+    fill(text.lead_last, %{"set" => name, "day" => Format.date(day)})
+  end
+
+  defp releases_lead(%{next: nil}, text), do: text.lead_none
+
+  defp releases_lead(%{next: next} = rows, text) do
+    values = %{
+      "set" => next.name,
+      "day" => Format.date(next.released_on),
+      "days" => Format.days_until(Date.diff(next.released_on, rows.today))
+    }
+
+    case lead_tile(next) do
+      nil ->
+        fill(text.lead_no_preorder, values)
+
+      tile ->
+        template = if(tile.kind == :booster, do: text.lead_booster, else: text.lead_other)
+
+        fill(
+          template,
+          Map.merge(values, %{
+            "product" => tile.name,
+            "price" => Format.price(tile.price),
+            "basis" => basis_note(tile, text)
+          })
+        )
+    end
+  end
+
+  # The tile the lead and the cheapest chip quote: the cheapest booster on
+  # pre-order, else the cheapest product of any other kind.
+  defp lead_tile(set) do
+    Enum.find(set.tiles, &(&1.kind == :booster)) ||
+      Enum.min_by(set.tiles, & &1.price, Decimal, fn -> nil end)
+  end
+
+  defp releases_chips(%{next: nil}, _text), do: []
+
+  defp releases_chips(%{} = rows, text) do
+    next = rows.next
+
+    [
+      %{
+        label: text.day_label,
+        value: Format.date(next.released_on),
+        caption: next.name,
+        detail: nil
+      },
+      %{
+        label: text.days_label,
+        value: Format.days_until(Date.diff(next.released_on, rows.today)),
+        caption: nil,
+        detail: nil
+      },
+      cheapest_preorder_chip(next, text),
+      shops_chip(next, text)
+    ]
+  end
+
+  defp cheapest_preorder_chip(next, text) do
+    case lead_tile(next) do
+      nil ->
+        nil
+
+      tile ->
+        label =
+          if(tile.kind == :booster, do: text.cheapest_label, else: text.cheapest_other_label)
+
+        %{
+          label: label,
+          value: Format.price(tile.price),
+          caption: next.name,
+          detail: basis_note(tile, text)
+        }
+    end
+  end
+
+  # Without a tile the lead says there is no pre-order, which a count of shops
+  # selling something else of the set would contradict.
+  defp shops_chip(%{tiles: []}, _text), do: nil
+
+  defp shops_chip(next, text) do
+    %{
+      label: text.shops_label,
+      value: shops_count(next.preorder_shops),
+      caption: nil,
+      detail: nil
+    }
+  end
+
+  # The count with its noun in the nominative, for a chip's value: the
+  # genitive helper (Format.shops/1) belongs inside a sentence that governs
+  # it, and a chip stands alone.
+  defp shops_count(count),
+    do: ngettext("%{number} sklep", "%{number} sklepy", count, number: Format.number(count))
+
+  defp upcoming_sections(sets, text) do
+    Enum.flat_map(sets, fn set ->
+      case set.tiles do
+        [] ->
+          []
+
+        tiles ->
+          [
+            {:h2,
+             fill(text.set_heading, %{"set" => set.name, "day" => Format.date(set.released_on)})}
+            | products_block(tiles, text)
+          ]
+      end
+    end)
+  end
+
+  defp recent_section([], _text), do: []
+
+  defp recent_section(recent, text) do
+    rows =
+      Enum.map(recent, fn set ->
+        [
+          linked(set.name, set.path),
+          Format.date(set.released_on),
+          recent_booster(set.booster, text)
+        ]
+      end)
+
+    [
+      {:h2, text.recent_heading},
+      {:table, [text.set_column, text.day_column, text.booster_column], rows, :prose}
+    ]
+  end
+
+  defp recent_booster(nil, text), do: text.recent_none
+
+  defp recent_booster(offer, text) do
+    fill(text.recent_booster, %{
+      "price" => Format.price(offer.price),
+      "basis" => basis_note(offer, text)
+    })
   end
 
   defp buy_lead(%{cheapest: nil} = rows, text) do

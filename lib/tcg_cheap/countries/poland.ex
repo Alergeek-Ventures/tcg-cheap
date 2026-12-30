@@ -70,7 +70,8 @@ defmodule TcgCheap.Countries.Poland do
         :fakes,
         :gift_guide,
         :shipping_cards,
-        :sold_out
+        :sold_out,
+        :releases
       ],
       pages: %{
         booster_prices: "ile-kosztuje-booster-pokemon",

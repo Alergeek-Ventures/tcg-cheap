@@ -22,9 +22,13 @@ defmodule TcgCheapWeb.Article.Rows do
   alias TcgCheap.Sealed.{
     BoosterGuide,
     Cache,
+    Catalogue,
+    Expansions,
     Market,
+    ProductList,
     RetailDeal,
     SetPage,
+    SetStock,
     ShopDirectory,
     Shops,
     Summary
@@ -72,6 +76,143 @@ defmodule TcgCheapWeb.Article.Rows do
       products: products(page, region),
       tiles: tiles(cheapest, page, region),
       sets: Enum.map(page.boosters, &set_row(region, &1))
+    }
+  end
+
+  # The kinds a coming set is taken on pre-order in, in the order a buyer
+  # reads them: the pack itself first, then the boxes it comes in beside it,
+  # a blister last.
+  @preorder_kinds [:booster, :booster_bundle, :elite_trainer_box, :booster_box, :blister]
+
+  # How many released sets the releases page lists under its last releases.
+  @recent_releases 6
+
+  @doc """
+  The releases page's rows for the market: every coming set with a known
+  release day, nearest first, each with the cheapest pre-order of every kind a
+  shop takes pre-orders for and the shops taking them; the next set; and the
+  newest released sets the market's shops have had (`TcgCheap.Sealed.SetStock`)
+  with today's cheapest in-stock booster, nil when no shop has one in stock.
+
+  The days are the publisher days of TcgCheap.Sealed.Expansions. A set's
+  pre-orders are its set page's own product read (ProductList.browse/4 for the
+  expansion, which rates a product with only pre-orders on those), so the page
+  quotes the figures the set page does.
+  """
+  @spec releases(TcgCheapWeb.Region.t()) :: TcgCheapWeb.Article.Layouts.releases_rows()
+  def releases(%TcgCheapWeb.Region{} = region) do
+    market = region.market
+    now = DateTime.utc_now()
+    today = DateTime.to_date(now)
+    names = Expansions.names()
+
+    recent =
+      for %{released_on: %Date{} = day} = set <- SetStock.stock(market).sets,
+          Date.before?(day, today),
+          do: recent_set(set, region)
+
+    upcoming =
+      for({id, day} <- Expansions.released_on(), names[id], not Date.before?(day, today)) do
+        %{id: id, name: names[id], released_on: day}
+      end
+      |> Enum.sort_by(& &1.released_on, Date)
+      |> Enum.flat_map(&upcoming_set(&1, region, now))
+
+    %{
+      today: today,
+      next: List.first(upcoming),
+      upcoming: upcoming,
+      recent: Enum.take(recent, @recent_releases)
+    }
+  end
+
+  defp released_set(%{id: id, name: name, released_on: day}, region) do
+    %{
+      name: name,
+      released_on: day,
+      path: Paths.page_path(region, {:expansion, Catalogue.slug(name, id)})
+    }
+  end
+
+  # A coming set's pre-orders from its set page's product read: the cheapest
+  # of each kind, and every shop taking one. Whatever a shop sells of a set that
+  # is not out yet is a pre-order, also where the shop calls it stock. A set
+  # without English products (a Japanese one) is not a release here.
+  defp upcoming_set(%{id: id} = set, region, now) do
+    {summaries, _more?, _count} =
+      ProductList.browse(
+        %{query: "", kind: nil, edition: :en, expansion: id},
+        0,
+        now,
+        region.market
+      )
+
+    preordered = Enum.filter(summaries, & &1.verdict.cheapest)
+
+    tiles =
+      @preorder_kinds
+      |> Enum.map(&cheapest_preorder(preordered, &1))
+      |> Enum.reject(&is_nil/1)
+      |> Enum.map(&product_row(&1, region))
+
+    shops =
+      preordered
+      |> Enum.flat_map(& &1.verdict.shop_prices)
+      |> MapSet.new(& &1.shop)
+      |> MapSet.size()
+
+    if summaries == [],
+      do: [],
+      else: [Map.merge(released_set(set, region), %{tiles: tiles, preorder_shops: shops})]
+  end
+
+  # The cheapest pre-order of one kind: a set's own booster pack, never a
+  # sleeved or fun one; its whole Booster Box, never a half box named by the
+  # smaller count.
+  defp cheapest_preorder(summaries, :booster) do
+    summaries
+    |> Enum.filter(&BoosterGuide.regular_booster?(&1.product))
+    |> cheapest_summary()
+  end
+
+  defp cheapest_preorder(summaries, :booster_box) do
+    summaries
+    |> Enum.filter(&(&1.product.kind == :booster_box and not half_box?(&1.product.name)))
+    |> cheapest_summary()
+  end
+
+  defp cheapest_preorder(summaries, kind) do
+    summaries
+    |> Enum.filter(&(&1.product.kind == kind))
+    |> cheapest_summary()
+  end
+
+  defp cheapest_summary(summaries) do
+    Enum.min_by(summaries, & &1.verdict.cheapest.price, Decimal, fn -> nil end)
+  end
+
+  defp recent_set(set, region),
+    do: set |> released_set(region) |> Map.put(:booster, in_stock_booster(set, region))
+
+  # The set's cheapest booster in stock today, on SetStock's basis (a home
+  # shop first): a pre-order is not stock, so a set with only pre-orders, or
+  # none at all, keeps no booster.
+  defp in_stock_booster(%{} = set, region) do
+    [set.domestic, set.abroad]
+    |> Enum.find(&(&1 && not &1.preorder?))
+    |> stock_offer(region)
+  end
+
+  defp stock_offer(nil, _region), do: nil
+
+  defp stock_offer(%{price: price, shop: shop}, region) do
+    %{
+      set: nil,
+      product: nil,
+      price: price,
+      shop: shop,
+      basis: basis(shop, region.market),
+      path: nil
     }
   end
 
