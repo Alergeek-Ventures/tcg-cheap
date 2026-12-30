@@ -392,10 +392,7 @@ defmodule TcgCheap.Cards.Value do
 
       at_home = Map.get(domestic, card.id)
 
-      offer =
-        at_home ||
-          (card.offer_price &&
-             %{price: card.offer_price, shop: card.offer_shop, variant: card.offer_variant})
+      offer = at_home || spread_offer(card)
 
       {card.tcgdex_id,
        %{
@@ -407,6 +404,16 @@ defmodule TcgCheap.Cards.Value do
        }}
     end)
   end
+
+  # The offer the spread counts a card at: a special print only where it is all
+  # there is.
+  defp spread_offer(%{ordinary_offer: %{} = offer}),
+    do: Map.take(offer, [:price, :shop, :variant])
+
+  defp spread_offer(%{offer_price: nil}), do: nil
+
+  defp spread_offer(card),
+    do: %{price: card.offer_price, shop: card.offer_shop, variant: card.offer_variant}
 
   # The cheapest in-stock, ungraded offer of a shop at home, priced as the
   # market compares it, per card: the same shops and prices the spread
