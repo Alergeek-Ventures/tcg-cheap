@@ -1071,7 +1071,8 @@ defmodule TcgCheap.Cards.Guide do
          Enum.find_index(@printings, &(&1 == offer.variant)), offer.shop, offer.id}
       end)
       |> Enum.uniq_by(fn {offer, _item, _compared} -> listing(offer) end)
-      |> Enum.uniq_by(fn {offer, item, _compared} -> look(offer, item) end)
+      |> Enum.uniq_by(fn {offer, item, _compared} -> {look(offer), row_price(offer, item)} end)
+      |> Enum.uniq_by(fn {offer, _item, _compared} -> {look(offer), differences(offer)} end)
 
     offers = for {offer, item, _compared} <- priced, do: %{offer | price: item}
     compared = for {offer, _item, %Decimal{} = price} <- priced, do: %{offer | price: price}
@@ -1132,16 +1133,23 @@ defmodule TcgCheap.Cards.Guide do
       {offer.shop, offer.variant, offer.condition, offer.grading,
        Matcher.listing_words(offer.title)}
 
-  # What a buyer sees of a listing. The other words of an ordinary or a reverse
-  # print's title (a shop's own codes) are not on the page, so two listings
-  # that differ in them alone read as one row written twice. A special print is
-  # named by its title's words, so those tell its rows apart.
-  defp look(%{variant: :special} = offer, _item), do: listing(offer)
+  # What a row says of a listing. The other words of an ordinary or a reverse
+  # print's title are not on the page. A special print is named by its title's
+  # words, so those tell its rows apart.
+  defp look(%{variant: :special} = offer), do: listing(offer)
 
-  defp look(offer, item),
+  defp look(offer),
     do:
-      {offer.shop, offer.variant, offer.condition, offer.grading, offer.language, offer.in_stock,
-       Decimal.normalize(item)}
+      {offer.shop, offer.variant, offer.condition, offer.grading, offer.language, offer.in_stock}
+
+  defp row_price(%{variant: :special}, _item), do: nil
+  defp row_price(_offer, item), do: Decimal.normalize(item)
+
+  # Rows that look alike at different prices: one, the cheapest, where only a
+  # shop's own codes tell their titles apart, and each its own where a title
+  # states what the dearer copy is.
+  defp differences(%{variant: :special}), do: nil
+  defp differences(offer), do: Matcher.print_differences(offer.title)
 
   defp image(card) do
     sources = Image.single_sources(card.tcgdex_set, card.number)
