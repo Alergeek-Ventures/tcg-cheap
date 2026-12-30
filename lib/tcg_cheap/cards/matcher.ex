@@ -635,6 +635,27 @@ defmodule TcgCheap.Cards.Matcher do
       |> MapSet.difference(MapSet.new(~w(karta pokemon)))
 
   @doc """
+  What a title states of a print beyond the card it is of: its foil, a wrapper,
+  a stamp or a pattern. Two listings with the same answer differ in a shop's
+  own words alone.
+  """
+  @spec print_differences(String.t()) :: {boolean(), [String.t()]}
+  def print_differences(title) do
+    title = Matcher.normalize(title)
+
+    words =
+      Regex.scan(
+        CompiledRegex.get(fn ->
+          ~r/\b(non ?holo\w*|holo\w*|foil|normal|rever\w*|promo|sealed|nm\d+)\b/
+        end),
+        title,
+        capture: :first
+      )
+
+    {marked_print?(title), words |> List.flatten() |> Enum.uniq() |> Enum.sort()}
+  end
+
+  @doc """
   Whether a normalized title calls the copy sealed: a promo still in its
   wrapper, which sells at a price of its own beside the loose card's.
   """
