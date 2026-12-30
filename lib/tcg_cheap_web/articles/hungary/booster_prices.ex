@@ -131,8 +131,8 @@ defmodule TcgCheapWeb.Articles.Hungary.BoosterPrices do
       kind_etb:
         "Boosterek és játékhoz való kellékek; hogy pontosan mi, azt a termék oldala mondja.",
       basis_domestic: "szállítási díj nélkül",
-      in_stock: "%{count} raktáron Magyarországon",
-      in_stock_abroad: "%{count} raktáron"
+      in_stock: "%{n} magyar boltban raktáron",
+      in_stock_abroad: "%{n} boltban raktáron"
     }
   end
 end
