@@ -8,10 +8,10 @@ defmodule TcgCheap.Cards.Value do
 
   Every card counts once at its cheapest in-stock, ungraded offer in a shop of
   the market, at the price the market compares
-  (`TcgCheap.Cards.Guide.compared_query/2`). Special prints (a stamp, a ball
-  pattern) do not count: their price is not the card's, and
-  `TcgCheap.Cards.Expensive` leaves them out of the dearest cards too. A market with no singles shop of
-  its own has none of its own to read, so there each card counts at the item
+  (`TcgCheap.Cards.Guide.compared_query/2`). A special print (a stamp, a ball
+  pattern) gives the card's price only when no other print is in stock, as on
+  its page, so the count is the card list's of the same shops; such a card is
+  no cheap or middle example. A market with no singles shop of its own has none of its own to read, so there each card counts at the item
   price of the shops abroad that sell it, as its card pages price it too. A
   market where no shop sells singles at all reads no prices: `basis` is
   `:cardmarket` (the word `TcgCheap.Cards.Priciest` uses too), with no spread
@@ -192,15 +192,21 @@ defmodule TcgCheap.Cards.Value do
       left_join: p in Price,
       on: p.cardmarket_id == c.cardmarket_id,
       where:
-        o.in_stock and is_nil(o.grading) and o.variant != :special and
-          s.language == "en" and not is_nil(s.cardmarket_expansion_id),
+        o.in_stock and is_nil(o.grading) and s.language == "en" and
+          not is_nil(s.cardmarket_expansion_id),
       group_by: c.tcgdex_id,
-      select: {c.tcgdex_id, min(o.price), max(p.trend)}
+      select:
+        {c.tcgdex_id, filter(min(o.price), o.variant != :special), min(o.price), max(p.trend)}
     )
     |> at_home(market)
     |> Repo.all()
-    |> Enum.map(fn {tcgdex_id, price, trend} ->
-      %{tcgdex_id: tcgdex_id, price: price, cardmarket: Market.in_market(trend, rate, market)}
+    |> Enum.map(fn {tcgdex_id, ordinary, any, trend} ->
+      %{
+        tcgdex_id: tcgdex_id,
+        price: ordinary || any,
+        special?: is_nil(ordinary),
+        cardmarket: Market.in_market(trend, rate, market)
+      }
     end)
   end
 
@@ -272,7 +278,7 @@ defmodule TcgCheap.Cards.Value do
   # which is the market's own shops: a market that has no singles shop at home
   # gets the spread without examples, never another country's offers.
   defp examples(stock, prices, market, now) do
-    candidates = Enum.filter(stock, &comparable?/1)
+    candidates = Enum.filter(stock, &(comparable?(&1) and not &1.special?))
     nearest = for target <- prices, do: {target, typical(candidates, target)}
 
     # The presented rows: the card's link, picture and cheapest offer of its
@@ -296,6 +302,7 @@ defmodule TcgCheap.Cards.Value do
   defp spread_examples(_stock, nil, _market), do: []
 
   defp spread_examples(stock, spread, market) do
+    stock = Enum.reject(stock, & &1.special?)
     targets = [spread.median, spread.ninetieth]
 
     nearest =
@@ -413,14 +420,15 @@ defmodule TcgCheap.Cards.Value do
       cards
       |> Enum.map(& &1.id)
       |> Guide.current_offers()
-      |> Enum.filter(
-        &(&1.in_stock and is_nil(&1.grading) and &1.variant != :special and
-            MapSet.member?(home, &1.shop))
-      )
+      |> Enum.filter(&(&1.in_stock and is_nil(&1.grading) and MapSet.member?(home, &1.shop)))
       |> Market.compared(market, Date.utc_today())
       |> Enum.group_by(& &1.card_id)
       |> Map.new(fn {id, offers} ->
-        cheapest = Enum.min_by(offers, & &1.price, Decimal)
+        ordinary = Enum.reject(offers, &(&1.variant == :special))
+
+        cheapest =
+          Enum.min_by(if(ordinary == [], do: offers, else: ordinary), & &1.price, Decimal)
+
         {id, %{price: cheapest.price, shop: cheapest.shop, variant: cheapest.variant}}
       end)
     else
