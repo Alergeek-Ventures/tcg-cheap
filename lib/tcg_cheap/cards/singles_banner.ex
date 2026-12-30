@@ -9,9 +9,16 @@ defmodule TcgCheap.Cards.SinglesBanner do
   alias TcgCheap.Cards.{Expensive, Guide}
   alias TcgCheap.Sealed.{Cache, Market, PriceGuide}
 
-  # Cards under this Cardmarket trend (20 zł, or as much in the market's
-  # currency) are too cheap for a "deal" to matter.
-  @deal_floor_pln Decimal.new(20)
+  @price_floor_pln Decimal.new(20)
+
+  @doc """
+  The Cardmarket trend from which a banner names a card, as a deal or as one
+  of the most valuable (20 zł, or as much in the market's currency); nil when
+  the rate is unknown.
+  """
+  @spec price_floor(Market.t()) :: Decimal.t() | nil
+  def price_floor(%Market{} = market),
+    do: Market.pln_limit(@price_floor_pln, market, Date.utc_today())
 
   @doc """
   The banner across all expansions, for the card list without one: the best
@@ -72,7 +79,7 @@ defmodule TcgCheap.Cards.SinglesBanner do
   """
   @spec best_deal([map()], Market.t()) :: map() | nil
   def best_deal(cards, %Market{} = market) do
-    case Market.pln_limit(@deal_floor_pln, market, Date.utc_today()) do
+    case price_floor(market) do
       nil -> nil
       floor -> best_deal_from(cards, floor)
     end

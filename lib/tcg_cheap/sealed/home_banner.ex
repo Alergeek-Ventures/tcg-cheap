@@ -29,8 +29,9 @@ defmodule TcgCheap.Sealed.HomeBanner do
   by page until the banner is full or the list ends: `tops`
   holds the first `@shown` cards in stock in the ordinary print, dearest
   trend first, that belong
-  to a set with its own pull rates and a buyable booster and whose own
-  rarity has a rate — each as the set banner reads a card (`card`, `image`,
+  to a set with its own pull rates and a buyable booster, whose own
+  rarity has a rate and whose trend reaches `TcgCheap.Cards.SinglesBanner.price_floor/1`
+  — each as the set banner reads a card (`card`, `image`,
   `path`, `price` its Cardmarket trend) plus its cheapest `offer` of that print, its
   `expansion_name`, that set's buyable `booster` and the card's `packs` and
   pull `cost`. `count` is how many cards the shops have in stock in all.
@@ -45,7 +46,8 @@ defmodule TcgCheap.Sealed.HomeBanner do
     boosters = qualifying_boosters(market)
 
     with %{} = boosters when map_size(boosters) > 0 <- boosters,
-         [_top | _] = tops <- banner_tops(boosters, market) do
+         %Decimal{} = floor <- Cards.SinglesBanner.price_floor(market),
+         [_top | _] = tops <- banner_tops(boosters, floor, market) do
       %{count: Guide.count("", nil, market, true), tops: tops}
     else
       _none -> nil
@@ -53,9 +55,17 @@ defmodule TcgCheap.Sealed.HomeBanner do
   end
 
   # In stock and dearest trend first, narrowed to the qualifying expansions:
-  # the cards list's own scope (`/karty?dostepne=1`).
-  defp banner_filters(ids),
-    do: %{query: "", expansion: nil, expansions: ids, stock: :in, sort: :desc}
+  # the cards list's own scope (`/karty?dostepne=1`), from the trend a banner
+  # names a card at, so a market short of valuable cards shows fewer of them.
+  defp banner_filters(ids, floor),
+    do: %{
+      query: "",
+      expansion: nil,
+      expansions: ids,
+      stock: :in,
+      sort: :desc,
+      band: {floor, nil}
+    }
 
   # The expansions whose own observed rates price a pull and whose single
   # booster a shop of the market sells today, as its set page reads the
@@ -85,8 +95,8 @@ defmodule TcgCheap.Sealed.HomeBanner do
   # `SetCards.packs/2` times the booster's cheapest price) and its image.
   # Rows arrive dearest first, already narrowed to qualifying sets; the
   # per-set read is memoized across the rows walked to find them.
-  defp banner_tops(boosters, market) do
-    filters = banner_filters(Map.keys(boosters))
+  defp banner_tops(boosters, floor, market) do
+    filters = banner_filters(Map.keys(boosters), floor)
 
     0
     |> walk(filters, {[], %{}}, boosters, market)

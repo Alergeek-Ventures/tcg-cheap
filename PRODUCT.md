@@ -198,7 +198,9 @@ as missing.
   opens with the most valuable cards the region's shops have in stock
   right now that can also be pulled — from sets stating their own odds
   whose booster a shop of the region sells, dearest Cardmarket trend first
-  as the shops-only card list orders them, narrowed to those sets — the set
+  as the shops-only card list orders them, narrowed to those sets and to cards
+  worth at least 20 zł, or as much in the region's currency, so fewer than ten
+  where the shops have fewer — the set
   banner's shape, each card at its cheapest shop price beside its
   Cardmarket price and what pulling it costs, every card so priced; without
   such a card in stock, with the search (owner decision, 2026-12-21). Then one search
