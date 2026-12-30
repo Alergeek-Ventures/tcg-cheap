@@ -95,7 +95,8 @@ defmodule TcgCheapWeb.ListingComponents do
   @doc """
   The badge of a card's page and of its link preview: the verdict of the page's
   answer (`TcgCheapWeb.VerdictComponents.single_badge/1`), or its print where
-  "no Cardmarket price" would read as the card having none.
+  "no Cardmarket price" would read as the card having none. A row's tag is
+  written for a sentence, so the badge gives it a capital.
   """
   @spec card_badge(map()) :: %{status: atom(), label: String.t()}
   def card_badge(page) do
@@ -103,7 +104,10 @@ defmodule TcgCheapWeb.ListingComponents do
     badge = single_badge(answer)
 
     if Cards.Guide.misread_unknown?(page, answer),
-      do: %{badge | label: print_label(answer.cheapest, page.card.name)},
+      do: %{
+        badge
+        | label: Format.capitalize_first(print_label(answer.cheapest, page.card.name))
+      },
       else: badge
   end
 
