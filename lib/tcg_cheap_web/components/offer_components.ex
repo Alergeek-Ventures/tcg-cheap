@@ -400,6 +400,21 @@ defmodule TcgCheapWeb.OfferComponents do
   end
 
   @doc """
+  What an offer's row says of its delivery (`offer_delivery/1`) as one line, for
+  Markdown; nil for a shop we do not know.
+  """
+  @spec offer_delivery_line(map(), Decimal.t() | nil) :: String.t() | nil
+  def offer_delivery_line(offer, compared) do
+    case Shops.fetch(offer.shop) do
+      {:ok, shop} ->
+        shop |> delivery_terms(offer.price, compared, nil, false, false) |> Enum.join(" · ")
+
+      :error ->
+        nil
+    end
+  end
+
+  @doc """
   Short facts of a page as one line of text. A no-break space binds each "·" to
   the term after it, so a line that wraps never ends with one.
   """
