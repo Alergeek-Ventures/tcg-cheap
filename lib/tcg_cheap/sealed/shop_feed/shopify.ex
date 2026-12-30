@@ -52,14 +52,27 @@ defmodule TcgCheap.Sealed.ShopFeed.Shopify do
   carries what it costs there (`market_prices`); a product that list lacks
   has no price in that country. A failed read for one country fails the
   fetch like any other page.
+
+  `/products.json` calls a variant available when the shop sells it without
+  having it. For a shop seen to do so (`backorders`), the Storefront API,
+  which answers this without a token, is asked last which of the offers in
+  stock are on backorder (`currentlyNotInStock`), 250 per request; those are
+  not in stock. A request that is refused or cannot be read ends the
+  questions, and the offers not answered for stay as the list says.
   """
 
   @behaviour TcgCheap.Sealed.ShopFeed
 
+  require Logger
+
+  alias TcgCheap.Bot
   alias TcgCheap.Sealed.{Ean, Matcher, Shop, ShopFeed, Shops}
 
   @per_page 250
   @request_opts [pause_ms: 15_000, protocols: [:http2], max_retry_after_ms: 60_000]
+  @storefront_path "/api/2026-10/graphql.json"
+  @backorders_query "query Backorders($ids: [ID!]!) { nodes(ids: $ids) { ... on ProductVariant { id currentlyNotInStock } } }"
+  @variant_gid "gid://shopify/ProductVariant/"
   @handle ~r/\A[a-z0-9]+(?:[-_][a-z0-9]+)*\z/
 
   @impl true
@@ -80,6 +93,58 @@ defmodule TcgCheap.Sealed.ShopFeed.Shopify do
         singles,
         &ShopFeed.offers(shop, &1, fn p -> normalize(shop, p, prices) end)
       )
+      |> without_backorders(shop, req_options)
+    end
+  end
+
+  defp without_backorders(result, %Shop{backorders: false}, _req_options), do: result
+
+  defp without_backorders(result, shop, req_options) do
+    offers = elem(result, 1)
+    ids = for offer <- offers, offer.in_stock, do: offer.shop_product_id
+    backordered = backordered(shop, ids, req_options)
+
+    offers =
+      Enum.map(offers, fn offer ->
+        if MapSet.member?(backordered, offer.shop_product_id),
+          do: %{offer | in_stock: false},
+          else: offer
+      end)
+
+    put_elem(result, 1, offers)
+  end
+
+  defp backordered(shop, ids, req_options) do
+    ids
+    |> Enum.chunk_every(@per_page)
+    |> Enum.reduce_while(MapSet.new(), fn batch, backordered ->
+      case backordered_batch(shop, batch, req_options) do
+        {:ok, ids} ->
+          {:cont, MapSet.union(backordered, MapSet.new(ids))}
+
+        {:error, reason} ->
+          Logger.warning("sealed fetch #{shop.key}: backorders not read: #{inspect(reason)}")
+          {:halt, backordered}
+      end
+    end)
+  end
+
+  # A refusal ends the questions, not the fetch: the shop's list is read.
+  defp backordered_batch(shop, ids, req_options) do
+    body = %{query: @backorders_query, variables: %{ids: Enum.map(ids, &(@variant_gid <> &1))}}
+    req_options = Keyword.merge(req_options, method: :post, json: body)
+    opts = [optional: true] ++ @request_opts
+
+    with {:ok, response} <-
+           Bot.catch_stop(fn ->
+             ShopFeed.get(shop, @storefront_path, [], req_options, opts)
+           end),
+         {:ok, %{"data" => %{"nodes" => nodes}} = answer}
+         when is_list(nodes) and not is_map_key(answer, "errors") <- ShopFeed.decode(response) do
+      {:ok, for(%{"id" => @variant_gid <> id, "currentlyNotInStock" => true} <- nodes, do: id)}
+    else
+      {:ok, _other} -> {:error, :malformed_response}
+      {:error, reason} -> {:error, reason}
     end
   end
 
