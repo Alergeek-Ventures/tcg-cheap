@@ -672,9 +672,14 @@ defmodule TcgCheap.Cards.Matcher do
       category_tokens: MapSet.new(String.split(Matcher.normalize(category))),
       category_segments:
         MapSet.new(Enum.map(String.split(category, ">"), &String.downcase(String.trim(&1)))),
-      not_a_card: Regex.match?(not_card_regex(), normalized_title)
+      not_a_card:
+        Regex.match?(not_card_regex(), title |> without_lot_code() |> Matcher.normalize())
     }
   end
+
+  # "Fairy Charm (LOT 174)" is a card of Lost Thunder, found or not.
+  defp without_lot_code(title),
+    do: Regex.replace(CompiledRegex.get(fn -> ~r/[(\[]LOT\s+\d{1,3}[)\]]/ end), title, " ")
 
   defp without_level(title),
     do:
