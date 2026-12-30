@@ -809,7 +809,7 @@ defmodule TcgCheapWeb.PageMarkdown do
     card = page.card
     today = Date.utc_today()
 
-    page(seo, today, [
+    page(%{seo | description: SEO.Single.markdown_answer(page)}, today, [
       if(singles?(),
         do:
           section(
