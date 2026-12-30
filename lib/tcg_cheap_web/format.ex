@@ -18,6 +18,11 @@ defmodule TcgCheapWeb.Format do
   alias TcgCheap.Sealed.{Market, Shops}
   alias TcgCheapWeb.{Languages, Region}
 
+  @doc "The text with its first letter capital and the rest as written."
+  @spec capitalize_first(String.t()) :: String.t()
+  def capitalize_first(<<first::utf8, rest::binary>>),
+    do: String.upcase(<<first::utf8>>) <> rest
+
   @doc ~S(The current region's currency as its prices write it: "zł", "Ft".)
   @spec currency_symbol() :: String.t()
   def currency_symbol, do: Region.current().currency_symbol

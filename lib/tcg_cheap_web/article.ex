@@ -27,7 +27,7 @@ defmodule TcgCheapWeb.Article do
   alias TcgCheap.ModuleDir
   alias TcgCheap.Sealed.Cache
   alias TcgCheapWeb.Article.Layouts
-  alias TcgCheapWeb.{LanguageNames, Paths, Region, SEO}
+  alias TcgCheapWeb.{Format, LanguageNames, Paths, Region, SEO}
 
   @typedoc """
   One piece of an article:
@@ -865,7 +865,9 @@ defmodule TcgCheapWeb.Article do
           hreflang: target.hreflang,
           path: path,
           article_language: LanguageNames.adverb(region.language),
-          link_language: capitalize_first(LanguageNames.adverb(target.language)),
+          # "Po polsku:" starts the second half of the notice's sentence; the
+          # adverb is written lowercase for the first ("... jest po czesku").
+          link_language: Format.capitalize_first(LanguageNames.adverb(target.language)),
           label: page_title(target, topic)
         }
       end)
@@ -873,11 +875,6 @@ defmodule TcgCheapWeb.Article do
       _same_language_or_no_target -> nil
     end
   end
-
-  # "Po polsku:" starts the second half of the notice's sentence; the adverb
-  # is written lowercase for the first half ("... jest po czesku").
-  defp capitalize_first(<<first::utf8, rest::binary>>),
-    do: String.upcase(<<first::utf8>>) <> rest
 
   # The target page's title in its own language: its article's title or one of
   # Poland's three pages' (which have no article module).
