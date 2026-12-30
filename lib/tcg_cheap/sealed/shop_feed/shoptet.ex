@@ -714,5 +714,5 @@ defmodule TcgCheap.Sealed.ShopFeed.Shoptet do
 
   defp product_url(_shop, _path), do: :error
 
-  defp image_url(shop, src), do: ShopFeed.image_url(src, image_hosts(shop))
+  defp image_url(shop, src), do: ShopFeed.image_url(src, ShopFeed.image_hosts(shop))
 end

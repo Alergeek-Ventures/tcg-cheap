@@ -151,7 +151,7 @@ defmodule TcgCheap.Sealed.ShopFeed.BangerpackSe do
     src = card |> Floki.find("img.bp-prod-img") |> Floki.attribute("src") |> List.first()
 
     case src && String.split(src, "?", parts: 2) do
-      [original | _query] -> ShopFeed.image_url(original, image_hosts(shop))
+      [original | _query] -> ShopFeed.image_url(original, ShopFeed.image_hosts(shop))
       nil -> nil
     end
   end

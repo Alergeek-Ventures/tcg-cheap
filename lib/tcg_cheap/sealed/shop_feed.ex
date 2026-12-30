@@ -99,9 +99,12 @@ defmodule TcgCheap.Sealed.ShopFeed do
 
   @doc """
   The hosts the shop's product images may be shown from: those its client
-  states, else the shop's own host.
+  states, else the shop's own host; none for a shop with `images: false`, so
+  its offers carry no image. Clients call this, not their own callback.
   """
   @spec image_hosts(Shop.t()) :: [String.t()]
+  def image_hosts(%Shop{images: false}), do: []
+
   def image_hosts(%Shop{source: source, host: host} = shop) do
     Code.ensure_loaded(source)
     if function_exported?(source, :image_hosts, 1), do: source.image_hosts(shop), else: [host]

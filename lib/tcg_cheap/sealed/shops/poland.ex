@@ -518,6 +518,8 @@ defmodule TcgCheap.Sealed.Shops.Poland do
       name: "LootQuest",
       host: "lootquest.pl",
       source: WooCommerce,
+      # Its photos carry the shop's address as a watermark.
+      images: false,
       category: "55",
       sealed_categories: [
         "pokemon-boostery",
