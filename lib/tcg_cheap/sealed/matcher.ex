@@ -2354,9 +2354,10 @@ defmodule TcgCheap.Sealed.Matcher do
 
   # The sets of the Japanese codes the catalogue holds products for: a code
   # stands for "jp" beside its own set's name, or where the title already says
-  # "jp" ("Black Bolt … SV2A", the code of 151, names no Japanese product). Any
-  # other code becomes "jpcode", a qualifier no product meets, so the title
-  # stays unmatched; so does the code of a title that says "English".
+  # "jp" and names no other of these sets ("Black Bolt … SV2A", the code of 151,
+  # names no Japanese product, with "jp" or without). Any other code becomes
+  # "jpcode", a qualifier no product meets, so the title stays unmatched; so does
+  # the code of a title that says "English".
   @japanese_code_sets %{
     "sv1s" => " scarlet ",
     "sv1v" => " violet ",
@@ -2392,6 +2393,9 @@ defmodule TcgCheap.Sealed.Matcher do
     "m7" => " aura seeker "
   }
 
+  # "Scarlet" and "Violet" also name the series.
+  @contradicting_sets Map.values(@japanese_code_sets) -- [" scarlet ", " violet "]
+
   defp japanese_code(text) do
     text = String.replace(text, mega_code_regex(), &mega_code(&1, text))
 
@@ -2421,9 +2425,12 @@ defmodule TcgCheap.Sealed.Matcher do
   defp japanese_code(match, text) do
     set = Map.get(@japanese_code_sets, String.replace(match, " ", ""))
 
-    if String.contains?(text, " jp ") or (set && String.contains?(text, set)),
-      do: " jp",
-      else: " jpcode"
+    cond do
+      set && String.contains?(text, set) -> " jp"
+      set && String.contains?(text, @contradicting_sets) -> " jpcode"
+      String.contains?(text, " jp ") -> " jp"
+      true -> " jpcode"
+    end
   end
 
   @doc "Normalizes text for word-wise comparison: lower case ASCII words separated by spaces."
