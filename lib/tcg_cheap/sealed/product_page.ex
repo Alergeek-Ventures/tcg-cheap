@@ -144,7 +144,14 @@ defmodule TcgCheap.Sealed.ProductPage do
         {not offer.in_stock, Decimal.to_float(compared || item), offer.shop}
       end)
 
-    offers = for {offer, item, _compared} <- priced, do: %{offer | price: item}
+    # Two listings of one shop at one price and in one state read as one row
+    # written twice.
+    offers =
+      priced
+      |> Enum.uniq_by(fn {offer, item, _compared} ->
+        {offer.shop, offer.in_stock, offer.preorder, Decimal.normalize(item)}
+      end)
+      |> Enum.map(fn {offer, item, _compared} -> %{offer | price: item} end)
 
     compared =
       for {offer, item, %Decimal{} = price} <- priced,
