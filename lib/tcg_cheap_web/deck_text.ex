@@ -41,6 +41,12 @@ defmodule TcgCheapWeb.DeckText do
         "Trudność to nasza ocena w skali od 0 do 3: im więcej kropek, tym więcej decyzji w każdej turze."
       )
 
+  @doc "The note on difficulty where the page has its words and no dots."
+  @spec difficulty_words_note() :: String.t()
+  def difficulty_words_note,
+    do:
+      gettext("Trudność to nasza ocena: im trudniejsza talia, tym więcej decyzji w każdej turze.")
+
   @doc "What the Cardmarket cards in the examples' prices leave out for the region's buyers; nil for nothing."
   @spec cardmarket_note(map()) :: String.t() | nil
   def cardmarket_note(%{decks: decks}) do
