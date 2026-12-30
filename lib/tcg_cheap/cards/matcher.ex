@@ -56,19 +56,19 @@ defmodule TcgCheap.Cards.Matcher do
   defp not_card_regex,
     do:
       CompiledRegex.get(fn ->
-        ~r/\b(deck|talia|lot|bundle|zestaw|koszulki|sleeves|booster|box|display|jumbo|oversized?|proxy|replika|random|losow\w*|nahodn\w*|poskozen\w*|damaged|rip (?:and )?ship|portfolio|binder|album|toploader|playmat|komplet|pakiet)\b/u
+        ~r/\b((?<!\btheme )deck|deck(?! exclusive\b)|talia|lot|bundle|zestaw|koszulki|sleeves|booster|box|display|jumbo|oversized?|proxy|replika|random|losow\w*|nahodn\w*|poskozen\w*|damaged|rip (?:and )?ship|portfolio|binder|album|toploader|playmat|komplet|pakiet)\b/u
       end)
 
   # Patterned and stamped printings, including the stamped promos of Play!
   # Pokémon prize packs ("PPS7"), Pokémon Day, holiday calendars
   # ("Snowflake"), store events ("GameStop", "Thank you"), tournament
   # placements ("TOP 32"), the decks' and blisters' cracked ice foil,
-  # promos in another foil than the set's card ("Alternate Holo Promo") and
-  # Pokémon GO's peelable Ditto.
+  # promos in another foil than the set's card ("Alternate Holo Promo"), the
+  # non-holo copies only theme decks hold and Pokémon GO's peelable Ditto.
   defp special_regex,
     do:
       CompiledRegex.get(fn ->
-        ~r/\b((poke|master|quick|dusk|friend|love)\s*ball(pattern)?|ball pattern|energy\s*(symbol|pattern)|stamped|stamp|cosmos?|tinsel|cosmic holo|galaxy holo|galactic holo|holo energy pattern|rocket reverse|prize pack|pps\s*\d+|pokemon day|snowflake|gamestop|cracked ice|alt(ernate)? holo|thank you|peelable|top\s*(4|8|16|32|64|128))\b/
+        ~r/\b((poke|master|quick|dusk|friend|love)\s*ball(pattern)?|ball pattern|energy\s*(symbol|pattern)|stamped|stamp|cosmos?|tinsel|cosmic holo|galaxy holo|galactic holo|holo energy pattern|rocket reverse|prize pack|pps\s*\d+|pokemon day|snowflake|gamestop|cracked ice|theme deck exclusive|alt(ernate)? holo|thank you|peelable|top\s*(4|8|16|32|64|128))\b/
       end)
 
   # Celebrations' Classic Collection is 25 reprints of older cards, and shops
