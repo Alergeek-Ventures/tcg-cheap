@@ -1945,7 +1945,7 @@ msgstr "Mennyibe kerül egy Pokémon booster?"
 #: lib/tcg_cheap_web/seo/booster_prices.ex:63
 #, elixir-autogen, elixir-format
 msgid "Najnowszy set w sklepach, %{set}: od %{price}."
-msgstr "A legújabb szett a boltokban, %{set}: %{price}-tól."
+msgstr "A legújabb szett a boltokban, %{set}, legalacsonyabb ára %{price}."
 
 #: lib/tcg_cheap_web/seo/booster_prices.ex:53
 #, elixir-autogen, elixir-format
@@ -3490,7 +3490,7 @@ msgstr "Egy booster, egy promo kártya és egy érme műanyagba zárva. A promo 
 #: lib/tcg_cheap_web/live/booster_price_live.ex:426
 #, elixir-autogen, elixir-format
 msgid "Boostery setów specjalnych z ostatniego roku kosztują dziś od %{special}, a zwykłych od %{main}."
-msgstr "Az elmúlt év különleges szettjeinek boosterei ma %{special}-tól, a fő szetteké %{main}-tól kaphatók."
+msgstr "Az elmúlt év különleges szettjeinek boosterei ma ennyibe kerülnek: %{special}, a fő szetteké: %{main}."
 
 #: lib/tcg_cheap_web/live/booster_price_live.ex:926
 #: lib/tcg_cheap_web/live/booster_price_live.ex:1148
@@ -3551,7 +3551,7 @@ msgstr "Játékra"
 #: lib/tcg_cheap_web/live/booster_price_live.ex:809
 #, elixir-autogen, elixir-format
 msgid "Dziś Elite Trainer Box %{set} kosztuje od %{low} do %{high}."
-msgstr "Ma egy %{set} Elite Trainer Box %{low}-tól %{high}-ig kapható."
+msgstr "Ma egy %{set} Elite Trainer Box legalacsonyabb ára %{low}, a legmagasabb %{high}."
 
 #: lib/tcg_cheap_web/live/booster_price_live.ex:1057
 #, elixir-autogen, elixir-format
@@ -3658,7 +3658,7 @@ msgstr "Drágább, mint maga a booster (%{single}), a különbség %{amount}."
 #: lib/tcg_cheap_web/live/booster_price_live.ex:346
 #, elixir-autogen, elixir-format
 msgid "Krótka odpowiedź: booster najnowszego setu, %{set}, kosztuje dziś od %{low}, a zwykle %{typical}."
-msgstr "Röviden: a legújabb szett (%{set}) boostere ma %{low}-tól kapható, általában %{typical}."
+msgstr "Röviden: a legújabb szett (%{set}) boosterének legalacsonyabb ára ma %{low}, általában %{typical}."
 
 #: lib/tcg_cheap_web/live/booster_price_live.ex:850
 #, elixir-autogen, elixir-format
@@ -3683,7 +3683,7 @@ msgstr "Fémdoboz néhány boosterrel és egy promo kártyával, rajta általáb
 #: lib/tcg_cheap_web/live/booster_price_live.ex:1209
 #, elixir-autogen, elixir-format
 msgid "Mini puszka (Mini Tin) jest mniejsza: %{contents}. Kosztuje od %{price}."
-msgstr "A Mini Tin kisebb: %{contents}. Ára %{price}-tól."
+msgstr "A Mini Tin kisebb: %{contents}. Legalacsonyabb ára %{price}."
 
 #: lib/tcg_cheap_web/live/booster_price_live.ex:937
 #, elixir-autogen, elixir-format
@@ -3728,7 +3728,7 @@ msgstr "Premium Checklane"
 #: lib/tcg_cheap_web/live/booster_price_live.ex:1126
 #, elixir-autogen, elixir-format
 msgid "Premium Checklane Blister kosztuje od %{price}."
-msgstr "Premium Checklane Blister %{price}-tól."
+msgstr "A Premium Checklane Blister legalacsonyabb ára %{price}."
 
 #: lib/tcg_cheap_web/article/layouts.ex:465
 #: lib/tcg_cheap_web/live/booster_price_live.ex:1171
@@ -3775,7 +3775,7 @@ msgstr "Különleges szettek a listán: %{names}. A katalógusunkban ehhez a sze
 #: lib/tcg_cheap_web/live/booster_price_live.ex:1009
 #, elixir-autogen, elixir-format
 msgid "Sleeved Booster to ten sam booster w kartonowej osłonce, od %{price}. Za osłonkę nie warto dopłacać."
-msgstr "A Sleeved Booster ugyanaz a booster kartontokban, %{price}-tól. A tokért nem éri meg többet fizetni."
+msgstr "A Sleeved Booster ugyanaz a booster kartontokban, legalacsonyabb ára %{price}. A tokért nem éri meg többet fizetni."
 
 #: lib/tcg_cheap_web/article/layouts.ex:462
 #: lib/tcg_cheap_web/live/booster_price_live.ex:1022
@@ -3996,7 +3996,7 @@ msgstr "%{low}-tól %{high}-ig"
 #: lib/tcg_cheap_web/live/booster_price_live.ex:766
 #, elixir-autogen, elixir-format
 msgid "od %{low}, zwykle %{typical}"
-msgstr "%{low}-tól, általában %{typical}"
+msgstr "legalacsonyabb ára %{low}, általában %{typical}"
 
 #: lib/tcg_cheap_web/live/booster_price_live.ex:1071
 #, elixir-autogen, elixir-format
@@ -4082,12 +4082,12 @@ msgstr "Mi van az ETB-ben, a blisterekben és a tinekben, és mennyit fizetsz az
 #: lib/tcg_cheap_web/live/booster_price_live.ex:372
 #, elixir-autogen, elixir-format
 msgid "Booster Box %{set} kosztuje %{box}, a Elite Trainer Box %{special} od %{etb}."
-msgstr "Egy %{set} Booster Box ára %{box}, egy %{special} Elite Trainer Box pedig %{etb}-tól kapható."
+msgstr "Egy %{set} Booster Box ára %{box}, egy %{special} Elite Trainer Box legalacsonyabb ára pedig %{etb}."
 
 #: lib/tcg_cheap_web/live/booster_price_live.ex:340
 #, elixir-autogen, elixir-format
 msgid "Krótka odpowiedź: booster najnowszego setu, %{set}, kosztuje dziś od %{low}."
-msgstr "Röviden: a legújabb szett (%{set}) boostere ma %{low}-tól kapható."
+msgstr "Röviden: a legújabb szett (%{set}) boosterének legalacsonyabb ára ma %{low}."
 
 #: lib/tcg_cheap_web/live/booster_price_live.ex:231
 #, elixir-autogen, elixir-format

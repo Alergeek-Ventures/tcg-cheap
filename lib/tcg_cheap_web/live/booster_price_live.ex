@@ -333,21 +333,22 @@ defmodule TcgCheapWeb.BoosterPriceLive do
   # only when enough shops have it and it differs from the cheapest.
   defp lead(booster) do
     low = booster.verdict.cheapest.price
+    from = cheapest_price(booster)
 
     if booster.few_shops? or
          Decimal.equal?(Decimal.round(low, 0), Decimal.round(booster.price, 0)),
        do:
          gettext("Krótka odpowiedź: booster najnowszego setu, %{set}, kosztuje dziś od %{low}.",
            set: booster.product.set_name,
-           low: Format.shop_price(low)
+           low: from
          )
          |> glue_short_words(),
        else:
          gettext(
            "Krótka odpowiedź: booster najnowszego setu, %{set}, kosztuje dziś od %{low}, a zwykle %{typical}.",
            set: booster.product.set_name,
-           low: Format.shop_price(low),
-           typical: whole(booster.price)
+           low: from,
+           typical: typical_price(booster)
          )
          |> glue_short_words()
   end
@@ -374,7 +375,7 @@ defmodule TcgCheapWeb.BoosterPriceLive do
               set: box.product.set_name,
               box: shelf_price(box),
               special: special_etb.name,
-              etb: Format.shop_price(special_etb.etb.verdict.cheapest.price)
+              etb: cheapest_price(special_etb.etb)
             ),
         else: ""
 
@@ -434,14 +435,37 @@ defmodule TcgCheapWeb.BoosterPriceLive do
   end
 
   defp price_range(sets) do
-    prices = Enum.map(sets, & &1.booster.verdict.cheapest.price)
-    {low, high} = {Enum.min(prices, Decimal), Enum.max(prices, Decimal)}
+    {low, high} =
+      Enum.min_max_by(Enum.map(sets, & &1.booster), & &1.verdict.cheapest.price, Decimal)
 
-    if Decimal.equal?(low, high),
-      do: Format.shop_price(low),
-      else:
-        gettext("%{low} do %{high}", low: Format.shop_price(low), high: Format.shop_price(high))
+    if Decimal.equal?(low.verdict.cheapest.price, high.verdict.cheapest.price),
+      do: cheapest_price(low),
+      else: gettext("%{low} do %{high}", low: cheapest_price(low), high: cheapest_price(high))
   end
+
+  # A box's cheapest price, saying when it has delivery in it: the shop is
+  # abroad, and the prices beside it are without delivery.
+  defp cheapest_price(box), do: offer_price(box.verdict.cheapest)
+
+  defp offer_price(%{price: price} = offer),
+    do: with_delivery(Format.shop_price(price), delivered?(offer))
+
+  # "od 99,49 zł z dostawą": the words follow the whole phrase, as a language
+  # may put its "from" after the price.
+  defp from_price(%{verdict: %{cheapest: cheapest}}),
+    do:
+      with_delivery(
+        gettext("od %{price}", price: Format.shop_price(cheapest.price)),
+        delivered?(cheapest)
+      )
+
+  defp delivered?(offer), do: delivered_term(offer) != nil
+
+  # The typical price has delivery in it where only shops abroad have the box.
+  defp typical_price(box), do: with_delivery(whole(box.price), is_nil(box.domestic))
+
+  defp with_delivery(price, true), do: glue_short_words(price <> " " <> gettext("z dostawą"))
+  defp with_delivery(price, false), do: price
 
   # A price we work out (a median, a sum, a difference) in whole złoty.
   defp whole(value), do: Format.whole_price(value)
@@ -502,12 +526,15 @@ defmodule TcgCheapWeb.BoosterPriceLive do
           style={"--share: #{Float.round(Decimal.to_float(set.booster.verdict.cheapest.price) / @top, 4)}"}
         >
           <span class="boosters-set-bar"></span>
-          <strong>{Format.shop_price(set.booster.verdict.cheapest.price)}</strong>
+          <strong>{cheapest_price(set.booster)}</strong>
         </.link>
         <span class="boosters-set-etb">
           <%= if set.etb do %>
             <.link navigate={Paths.product(set.etb.product.slug)}>
-              {gettext("ETB od %{price}", price: Format.shop_price(set.etb.verdict.cheapest.price))}
+              {with_delivery(
+                gettext("ETB od %{price}", price: Format.shop_price(set.etb.verdict.cheapest.price)),
+                delivered?(set.etb.verdict.cheapest)
+              )}
             </.link>
           <% else %>
             {gettext("ETB: brak na stanie")}
@@ -774,10 +801,10 @@ defmodule TcgCheapWeb.BoosterPriceLive do
     if typical_basis?(box) and not Decimal.equal?(box.verdict.cheapest.price, box.price),
       do:
         gettext("od %{low}, zwykle %{typical}",
-          low: Format.shop_price(box.verdict.cheapest.price),
-          typical: whole(box.price)
+          low: cheapest_price(box),
+          typical: typical_price(box)
         ),
-      else: gettext("od %{price}", price: Format.shop_price(box.verdict.cheapest.price))
+      else: from_price(box)
   end
 
   # A box's numbers come from the typical price whenever the shops are many
@@ -787,8 +814,8 @@ defmodule TcgCheapWeb.BoosterPriceLive do
 
   defp shelf_price(box) do
     if box.few_shops?,
-      do: gettext("od %{price}", price: Format.shop_price(box.verdict.cheapest.price)),
-      else: gettext("zwykle %{price}", price: whole(box.price))
+      do: from_price(box),
+      else: gettext("zwykle %{price}", price: typical_price(box))
   end
 
   # The booster's price the boxes are compared with, without delivery.
@@ -813,8 +840,8 @@ defmodule TcgCheapWeb.BoosterPriceLive do
 
     spread =
       etb &&
-        case Enum.map(etb.verdict.shop_prices, & &1.price) do
-          [_, _ | _] = prices -> {Enum.min(prices, Decimal), Enum.max(prices, Decimal)}
+        case etb.verdict.shop_prices do
+          [_, _ | _] = prices -> Enum.min_max_by(prices, & &1.price, Decimal)
           _one -> nil
         end
 
@@ -828,8 +855,8 @@ defmodule TcgCheapWeb.BoosterPriceLive do
         <span :if={@spread} class="boosters-advice-today">
           {gettext("Dziś Elite Trainer Box %{set} kosztuje od %{low} do %{high}.",
             set: @set,
-            low: Format.shop_price(elem(@spread, 0)),
-            high: Format.shop_price(elem(@spread, 1))
+            low: offer_price(elem(@spread, 0)),
+            high: offer_price(elem(@spread, 1))
           )
           |> glue_short_words()}
         </span>
@@ -1028,7 +1055,7 @@ defmodule TcgCheapWeb.BoosterPriceLive do
           sleeved &&
             gettext(
               "Sleeved Booster to ten sam booster w kartonowej osłonce, od %{price}. Za osłonkę nie warto dopłacać.",
-              price: Format.shop_price(sleeved.verdict.cheapest.price)
+              price: cheapest_price(sleeved)
             )
         ),
       yes: gettext("chcesz otworzyć kilka boosterów albo szukasz drobnego prezentu."),
@@ -1150,7 +1177,7 @@ defmodule TcgCheapWeb.BoosterPriceLive do
         else: ""
 
     gettext("Premium Checklane Blister kosztuje od %{price}.",
-      price: Format.shop_price(premium.verdict.cheapest.price)
+      price: cheapest_price(premium)
     ) <> sum
   end
 
@@ -1235,7 +1262,7 @@ defmodule TcgCheapWeb.BoosterPriceLive do
             mini &&
               gettext("Mini puszka (Mini Tin) jest mniejsza: %{contents}. Kosztuje od %{price}.",
                 contents: contents_words(mini),
-                price: Format.shop_price(mini.verdict.cheapest.price)
+                price: cheapest_price(mini)
               )
           ],
           & &1
