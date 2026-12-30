@@ -23,8 +23,8 @@ msgstr "%{expansion}: hasonlítsd össze a boosterek, ETB-k, boxok és gyűjtői
 
 #: lib/tcg_cheap/countries/poland.ex:190
 #, elixir-autogen
-msgid "%{name}: teraz żaden polski sklep nie ma tego produktu na stanie."
-msgstr "%{name}: most egyik lengyel boltban sincs raktáron."
+msgid "%{name}: teraz żaden sklep wysyłający do Polski nie ma tego produktu na stanie."
+msgstr "%{name}: most egyik Lengyelországba szállító boltban sincs raktáron."
 
 #: lib/tcg_cheap/countries/poland.ex:119
 #, elixir-autogen
@@ -33,8 +33,8 @@ msgstr "Angol Pokémon TCG kártyák a Lengyelországba szállító boltokban."
 
 #: lib/tcg_cheap/countries/poland.ex:183
 #, elixir-autogen
-msgid "Boostera %{expansion} żaden polski sklep nie ma teraz na stanie."
-msgstr "%{expansion} boostert most egyik lengyel bolt sem tart raktáron."
+msgid "Boostera %{expansion} żaden sklep wysyłający do Polski nie ma teraz na stanie."
+msgstr "%{expansion} boostert most egyik Lengyelországba szállító bolt sem tart raktáron."
 
 #: lib/tcg_cheap/countries/poland.ex:108
 #, elixir-autogen
@@ -114,8 +114,8 @@ msgstr "Angol Pokémon TCG kártyák a Lengyelországba szállító boltokban: %
 
 #: lib/tcg_cheap/countries/poland.ex:147
 #, elixir-autogen
-msgid "Brak w polskich sklepach"
-msgstr "Lengyel boltokban nincs"
+msgid "Brak w sklepach wysyłających do Polski"
+msgstr "Nincs a Lengyelországba szállító boltokban"
 
 #: lib/tcg_cheap/countries/poland.ex:166
 #, elixir-autogen

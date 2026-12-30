@@ -23,7 +23,7 @@ msgstr ""
 
 #: lib/tcg_cheap/countries/poland.ex:190
 #, elixir-autogen
-msgid "%{name}: teraz żaden polski sklep nie ma tego produktu na stanie."
+msgid "%{name}: teraz żaden sklep wysyłający do Polski nie ma tego produktu na stanie."
 msgstr ""
 
 #: lib/tcg_cheap/countries/poland.ex:119
@@ -33,7 +33,7 @@ msgstr ""
 
 #: lib/tcg_cheap/countries/poland.ex:183
 #, elixir-autogen
-msgid "Boostera %{expansion} żaden polski sklep nie ma teraz na stanie."
+msgid "Boostera %{expansion} żaden sklep wysyłający do Polski nie ma teraz na stanie."
 msgstr ""
 
 #: lib/tcg_cheap/countries/poland.ex:108
@@ -114,8 +114,8 @@ msgstr ""
 
 #: lib/tcg_cheap/countries/poland.ex:147
 #, elixir-autogen
-msgid "Brak w polskich sklepach"
-msgstr "Brak w polskich sklepach"
+msgid "Brak w sklepach wysyłających do Polski"
+msgstr ""
 
 #: lib/tcg_cheap/countries/poland.ex:166
 #, elixir-autogen

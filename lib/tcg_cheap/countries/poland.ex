@@ -151,7 +151,7 @@ defmodule TcgCheap.Countries.Poland do
       )
 
   @impl TcgCheapWeb.RegionText
-  def card_unavailable, do: dgettext("poland", "Brak w polskich sklepach")
+  def card_unavailable, do: dgettext("poland", "Brak w sklepach wysyłających do Polski")
 
   @impl TcgCheapWeb.RegionText
   def card_method,
@@ -184,14 +184,18 @@ defmodule TcgCheap.Countries.Poland do
   @impl TcgCheapWeb.RegionText
   def booster_out_of_stock(expansion),
     do:
-      dgettext("poland", "Boostera %{expansion} żaden polski sklep nie ma teraz na stanie.",
+      dgettext(
+        "poland",
+        "Boostera %{expansion} żaden sklep wysyłający do Polski nie ma teraz na stanie.",
         expansion: expansion
       )
 
   @impl TcgCheapWeb.RegionText
   def product_out_of_stock(name),
     do:
-      dgettext("poland", "%{name}: teraz żaden polski sklep nie ma tego produktu na stanie.",
+      dgettext(
+        "poland",
+        "%{name}: teraz żaden sklep wysyłający do Polski nie ma tego produktu na stanie.",
         name: name
       )
 

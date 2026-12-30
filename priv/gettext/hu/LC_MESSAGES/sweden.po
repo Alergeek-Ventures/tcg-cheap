@@ -128,8 +128,8 @@ msgstr "Angol Pokémon TCG kártyák a svéd és a Svédországba szállító bo
 
 #: lib/tcg_cheap/countries/sweden.ex:137
 #, elixir-autogen, elixir-format
-msgid "Brak w szwedzkich sklepach"
-msgstr "Svéd boltokban nincs"
+msgid "Brak w sklepach wysyłających do Szwecji"
+msgstr "Nincs a Svédországba szállító boltokban"
 
 #: lib/tcg_cheap/countries/sweden.ex:110
 #, elixir-autogen, elixir-format
