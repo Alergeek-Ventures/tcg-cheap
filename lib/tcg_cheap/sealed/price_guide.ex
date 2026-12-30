@@ -98,6 +98,7 @@ defmodule TcgCheap.Sealed.PriceGuide do
           status: past_status(),
           typical: Decimal.t() | nil,
           days_with_stock: non_neg_integer(),
+          bound: %{price: Decimal.t(), days: pos_integer()} | nil,
           good_max: integer() | Decimal.t() | nil,
           normal_max: integer() | Decimal.t() | nil,
           last_known: %{price: Decimal.t(), date: Date.t()} | nil
@@ -277,7 +278,8 @@ defmodule TcgCheap.Sealed.PriceGuide do
 
   @doc """
   How the cheapest current offer (nil when out of stock) compares with the
-  product's daily history up to `today`.
+  product's daily history up to `today`; `bound` is the price a good one must
+  undercut (`usual_at_least/2`) and the number of days it is the median of.
   """
   @spec past([day()], offer() | nil, Date.t(), Market.t()) :: past()
   def past(history, cheapest, %Date{} = today, market \\ Market.poland()) do
@@ -295,6 +297,7 @@ defmodule TcgCheap.Sealed.PriceGuide do
       status: status,
       typical: typical,
       days_with_stock: history |> window_prices(today, [:same]) |> length(),
+      bound: bound(history, today),
       last_known: last_known(history)
     })
   end
@@ -333,16 +336,23 @@ defmodule TcgCheap.Sealed.PriceGuide do
   it asked today's price, so after a drop they are mostly the days since.
   """
   @spec usual_at_least([day()], Date.t()) :: Decimal.t() | nil
-  def usual_at_least(history, %Date{} = today) do
+  def usual_at_least(history, today) do
+    with %{price: price} <- bound(history, today), do: price
+  end
+
+  # That price and how many days it is the median of.
+  defp bound(history, today) do
     medians =
       for kinds <- [@kinds, @kinds -- [:with_delivery]],
           prices = window_prices(history, today, kinds),
           length(prices) >= @min_days_with_stock,
-          do: median(prices)
+          do: %{price: median(prices), days: length(prices)}
 
-    [usual(history, today) | medians]
-    |> Enum.reject(&is_nil/1)
-    |> Enum.min(Decimal, fn -> nil end)
+    usual =
+      for %Decimal{} = price <- [usual(history, today)],
+          do: %{price: price, days: length(window_prices(history, today, [:same]))}
+
+    Enum.min_by(medians ++ usual, & &1.price, Decimal, fn -> nil end)
   end
 
   @doc """

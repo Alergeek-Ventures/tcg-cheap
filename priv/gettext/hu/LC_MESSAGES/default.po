@@ -1260,6 +1260,11 @@ msgstr "a pakli kártyalistája"
 msgid "Dobra cena: do %{price}, bo na Cardmarket z wysyłką wychodzi ok. %{cardmarket}."
 msgstr "Jó ár: %{price}-ig, mert a Cardmarketen szállítással kb. %{cardmarket} jön ki."
 
+#: lib/tcg_cheap_web/components/verdict_components.ex:214
+#, elixir-autogen, elixir-format
+msgid "Dobra cena: do %{price}, bo w ostatnich %{window} dniach przez co najmniej połowę policzonych dni produkt kosztował najwyżej ok. %{median} (policzone dni: %{days})."
+msgstr "Jó ár: %{price}-ig, mert az elmúlt %{window} napban a figyelembe vett napok legalább felén a termék legfeljebb kb. %{median} volt (figyelembe vett napok: %{days})."
+
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:426
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:438
 #, elixir-autogen, elixir-format

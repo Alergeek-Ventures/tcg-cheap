@@ -1268,6 +1268,11 @@ msgstr "kaartenlijst van het deck"
 msgid "Dobra cena: do %{price}, bo na Cardmarket z wysyłką wychodzi ok. %{cardmarket}."
 msgstr "Goede prijs: tot %{price}, want op Cardmarket kom je met verzending uit op circa %{cardmarket}."
 
+#: lib/tcg_cheap_web/components/verdict_components.ex:214
+#, elixir-autogen, elixir-format
+msgid "Dobra cena: do %{price}, bo w ostatnich %{window} dniach przez co najmniej połowę policzonych dni produkt kosztował najwyżej ok. %{median} (policzone dni: %{days})."
+msgstr "Goede prijs: tot %{price}, want in de afgelopen %{window} dagen kostte het product op minstens de helft van de getelde dagen hoogstens circa %{median} (getelde dagen: %{days})."
+
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:426
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:438
 #, elixir-autogen, elixir-format

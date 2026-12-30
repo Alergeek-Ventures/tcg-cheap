@@ -1033,6 +1033,7 @@ defmodule TcgCheapWeb.PageMarkdown do
             good: Format.limit_price(verdict.good_max),
             normal: Format.limit_price(verdict.normal_max)
           ),
+        VerdictComponents.history_limit_note(verdict, past),
         past.typical &&
           gettext("Zwykła cena z ostatnich %{days} dni: %{price}",
             days: PriceGuide.window_days(),

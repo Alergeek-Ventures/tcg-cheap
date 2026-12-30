@@ -135,7 +135,9 @@ as missing.
   shown. The good limit takes the lowest of that usual price, when the line is
   shown, the median of all days with stock and that median without the days known to
   have delivery that today's price lacks (each from 7 days), so a price dearer
-  than usual in any of these ways is never good.
+  than usual in any of these ways is never good. When that decides the limit
+  and the line is not shown, the page gives the median as the reason, with the
+  number of days it is of.
 - Pre-orders (owner decision, 2026-11-02) never count as in stock. A
   product with nothing in stock but pre-orders is rated the same way on its
   pre-order offers and clearly marked as a pre-order, with the days until
