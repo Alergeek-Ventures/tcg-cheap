@@ -451,7 +451,7 @@ defmodule TcgCheap.Cards.Matcher do
   defp with_card_print(parsed, _agreed, _index), do: parsed
 
   defp card_variant(parsed, residual, set) do
-    if set_holo_promo?(residual, set),
+    if set_promo?(residual, set),
       do: :special,
       else: variant_without_name(parsed, residual)
   end
@@ -862,12 +862,25 @@ defmodule TcgCheap.Cards.Matcher do
         words
       )
 
-  # A set's card sold as a "Holo Promo" is a print in another foil than the
-  # set's own, from a collection or a blister; a Black Star Promo is just that.
-  defp set_holo_promo?(words, set),
+  # A set's card sold as a "Holo Promo" or a "Promo" is a print in another foil
+  # than the set's own, or a stamped one, from a collection, a blister or an
+  # event; a Black Star Promo is just that.
+  defp set_promo?(words, set),
     do:
       not promo_set?(set) and
-        Regex.match?(CompiledRegex.get(fn -> ~r/\bholo promo/ end), words)
+        (Regex.match?(CompiledRegex.get(fn -> ~r/\bholo promo/ end), words) or
+           (not given_away_set?(set) and
+              Regex.match?(CompiledRegex.get(fn -> ~r/\bpromos?\b/ end), words)))
+
+  # Shops call every card of these sets a promo: McDonald's collections, whose
+  # ids start with their year, POP Series and the like, and 30th Celebration's
+  # run of Pikachu.
+  defp given_away_set?(set),
+    do:
+      Regex.match?(
+        CompiledRegex.get(fn -> ~r/\A(?:20\d\d|pop\d|(?:30th|bog|fut2020|miscp|wp)\z)/ end),
+        set
+      )
 
   # A Black Star Promo comes in one foil, which some shops name and others do
   # not: "Yanma (SVP 185) - Promo - Cosmos Holo" is the promo "SVP 185 Yanma".
