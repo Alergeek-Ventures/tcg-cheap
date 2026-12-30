@@ -1986,7 +1986,7 @@ msgstr "Flareon (holo)"
 
 #. promo card
 msgid "Foil promo, one of four: N's Darmanitan, Iono's Kilowattrel, Lillie's Ribombee, Hop's Snorlax"
-msgstr "foil, one of four: N's Darmanitan, Iono's Kilowattrel, Lillie's Ribombee, Hop's Snorlax"
+msgstr "foil (one of four: N's Darmanitan, Iono's Kilowattrel, Lillie's Ribombee, Hop's Snorlax)"
 
 #. promo card
 msgid "Glaceon (karta holo)"
@@ -2102,11 +2102,11 @@ msgstr "Mega Charizard X ex or Mega Charizard Y ex"
 
 #. promo card
 msgid "one of four foil promos: Chien-Pao, Gouging Fire, Indeedee or Magneton"
-msgstr "foil, one of four: Chien-Pao, Gouging Fire, Indeedee or Magneton"
+msgstr "foil (one of four: Chien-Pao, Gouging Fire, Indeedee or Magneton)"
 
 #. promo card
 msgid "one of four unique foil promos: Ethan's Typhlosion, Misty's Gyarados, Team Rocket's Mimikyu, Team Rocket's Tyranitar"
-msgstr "unique foil, one of four: Ethan's Typhlosion, Misty's Gyarados, Team Rocket's Mimikyu, Team Rocket's Tyranitar"
+msgstr "unique foil (one of four: Ethan's Typhlosion, Misty's Gyarados, Team Rocket's Mimikyu, Team Rocket's Tyranitar)"
 
 #. promo card
 msgid "Pikachu ex (2 różne, po 1)"
