@@ -319,6 +319,36 @@ defmodule TcgCheap.Sealed.Shops.UnitedKingdom do
       shipping_from: Decimal.new("3.49"),
       free_shipping_from: Decimal.new("50"),
       pickup_city: nil
+    },
+    # Read from its whole Shopify product list, most of it single cards and
+    # accessories, which their product types name. A pack titled "Random Art"
+    # is left out, and so are its mystery packs of graded cards. The seller is
+    # named by its trade name, PokeToms TCG, with an address in Ashford
+    # (https://poketomstcg.co.uk/policies/contact-information, 2026-12-30).
+    # https://poketomstcg.co.uk/policies/shipping-policy (2026-12-30): "UK
+    # standard shipping costs £2.49 and uses Royal Mail Tracked 48. Standard
+    # shipping is free on orders of £50 or more."
+    %Shop{
+      key: "poketomstcg",
+      name: "PokeToms TCG",
+      host: "poketomstcg.co.uk",
+      source: Shopify,
+      excluded_markers: [
+        "Pokemon Singles",
+        "Card Sleeves",
+        "Deck Box",
+        "Playmat",
+        "Mystery Graded Slab Pack"
+      ],
+      # "Kyogre MEP 117 Sealed ETB Promo" is a single card.
+      excluded_title_phrases: ["random art", "etb promo"],
+      currency: "GBP",
+      country: "GB",
+      # 12 pages in December 2026.
+      max_pages: 20,
+      shipping_from: Decimal.new("2.49"),
+      free_shipping_from: Decimal.new("50"),
+      pickup_city: nil
     }
   ]
 
