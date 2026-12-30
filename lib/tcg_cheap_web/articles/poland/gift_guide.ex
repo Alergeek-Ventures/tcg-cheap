@@ -458,7 +458,7 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
       lead: lead_phrase(items),
       what: what(items),
       safety: safety(shape, items),
-      total: Format.price(amount(items)) <> " w " <> where(shop_key)
+      total: Format.price(amount(items)) <> " w sklepie " <> Shops.name(shop_key)
     }
   end
 
@@ -469,8 +469,6 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
       end)
 
   defp amount(_empty), do: Decimal.new(0)
-
-  defp where(shop_key), do: locative(%{key: shop_key, name: Shops.name(shop_key)})
 
   # What the gift is, in a child's words, its product and its boosters linked
   # to their pages.
@@ -1155,17 +1153,12 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
     do: join_last(Enum.map(shops, & &1.name)) <> " nie podają dziś ceny dostawy."
 
   defp pickup_sentence(shops) do
-    case for shop <- shops, shop.pickup_city, do: locative(shop) do
+    case for shop <- shops, shop.pickup_city, do: shop.name do
       [] -> nil
-      names -> "Odbiór osobisty w " <> join_last(names) <> "."
+      [name] -> "Odbiór osobisty w sklepie " <> name <> "."
+      names -> "Odbiór osobisty w sklepach " <> join_last(names) <> "."
     end
   end
-
-  # The shop names that take a Polish locative after "w"; a brand keeps its
-  # written form.
-  @shop_locatives %{"kartonada" => "Kartonadzie"}
-
-  defp locative(%{key: key, name: name}), do: Map.get(@shop_locatives, key, name)
 
   # What each kind of product holds and what a child does with it, one block
   # per kind with a stored photo of that kind.

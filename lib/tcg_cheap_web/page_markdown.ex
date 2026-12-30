@@ -558,7 +558,7 @@ defmodule TcgCheapWeb.PageMarkdown do
                 Format.whole_price(price),
                 link("#{row.card.name} #{row.card.number}", url_from_path(row.card.public_path)),
                 row.card.expansion_name,
-                "#{Format.price(row.offer.price)} w #{OfferComponents.shop_name(row.offer)}"
+                "#{Format.price(row.offer.price)} w sklepie #{OfferComponents.shop_name(row.offer)}"
               ]
             end)
           )
@@ -624,7 +624,8 @@ defmodule TcgCheapWeb.PageMarkdown do
           row.card.expansion_name,
           Format.whole_price(row.value),
           if(row.offer,
-            do: "#{Format.price(row.offer.price)} w #{OfferComponents.shop_name(row.offer)}",
+            do:
+              "#{Format.price(row.offer.price)} w sklepie #{OfferComponents.shop_name(row.offer)}",
             else: "brak na stanie"
           ),
           expensive_card_verdict(row.verdict)

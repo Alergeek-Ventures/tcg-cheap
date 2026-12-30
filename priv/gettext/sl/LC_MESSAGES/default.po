@@ -5899,7 +5899,7 @@ msgstr "Nadaljuj rotacijo kart"
 
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:450
 #, elixir-autogen, elixir-format
-msgid "w %{shop}"
+msgid "w sklepie %{shop}"
 msgstr "pri %{shop}"
 
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:403

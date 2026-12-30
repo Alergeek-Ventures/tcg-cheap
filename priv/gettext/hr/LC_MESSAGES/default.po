@@ -5832,7 +5832,7 @@ msgstr "Nastavi rotaciju karata"
 
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:450
 #, elixir-autogen, elixir-format
-msgid "w %{shop}"
+msgid "w sklepie %{shop}"
 msgstr "u trgovini %{shop}"
 
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:403
