@@ -136,10 +136,10 @@ defmodule TcgCheap.Sealed.ShopFeed.ZberiVse do
   defp future?(_value), do: :error
 
   defp image_url(shop, %{"images" => %{"hero" => %{"urlWebp" => "/" <> _ = path}}}),
-    do: ShopFeed.image_url("https://#{shop.host}#{path}", ShopFeed.image_hosts(shop))
+    do: ShopFeed.image_url("https://#{shop.host}#{path}", image_hosts(shop))
 
   defp image_url(shop, %{"images" => %{"hero" => %{"url" => "/" <> _ = path}}}),
-    do: ShopFeed.image_url("https://#{shop.host}#{path}", ShopFeed.image_hosts(shop))
+    do: ShopFeed.image_url("https://#{shop.host}#{path}", image_hosts(shop))
 
   defp image_url(_shop, _product), do: nil
 end

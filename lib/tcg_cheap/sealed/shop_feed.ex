@@ -99,8 +99,8 @@ defmodule TcgCheap.Sealed.ShopFeed do
 
   @doc """
   The hosts the shop's product images may be shown from: those its client
-  states, else the shop's own host; none for a shop with `images: false`, so
-  its offers carry no image. Clients call this, not their own callback.
+  states, else the shop's own host; none for a shop with `images: false`,
+  whose offers carry no image (`offers/3`).
   """
   @spec image_hosts(Shop.t()) :: [String.t()]
   def image_hosts(%Shop{images: false}), do: []
@@ -293,8 +293,8 @@ defmodule TcgCheap.Sealed.ShopFeed do
   Turns feed products into unique offers with `normalize`, which returns
   `{:ok, offers}` (one product may list several), `:ignore` (not a sealed
   product) or `:invalid` (counted and logged). Offers whose title holds one of
-  the shop's `excluded_title_phrases` as whole words are dropped, whichever
-  reader made them.
+  the shop's `excluded_title_phrases` as whole words are dropped, and those of
+  a shop with `images: false` lose their image, whichever reader made them.
   """
   @spec offers(Shop.t(), [term()], (term() -> {:ok, [offer()]} | :ignore | :invalid)) ::
           [offer()]
@@ -315,7 +315,11 @@ defmodule TcgCheap.Sealed.ShopFeed do
     |> Enum.reverse()
     |> Enum.reject(&excluded_text?(shop, &1.title))
     |> Enum.uniq_by(& &1.shop_product_id)
+    |> Enum.map(&with_image(shop, &1))
   end
+
+  defp with_image(%Shop{images: false}, offer), do: %{offer | image_url: nil}
+  defp with_image(_shop, offer), do: offer
 
   @doc """
   Whether `text` (a title, or a slug, whose hyphens read as spaces) holds one
