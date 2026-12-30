@@ -21,6 +21,7 @@ defmodule TcgCheap.Sealed.Shops.Sweden do
     BangerpackSe,
     Chasedex,
     GoogleFeed,
+    Pokekort,
     Quickbutik,
     Shopify,
     Starweb,
@@ -480,6 +481,25 @@ defmodule TcgCheap.Sealed.Shops.Sweden do
       max_pages: 1,
       shipping_from: nil,
       free_shipping_from: Decimal.new("1499"),
+      pickup_city: nil
+    },
+    # Read from its catalogue page (checked 2026-12-30). Its "Nyårspaket" are
+    # bundles of its own. It is Pwn Tech Sweden AB, which sends everything from
+    # its own warehouse in Mariestad.
+    # https://pokekort.se/kopvillkor (2026-12-30): "Frakt kostar 61 kr och är
+    # fri vid köp från 799 kr."
+    %Shop{
+      key: "pokekort",
+      name: "Pokékort",
+      host: "pokekort.se",
+      source: Pokekort,
+      feed_path: "/katalog",
+      excluded_title_phrases: ["nyårspaket"],
+      currency: "SEK",
+      country: "SE",
+      max_pages: 1,
+      shipping_from: Decimal.new("61"),
+      free_shipping_from: Decimal.new("799"),
       pickup_city: nil
     }
   ]
