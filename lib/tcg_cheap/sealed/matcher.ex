@@ -242,6 +242,8 @@ defmodule TcgCheap.Sealed.Matcher do
     # grafika") says which art its sleeve shows, naming no product.
     {"liten", "half"},
     {"innehaller", ""},
+    # A shop's intact variant, beside one with a hole in the wrap ("Hål plast").
+    {"hel forseglad plast", ""},
     {"random art pa sleeven", ""},
     {"losowa grafika", ""},
     # A Japanese booster box is labelled "Mega Expansion Pack" (拡張パック) as a
@@ -645,11 +647,13 @@ defmodule TcgCheap.Sealed.Matcher do
   # "Apróbb szépséghibák", "sérült", Slovak "Malé Imperfekcie", Dutch "beschadigde box",
   # "gebruikt", "geopend", Portuguese "Embalagem danificada", Czech "poškozený",
   # "rozbalený", "použitý", Polish "naderwana folia", "wgnieciony róg", Czech
-  # "natržená fólie", Dutch "scheur in seal", "kapotte seal", Swedish "trasig i plasten"…).
+  # "natržená fólie", Dutch "scheur in seal", "kapotte seal", Swedish "trasig i plasten",
+  # "hål i plasten", "reva i plasten", "kosmetiska märken", and "Damage seal", which is no
+  # "Damage Counter"…).
   defp damaged_regex,
     do:
       CompiledRegex.get(fn ->
-        ~r/(?:\A| )(?:uszkodz|naruszon|otwart|otwier|uzywan|naderwan|wgniec|forpackningsskad|kartongskad|skadad|skadat|oppnad|oppnat|begagnad|trasig|szakadt|esztetikai hib|szepseghib|serult|imperfekci|natrzen|beschadigd|scheur|kapot|danificad|gebruikt|geopend|poskozen|rozbalen|otevren|pouziv|prazdn|nahodn|poskodovan|odprt|rabljen)/
+        ~r/(?:\A| )(?:uszkodz|naruszon|otwart|otwier|uzywan|naderwan|wgniec|forpackningsskad|kartongskad|skadad|skadat|oppnad|oppnat|begagnad|trasig|szakadt|esztetikai hib|szepseghib|serult|imperfekci|natrzen|(?:hal|reva) (?:i )?plast|kosmetiska marken|damage(?! counter)(?: |\z)|beschadigd|scheur|kapot|danificad|gebruikt|geopend|poskozen|rozbalen|otevren|pouziv|prazdn|nahodn|poskodovan|odprt|rabljen)/
       end)
 
   # Two or more pieces ("x3", "10x", "36 szt", "3 sztuki"); "1 szt" is still one item.
