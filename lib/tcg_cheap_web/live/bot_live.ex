@@ -197,8 +197,7 @@ defmodule TcgCheapWeb.BotLive do
                   or <code>Disallow</code>
                   pattern wins and <code>Allow</code>
                   wins a tie; <code>*</code>
-                  and a final <code>$</code>
-                  in a pattern
+                  and a final <code>$</code> in a pattern
                   work as RFC 9309 describes.
                 </span>
               </li>
