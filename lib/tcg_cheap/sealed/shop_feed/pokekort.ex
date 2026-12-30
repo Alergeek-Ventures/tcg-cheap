@@ -13,8 +13,8 @@ defmodule TcgCheap.Sealed.ShopFeed.Pokekort do
   listing carries no EAN.
 
   The page fails the fetch unless its tiles and records are the same products
-  and agree on what is in stock, and when a sealed product cannot be read. See
-  `TcgCheap.Sealed.ShopFeed` for the shared limits.
+  and agree on prices and on what is in stock, and when a sealed product
+  cannot be read. See `TcgCheap.Sealed.ShopFeed` for the shared limits.
   """
 
   @behaviour TcgCheap.Sealed.ShopFeed
@@ -24,7 +24,9 @@ defmodule TcgCheap.Sealed.ShopFeed.Pokekort do
 
   @pause_ms 3_000
   @product_path ~r|\A/kort/([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})\z|
-  @record ~r/\{id:"([0-9a-f-]{36})",seller_id:.*?,stock:(\d+),.*?,language:"([^"]*)",.*?,product_type:"([^"]*)"/s
+  # Each field is final once found (atomic groups), so a page without one ends
+  # the search instead of running into the regex's match limit.
+  @record ~r/\{id:"([0-9a-f-]{36})",seller_id:(?>.*?,stock:(\d+),)(?>.*?,language:"([^"]*)",)(?>.*?,price_ore:(\d+),)(?>.*?,product_type:"([^"]*)")/s
   @price ~r/\A(\d{1,3}(?: \d{3})*) kr\z/
   @language_mark ~r/\([A-Z]{2,3}\)/
   @accessory "tillbehor"
@@ -69,9 +71,15 @@ defmodule TcgCheap.Sealed.ShopFeed.Pokekort do
   defp records(document) do
     script = document |> Floki.find("script") |> Floki.text(js: true)
 
-    for [_, id, stock, language, kind] <- Regex.scan(@record, script),
-        into: %{},
-        do: {id, %{in_stock: String.to_integer(stock) > 0, language: language, kind: kind}}
+    for [_, id, stock, language, ore, kind] <- Regex.scan(@record, script), into: %{} do
+      {id,
+       %{
+         in_stock: String.to_integer(stock) > 0,
+         language: language,
+         ore: String.to_integer(ore),
+         kind: kind
+       }}
+    end
   end
 
   defp tile(node) do
@@ -92,6 +100,7 @@ defmodule TcgCheap.Sealed.ShopFeed.Pokekort do
       title: title(tile.title, record),
       kind: record.kind,
       # Nil when the tile and the record disagree.
+      price: if(tile.price && String.to_integer(tile.price) * 100 == record.ore, do: tile.price),
       in_stock: if(record.in_stock != tile.sold_out, do: record.in_stock)
     })
   end
