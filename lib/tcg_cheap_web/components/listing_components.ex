@@ -158,7 +158,8 @@ defmodule TcgCheapWeb.ListingComponents do
         {~r/\b(rocket reverse|team rocket s reverse)\b/, "Team Rocket"},
         {~r/\b(galaxy|galactic)\b/, "Galaxy"},
         {~r/\b(cosmos?|cosmic)\b/, "Cosmos"},
-        {~r/\btinsel\b/, "Tinsel"}
+        {~r/\btinsel\b/, "Tinsel"},
+        {~r/\bcracked ice\b/, "Cracked Ice"}
       ],
       fn {regex, name} -> if Regex.match?(regex, title), do: name end
     )
@@ -172,7 +173,8 @@ defmodule TcgCheapWeb.ListingComponents do
         {~r/\b(prize pack|pps\s*\d)/, "Prize Pack"},
         {~r/\bsoutheast asia\b/, "Southeast Asia Promo"},
         {~r/\bgamestop\b/, "GameStop"},
-        {~r/\beb games\b/, "EB Games"}
+        {~r/\beb games\b/, "EB Games"},
+        {~r/\bpokemon center\b/, "Pokémon Center"}
       ],
       fn {regex, name} -> if Regex.match?(regex, title), do: name end
     ) || placement(title)
