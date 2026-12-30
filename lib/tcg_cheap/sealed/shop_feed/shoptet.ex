@@ -219,16 +219,21 @@ defmodule TcgCheap.Sealed.ShopFeed.Shoptet do
   # `data-customerprice`; a variant that cannot be ordered carries
   # `data-disable-button`), or, for a product told apart by parameters, the
   # `necessaryVariantData` of its script, keyed `parameter-value` after the
-  # parameter selects' options. `:none` when the page lists none, `:error` when
-  # one of them cannot be read.
+  # parameter selects' options. The select's first option, without a value, only
+  # asks to choose. `:none` when the page lists none, `:error` when one of them
+  # cannot be read or the answer is no product page, whose body Shoptet marks
+  # `type-detail` (a maintenance page).
   defp variants(document, kind) do
-    case Floki.find(
-           document,
-           "select[name=priceId] option[data-customerprice], " <>
-             "input[type=radio][name=priceId][data-customerprice]"
-         ) do
-      [] -> split_variants(document, kind)
-      nodes -> listed_variants(document, nodes, kind)
+    listed =
+      Floki.find(
+        document,
+        "select[name=priceId] option:not([value='']), input[type=radio][name=priceId]"
+      )
+
+    cond do
+      Floki.find(document, "body.type-detail") == [] -> :error
+      listed == [] -> split_variants(document, kind)
+      true -> listed_variants(document, listed, kind)
     end
   end
 
