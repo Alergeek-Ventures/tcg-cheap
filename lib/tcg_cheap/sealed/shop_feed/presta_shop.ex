@@ -287,7 +287,7 @@ defmodule TcgCheap.Sealed.ShopFeed.PrestaShop do
 
   defp image_url(shop, %{} = cover) do
     url = get_in(cover, ["large", "url"]) || get_in(cover, ["medium", "url"])
-    ShopFeed.image_url(url, ShopFeed.image_hosts(shop))
+    ShopFeed.image_url(url, image_hosts(shop))
   end
 
   defp image_url(_shop, _cover), do: nil
