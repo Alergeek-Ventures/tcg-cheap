@@ -1,30 +1,36 @@
 defmodule TcgCheap.Sealed.ShopFeed.WooCommerceListing do
   @moduledoc """
-  Reads WooCommerce/Woodmart category HTML without Store API requests or
-  query parameters. Each `listing_paths` category uses `/page/N` pagination,
-  at most `max_pages` pages, with a three-second minimum request gap.
+  Reads WooCommerce category HTML of the Woodmart and Blocksy themes without
+  Store API requests or query parameters. Each `listing_paths` category uses
+  `/page/N` pagination (with a closing slash when the category's path has
+  one), at most `max_pages` pages, with a three-second minimum request gap.
 
   The Polish result counter and selected page must agree with the requested
   page, and `HtmlListing` checks the distinct card count against the stated
   total before deduplicating offers across categories. Cards with unreadable
   prices or stock still count towards completeness, but yield no offer.
 
-  Only simple products with an explicit stock class and matching analytics
-  stock status are accepted. The rendered current gross PLN price (the `ins`
-  amount on sale) must be a single amount; variable products, price ranges
-  and backorders are skipped. The card's analytics attribute supplies the
-  full title and SKU; only checksum-valid EANs survive normalization.
-  Singles are not read.
+  Only simple products with an explicit stock class and a second sign that
+  agrees with it are accepted: the analytics stock status on a Woodmart card,
+  the add-to-cart button on a Blocksy one. The rendered current gross PLN price
+  (the `ins` amount on sale) must be a single amount; variable products, price
+  ranges and backorders are skipped. A product in stock in a category named for
+  pre-orders (`TcgCheap.Sealed.Matcher.preorder_title?/1`) is a pre-order. A
+  Woodmart card's analytics attribute supplies the full title and SKU; only
+  checksum-valid EANs survive normalization. A Blocksy card has no EAN, and its
+  photo is the upload its thumbnail was made from. Singles are not read.
   """
 
   @behaviour TcgCheap.Sealed.ShopFeed
 
-  alias TcgCheap.Sealed.{Shop, ShopFeed}
+  alias TcgCheap.Sealed.{Matcher, Shop, ShopFeed}
   alias TcgCheap.Sealed.ShopFeed.HtmlListing
 
-  @counter ~r/\AWyświetlanie (\d+)[–-](\d+) z (\d+) wyników\z/u
-  @single_counter ~r/\AWyświetlanie wszystkich (\d+) wyników\z/u
-  @page_size 12
+  # Blocksy adds the order for screen readers ("Posortowane według …").
+  @counter ~r/\AWyświetlanie (\d+)[–-](\d+) z (\d+) wyników(?: Posortowane .+)?\z/u
+  @single_counter ~r/\AWyświetlanie wszystkich (\d+) wyników(?: Posortowane .+)?\z/u
+  @post_id ~r/\Apost-(\d+)\z/
+  @thumbnail_size ~r/-\d+x\d+(?=\.[a-z]+\z)/
 
   @impl true
   def image_hosts(%Shop{host: host}), do: [host]
@@ -43,21 +49,19 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerceListing do
   end
 
   defp request(shop, path, number, req_options) do
-    path = if number == 1, do: path, else: "#{path}/page/#{number}"
-
-    with {:ok, document} <- HtmlListing.page(shop, path, req_options, pause_ms: 3_000),
+    with {:ok, document} <-
+           HtmlListing.page(shop, page_path(path, number), req_options, pause_ms: 3_000),
          {:ok, from, to, total} <- counter(document),
-         products = Enum.map(Floki.find(document, ".wd-product.product"), &product(shop, &1)),
-         true <- from == (number - 1) * @page_size + 1,
-         true <- to == min(number * @page_size, total),
+         {:ok, products} <- products(shop, document),
+         {:ok, page_size} <- page_size(number, from, to, total),
          true <- length(products) == to - from + 1,
          true <-
            HtmlListing.text(HtmlListing.first(document, ".page-numbers.current")) ==
-             Integer.to_string(number) or total <= @page_size do
+             Integer.to_string(number) or total <= page_size do
       {:ok,
        %{
          number: number,
-         last: max(1, div(total + @page_size - 1, @page_size)),
+         last: div(total + page_size - 1, page_size),
          total: total,
          recognised: Enum.all?(products, & &1.recognised),
          products: products
@@ -66,6 +70,30 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerceListing do
       false -> {:error, :malformed_pagination}
       {:error, reason} -> {:error, reason}
     end
+  end
+
+  defp page_path(path, 1), do: path
+
+  defp page_path(path, number) do
+    if String.ends_with?(path, "/"),
+      do: "#{path}page/#{number}/",
+      else: "#{path}/page/#{number}"
+  end
+
+  # How many products the shop lists on a page, by the counter of this one: the
+  # last page may be short, so there the pages before it tell. `HtmlListing`
+  # fails when the page count that follows from it changes between pages.
+  defp page_size(number, from, to, total) do
+    size =
+      cond do
+        to < total or number == 1 -> to - from + 1
+        rem(from - 1, number - 1) == 0 -> div(from - 1, number - 1)
+        true -> 0
+      end
+
+    if size > 0 and from == (number - 1) * size + 1 and to == min(number * size, total),
+      do: {:ok, size},
+      else: {:error, :malformed_pagination}
   end
 
   defp counter(document) do
@@ -83,7 +111,82 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerceListing do
     end
   end
 
-  defp product(shop, node) do
+  defp products(shop, document) do
+    case Floki.find(document, ".wd-product.product") do
+      [] -> blocksy_products(shop, Floki.find(document, "li.product.type-product"))
+      cards -> {:ok, Enum.map(cards, &woodmart(shop, &1))}
+    end
+  end
+
+  # Products in stock and not one button to buy them: the button changed, and
+  # every such product would be skipped.
+  defp blocksy_products(shop, cards) do
+    if Enum.any?(cards, &("instock" in classes(&1))) and
+         Floki.find(cards, ".add_to_cart_button") == [],
+       do: {:error, :unrecognised_listing},
+       else: {:ok, Enum.map(cards, &blocksy(shop, &1))}
+  end
+
+  defp blocksy(shop, node) do
+    classes = classes(node)
+    id = Enum.find_value(classes, &post_id/1)
+    title = HtmlListing.text(HtmlListing.first(node, ".woocommerce-loop-product__title"))
+    path = product_path(shop, HtmlListing.attr(node, "a.woocommerce-LoopProduct-link", "href"))
+
+    %{
+      id: id,
+      title: title,
+      path: path,
+      image: original(HtmlListing.attr(node, "img.wp-post-image", "src")),
+      price: price(node),
+      recognised:
+        is_binary(id) and is_binary(title) and is_binary(path) and
+          Enum.any?(["product-type-simple", "product-type-variable"], &(&1 in classes)) and
+          Enum.any?(["instock", "outofstock", "onbackorder"], &(&1 in classes))
+    }
+    |> Map.merge(availability(blocksy_stock(node, classes), classes))
+  end
+
+  defp blocksy_stock(node, classes) do
+    if "product-type-simple" in classes and "onbackorder" not in classes do
+      buyable = HtmlListing.first(node, ".add_to_cart_button") != nil
+
+      case {"instock" in classes, "outofstock" in classes, buyable} do
+        {true, false, true} -> true
+        {false, true, false} -> false
+        _ -> nil
+      end
+    end
+  end
+
+  defp post_id(class) do
+    case Regex.run(@post_id, class) do
+      [_, id] -> id
+      nil -> nil
+    end
+  end
+
+  # WordPress names a thumbnail after its upload and the thumbnail's size.
+  defp original(nil), do: nil
+  defp original(url), do: String.replace(url, @thumbnail_size, "")
+
+  defp classes(node),
+    do: node |> Floki.attribute("class") |> Enum.join(" ") |> String.split()
+
+  # A card names its categories in its classes ("product_cat-preorder").
+  defp availability(true, classes) do
+    preorder =
+      Enum.any?(classes, fn
+        "product_cat-" <> slug -> Matcher.preorder_title?(slug)
+        _class -> false
+      end)
+
+    %{in_stock: not preorder, preorder: preorder}
+  end
+
+  defp availability(in_stock, _classes), do: %{in_stock: in_stock, preorder: false}
+
+  defp woodmart(shop, node) do
     data = analytics(node)
     title = title(data["item_name"])
     path = product_path(shop, HtmlListing.attr(node, ".product-image-link a", "href"))
@@ -94,10 +197,10 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerceListing do
       path: path,
       image: image(HtmlListing.attr(node, ".product-image-link img", "src")),
       price: price(node),
-      in_stock: stock(node, data),
       ean: data["sku"],
       recognised: is_binary(title) and is_binary(path) and recognised?(node, data)
     }
+    |> Map.merge(availability(stock(node, data), classes(node)))
   end
 
   # A card whose title and link were read may still have no offer (no price,
@@ -169,7 +272,7 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerceListing do
   end
 
   defp stock(node, data) do
-    classes = node |> Floki.attribute("class") |> Enum.join(" ") |> String.split()
+    classes = classes(node)
 
     if "product-type-simple" in classes and data["product_type"] == "simple" and
          "onbackorder" not in classes do

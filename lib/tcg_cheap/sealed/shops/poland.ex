@@ -317,14 +317,16 @@ defmodule TcgCheap.Sealed.Shops.Poland do
       free_shipping_from: nil,
       pickup_city: nil
     },
+    # robots.txt forbids the Store API; ordinary category listings are allowed.
     %Shop{
       key: "grovetcg",
       name: "Grove TCG",
       host: "grovetcg.pl",
-      source: WooCommerce,
-      category: "19",
+      source: WooCommerceListing,
+      listing_paths: ["/kategoria-produktu/pokemon/"],
       product_path: @produkt,
-      max_pages: 3,
+      # Nine pages in December 2026.
+      max_pages: 20,
       shipping_from: Decimal.new("13.99"),
       free_shipping_from: Decimal.new("499"),
       pickup_city: "Tarnowskie Góry",
