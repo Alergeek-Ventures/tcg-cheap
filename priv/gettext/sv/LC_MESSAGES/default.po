@@ -6134,6 +6134,11 @@ msgstr "svårt"
 msgid "Trudność to nasza ocena w skali od 0 do 3: im więcej kropek, tym więcej decyzji w każdej turze."
 msgstr "Svårigheten är vår egen bedömning från 0 till 3: fler prickar betyder fler beslut varje tur."
 
+#: lib/tcg_cheap_web/deck_text.ex:51
+#, elixir-autogen, elixir-format
+msgid "Trudność to nasza ocena: im trudniejsza talia, tym więcej decyzji w każdej turze."
+msgstr "Svårigheten är vår egen bedömning: ju svårare lek, desto fler beslut varje tur."
+
 #: lib/tcg_cheap_web/deck_text.ex:50
 #, elixir-autogen, elixir-format
 msgid "w tym %{number} karta z Cardmarket"

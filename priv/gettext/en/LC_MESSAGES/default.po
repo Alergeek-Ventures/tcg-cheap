@@ -6126,6 +6126,11 @@ msgstr "hard"
 msgid "Trudność to nasza ocena w skali od 0 do 3: im więcej kropek, tym więcej decyzji w każdej turze."
 msgstr "Difficulty is our own rating from 0 to 3: the more dots, the more decisions each turn."
 
+#: lib/tcg_cheap_web/deck_text.ex:51
+#, elixir-autogen, elixir-format
+msgid "Trudność to nasza ocena: im trudniejsza talia, tym więcej decyzji w każdej turze."
+msgstr "Difficulty is our own rating: the harder the deck, the more decisions each turn."
+
 #: lib/tcg_cheap_web/deck_text.ex:50
 #, elixir-autogen, elixir-format
 msgid "w tym %{number} karta z Cardmarket"

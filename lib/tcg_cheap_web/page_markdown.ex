@@ -660,7 +660,7 @@ defmodule TcgCheapWeb.PageMarkdown do
             ]
           end
         ),
-        DeckText.difficulty_note(),
+        DeckText.difficulty_words_note(),
         DeckText.cardmarket_note(examples)
       ])
     ])
