@@ -83,6 +83,7 @@ defmodule TcgCheap.Sealed.Shops.Netherlands do
       # A copy with a damaged seal is titled so ("… Elite Trainer Box (Damaged
       # Seal)") and filed under the shop's "damaged" category.
       excluded_title_phrases: ["damaged"],
+      backorders: true,
       currency: "EUR",
       country: "NL",
       # 14 pages in November 2026.

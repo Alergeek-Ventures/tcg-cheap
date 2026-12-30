@@ -253,8 +253,8 @@ defmodule TcgCheap.Bot do
           max_retries: 1
         ]
         |> new()
-        # Nothing of the shop's own requests (a token header) goes to robots.txt.
-        |> Req.merge(Keyword.drop(req_options, [:headers, :params, :url]))
+        # Nothing of the shop's own requests (a token header, a query) goes to robots.txt.
+        |> Req.merge(Keyword.drop(req_options, [:headers, :params, :url, :method, :json]))
 
       case Req.request(request) do
         {:ok, response} -> robots_answer(host, response, stored, opts)

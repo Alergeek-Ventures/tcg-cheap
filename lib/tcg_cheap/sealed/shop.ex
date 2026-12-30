@@ -41,7 +41,9 @@ defmodule TcgCheap.Sealed.Shop do
       in its title or vendor and carries one of them; nil to read
       `singles_categories`) and
       `path_prefix` (the language and country part, such as "/en-si", of a
-      shop that redirects every address without it; nil for none);
+      shop that redirects every address without it; nil for none) and
+      `backorders` (true for a shop that sells products it does not have while
+      its list calls them available; which ones is then asked for apart);
     * a product's description, where its reader gets one (WooCommerce Store
       API and export, Shopify, and the product page of a shop that states a
       condition only there): `excluded_description_phrases` (the shop's own
@@ -177,6 +179,7 @@ defmodule TcgCheap.Sealed.Shop do
                 deliveries: %{},
                 currency: "PLN",
                 singles_only: false,
+                backorders: false,
                 eu_duties_prepaid: false,
                 images: true
               ]
@@ -221,6 +224,7 @@ defmodule TcgCheap.Sealed.Shop do
           edition: atom() | nil,
           currency: String.t(),
           singles_only: boolean(),
+          backorders: boolean(),
           eu_duties_prepaid: boolean(),
           country: String.t(),
           home_market: boolean(),
