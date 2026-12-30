@@ -318,7 +318,7 @@ defmodule TcgCheapWeb.Articles.Poland.WhereToBuy do
   end
 
   defp shops_fact(%{cheapest_booster: booster} = rows, paths) do
-    "Booster od **#{Format.price(booster.price)}** w #{shop_label(rows, booster.shop)}" <>
+    "Booster od **#{Format.price(booster.price)}** w sklepie #{shop_label(rows, booster.shop)}" <>
       delivery_clause(rows.delivery_from) <>
       ". Pozostałe sklepy znajdziesz na " <>
       ArticleText.link("liście sklepów", paths.shops) <> "."
