@@ -20,8 +20,7 @@ defmodule TcgCheapWeb.ProductLive do
   alias Plug.Conn
   alias Plug.Conn.Query
   alias TcgCheap.Sealed.{Editions, Kinds, ProductPage, RetailDeal}
-  alias TcgCheapWeb.{Analytics, Format, Languages, Paths, SEO, VisitorLocation}
-  alias TcgCheapWeb.ProductLive.PriceAlert
+  alias TcgCheapWeb.{Analytics, Format, Languages, Paths, PriceAlert, SEO, VisitorLocation}
 
   defmodule NotFound do
     @moduledoc false

@@ -8,6 +8,7 @@ defmodule TcgCheapWeb.SingleLive do
   use Gettext, backend: TcgCheapWeb.Gettext
   import TcgCheapWeb.ListingComponents
   import TcgCheapWeb.OfferComponents
+  import TcgCheapWeb.PriceAlert, only: [price_alert: 1]
   import TcgCheapWeb.PriceChart
   import TcgCheapWeb.SiteComponents
   import TcgCheapWeb.VerdictComponents
@@ -21,6 +22,7 @@ defmodule TcgCheapWeb.SingleLive do
     CardText,
     Format,
     Paths,
+    PriceAlert,
     Region,
     RegionText,
     SEO,
@@ -97,6 +99,7 @@ defmodule TcgCheapWeb.SingleLive do
            counts: Map.new(groups, fn {k, v} -> {k, length(v)} end)
          )
          |> VisitorLocation.assign_location()
+         |> PriceAlert.assign_price_alert(page)
          |> stream(:raw, Map.get(groups, :raw, []))
          |> stream(:unavailable, Map.get(groups, :unavailable, []))
          |> stream(:graded, Map.get(groups, :graded, []))
@@ -249,6 +252,9 @@ defmodule TcgCheapWeb.SingleLive do
 
     {:noreply, socket}
   end
+
+  def handle_event("alert-" <> _ = event, params, socket),
+    do: {:noreply, PriceAlert.handle_event(event, params, socket)}
 
   defp condition(:mint), do: "Mint"
   defp condition(:near_mint), do: "Near Mint"
@@ -544,6 +550,7 @@ defmodule TcgCheapWeb.SingleLive do
                   navigate={@selling_path}
                 >{gettext("Gdzie sprzedać karty")}</.link>
               </div>
+              <.price_alert waits_for={@waits_for} state={@alert} />
             </.verdict_panel>
           </div>
           <section

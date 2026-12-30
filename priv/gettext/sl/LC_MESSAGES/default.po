@@ -5959,17 +5959,17 @@ msgstr "%{card} – cena karte"
 msgid "Taniej w innej wersji (%{print}): %{price} – %{shop}"
 msgstr "Ceneje v drugi različici (%{print}): %{price} – %{shop}"
 
-#: lib/tcg_cheap_web/live/product_live/price_alert.ex:119
+#: lib/tcg_cheap_web/price_alert.ex:119
 #, elixir-autogen, elixir-format
 msgid "Daj znać, gdy cena będzie dobra"
 msgstr "Sporoči mi, ko bo cena dobra"
 
-#: lib/tcg_cheap_web/live/product_live/price_alert.ex:120
+#: lib/tcg_cheap_web/price_alert.ex:120
 #, elixir-autogen, elixir-format
 msgid "Daj znać, gdy znów będzie w sklepie"
 msgstr "Sporoči mi, ko bo spet na zalogi"
 
-#: lib/tcg_cheap_web/live/product_live/price_alert.ex:118
+#: lib/tcg_cheap_web/price_alert.ex:118
 #, elixir-autogen, elixir-format
 msgid "Dobra cena dziś: do %{price}"
 msgstr "Dobra cena danes: do %{price}"
@@ -5979,25 +5979,30 @@ msgstr "Dobra cena danes: do %{price}"
 msgid "Dobra cena: %{price} (%{shop})"
 msgstr "Dobra cena: %{price} (%{shop})"
 
-#: lib/tcg_cheap_web/live/product_live/price_alert.ex:123
+#: lib/tcg_cheap_web/price_alert.ex:123
 #, elixir-autogen, elixir-format
-msgid "Jedno powiadomienie, bez zakładania konta"
-msgstr "Eno obvestilo, brez ustvarjanja računa"
+msgid "Najwyżej raz w tygodniu, bez zakładania konta"
+msgstr "Največ enkrat na teden, brez ustvarjanja računa"
 
-#: lib/tcg_cheap_web/live/product_live/price_alert.ex:131
+#: lib/tcg_cheap_web/price_alert.ex
+#, elixir-autogen, elixir-format
+msgid "Żeby dać znać, potrzebujemy zgody przeglądarki. Włącz jeszcze raz i zezwól."
+msgstr "Za to potrebujemo dovoljenje brskalnika. Vklopi znova in dovoli obvestila."
+
+#: lib/tcg_cheap_web/price_alert.ex:131
 #, elixir-autogen, elixir-format
 msgid "Nie udało się włączyć powiadomienia. Spróbuj ponownie."
 msgstr "Obvestila ni bilo mogoče vklopiti. Poskusi znova."
 
-#: lib/tcg_cheap_web/live/product_live/price_alert.ex:127
+#: lib/tcg_cheap_web/price_alert.ex:127
 #, elixir-autogen, elixir-format
 msgid "Ta przeglądarka blokuje nasze powiadomienia. Możesz je włączyć w jej ustawieniach."
 msgstr "Ta brskalnik blokira naša obvestila. Vklopiš jih lahko v njegovih nastavitvah."
 
-#: lib/tcg_cheap_web/live/product_live/price_alert.ex:147
+#: lib/tcg_cheap_web/price_alert.ex:147
 #, elixir-autogen, elixir-format
-msgid "Włączone w tej przeglądarce"
-msgstr "Vklopljeno v tem brskalniku"
+msgid "Włączone w tej przeglądarce, najwyżej raz w tygodniu"
+msgstr "Vklopljeno v tem brskalniku, največ enkrat na teden"
 
 #: lib/tcg_cheap_web/price_alert_worker.ex:105
 #, elixir-autogen, elixir-format

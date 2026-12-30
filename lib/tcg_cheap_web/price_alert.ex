@@ -1,8 +1,8 @@
-defmodule TcgCheapWeb.ProductLive.PriceAlert do
+defmodule TcgCheapWeb.PriceAlert do
   @moduledoc """
-  The product page's price alert: a switch that asks the browser for one
-  notification when the product has a good price, or when a shop has it again
-  (`TcgCheap.Alerts`). The browser holds the subscription, so the `PriceAlert`
+  The price alert of a product's and a card's page: a switch that asks the
+  browser for a notification when it has a good price, or when a shop has it
+  again (`TcgCheap.Alerts`). The browser holds the subscription, so the `PriceAlert`
   hook (assets/js/hooks/price_alert.js) says what the switch shows; a browser
   without push notifications never shows it.
   """
@@ -13,8 +13,9 @@ defmodule TcgCheapWeb.ProductLive.PriceAlert do
 
   alias TcgCheap.Alerts
   alias TcgCheap.Alerts.WebPush
+  alias TcgCheap.Cards
   alias TcgCheap.Sealed.{Market, PriceGuide}
-  alias TcgCheapWeb.{Analytics, Format}
+  alias TcgCheapWeb.{Analytics, Format, Region}
 
   @doc "Assigns the page's alert: what it would wait for and its state in this browser."
   @spec assign_price_alert(Phoenix.LiveView.Socket.t(), map()) :: Phoenix.LiveView.Socket.t()
@@ -29,7 +30,32 @@ defmodule TcgCheapWeb.ProductLive.PriceAlert do
        when status in [:normal, :expensive],
        do: if(can_be_good?(verdict, market), do: :good_price)
 
+  # A card not rated promises no good price either, nor does one cheaper than
+  # its delivery from Cardmarket: a low price of it is rated as pennies. A shop
+  # whose delivery is unknown has the card, though the page has no answer.
+  defp waits_for(%{card: _card, market: market} = page) do
+    primary = Cards.Guide.primary(page)
+
+    cond do
+      not Region.singles?(Region.current()) ->
+        nil
+
+      primary.verdict == :unavailable ->
+        if not Enum.any?(page.offers, &(&1.in_stock and is_nil(&1.grading))), do: :in_stock
+
+      primary.verdict in [:similar, :expensive] ->
+        if not Cards.Guide.shipping_dominates?(page.price, primary.variant, market),
+          do: :good_price
+
+      true ->
+        nil
+    end
+  end
+
   defp waits_for(_page), do: nil
+
+  defp item(%{card: card}), do: %{card_id: card.id}
+  defp item(%{product: product}), do: %{product_id: product.id}
 
   # A price whose delivery costs more than the product is never rated good. With
   # enough shops, one of them at home, that lasts only while a shop abroad is
@@ -53,22 +79,23 @@ defmodule TcgCheapWeb.ProductLive.PriceAlert do
   def handle_event("alert-on", %{"subscription" => subscription}, socket) do
     %{"endpoint" => endpoint, "keys" => %{} = keys} = subscription
 
-    %{page: %{product: product}, region: region, locale: locale, waits_for: waits_for} =
-      socket.assigns
+    %{page: page, region: region, locale: locale, waits_for: waits_for} = socket.assigns
 
-    case Alerts.set_price_alert(%{
-           endpoint: endpoint,
-           p256dh: keys["p256dh"],
-           auth: keys["auth"],
-           market: region.market.code,
-           language: locale,
-           waits_for: waits_for,
-           product_id: product.id
-         }) do
+    alert =
+      Map.merge(item(page), %{
+        endpoint: endpoint,
+        p256dh: keys["p256dh"],
+        auth: keys["auth"],
+        market: region.market.code,
+        language: locale,
+        waits_for: waits_for
+      })
+
+    case Alerts.set_price_alert(alert) do
       {:ok, _alert} ->
         socket
         |> assign(:alert, :on)
-        |> Analytics.track("price_alert_set", %{waits_for: waits_for})
+        |> track("price_alert_set", %{waits_for: waits_for})
 
       {:error, _error} ->
         failed(socket, "refused")
@@ -80,16 +107,24 @@ defmodule TcgCheapWeb.ProductLive.PriceAlert do
 
     if alert = stored(params["subscription"], socket) do
       Alerts.drop_price_alert!(alert)
-      Analytics.track(socket, "price_alert_removed", %{waits_for: alert.waits_for})
+      track(socket, "price_alert_removed", %{waits_for: alert.waits_for})
     else
       socket
     end
   end
 
+  # The visitor closed the browser's question: it can be asked again, while a
+  # refusal lasts until its settings change.
+  def handle_event("alert-blocked", %{"permission" => "default"}, socket) do
+    socket
+    |> assign(:alert, :dismissed)
+    |> track("price_alert_failed", %{reason: "dismissed"})
+  end
+
   def handle_event("alert-blocked", _params, socket) do
     socket
     |> assign(:alert, :blocked)
-    |> Analytics.track("price_alert_failed", %{reason: "blocked"})
+    |> track("price_alert_failed", %{reason: "blocked"})
   end
 
   def handle_event("alert-failed", _params, socket), do: failed(socket, "browser")
@@ -97,18 +132,27 @@ defmodule TcgCheapWeb.ProductLive.PriceAlert do
   defp failed(socket, reason) do
     socket
     |> assign(:alert, :failed)
-    |> Analytics.track("price_alert_failed", %{reason: reason})
+    |> track("price_alert_failed", %{reason: reason})
+  end
+
+  defp track(socket, event, properties) do
+    kind = if Map.has_key?(socket.assigns.page, :card), do: :card, else: :product
+    Analytics.track(socket, event, Map.put(properties, :item, kind))
   end
 
   defp stored(%{"endpoint" => endpoint}, socket) do
-    %{page: %{product: product}, region: region} = socket.assigns
-    Alerts.get_price_alert!(endpoint, region.market.code, product.id)
+    %{page: page, region: region} = socket.assigns
+    item = item(page)
+
+    endpoint
+    |> Alerts.list_browser_alerts!(region.market.code)
+    |> Enum.find(&(Map.take(&1, Map.keys(item)) == item))
   end
 
   defp stored(nil, _socket), do: nil
 
   attr :waits_for, :atom, required: true
-  attr :state, :atom, required: true, values: [:unknown, :off, :on, :blocked, :failed]
+  attr :state, :atom, required: true, values: [:unknown, :off, :on, :dismissed, :blocked, :failed]
 
   attr :good_max, :any,
     default: nil,
@@ -144,13 +188,17 @@ defmodule TcgCheapWeb.ProductLive.PriceAlert do
   defp label(:good_price), do: gettext("Daj znać, gdy cena będzie dobra")
   defp label(:in_stock), do: gettext("Daj znać, gdy znów będzie w sklepie")
 
-  defp note(:on, _waits_for, _good_max), do: gettext("Włączone w tej przeglądarce")
+  defp note(:on, _waits_for, _good_max),
+    do: gettext("Włączone w tej przeglądarce, najwyżej raz w tygodniu")
 
   defp note(:blocked, _waits_for, _good_max),
     do:
       gettext(
         "Ta przeglądarka blokuje nasze powiadomienia. Możesz je włączyć w jej ustawieniach."
       )
+
+  defp note(:dismissed, _waits_for, _good_max),
+    do: gettext("Żeby dać znać, potrzebujemy zgody przeglądarki. Włącz jeszcze raz i zezwól.")
 
   defp note(:failed, _waits_for, _good_max),
     do: gettext("Nie udało się włączyć powiadomienia. Spróbuj ponownie.")
@@ -159,5 +207,5 @@ defmodule TcgCheapWeb.ProductLive.PriceAlert do
     do: gettext("Dobra cena dziś: do %{price}", price: Format.limit_price(good_max))
 
   defp note(:off, _waits_for, _good_max),
-    do: gettext("Jedno powiadomienie, bez zakładania konta")
+    do: gettext("Najwyżej raz w tygodniu, bez zakładania konta")
 end
