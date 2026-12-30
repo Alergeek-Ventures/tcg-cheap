@@ -985,7 +985,8 @@ defmodule TcgCheap.Sealed.Matcher do
   # FR", "Booster IT") sells that print, unless the product's name carries the
   # mark or the title names English too ("DE/EN"). A title naming a container
   # over a smaller product ("Boosterbox Case" for a box, "Mini Tin Display" over
-  # one tin) sells the container, which the catalogue may hold no product for.
+  # one tin) sells the container, which the catalogue may hold no product for. A
+  # blister sold as a random variant is not one variant's (`random_variant?/3`).
   defp without_refusal({:matched, id} = result, title, offer_tokens, index) do
     case Map.fetch(index.by_id, id) do
       {:ok, entry} -> if refusal(title, entry, offer_tokens), do: :unmatched, else: result
@@ -1001,9 +1002,24 @@ defmodule TcgCheap.Sealed.Matcher do
       digital_code?(title, entry) -> "digital code"
       other_edition?(title, entry) -> "other edition"
       container_excess?(offer_tokens, entry) -> "container"
+      random_variant?(title, entry, offer_tokens) -> "random variant"
       true -> nil
     end
   end
+
+  # "Checklane Blister MIX" and "3-Pack Blister – Psyduck/Golduck (wysyłka
+  # losowa)" leave the variant open, though its variants may share a barcode. A
+  # booster's or a display's "mix" is only of arts.
+  defp random_variant?(title, %{kind: :blister} = entry, offer_tokens) do
+    Regex.match?(CompiledRegex.get(fn -> ~r/\b(?:mix|random|losow\w*)\b/ end), normalize(title)) and
+      (Regex.match?(CompiledRegex.get(fn -> ~r/\p{L}\s*\/\s*\p{L}/u end), title) or
+         entry.tokens
+         |> MapSet.difference(MapSet.new(offer_tokens))
+         |> MapSet.difference(@omissible)
+         |> Enum.any?(&variant_token?(&1, entry)))
+  end
+
+  defp random_variant?(_title, _entry, _offer_tokens), do: false
 
   defp added_promo?(title, entry) do
     Map.get(entry, :kind) == :booster and not promo_named?(entry) and promo_added?(title)
