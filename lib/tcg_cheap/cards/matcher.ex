@@ -296,7 +296,22 @@ defmodule TcgCheap.Cards.Matcher do
   @doc "Identity result; explain/2 includes the evidence and rejected candidates."
   def match(offer, index), do: offer |> explain(index) |> Map.fetch!(:result)
 
-  def explain(offer, index), do: offer |> parse() |> explain_parsed(index)
+  def explain(offer, index),
+    do: offer |> parse() |> with_joined_code(offer, index) |> explain_parsed(index)
+
+  # "(PRE106)" is read as "(PRE 106)" when PRE is a set's code and nothing else
+  # numbers the card.
+  defp with_joined_code(%{code: nil, total: nil} = parsed, offer, index) do
+    with [joined, code, number] <-
+           Regex.run(CompiledRegex.get(fn -> ~r/\(([A-Z]{3})(\d{1,3})\)/ end), offer.title),
+         true <- Enum.any?(index.sets, &(&1.base_abbreviation == String.downcase(code))) do
+      parse(%{offer | title: String.replace(offer.title, joined, "(#{code} #{number})")})
+    else
+      _ -> parsed
+    end
+  end
+
+  defp with_joined_code(parsed, _offer, _index), do: parsed
 
   defp explain_parsed(%{celebrations_classic: source} = parsed, index) when is_tuple(source),
     do: explain_celebrations_classic(parsed, index)
