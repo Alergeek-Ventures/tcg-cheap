@@ -1429,7 +1429,7 @@ defmodule TcgCheapWeb.PageMarkdown do
             ),
           else: gettext("brak ofert bez gradingu na stanie")
 
-      "#{variant}: #{price}#{reference_note(answer)}#{answer_verdict(answer, page)}"
+      "#{variant}: #{price}#{cardmarket_note(answer, page)}#{answer_verdict(answer, page)}"
     end
   end
 
@@ -1454,6 +1454,17 @@ defmodule TcgCheapWeb.PageMarkdown do
     condition = OfferComponents.condition_label(offer.condition)
     if condition, do: "#{print}, #{condition}", else: print
   end
+
+  # Beside a special print that is all the shops have, the ordinary one's
+  # figure is its trend, as on the HTML page.
+  defp cardmarket_note(%{variant: :normal, cheapest: nil} = answer, page) do
+    case Cards.Guide.primary(page) do
+      %{variant: :special, cheapest: %{}} -> trend_note(Cards.Guide.ordinary_trend(page))
+      _ordinary -> reference_note(answer)
+    end
+  end
+
+  defp cardmarket_note(answer, _page), do: reference_note(answer)
 
   defp reference_note(%{reference: nil}), do: ""
 
