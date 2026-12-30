@@ -317,6 +317,11 @@
 .guide-world .verdict-cardmarket { align-items: baseline; display: flex; flex-wrap: wrap; gap: .25rem .6rem; margin: 0; }
 .guide-world .verdict-cardmarket .cardmarket-price { font: 700 1.5rem/1 "Barlow Condensed", sans-serif; }
 .guide-world .verdict-cardmarket > span:last-child { color: var(--muted); font-size: .875rem; }
+.guide-world .verdict-cardmarket-pair { align-items: start; gap: .4rem 2rem; }
+.guide-world .verdict-cardmarket-pair p { display: grid; gap: .25rem; margin: 0; }
+.guide-world .verdict-cardmarket-pair p span { color: var(--muted); font-size: .875rem; }
+.guide-world .verdict-cardmarket-pair strong { font: 700 1.5rem/1 "Barlow Condensed", sans-serif; }
+.guide-world .verdict-cardmarket-pair > span:last-child { flex-basis: 100%; }
 .guide-world .cardmarket-title { align-items: center; display: inline-flex; gap: .5rem; }
 .guide-world .cardmarket-title img { block-size: 1.25rem; inline-size: 1.25rem; }
 .guide-world .guide-empty { background: var(--paper); padding: 1rem; }

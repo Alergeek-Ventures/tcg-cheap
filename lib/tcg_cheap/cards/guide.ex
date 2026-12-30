@@ -1013,6 +1013,19 @@ defmodule TcgCheap.Cards.Guide do
     do: answer.verdict == :unknown and Enum.any?(page.answers, & &1.reference)
 
   @doc """
+  What the card costs on Cardmarket without delivery, to say beside `answer`
+  as the card's own price: nil without an answer, for a print the page does not
+  rate, and where the trend does not price the card (`misread_unknown?/2`).
+  """
+  @spec answer_trend(map(), map() | nil) :: Decimal.t() | nil
+  def answer_trend(_page, nil), do: nil
+
+  def answer_trend(page, answer) do
+    if answer.variant == primary(page).variant and not misread_unknown?(page, answer),
+      do: answer.trend
+  end
+
+  @doc """
   The ordinary print's Cardmarket trend in the market's currency, without
   delivery, beside an answer that is a special print: no Cardmarket price is
   that print's own, and its price says nothing of the ordinary card's. Nil for
@@ -1105,6 +1118,8 @@ defmodule TcgCheap.Cards.Guide do
           cheapest: Enum.min_by(in_stock, & &1.price, Decimal, fn -> nil end),
           reference: reference,
           reference_with_delivery?: reference_with_delivery?,
+          trend:
+            Reference.bare_in_market(card.cardmarket_price, variant, context.rate, context.market),
           verdict: verdict
         }
       end)

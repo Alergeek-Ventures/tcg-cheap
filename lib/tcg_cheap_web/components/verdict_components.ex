@@ -374,17 +374,26 @@ defmodule TcgCheapWeb.VerdictComponents do
   attr :card?, :boolean, default: false, doc: "as `verdict_now/1` takes it"
   attr :preorder?, :boolean, default: false
   attr :print, :string, default: nil, doc: "a card's print, when it is not the ordinary one"
+  attr :trend, :any, default: nil, doc: "a card's Cardmarket price without delivery"
 
   @doc """
   The page's answer in one sentence right under its name, with the day the price
   was read. AI assistants quote a page from its heading on, and only about 200
-  characters of it, so the price stands before everything else said there.
+  characters of it, so the price stands before everything else said there. A
+  card's Cardmarket price follows, for whoever asks what their copy is worth.
   """
   def lowest_price(assigns) do
     ~H"""
-    <p id={@id} class="lowest-price">{lowest_price_text(assigns)}</p>
+    <p id={@id} class="lowest-price">
+      {lowest_price_text(assigns)}{if(@trend, do: " " <> cardmarket_sentence(@trend))}
+    </p>
     """
   end
+
+  @doc "A Cardmarket price without delivery, as a sentence."
+  @spec cardmarket_sentence(integer() | Decimal.t()) :: String.t()
+  def cardmarket_sentence(trend),
+    do: gettext("Na Cardmarket %{price} (bez wysyłki).", price: Format.limit_price(trend))
 
   defp lowest_price_text(%{offer: offer, print: print, preorder?: preorder?} = assigns) do
     delivery = assigns.card? && dearer_delivery(offer)
@@ -429,8 +438,6 @@ defmodule TcgCheapWeb.VerdictComponents do
   attr :href, :string, required: true
   attr :id, :string, default: nil
   attr :class, :any, default: nil
-
-  attr :shipping, :boolean, default: false
   # The click's analytics properties: where the link is, and what it opens.
   attr :placement, :string, required: true
   attr :cardmarket_id, :integer, required: true
@@ -448,12 +455,7 @@ defmodule TcgCheapWeb.VerdictComponents do
       data-track-placement={@placement}
       data-track-cardmarket-id={@cardmarket_id}
       data-track-card={@card}
-      title={
-        if(@shipping,
-          do: gettext("Cena na Cardmarket z wysyłką"),
-          else: gettext("Cena na Cardmarket (bez wysyłki)")
-        )
-      }
+      title={gettext("Cena na Cardmarket (bez wysyłki)")}
     >
       <img src={~p"/images/cardmarket.png"} alt="Cardmarket" width="16" height="16" />{Format.limit_price(
         @price

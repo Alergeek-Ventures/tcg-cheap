@@ -1563,11 +1563,6 @@ msgstr ""
 msgid "Cardmarket nie rozdziela edycji. Nie wystawiamy werdyktu dla pierwszej edycji."
 msgstr ""
 
-#: lib/tcg_cheap_web/components/verdict_components.ex:311
-#, elixir-autogen, elixir-format
-msgid "Cena na Cardmarket z wysyłką"
-msgstr ""
-
 #: lib/tcg_cheap_web/page_markdown.ex:1199
 #, elixir-autogen
 msgid "Cena nieznana"
@@ -1738,7 +1733,7 @@ msgstr ""
 #: lib/tcg_cheap_web/live/single_live.ex:401
 #: lib/tcg_cheap_web/social_image/single.ex:139
 #, elixir-autogen, elixir-format
-msgid "na Cardmarket z wysyłką · wszystkie języki i stany kart"
+msgid "trend na Cardmarket · wszystkie języki i stany kart"
 msgstr ""
 
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:621
@@ -6173,6 +6168,11 @@ msgstr ""
 #: lib/tcg_cheap_web/live/browse_live/banners.ex:140
 #, elixir-autogen, elixir-format
 msgid "Policz całą talię"
+msgstr ""
+
+#: lib/tcg_cheap_web/live/single_live.ex
+#, elixir-autogen, elixir-format
+msgid "Gdzie sprzedać karty"
 msgstr ""
 
 #: lib/tcg_cheap_web/components/site_components.ex:304

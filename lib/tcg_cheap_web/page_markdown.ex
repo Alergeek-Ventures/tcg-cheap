@@ -1468,10 +1468,12 @@ defmodule TcgCheapWeb.PageMarkdown do
 
   defp reference_note(%{reference: nil}), do: ""
 
-  defp reference_note(%{reference: reference, reference_with_delivery?: with_delivery?}) do
-    if with_delivery?,
-      do: gettext("; Cardmarket z przesyłką: %{price}", price: Format.price(reference)),
-      else: trend_note(reference)
+  defp reference_note(%{reference_with_delivery?: false} = answer),
+    do: trend_note(answer.reference)
+
+  defp reference_note(answer) do
+    trend_note(answer.trend) <>
+      gettext("; Cardmarket z przesyłką: %{price}", price: Format.price(answer.reference))
   end
 
   defp trend_note(nil), do: ""

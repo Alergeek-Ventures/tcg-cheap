@@ -1564,11 +1564,6 @@ msgstr "Geen Cardmarket-prijs"
 msgid "Cardmarket nie rozdziela edycji. Nie wystawiamy werdyktu dla pierwszej edycji."
 msgstr "Cardmarket maakt geen onderscheid tussen edities. Voor de eerste editie geven we geen oordeel."
 
-#: lib/tcg_cheap_web/components/verdict_components.ex:311
-#, elixir-autogen, elixir-format
-msgid "Cena na Cardmarket z wysyłką"
-msgstr "Prijs op Cardmarket incl. verzending"
-
 #: lib/tcg_cheap_web/page_markdown.ex:1199
 #, elixir-autogen
 msgid "Cena nieznana"
@@ -1739,8 +1734,8 @@ msgstr "te koop voor "
 #: lib/tcg_cheap_web/live/single_live.ex:401
 #: lib/tcg_cheap_web/social_image/single.ex:139
 #, elixir-autogen, elixir-format
-msgid "na Cardmarket z wysyłką · wszystkie języki i stany kart"
-msgstr "op Cardmarket incl. verzending · alle talen en kaartstaten"
+msgid "trend na Cardmarket · wszystkie języki i stany kart"
+msgstr "Cardmarket-trend · alle talen en kaartstaten"
 
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:621
 #, elixir-autogen, elixir-format
@@ -6175,6 +6170,11 @@ msgstr "Wat kost een Pokémon TCG-deck"
 #, elixir-autogen, elixir-format
 msgid "Policz całą talię"
 msgstr "Heel deck berekenen"
+
+#: lib/tcg_cheap_web/live/single_live.ex
+#, elixir-autogen, elixir-format
+msgid "Gdzie sprzedać karty"
+msgstr "Waar kun je kaarten verkopen?"
 
 #: lib/tcg_cheap_web/components/site_components.ex:304
 #, elixir-autogen, elixir-format
