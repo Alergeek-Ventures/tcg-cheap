@@ -128,8 +128,8 @@ msgstr "Engelse Pokémon TCG-kaarten bij Zweedse winkels en winkels die naar Zwe
 
 #: lib/tcg_cheap/countries/sweden.ex:137
 #, elixir-autogen, elixir-format
-msgid "Brak w szwedzkich sklepach"
-msgstr "Geen aanbod bij Zweedse winkels"
+msgid "Brak w sklepach wysyłających do Szwecji"
+msgstr "Geen aanbod bij winkels die naar Zweden verzenden"
 
 #: lib/tcg_cheap/countries/sweden.ex:110
 #, elixir-autogen, elixir-format

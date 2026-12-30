@@ -23,8 +23,8 @@ msgstr "%{expansion}: usporedi cijene boostera, ETB-ova, boxova i kolekcija u tr
 
 #: lib/tcg_cheap/countries/poland.ex:190
 #, elixir-autogen
-msgid "%{name}: teraz żaden polski sklep nie ma tego produktu na stanie."
-msgstr "%{name}: nijedna poljska trgovina trenutačno nema ovaj proizvod na stanju."
+msgid "%{name}: teraz żaden sklep wysyłający do Polski nie ma tego produktu na stanie."
+msgstr "%{name}: nijedna trgovina koja dostavlja u Poljsku trenutačno nema ovaj proizvod na stanju."
 
 #: lib/tcg_cheap/countries/poland.ex:119
 #, elixir-autogen
@@ -33,8 +33,8 @@ msgstr "Engleske Pokémon TCG karte u trgovinama koje dostavljaju u Poljsku."
 
 #: lib/tcg_cheap/countries/poland.ex:183
 #, elixir-autogen
-msgid "Boostera %{expansion} żaden polski sklep nie ma teraz na stanie."
-msgstr "%{expansion} booster trenutačno nema na stanju nijedna poljska trgovina."
+msgid "Boostera %{expansion} żaden sklep wysyłający do Polski nie ma teraz na stanie."
+msgstr "%{expansion} booster trenutačno nema na stanju nijedna trgovina koja dostavlja u Poljsku."
 
 #: lib/tcg_cheap/countries/poland.ex:108
 #, elixir-autogen
@@ -114,8 +114,8 @@ msgstr "Engleske Pokémon TCG karte u trgovinama koje dostavljaju u Poljsku: %{c
 
 #: lib/tcg_cheap/countries/poland.ex:147
 #, elixir-autogen
-msgid "Brak w polskich sklepach"
-msgstr "Nema u poljskim trgovinama"
+msgid "Brak w sklepach wysyłających do Polski"
+msgstr "Nema u trgovinama koje dostavljaju u Poljsku"
 
 #: lib/tcg_cheap/countries/poland.ex:166
 #, elixir-autogen

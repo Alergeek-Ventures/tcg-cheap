@@ -128,7 +128,7 @@ msgstr ""
 
 #: lib/tcg_cheap/countries/sweden.ex:137
 #, elixir-autogen, elixir-format
-msgid "Brak w szwedzkich sklepach"
+msgid "Brak w sklepach wysyłających do Szwecji"
 msgstr ""
 
 #: lib/tcg_cheap/countries/sweden.ex:110

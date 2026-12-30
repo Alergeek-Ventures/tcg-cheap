@@ -22,8 +22,8 @@ msgstr "%{expansion}: compara os preços de boosters, ETB, displays e coleções
 
 #: lib/tcg_cheap/countries/poland.ex:190
 #, elixir-autogen
-msgid "%{name}: teraz żaden polski sklep nie ma tego produktu na stanie."
-msgstr "%{name}: neste momento, nenhuma loja polaca tem este produto em stock."
+msgid "%{name}: teraz żaden sklep wysyłający do Polski nie ma tego produktu na stanie."
+msgstr "%{name}: neste momento, nenhuma loja que envia para a Polónia tem este produto em stock."
 
 #: lib/tcg_cheap/countries/poland.ex:119
 #, elixir-autogen
@@ -32,8 +32,8 @@ msgstr "Cartas Pokémon TCG em inglês em lojas que enviam para a Polónia."
 
 #: lib/tcg_cheap/countries/poland.ex:183
 #, elixir-autogen
-msgid "Boostera %{expansion} żaden polski sklep nie ma teraz na stanie."
-msgstr "Neste momento, nenhuma loja polaca tem o booster %{expansion} em stock."
+msgid "Boostera %{expansion} żaden sklep wysyłający do Polski nie ma teraz na stanie."
+msgstr "Neste momento, nenhuma loja que envia para a Polónia tem o booster %{expansion} em stock."
 
 #: lib/tcg_cheap/countries/poland.ex:108
 #, elixir-autogen
@@ -113,8 +113,8 @@ msgstr "Cartas Pokémon TCG em inglês em lojas que enviam para a Polónia: %{ca
 
 #: lib/tcg_cheap/countries/poland.ex:147
 #, elixir-autogen
-msgid "Brak w polskich sklepach"
-msgstr "Não está nas lojas polacas"
+msgid "Brak w sklepach wysyłających do Polski"
+msgstr "Indisponível nas lojas que enviam para a Polónia"
 
 #: lib/tcg_cheap/countries/poland.ex:166
 #, elixir-autogen
