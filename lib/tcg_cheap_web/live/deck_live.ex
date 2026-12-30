@@ -13,7 +13,7 @@ defmodule TcgCheapWeb.DeckLive do
 
   use Gettext, backend: TcgCheapWeb.Gettext
 
-  import TcgCheapWeb.ListingComponents, only: [card_offer_note: 1]
+  import TcgCheapWeb.ListingComponents, only: [print_note: 2]
   import TcgCheapWeb.OfferComponents
   import TcgCheapWeb.SiteComponents
 
@@ -414,7 +414,7 @@ defmodule TcgCheapWeb.DeckLive do
               <span class="deck-count">{count}×</span>
               <span class="deck-card">
                 <.shop_link offer={offer} name={line.name} card={offer.card_id} />
-                <small>{print(@deck.cards[offer.card_id], card_offer_note(offer))}</small>
+                <small>{offered_print(@deck.cards[offer.card_id], offer)}</small>
               </span>
               <span class="deck-price">
                 <strong>{Format.shop_price(Decimal.mult(offer.price, count))}</strong>
@@ -607,9 +607,13 @@ defmodule TcgCheapWeb.DeckLive do
     do: Enum.any?(((order && order.lines) || []) ++ left, &(&1.offers != %{} or &1.dear))
 
   # "TWM 128", with an offer's print or condition when its shop states one.
-  defp print(card, note \\ nil) do
-    print = "#{card.tcgdex_set.abbreviation} #{card.number}"
-    if note, do: print <> " · " <> note, else: print
+  defp print(card), do: "#{card.tcgdex_set.abbreviation} #{card.number}"
+
+  defp offered_print(card, offer) do
+    case print_note(offer, card.name) do
+      nil -> print(card)
+      note -> print(card) <> " · " <> note
+    end
   end
 
   # Why a line is not in a shop's parcel, beside the print it shows. A shop may
