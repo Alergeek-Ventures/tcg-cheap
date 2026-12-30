@@ -113,7 +113,7 @@ msgstr ""
 
 #: lib/tcg_cheap/countries/portugal.ex:109
 #, elixir-autogen, elixir-format
-msgid "%{name} %{number}: od %{price} w sklepach wysyłających do Portugalii."
+msgid "%{name} %{number}: od %{price} z wysyłką do Portugalii."
 msgstr ""
 
 #: lib/tcg_cheap/countries/portugal.ex:97

@@ -104,8 +104,8 @@ msgstr "bijv. Gdańsk"
 
 #: lib/tcg_cheap/countries/poland.ex:131
 #, elixir-autogen
-msgid "%{name} %{number}: od %{price} w sklepach wysyłających do Polski."
-msgstr "%{name} %{number}: vanaf %{price} bij winkels die naar Polen verzenden."
+msgid "%{name} %{number}: od %{price} z wysyłką do Polski."
+msgstr "%{name} %{number}: vanaf %{price} incl. verzending naar Polen."
 
 #: lib/tcg_cheap/countries/poland.ex:140
 #, elixir-autogen

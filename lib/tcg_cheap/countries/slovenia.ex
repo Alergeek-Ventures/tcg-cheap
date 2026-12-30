@@ -111,7 +111,7 @@ defmodule TcgCheap.Countries.Slovenia do
   @impl TcgCheapWeb.RegionText
   def card_description(name, number, price),
     do:
-      dgettext("slovenia", "%{name} %{number}: od %{price} w sklepach wysyłających do Słowenii.",
+      dgettext("slovenia", "%{name} %{number}: od %{price} z wysyłką do Słowenii.",
         name: name,
         number: number,
         price: price

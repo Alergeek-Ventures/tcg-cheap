@@ -113,7 +113,7 @@ msgstr ""
 
 #: lib/tcg_cheap/countries/croatia.ex:110
 #, elixir-autogen, elixir-format
-msgid "%{name} %{number}: od %{price} w sklepach wysyłających do Chorwacji."
+msgid "%{name} %{number}: od %{price} z wysyłką do Chorwacji."
 msgstr ""
 
 #: lib/tcg_cheap/countries/croatia.ex:98

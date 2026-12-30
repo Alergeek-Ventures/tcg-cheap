@@ -113,8 +113,8 @@ msgstr "%{card} – pris på Pokémon-kort i Tjeckien"
 
 #: lib/tcg_cheap/countries/czechia.ex:106
 #, elixir-autogen, elixir-format
-msgid "%{name} %{number}: od %{price} w sklepach wysyłających do Czech."
-msgstr "%{name} %{number}: från %{price} i butiker som skickar till Tjeckien."
+msgid "%{name} %{number}: od %{price} z wysyłką do Czech."
+msgstr "%{name} %{number}: från %{price} med frakt till Tjeckien."
 
 #: lib/tcg_cheap/countries/czechia.ex:94
 #, elixir-autogen, elixir-format

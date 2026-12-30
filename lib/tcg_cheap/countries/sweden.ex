@@ -121,9 +121,7 @@ defmodule TcgCheap.Countries.Sweden do
   @impl TcgCheapWeb.RegionText
   def card_description(name, number, price),
     do:
-      dgettext(
-        "sweden",
-        "%{name} %{number}: od %{price} w szwedzkich sklepach i w sklepach wysyłających do Szwecji.",
+      dgettext("sweden", "%{name} %{number}: od %{price} z wysyłką do Szwecji.",
         name: name,
         number: number,
         price: price

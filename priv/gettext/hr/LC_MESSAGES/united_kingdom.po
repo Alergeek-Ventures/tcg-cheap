@@ -38,8 +38,8 @@ msgstr "%{expansion}: usporedi cijene boostera, ETB-ova, boxova i kolekcija u tr
 
 #: lib/tcg_cheap/countries/united_kingdom.ex:120
 #, elixir-autogen, elixir-format
-msgid "%{name} %{number}: od %{price} w sklepach wysyłających do Wielkiej Brytanii."
-msgstr "%{name} %{number}: od %{price} u trgovinama koje dostavljaju u Veliku Britaniju."
+msgid "%{name} %{number}: od %{price} z wysyłką do Wielkiej Brytanii."
+msgstr "%{name} %{number}: od %{price} s dostavom u Veliku Britaniju."
 
 #: lib/tcg_cheap/countries/united_kingdom.ex:197
 #, elixir-autogen, elixir-format

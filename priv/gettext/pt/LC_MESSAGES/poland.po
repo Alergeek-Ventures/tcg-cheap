@@ -103,8 +103,8 @@ msgstr "ex.: Gdańsk"
 
 #: lib/tcg_cheap/countries/poland.ex:131
 #, elixir-autogen
-msgid "%{name} %{number}: od %{price} w sklepach wysyłających do Polski."
-msgstr "%{name} %{number}: a partir de %{price} em lojas que enviam para a Polónia."
+msgid "%{name} %{number}: od %{price} z wysyłką do Polski."
+msgstr "%{name} %{number}: desde %{price} com envio para a Polónia."
 
 #: lib/tcg_cheap/countries/poland.ex:140
 #, elixir-autogen
