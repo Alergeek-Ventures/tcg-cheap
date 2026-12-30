@@ -90,20 +90,22 @@ config :tcg_cheap, :storage,
     ]
   ]
 
-# Jobs every environment runs: exchange rates and image mirroring.
+# Jobs every environment runs: exchange rates and the mirroring of card images,
+# which come from card databases.
 always_scheduled = [
   # NBP rates to PLN of every currency the guide needs
   # (TcgCheap.Sealed.Market.currencies/0), one job each.
   {"0 15 * * *", TcgCheap.Pricing.ExchangeRateWorker, args: %{}},
-  # Product photos copied into our storage, a batch at a time.
-  {"*/10 * * * *", TcgCheap.Sealed.PhotoMirrorWorker, args: %{}},
   {"*/10 * * * *", TcgCheap.Storage.RemoteImageWorker, args: %{}}
 ]
 
-# The nightly reads of Cardmarket, the shops, TCGdex and REBEL. A development
-# server runs them only on request (the enqueue_* MCP tools), so worktrees do
-# not multiply the traffic shops see; SCHEDULED_FETCHES=1 opts a checkout in.
-nightly_fetches = [
+# The nightly reads of Cardmarket, the shops, TCGdex and REBEL, and the copying
+# of the shops' photos. A development server runs the reads only on request (the
+# enqueue_* MCP tools) and copies no photos, so worktrees do not multiply the
+# traffic shops see; SCHEDULED_FETCHES=1 opts a checkout in.
+scheduled_fetches = [
+  # Product photos copied into our storage, a batch at a time.
+  {"*/10 * * * *", TcgCheap.Sealed.PhotoMirrorWorker, args: %{}},
   # Buying guide: the Cardmarket sealed catalogue,
   # then one fetch job per shop; the sealed and shopify queues run them
   # one at a time each.
@@ -148,7 +150,7 @@ config :tcg_cheap, Oban,
   plugins: [
     {Oban.Plugins.Pruner, max_age: 7 * 24 * 60 * 60},
     {Oban.Plugins.Cron,
-     crontab: always_scheduled ++ if(scheduled_fetches?, do: nightly_fetches, else: [])}
+     crontab: always_scheduled ++ if(scheduled_fetches?, do: scheduled_fetches, else: [])}
   ]
 
 # Push services may ask who sends the price alerts (TcgCheap.Alerts.WebPush);
