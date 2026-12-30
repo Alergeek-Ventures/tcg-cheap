@@ -1145,6 +1145,18 @@ defmodule TcgCheap.Cards.Guide do
   defp row_price(%{variant: :special}, _item), do: nil
   defp row_price(_offer, item), do: Decimal.normalize(item)
 
+  @doc """
+  Whether an ordinary print's row needs the word "holo": its title says so, and
+  the same shop's row that looks like it has a title that does not.
+  """
+  @spec holo_beside_plain?(map(), [map()]) :: boolean()
+  def holo_beside_plain?(%{variant: :normal} = offer, offers) do
+    Matcher.says_holo?(offer.title) and
+      Enum.any?(offers, &(look(&1) == look(offer) and not Matcher.says_holo?(&1.title)))
+  end
+
+  def holo_beside_plain?(_offer, _offers), do: false
+
   # Rows that look alike at different prices: one, the cheapest, where only a
   # shop's own codes tell their titles apart, and each its own where a title
   # states what the dearer copy is.

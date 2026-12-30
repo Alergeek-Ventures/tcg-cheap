@@ -1480,7 +1480,10 @@ defmodule TcgCheapWeb.PageMarkdown do
           link(card_offer_shop(offer), OfferComponents.offer_url(offer)),
           Format.price(compared[offer.id] || offer.price),
           delivery? && (OfferComponents.card_delivery_line(offer) || ""),
-          ListingComponents.print_label(offer, page.card.name),
+          if(Cards.Guide.holo_beside_plain?(offer, offers),
+            do: "holo",
+            else: ListingComponents.print_label(offer, page.card.name)
+          ),
           offer.grading || (offer.condition && condition(offer.condition)) || "",
           availability(offer, today)
         ]

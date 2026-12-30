@@ -257,12 +257,12 @@ defmodule TcgCheapWeb.SingleLive do
   defp condition(:played), do: "Played"
   defp condition(:poor), do: "Poor"
 
-  defp offer_tags(offer, card_name) do
+  defp offer_tags(offer, page) do
     [
       case offer.variant do
-        :normal -> nil
+        :normal -> if Cards.Guide.holo_beside_plain?(offer, page.offers), do: "holo"
         :reverse -> "reverse holo"
-        :special -> print_label(offer, card_name)
+        :special -> print_label(offer, page.card.name)
       end,
       offer.condition && condition(offer.condition),
       offer.grading
@@ -535,7 +535,7 @@ defmodule TcgCheapWeb.SingleLive do
                 id={id}
                 offer={offer}
                 compared={@page.compared[offer.id]}
-                tags={offer_tags(offer, @page.card.name)}
+                tags={offer_tags(offer, @page)}
                 delivery_beside?={!@with_delivery?}
                 location={@location}
                 today={Date.utc_today()}
@@ -556,7 +556,7 @@ defmodule TcgCheapWeb.SingleLive do
                   id={id}
                   offer={offer}
                   compared={@page.compared[offer.id]}
-                  tags={offer_tags(offer, @page.card.name)}
+                  tags={offer_tags(offer, @page)}
                   delivery_beside?={!@with_delivery?}
                   location={@location}
                   today={Date.utc_today()}
@@ -578,7 +578,7 @@ defmodule TcgCheapWeb.SingleLive do
                   id={id}
                   offer={offer}
                   compared={@page.compared[offer.id]}
-                  tags={offer_tags(offer, @page.card.name)}
+                  tags={offer_tags(offer, @page)}
                   delivery_beside?={!@with_delivery?}
                   location={@location}
                   today={Date.utc_today()}
@@ -590,7 +590,7 @@ defmodule TcgCheapWeb.SingleLive do
                   id={id}
                   offer={offer}
                   compared={@page.compared[offer.id]}
-                  tags={offer_tags(offer, @page.card.name)}
+                  tags={offer_tags(offer, @page)}
                   delivery_beside?={!@with_delivery?}
                   location={@location}
                   today={Date.utc_today()}
