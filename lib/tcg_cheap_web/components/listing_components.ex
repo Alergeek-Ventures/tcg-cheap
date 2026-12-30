@@ -175,16 +175,28 @@ defmodule TcgCheapWeb.ListingComponents do
         {~r/\beb games\b/, "EB Games"}
       ],
       fn {regex, name} -> if Regex.match?(regex, title), do: name end
-    )
+    ) || placement(title)
   end
 
-  # What a stamp shows, where the title says it before the word "stamp".
-  defp stamp(title),
-    do:
-      Enum.find(
-        ~w(Charizard Mewtwo Pikachu Snowflake),
-        &String.contains?(title, String.downcase(&1) <> " stamp")
-      )
+  # A tournament's prize card, given to its best players: "Top 32".
+  defp placement(title) do
+    case Regex.run(~r/\btop\s*(4|8|16|32|64|128)\b/, title) do
+      [_, place] -> "Top " <> place
+      nil -> nil
+    end
+  end
+
+  # What a stamp shows, where the title says it before the word "stamp". The
+  # snowflake is an ordinary noun, the others are names.
+  defp stamp(title) do
+    if String.contains?(title, "snowflake stamp"),
+      do: gettext("płatek śniegu"),
+      else:
+        Enum.find(
+          ~w(Charizard Mewtwo Pikachu),
+          &String.contains?(title, String.downcase(&1) <> " stamp")
+        )
+  end
 
   @doc """
   The print and condition an ungraded offer's price is for, as the card pages
