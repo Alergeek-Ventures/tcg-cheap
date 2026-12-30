@@ -6,30 +6,73 @@ defmodule TcgCheap.Sealed.SetPage do
 
   alias TcgCheap.Cards
   alias TcgCheap.Sealed
-  alias TcgCheap.Sealed.{Market, Product, Summary}
+  alias TcgCheap.Sealed.{Expansions, Market, Product, Summary}
+
+  # The kinds a coming set's cheapest pre-order is named from while its single
+  # booster has none; not promo collections, cases and displays.
+  @preorder_kinds [:booster_bundle, :elite_trainer_box, :booster_box, :blister]
+
+  # A list row's photos, for a product the page's banner shows.
+  @photos [
+    :stored_photo_small_url,
+    :stored_photo_card_url,
+    :stored_photo_page_url,
+    :photo_placeholder
+  ]
 
   @doc """
   What an expansion's page shows besides its products: its English single
   booster (`booster`, a summary, nil when there is none) and the set's pull
   rates and cards as on that booster's page with the card count and the most
-  valuable card (`set`, nil when we have neither).
+  valuable card (`set`, nil when we have neither). A set that is not out yet
+  also has its release day (`releases_on`) and, while no shop takes pre-orders
+  for its booster, the cheapest pre-order of another kind (`preorder`).
   `name` is the expansion's name. The booster, the Cardmarket boxes and the
   cards are in the market's currency.
   """
   @spec read(integer(), String.t(), DateTime.t(), Market.t()) :: %{
           set: map() | nil,
           booster: Summary.t() | nil,
+          releases_on: Date.t() | nil,
+          preorder: Summary.t() | nil,
           cardmarket: [%{kind: atom(), price: Decimal.t()}]
         }
   def read(id, name, %DateTime{} = now, %Market{} = market \\ Market.poland()) do
     set = Cards.SetCards.read(id, market)
     booster = booster(id, name, now, market)
+    releases_on = releases_on(id, DateTime.to_date(now))
 
     %{
       set: Cards.SetCards.with_singles(set, booster, market),
       booster: booster,
+      releases_on: releases_on,
+      preorder: if(releases_on && !offered?(booster), do: preorder(id, now, market)),
       cardmarket: cardmarket_boxes(id, name, now, market)
     }
+  end
+
+  defp releases_on(id, today) do
+    case Expansions.released_on() do
+      %{^id => day} -> if Date.after?(day, today), do: day
+      _no_day -> nil
+    end
+  end
+
+  defp offered?(nil), do: false
+  defp offered?(booster), do: booster.verdict.cheapest != nil
+
+  defp preorder(id, now, market) do
+    [
+      query: [
+        filter: [cardmarket_expansion_id: id, edition: :en, kind: [in: @preorder_kinds]],
+        select: Summary.fields()
+      ],
+      load: @photos
+    ]
+    |> Sealed.list_products!()
+    |> Summary.list(now, market)
+    |> Enum.filter(& &1.verdict.cheapest)
+    |> Enum.min_by(& &1.verdict.cheapest.price, Decimal, fn -> nil end)
   end
 
   @doc """
@@ -69,12 +112,7 @@ defmodule TcgCheap.Sealed.SetPage do
         filter: [kind: :booster, edition: :en, cardmarket_expansion_id: id],
         select: Summary.fields()
       ],
-      load: [
-        :stored_photo_small_url,
-        :stored_photo_card_url,
-        :stored_photo_page_url,
-        :photo_placeholder
-      ]
+      load: @photos
     ]
     |> Sealed.list_products!()
     |> single_booster(name)

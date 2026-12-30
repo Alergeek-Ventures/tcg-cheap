@@ -924,7 +924,7 @@ defmodule TcgCheapWeb.Article.Layouts do
   Text keys: lead_booster (set, day, days, price, basis), lead_other (the
   same with product, for the cheapest pre-order of another kind),
   lead_no_preorder (set, day, days), lead_last (set, day) and lead_none,
-  day_label, days_label, cheapest_label, cheapest_other_label, shops_label,
+  day_label, cheapest_label, cheapest_other_label, shops_label,
   set_heading (set, day), recent_heading, set_column, day_column,
   booster_column, recent_booster (price, basis), recent_none,
   basis_domestic and optional basis_abroad, and note. Placeholders are
@@ -993,13 +993,7 @@ defmodule TcgCheapWeb.Article.Layouts do
         label: text.day_label,
         value: Format.date(next.released_on),
         caption: next.name,
-        detail: nil
-      },
-      %{
-        label: text.days_label,
-        value: Format.days_until(Date.diff(next.released_on, rows.today)),
-        caption: nil,
-        detail: nil
+        detail: Format.days_until(Date.diff(next.released_on, rows.today))
       },
       cheapest_preorder_chip(next, text),
       shops_chip(next, text)
