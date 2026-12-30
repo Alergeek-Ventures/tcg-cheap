@@ -580,8 +580,10 @@ defmodule TcgCheap.Sealed.Matcher do
     "live opening",
     "bez obalu",
     "bez folie",
-    # Dutch "(Geen Seal)", without the shrink wrap, like "bez folii".
+    # Dutch "(Geen Seal)" and German "(Ohne Folie)", without the shrink wrap,
+    # like "bez folii".
     "geen seal",
+    "ohne folie",
     "2 jakost",
     "ii jakost",
     "druha jakost",
