@@ -74,6 +74,7 @@ defmodule TcgCheapWeb.SingleLive do
              if(!shops? or (page.abroad_only? and !primary.cheapest),
                do: regional_trend(page.price, primary.variant, euro_rate, market)
              ),
+           ordinary_trend: Cards.Guide.ordinary_trend(page),
            booster:
              SetPage.booster(
                card.tcgdex_set.cardmarket_expansion_id,
@@ -159,6 +160,14 @@ defmodule TcgCheapWeb.SingleLive do
       in_stock_count: Enum.count(page.offers, & &1.in_stock)
     }
   end
+
+  # What a Cardmarket trend is of, beside it.
+  defp trend_basis(print),
+    do:
+      gettext(
+        "trend na Cardmarket, bez dostawy · wersja: %{print} · wszystkie języki i stany kart",
+        print: card_variant_label(print)
+      )
 
   # The variant's Cardmarket trend in the region's currency, without delivery.
   defp regional_trend(price, variant, euro_rate, market) do
@@ -451,6 +460,15 @@ defmodule TcgCheapWeb.SingleLive do
                   else: gettext("trend na Cardmarket, bez dostawy · wszystkie języki i stany kart")
                 )}</span>
               </p>
+              <p :if={@ordinary_trend} id="single-ordinary-trend" class="verdict-cardmarket">
+                <.cardmarket_price
+                  price={@ordinary_trend}
+                  href={cardmarket_url(@page.card.cardmarket_id)}
+                  placement="single_ordinary_trend"
+                  cardmarket_id={@page.card.cardmarket_id}
+                  card={@page.card.id}
+                /><span>{trend_basis(:normal)}</span>
+              </p>
               <.old_card_note :if={@old_card? && (@primary.reference || @trend)} />
               <%!-- Without a price there is nothing the method would explain. --%>
               <div class="verdict-more">
@@ -589,10 +607,7 @@ defmodule TcgCheapWeb.SingleLive do
             <div class="product-section-heading">
               <h2 id="single-history-title">{gettext("Historia ceny Cardmarket")}</h2>
               <p>
-                {gettext(
-                  "trend na Cardmarket, bez dostawy · wersja: %{print} · wszystkie języki i stany kart",
-                  print: @primary.variant |> History.print() |> card_variant_label()
-                )}
+                {@primary.variant |> History.print() |> trend_basis()}
               </p>
             </div>
             <p :if={@euro_rate == nil} id="single-history-rate" class="guide-note">
