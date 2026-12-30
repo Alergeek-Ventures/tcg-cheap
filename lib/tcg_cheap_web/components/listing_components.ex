@@ -172,14 +172,14 @@ defmodule TcgCheapWeb.ListingComponents do
   # The release a print was made for, which tells it from the card's
   # other special prints.
   defp release(title) do
-    Enum.find_value(
-      [
-        {~r/\b(prize pack|pps\s*\d)/, "Prize Pack"},
-        {~r/\bsoutheast asia\b/, "Southeast Asia Promo"}
-      ],
-      fn {regex, name} -> if Regex.match?(regex, title), do: name end
-    ) || placement(title)
+    named(title, [
+      {~r/\b(prize pack|pps\s*\d)/, "Prize Pack"},
+      {~r/\bsoutheast asia\b/, "Southeast Asia Promo"}
+    ]) || placement(title)
   end
+
+  defp named(title, names),
+    do: Enum.find_value(names, fn {regex, name} -> if Regex.match?(regex, title), do: name end)
 
   # A tournament's prize card, given to its best players: "Top 32".
   defp placement(title) do
@@ -196,17 +196,14 @@ defmodule TcgCheapWeb.ListingComponents do
     if String.contains?(title, "snowflake stamp"),
       do: gettext("płatek śniegu"),
       else:
-        Enum.find_value(
-          [
-            {~r/\bgamestop\b/, "GameStop"},
-            {~r/\beb games\b/, "EB Games"},
-            {~r/\bpokemon center\b/, "Pokémon Center"},
-            {~r/\bcharizard stamp/, "Charizard"},
-            {~r/\bmewtwo stamp/, "Mewtwo"},
-            {~r/\bpikachu stamp/, "Pikachu"}
-          ],
-          fn {regex, name} -> if Regex.match?(regex, title), do: name end
-        )
+        named(title, [
+          {~r/\bgamestop\b/, "GameStop"},
+          {~r/\beb games\b/, "EB Games"},
+          {~r/\bpokemon center\b/, "Pokémon Center"},
+          {~r/\bcharizard stamp/, "Charizard"},
+          {~r/\bmewtwo stamp/, "Mewtwo"},
+          {~r/\bpikachu stamp/, "Pikachu"}
+        ])
   end
 
   @doc """
