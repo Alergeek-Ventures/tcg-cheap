@@ -27,8 +27,8 @@ defmodule TcgCheapWeb.Articles.Hungary.CardValue do
 
   @impl true
   def description(nil) do
-    "A kártya ára a Cardmarket trendje; a kártya oldalán a sima változat " <>
-      "legolcsóbb ajánlata áll, ha van raktáron. Példák és bolti árak."
+    "A kártya ára a Cardmarket trendje; a kártya oldalán felül a legolcsóbb " <>
+      "raktáron lévő ajánlat áll. Példák és bolti árak."
   end
 
   def description(%{rows: %{spread: spread, basis: basis}}) when is_map(spread) do
@@ -38,8 +38,8 @@ defmodule TcgCheapWeb.Articles.Hungary.CardValue do
   end
 
   def description(_no_spread) do
-    "A kártya ára a Cardmarket trendje; a kártya oldalán a sima változat " <>
-      "legolcsóbb ajánlata áll, ha van raktáron. Példák és bolti árak."
+    "A kártya ára a Cardmarket trendje; a kártya oldalán felül a legolcsóbb " <>
+      "raktáron lévő ajánlat áll. Példák és bolti árak."
   end
 
   @impl true
@@ -102,14 +102,14 @@ defmodule TcgCheapWeb.Articles.Hungary.CardValue do
       examples_heading: "Példakártyák",
       read_heading: "Hogyan olvasd az árat a kártya oldalán",
       read_shops:
-        "Felül a sima változat legolcsóbb ajánlata, ha van raktáron, és az ár értékelése; a bolt ára " <>
+        "Felül a legolcsóbb raktáron lévő ajánlat, alatta az ár értékelése; a bolt ára " <>
           "magyar boltnál szállítás nélkül, külföldi ajánlatnál a szállítással " <>
           "együtt, ha a kártyát magyar bolt is árulja, különben szállítás nélkül. " <>
           "A Cardmarket ára szállítással, ha a kártyát magyar bolt is árulja; ha csak " <>
           "külföldi boltok, szállítás nélkül. A kártyák listáján az ár a trend, mindig " <>
           "szállítás nélkül.",
       read_abroad:
-        "Felül a sima változat legolcsóbb ajánlata a külföldi boltból, ha van raktáron, és az ár " <>
+        "Felül a külföldi boltok legolcsóbb raktáron lévő ajánlata, alatta az ár " <>
           "értékelése; a szállítást az ajánlatnál látod. A Cardmarket ára szállítás " <>
           "nélkül, ha a kártyát csak külföldi boltok árulják; ha magyar bolt is, " <>
           "szállítással.",

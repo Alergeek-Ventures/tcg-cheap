@@ -113,14 +113,14 @@ defmodule TcgCheapWeb.Articles.Croatia.CardValue do
   # reference follows the card's own offers. A market without one reads prices
   # from abroad only, so the offer and the reference are both bare.
   defp lead(:shops) do
-    "Vrijednost karte vidiš na njezinoj stranici: gore je najniža ponuda obične verzije, ako je na stanju, s " <>
-      "ocjenom cijene, a trend Cardmarketa stoji uz nju kao referenca. Na popisu karata " <>
+    "Vrijednost karte vidiš na njezinoj stranici: gore je najniža ponuda na stanju, a ispod nje " <>
+      "ocjena cijene; trend Cardmarketa stoji uz nju kao referenca. Na popisu karata " <>
       "cijena je trend. Ako karte nema nijedna trgovina, ostaje samo trend."
   end
 
   defp lead(_abroad) do
-    "Vrijednost karte vidiš na njezinoj stranici: gore je najniža ponuda obične verzije, ako je na stanju, s " <>
-      "ocjenom cijene, a trend Cardmarketa stoji uz nju kao referenca. Pojedinačne " <>
+    "Vrijednost karte vidiš na njezinoj stranici: gore je najniža ponuda na stanju, a ispod nje " <>
+      "ocjena cijene; trend Cardmarketa stoji uz nju kao referenca. Pojedinačne " <>
       "karte u našim podacima prodaju samo trgovine iz inozemstva. Ako karte nema " <>
       "nijedna trgovina, ostaje samo trend."
   end
