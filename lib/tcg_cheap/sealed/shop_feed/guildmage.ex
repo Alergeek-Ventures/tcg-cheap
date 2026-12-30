@@ -1,19 +1,21 @@
 defmodule TcgCheap.Sealed.ShopFeed.Guildmage do
   @moduledoc """
-  Reads the Pokémon category of guildmage.pl, a Next.js storefront that renders
-  its product cards on the server: the category's `feed_path` with `?page=N`
-  from 1 to the `totalPages` the page's pagination data states, which must not
-  exceed `max_pages`. The pagination data also states the category's size
-  (`totalElements`); it must stay the same on every page and match the distinct
-  products read, so a missing or shifted page fails the fetch.
+  Reads the Pokémon products of guildmage.pl, a Next.js storefront that renders
+  its product cards on the server: the shop's search narrowed to the game
+  (`feed_path`) with `page=N` from 1 to the `totalPages` the page's pagination
+  data states, which must not exceed `max_pages`. The pagination data also
+  states the list's size (`totalElements`); it must stay the same on every page
+  and match the distinct products read, so a missing or shifted page fails the
+  fetch. The category page itself shows only its first products, without
+  pagination data.
 
   A product counts when it is sealed Pokémon
   (`TcgCheap.Sealed.ShopFeed.sealed_pokemon?/2` on its name and the game the
-  card names). The category lists only products in stock and drops a sold-out one
-  (checked 2026-12-23: every listed product read was `InStock` on its page, every
-  one in the sitemap but not listed was `OutOfStock`), so a card with no stock
-  label is in stock; the shop's former labels, "Dostępne N szt." and "Brak w
-  magazynie", are still read. Prices are in złoty; the product id is the number
+  card names). The search lists only products in stock unless its switch "Tylko
+  dostępne" (only available), on by default, is turned off (checked 2026-12-30),
+  so a card with no stock label is in stock when it has the button that adds it
+  to the cart, and cannot be read without one; the shop's former labels,
+  "Dostępne N szt." and "Brak w magazynie", are still read. Prices are in złoty; the product id is the number
   closing the product's slug. Images are the shop's BaseLinker pictures,
   unwrapped from the Next.js image proxy. There is no EAN. See
   `TcgCheap.Sealed.ShopFeed` for the shared limits.
@@ -30,6 +32,7 @@ defmodule TcgCheap.Sealed.ShopFeed.Guildmage do
   @price ~r/\A([0-9]{1,7}),([0-9]{2}) zł\z/u
   @available ~r/\ADostępne [0-9]{1,6} szt\.\z/u
   @spaces ~r/\s+/u
+  @buy_button "button[aria-label='Dodaj do koszyka']"
 
   @impl true
   def image_hosts(%Shop{}), do: [@cdn]
@@ -111,8 +114,9 @@ defmodule TcgCheap.Sealed.ShopFeed.Guildmage do
     chip = product |> Floki.find(".MuiChip-label") |> Floki.text() |> String.trim()
 
     cond do
-      chip == "" or Regex.match?(@available, chip) -> {:ok, true}
+      Regex.match?(@available, chip) -> {:ok, true}
       chip == "Brak w magazynie" -> {:ok, false}
+      chip == "" and Floki.find(product, @buy_button) != [] -> {:ok, true}
       true -> :error
     end
   end

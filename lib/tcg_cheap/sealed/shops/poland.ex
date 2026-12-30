@@ -1229,7 +1229,7 @@ defmodule TcgCheap.Sealed.Shops.Poland do
       name: "Guildmage",
       host: "guildmage.pl",
       source: Guildmage,
-      feed_path: "/pokemon",
+      feed_path: "/search?game=pokemon",
       max_pages: 4,
       shipping_from: nil,
       free_shipping_from: nil,
