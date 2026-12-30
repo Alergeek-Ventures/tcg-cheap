@@ -299,11 +299,12 @@ defmodule TcgCheap.Cards.Matcher do
   def explain(offer, index),
     do: offer |> parse() |> with_joined_code(offer, index) |> explain_parsed(index)
 
-  # "(PRE106)" is read as "(PRE 106)" when PRE is a set's code and nothing else
-  # numbers the card.
+  # "(PRE106)" is read as "(PRE 106)" when PRE is a set's code and the title holds
+  # no other number, which could be the card's ("Eevee 107 (PRE106)").
   defp with_joined_code(%{code: nil, total: nil} = parsed, offer, index) do
     with [joined, code, number] <-
            Regex.run(CompiledRegex.get(fn -> ~r/\(([A-Z]{3})(\d{1,3})\)/ end), offer.title),
+         false <- offer.title |> String.replace(joined, "") |> String.match?(~r/\d/),
          true <- Enum.any?(index.sets, &(&1.base_abbreviation == String.downcase(code))) do
       parse(%{offer | title: String.replace(offer.title, joined, "(#{code} #{number})")})
     else
