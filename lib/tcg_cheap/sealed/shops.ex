@@ -52,6 +52,7 @@ defmodule TcgCheap.Sealed.Shops do
     Unas,
     WooCommerce,
     WooCommerceExport,
+    Xzone,
     ZberiVse,
     ZboziFeed
   }
@@ -135,6 +136,7 @@ defmodule TcgCheap.Sealed.Shops do
     Starweb,
     TcgPark,
     Unas,
+    Xzone,
     ZberiVse,
     ZboziFeed
   ]
