@@ -100,7 +100,8 @@ defmodule TcgCheap.Sealed.Kinds do
 
   @doc """
   The kind of a Cardmarket product. Multi-unit cases and displays of tins or
-  blisters become `:case`, whatever their category (a pencil case is none); a
+  blisters become `:case`, whatever their category (a pencil case is none, nor
+  one that holds cards or damage counters, nor a detective's "Case File"); a
   "Display Set" or a "… Display Gift Box" is one box with a stand that shows a
   card off, not a display of many.
   """
@@ -109,10 +110,20 @@ defmodule TcgCheap.Sealed.Kinds do
     words = name |> String.downcase() |> String.split(@non_word, trim: true)
 
     cond do
-      "case" in words and "pencil" not in words -> :case
+      case_of_units?(words) -> :case
       category_id != @display and display_of_units?(words) -> :case
       true -> category_kind(category_id, words)
     end
+  end
+
+  defp case_of_units?(words) do
+    pairs = Enum.chunk_every(words, 2, 1)
+
+    "case" in words and
+      not Enum.any?(
+        [~w(pencil case), ~w(counter case), ~w(card case), ~w(case file), ~w(the case)],
+        &(&1 in pairs)
+      )
   end
 
   defp display_of_units?(words) do
