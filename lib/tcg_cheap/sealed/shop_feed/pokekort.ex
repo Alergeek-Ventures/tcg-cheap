@@ -28,7 +28,8 @@ defmodule TcgCheap.Sealed.ShopFeed.Pokekort do
   # the search instead of running into the regex's match limit.
   @record ~r/\{id:"([0-9a-f-]{36})",seller_id:(?>.*?,stock:(\d+),)(?>.*?,language:"([^"]*)",)(?>.*?,price_ore:(\d+),)(?>.*?,product_type:"([^"]*)")/s
   @price ~r/\A(\d{1,3}(?: \d{3})*) kr\z/
-  @language_mark ~r/\([A-Z]{2,3}\)/
+  # The marks the matcher reads as a language; "(ETB)" is none.
+  @language_mark ~r/\((?:ENG|JPN?|CHN|CN|KOR|KR)\)/
   @accessory "tillbehor"
 
   @impl true
