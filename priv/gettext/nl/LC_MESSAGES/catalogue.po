@@ -1978,7 +1978,7 @@ msgstr "Espeon (holokaart)"
 
 #. promo card
 msgid "First Partner promo card (3 of 9, random)"
-msgstr "First Partner-promokaart (3 van 9, willekeurig)"
+msgstr "First Partner (3 van 9, willekeurig)"
 
 #. promo card
 msgid "Flareon (karta holo)"
@@ -1986,7 +1986,7 @@ msgstr "Flareon (holokaart)"
 
 #. promo card
 msgid "Foil promo, one of four: N's Darmanitan, Iono's Kilowattrel, Lillie's Ribombee, Hop's Snorlax"
-msgstr "foil promo, een van vier: N's Darmanitan, Iono's Kilowattrel, Lillie's Ribombee, Hop's Snorlax"
+msgstr "foil, een van vier: N's Darmanitan, Iono's Kilowattrel, Lillie's Ribombee, Hop's Snorlax"
 
 #. promo card
 msgid "Glaceon (karta holo)"
@@ -2102,11 +2102,11 @@ msgstr "Mega Charizard X ex of Mega Charizard Y ex"
 
 #. promo card
 msgid "one of four foil promos: Chien-Pao, Gouging Fire, Indeedee or Magneton"
-msgstr "een van vier foil promo's: Chien-Pao, Gouging Fire, Indeedee of Magneton"
+msgstr "foil, een van vier: Chien-Pao, Gouging Fire, Indeedee of Magneton"
 
 #. promo card
 msgid "one of four unique foil promos: Ethan's Typhlosion, Misty's Gyarados, Team Rocket's Mimikyu, Team Rocket's Tyranitar"
-msgstr "een van vier unieke foil promo's: Ethan's Typhlosion, Misty's Gyarados, Team Rocket's Mimikyu, Team Rocket's Tyranitar"
+msgstr "foil, een van vier unieke: Ethan's Typhlosion, Misty's Gyarados, Team Rocket's Mimikyu, Team Rocket's Tyranitar"
 
 #. promo card
 msgid "Pikachu ex (2 różne, po 1)"
@@ -2122,11 +2122,11 @@ msgstr "Squirtle (holo, Poké Ball-patroon; 1 op 99 met Master Ball-patroon)"
 
 #. promo card
 msgid "Stamped promo card (Sprigatito, Fuecoco or Quaxly, one at random)"
-msgstr "gestempelde promokaart (Sprigatito, Fuecoco of Quaxly, een willekeurige)"
+msgstr "met stempel (Sprigatito, Fuecoco of Quaxly, een willekeurige)"
 
 #. promo card
 msgid "Stellar Tera foil promo (random: Eevee or an Eeveelution ex, 1 of 9)"
-msgstr "Stellar Tera foil promo (willekeurig: Eevee of een Eeveelution ex, 1 van 9)"
+msgstr "Stellar Tera foil (willekeurig: Eevee of een Eeveelution ex, 1 van 9)"
 
 #. promo card
 msgid "Sylveon (karta holo)"

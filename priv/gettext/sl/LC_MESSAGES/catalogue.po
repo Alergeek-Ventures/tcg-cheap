@@ -2350,7 +2350,7 @@ msgstr "Espeon (karta holo)"
 
 #. promo card
 msgid "First Partner promo card (3 of 9, random)"
-msgstr "promo karta First Partner (3 od 9, naključne)"
+msgstr "First Partner (3 od 9, naključne)"
 
 #. promo card
 msgid "Flareon (karta holo)"
@@ -2358,7 +2358,7 @@ msgstr "Flareon (karta holo)"
 
 #. promo card
 msgid "Foil promo, one of four: N's Darmanitan, Iono's Kilowattrel, Lillie's Ribombee, Hop's Snorlax"
-msgstr "foil promo karta, ena od štirih: N's Darmanitan, Iono's Kilowattrel, Lillie's Ribombee, Hop's Snorlax"
+msgstr "foil, ena od štirih: N's Darmanitan, Iono's Kilowattrel, Lillie's Ribombee, Hop's Snorlax"
 
 #. promo card
 msgid "Glaceon (karta holo)"
@@ -2498,11 +2498,11 @@ msgstr "Mega Charizard X ex ali Mega Charizard Y ex"
 
 #. promo card
 msgid "one of four foil promos: Chien-Pao, Gouging Fire, Indeedee or Magneton"
-msgstr "ena od štirih foil promo kart: Chien-Pao, Gouging Fire, Indeedee ali Magneton"
+msgstr "foil, ena od štirih: Chien-Pao, Gouging Fire, Indeedee ali Magneton"
 
 #. promo card
 msgid "one of four unique foil promos: Ethan's Typhlosion, Misty's Gyarados, Team Rocket's Mimikyu, Team Rocket's Tyranitar"
-msgstr "ena od štirih edinstvenih foil promo kart: Ethan's Typhlosion, Misty's Gyarados, Team Rocket's Mimikyu, Team Rocket's Tyranitar"
+msgstr "foil, ena od štirih edinstvenih: Ethan's Typhlosion, Misty's Gyarados, Team Rocket's Mimikyu, Team Rocket's Tyranitar"
 
 #. promo card
 msgid "Pikachu ex (2 różne, po 1)"
@@ -2518,11 +2518,11 @@ msgstr "Squirtle (holo, vzorec Poké Ball; 1 od 99 ima vzorec Master Ball)"
 
 #. promo card
 msgid "Stamped promo card (Sprigatito, Fuecoco or Quaxly, one at random)"
-msgstr "promo karta z žigom (Sprigatito, Fuecoco ali Quaxly, ena naključno)"
+msgstr "z žigom (Sprigatito, Fuecoco ali Quaxly, ena naključno)"
 
 #. promo card
 msgid "Stellar Tera foil promo (random: Eevee or an Eeveelution ex, 1 of 9)"
-msgstr "Stellar Tera foil promo karta (naključna: Eevee ali ex evolucija Eeveeja, 1 od 9)"
+msgstr "Stellar Tera foil (naključna: Eevee ali ex evolucija Eeveeja, 1 od 9)"
 
 #. promo card
 msgid "Sylveon (karta holo)"
