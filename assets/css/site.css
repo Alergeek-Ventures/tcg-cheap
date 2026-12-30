@@ -1833,7 +1833,7 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
 .guide-world .boosters-set-tag .fluent-icon { block-size: .875rem; inline-size: .875rem; }
 .guide-world .boosters-set-price { align-items: center; color: var(--ink); display: flex; gap: .5rem; min-inline-size: 0; text-decoration: none; }
 .guide-world .boosters-set-bar { background: var(--ink); block-size: .875rem; border-radius: 0 4px 4px 0; flex: none; inline-size: max(2px, calc(var(--share) * (100% - 4.5rem))); }
-.guide-world .boosters-set-price strong { font: 700 1.0625rem/1 "Barlow Condensed", sans-serif; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.guide-world .boosters-set-price strong { font: 700 1.0625rem/1 "Barlow Condensed", sans-serif; font-variant-numeric: tabular-nums; }
 .guide-world .boosters-set-etb { color: var(--muted); font-size: .8125rem; }
 .guide-world .boosters-set-etb a { color: var(--ink); }
 .guide-world a.boosters-set-price:active strong { color: var(--orange); }

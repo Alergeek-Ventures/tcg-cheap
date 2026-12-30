@@ -58,12 +58,24 @@ defmodule TcgCheapWeb.SEO.BoosterPrices do
         "Booster z ostatnich angielskich setów kosztuje dziś od %{price} (%{product}, %{shop}).",
         price: Format.price(cheapest.verdict.cheapest.price),
         product: cheapest.product.name,
-        shop: OfferComponents.priced_shop_name(cheapest.verdict.cheapest)
+        shop: quoted_shop(cheapest.verdict.cheapest)
       ),
       gettext("Najnowszy set w sklepach, %{set}: od %{price}.",
         set: newest.product.set_name,
-        price: Format.price(newest.verdict.cheapest.price)
+        price: newest_price(newest.verdict.cheapest)
       )
     ]
+  end
+
+  defp quoted_shop(offer),
+    do: OfferComponents.quoted_shop_name(offer, OfferComponents.delivered_term(offer))
+
+  # Named without its shop, so it says when a shop abroad's delivery is in it.
+  defp newest_price(offer) do
+    price = Format.price(offer.price)
+
+    if OfferComponents.delivered_term(offer),
+      do: price <> " " <> gettext("z dostawą"),
+      else: price
   end
 end

@@ -139,7 +139,7 @@ defmodule TcgCheapWeb.SEO.Expansion do
       gettext("Booster %{expansion}: przedsprzedaż od %{price} – %{shop}.",
         expansion: name,
         price: Format.price(cheapest.price),
-        shop: OfferComponents.priced_shop_name(cheapest)
+        shop: OfferComponents.quoted_shop_name(cheapest, OfferComponents.delivered_term(cheapest))
       )
 
   defp booster_sentence(name, %{verdict: %{cheapest: cheapest}}),
@@ -147,7 +147,7 @@ defmodule TcgCheapWeb.SEO.Expansion do
       gettext("Booster %{expansion}: najtaniej teraz %{price} – %{shop}.",
         expansion: name,
         price: Format.price(cheapest.price),
-        shop: OfferComponents.priced_shop_name(cheapest)
+        shop: OfferComponents.quoted_shop_name(cheapest, OfferComponents.delivered_term(cheapest))
       )
 
   @doc """
