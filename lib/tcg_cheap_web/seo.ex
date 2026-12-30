@@ -90,13 +90,16 @@ defmodule TcgCheapWeb.SEO do
   @doc """
   The first sentences that fit a search result's snippet; a `nil` sentence is
   left out. A sentence given as a list of wordings, longest first, is the first
-  of them that fits.
+  of them that fits; the first sentence always stays, in its last wording when
+  none fits.
   """
   @spec fit_description([String.t() | [String.t(), ...] | nil, ...]) :: String.t()
-  def fit_description([first | rest]) do
-    rest
-    |> Enum.reject(&is_nil/1)
-    |> Enum.reduce_while(first, fn wordings, description ->
+  def fit_description(sentences) do
+    [first | rest] = Enum.reject(sentences, &is_nil/1)
+    first = List.wrap(first)
+    opening = Enum.find(first, List.last(first), &(String.length(&1) <= @description_limit))
+
+    Enum.reduce_while(rest, opening, fn wordings, description ->
       longer =
         wordings
         |> List.wrap()
