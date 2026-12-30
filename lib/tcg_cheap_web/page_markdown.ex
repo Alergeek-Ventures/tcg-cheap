@@ -1055,7 +1055,7 @@ defmodule TcgCheapWeb.PageMarkdown do
   defp cheapest_offer(cheapest, preorder?) do
     values = [
       price: Format.price(cheapest.price),
-      shop: OfferComponents.priced_shop_name(cheapest)
+      shop: OfferComponents.quoted_shop_name(cheapest, OfferComponents.delivered_term(cheapest))
     ]
 
     if preorder?,
@@ -1147,7 +1147,7 @@ defmodule TcgCheapWeb.PageMarkdown do
       |> Enum.sort_by(&{not &1.in_stock, not &1.preorder})
       |> Enum.map(fn offer ->
         [
-          link(offer_shop(offer), OfferComponents.offer_url(offer)),
+          link(offer_shop(offer, compared[offer.id]), OfferComponents.offer_url(offer)),
           Format.price(compared[offer.id] || offer.price),
           availability(offer, today)
         ]
@@ -1155,9 +1155,10 @@ defmodule TcgCheapWeb.PageMarkdown do
     )
   end
 
-  # As on the HTML page, a shop abroad's price includes its delivery:
-  # "Bangerpack (z wysyłką ze Szwecji)".
-  defp offer_shop(offer), do: shop_with_note(offer, OfferComponents.delivered_term(offer))
+  # With the shop's delivery as the HTML row states it: "Skład Gier (dostawa od
+  # 14,99 zł)", "Bangerpack (wysyłka ze Szwecji · w tym dostawa 53,22 zł)".
+  defp offer_shop(offer, compared),
+    do: shop_with_note(offer, OfferComponents.offer_delivery_line(offer, compared))
 
   # A price with delivery in it has no delivery column to say that it holds the
   # import charges too.
