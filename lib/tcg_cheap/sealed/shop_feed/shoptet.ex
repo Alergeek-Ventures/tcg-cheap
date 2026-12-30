@@ -23,7 +23,10 @@ defmodule TcgCheap.Sealed.ShopFeed.Shoptet do
   A card showing a variant code (`product/variant`) that would be an offer in
   stock costs one more request: the product's page, which lists the variants
   and takes the cheapest variant that can be bought as new: one whose name
-  states no damage and holds none of the shop's `excluded_title_phrases`. Images
+  states no damage and holds none of the shop's `excluded_title_phrases`. When
+  every new variant is sold out, the offer is out of stock at the cheapest one's
+  price; a product with no new variant, or whose page cannot be read, is not an
+  offer. Images
   (`data-micro-image`) come from the shop's host or Shoptet's CDN
   (`cdn.myshoptet.com`);
   listings carry no EAN. The pages must form a complete listing, the total
@@ -57,8 +60,8 @@ defmodule TcgCheap.Sealed.ShopFeed.Shoptet do
   # shops put the damage or live-opening warning only on a badge.
   @unsafe_flags ~r/\b(?:rip ?(?:and )?ship|poskozen\w*|poskod\w*|kosmeticke vady|kosmeticka vada|natrzen\w*|promack\w*|vadn\w*|vad[auy]?|vadou|vadami|opotreb\w*|defekt\w*|oder\w*|odren\w*|vryp\w*|narazen\w*|dirk\w*|praskl\w*|roztrz\w*|skrab\w*|bez folie|rozbalen\w*|otevren\w*|otevir\w*|open box|opened|used|b ware|damaged|2 jakost|druha jakost|serult|bontott|hasznalt|hibas)\b/
 
-  # Failed variant-page requests after which the shop's remaining cards keep
-  # the listing's price and stock.
+  # Failed variant-page requests after which the shop's remaining variant pages
+  # are not asked for, and their cards left out.
   @max_failed_pages 3
   @variant_key ~r/\A\d+(?:-\d+)*\z/
 
@@ -101,21 +104,22 @@ defmodule TcgCheap.Sealed.ShopFeed.Shoptet do
   # A card of a product with variants prices its cheapest variant, which may
   # be sold out or a damaged copy. For such a card that would be an offer in
   # stock, the product's page names the variants: the card then takes the
-  # cheapest one a buyer can get as new, or is out of stock when there is
-  # none. A page that cannot be read leaves the card as it is: the card's own
-  # price and stock are still the best reading. A product is asked for once
-  # per fetch however many listings show it, and once `@max_failed_pages`
-  # requests have failed the shop's other cards are not asked for.
+  # cheapest one a buyer can get as new, or is out of stock at the cheapest new
+  # one's price. A card with no new variant is left out, and so is one whose
+  # page cannot be read: its price may be a damaged copy's. A product is asked
+  # for once per fetch however many listings show it, and once
+  # `@max_failed_pages` requests have failed the shop's other cards are not
+  # asked for.
   defp buyable_variants(shop, products, req_options) do
     initial = %{pages: %{}, failed: 0}
 
     {products, state} =
-      Enum.map_reduce(products, initial, fn {kind, product} = tagged, state ->
+      Enum.flat_map_reduce(products, initial, fn {kind, product} = tagged, state ->
         if product.variants? and offer_in_stock?(shop, tagged) do
           {state, page} = variant_page(shop, kind, product, state, req_options)
-          {{kind, apply_variant(product, page)}, state}
+          {for(product <- with_page(product, page), do: {kind, product}), state}
         else
-          {tagged, state}
+          {[tagged], state}
         end
       end)
 
@@ -132,25 +136,45 @@ defmodule TcgCheap.Sealed.ShopFeed.Shoptet do
         {state, :skipped}
 
       :error ->
-        page = cheapest_variant(shop, kind, product.path, req_options)
+        page = new_variant(shop, kind, product.path, req_options)
         failed = if page == :failed, do: state.failed + 1, else: state.failed
         {%{state | pages: Map.put(state.pages, product.id, page), failed: failed}, page}
     end
   end
 
-  defp apply_variant(product, {:ok, variant}), do: with_variant(product, variant)
-  defp apply_variant(product, _unread), do: product
+  # The product page's price replaces the card's, so the card's shown price
+  # (its cheapest variant's) no longer applies.
+  defp with_page(product, {:ok, %{price: price, available?: available?}}),
+    do: [
+      %{
+        product
+        | price: Decimal.to_string(price, :normal),
+          in_stock: available?,
+          shown_price: nil
+      }
+    ]
+
+  defp with_page(product, :none), do: [product]
+  defp with_page(_product, {:ok, nil}), do: []
+  defp with_page(_product, unread) when unread in [:failed, :malformed, :skipped], do: []
 
   defp log_variant_pages(shop, pages, failed) do
     counts = pages |> Map.values() |> Enum.frequencies_by(&elem_tag/1)
     without = Map.get(counts, :none, 0)
+    malformed = Map.get(counts, :malformed, 0)
 
     if failed > 0 do
       Logger.warning(
-        "sealed fetch #{shop.key}: #{failed} variant page requests failed" <>
-          if(failed >= @max_failed_pages, do: ", the remaining ones not asked for", else: "")
+        "sealed fetch #{shop.key}: #{failed} variant page requests failed, their cards left out" <>
+          if(failed >= @max_failed_pages, do: " with those not asked for", else: "")
       )
     end
+
+    if malformed > 0,
+      do:
+        Logger.warning(
+          "sealed fetch #{shop.key}: #{malformed} variant pages malformed, their cards left out"
+        )
 
     if without > 0,
       do: Logger.debug("sealed fetch #{shop.key}: #{without} variant pages without variants")
@@ -163,33 +187,24 @@ defmodule TcgCheap.Sealed.ShopFeed.Shoptet do
     match?({:ok, [%{in_stock: true}]}, normalize(shop, tagged))
   end
 
-  defp with_variant(product, nil), do: %{product | in_stock: false}
-
-  # The product page's price replaces the card's, so the card's shown price
-  # (its cheapest variant's) no longer applies.
-  defp with_variant(product, %{price: price}),
-    do: %{
-      product
-      | price: Decimal.to_string(price, :normal),
-        in_stock: true,
-        shown_price: nil
-    }
-
-  # `{:ok, nil}`: the page lists variants and none can be bought as new.
+  # `{:ok, variant}`: the cheapest new variant on sale, else the cheapest new
+  # one sold out; `{:ok, nil}`: the page lists variants and none is new.
   # `:failed`: the request or the page could not be read (a journal keeps that
-  # too, so a later step of the fetch does not ask again); `:none`: the page
-  # has no variants (a code that merely contains a `/`, like a card number).
-  defp cheapest_variant(shop, kind, path, req_options) do
+  # too, so a later step of the fetch does not ask again); `:malformed`: the
+  # page lists variants that cannot be read; `:none`: the page has no variants
+  # (a code that merely contains a `/`, like a card number).
+  defp new_variant(shop, kind, path, req_options) do
     with {:ok, response} <- ShopFeed.get(shop, path, [], req_options, optional: true),
          {:ok, document} <- ShopFeed.html(response) do
       case variants(document, kind) do
         {:ok, [_ | _] = variants} ->
-          {:ok,
-           variants
-           |> Enum.filter(&(&1.available? and not unsafe_variant?(shop, &1.name)))
-           |> Enum.min_by(& &1.price, Decimal, fn -> nil end)}
+          new = Enum.reject(variants, &unsafe_variant?(shop, &1.name))
+          {:ok, cheapest(Enum.filter(new, & &1.available?)) || cheapest(new)}
 
-        _none ->
+        :error ->
+          :malformed
+
+        :none ->
           :none
       end
     else
@@ -197,12 +212,15 @@ defmodule TcgCheap.Sealed.ShopFeed.Shoptet do
     end
   end
 
+  defp cheapest(variants), do: Enum.min_by(variants, & &1.price, Decimal, fn -> nil end)
+
   # Where Shoptet's product page lists the variants: the options of a
   # variant select and the radio buttons of a variant list (price in
   # `data-customerprice`; a variant that cannot be ordered carries
   # `data-disable-button`), or, for a product told apart by parameters, the
   # `necessaryVariantData` of its script, keyed `parameter-value` after the
-  # parameter selects' options.
+  # parameter selects' options. `:none` when the page lists none, `:error` when
+  # one of them cannot be read.
   defp variants(document, kind) do
     case Floki.find(
            document,
@@ -249,7 +267,8 @@ defmodule TcgCheap.Sealed.ShopFeed.Shoptet do
       variants = Enum.map(data, fn {key, entry} -> split_variant(document, key, entry, kind) end)
       if Enum.all?(variants, & &1), do: {:ok, variants}, else: :error
     else
-      _ -> :error
+      {:error, _reason} -> :error
+      _no_variants -> :none
     end
   end
 
