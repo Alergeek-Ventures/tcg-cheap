@@ -15,14 +15,21 @@ defmodule TcgCheap.Sealed.Stock do
   price, cheapest first, each at the price its row shows: its in-stock offers'
   when it has any, else its pre-orders' (as `TcgCheap.Sealed.Summary` rates
   them).
+  """
+  @spec in_stock_ids(Market.t(), DateTime.t()) :: MapSet.t(Ecto.UUID.t())
+  def in_stock_ids(%Market{} = market, %DateTime{}), do: market_stock(market).in_stock
+
+  @doc """
+  The products some shop of the market sells now at a compared price, from
+  stock or as a pre-order.
 
   This is the one rule behind where a product is indexed outside Poland: its
   page's robots meta and alternates (`TcgCheapWeb.SEO.Product`) and the
   region's sitemap (`TcgCheapWeb.CrawlController`) both read this set, so
   they name the same products.
   """
-  @spec in_stock_ids(Market.t(), DateTime.t()) :: MapSet.t(Ecto.UUID.t())
-  def in_stock_ids(%Market{} = market, %DateTime{}), do: market_stock(market).in_stock
+  @spec offered_ids(Market.t(), DateTime.t()) :: MapSet.t(Ecto.UUID.t())
+  def offered_ids(%Market{} = market, %DateTime{}), do: market_stock(market).offered
 
   @doc """
   The filter for products in stock in the market: the stored availability
@@ -98,6 +105,7 @@ defmodule TcgCheap.Sealed.Stock do
       %{
         in_stock: MapSet.new(in_stock, & &1.product_id),
         preorder: MapSet.new(preorders, & &1.product_id),
+        offered: MapSet.new(offers, & &1.product_id),
         priced: priced(offers)
       }
     end)

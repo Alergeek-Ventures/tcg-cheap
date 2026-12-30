@@ -1,8 +1,9 @@
 defmodule TcgCheapWeb.SEO.Product do
   @moduledoc """
   Search metadata of a product's page. Poland indexes every product page;
-  another region only a product its shops have in stock now (a page without
-  an offer there would be thin), and only then are the two alternates.
+  another region only a product its shops sell now, a pre-order included (a
+  page without an offer there would be thin), and only then are the two
+  alternates.
 
   `social_image` is the designed link-preview card
   (`TcgCheapWeb.SocialImage.Product`), not the product photo, which stays in
@@ -87,7 +88,7 @@ defmodule TcgCheapWeb.SEO.Product do
         do: %{offer | price: price}
   end
 
-  # The set the region's sitemap lists (`Stock.in_stock_ids/2`), not the page's
+  # The set the region's sitemap lists (`Stock.offered_ids/2`), not the page's
   # own offers, so that a page and its sitemap entry follow one source: the
   # sitemap catches up with a changed set within a minute. That set is a shared
   # read, as old as its cache entry, while the offers and the Product block
@@ -95,7 +96,7 @@ defmodule TcgCheapWeb.SEO.Product do
   # that long say otherwise than the offers shown.
   defp indexed?(%Region{} = region, page) do
     Region.poland?(region) or
-      MapSet.member?(Stock.in_stock_ids(region.market, DateTime.utc_now()), page.product.id)
+      MapSet.member?(Stock.offered_ids(region.market, DateTime.utc_now()), page.product.id)
   end
 
   # The expansion's list sits between all products and the product.

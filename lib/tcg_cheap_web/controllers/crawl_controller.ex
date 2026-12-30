@@ -12,7 +12,6 @@ defmodule TcgCheapWeb.CrawlController do
     Market,
     ProductFacets,
     ShopDirectory,
-    Shops,
     Sitemap,
     Stock
   }
@@ -30,7 +29,7 @@ defmodule TcgCheapWeb.CrawlController do
   }
 
   # Every region's pages: each lists its home page, card list and set pages
-  # alike; a product page where its region's shops have it in stock now
+  # alike; a product page where its region's shops sell it now
   # (`TcgCheapWeb.SEO.Product.metadata/1`), and the Polish articles. Card
   # pages only in Poland's, where the card is in stock: elsewhere they are
   # indexed too (`TcgCheapWeb.SEO.Single.metadata/1`) and their set pages link
@@ -52,7 +51,7 @@ defmodule TcgCheapWeb.CrawlController do
 
   # The bodies are a whole-site read that changes with the nightly fetches and
   # crawlers request them often, so they are shared like the other whole-site reads.
-  # A body lists the products its region has in stock (`Stock.in_stock_ids/2`),
+  # A body lists the products its region's shops sell (`Stock.offered_ids/2`),
   # which the product pages read too: it is read again, at most once a minute,
   # when that set has changed, instead of naming products their pages no longer index.
   def region_sitemap(%{assigns: %{sitemap_region: code}} = conn, _params) do
@@ -69,10 +68,10 @@ defmodule TcgCheapWeb.CrawlController do
     |> send_resp(200, Map.fetch!(bodies, code))
   end
 
-  # The products each region outside Poland has in stock, by region code.
+  # The products each region's shops outside Poland sell, by region code.
   defp regional_stock(now) do
     for region <- Region.all(), not Region.poland?(region), into: %{} do
-      {region.code, Stock.in_stock_ids(region.market, now)}
+      {region.code, Stock.offered_ids(region.market, now)}
     end
   end
 
@@ -86,7 +85,9 @@ defmodule TcgCheapWeb.CrawlController do
 
   # Each region's sitemap body, by region code, with the regional stock they list.
   defp sitemap_bodies do
-    %{expansions: expansions, products: products, cards: cards} = listed_pages()
+    %{expansions: expansions, products: products, cards: cards, set_names: set_names} =
+      listed_pages()
+
     stock = regional_stock(DateTime.utc_now())
 
     # A product page changes when its lowest price does. Card pages get no
@@ -106,11 +107,16 @@ defmodule TcgCheapWeb.CrawlController do
             do: Enum.map(products, &{&1, product_dates[&1.id]}),
             else: regional_products(stock[region.code], region.market)
 
-        # Another region's set pages still follow the cards its shops have.
+        # Another region's set pages still follow the cards its shops have,
+        # and its products: a pre-order may start there before it does here.
         {expansions, cards} =
           if Region.poland?(region),
             do: {regional_expansions(expansions, cards), cards},
-            else: {regional_expansions(expansions, regional_cards(region)), []}
+            else:
+              {regional_expansions(
+                 expansions ++ named_expansions(products, set_names),
+                 regional_cards(region)
+               ), []}
 
         entries =
           for {location, lastmod} <-
@@ -184,26 +190,33 @@ defmodule TcgCheapWeb.CrawlController do
     |> Enum.sort()
   end
 
-  defp regional_products(in_stock, market) do
-    ids = MapSet.to_list(in_stock)
+  defp named_expansions(products, set_names) do
+    for {product, _lastmod} <- products,
+        name = set_names[product.cardmarket_expansion_id],
+        uniq: true,
+        do: {product.cardmarket_expansion_id, name}
+  end
+
+  defp regional_products(offered, market) do
+    ids = MapSet.to_list(offered)
     dates = Sitemap.product_dates(ids, market)
 
-    [query: [filter: [id: [in: ids]], select: [:slug], sort: [:slug]]]
+    [
+      query: [
+        filter: [id: [in: ids]],
+        select: [:slug, :cardmarket_expansion_id],
+        sort: [:slug]
+      ]
+    ]
     |> Sealed.list_products!()
     |> Enum.map(&{&1, dates[&1.id]})
   end
 
-  # Only products and cards a compared shop has in stock now, and their
-  # expansions' set pages: the rest of the catalogue has no offer to compare,
-  # so it stays reachable but isn't submitted.
+  # Only products a compared shop sells now, a pre-order included, cards one
+  # has in stock, and their expansions' set pages: the rest of the catalogue
+  # has no offer to compare, so it stays reachable but isn't submitted.
   defp listed_pages do
-    ids =
-      DateTime.utc_now()
-      |> Sealed.current_offers(:all, select: [:product_id, :price, :market_prices, :in_stock])
-      |> Enum.filter(&(&1.in_stock and &1.product_id != nil))
-      |> Shops.compared()
-      |> Enum.map(& &1.product_id)
-      |> Enum.uniq()
+    ids = Market.poland() |> Stock.offered_ids(DateTime.utc_now()) |> MapSet.to_list()
 
     products =
       Sealed.list_products!(
@@ -215,14 +228,13 @@ defmodule TcgCheapWeb.CrawlController do
       )
 
     # Set pages under the names they are shown with: named expansions only.
-    in_stock = MapSet.new(products, & &1.cardmarket_expansion_id)
-
-    sealed_sets =
+    set_names =
       %{query: "", kind: nil, edition: nil, expansion: nil}
       |> ProductFacets.read(Market.poland())
       |> Map.fetch!(:expansions)
-      |> Enum.filter(&MapSet.member?(in_stock, &1.id))
       |> Map.new(&{&1.id, &1.name})
+
+    sealed_sets = Map.take(set_names, Enum.map(products, & &1.cardmarket_expansion_id))
 
     cards = Cards.Guide.sitemap_cards(Market.poland())
 
@@ -234,7 +246,7 @@ defmodule TcgCheapWeb.CrawlController do
       |> Map.merge(sealed_sets)
       |> Enum.sort()
 
-    %{expansions: expansions, products: products, cards: cards}
+    %{expansions: expansions, products: products, cards: cards, set_names: set_names}
   end
 
   # A map of the guide for AI agents (llmstxt.org), in English as it covers every
@@ -265,7 +277,7 @@ defmodule TcgCheapWeb.CrawlController do
 
     ## Optional
 
-    - [Sitemap](#{url(~p"/sitemap.xml")}): each country's pages, with its set pages and the products its shops have in stock; single card pages are listed for Poland only
+    - [Sitemap](#{url(~p"/sitemap.xml")}): each country's pages, with its set pages and the products its shops have in stock or on pre-order; single card pages are listed for Poland only
     """
   end
 
@@ -319,7 +331,7 @@ defmodule TcgCheapWeb.CrawlController do
     |> Enum.map_join("\n", fn {id, name} ->
       counts =
         [
-          Map.get(products, id) && "sealed products in stock: #{products[id]}",
+          Map.get(products, id) && "sealed products in stock or on pre-order: #{products[id]}",
           Map.get(cards, id) && "cards in stock: #{cards[id]}"
         ]
         |> Enum.reject(&is_nil/1)
