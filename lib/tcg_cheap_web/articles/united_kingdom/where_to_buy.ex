@@ -170,7 +170,9 @@ defmodule TcgCheapWeb.Articles.UnitedKingdom.WhereToBuy do
     do: "We found no price for a standard English booster today."
 
   defp lead_none(_domestic),
-    do: "We checked %{shops} UK shops and found no price for a standard English booster today."
+    do:
+      "None of the %{shops} UK shops on our list has a price for a standard " <>
+        "English booster today."
 
   defp domestic_shops(1), do: "UK shop"
   defp domestic_shops(_count), do: "UK shops"
