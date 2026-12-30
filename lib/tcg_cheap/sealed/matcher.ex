@@ -2083,14 +2083,18 @@ defmodule TcgCheap.Sealed.Matcher do
   defp drop_series_codes([token | rest]), do: [token | drop_series_codes(rest)]
   defp drop_series_codes([]), do: []
 
-  # A decimal code is two numbers ("SV10.5" is "sv 10 5").
+  # A decimal code is two numbers ("SV10.5" is "sv 10 5"). A number before
+  # "pack" is the title's own: "(SV04) 3-Pack Blister".
   defp drop_code_numbers([number | rest] = tokens) do
     if Regex.match?(CompiledRegex.get(fn -> ~r/\A\d{1,2}\z/ end), number),
-      do: drop_code_numbers(rest),
+      do: drop_more_numbers(rest),
       else: tokens
   end
 
   defp drop_code_numbers([]), do: []
+
+  defp drop_more_numbers([_count, "pack" | _] = tokens), do: tokens
+  defp drop_more_numbers(tokens), do: drop_code_numbers(tokens)
 
   # Splits the tokens around the first whole occurrence of the words; the
   # tokens after the series are returned without it.
