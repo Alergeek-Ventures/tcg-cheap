@@ -74,7 +74,24 @@ defmodule TcgCheapWeb.SEO.Single do
     )
   end
 
-  defp description(page, answer, number) do
+  @doc """
+  The answer that opens the page's Markdown: the search description, naming
+  the shop's delivery where it costs more than the card
+  (`OfferComponents.dearer_delivery/1`), as the page's opening sentence does.
+  """
+  @spec markdown_answer(map()) :: String.t()
+  def markdown_answer(page) do
+    answer = Cards.Guide.cheapest_answer(page)
+
+    description(
+      page,
+      answer,
+      Cards.Guide.printed_number(page.card),
+      answer && OfferComponents.dearer_delivery(answer.cheapest)
+    )
+  end
+
+  defp description(page, answer, number, delivery \\ nil) do
     card = page.card
 
     cond do
@@ -89,7 +106,7 @@ defmodule TcgCheapWeb.SEO.Single do
         printed = if note, do: "#{number} (#{note})", else: number
 
         SEO.fit_description([
-          card_description(card.name, printed, answer),
+          card.name |> card_description(printed, answer) |> with_delivery(delivery),
           if(rated_print?(page, answer), do: verdict_sentence(answer.verdict)),
           gettext("Ceny, stan i warianty karty.")
         ])
@@ -112,6 +129,11 @@ defmodule TcgCheapWeb.SEO.Single do
         ])
     end
   end
+
+  defp with_delivery(sentence, nil), do: sentence
+
+  defp with_delivery(sentence, delivery),
+    do: String.trim_trailing(sentence, ".") <> ", " <> delivery <> "."
 
   # The page rates one print alone, so the price of another one stands without
   # a verdict here too.
