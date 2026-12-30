@@ -90,13 +90,18 @@ config :tcg_cheap, :storage,
     ]
   ]
 
-# Jobs every environment runs: exchange rates and the mirroring of card images,
-# which come from card databases.
+scheduled_fetches? =
+  config_env() != :dev or System.get_env("SCHEDULED_FETCHES") in ["1", "true"]
+
+# Jobs every environment runs: exchange rates and the mirroring of images. The
+# images are also shops' photos (of graded cards and of a product's contents):
+# where the scheduled fetches are off, only the card databases' are copied.
 always_scheduled = [
   # NBP rates to PLN of every currency the guide needs
   # (TcgCheap.Sealed.Market.currencies/0), one job each.
   {"0 15 * * *", TcgCheap.Pricing.ExchangeRateWorker, args: %{}},
-  {"*/10 * * * *", TcgCheap.Storage.RemoteImageWorker, args: %{}}
+  {"*/10 * * * *", TcgCheap.Storage.RemoteImageWorker,
+   args: if(scheduled_fetches?, do: %{}, else: %{"scans_only" => true})}
 ]
 
 # The nightly reads of Cardmarket, the shops, TCGdex and REBEL, and the copying
@@ -122,9 +127,6 @@ scheduled_fetches = [
   # The price alerts the night's reads made true, once people are up.
   {"0 7 * * *", TcgCheapWeb.PriceAlertWorker, args: %{}}
 ]
-
-scheduled_fetches? =
-  config_env() != :dev or System.get_env("SCHEDULED_FETCHES") in ["1", "true"]
 
 config :tcg_cheap, Oban,
   repo: TcgCheap.Repo,

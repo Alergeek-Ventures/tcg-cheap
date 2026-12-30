@@ -27,10 +27,11 @@ defmodule Mix.Tasks.Dev.Seed do
       `storage_remote_images`): every worktree has its own S3 bucket, and these
       rows name objects only the source's bucket holds.
 
-  Images: pages show placeholders at first. The copied products have their
-  photo source cleared, so the mirror jobs of this worktree's server (every ten
-  minutes) download the photos, and they register and download the card and
-  logo images, again.
+  Images: pages show placeholders at first. The mirror job of this worktree's
+  server (every ten minutes) registers and downloads the card scans and set
+  logos again. The shops' photos stay placeholders unless `SCHEDULED_FETCHES=1`
+  is set; the copied products have their photo source cleared, so that they are
+  downloaded then.
 
   Pages read the database, so no restart is needed.
   """
@@ -193,8 +194,9 @@ defmodule Mix.Tasks.Dev.Seed do
     end)
 
     Mix.shell().info(
-      "Done. Pages read the database, so no restart is needed; photos and card images " <>
-        "appear as the mirror jobs fetch them (every 10 minutes)."
+      "Done. Pages read the database, so no restart is needed; card images appear as " <>
+        "the mirror job fetches them (every 10 minutes), the shops' photos only with " <>
+        "SCHEDULED_FETCHES=1."
     )
   end
 end
