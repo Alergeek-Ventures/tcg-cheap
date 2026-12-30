@@ -933,6 +933,40 @@ defmodule TcgCheap.Sealed.Shops.Netherlands do
       shipping_from: Decimal.new("3.95"),
       free_shipping_from: Decimal.new("75"),
       pickup_city: nil
+    },
+    # The seller is NL Global Trading, in Gouda
+    # (https://www.gadgetpoint.nl/pages/algemene-voorwaarden, 2026-12-30). The
+    # shop also sells cases of several boxes, deals of several products,
+    # mystery boxes, boxes of a type the buyer cannot choose, blind boxes and
+    # accessories, each named so in its title.
+    %Shop{
+      key: "gadgetpoint",
+      name: "Gadgetpoint",
+      host: "www.gadgetpoint.nl",
+      source: Shopify,
+      excluded_title_phrases: [
+        "case",
+        "deal",
+        "mystery box",
+        "willekeurig type",
+        "blind box",
+        "figure set",
+        "binder",
+        "toploaders",
+        "acryl",
+        "opbergboxen"
+      ],
+      currency: "EUR",
+      country: "NL",
+      # 6 pages in December 2026.
+      max_pages: 10,
+      # https://www.gadgetpoint.nl/pages/levertijden-en-verzendkosten
+      # (2026-12-30): "Grote pakketten verzenden wij altijd met Track & Trace",
+      # €7.95, not the €3.95 "Express" option, which is for what fits a
+      # letterbox; it states no free-delivery threshold.
+      shipping_from: Decimal.new("7.95"),
+      free_shipping_from: nil,
+      pickup_city: nil
     }
   ]
 
