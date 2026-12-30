@@ -4795,7 +4795,7 @@ msgstr "Keresd meg a terméket név szerint"
 #: lib/tcg_cheap_web/live/scanner_live.ex:254
 #, elixir-autogen, elixir-format
 msgid "Skaner nie zna kodu kreskowego %{ean}."
-msgstr "A szkenner nem ismeri a(z) %{ean} vonalkódot."
+msgstr "Ezt a vonalkódot a szkenner nem ismeri: %{ean}."
 
 #: lib/tcg_cheap_web/live/scanner_live.ex:256
 #, elixir-autogen, elixir-format
@@ -6059,8 +6059,8 @@ msgstr[1] "a boltokban csak gyűjtői változat van, %{price}/db"
 #, elixir-autogen, elixir-format
 msgid "z setu %{set} w sklepach tylko wersja kolekcjonerska za %{price}"
 msgid_plural "z setu %{set} w sklepach tylko wersja kolekcjonerska po %{price}"
-msgstr[0] "a boltokban a(z) %{set} szettből csak gyűjtői változat van, %{price}"
-msgstr[1] "a boltokban a(z) %{set} szettből csak gyűjtői változat van, %{price}/db"
+msgstr[0] "%{set} szett: a boltokban csak gyűjtői változat van, %{price}"
+msgstr[1] "%{set} szett: a boltokban csak gyűjtői változat van, %{price}/db"
 
 #: lib/tcg_cheap_web/live/deck_live.ex:553
 #, elixir-autogen, elixir-format
