@@ -5879,7 +5879,7 @@ msgstr "s pečatom"
 #: lib/tcg_cheap_web/components/listing_components.ex:52
 #, elixir-autogen, elixir-format
 msgid "zafoliowana"
-msgstr "zapečaćena"
+msgstr "u originalnoj foliji"
 
 #: lib/tcg_cheap_web/format.ex:265
 #, elixir-autogen, elixir-format
