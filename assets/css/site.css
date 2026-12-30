@@ -501,7 +501,7 @@ html:has(.guide-world .site-header) { scroll-padding-block-start: calc(5rem + 1p
 /* Wide: the card overlaps the left of the pair and leans into the margin; the
    pair and the right column end on the same line. */
 @container set-intro (inline-size >= 52rem) {
-  .guide-world .set-chase { --chase-art: 15.5rem; align-items: start; grid-template-columns: 14rem minmax(0, 1fr) 22rem; grid-template-rows: auto auto; row-gap: 1rem; }
+  .guide-world .set-chase { --chase-art: 15.5rem; align-items: start; grid-template-columns: 14rem minmax(0, 1fr) min(22rem, 32cqi); grid-template-rows: auto auto; row-gap: 1rem; }
   /* the card spans down to the footnote's row and its bottom corner just reaches into the search bar */
   /* Keep the horizontal overlap out of the scroll transition: Firefox can
      animate translate when this container query first applies. */
@@ -708,8 +708,6 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
 .guide-world .verdict-out_of_stock { border-color: transparent; color: var(--muted); padding-inline: 0; }
 /* A pre-order: rated like stock, but the shop ships on the premiere. */
 .guide-world .guide-product-preorder { align-items: center; border: 1px dotted currentColor; display: inline-flex; font: 700 .85rem/1 "Barlow Condensed", sans-serif; gap: .3rem; padding: .2rem .4rem; white-space: nowrap; }
-/* A pre-order's mark stands left of its price. */
-.guide-world .guide-product-price:has(.guide-product-preorder) { align-items: center; flex-direction: row; flex-wrap: nowrap; }
 .guide-world .guide-product-deal .guide-product-preorder .verdict-mark { order: 0; }
 .guide-world .guide-product-deal .verdict-badge { justify-content: center; min-inline-size: 9.5rem; }
 /* Wide rows: picture, name, then shop, verdict and price in fixed columns, so every row lines up.
@@ -1180,7 +1178,7 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
   /* A card's price without delivery, and a Cardmarket price: the shop (or Cardmarket) stays beside the price. */
   /* The shop takes the width left beside the price and wraps; the price never shrinks or wraps. */
   .guide-world .guide-product-deal .verdict-badge { min-inline-size: 0; }
-  .guide-world .guide-product-price, .guide-world .guide-product-price:has(.guide-product-preorder) { align-items: flex-end; flex-direction: column; flex: none; margin-inline-start: auto; }
+  .guide-world .guide-product-price { align-items: flex-end; flex-direction: column; flex: none; margin-inline-start: auto; }
   .guide-world .guide-product-deal .verdict-insufficient_data { letter-spacing: 0; padding-inline: .4rem; }
   /* The "?" stays: it says the badge opens a note. The note spans the row under it, not the badge. */
   .guide-world .guide-product-deal .verdict-tip { position: static; }
