@@ -760,7 +760,7 @@ msgstr[1] "caixas para baralho"
 #: lib/tcg_cheap_web/components/set_components.ex:44
 #, elixir-autogen, elixir-format
 msgid "sprawdzono %{date}"
-msgstr "verificado %{date}"
+msgstr "verificado a %{date}"
 
 #: lib/tcg_cheap_web/components/contents_components.ex:57
 #, elixir-autogen, elixir-format
@@ -5170,17 +5170,17 @@ msgstr "Cartas: ainda não verificámos esta loja."
 #: lib/tcg_cheap_web/shops_text.ex:187
 #, elixir-autogen, elixir-format
 msgid "Karty: sprawdzone %{date}, brak dopasowanych ofert."
-msgstr "Cartas: verificada %{date}, sem ofertas associadas."
+msgstr "Cartas: verificada a %{date}, sem ofertas associadas."
 
 #: lib/tcg_cheap_web/shops_text.ex:197
 #, elixir-autogen, elixir-format
 msgid "Karty: sprawdzone %{date}, na stanie %{cards}."
-msgstr "Cartas: verificada %{date}, %{cards} em stock."
+msgstr "Cartas: verificada a %{date}, %{cards} em stock."
 
 #: lib/tcg_cheap_web/shops_text.ex:191
 #, elixir-autogen, elixir-format
 msgid "Karty: sprawdzone %{date}, oferty są, ale nic nie jest na stanie."
-msgstr "Cartas: verificada %{date}, há ofertas, mas nada está em stock."
+msgstr "Cartas: verificada a %{date}, há ofertas, mas nada está em stock."
 
 #: lib/tcg_cheap_web/live/browse_live.ex:691
 #, elixir-autogen
@@ -5224,17 +5224,17 @@ msgstr "Selada: ainda não verificámos esta loja."
 #: lib/tcg_cheap_web/shops_text.ex:158
 #, elixir-autogen, elixir-format
 msgid "Sealed: sprawdzone %{date}, brak dopasowanych ofert."
-msgstr "Selada: verificada %{date}, sem ofertas associadas."
+msgstr "Selada: verificada a %{date}, sem ofertas associadas."
 
 #: lib/tcg_cheap_web/shops_text.ex:171
 #, elixir-autogen, elixir-format
 msgid "Sealed: sprawdzone %{date}, na stanie %{products}."
-msgstr "Selada: verificada %{date}, %{products} em stock."
+msgstr "Selada: verificada a %{date}, %{products} em stock."
 
 #: lib/tcg_cheap_web/shops_text.ex:162
 #, elixir-autogen, elixir-format
 msgid "Sealed: sprawdzone %{date}, oferty są, ale nic nie jest na stanie."
-msgstr "Selada: verificada %{date}, há ofertas, mas nada está em stock."
+msgstr "Selada: verificada a %{date}, há ofertas, mas nada está em stock."
 
 #: lib/tcg_cheap_web/live/shops_live.ex:140
 #, elixir-autogen, elixir-format
