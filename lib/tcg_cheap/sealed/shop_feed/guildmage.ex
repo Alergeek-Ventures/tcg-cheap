@@ -13,12 +13,12 @@ defmodule TcgCheap.Sealed.ShopFeed.Guildmage do
   (`TcgCheap.Sealed.ShopFeed.sealed_pokemon?/2` on its name and the game the
   card names). The search lists only products in stock unless its switch "Tylko
   dostępne" (only available), on by default, is turned off (checked 2026-12-30),
-  so a card with no stock label is in stock when it has the button that adds it
-  to the cart, and cannot be read without one; the shop's former labels,
-  "Dostępne N szt." and "Brak w magazynie", are still read. Prices are in złoty; the product id is the number
-  closing the product's slug. Images are the shop's BaseLinker pictures,
-  unwrapped from the Next.js image proxy. There is no EAN. See
-  `TcgCheap.Sealed.ShopFeed` for the shared limits.
+  so a card with no stock label is in stock when the button that adds it to the
+  cart can be pressed, and cannot be read otherwise; the shop's former labels,
+  "Dostępne N szt." and "Brak w magazynie", are still read. Prices are in złoty;
+  the product id is the number closing the product's slug. Images are the shop's
+  BaseLinker pictures, unwrapped from the Next.js image proxy. There is no EAN.
+  See `TcgCheap.Sealed.ShopFeed` for the shared limits.
   """
 
   @behaviour TcgCheap.Sealed.ShopFeed
@@ -32,7 +32,7 @@ defmodule TcgCheap.Sealed.ShopFeed.Guildmage do
   @price ~r/\A([0-9]{1,7}),([0-9]{2}) zł\z/u
   @available ~r/\ADostępne [0-9]{1,6} szt\.\z/u
   @spaces ~r/\s+/u
-  @buy_button "button[aria-label='Dodaj do koszyka']"
+  @buy_button "button[aria-label='Dodaj do koszyka']:not([disabled])"
 
   @impl true
   def image_hosts(%Shop{}), do: [@cdn]
