@@ -470,11 +470,17 @@ defmodule TcgCheapWeb.PageMarkdown do
           link(set.name, Paths.url(Paths.product(set.booster.product.slug))),
           if(set.released_on, do: Date.to_iso8601(set.released_on), else: "–"),
           if(set.booster_box?, do: "zwykły", else: "specjalny (bez Booster Boxa)"),
-          Format.price(set.booster.verdict.cheapest.price),
-          if(set.etb, do: Format.price(set.etb.verdict.cheapest.price), else: "brak na stanie")
+          price_with_delivery(set.booster.verdict.cheapest),
+          if(set.etb, do: price_with_delivery(set.etb.verdict.cheapest), else: "brak na stanie")
         ]
       end)
     )
+  end
+
+  # As on the HTML page: a shop abroad's price has its delivery in it, and says so.
+  defp price_with_delivery(offer) do
+    price = Format.price(offer.price)
+    if OfferComponents.delivered_term(offer), do: "#{price} #{gettext("z dostawą")}", else: price
   end
 
   # What each of the newest set's boxes costs over its boosters bought one
