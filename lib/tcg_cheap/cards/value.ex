@@ -423,17 +423,17 @@ defmodule TcgCheap.Cards.Value do
       |> Enum.filter(&(&1.in_stock and is_nil(&1.grading) and MapSet.member?(home, &1.shop)))
       |> Market.compared(market, Date.utc_today())
       |> Enum.group_by(& &1.card_id)
-      |> Map.new(fn {id, offers} ->
-        ordinary = Enum.reject(offers, &(&1.variant == :special))
-
-        cheapest =
-          Enum.min_by(if(ordinary == [], do: offers, else: ordinary), & &1.price, Decimal)
-
-        {id, %{price: cheapest.price, shop: cheapest.shop, variant: cheapest.variant}}
-      end)
+      |> Map.new(fn {id, offers} -> {id, cheapest_offer(offers)} end)
     else
       %{}
     end
+  end
+
+  # A special print only where it is all there is, as in the spread's count.
+  defp cheapest_offer(offers) do
+    ordinary = Enum.reject(offers, &(&1.variant == :special))
+    cheapest = Enum.min_by(if(ordinary == [], do: offers, else: ordinary), & &1.price, Decimal)
+    Map.take(cheapest, [:price, :shop, :variant])
   end
 
   defp mirrored(cards, variant) do

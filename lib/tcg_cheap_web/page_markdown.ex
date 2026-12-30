@@ -1408,20 +1408,6 @@ defmodule TcgCheapWeb.PageMarkdown do
   defp single_answer(answer, print, page) do
     variant = with_condition(print, answer.cheapest)
 
-    verdict =
-      cond do
-        # The print is named here, so this cannot read as said of the card.
-        is_nil(answer.reference) and answer.variant != :special ->
-          " (#{VerdictComponents.single_verdict_label(:unknown)})"
-
-        # Without an offer the price already says so.
-        is_nil(answer.cheapest) or Cards.Guide.misread_unknown?(page, answer) ->
-          ""
-
-        true ->
-          " (#{VerdictComponents.single_verdict_label(answer.verdict)})"
-      end
-
     if is_nil(answer.cheapest) and page.abroad_only? do
       # Said once: the verdict is the answer. The ordinary print's trend is
       # beside it where only a special print is in stock, as on the HTML page.
@@ -1437,7 +1423,22 @@ defmodule TcgCheapWeb.PageMarkdown do
             ),
           else: gettext("brak ofert bez gradingu na stanie")
 
-      "#{variant}: #{price}#{reference_note(answer)}#{verdict}"
+      "#{variant}: #{price}#{reference_note(answer)}#{answer_verdict(answer, page)}"
+    end
+  end
+
+  defp answer_verdict(answer, page) do
+    cond do
+      # The print is named here, so this cannot read as said of the card.
+      is_nil(answer.reference) and answer.variant != :special ->
+        " (#{VerdictComponents.single_verdict_label(:unknown)})"
+
+      # Without an offer the price already says so.
+      is_nil(answer.cheapest) or Cards.Guide.misread_unknown?(page, answer) ->
+        ""
+
+      true ->
+        " (#{VerdictComponents.single_verdict_label(answer.verdict)})"
     end
   end
 
