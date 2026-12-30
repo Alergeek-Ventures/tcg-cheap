@@ -38,8 +38,8 @@ msgstr "%{expansion}: hasonlítsd össze a boosterek, ETB-k, boxok és gyűjtem�
 
 #: lib/tcg_cheap/countries/united_kingdom.ex:120
 #, elixir-autogen, elixir-format
-msgid "%{name} %{number}: od %{price} w sklepach wysyłających do Wielkiej Brytanii."
-msgstr "%{name} %{number}: %{price}-tól az Egyesült Királyságba szállító boltokban."
+msgid "%{name} %{number}: od %{price} z wysyłką do Wielkiej Brytanii."
+msgstr "%{name} %{number}: %{price}-tól az Egyesült Királyságba szállítással."
 
 #: lib/tcg_cheap/countries/united_kingdom.ex:197
 #, elixir-autogen, elixir-format

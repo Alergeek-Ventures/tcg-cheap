@@ -38,8 +38,8 @@ msgstr "%{expansion}: porównaj ceny boosterów, ETB, boxów i kolekcji w sklepa
 
 #: lib/tcg_cheap/countries/united_kingdom.ex:120
 #, elixir-autogen, elixir-format
-msgid "%{name} %{number}: od %{price} w sklepach wysyłających do Wielkiej Brytanii."
-msgstr "%{name} %{number}: od %{price} w sklepach wysyłających do Wielkiej Brytanii."
+msgid "%{name} %{number}: od %{price} z wysyłką do Wielkiej Brytanii."
+msgstr "%{name} %{number}: od %{price} z wysyłką do Wielkiej Brytanii."
 
 #: lib/tcg_cheap/countries/united_kingdom.ex:197
 #, elixir-autogen, elixir-format

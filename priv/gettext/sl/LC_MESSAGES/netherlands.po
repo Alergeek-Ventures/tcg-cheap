@@ -114,8 +114,8 @@ msgstr "%{card} – cena karte Pokémon na Nizozemskem"
 
 #: lib/tcg_cheap/countries/netherlands.ex:110
 #, elixir-autogen, elixir-format
-msgid "%{name} %{number}: od %{price} w holenderskich sklepach i w sklepach wysyłających do Holandii."
-msgstr "%{name} %{number}: od %{price} v nizozemskih trgovinah in v trgovinah, ki dostavljajo na Nizozemsko."
+msgid "%{name} %{number}: od %{price} z wysyłką do Holandii."
+msgstr "%{name} %{number}: od %{price} z dostavo na Nizozemsko."
 
 #: lib/tcg_cheap/countries/netherlands.ex:95
 #, elixir-autogen, elixir-format

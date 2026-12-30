@@ -38,7 +38,7 @@ msgstr ""
 
 #: lib/tcg_cheap/countries/united_kingdom.ex:120
 #, elixir-autogen, elixir-format
-msgid "%{name} %{number}: od %{price} w sklepach wysyłających do Wielkiej Brytanii."
+msgid "%{name} %{number}: od %{price} z wysyłką do Wielkiej Brytanii."
 msgstr ""
 
 #: lib/tcg_cheap/countries/united_kingdom.ex:197
