@@ -160,6 +160,10 @@ msgstr[1] "Flame Dance of the End (6 karet)"
 msgstr[2] "Flame Dance of the End (6 karet)"
 
 #. booster
+msgid "Fusion Strike lub Evolving Skies (zależnie od wydania)"
+msgstr "Fusion Strike nebo Evolving Skies (podle vydání)"
+
+#. booster
 msgid "Gem Pack Vol. 1 (4 karty holo)"
 msgid_plural "Gem Pack Vol. 1 (4 karty holo)"
 msgstr[0] "Gem Pack Vol. 1 (4 holo karty)"
@@ -358,8 +362,16 @@ msgid "arkusz akrylowych figurek na podstawkach"
 msgstr "arch akrylových figurek na podstavcích"
 
 #. contents item
+msgid "arkusz etykiet „Od / Dla”"
+msgstr "arch štítků „Od / Pro“"
+
+#. contents item
 msgid "arkusz informacyjny"
 msgstr "informační list"
+
+#. contents item
+msgid "arkusz naklejek"
+msgstr "arch samolepek"
 
 #. contents item
 msgid "arkusz papierowych żetonów obrażeń"
@@ -1654,6 +1666,13 @@ msgstr[1] "náhodné karty ze setu The Glory of Team Rocket"
 msgstr[2] "náhodných karet ze setu The Glory of Team Rocket"
 
 #. contents item
+msgid "losowa karta z dodatku Thunderclap Spark"
+msgid_plural "losowa karta z dodatku Thunderclap Spark"
+msgstr[0] "náhodná karta ze setu Thunderclap Spark"
+msgstr[1] "náhodné karty ze setu Thunderclap Spark"
+msgstr[2] "náhodných karet ze setu Thunderclap Spark"
+
+#. contents item
 msgid "losowa karta z dodatku Trick or Trade 2023"
 msgid_plural "losowa karta z dodatku Trick or Trade 2023"
 msgstr[0] "náhodná karta ze setu Trick or Trade 2023"
@@ -1991,6 +2010,10 @@ msgstr "průhledný obal na kartu"
 #. contents item
 msgid "pudełko na akcesoria"
 msgstr "krabička na doplňky"
+
+#. contents item
+msgid "pudełko-skrzynka na walentynki"
+msgstr "krabička na valentýnky ve tvaru poštovní schránky"
 
 #. contents item
 msgid "pudełko na znaczniki obrażeń"

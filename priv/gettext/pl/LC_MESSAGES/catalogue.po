@@ -160,6 +160,10 @@ msgstr[1] ""
 msgstr[2] ""
 
 #. booster
+msgid "Fusion Strike lub Evolving Skies (zależnie od wydania)"
+msgstr ""
+
+#. booster
 msgid "Gem Pack Vol. 1 (4 karty holo)"
 msgid_plural "Gem Pack Vol. 1 (4 karty holo)"
 msgstr[0] ""
@@ -358,7 +362,15 @@ msgid "arkusz akrylowych figurek na podstawkach"
 msgstr ""
 
 #. contents item
+msgid "arkusz etykiet „Od / Dla”"
+msgstr ""
+
+#. contents item
 msgid "arkusz informacyjny"
+msgstr ""
+
+#. contents item
+msgid "arkusz naklejek"
 msgstr ""
 
 #. contents item
@@ -1654,6 +1666,13 @@ msgstr[1] "losowe karty z dodatku The Glory of Team Rocket"
 msgstr[2] "losowych kart z dodatku The Glory of Team Rocket"
 
 #. contents item
+msgid "losowa karta z dodatku Thunderclap Spark"
+msgid_plural "losowa karta z dodatku Thunderclap Spark"
+msgstr[0] "losowa karta z dodatku Thunderclap Spark"
+msgstr[1] "losowe karty z dodatku Thunderclap Spark"
+msgstr[2] "losowych kart z dodatku Thunderclap Spark"
+
+#. contents item
 msgid "losowa karta z dodatku Trick or Trade 2023"
 msgid_plural "losowa karta z dodatku Trick or Trade 2023"
 msgstr[0] "losowa karta z dodatku Trick or Trade 2023"
@@ -1990,6 +2009,10 @@ msgstr ""
 
 #. contents item
 msgid "pudełko na akcesoria"
+msgstr ""
+
+#. contents item
+msgid "pudełko-skrzynka na walentynki"
 msgstr ""
 
 #. contents item
