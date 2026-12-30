@@ -160,6 +160,10 @@ msgstr[1] "Flame Dance of the End (6 karata)"
 msgstr[2] "Flame Dance of the End (6 karata)"
 
 #. booster
+msgid "Fusion Strike lub Evolving Skies (zależnie od wydania)"
+msgstr "Fusion Strike ili Evolving Skies (ovisno o izdanju)"
+
+#. booster
 msgid "Gem Pack Vol. 1 (4 karty holo)"
 msgid_plural "Gem Pack Vol. 1 (4 karty holo)"
 msgstr[0] "Gem Pack Vol. 1 (4 holo karte)"
@@ -358,8 +362,16 @@ msgid "arkusz akrylowych figurek na podstawkach"
 msgstr "list s akrilnim figuricama na postoljima"
 
 #. contents item
+msgid "arkusz etykiet „Od / Dla”"
+msgstr "list etiketa „Od / Za”"
+
+#. contents item
 msgid "arkusz informacyjny"
 msgstr "informativni list"
+
+#. contents item
+msgid "arkusz naklejek"
+msgstr "list naljepnica"
 
 #. contents item
 msgid "arkusz papierowych żetonów obrażeń"
@@ -1654,6 +1666,13 @@ msgstr[1] "nasumične karte iz seta The Glory of Team Rocket"
 msgstr[2] "nasumičnih karata iz seta The Glory of Team Rocket"
 
 #. contents item
+msgid "losowa karta z dodatku Thunderclap Spark"
+msgid_plural "losowa karta z dodatku Thunderclap Spark"
+msgstr[0] "nasumična karta iz seta Thunderclap Spark"
+msgstr[1] "nasumične karte iz seta Thunderclap Spark"
+msgstr[2] "nasumičnih karata iz seta Thunderclap Spark"
+
+#. contents item
 msgid "losowa karta z dodatku Trick or Trade 2023"
 msgid_plural "losowa karta z dodatku Trick or Trade 2023"
 msgstr[0] "nasumična karta iz seta Trick or Trade 2023"
@@ -1991,6 +2010,10 @@ msgstr "prozirna košuljica za kartu"
 #. contents item
 msgid "pudełko na akcesoria"
 msgstr "kutija za dodatke"
+
+#. contents item
+msgid "pudełko-skrzynka na walentynki"
+msgstr "kutija za valentinovske čestitke u obliku poštanskog sandučića"
 
 #. contents item
 msgid "pudełko na znaczniki obrażeń"

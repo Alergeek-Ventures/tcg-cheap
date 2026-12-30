@@ -139,6 +139,10 @@ msgstr[0] "Flame Dance of the End (6 kaarten)"
 msgstr[1] "Flame Dance of the End (6 kaarten)"
 
 #. booster
+msgid "Fusion Strike lub Evolving Skies (zależnie od wydania)"
+msgstr "Fusion Strike of Evolving Skies (afhankelijk van de uitgave)"
+
+#. booster
 msgid "Gem Pack Vol. 1 (4 karty holo)"
 msgid_plural "Gem Pack Vol. 1 (4 karty holo)"
 msgstr[0] "Gem Pack Vol. 1 (4 holokaarten)"
@@ -319,8 +323,16 @@ msgid "arkusz akrylowych figurek na podstawkach"
 msgstr "vel met acrylfiguurtjes op voetjes"
 
 #. contents item
+msgid "arkusz etykiet „Od / Dla”"
+msgstr "vel met “Van / Voor”-etiketten"
+
+#. contents item
 msgid "arkusz informacyjny"
 msgstr "infoblad"
+
+#. contents item
+msgid "arkusz naklejek"
+msgstr "stickervel"
 
 #. contents item
 msgid "arkusz papierowych żetonów obrażeń"
@@ -1491,6 +1503,12 @@ msgstr[0] "willekeurige kaart uit The Glory of Team Rocket"
 msgstr[1] "willekeurige kaarten uit The Glory of Team Rocket"
 
 #. contents item
+msgid "losowa karta z dodatku Thunderclap Spark"
+msgid_plural "losowa karta z dodatku Thunderclap Spark"
+msgstr[0] "willekeurige kaart uit Thunderclap Spark"
+msgstr[1] "willekeurige kaarten uit Thunderclap Spark"
+
+#. contents item
 msgid "losowa karta z dodatku Trick or Trade 2023"
 msgid_plural "losowa karta z dodatku Trick or Trade 2023"
 msgstr[0] "willekeurige kaart uit Trick or Trade 2023"
@@ -1807,6 +1825,10 @@ msgstr "doorzichtige kaarthoes"
 #. contents item
 msgid "pudełko na akcesoria"
 msgstr "accessoiredoos"
+
+#. contents item
+msgid "pudełko-skrzynka na walentynki"
+msgstr "doos in de vorm van een brievenbus voor valentijnskaarten"
 
 #. contents item
 msgid "pudełko na znaczniki obrażeń"

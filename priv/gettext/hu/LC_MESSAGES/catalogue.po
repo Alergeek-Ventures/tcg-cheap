@@ -139,6 +139,10 @@ msgstr[0] "Flame Dance of the End (6 lapos)"
 msgstr[1] "Flame Dance of the End (6 lapos)"
 
 #. booster
+msgid "Fusion Strike lub Evolving Skies (zależnie od wydania)"
+msgstr "Fusion Strike vagy Evolving Skies (kiadástól függően)"
+
+#. booster
 msgid "Gem Pack Vol. 1 (4 karty holo)"
 msgid_plural "Gem Pack Vol. 1 (4 karty holo)"
 msgstr[0] "Gem Pack Vol. 1 (4 holo lappal)"
@@ -319,8 +323,16 @@ msgid "arkusz akrylowych figurek na podstawkach"
 msgstr "akrilfigura-ív talpakkal"
 
 #. contents item
+msgid "arkusz etykiet „Od / Dla”"
+msgstr "„Kitől / Kinek” címkeív"
+
+#. contents item
 msgid "arkusz informacyjny"
 msgstr "tájékoztató lap"
+
+#. contents item
+msgid "arkusz naklejek"
+msgstr "matricaív"
 
 #. contents item
 msgid "arkusz papierowych żetonów obrażeń"
@@ -1491,6 +1503,12 @@ msgstr[0] "véletlenszerű kártya a The Glory of Team Rocket szettből"
 msgstr[1] "véletlenszerű kártya a The Glory of Team Rocket szettből"
 
 #. contents item
+msgid "losowa karta z dodatku Thunderclap Spark"
+msgid_plural "losowa karta z dodatku Thunderclap Spark"
+msgstr[0] "véletlenszerű kártya a Thunderclap Spark szettből"
+msgstr[1] "véletlenszerű kártya a Thunderclap Spark szettből"
+
+#. contents item
 msgid "losowa karta z dodatku Trick or Trade 2023"
 msgid_plural "losowa karta z dodatku Trick or Trade 2023"
 msgstr[0] "véletlenszerű kártya a Trick or Trade 2023 szettből"
@@ -1807,6 +1825,10 @@ msgstr "átlátszó kártyavédő fólia"
 #. contents item
 msgid "pudełko na akcesoria"
 msgstr "kiegészítőtartó doboz"
+
+#. contents item
+msgid "pudełko-skrzynka na walentynki"
+msgstr "postaláda alakú doboz valentin-napi üdvözlőlapokhoz"
 
 #. contents item
 msgid "pudełko na znaczniki obrażeń"
