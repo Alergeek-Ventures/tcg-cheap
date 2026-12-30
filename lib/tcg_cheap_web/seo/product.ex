@@ -177,7 +177,7 @@ defmodule TcgCheapWeb.SEO.Product do
     cards = Enum.sum_by(rarities, &length(&1.cards))
 
     [
-      SEO.Expansion.pull_rates_summary(set.pull_rates),
+      SEO.Expansion.pull_rates_wordings(set.pull_rates),
       # "Lista 22 kart": the genitive after "lista", whatever the count.
       gettext("Lista %{count} kart z cenami.", count: Format.number(cards))
     ]
