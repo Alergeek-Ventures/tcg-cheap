@@ -552,6 +552,14 @@ defmodule TcgCheap.Sealed.Shops.Hungary do
         free_shipping_from: Decimal.new("74900"),
         currency: "HUF"
       },
+      # https://www.xzone.hu/info.php (2026-12-29): "Átvételi pont … Packeta 2–4
+      # nap 1 300 Ft", the cheapest of its rates; it names no free delivery. It
+      # prices in forints, so the delivery needs no price_currency.
+      "xzone" => %{
+        shipping_from: Decimal.new("1300"),
+        free_shipping_from: nil,
+        currency: "HUF"
+      },
       # https://bangerpack.com/sidor/terms-and-conditions (2026-12-12): the
       # shipping conditions its product pages' JSON-LD carries, by destination
       # and weight, as its shop in Helsingborg sells in euros. Hungary: €12.49
