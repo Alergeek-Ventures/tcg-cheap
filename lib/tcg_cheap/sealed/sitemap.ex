@@ -28,8 +28,7 @@ defmodule TcgCheap.Sealed.Sitemap do
         key: d.product_id,
         day: d.date,
         price: d.lowest_price,
-        previous: over(lag(d.lowest_price), :history),
-        nth: over(row_number(), :history)
+        previous: over(lag(d.lowest_price), :history)
       }
     )
     |> last_change()
@@ -42,11 +41,12 @@ defmodule TcgCheap.Sealed.Sitemap do
       else: from(d in MarketDailyPrice, where: d.market == ^market.code)
   end
 
-  # The first day of a history counts as a change: the page got its price.
+  # The first day of a history counts as a change when it has a price: the page
+  # got it. A product only ever on pre-order has no in-stock price and no date.
   defp last_change(history) do
     from(h in subquery(history),
       where:
-        h.nth == 1 or is_nil(h.price) != is_nil(h.previous) or
+        is_nil(h.price) != is_nil(h.previous) or
           fragment("abs(? - ?)", h.price, h.previous) > h.previous * ^@rate_step,
       group_by: h.key,
       select: {h.key, max(h.day)}
