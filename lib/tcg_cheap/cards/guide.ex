@@ -1013,6 +1013,21 @@ defmodule TcgCheap.Cards.Guide do
     do: answer.verdict == :unknown and Enum.any?(page.answers, & &1.reference)
 
   @doc """
+  The ordinary print's Cardmarket trend in the market's currency, without
+  delivery, beside an answer that is a special print: no Cardmarket price is
+  that print's own, and its price says nothing of the ordinary card's. Nil for
+  another answer, without a trend, and for a card whose trend mixes conditions
+  (`Expensive.old_card?/1`).
+  """
+  @spec ordinary_trend(map()) :: Decimal.t() | nil
+  def ordinary_trend(%{card: card, price: price} = page) do
+    answer = primary(page)
+
+    if answer.variant == :special and answer.cheapest != nil and not Expensive.old_card?(card),
+      do: Market.in_market(price && price.trend, page.rate, page.market)
+  end
+
+  @doc """
   The answer of the printing with the card's cheapest in-stock offer, nil when
   no shop has the card; the page's own answer (`primary/1`) on a tie.
   """

@@ -1422,8 +1422,10 @@ defmodule TcgCheapWeb.PageMarkdown do
       end
 
     if is_nil(answer.cheapest) and page.abroad_only? do
-      # Said once: the verdict is the answer.
-      "#{variant}: #{RegionText.card_unavailable()}"
+      # Said once: the verdict is the answer. The ordinary print's trend is
+      # beside it where only a special print is in stock, as on the HTML page.
+      trend = if answer.variant == :normal, do: Cards.Guide.ordinary_trend(page)
+      "#{variant}: #{RegionText.card_unavailable()}#{trend_note(trend)}"
     else
       price =
         if answer.cheapest,
@@ -1450,8 +1452,13 @@ defmodule TcgCheapWeb.PageMarkdown do
   defp reference_note(%{reference: reference, reference_with_delivery?: with_delivery?}) do
     if with_delivery?,
       do: gettext("; Cardmarket z przesyłką: %{price}", price: Format.price(reference)),
-      else: gettext("; trend Cardmarket, bez dostawy: %{price}", price: Format.price(reference))
+      else: trend_note(reference)
   end
+
+  defp trend_note(nil), do: ""
+
+  defp trend_note(trend),
+    do: gettext("; trend Cardmarket, bez dostawy: %{price}", price: Format.price(trend))
 
   # At the compared price, as the HTML rows: for a card without a shop at home
   # the item price, with each shop's delivery in a column of its own.
