@@ -7,7 +7,7 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
 
   import TcgCheapWeb.OfferComponents
   import TcgCheapWeb.PriceChart
-  import TcgCheapWeb.ProductLive.PriceAlert, only: [price_alert: 1]
+  import TcgCheapWeb.PriceAlert, only: [price_alert: 1]
   import TcgCheapWeb.VerdictComponents
 
   alias TcgCheap.Sealed.{Market, PriceGuide, ProductPage, Shops}

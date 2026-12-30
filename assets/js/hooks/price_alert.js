@@ -1,6 +1,6 @@
-// The product page's price alert (TcgCheapWeb.ProductLive.PriceAlert). The
+// The price alert of a product's and a card's page (TcgCheapWeb.PriceAlert). The
 // push subscription lives in this browser, one for the whole site; the server
-// keeps which products it waits for. The permission is asked for only after
+// keeps what it waits for. The permission is asked for only after
 // the visitor presses the button.
 const supported = () =>
   "serviceWorker" in navigator && "PushManager" in window && "Notification" in window
@@ -55,10 +55,11 @@ const PriceAlert = {
   async toggle(on) {
     this.busy = true
     try {
+      let permission
       if (on) {
         this.pushSubscription("alert-off", await currentSubscription())
-      } else if ((await Notification.requestPermission()) !== "granted") {
-        this.pushEvent("alert-blocked", {})
+      } else if ((permission = await Notification.requestPermission()) !== "granted") {
+        this.pushEvent("alert-blocked", {permission})
       } else {
         this.pushSubscription("alert-on", await subscribe(this.el.dataset.key))
       }
