@@ -314,6 +314,13 @@ defmodule TcgCheap.Sealed.Market do
   """
   @spec free_delivery_from(terms(), t(), Date.t()) :: Decimal.t() | nil
   def free_delivery_from(
+        {:delivered, %{currency: currency, free_shipping_from: %Decimal{} = from}},
+        %{currency: currency},
+        _today
+      ),
+      do: from
+
+  def free_delivery_from(
         {:delivered, %{free_shipping_from: %Decimal{} = from} = delivery},
         market,
         today
