@@ -24,7 +24,7 @@ defmodule TcgCheapWeb.DeckText do
     do:
       gettext("%{tournament}, %{date}, top 64. Ceny w sklepach z dostawą, listy:",
         tournament: name,
-        date: Format.day_month(date)
+        date: Format.date(date)
       )
 
   @doc "How much the deck asks of its player (`TcgCheap.Cards.DeckExamples`)."

@@ -294,7 +294,15 @@ defmodule TcgCheap.Cards.Deck do
   defp at_item_price(offers, market, today),
     do: for({offer, item, _} <- Market.priced(offers, market, today), do: %{offer | price: item})
 
-  defp cheapest(offers), do: Enum.min_by(offers, & &1.price, Decimal, fn -> nil end)
+  # At one price the ordinary print, as on a card's page: a patterned copy is
+  # not what the list asks for. A sealed product's offer has no print.
+  defp cheapest(offers),
+    do:
+      Enum.min_by(
+        offers,
+        &{cents(&1.price), Map.get(&1, :variant, :normal) != :normal},
+        fn -> nil end
+      )
 
   defp cheapest_by_shop(offers),
     do:
