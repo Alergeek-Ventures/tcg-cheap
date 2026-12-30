@@ -8,7 +8,17 @@ defmodule TcgCheapWeb.SEO.Expansion do
   use Gettext, backend: TcgCheapWeb.Gettext
 
   alias TcgCheap.Sealed.Catalogue
-  alias TcgCheapWeb.{Format, OfferComponents, Paths, Region, RegionText, SEO, SocialImage}
+
+  alias TcgCheapWeb.{
+    Format,
+    OfferComponents,
+    Paths,
+    Region,
+    RegionText,
+    SEO,
+    ShopsText,
+    SocialImage
+  }
 
   @doc "The set page's path: the expansion's name plus its Cardmarket id, like a product's."
   @spec path(integer(), String.t()) :: String.t()
@@ -105,8 +115,9 @@ defmodule TcgCheapWeb.SEO.Expansion do
 
   @doc """
   The set page's answer, in sentences, for its top and its search snippet:
-  the single booster's cheapest price, the rarest pull rates, the number of
-  cards and the dearest one.
+  the single booster's cheapest price, or a coming set's cheapest pre-order
+  and release day, the rarest pull rates, the number of cards and the dearest
+  one.
   """
   @spec answer(String.t(), %{
           :set => map() | nil,
@@ -118,9 +129,10 @@ defmodule TcgCheapWeb.SEO.Expansion do
 
   # The answer's sentences as `SEO.fit_description/1` takes them: the pull rates
   # in two wordings, the longer first.
-  defp snippet(name, %{set: set, booster: booster}) do
+  defp snippet(name, %{set: set, booster: booster} = page) do
     [
-      booster_sentence(name, booster),
+      preorder_sentence(page[:preorder]) || booster_sentence(name, booster),
+      page[:releases_on] && ShopsText.set_release(%{released_on: page.releases_on}),
       set && pull_rates_wordings(set.pull_rates),
       set && cards_sentence(set)
     ]
@@ -133,6 +145,16 @@ defmodule TcgCheapWeb.SEO.Expansion do
         sentences
     end
   end
+
+  defp preorder_sentence(nil), do: nil
+
+  defp preorder_sentence(%{product: product, verdict: %{cheapest: cheapest}}),
+    do:
+      gettext("%{product}: przedsprzedaż od %{price} – %{shop}.",
+        product: product.name,
+        price: Format.price(cheapest.price),
+        shop: OfferComponents.quoted_shop_name(cheapest, OfferComponents.delivered_term(cheapest))
+      )
 
   defp booster_sentence(_name, nil), do: nil
 

@@ -1526,6 +1526,11 @@ msgstr "%{expansion} booster: nu het goedkoopst voor %{price} bij %{shop}."
 msgid "Booster %{expansion}: przedsprzedaż od %{price} – %{shop}."
 msgstr "%{expansion} booster: pre-order vanaf %{price} bij %{shop}."
 
+#: lib/tcg_cheap_web/seo/expansion.ex
+#, elixir-autogen, elixir-format
+msgid "%{product}: przedsprzedaż od %{price} – %{shop}."
+msgstr "%{product}: pre-order vanaf %{price} bij %{shop}."
+
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:57
 #, elixir-autogen, elixir-format
 msgid "Booster w przedsprzedaży"

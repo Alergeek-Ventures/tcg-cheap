@@ -108,11 +108,11 @@ defmodule TcgCheapWeb.Article.Rows do
 
     recent =
       for %{released_on: %Date{} = day} = set <- SetStock.stock(market).sets,
-          Date.before?(day, today),
+          not Date.after?(day, today),
           do: recent_set(set, region)
 
     upcoming =
-      for({id, day} <- Expansions.released_on(), names[id], not Date.before?(day, today)) do
+      for({id, day} <- Expansions.released_on(), names[id], Date.after?(day, today)) do
         %{id: id, name: names[id], released_on: day}
       end
       |> Enum.sort_by(& &1.released_on, Date)

@@ -50,7 +50,8 @@ defmodule TcgCheapWeb.BrowseLive.Banners do
 
   # A set page's top: the set's most valuable card, what pulling it from packs
   # costs on average against buying it, and the next three cards the same way;
-  # a set without card prices shows its single booster instead.
+  # a set without card prices shows its single booster instead, or its cheapest
+  # pre-order while the set is not out and the booster cannot be ordered.
   def set_intro(assigns) do
     set = assigns.page.set
 
@@ -82,9 +83,10 @@ defmodule TcgCheapWeb.BrowseLive.Banners do
             count={@card_count}
             cards_href={@cards_href}
           />
-        <% @page.booster -> %>
+        <% @page.preorder || @page.booster -> %>
           <.set_booster
-            booster={@page.booster}
+            booster={@page.preorder || @page.booster}
+            releases_on={@page.releases_on}
             set={@page.set}
             cardmarket={@page.cardmarket}
             count={@card_count}

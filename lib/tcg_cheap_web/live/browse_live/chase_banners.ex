@@ -10,9 +10,10 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
 
   alias TcgCheap.Cards
   alias TcgCheap.Sealed.{Kinds, PriceGuide}
-  alias TcgCheapWeb.{Format, Paths, RegionText}
+  alias TcgCheapWeb.{Format, Paths, RegionText, ShopsText}
 
   attr :booster, :map, required: true
+  attr :releases_on, Date, default: nil
   attr :set, :map, default: nil
   attr :cardmarket, :list, default: []
   attr :count, :integer, required: true
@@ -53,10 +54,11 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
       </.link>
       <div class="set-chase-head">
         <p class="set-chase-kicker">
-          {if(@booster.preorder?,
-            do: gettext("Booster w przedsprzedaży"),
-            else: gettext("Pojedynczy booster")
-          )}
+          {cond do
+            @booster.product.kind != :booster -> String.capitalize(gettext("przedsprzedaż"))
+            @booster.preorder? -> gettext("Booster w przedsprzedaży")
+            true -> gettext("Pojedynczy booster")
+          end}
         </p>
         <h2 class="set-chase-name">
           <.link id="set-booster" navigate={Paths.product(@booster.product.slug)}>
@@ -64,6 +66,9 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
           </.link>
         </h2>
         <p class="set-chase-meta"><.verdict_badge verdict={@booster.verdict} /></p>
+        <p :if={@releases_on} class="set-chase-meta">
+          {ShopsText.set_release(%{released_on: @releases_on})}
+        </p>
       </div>
       <div class="set-chase-pair">
         <p :if={@reference} id="set-chase-pull" class="set-chase-side set-chase-pull">

@@ -21,8 +21,7 @@ defmodule TcgCheapWeb.Articles.Poland.Releases do
   alias TcgCheapWeb.Article.{Layouts, Rows}
   alias TcgCheapWeb.Format
 
-  @description "Kiedy wychodzi następny set Pokémon TCG, gdzie jest najtańsza przedsprzedaż " <>
-                 "i ile kosztują dziś boostery z ostatnich setów."
+  @description "Ostatnie sety Pokémon TCG: dzień premiery i dzisiejsza cena boostera."
 
   @impl true
   def topic, do: :releases
@@ -80,7 +79,6 @@ defmodule TcgCheapWeb.Articles.Poland.Releases do
           "premiera %{day}.",
       lead_none: "Nie znamy jeszcze daty następnej premiery.",
       day_label: "Premiera",
-      days_label: "Do premiery",
       cheapest_label: "Najtańszy booster w przedsprzedaży",
       cheapest_other_label: "Najtańszy produkt w przedsprzedaży",
       shops_label: "Sklepy z przedsprzedażą",
@@ -93,8 +91,8 @@ defmodule TcgCheapWeb.Articles.Poland.Releases do
       recent_none: "brak na stanie",
       basis_domestic: "bez dostawy",
       note:
-        "Dzień premiery podaje wydawca. Sklep może wysłać zamówienie " <>
-          "z przedsprzedaży później, a cena może się jeszcze zmienić."
+        "Dzień premiery podaje wydawca. Zamówienia z przedsprzedaży " <>
+          "sklep może wysłać dopiero po premierze, a cena może się jeszcze zmienić."
     }
   end
 end
