@@ -51,7 +51,8 @@ defmodule TcgCheap.Cards.Tcgdex do
       url: "#{@base}/#{path}",
       redirect: false,
       retry: false,
-      receive_timeout: receive_timeout
+      receive_timeout: receive_timeout,
+      request_timeout: 60_000
     )
   end
 
@@ -66,7 +67,8 @@ defmodule TcgCheap.Cards.Tcgdex do
       json: %{query: query, variables: variables},
       redirect: false,
       retry: false,
-      receive_timeout: receive_timeout
+      receive_timeout: receive_timeout,
+      request_timeout: 60_000
     )
   end
 

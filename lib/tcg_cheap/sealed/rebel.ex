@@ -225,6 +225,7 @@ defmodule TcgCheap.Sealed.Rebel do
         decode_body: false,
         connect_options: [timeout: 5_000],
         receive_timeout: 15_000,
+        request_timeout: 30_000,
         redirect: false,
         retry: false
       ]

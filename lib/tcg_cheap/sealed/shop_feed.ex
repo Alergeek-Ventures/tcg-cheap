@@ -172,6 +172,10 @@ defmodule TcgCheap.Sealed.ShopFeed do
         connect_options: [timeout: 5_000, protocols: protocols],
         # A slow shop's Store API can take over 40 s to answer.
         receive_timeout: 60_000,
+        # The whole response, where `receive_timeout` is one read: long enough for
+        # the largest exports from a slow shop. Over HTTP/2 `receive_timeout` is
+        # already the limit of the whole request.
+        request_timeout: :timer.minutes(5),
         redirect: false,
         retry: Bot.retry_step(max_retry_after_ms),
         max_retries: 1

@@ -82,7 +82,8 @@ defmodule TcgCheapWeb.AnalyticsProxy do
            headers: request_headers(conn),
            raw: true,
            redirect: false,
-           retry: false
+           retry: false,
+           request_timeout: 30_000
          ) do
       {:ok, response} ->
         conn
