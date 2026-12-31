@@ -108,7 +108,7 @@ defmodule TcgCheapWeb.Articles.Czechia.WhereToBuy do
       delivery_caption: "u českých obchodů se zbožím skladem",
       free_label: "Zdarma od",
       free_caption: "nejnižší limit obchodů se zbožím skladem",
-      shops_heading: "České obchody se skladem",
+      shops_heading: "České obchody se zbožím skladem",
       shops_empty_heading: "České obchody",
       shops_empty: "Dnes nemá v našich datech skladem žádný český obchod.",
       shops_basis:
