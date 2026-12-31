@@ -2,7 +2,9 @@ defmodule TcgCheap.Cards.SetCards do
   @moduledoc """
   An expansion's English cards by rarity with its set's pull rates and their
   prices in a market, as the product page of a single booster, the odds of a
-  box and the expansion's page show them.
+  box and the expansion's page show them. They are the cards its boosters hold:
+  an alternate print sold in another product only has its own page and its place in
+  the card list.
   """
 
   alias TcgCheap.Cards
@@ -160,14 +162,20 @@ defmodule TcgCheap.Cards.SetCards do
     rarity = card.rarity |> Rarities.label() |> String.downcase()
     group = Enum.find_index(set.rarities, &(&1.rarity && String.downcase(&1.rarity) == rarity))
     name = String.downcase(card.name)
-    rows = if group, do: Enum.filter(set.pull_rates.rates, &(&1.group == group)), else: []
+    cards = if group, do: Enum.at(set.rarities, group).cards, else: []
+
+    # A card the boosters do not hold is not in the list.
+    rows =
+      if Enum.any?(cards, &(&1.id == card.id)),
+        do: Enum.filter(set.pull_rates.rates, &(&1.group == group)),
+        else: []
 
     row =
       Enum.find(rows, &(&1.rate.card && String.downcase(&1.rate.card) == name)) ||
         Enum.find(rows, &is_nil(&1.rate.card))
 
     if row do
-      count = if row.rate.card, do: 1, else: length(Enum.at(set.rarities, group).cards)
+      count = if row.rate.card, do: 1, else: length(cards)
 
       row.rate
       |> Rate.packs()
@@ -201,7 +209,27 @@ defmodule TcgCheap.Cards.SetCards do
   # A set's cards with its release day, which says whether a card is an old one
   # (`Expensive.old_card?/1`); the whole set on every card would fill the cache.
   defp dated_cards(set),
-    do: Enum.map(set.cards, &%{&1 | tcgdex_set: %{released_on: set.released_on}})
+    do: Enum.map(booster_cards(set), &%{&1 | tcgdex_set: %{released_on: set.released_on}})
+
+  # The set's cards without the alternate prints of its cards that were sold in
+  # boxes and decks only (the "Yellow A Alternate" cards: Fates Collide's N 105a
+  # beside its N 105). Such a card is numbered as the set's own card with a letter
+  # behind; Aquapolis' 50a and 50b, of which there is no 50, are both in its boosters.
+  # A promo set's cards are in none, so it keeps them all.
+  defp booster_cards(set) do
+    numbers = MapSet.new(set.cards, & &1.number)
+
+    if Set.promo?(set),
+      do: set.cards,
+      else: Enum.reject(set.cards, &alternate_print?(&1.number, numbers))
+  end
+
+  defp alternate_print?(number, numbers) do
+    case Regex.run(~r/\A(.*\d)[a-z]\z/, number) do
+      [_, plain] -> MapSet.member?(numbers, plain)
+      nil -> false
+    end
+  end
 
   # An expansion's English sets, a set and its gallery subsets, with their cards.
   defp sets_with_cards(nil), do: []
