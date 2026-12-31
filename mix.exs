@@ -10,6 +10,9 @@ defmodule TcgCheap.MixProject do
       aliases: aliases(),
       deps: deps(),
       dialyzer: [plt_core_path: "_build/plts/core", plt_add_apps: [:mix]],
+      # Hex resolves only releases at least this old, except when the locked
+      # version has an advisory. AGENTS.md, "Dependencies", has the rules.
+      hex: [cooldown: "7d"],
       compilers: [:phoenix_live_view] ++ Mix.compilers(),
       listeners: [Phoenix.CodeReloader],
       consolidate_protocols: Mix.env() != :dev

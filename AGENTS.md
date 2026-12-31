@@ -88,6 +88,30 @@ results live outside the repository.
   phrase starting with `zzz` in the search bar once, so PostHog can find your
   browser and exclude it from analytics as internal traffic.
 
+## Dependencies
+
+- Take no release younger than 7 days: direct or transitive package, image,
+  GitHub Action or tool. Most hijacked releases are found within that time.
+  Hex enforces it through `cooldown` in `mix.exs`, but lets a release through
+  at once when the locked version has an advisory. Check the dates of what
+  changed in `mix.lock` on hex.pm.
+- A younger release is allowed only as the fix of an advisory that affects this
+  application, and only after reading what changed in the published package
+  since the locked version. Take exactly that release and nothing else.
+- For an advisory, first find which of our code reaches the flaw and with whose
+  input. When it affects us and there is no fix we can take, mitigate it now:
+  configuration, an input limit, or the feature switched off. Remove the
+  mitigation once the fix is deployed.
+- Group updates that belong together into one pull request and keep at most one
+  dependency pull request open. Read the changelog of every new minor or major
+  version of a direct dependency.
+- Pin images by digest and GitHub Actions by commit, with the version in a
+  comment. Do not add git dependencies.
+- After an update run `mix check`, then open the affected views in the running
+  application.
+- Pull requests and commits name the advisory and the fixed version, never how a
+  flaw could be used here or that production is exposed.
+
 ## Product north star
 
 The current product north star is the Buying and Trading Guide described in
