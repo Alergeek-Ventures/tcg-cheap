@@ -267,7 +267,7 @@ defmodule TcgCheapWeb.SingleLive do
   defp offer_tags(offer, page) do
     [
       case offer.variant do
-        :normal -> if Cards.Guide.holo_beside_plain?(offer, page.offers), do: "holo"
+        :normal -> foil_tag(offer, page.offers)
         :reverse -> "reverse holo"
         :special -> print_label(offer, page.card.name)
       end,
@@ -276,6 +276,14 @@ defmodule TcgCheapWeb.SingleLive do
       offer.grading
     ]
     |> Enum.filter(& &1)
+  end
+
+  defp foil_tag(offer, offers) do
+    cond do
+      Cards.Guide.holo_beside_plain?(offer, offers) -> "holo"
+      Cards.Guide.non_holo?(offer) -> gettext("bez holo")
+      true -> nil
+    end
   end
 
   defp history_series(history) do

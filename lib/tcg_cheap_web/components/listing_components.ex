@@ -45,13 +45,14 @@ defmodule TcgCheapWeb.ListingComponents do
   the title names none we know; another by its variant. A copy still in its
   wrapper also says so ("ze stemplem, zafoliowana"). A copy of the first edition
   is named by it, after its print unless that is the normal one
-  ("reverse holo, pierwsze wydanie").
+  ("reverse holo, pierwsze wydanie"), and the copy without foil of a holo card by
+  that (`TcgCheap.Cards.Guide.non_holo?/1`).
   """
   @spec print_label(map(), String.t()) :: String.t()
   def print_label(offer, card_name) do
     cond do
       not first_edition?(offer) -> print_name(offer, card_name)
-      offer.variant == :normal -> gettext("pierwsze wydanie")
+      offer.variant == :normal and not Cards.Guide.non_holo?(offer) -> gettext("pierwsze wydanie")
       true -> print_name(offer, card_name) <> ", " <> gettext("pierwsze wydanie")
     end
   end
@@ -63,7 +64,8 @@ defmodule TcgCheapWeb.ListingComponents do
 
   # Whether an offer's print is another than the ordinary copy a price is
   # taken for when nothing is said.
-  defp named_print?(offer), do: offer.variant != :normal or first_edition?(offer)
+  defp named_print?(offer),
+    do: offer.variant != :normal or first_edition?(offer) or Cards.Guide.non_holo?(offer)
 
   defp print_name(%{variant: :special, title: title}, card_name) do
     words =
@@ -78,7 +80,11 @@ defmodule TcgCheapWeb.ListingComponents do
     end
   end
 
-  defp print_name(%{variant: variant}, _card_name), do: card_variant_label(variant)
+  defp print_name(%{variant: variant} = offer, _card_name) do
+    if Cards.Guide.non_holo?(offer),
+      do: gettext("bez holo"),
+      else: card_variant_label(variant)
+  end
 
   @doc """
   What sets an offer that a page names as a price apart from an ordinary copy

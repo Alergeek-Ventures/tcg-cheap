@@ -1087,6 +1087,7 @@ defmodule TcgCheap.Cards.Guide do
       |> Enum.uniq_by(fn {offer, item, _compared} -> {look(offer), row_price(offer, item)} end)
       |> Enum.uniq_by(fn {offer, _item, _compared} -> {look(offer), differences(offer)} end)
 
+    priced = mark_non_holo(priced, card)
     offers = for {offer, item, _compared} <- priced, do: %{offer | price: item}
     compared = for {offer, _item, %Decimal{} = price} <- priced, do: %{offer | price: price}
     counted = Enum.filter(compared, &counted_in_stock?/1)
@@ -1172,6 +1173,45 @@ defmodule TcgCheap.Cards.Guide do
   end
 
   def holo_beside_plain?(_offer, _offers), do: false
+
+  @doc """
+  Whether a card page's ordinary offer is of the copy without foil of a card
+  whose own print is holo, as a theme deck holds it (`mark_non_holo/2`).
+  """
+  @spec non_holo?(map()) :: boolean()
+  def non_holo?(%{__metadata__: %{non_holo?: true}}), do: true
+  def non_holo?(_offer), do: false
+
+  # Rarities whose copies are holo, or are sold both ways: a Common's plain copy
+  # is its own print and needs no word.
+  @holo_rarities ["Rare", "Holo Rare"]
+
+  # A shop selling a card both as holo and not sells the copy without foil where
+  # its title says so, or where it says nothing and costs less than the holo one.
+  # Another shop's holo copy tells nothing of a title without the word.
+  defp mark_non_holo(priced, %{rarity: rarity}) when rarity in @holo_rarities do
+    holo =
+      for {%{variant: :normal} = offer, item, _compared} <- priced,
+          Matcher.says_holo?(offer.title),
+          do: {look(offer), item}
+
+    for {offer, item, compared} <- priced do
+      if beside_holo?(offer, item, holo),
+        do: {Ash.Resource.set_metadata(offer, %{non_holo?: true}), item, compared},
+        else: {offer, item, compared}
+    end
+  end
+
+  defp mark_non_holo(priced, _card), do: priced
+
+  defp beside_holo?(%{variant: :normal, title: title} = offer, item, holo) do
+    prices = for {look, price} <- holo, look == look(offer), do: price
+
+    not Matcher.says_holo?(title) and prices != [] and
+      (Matcher.says_non_holo?(title) or Enum.any?(prices, &Decimal.lt?(item, &1)))
+  end
+
+  defp beside_holo?(_offer, _item, _holo), do: false
 
   # Rows that look alike at different prices: one, the cheapest, where only a
   # shop's own codes tell their titles apart, and each its own where a title
