@@ -7,6 +7,9 @@ defmodule TcgCheap.Application do
 
   @impl true
   def start(_type, _args) do
+    # libvips picks the loader from the content, so this limits it to the
+    # formats that TcgCheap.Storage.ImageDownload accepts.
+    :ok = Vix.Vips.allow_loaders([:jpeg, :png, :webp, :gif])
     # Before anything can crash with a visitor's location in its state.
     :ok = TcgCheapWeb.LocationLogFilter.install()
     FetchWorker.attach_failure_reports()
