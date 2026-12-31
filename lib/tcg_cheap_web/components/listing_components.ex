@@ -46,8 +46,11 @@ defmodule TcgCheapWeb.ListingComponents do
   wrapper also says so ("ze stemplem, zafoliowana").
   """
   @spec print_label(map(), String.t()) :: String.t()
-  def print_label(%{variant: :special, title: title} = offer, card_name) do
-    words = title |> Cards.Matcher.print_words(card_name) |> any_ball(Map.get(offer, :shop))
+  def print_label(%{variant: :special, title: title}, card_name) do
+    words =
+      title
+      |> Cards.Matcher.print_words(card_name)
+      |> Cards.AscendedHeroes.name_print(card_name)
 
     cond do
       not Cards.Matcher.sealed?(words) -> special_print(words)
@@ -110,16 +113,6 @@ defmodule TcgCheapWeb.ListingComponents do
       },
       else: badge
   end
-
-  # Each reverse of Ascended Heroes (ME2.5) has one ball out of five, and these
-  # shops call every one a Poké Ball, so theirs is a ball and does not say which.
-  defp any_ball(words, shop) when shop in ~w(kantodrop pokemagic) do
-    if Regex.match?(~r/\b(ascended heroes|me0?2 5)\b/, words),
-      do: String.replace(words, ~r/\bpoke\s*ball/, "ball pattern"),
-      else: words
-  end
-
-  defp any_ball(words, _shop), do: words
 
   # The pattern, the release and the stamp the title names, else the general name
   # of such prints. Beside a release, a stamp the title does not describe says
