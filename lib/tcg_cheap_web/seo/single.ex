@@ -92,9 +92,7 @@ defmodule TcgCheapWeb.SEO.Single do
         SEO.fit_description([
           card_description(card.name, printed, answer, delivery),
           if(rated_print?(page, answer), do: verdict_sentence(answer.verdict)),
-          # The verdict compares prices with delivery. Where that is most of the
-          # price, Cardmarket's price without it reads as the verdict's opposite.
-          if(is_nil(delivery), do: trend_sentence(Cards.Guide.answer_trend(page, answer))),
+          trend_sentence(Cards.Guide.answer_trend(page, answer), delivery),
           gettext("Ceny, stan i warianty karty.")
         ])
 
@@ -189,8 +187,10 @@ defmodule TcgCheapWeb.SEO.Single do
     end
   end
 
-  defp trend_sentence(nil), do: nil
-  defp trend_sentence(trend), do: VerdictComponents.cardmarket_sentence(trend)
+  # The verdict compares prices with delivery. Where that is most of the price,
+  # Cardmarket's price without it reads as the verdict's opposite.
+  defp trend_sentence(trend, delivery) when is_nil(trend) or is_binary(delivery), do: nil
+  defp trend_sentence(trend, _delivery), do: VerdictComponents.cardmarket_sentence(trend)
 
   defp verdict_sentence(verdict), do: VerdictComponents.single_verdict_label(verdict) <> "."
 
