@@ -228,13 +228,8 @@ defmodule TcgCheap.Sealed.Matcher do
     {"japan", "jp"},
     {"jpn", "jp"},
     {"jap", "jp"},
-    {"japonski", "jp"},
-    {"japonska", "jp"},
-    {"japonskie", "jp"},
-    {"japonskich", "jp"},
     # Swedish shops name the edition in Swedish ("Booster Box (Japansk)").
     {"japansk", "jp"},
-    {"japanska", "jp"},
     {"japanskt", "jp"},
     # Swedish kind and count words: a "LITEN Booster Box" is the 18-booster half
     # display, and "Innehåller" ("contains") only states what a box holds. The
@@ -261,7 +256,6 @@ defmodule TcgCheap.Sealed.Matcher do
     {"franska", "french"},
     {"franskt", "french"},
     {"spansk", "spanish"},
-    {"spanska", "spanish"},
     {"spanskt", "spanish"},
     {"italiensk", "italian"},
     {"italienska", "italian"},
@@ -315,25 +309,12 @@ defmodule TcgCheap.Sealed.Matcher do
     {"nemet", "german"},
     {"spanyol", "spanish"},
     {"japonia", "jp"},
-    {"japonsky", "jp"},
     {"japonstina", "jp"},
-    {"koreanski", "korean"},
-    {"koreanska", "korean"},
-    {"koreanskie", "korean"},
-    {"korejsky", "korean"},
-    {"korejska", "korean"},
-    {"korejske", "korean"},
     {"kor", "korean"},
     {"korea", "korean"},
     # Shops mark a Korean edition with a bare "KR" too ("Booster Box sv9a KR");
     # as a word of its own it never names anything else in a sealed title.
     {"kr", "korean"},
-    {"chinski", "chinese"},
-    {"chinska", "chinese"},
-    {"chinskie", "chinese"},
-    {"cinsky", "chinese"},
-    {"cinska", "chinese"},
-    {"cinske", "chinese"},
     {"china", "chinese"},
     {"chiny", "chinese"},
     {"chn", "chinese"},
@@ -344,9 +325,7 @@ defmodule TcgCheap.Sealed.Matcher do
     {"cn", "chinese"},
     {"indonezyjski", "indonesian"},
     {"tajski", "thai"},
-    {"niemiecki", "german"},
     {"deutsch", "german"},
-    {"francuski", "french"},
     # Editions in other languages the catalogue has no products for: a title
     # saying so names no English product (`@edition_codes` has the codes).
     {"francais", "french"},
@@ -354,16 +333,71 @@ defmodule TcgCheap.Sealed.Matcher do
     {"franzosisch", "french"},
     {"italiano", "italian"},
     {"italienisch", "italian"},
-    {"wloski", "italian"},
     {"espanol", "spanish"},
     {"espanola", "spanish"},
     {"spanisch", "spanish"},
-    {"hiszpanski", "spanish"},
     {"portugues", "portuguese"},
     {"portuguesa", "portuguese"},
     {"portugiesisch", "portuguese"},
-    {"portugalski", "portuguese"}
+    # The same names in Danish, inflected in German, and in Dutch, Portuguese and Hungarian.
+    {"kinesiske", "chinese"},
+    {"tyske", "german"},
+    {"franske", "french"},
+    {"italienske", "italian"},
+    {"portugisisk", "portuguese"},
+    {"portugisiska", "portuguese"},
+    {"portugisiskt", "portuguese"},
+    {"portugisiske", "portuguese"},
+    {"japanische", "jp"},
+    {"koreanische", "korean"},
+    {"chinesische", "chinese"},
+    {"deutsche", "german"},
+    {"franzosische", "french"},
+    {"italienische", "italian"},
+    {"spanische", "spanish"},
+    {"portugiesische", "portuguese"},
+    {"portugees", "portuguese"},
+    {"portugese", "portuguese"},
+    {"italiana", "italian"},
+    {"francia", "french"},
+    {"olasz", "italian"},
+    {"portugal", "portuguese"}
   ]
+
+  # The languages' names in Polish, Czech, Slovak, Croatian and Slovenian (and Danish
+  # and Swedish "japanska", "koreanske"), which change their ending with the noun.
+  @edition_stems [
+    {"japansk", "jp"},
+    {"japonsk", "jp"},
+    {"chinsk", "chinese"},
+    {"cinsk", "chinese"},
+    {"kinesk", "chinese"},
+    {"kitajsk", "chinese"},
+    {"koreansk", "korean"},
+    {"korejsk", "korean"},
+    {"niemieck", "german"},
+    {"nemeck", "german"},
+    {"njemack", "german"},
+    {"nemsk", "german"},
+    {"francusk", "french"},
+    {"francosk", "french"},
+    {"francouzsk", "french"},
+    {"wlosk", "italian"},
+    {"italsk", "italian"},
+    {"italijansk", "italian"},
+    {"talijansk", "italian"},
+    {"hiszpansk", "spanish"},
+    {"spansk", "spanish"},
+    {"spanelsk", "spanish"},
+    {"spanjolsk", "spanish"},
+    {"portugalsk", "portuguese"}
+  ]
+  @synonyms @synonyms ++
+              for(
+                {stem, edition} <- @edition_stems,
+                ending <- ~w(i y a o e ie ich),
+                do: {stem <> ending, edition}
+              )
 
   # A negation only vetoes: a title that negates the unit it names ("geen
   # Boosterbox", "not a Booster Box Case") is no product of that family at all,
