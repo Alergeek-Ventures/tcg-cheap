@@ -26,8 +26,11 @@ defmodule TcgCheap.Sealed.ShopFeed.TriplaceCards do
   another version of a card under the same number (`…-16-scorbunny-v2`), which
   the shop does not describe, get no number and so match no card. Both prints of
   a card share its link, which is longer than a shop product id may be, so an
-  offer's id is a hash of the link and the print. Tiles carry no EAN. See
-  `TcgCheap.Sealed.ShopFeed` for the shared limits.
+  offer's id is a hash of the link and the print. The card's photo is named
+  after its Cardmarket product (`/api/v1/imagens/pokemon/851055`), which goes
+  before the hash: `TcgCheap.Cards.Matcher` tells by it a version of a card the
+  shop does not mark. Tiles carry no EAN. See `TcgCheap.Sealed.ShopFeed` for the
+  shared limits.
   """
 
   @behaviour TcgCheap.Sealed.ShopFeed
@@ -45,6 +48,7 @@ defmodule TcgCheap.Sealed.ShopFeed.TriplaceCards do
   # "164-absol", "gg01-…", "par-160-…"; not the year of "2020-fire-energy".
   @number ~r/\A(?:([a-z]{2,4})-)?([a-z]{0,4}[0-9]{1,3})-/
   @version ~r/-v[0-9]\z/
+  @photo ~r/\A\/api\/v1\/imagens\/pokemon\/([0-9]{1,8})\z/
 
   # Cardmarket's conditions, which the shop uses, in the words
   # `TcgCheap.Cards.Matcher` reads.
@@ -148,11 +152,19 @@ defmodule TcgCheap.Sealed.ShopFeed.TriplaceCards do
         name: name |> String.replace("✨", "") |> String.trim(),
         set: set,
         foil: foil == "sim",
+        cardmarket_id: cardmarket_id(tile),
         condition: condition,
         price: price
       }
     else
       _ -> nil
+    end
+  end
+
+  defp cardmarket_id(tile) do
+    case Regex.run(@photo, HtmlListing.attr(tile, "img.foto", "src") || "") do
+      [_, id] -> id
+      nil -> nil
     end
   end
 
@@ -233,10 +245,15 @@ defmodule TcgCheap.Sealed.ShopFeed.TriplaceCards do
     |> String.trim("-")
   end
 
+  # At most the 40 characters an offer's id may have.
   defp product_id(card) do
-    :sha256
-    |> :crypto.hash([card.slug, if(card.foil, do: " foil", else: "")])
-    |> Base.encode16(case: :lower)
-    |> binary_part(0, 32)
+    hash =
+      :sha256
+      |> :crypto.hash([card.slug, if(card.foil, do: " foil", else: "")])
+      |> Base.encode16(case: :lower)
+
+    if card.cardmarket_id,
+      do: "cardmarket#{card.cardmarket_id}-" <> binary_part(hash, 0, 20),
+      else: binary_part(hash, 0, 32)
   end
 end
