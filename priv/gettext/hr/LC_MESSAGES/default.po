@@ -913,7 +913,7 @@ msgstr "Isprekidana linija: obično najjeftinije %{price}."
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:348
 #, elixir-autogen, elixir-format
 msgid "Produkt jest teraz na stanie w %{shops}. Porównamy ceny, gdy będzie w co najmniej %{minimum} sklepach."
-msgstr "Proizvod je trenutačno na stanju u %{shops}. Cijene ćemo usporediti kad ga bude imalo barem %{minimum} trgovine."
+msgstr "Proizvod je trenutačno na stanju u %{shops}. Cijene ćemo usporediti kad ga budu imale barem %{minimum} trgovine."
 
 #: lib/tcg_cheap_web/components/price_chart.ex:59
 #, elixir-autogen, elixir-format
@@ -1431,7 +1431,7 @@ msgstr "Ocjenu ćemo prikazati kad proizvod bude u prednarudžbi u barem %{count
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:340
 #, elixir-autogen, elixir-format
 msgid "Produkt jest teraz w przedsprzedaży w %{shops}. Porównamy ceny, gdy będzie w co najmniej %{minimum} sklepach."
-msgstr "Proizvod je trenutačno u prednarudžbi u %{shops}. Cijene ćemo usporediti kad ga bude imalo barem %{minimum} trgovine."
+msgstr "Proizvod je trenutačno u prednarudžbi u %{shops}. Cijene ćemo usporediti kad ga budu imale barem %{minimum} trgovine."
 
 #: lib/tcg_cheap_web/live/browse_live/banners.ex:118
 #: lib/tcg_cheap_web/live/home_live.ex:382
@@ -5632,7 +5632,7 @@ msgstr "Ocijenjene karte"
 #: lib/tcg_cheap_web/controllers/error_html.ex:40
 #, elixir-autogen, elixir-format
 msgid "Tej strony nie ma w TCG Cheap. Sprawdź adres albo poszukaj produktu lub karty."
-msgstr "TCG Cheap nema ovu stranicu. Provjeri adresu ili potraži proizvod ili karticu."
+msgstr "TCG Cheap nema ovu stranicu. Provjeri adresu ili potraži proizvod ili kartu."
 
 #: lib/tcg_cheap_web/seo/cards.ex:63
 #: lib/tcg_cheap_web/seo/cards.ex:70
