@@ -336,7 +336,35 @@ defmodule TcgCheap.Cards.Matcher do
   def match(offer, index), do: offer |> explain(index) |> Map.fetch!(:result)
 
   def explain(offer, index),
-    do: offer |> parse() |> with_joined_code(offer, index) |> explain_parsed(index)
+    do:
+      offer
+      |> parse()
+      |> with_joined_code(offer, index)
+      |> explain_parsed(index)
+      |> without_other_product(offer, index)
+
+  # A reader that knows which Cardmarket product a shop's card is puts that
+  # product's id in the offer's own ("cardmarket851056-…"). It tells apart two
+  # versions of a promo under one number, which the title does not. A stamped
+  # print is rightly another product than the card it is a print of.
+  defp without_other_product(
+         %{result: {:matched, id, variant}} = parsed,
+         %{shop_product_id: "cardmarket" <> rest},
+         index
+       )
+       when variant != :special do
+    known = index.cards[id].cardmarket_id
+
+    case Integer.parse(rest) do
+      {product, "-" <> _hash} when product != known and not is_nil(known) ->
+        %{parsed | result: {:unmatched, :other_cardmarket_product}}
+
+      _ ->
+        parsed
+    end
+  end
+
+  defp without_other_product(parsed, _offer, _index), do: parsed
 
   # "(PRE106)" is read as "(PRE 106)" when PRE is a set's code and the title holds
   # no other number, which could be the card's ("Eevee 107 (PRE106)").
