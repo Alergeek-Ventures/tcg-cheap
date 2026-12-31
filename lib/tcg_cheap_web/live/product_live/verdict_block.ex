@@ -142,7 +142,11 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
         good_bound:
           good_limit(verdict) &&
             (history_limit_note(verdict, past) ||
-               good_bound(shown_limits(verdict, past), assigns.page.cardmarket_delivered_price))
+               good_bound(
+                 shown_limits(verdict, past),
+                 past,
+                 assigns.page.cardmarket_delivered_price
+               ))
       )
 
     ~H"""
@@ -189,7 +193,7 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
       >
         <.verdict_icon status={past_tone(@past.status)} />
         <span>
-          <strong>{past_label(@past.status)}</strong>
+          <strong>{past_label(@past)}</strong>
           {gettext("(zwykle %{price})", price: Format.limit_price(@past.typical))}
         </span>
       </p>
@@ -353,13 +357,27 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
   defp past_tone(:usual), do: :normal
   defp past_tone(:high), do: :expensive
 
-  defp past_label(status) do
+  defp past_label(%{status: status, days_with_stock: known}) do
     days = PriceGuide.window_days()
 
-    case status do
-      :low -> gettext("Taniej niż w ostatnich %{days} dniach", days: days)
-      :usual -> gettext("Podobnie jak w ostatnich %{days} dniach", days: days)
-      :high -> gettext("Drożej niż w ostatnich %{days} dniach", days: days)
+    case {status, few_days?(known)} do
+      {:low, true} ->
+        gettext("Taniej niż w %{days} dniach, z których znamy ceny", days: known)
+
+      {:low, false} ->
+        gettext("Taniej niż w ostatnich %{days} dniach", days: days)
+
+      {:usual, true} ->
+        gettext("Podobnie jak w %{days} dniach, z których znamy ceny", days: known)
+
+      {:usual, false} ->
+        gettext("Podobnie jak w ostatnich %{days} dniach", days: days)
+
+      {:high, true} ->
+        gettext("Drożej niż w %{days} dniach, z których znamy ceny", days: known)
+
+      {:high, false} ->
+        gettext("Drożej niż w ostatnich %{days} dniach", days: days)
     end
   end
 
@@ -422,26 +440,18 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
            good_limits: %{cardmarket: limit} = limits,
            good_max: good_max
          },
+         past,
          _cardmarket
        ) do
-    if Decimal.compare(good_max, limit) == :lt and same_limit?(limits[:past], good_max) do
-      gettext(
-        "Dobra cena: do %{price}, czyli wyraźnie poniżej zwykłej ceny z ostatnich %{days} dni.",
-        price: Format.limit_price(good_max),
-        days: PriceGuide.window_days()
-      )
-    end
+    if Decimal.compare(good_max, limit) == :lt and same_limit?(limits[:past], good_max),
+      do: below_usual(good_max, past)
   end
 
-  defp good_bound(%{good_limits: %{shops: shops} = limits, good_max: good_max}, cardmarket) do
+  defp good_bound(%{good_limits: %{shops: shops} = limits, good_max: good_max}, past, cardmarket) do
     if Decimal.compare(good_max, shops) == :lt do
       case Enum.find([:past, :cardmarket], &same_limit?(limits[&1], good_max)) do
         :past ->
-          gettext(
-            "Dobra cena: do %{price}, czyli wyraźnie poniżej zwykłej ceny z ostatnich %{days} dni.",
-            price: Format.limit_price(good_max),
-            days: PriceGuide.window_days()
-          )
+          below_usual(good_max, past)
 
         :cardmarket ->
           gettext(
@@ -456,7 +466,16 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
     end
   end
 
-  defp good_bound(_verdict, _cardmarket), do: nil
+  defp good_bound(_verdict, _past, _cardmarket), do: nil
+
+  # The usual price is the one the line above names, with its days.
+  defp below_usual(good_max, %{typical: usual}),
+    do:
+      gettext(
+        "Dobra cena: do %{price}, czyli co najmniej 5% mniej niż zwykle ostatnio (%{usual}).",
+        price: Format.limit_price(good_max),
+        usual: Format.limit_price(usual)
+      )
 
   defp same_limit?(nil, _good_max), do: false
   defp same_limit?(limit, good_max), do: Decimal.compare(limit, good_max) == :eq
@@ -470,12 +489,21 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
 
   defp last_known(_past), do: nil
 
-  defp usual(_verdict, %{typical: %Decimal{} = typical}),
-    do:
-      gettext("Zwykle najtaniej %{price} w ostatnich %{days} dniach.",
-        price: Format.limit_price(typical),
-        days: PriceGuide.window_days()
-      )
+  defp usual(_verdict, %{typical: %Decimal{} = typical, days_with_stock: known}) do
+    price = Format.limit_price(typical)
+
+    if few_days?(known),
+      do:
+        gettext("Zwykle najtaniej %{price} w %{days} dniach, z których znamy ceny.",
+          price: price,
+          days: known
+        ),
+      else:
+        gettext("Zwykle najtaniej %{price} w ostatnich %{days} dniach.",
+          price: price,
+          days: PriceGuide.window_days()
+        )
+  end
 
   defp usual(
          %{

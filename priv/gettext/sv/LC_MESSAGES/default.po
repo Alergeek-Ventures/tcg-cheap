@@ -912,6 +912,11 @@ msgstr "(vanligtvis %{price})"
 msgid "Drożej niż w ostatnich %{days} dniach"
 msgstr "Dyrare än under de senaste %{days} dagarna"
 
+#: lib/tcg_cheap_web/live/product_live/verdict_block.ex:365
+#, elixir-autogen, elixir-format
+msgid "Drożej niż w %{days} dniach, z których znamy ceny"
+msgstr "Dyrare än under de %{days} dagar vi har priser från"
+
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:220
 #, elixir-autogen, elixir-format
 msgid "Historia cen"
@@ -929,8 +934,18 @@ msgstr "Billigare än under de senaste %{days} dagarna"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:363
 #, elixir-autogen, elixir-format
+msgid "Taniej niż w %{days} dniach, z których znamy ceny"
+msgstr "Billigare än under de %{days} dagar vi har priser från"
+
+#: lib/tcg_cheap_web/live/product_live/verdict_block.ex:363
+#, elixir-autogen, elixir-format
 msgid "Podobnie jak w ostatnich %{days} dniach"
 msgstr "Ungefär som under de senaste %{days} dagarna"
+
+#: lib/tcg_cheap_web/live/product_live/verdict_block.ex:364
+#, elixir-autogen, elixir-format
+msgid "Podobnie jak w %{days} dniach, z których znamy ceny"
+msgstr "Ungefär som under de %{days} dagar vi har priser från"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:496
 #, elixir-autogen, elixir-format
@@ -1275,14 +1290,19 @@ msgstr "Bra pris: högst %{price}, eftersom Cardmarket med frakt kostar ungefär
 
 #: lib/tcg_cheap_web/components/verdict_components.ex:214
 #, elixir-autogen, elixir-format
-msgid "Dobra cena: do %{price}, bo w ostatnich %{window} dniach przez co najmniej połowę policzonych dni produkt kosztował najwyżej ok. %{median} (policzone dni: %{days})."
-msgstr "Bra pris: högst %{price}, eftersom produkten de senaste %{window} dagarna kostade högst ungefär %{median} under minst hälften av de räknade dagarna (räknade dagar: %{days})."
+msgid "Dobra cena: do %{price}. W ostatnich %{days} dniach produkt kosztował zwykle %{median} lub mniej."
+msgstr "Bra pris: högst %{price}. De senaste %{days} dagarna har produkten oftast kostat %{median} eller mindre."
+
+#: lib/tcg_cheap_web/components/verdict_components.ex:240
+#, elixir-autogen, elixir-format
+msgid "Dobra cena: do %{price}. W %{days} dniach, z których znamy ceny, produkt kosztował zwykle %{median} lub mniej."
+msgstr "Bra pris: högst %{price}. Under de %{days} dagar vi har priser från har produkten oftast kostat %{median} eller mindre."
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:426
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:438
 #, elixir-autogen, elixir-format
-msgid "Dobra cena: do %{price}, czyli wyraźnie poniżej zwykłej ceny z ostatnich %{days} dni."
-msgstr "Bra pris: högst %{price}, alltså tydligt under det vanliga priset de senaste %{days} dagarna."
+msgid "Dobra cena: do %{price}, czyli co najmniej 5% mniej niż zwykle ostatnio (%{usual})."
+msgstr "Bra pris: högst %{price}, minst 5 % mindre än den vanligtvis har kostat på sistone (%{usual})."
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:252
 #, elixir-autogen, elixir-format
@@ -1293,6 +1313,11 @@ msgstr "Ett bra pris ligger minst 5 % under det typiska priset, det vanliga pri
 #, elixir-autogen, elixir-format
 msgid "Zwykle najtaniej %{price} w ostatnich %{days} dniach."
 msgstr "Vanligtvis billigast %{price} de senaste %{days} dagarna."
+
+#: lib/tcg_cheap_web/live/product_live/verdict_block.ex:480
+#, elixir-autogen, elixir-format
+msgid "Zwykle najtaniej %{price} w %{days} dniach, z których znamy ceny."
+msgstr "Vanligtvis billigast %{price} under de %{days} dagar vi har priser från."
 
 #: lib/tcg_cheap_web/components/set_components.ex:107
 #: lib/tcg_cheap_web/page_markdown.ex:1262
@@ -4406,6 +4431,11 @@ msgstr "Prisbedömning"
 msgid "Zwykła cena z ostatnich %{days} dni: %{price}"
 msgstr "Vanligt pris de senaste %{days} dagarna: %{price}"
 
+#: lib/tcg_cheap_web/page_markdown.ex:1050
+#, elixir-autogen, elixir-format
+msgid "Zwykła cena z %{days} dni, z których znamy ceny: %{price}"
+msgstr "Vanligt pris under de %{days} dagar vi har priser från: %{price}"
+
 #: lib/tcg_cheap_web/page_markdown.ex:1177
 #, elixir-autogen
 msgid "na stanie"
@@ -5763,8 +5793,8 @@ msgstr "I dag känner vi bara till priset med frakt i %{shops}."
 
 #: lib/tcg_cheap_web/components/verdict_components.ex:147
 #, elixir-autogen, elixir-format
-msgid "To nie „dobra cena”, bo sama wysyłka z Cardmarket kosztuje więcej niż produkt."
-msgstr "Inget ”bra pris”, eftersom bara frakten från Cardmarket kostar mer än produkten."
+msgid "To nie „dobra cena”, bo wysyłka z Cardmarket kosztuje więcej niż sam produkt na Cardmarket."
+msgstr "Inget ”bra pris”, eftersom frakten från Cardmarket kostar mer än själva produkten på Cardmarket."
 
 #: lib/tcg_cheap_web/social_image/product.ex:122
 #, elixir-autogen, elixir-format

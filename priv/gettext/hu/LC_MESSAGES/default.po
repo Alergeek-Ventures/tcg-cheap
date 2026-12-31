@@ -904,6 +904,11 @@ msgstr "(általában %{price})"
 msgid "Drożej niż w ostatnich %{days} dniach"
 msgstr "Drágább, mint az elmúlt %{days} napban"
 
+#: lib/tcg_cheap_web/live/product_live/verdict_block.ex:365
+#, elixir-autogen, elixir-format
+msgid "Drożej niż w %{days} dniach, z których znamy ceny"
+msgstr "Drágább, mint azon a %{days} napon, amelyről van árunk"
+
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:220
 #, elixir-autogen, elixir-format
 msgid "Historia cen"
@@ -921,8 +926,18 @@ msgstr "Olcsóbb, mint az elmúlt %{days} napban"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:363
 #, elixir-autogen, elixir-format
+msgid "Taniej niż w %{days} dniach, z których znamy ceny"
+msgstr "Olcsóbb, mint azon a %{days} napon, amelyről van árunk"
+
+#: lib/tcg_cheap_web/live/product_live/verdict_block.ex:363
+#, elixir-autogen, elixir-format
 msgid "Podobnie jak w ostatnich %{days} dniach"
 msgstr "Hasonló, mint az elmúlt %{days} napban"
+
+#: lib/tcg_cheap_web/live/product_live/verdict_block.ex:364
+#, elixir-autogen, elixir-format
+msgid "Podobnie jak w %{days} dniach, z których znamy ceny"
+msgstr "Hasonló, mint azon a %{days} napon, amelyről van árunk"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:496
 #, elixir-autogen, elixir-format
@@ -1267,14 +1282,19 @@ msgstr "Jó ár: %{price}-ig, mert a Cardmarketen szállítással kb. %{cardmark
 
 #: lib/tcg_cheap_web/components/verdict_components.ex:214
 #, elixir-autogen, elixir-format
-msgid "Dobra cena: do %{price}, bo w ostatnich %{window} dniach przez co najmniej połowę policzonych dni produkt kosztował najwyżej ok. %{median} (policzone dni: %{days})."
-msgstr "Jó ár: %{price}-ig, mert az elmúlt %{window} napban a figyelembe vett napok legalább felén a termék legfeljebb kb. %{median} volt (figyelembe vett napok: %{days})."
+msgid "Dobra cena: do %{price}. W ostatnich %{days} dniach produkt kosztował zwykle %{median} lub mniej."
+msgstr "Jó ár: %{price}-ig. Az elmúlt %{days} napban a termék általában %{median} vagy annál kevesebb volt."
+
+#: lib/tcg_cheap_web/components/verdict_components.ex:240
+#, elixir-autogen, elixir-format
+msgid "Dobra cena: do %{price}. W %{days} dniach, z których znamy ceny, produkt kosztował zwykle %{median} lub mniej."
+msgstr "Jó ár: %{price}-ig. Azon a %{days} napon, amelyről van árunk, a termék általában %{median} vagy annál kevesebb volt."
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:426
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:438
 #, elixir-autogen, elixir-format
-msgid "Dobra cena: do %{price}, czyli wyraźnie poniżej zwykłej ceny z ostatnich %{days} dni."
-msgstr "Jó ár: %{price}-ig, vagyis érezhetően az elmúlt %{days} nap szokásos ára alatt."
+msgid "Dobra cena: do %{price}, czyli co najmniej 5% mniej niż zwykle ostatnio (%{usual})."
+msgstr "Jó ár: %{price}-ig, vagyis legalább 5%-kal kevesebb, mint amennyibe mostanában általában került (%{usual})."
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:252
 #, elixir-autogen, elixir-format
@@ -1285,6 +1305,11 @@ msgstr "A jó ár legalább 5%-kal alacsonyabb mindháromnál: a jellemző árn�
 #, elixir-autogen, elixir-format
 msgid "Zwykle najtaniej %{price} w ostatnich %{days} dniach."
 msgstr "Az elmúlt %{days} napban a szokásos legalacsonyabb ár %{price} volt."
+
+#: lib/tcg_cheap_web/live/product_live/verdict_block.ex:480
+#, elixir-autogen, elixir-format
+msgid "Zwykle najtaniej %{price} w %{days} dniach, z których znamy ceny."
+msgstr "Azon a %{days} napon, amelyről van árunk, a szokásos legalacsonyabb ár %{price} volt."
 
 #: lib/tcg_cheap_web/components/set_components.ex:107
 #: lib/tcg_cheap_web/page_markdown.ex:1262
@@ -4398,6 +4423,11 @@ msgstr "Az ár értékelése"
 msgid "Zwykła cena z ostatnich %{days} dni: %{price}"
 msgstr "Szokásos ár az elmúlt %{days} napban: %{price}"
 
+#: lib/tcg_cheap_web/page_markdown.ex:1050
+#, elixir-autogen, elixir-format
+msgid "Zwykła cena z %{days} dni, z których znamy ceny: %{price}"
+msgstr "Szokásos ár azon a %{days} napon, amelyről van árunk: %{price}"
+
 #: lib/tcg_cheap_web/page_markdown.ex:1177
 #, elixir-autogen
 msgid "na stanie"
@@ -5755,8 +5785,8 @@ msgstr "A szállítással együtt fizetendő árat ma csak %{shops} ismerjük."
 
 #: lib/tcg_cheap_web/components/verdict_components.ex:147
 #, elixir-autogen, elixir-format
-msgid "To nie „dobra cena”, bo sama wysyłka z Cardmarket kosztuje więcej niż produkt."
-msgstr "Nem „jó ár”, mert már a Cardmarket szállítási díja is több, mint a termék ára."
+msgid "To nie „dobra cena”, bo wysyłka z Cardmarket kosztuje więcej niż sam produkt na Cardmarket."
+msgstr "Nem „jó ár”, mert a Cardmarket szállítási díja több, mint a termék ára a Cardmarketen."
 
 #: lib/tcg_cheap_web/social_image/product.ex:122
 #, elixir-autogen, elixir-format
