@@ -621,6 +621,10 @@ msgid "karta promo z talii (Miraidon, Dhelmise, Slowbro lub Bastiodon)"
 msgstr "promo karta iz decka (Miraidon, Dhelmise, Slowbro ali Bastiodon)"
 
 #. contents item
+msgid "karta promo z talii (Blastoise, Machamp, Falinks lub Persian)"
+msgstr "promo karta iz decka (Blastoise, Machamp, Falinks ali Persian)"
+
+#. contents item
 msgid "karta z ilustracją z minipuszki"
 msgid_plural "karta z ilustracją z minipuszki"
 msgstr[0] "kart z ilustracijo iz mini tina"

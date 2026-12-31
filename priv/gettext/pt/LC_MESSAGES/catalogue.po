@@ -525,6 +525,10 @@ msgid "karta promo z talii (Miraidon, Dhelmise, Slowbro lub Bastiodon)"
 msgstr "carta promo do baralho (Miraidon, Dhelmise, Slowbro ou Bastiodon)"
 
 #. contents item
+msgid "karta promo z talii (Blastoise, Machamp, Falinks lub Persian)"
+msgstr "carta promo do baralho (Blastoise, Machamp, Falinks ou Persian)"
+
+#. contents item
 msgid "karta z ilustracją z minipuszki"
 msgid_plural "karta z ilustracją z minipuszki"
 msgstr[0] "carta com a arte do Mini Tin"
