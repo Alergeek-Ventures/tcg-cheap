@@ -41,7 +41,7 @@ defmodule TcgCheap.Sealed.ShopFeed do
 
   require Logger
 
-  alias TcgCheap.Bot
+  alias TcgCheap.{Bot, BoundedRequest}
   alias TcgCheap.Sealed.{FetchJournal, Matcher, Shop}
 
   @request_pause_ms 1_000
@@ -176,6 +176,7 @@ defmodule TcgCheap.Sealed.ShopFeed do
         # the largest exports from a slow shop. Over HTTP/2 `receive_timeout` is
         # already the limit of the whole request.
         request_timeout: :timer.minutes(5),
+        adapter: BoundedRequest,
         redirect: false,
         retry: Bot.retry_step(max_retry_after_ms),
         max_retries: 1
@@ -225,7 +226,10 @@ defmodule TcgCheap.Sealed.ShopFeed do
   defp status(%Req.Response{status: 200} = response), do: {:ok, response}
   defp status(%Req.Response{status: status}), do: {:error, {:http_status, status}}
 
-  defp bounded_body({:data, data}, {request, response}, max_body_bytes) do
+  # The `:into` of a request that reads at most `max_body_bytes`: a longer body is
+  # `:too_large`. REBEL's pages are read with it too.
+  @doc false
+  def bounded_body({:data, data}, {request, response}, max_body_bytes \\ @max_body_bytes) do
     body = if is_binary(response.body), do: response.body, else: ""
 
     if byte_size(body) + byte_size(data) > max_body_bytes,

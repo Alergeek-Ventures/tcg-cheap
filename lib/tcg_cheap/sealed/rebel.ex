@@ -26,7 +26,7 @@ defmodule TcgCheap.Sealed.Rebel do
 
   require Logger
 
-  alias TcgCheap.Bot
+  alias TcgCheap.{Bot, BoundedRequest}
   alias TcgCheap.Sealed
   alias TcgCheap.Sealed.{Ean, Matcher, ShopFeed, SuggestedPrice}
   alias TcgCheap.Sealed.ShopFeed.HtmlListing
@@ -223,9 +223,11 @@ defmodule TcgCheap.Sealed.Rebel do
       [
         url: url,
         decode_body: false,
+        into: &ShopFeed.bounded_body/2,
         connect_options: [timeout: 5_000],
         receive_timeout: 15_000,
         request_timeout: 30_000,
+        adapter: BoundedRequest,
         redirect: false,
         retry: false
       ]
@@ -245,6 +247,7 @@ defmodule TcgCheap.Sealed.Rebel do
     end
   end
 
+  defp status(%Req.Response{status: 200, body: :too_large}), do: {:error, :response_too_large}
   defp status(%Req.Response{status: 200} = response), do: ShopFeed.html(response)
   defp status(%Req.Response{status: status}), do: {:error, {:http_status, status}}
 end
