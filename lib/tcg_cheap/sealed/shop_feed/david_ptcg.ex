@@ -13,9 +13,11 @@ defmodule TcgCheap.Sealed.ShopFeed.DavidPtcg do
   when its button adds it to the cart, and not when the card is marked sold out
   (`oos`) and its button asks for an e-mail address instead. A card with
   neither, or with a price range, counts towards the category's size and
-  yields no offer. A pre-order (its title, badge or category label,
-  `TcgCheap.Sealed.Matcher.preorder_title?/1`) is never in stock. Listings
-  carry no EAN. See `TcgCheap.Sealed.ShopFeed` for the shared limits.
+  yields no offer. A pre-order (the theme's pre-order badge, or its title, badge
+  or category label by `TcgCheap.Sealed.Matcher.preorder_title?/1`) is never in
+  stock. A page whose cards state a stock while none has a button to buy fails
+  the fetch. Listings carry no EAN. See `TcgCheap.Sealed.ShopFeed` for the
+  shared limits.
   """
 
   @behaviour TcgCheap.Sealed.ShopFeed
@@ -44,7 +46,9 @@ defmodule TcgCheap.Sealed.ShopFeed.DavidPtcg do
     path = if number == 1, do: path, else: "#{path}page/#{number}/"
 
     with {:ok, document} <- HtmlListing.page(shop, path, req_options, pause_ms: @pause_ms),
-         {:ok, total} <- total(document) do
+         {:ok, total} <- total(document),
+         cards = Floki.find(document, ".shop-main .card"),
+         :ok <- check_buttons(cards) do
       pages = page_numbers(document, ".page-numbers")
 
       {:ok,
@@ -53,9 +57,18 @@ defmodule TcgCheap.Sealed.ShopFeed.DavidPtcg do
          number: document |> page_numbers(".page-numbers.current") |> List.first(1),
          last: Enum.max(pages, fn -> 1 end),
          total: total,
-         products: document |> Floki.find(".shop-main .card") |> Enum.map(&product(shop, &1))
+         products: Enum.map(cards, &product(shop, &1))
        }}
     end
+  end
+
+  # Cards that state a stock and not one button to buy them: the theme changed,
+  # and every such product would be dropped beside the sold-out ones.
+  defp check_buttons(cards) do
+    if Enum.any?(cards, &(not sold_out?(&1) and Floki.find(&1, ".stk") != [])) and
+         Floki.find(cards, "a.dp-add") == [],
+       do: {:error, :unrecognised_listing},
+       else: :ok
   end
 
   defp total(document) do
@@ -82,7 +95,12 @@ defmodule TcgCheap.Sealed.ShopFeed.DavidPtcg do
     cart_id = HtmlListing.attr(card, "a.dp-add[data-product_id]", "data-product_id")
     notify_id = HtmlListing.attr(card, "button.qmail[data-pid]", "data-pid")
     stock = stock(sold_out?(card), cart_id, notify_id)
-    preorder = stock == true and Matcher.preorder_title?("#{title} #{labels}")
+
+    # The theme's own pre-order badge, or a word for it.
+    preorder =
+      stock == true and
+        (Floki.find(card, ".dp-pre--kaart") != [] or
+           Matcher.preorder_title?("#{title} #{labels}"))
 
     %{
       # A card without a button still is one product of the category's size;
