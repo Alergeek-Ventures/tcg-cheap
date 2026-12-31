@@ -103,20 +103,19 @@ defmodule TcgCheapWeb.Articles.Hungary.CardValue do
       read_heading: "Hogyan olvasd az árat a kártya oldalán",
       read_shops:
         "Felül a legolcsóbb raktáron lévő ajánlat, alatta az ár értékelése; a bolt ára " <>
-          "magyar boltnál szállítás nélkül, külföldi ajánlatnál a szállítással " <>
-          "együtt, ha a kártyát magyar bolt is árulja, különben szállítás nélkül. " <>
-          "A Cardmarket ára szállítással, ha a kártyát magyar bolt is árulja; ha csak " <>
-          "külföldi boltok, szállítás nélkül. A kártyák listáján az ár a trend, mindig " <>
+          "magyar boltnál szállítás nélkül, külföldi ajánlatnál a szállítással együtt, ha a " <>
+          "kártyát magyar bolt is árulja, különben szállítás nélkül. A Cardmarket árát " <>
+          "szállítás nélkül és szállítással is látod, ha a kártyát magyar bolt is árulja, " <>
+          "különben csak szállítás nélkül. A kártyák listáján az ár a trend, mindig " <>
           "szállítás nélkül.",
       read_abroad:
         "Felül a külföldi boltok legolcsóbb raktáron lévő ajánlata, alatta az ár " <>
-          "értékelése; a szállítást az ajánlatnál látod. A Cardmarket ára szállítás " <>
-          "nélkül, ha a kártyát csak külföldi boltok árulják; ha magyar bolt is, " <>
-          "szállítással.",
+          "értékelése; a szállítást az ajánlatnál látod. A Cardmarket árát szállítás nélkül " <>
+          "látod; ha a kártyát magyar bolt is árulja, szállítással is.",
       good_price:
-        "A jó ár legalább 5%-kal a Cardmarket ára alatt van, magyar ajánlatnál a " <>
-          "szállítás nélküli trend alatt is. Különleges mintáknál, " <>
-          "első kiadásoknál, a Sword & Shield-korszak előtti kártyáknál és Cardmarket-ár nélkül nincs ár értékelve.",
+        "A jó ár legalább 5%-kal a Cardmarket szállítás nélküli ára alatt van. Különleges " <>
+          "mintáknál, első kiadásoknál, a Sword & Shield-korszak előtti kártyáknál és " <>
+          "Cardmarket-ár nélkül nincs ár értékelve.",
       scanner: "A kártyát a %{link} is felismeri.",
       scanner_link: "kártyaszkenner",
       where:

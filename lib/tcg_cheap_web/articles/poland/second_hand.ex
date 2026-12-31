@@ -148,8 +148,8 @@ defmodule TcgCheapWeb.Articles.Poland.SecondHand do
       %{
         title: "Znajdź kartę i jej trend",
         text:
-          "Wpisz nazwę w wyszukiwarkę albo zeskanuj kartę. Na górze jej strony jest " <>
-            "trend z Cardmarketu, zwykle z wysyłką."
+          "Wpisz nazwę w wyszukiwarkę albo zeskanuj kartę. Na górze jej strony jest trend z " <>
+            "Cardmarketu: bez dostawy, a zwykle też z dostawą."
       },
       %{
         title: "Porównaj ze sklepami",

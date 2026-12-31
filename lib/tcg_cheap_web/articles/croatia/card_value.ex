@@ -89,10 +89,10 @@ defmodule TcgCheapWeb.Articles.Croatia.CardValue do
       band_to: "do %{price}",
       read_heading: "Kako čitati cijenu na stranici karte",
       read_shops:
-        "Uz ponudu je i ocjena cijene: cijena hrvatske trgovine je bez dostave, a " <>
-          "ponuda iz inozemstva s dostavom kad kartu prodaje i hrvatska trgovina, inače " <>
-          "bez dostave. Cardmarketova cijena uz ponudu je s dostavom kad kartu prodaje " <>
-          "i hrvatska trgovina, inače bez dostave.",
+        "Uz ponudu je i ocjena cijene: cijena hrvatske trgovine je bez dostave, a ponuda " <>
+          "iz inozemstva s dostavom kad kartu prodaje i hrvatska trgovina, inače bez " <>
+          "dostave. Kad kartu prodaje i hrvatska trgovina, Cardmarketova cijena uz ponudu " <>
+          "stoji bez dostave i s dostavom, inače samo bez dostave.",
       read_abroad:
         "Uz ponudu je i ocjena cijene: kartu u našim podacima prodaju samo trgovine " <>
           "iz inozemstva, pa su cijena ponude i Cardmarketova cijena uz nju bez dostave; " <>

@@ -107,24 +107,21 @@ defmodule TcgCheapWeb.Articles.UnitedKingdom.CardValue do
       examples_heading: "Example cards",
       read_heading: "How to read the price on the card page",
       read_shops:
-        "At the top is the cheapest ordinary copy in stock and whether its " <>
-          "price is good; a cheaper special print is named beside it. UK " <>
-          "shops' prices are without delivery, and a shop abroad's price says " <>
-          "whether delivery is in it. We compare the price with Cardmarket: " <>
-          "with delivery when a UK shop sells the card, without it when only " <>
-          "shops abroad do, and never with UK import charges.",
+        "At the top is the cheapest ordinary copy in stock and whether its price is good; " <>
+          "a cheaper special print is named beside it. UK shops' prices are without " <>
+          "delivery, and a shop abroad's price says whether delivery is in it. When a UK " <>
+          "shop sells the card, you see its Cardmarket price without and with delivery, " <>
+          "otherwise only without; UK import charges are never in it.",
       read_abroad:
         "At the top is the cheapest copy a shop abroad has in stock and " <>
           "whether its price is good; delivery to the UK is shown beside it. " <>
           "We compare the price with Cardmarket, without delivery or UK import " <>
           "charges.",
       good_price:
-        "A good price is at least 5% below the Cardmarket price, without " <>
-          "delivery and, when we count it, with delivery too. We do not rate " <>
-          "special prints, first editions, cards from before Sword & Shield " <>
-          "(November 2019) or cards with no Cardmarket price. The trend " <>
-          "comes from sales on Cardmarket. A shop buying your card will usually " <>
-          "pay less.",
+        "A good price is at least 5% below the Cardmarket price without delivery. We do " <>
+          "not rate special prints, first editions, cards from before Sword & Shield " <>
+          "(November 2019) or cards with no Cardmarket price. The trend comes from sales on " <>
+          "Cardmarket. A shop buying your card will usually pay less.",
       scanner: "You can also point your camera at the card: the %{link} recognises it.",
       scanner_link: "scanner",
       where:

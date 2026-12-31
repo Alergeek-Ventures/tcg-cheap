@@ -93,12 +93,12 @@ defmodule TcgCheapWeb.Articles.Slovenia.CardValue do
       basis_domestic: "brez dostave",
       read_heading: "Kako brati ceno na strani karte",
       read_shops:
-        "Zgoraj je najnižja ponudba na zalogi, pod njo pa ocena cene; cena slovenske trgovine " <>
-          "je brez dostave, ponudba iz tujine pa z dostavo, kadar karto prodaja tudi " <>
-          "slovenska trgovina, sicer brez dostave. Če se tuja ponudba tudi z dostavo " <>
-          "uvrsti pod slovensko ceno, stran pokaže njeno ponudbo. Cena na Cardmarketu je z " <>
-          "dostavo, kadar karto prodaja tudi slovenska trgovina; kadar jo imajo samo " <>
-          "trgovine v tujini, je brez dostave.",
+        "Zgoraj je najnižja ponudba na zalogi, pod njo pa ocena cene; cena slovenske " <>
+          "trgovine je brez dostave, ponudba iz tujine pa z dostavo, kadar karto prodaja " <>
+          "tudi slovenska trgovina, sicer brez dostave. Če se tuja ponudba tudi z dostavo " <>
+          "uvrsti pod slovensko ceno, stran pokaže njeno ponudbo. Kadar karto prodaja tudi " <>
+          "slovenska trgovina, vidiš ceno na Cardmarketu brez dostave in z dostavo, sicer " <>
+          "samo brez dostave.",
       read_abroad:
         "Zgoraj je najnižja ponudba na zalogi v tuji trgovini, pod njo pa ocena cene. Karto v " <>
           "naših podatkih prodajajo samo trgovine v tujini, zato sta cena ponudbe in " <>
@@ -114,10 +114,9 @@ defmodule TcgCheapWeb.Articles.Slovenia.CardValue do
   # The good price is measured against the bare Cardmarket price, whatever the
   # page shows with delivery.
   defp good_price(:shops) do
-    "Dobra cena je vsaj 5 % nižja od cene na Cardmarketu; kadar karto prodaja tudi " <>
-      "slovenska trgovina, tudi vsaj 5 % nižja od cene na Cardmarketu brez dostave. Pri " <>
-      "posebnih vzorcih, prvih izdajah, kartah izpred ere Sword & Shield in kartah brez cene na Cardmarketu " <>
-      "se cena ne oceni."
+    "Dobra cena je vsaj 5 % nižja od cene na Cardmarketu brez dostave. Pri posebnih " <>
+      "vzorcih, prvih izdajah, kartah izpred ere Sword & Shield in kartah brez cene na " <>
+      "Cardmarketu se cena ne oceni."
   end
 
   defp good_price(_abroad) do
