@@ -28,7 +28,7 @@ defmodule TcgCheapWeb.Articles.Poland.SoldOut do
 
   alias TcgCheap.Sealed.{Catalogue, ExpansionLogo, SetStock, Shops}
   alias TcgCheapWeb.Article.{Layouts, Rows}
-  alias TcgCheapWeb.{ArticleText, Format, Paths}
+  alias TcgCheapWeb.{ArticleText, Format, OfferComponents, Paths}
 
   # Two tiles make a full row on a phone; four do on a wide screen.
   @tiles 4
@@ -478,8 +478,8 @@ defmodule TcgCheapWeb.Articles.Poland.SoldOut do
     }
   end
 
-  defp basis_note(:abroad), do: "z dostawą do Polski"
-  defp basis_note(_domestic), do: "bez dostawy"
+  defp basis_note(%{basis: :abroad}), do: "z dostawą do Polski"
+  defp basis_note(offer), do: OfferComponents.bare_price_note(offer)
 
   # One bar a set, Polish item prices only: a delivered abroad price would make
   # two bars incomparable.
@@ -592,7 +592,7 @@ defmodule TcgCheapWeb.Articles.Poland.SoldOut do
       Map.merge(product.photo, %{
         name: product.name,
         price: Format.price(product.price),
-        note: Shops.name(product.shop) <> " · " <> basis_note(product.basis),
+        note: Shops.name(product.shop) <> " · " <> basis_note(product),
         path: product.path
       })
     end)

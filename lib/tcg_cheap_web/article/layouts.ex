@@ -28,7 +28,7 @@ defmodule TcgCheapWeb.Article.Layouts do
 
   alias TcgCheap.Countries
   alias TcgCheap.Sealed.Shops
-  alias TcgCheapWeb.{ArticleText, Format, ShopsText}
+  alias TcgCheapWeb.{ArticleText, Format, OfferComponents, ShopsText}
 
   @typedoc """
   The price's basis of a row: the market's own shop (its item price, delivery
@@ -1512,8 +1512,9 @@ defmodule TcgCheapWeb.Article.Layouts do
   defp domestic_phrase(%{basis: :domestic}, text), do: Map.get(text, :basis_domestic)
   defp domestic_phrase(_row, _text), do: nil
 
-  # A shop and the price's basis: at home the item price without delivery, a
-  # shop abroad the price with delivery to the market. A row that carries no
+  # A shop and the price's basis: at home the item price without delivery, or
+  # with free delivery where the price alone reaches it, as the product's page
+  # says; a shop abroad the price with delivery to the market. A row that carries no
   # shop at all (the bars' earlier shape) has no basis to name.
   defp basis_note(row, _text) when not is_map_key(row, :shop), do: nil
 
@@ -1523,7 +1524,14 @@ defmodule TcgCheapWeb.Article.Layouts do
     shop_with(shop, abroad_phrase(shop, text))
   end
 
-  defp basis_note(%{shop: shop}, text), do: shop_with(shop, text.basis_domestic)
+  defp basis_note(%{shop: shop} = offer, text) do
+    phrase =
+      if OfferComponents.free_delivery?(offer),
+        do: OfferComponents.bare_price_note(offer),
+        else: text.basis_domestic
+
+    shop_with(shop, phrase)
+  end
 
   @typedoc """
   The drawing of a converted article's home-page cover: the first visual the

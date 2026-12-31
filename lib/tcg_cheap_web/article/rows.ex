@@ -34,7 +34,7 @@ defmodule TcgCheapWeb.Article.Rows do
     Summary
   }
 
-  alias TcgCheapWeb.{Article, ListingComponents, Paths}
+  alias TcgCheapWeb.{Article, ListingComponents, OfferComponents, Paths}
 
   # The kinds the newest set is compared in, in the order a buyer reads them.
   # The guide's kinds the newest set is compared in, in the order a buyer reads
@@ -1006,7 +1006,6 @@ defmodule TcgCheapWeb.Article.Rows do
       offer_price: row.offer.price,
       shop_name: Shops.name(row.offer.shop),
       basis: basis(row.offer.shop, region.market),
-      # An offer the ranking priced at home has no delivery to name.
       delivery: example_delivery(row, region),
       cardmarket: row.card.cardmarket_trend,
       image: row.image_large || row.image,
@@ -1022,12 +1021,14 @@ defmodule TcgCheapWeb.Article.Rows do
   defp print_note(_offer), do: nil
 
   # The spread's read says only that the delivery is not in the price
-  # (`TcgCheap.Cards.Value`).
-  defp example_delivery(%{delivery: :separate, offer: offer}, region) do
-    if free_delivery?(offer.shop, offer.price, region.market), do: :free, else: :separate
+  # (`TcgCheap.Cards.Value`). An offer at home names only a free delivery.
+  defp example_delivery(%{offer: offer} = row, region) do
+    cond do
+      row[:delivery] != :separate and not Market.domestic?(offer.shop, region.market) -> nil
+      OfferComponents.free_delivery?(offer, region.market) -> :free
+      true -> row[:delivery]
+    end
   end
-
-  defp example_delivery(_row, _region), do: nil
 
   # An example of a market the dearest-cards ranking cannot price: its one
   # price is the shop offer the value read counts, as the chips and the bars
@@ -1096,25 +1097,17 @@ defmodule TcgCheapWeb.Article.Rows do
   defp delivery(%{shop: nil}, _region), do: nil
 
   defp delivery(%{shop: shop, home: home, offer_price: price}, %TcgCheapWeb.Region{} = region) do
+    domestic? = Market.domestic?(shop, region.market)
+
     cond do
-      Market.domestic?(shop, region.market) -> nil
-      home == true -> :included
-      free_delivery?(shop, price, region.market) -> :free
+      home == true and not domestic? -> :included
+      OfferComponents.free_delivery?(%{shop: shop, price: price}, region.market) -> :free
+      domestic? -> nil
       true -> :separate
     end
   end
 
   defp delivery(_row, _region), do: nil
-
-  defp free_delivery?(shop, price, market) do
-    free_from =
-      shop
-      |> Shops.fetch()
-      |> Market.terms(market)
-      |> Market.free_delivery_from(market, Date.utc_today())
-
-    free_from != nil and Decimal.gte?(price, free_from)
-  end
 
   defp basis(nil, _market), do: nil
 

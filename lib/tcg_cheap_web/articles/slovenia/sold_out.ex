@@ -21,7 +21,7 @@ defmodule TcgCheapWeb.Articles.Slovenia.SoldOut do
 
   alias TcgCheap.Sealed.{BoosterGuide, Shops}
   alias TcgCheapWeb.Article.{Layouts, Rows}
-  alias TcgCheapWeb.{ArticleText, Format, Paths}
+  alias TcgCheapWeb.{ArticleText, Format, OfferComponents, Paths}
 
   # Two tiles make a full row on a phone; four do on a wide screen.
   @tiles 4
@@ -393,14 +393,14 @@ defmodule TcgCheapWeb.Articles.Slovenia.SoldOut do
       Map.merge(product.photo, %{
         name: product.name,
         price: Format.price(product.price),
-        note: Shops.name(product.shop) <> " · " <> tile_basis(product.basis),
+        note: Shops.name(product.shop) <> " · " <> tile_basis(product),
         path: product.path
       })
     end)
   end
 
-  defp tile_basis(:abroad), do: "z dostavo v Slovenijo"
-  defp tile_basis(_domestic), do: "brez dostave"
+  defp tile_basis(%{basis: :abroad}), do: "z dostavo v Slovenijo"
+  defp tile_basis(offer), do: OfferComponents.bare_price_note(offer)
 
   defp method do
     "Stran pokaže največ 12 najnovejših setov, katerih booster je danes v ponudbi pri " <>

@@ -18,7 +18,7 @@ defmodule TcgCheapWeb.Articles.Hungary.ExpensiveProducts do
 
   alias TcgCheap.Sealed.{Priciest, ShopDirectory}
   alias TcgCheapWeb.Article.Hungarian
-  alias TcgCheapWeb.{ArticleText, Format, Paths}
+  alias TcgCheapWeb.{ArticleText, Format, OfferComponents, Paths}
 
   # Ten rows are shown; the ranking is read deeper, because a shop abroad can
   # stand among them and the list is about Hungarian shops.
@@ -297,7 +297,9 @@ defmodule TcgCheapWeb.Articles.Hungary.ExpensiveProducts do
       |> Map.merge(%{
         name: row.name,
         price: Format.price(row.price),
-        note: row.shop <> " · szállítási díj nélkül",
+        note:
+          row.shop <>
+            " · " <> OfferComponents.bare_price_note(%{shop: row.shop_key, price: row.price}),
         path: row.path
       })
     end)

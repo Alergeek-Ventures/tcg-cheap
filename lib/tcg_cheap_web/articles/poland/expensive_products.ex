@@ -17,7 +17,7 @@ defmodule TcgCheapWeb.Articles.Poland.ExpensiveProducts do
   use TcgCheapWeb.Article
 
   alias TcgCheap.Sealed.{Priciest, ShopDirectory}
-  alias TcgCheapWeb.{ArticleText, Format, Paths}
+  alias TcgCheapWeb.{ArticleText, Format, OfferComponents, Paths}
 
   # Ten rows are shown; the ranking is read deeper, because a shop abroad can
   # stand among them and the list is about Polish shops.
@@ -311,7 +311,7 @@ defmodule TcgCheapWeb.Articles.Poland.ExpensiveProducts do
       Map.merge(photo, %{
         name: product.name,
         price: Format.price(product.price),
-        note: product.shop_name <> " · cena bez dostawy",
+        note: product.shop_name <> " · " <> OfferComponents.bare_price_note(product),
         path: Paths.page_path(region, {:product, product.slug})
       })
     end)
