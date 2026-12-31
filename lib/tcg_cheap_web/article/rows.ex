@@ -82,7 +82,14 @@ defmodule TcgCheapWeb.Article.Rows do
   # The kinds a coming set is taken on pre-order in, in the order a buyer
   # reads them: the pack itself first, then the boxes it comes in beside it,
   # a blister last.
-  @preorder_kinds [:booster, :booster_bundle, :elite_trainer_box, :booster_box, :blister]
+  @preorder_kinds [
+    :booster,
+    :booster_bundle,
+    :build_and_battle,
+    :elite_trainer_box,
+    :booster_box,
+    :blister
+  ]
 
   # How many released sets the releases page lists under its last releases.
   @recent_releases 6
@@ -178,6 +185,13 @@ defmodule TcgCheapWeb.Article.Rows do
   defp cheapest_preorder(summaries, :booster_box) do
     summaries
     |> Enum.filter(&(&1.product.kind == :booster_box and not half_box?(&1.product.name)))
+    |> cheapest_summary()
+  end
+
+  # The catalogue files it under collections.
+  defp cheapest_preorder(summaries, :build_and_battle) do
+    summaries
+    |> Enum.filter(&(BoosterGuide.type(&1.product) == :build_and_battle))
     |> cheapest_summary()
   end
 
