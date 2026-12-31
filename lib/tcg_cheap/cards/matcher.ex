@@ -9,22 +9,61 @@ defmodule TcgCheap.Cards.Matcher do
   alias TcgCheap.CompiledRegex
   alias TcgCheap.Sealed.Matcher
 
+  # Each language's code and names, normalized, in the languages the shops write
+  # in ("Japansk" is Danish and Swedish, "Japanse" Dutch, "Kitajski" Slovenian for
+  # Chinese): whole words, then stems whose endings vary.
   defp languages,
     do:
       CompiledRegex.get(fn ->
         [
-          {"ja", ~r/\b(jp|jap|jpn|japanese|japonsk\w*|japonia)\b/u},
-          {"zh", ~r/\b(cn|chn|chinese|chinsk\w*|cinsk\w*)\b/u},
-          {"ko", ~r/\b(kr|kor|korea|korean|koreansk\w*|korejsk\w*)\b/u},
+          {"ja",
+           words(
+             ~w(jp jap jpn japan japanese japans japanse japones japonesa japonia japonstina),
+             ~w(japansk japanisch japonsk)
+           )},
+          {"zh",
+           words(
+             ~w(cn chn china chiny chinese chinees chines chinesa kinai),
+             ~w(chinsk chinesisch cinsk kinesisk kinesk kitajsk)
+           )},
+          {"ko",
+           words(
+             ~w(kr kor korea korean koreai koreaans koreaanse coreano coreana),
+             ~w(koreansk koreanisch korejsk)
+           )},
           {"pl", ~r/\b(polska|polski|polskie|polskiej|polska wersja)\b|\bpl\s*$/u},
-          {"de", ~r/\b(ger|german|niemieck\w*)\b/u},
-          {"fr", ~r/\b(french|francusk\w*)\b/u},
-          {"it", ~r/\b(italian|wlosk\w*)\b/u},
-          {"es", ~r/\b(spanish|hiszpansk\w*)\b/u},
-          {"pt", ~r/\b(portuguese|portugalsk\w*)\b/u},
+          {"de",
+           words(
+             ~w(ger german deutsch deutsche duits duitse tysk tyska tyskt tyske alemao alema nemet),
+             ~w(niemieck nemeck njemack nemsk)
+           )},
+          {"fr",
+           words(
+             ~w(french frans franse fransk franska franskt franske frances francesa francia),
+             ~w(francais franzosisch francusk francosk francouzsk)
+           )},
+          {"it",
+           words(
+             ~w(italian italiaans italiaanse italiano italiana olasz),
+             ~w(italiensk italienisch wlosk italsk italijansk talijansk)
+           )},
+          {"es",
+           words(
+             ~w(spanish spaans spaanse espanhol espanhola espanol espanola spanyol),
+             ~w(spansk spanisch hiszpansk spanelsk spanjolsk)
+           )},
+          {"pt",
+           words(
+             ~w(portuguese portugues portuguesa portugees portugese portugal),
+             ~w(portugisisk portugiesisch portugalsk)
+           )},
           {"en", ~r/\b(eng|english|angielsk\w*|anglick\w*)\b/u}
         ]
       end)
+
+  defp words(whole, stems),
+    do:
+      Regex.compile!("\\b(#{Enum.join(whole ++ Enum.map(stems, &(&1 <> "\\w*")), "|")})\\b", "u")
 
   defp conditions,
     do:
@@ -56,7 +95,7 @@ defmodule TcgCheap.Cards.Matcher do
   defp not_card_regex,
     do:
       CompiledRegex.get(fn ->
-        ~r/\b((?<!\btheme )deck|deck(?! exclusive\b)|talia|lot|bundle|zestaw|koszulki|sleeves|booster|box|display|jumbo|oversized?|proxy|replika|random|losow\w*|nahodn\w*|poskozen\w*|damaged|rip (?:and )?ship|portfolio|binder|album|toploader|playmat|komplet|pakiet)\b/u
+        ~r/\b((?<!\btheme )deck|deck(?! exclusive\b)|talia|lot|bundle|zestaw|koszulki|sleeves|boosters?|box|display|jumbo|oversized?|proxy|replika|random|losow\w*|nahodn\w*|poskozen\w*|damaged|rip (?:and )?ship|portfolio|binder|album|toploader|playmat|komplet|pakiet)\b/u
       end)
 
   # Patterned and stamped printings, including the stamped promos of Play!
