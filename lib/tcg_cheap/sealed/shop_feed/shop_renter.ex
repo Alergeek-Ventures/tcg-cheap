@@ -64,6 +64,8 @@ defmodule TcgCheap.Sealed.ShopFeed.ShopRenter do
   # A shop that states a condition in descriptions is read one page per in-stock
   # offer; a listing with far more is not one this reader knows.
   @max_description_pages 400
+  # Links to other pages, as the shops' themes write them.
+  @further_pages ~s(a.page-link, a[rel="next"], link[rel="next"], a.pagination__link[data-test-id="nextPageIcon"])
   # The shop's own "only products in stock" filter; it holds on every page.
   @in_stock [stockfilter: 1]
   # Twelve cards a page: a set with its reverse and pattern prints takes 42.
@@ -78,7 +80,9 @@ defmodule TcgCheap.Sealed.ShopFeed.ShopRenter do
          {:ok, products} <- described(shop, products, req_options) do
       singles =
         HtmlListing.read_singles(shop, fn path, _shared_limit ->
-          read_category(shop, path, @in_stock, @max_singles_pages, req_options)
+          shop
+          |> read_category(path, @in_stock, @max_singles_pages, req_options)
+          |> check_heading()
         end)
 
       ShopFeed.with_singles(
@@ -88,6 +92,15 @@ defmodule TcgCheap.Sealed.ShopFeed.ShopRenter do
       )
     end
   end
+
+  # Nothing but the heading proves the set of a listing's cards.
+  defp check_heading({:ok, products}) do
+    if Enum.all?(products, & &1.category),
+      do: {:ok, products},
+      else: {:error, :unrecognised_listing}
+  end
+
+  defp check_heading({:error, reason}), do: {:error, reason}
 
   # A shop read only for its singles has no sealed listing.
   defp sealed_products(%Shop{singles_only: true}, _req_options), do: {:ok, []}
@@ -136,19 +149,8 @@ defmodule TcgCheap.Sealed.ShopFeed.ShopRenter do
       |> Enum.map(&(shop |> product(&1) |> Map.put(:category, category)))
 
     case range(document) do
-      {:ok, {from, to, total}} ->
-        size = size || to
-
-        if from == (number - 1) * size + 1 and to - from + 1 == length(products),
-          do:
-            {:ok,
-             %{
-               number: number,
-               last: max(div(total + size - 1, size), 1),
-               total: total,
-               products: products
-             }},
-          else: {:error, :pagination_changed}
+      {:ok, counter} ->
+        counted_page(counter, products, number, size)
 
       :none when number == 1 ->
         if further_pages?(document),
@@ -162,10 +164,28 @@ defmodule TcgCheap.Sealed.ShopFeed.ShopRenter do
     end
   end
 
+  # A category with nothing to list may still state its counter.
+  defp counted_page({_from, _to, 0}, [], 1, _size),
+    do: {:ok, %{number: 1, last: 1, total: 0, products: []}}
+
+  defp counted_page({from, to, total}, products, number, size) do
+    size = size || to
+
+    if from == (number - 1) * size + 1 and to - from + 1 == length(products),
+      do:
+        {:ok,
+         %{
+           number: number,
+           last: max(div(total + size - 1, size), 1),
+           total: total,
+           products: products
+         }},
+      else: {:error, :pagination_changed}
+  end
+
   # A listing without the counter is taken as one whole page only when nothing
   # on it leads to another page.
-  defp further_pages?(document),
-    do: Floki.find(document, ~s(a.page-link, a[rel="next"], link[rel="next"])) != []
+  defp further_pages?(document), do: Floki.find(document, @further_pages) != []
 
   # An empty category says so ("Nincs megjeleníthető termék."); any other
   # listing without products states no total and fails as an empty page.
