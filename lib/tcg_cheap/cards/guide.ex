@@ -1155,7 +1155,8 @@ defmodule TcgCheap.Cards.Guide do
 
   defp look(offer),
     do:
-      {offer.shop, offer.variant, offer.condition, offer.grading, offer.language, offer.in_stock}
+      {offer.shop, offer.variant, offer.condition, offer.grading, offer.language, offer.in_stock,
+       Matcher.first_edition?(offer.title)}
 
   defp row_price(%{variant: :special}, _item), do: nil
   defp row_price(_offer, item), do: Decimal.normalize(item)
