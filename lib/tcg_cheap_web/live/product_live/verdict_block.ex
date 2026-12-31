@@ -415,7 +415,8 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
   end
 
   # Buying is a pre-order: a shop ships on the premiere at the earliest, once its stock is in.
-  defp preorder_note(nil, nil), do: gettext("To przedsprzedaż: sklep wyśle produkt po premierze.")
+  defp preorder_note(nil, nil),
+    do: gettext("To przedsprzedaż: sklep wyśle produkt w dniu premiery albo później.")
 
   defp preorder_note(premiere, days),
     do:
