@@ -66,7 +66,7 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
           </.link>
         </h2>
         <p class="set-chase-meta"><.verdict_badge verdict={@booster.verdict} /></p>
-        <p :if={@releases_on} class="set-chase-meta">
+        <p :if={@releases_on && !@booster.verdict[:premiere]} class="set-chase-meta">
           {ShopsText.set_release(%{released_on: @releases_on})}
         </p>
       </div>
@@ -104,7 +104,10 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
             )
             |> glue_short_words()}</span>
           <% else %>
-            <strong class="set-chase-unknown">{gettext("brak na stanie")}</strong>
+            <strong class="set-chase-unknown">{if(@booster.verdict[:premiere],
+              do: gettext("jeszcze nie w sklepach"),
+              else: gettext("brak na stanie")
+            )}</strong>
           <% end %>
         </.link>
       </div>
