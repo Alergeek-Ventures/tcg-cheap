@@ -102,8 +102,8 @@ defmodule TcgCheapWeb.Articles.Netherlands.CardValue do
       stamp: true,
       callouts: [
         "Naam: bovenaan, in de taal van de druk.",
-        "Set-symbool: rechtsonder, vóór Expedition (2002) rechts onder de afbeelding; Base Set heeft er geen.",
-        "Kaartnummer: rechtsonder, bijvoorbeeld 4/102.",
+        "Set-symbool: rechtsonder, sinds Sun & Moon (2017) linksonder; vóór Expedition (2002) rechts onder de afbeelding. Base Set heeft er geen.",
+        "Kaartnummer: rechtsonder, bijvoorbeeld 4/102; sinds Sun & Moon (2017) linksonder.",
         "Uitgave: eerste druk, unlimited of een latere reprint.",
         "Afwerking: holo, reverse holo of gewoon; dat scheelt veel in prijs."
       ]
