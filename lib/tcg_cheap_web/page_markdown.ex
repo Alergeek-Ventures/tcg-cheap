@@ -1401,8 +1401,11 @@ defmodule TcgCheapWeb.PageMarkdown do
     if prints == [], do: [{ListingComponents.card_variant_label(:special), nil}], else: prints
   end
 
-  defp cheapest_by_print(answer, _page),
-    do: [{ListingComponents.card_variant_label(answer.variant), answer.cheapest}]
+  defp cheapest_by_print(%{cheapest: nil} = answer, _page),
+    do: [{ListingComponents.card_variant_label(answer.variant), nil}]
+
+  defp cheapest_by_print(%{cheapest: offer}, page),
+    do: [{ListingComponents.print_label(offer, page.card.name), offer}]
 
   defp delivery_line(nil), do: nil
 
@@ -1501,16 +1504,20 @@ defmodule TcgCheapWeb.PageMarkdown do
           link(card_offer_shop(offer), OfferComponents.offer_url(offer)),
           Format.price(compared[offer.id] || offer.price),
           delivery? && (OfferComponents.card_delivery_line(offer) || ""),
-          if(Cards.Guide.holo_beside_plain?(offer, offers),
-            do: "holo",
-            else: ListingComponents.print_label(offer, page.card.name)
-          ),
+          offer_print(offer, page),
           offer.grading || (offer.condition && condition(offer.condition)) || "",
           availability(offer, today)
         ]
         |> Enum.filter(&(&1 != false))
       end)
     )
+  end
+
+  defp offer_print(offer, page) do
+    if Cards.Guide.holo_beside_plain?(offer, page.offers) and
+         not ListingComponents.first_edition?(offer),
+       do: "holo",
+       else: ListingComponents.print_label(offer, page.card.name)
   end
 
   defp condition(condition),
