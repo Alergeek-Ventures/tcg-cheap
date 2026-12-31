@@ -2,7 +2,7 @@ services:
   # Podman Compose 1.6 cannot filter `ps -q` by service; `mix dev.up` finds a
   # service's container by its compose labels instead.
   postgres:
-    image: docker.io/paradedb/paradedb:v0.26.4-pg18@sha256:4abbafffb4e59e679821c5882faf91c494022bb3242fc73b789e753f43df1361
+    image: docker.io/paradedb/paradedb:v0.28.4-pg18@sha256:b02c2d1c725da4332d2973e6db2494683686e850f400c1a0cea11eeea7054b37
     command:
       - postgres
       - -c
