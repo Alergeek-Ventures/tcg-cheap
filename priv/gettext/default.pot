@@ -2836,11 +2836,6 @@ msgstr ""
 msgid "nagroda za 1. miejsce w turnieju, Japonia, 1997"
 msgstr ""
 
-#: lib/tcg_cheap_web/live/expensive_cards_live.ex:237
-#, elixir-autogen, elixir-format
-msgid "od "
-msgstr ""
-
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:415
 #, elixir-autogen, elixir-format
 msgid "Źródła:"

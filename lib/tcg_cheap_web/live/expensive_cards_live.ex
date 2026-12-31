@@ -198,44 +198,27 @@ defmodule TcgCheapWeb.ExpensiveCardsLive do
                 aria-label={gettext("Najważniejsze liczby")}
               >
                 <.stat
-                  id="stat-record"
                   label={gettext("Rekord wszech czasów")}
-                  to={@record.usd / 1_000_000}
-                  decimals={2}
                   value={CardRecords.usd(@record.usd)}
                   caption={@record.name}
                   detail={"#{@record.grade} · #{elem(@record.sold, 0)}"}
-                  {CardRecords.usd_format()}
                 />
                 <.stat
-                  id="stat-english"
                   label={gettext("Rekord karty po angielsku")}
-                  to={@english.usd / 1_000_000}
-                  decimals={1}
                   value={CardRecords.usd(@english.usd)}
                   caption={@english.name}
                   detail={"#{@english.grade} · #{elem(@english.sold, 0)}"}
-                  {CardRecords.usd_format()}
                 />
                 <.stat
                   :if={@top}
-                  id="stat-today"
                   label={gettext("Najdroższa dziś od ery Sword & Shield")}
-                  to={Decimal.to_float(@top.value)}
-                  decimals={0}
-                  suffix={" " <> Format.currency_symbol()}
                   value={Format.whole_price(@top.value)}
                   caption={"#{@top.card.name} #{@top.card.number}"}
                   detail={@top.card.expansion_name}
                 />
                 <.stat
                   :if={@top_in_stock}
-                  id="stat-shop"
                   label={gettext("Najdroższa w polskim sklepie")}
-                  to={Decimal.to_float(@top_in_stock.offer.price)}
-                  decimals={0}
-                  prefix={gettext("od ")}
-                  suffix={" " <> Format.currency_symbol()}
                   value={gettext("od %{price}", price: Format.whole_price(@top_in_stock.offer.price))}
                   caption={@top_in_stock.card.name}
                   detail={shop_name(@top_in_stock.offer)}
@@ -775,74 +758,18 @@ defmodule TcgCheapWeb.ExpensiveCardsLive do
     |> Enum.map(&Map.put_new(&1, :icon, nil))
   end
 
-  attr :id, :string, required: true
   attr :label, :string, required: true
-  attr :value, :string, required: true, doc: "the figure as rendered without JavaScript"
-  attr :to, :float, required: true
-  attr :decimals, :integer, required: true
-  attr :prefix, :string, default: ""
-  attr :suffix, :string, default: ""
-
-  attr :locale, :string,
-    default: "pl-PL",
-    doc: "the count-up's number format; złoty keep Polish grouping in English too"
-
+  attr :value, :string, required: true
   attr :caption, :string, required: true
   attr :detail, :string, required: true
 
-  # The figure is in the HTML as it is; the hook only counts up to it once
-  # it scrolls into view, and leaves it alone when motion is reduced.
   defp stat(assigns) do
     ~H"""
     <div class="expensive-stat">
       <p class="expensive-stat-label">{@label}</p>
-      <p
-        id={@id}
-        class="expensive-stat-value"
-        phx-hook=".CountUp"
-        phx-update="ignore"
-        data-to={@to}
-        data-decimals={@decimals}
-        data-prefix={@prefix}
-        data-suffix={@suffix}
-        data-locale={@locale}
-      >
-        {@value}
-      </p>
+      <p class="expensive-stat-value">{@value}</p>
       <p class="expensive-stat-caption">{@caption}<span>{@detail}</span></p>
     </div>
-    <script :type={Phoenix.LiveView.ColocatedHook} name=".CountUp">
-      export default {
-        mounted() {
-          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
-          const final = this.el.textContent.trim()
-          const to = parseFloat(this.el.dataset.to)
-          const decimals = parseInt(this.el.dataset.decimals, 10)
-          const { prefix, suffix, locale } = this.el.dataset
-          const format = value => prefix + value.toLocaleString(locale, {
-            minimumFractionDigits: decimals, maximumFractionDigits: decimals, useGrouping: true
-          }).replace(/\s/g, " ") + suffix
-          const run = () => {
-            const start = performance.now()
-            const step = now => {
-              const t = Math.min((now - start) / 1200, 1)
-              const eased = 1 - Math.pow(1 - t, 3)
-              this.el.textContent = t < 1 ? format(to * eased) : final
-              if (t < 1) requestAnimationFrame(step)
-            }
-            requestAnimationFrame(step)
-          }
-          this.observer = new IntersectionObserver(entries => {
-            if (entries.some(entry => entry.isIntersecting)) {
-              this.observer.disconnect()
-              run()
-            }
-          })
-          this.observer.observe(this.el)
-        },
-        destroyed() { this.observer?.disconnect() }
-      }
-    </script>
     """
   end
 
