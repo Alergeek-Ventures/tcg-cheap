@@ -47,6 +47,10 @@
 .admin-world :is(a, button, input, select, summary):focus-visible, .admin-login-world :is(a, button, input, select, summary):focus-visible {
   outline: 3px solid var(--orange, var(--ink)); outline-offset: 4px;
 }
+/* Safari on iOS zooms the page on a double tap even when the viewport is the device's width.
+   Two quick taps on a control are two presses, not a zoom; panning and pinching stay.
+   A patch link changes the page in place, as a button does. */
+:where(button, summary, label, a[data-phx-link="patch"]) { touch-action: manipulation; }
 /* What the page moves focus to after a jump. A section an in-page link leads to is framed every time
    (Safari drew its own ring tight round it after some taps only), 4px short of the screen edges on a
    phone and clear of the sticky header; the frame fades in, and out once the page scrolls on (app.js).
