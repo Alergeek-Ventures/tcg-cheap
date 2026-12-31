@@ -973,6 +973,11 @@ msgstr "Nincs raktáron: %{offers}"
 msgid "brak na stanie"
 msgstr "nincs raktáron"
 
+#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex
+#, elixir-autogen, elixir-format
+msgid "jeszcze nie w sklepach"
+msgstr "még nincs a boltokban"
+
 #: lib/tcg_cheap_web/shops_text.ex:94
 #, elixir-autogen, elixir-format
 msgid "brak ofert"

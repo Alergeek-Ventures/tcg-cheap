@@ -1043,6 +1043,11 @@ msgstr "Brez zaloge: %{offers}"
 msgid "brak na stanie"
 msgstr "ni na zalogi"
 
+#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex
+#, elixir-autogen, elixir-format
+msgid "jeszcze nie w sklepach"
+msgstr "še ni v trgovinah"
+
 #: lib/tcg_cheap_web/shops_text.ex:94
 #, elixir-autogen, elixir-format
 msgid "brak ofert"

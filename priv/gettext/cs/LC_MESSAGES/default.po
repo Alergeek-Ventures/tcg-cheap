@@ -1004,6 +1004,11 @@ msgstr "Vyprodáno: %{offers}"
 msgid "brak na stanie"
 msgstr "vyprodáno"
 
+#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex
+#, elixir-autogen, elixir-format
+msgid "jeszcze nie w sklepach"
+msgstr "zatím ne v obchodech"
+
 #: lib/tcg_cheap_web/shops_text.ex:94
 #, elixir-autogen, elixir-format
 msgid "brak ofert"
