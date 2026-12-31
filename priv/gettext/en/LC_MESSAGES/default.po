@@ -1332,8 +1332,8 @@ msgstr "When no shop has the product in stock, we count the same way from pre-or
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:407
 #, elixir-autogen, elixir-format
-msgid "Przedsprzedaż: premiera %{when} (%{date}), wtedy sklepy wyślą zamówienia."
-msgstr "Pre-order: release %{when} (%{date}), when shops ship the orders."
+msgid "Przedsprzedaż: premiera %{when} (%{date}). Sklepy wyślą zamówienia w dniu premiery albo później."
+msgstr "Pre-order: release %{when} (%{date}). Shops ship orders on release day or later."
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:403
 #, elixir-autogen, elixir-format
