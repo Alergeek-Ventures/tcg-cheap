@@ -18,7 +18,7 @@ defmodule TcgCheapWeb.Articles.Slovenia.Fakes do
 
   alias TcgCheap.Sealed.Shops
   alias TcgCheapWeb.Article.Rows
-  alias TcgCheapWeb.{ArticleText, Format, Paths}
+  alias TcgCheapWeb.{ArticleText, Format, OfferComponents, Paths}
 
   # The checks are not in the database; the page dates them apart from the
   # prices it reads every day.
@@ -175,13 +175,13 @@ defmodule TcgCheapWeb.Articles.Slovenia.Fakes do
       Map.merge(product.photo, %{
         name: product.name,
         price: Format.price(product.price),
-        note: Shops.name(product.shop) <> " · " <> basis(product.basis),
+        note: Shops.name(product.shop) <> " · " <> basis(product),
         path: product.path
       })
     end)
   end
 
-  defp basis(:domestic), do: "brez dostave"
+  defp basis(%{basis: :domestic} = product), do: OfferComponents.bare_price_note(product)
   defp basis(_abroad), do: "z dostavo v Slovenijo"
 
   defp facts_note(checked_on) do

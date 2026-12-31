@@ -29,7 +29,7 @@ defmodule TcgCheapWeb.Articles.Poland.Fakes do
 
   alias TcgCheap.Sealed.Shops
   alias TcgCheapWeb.Article.Rows
-  alias TcgCheapWeb.{ArticleText, Format, Paths}
+  alias TcgCheapWeb.{ArticleText, Format, OfferComponents, Paths}
 
   # The checks are not in the database; the page dates them apart from the
   # price it reads every day.
@@ -136,10 +136,10 @@ defmodule TcgCheapWeb.Articles.Poland.Fakes do
   end
 
   defp note(product) do
-    Enum.join([Shops.name(product.shop), basis(product.basis)], " · ")
+    Enum.join([Shops.name(product.shop), basis(product)], " · ")
   end
 
-  defp basis(:domestic), do: "bez dostawy"
+  defp basis(%{basis: :domestic} = product), do: OfferComponents.bare_price_note(product)
   defp basis(_abroad), do: "z dostawą do Polski"
 
   @impl true
