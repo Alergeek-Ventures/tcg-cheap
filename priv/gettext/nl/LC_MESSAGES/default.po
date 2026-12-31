@@ -5445,7 +5445,7 @@ msgstr "Winkelprijzen zijn zonder verzending, tenzij bij de winkel „met verzen
 #: lib/tcg_cheap_web/page_markdown.ex:858
 #, elixir-autogen, elixir-format
 msgid "Ceny z %{days} (od %{first} do %{last}): najniżej %{low}, najwyżej %{high}."
-msgstr "Prijzen uit %{days} (%{first} tot %{last}): laagst %{low}, hoogst %{high}."
+msgstr "Prijzen van %{days} tussen %{first} en %{last}: laagst %{low}, hoogst %{high}."
 
 #: lib/tcg_cheap_web/live/graded_cards_live.ex:150
 #, elixir-autogen, elixir-format

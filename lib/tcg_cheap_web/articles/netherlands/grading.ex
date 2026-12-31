@@ -121,7 +121,7 @@ defmodule TcgCheapWeb.Articles.Netherlands.Grading do
   # prices, and the shipment's postage is not in them. The lead names their day,
   # so the note gives only how they were read.
   defp fee_note do
-    "De bedragen zijn per kaart, in euro's; de verzendkosten van de zending " <>
+    "De bedragen zijn per kaart, in euro's; de verzendkosten " <>
       "komen erbij. Gelezen op " <> Format.date(@facts_checked_on) <> "."
   end
 

@@ -188,7 +188,7 @@ defmodule TcgCheapWeb.Articles.Netherlands.BoosterPrices do
       lead_both:
         "De goedkoopste losse booster van de nieuwste sets die we volgen, vandaag in " <>
           "een Nederlandse winkel: %{set}, %{price} zonder verzending bij %{shop}. Uit " <>
-          "het buitenland kost de %{abroad_set} %{abroad_price} met verzending naar " <>
+          "het buitenland kost de %{abroad_set} Booster %{abroad_price} met verzending naar " <>
           "Nederland bij %{abroad_shop}.",
       lead_abroad:
         "De goedkoopste losse booster van de nieuwste sets, vandaag met verzending " <>
