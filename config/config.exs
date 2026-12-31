@@ -266,9 +266,10 @@ config :sentry,
   in_app_otp_apps: [:tcg_cheap],
   scrubber: [param_keys: ["location", "subscription", "list"]],
   # Attaches Sentry's logger handler, which reports crashes after
-  # TcgCheapWeb.LocationLogFilter; prod.exs also sends logs. Bandit logs a
-  # crashed request under the :bandit domain, which Sentry skips by default (it
-  # expects Sentry.PlugCapture, not recommended with Bandit).
+  # TcgCheapWeb.LocationLogFilter; prod.exs also sends logs. Only :cowboy
+  # crashes are excluded (Sentry.PlugCapture is not used with Bandit; the
+  # endpoint keeps Sentry.PlugContext for request metadata), so a crashed
+  # Bandit request is reported by the handler alone.
   logs: [capture_excluded_domains: [:cowboy]]
 
 # Import environment specific config. This must remain at the bottom

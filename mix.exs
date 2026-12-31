@@ -45,11 +45,9 @@ defmodule TcgCheap.MixProject do
       {:sobelow, "~> 0.18", only: [:dev, :test]},
       {:dialyxir, "~> 1.4", only: [:dev, :test], runtime: false},
       {:ash_phoenix, "~> 2.3"},
-      {:backpex, "~> 0.22.0"},
-      # live_dashboard_logger 0.0.3 (latest) still requires ~> 0.8.6; 0.9 keeps the
-      # PageBuilder API it uses.
-      {:phoenix_live_dashboard, "~> 0.9", override: true},
-      {:live_dashboard_logger, "~> 0.0.3"},
+      {:backpex, "~> 0.25.1"},
+      {:phoenix_live_dashboard, "~> 0.9"},
+      {:live_dashboard_logger, "~> 0.1.0"},
       {:oban_web, "~> 2.13"},
       {:ecto_psql_extras, "~> 0.8"},
       {:ash_postgres, "~> 2.15"},
@@ -69,7 +67,7 @@ defmodule TcgCheap.MixProject do
        github: "ash-project/ash_storage", ref: "28b895410cb9a4b90b49242ce8617682a7b8fc77"},
       {:req_s3, "~> 0.2.3"},
       {:resvg, "~> 0.6"},
-      {:image, "~> 0.72.0"},
+      {:image, "~> 0.75.0"},
       {:saxy, "~> 1.6"},
       {:floki, "~> 0.38"},
       {:igniter, "~> 0.8", only: [:dev, :test]},

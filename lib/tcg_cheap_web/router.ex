@@ -393,8 +393,7 @@ defmodule TcgCheapWeb.Router do
       csp_nonce_assign_key: :csp_nonce,
       on_mount: [
         AshAuthentication.Phoenix.LiveSession,
-        {TcgCheapWeb.AdminAuth, :require_admin},
-        LiveDashboardLogger.Hooks
+        {TcgCheapWeb.AdminAuth, :require_admin}
       ]
 
     oban_dashboard("/oban",
