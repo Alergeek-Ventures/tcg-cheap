@@ -5881,11 +5881,17 @@ msgstr "ze stemplem"
 msgid "zafoliowana"
 msgstr "zafoliowana"
 
-#: lib/tcg_cheap_web/components/listing_components.ex:54
+#: lib/tcg_cheap_web/components/listing_components.ex:55
 #: lib/tcg_cheap_web/live/single_live.ex:274
 #, elixir-autogen, elixir-format
 msgid "pierwsze wydanie"
 msgstr "pierwsze wydanie"
+
+#: lib/tcg_cheap_web/components/listing_components.ex:85
+#: lib/tcg_cheap_web/live/single_live.ex:284
+#, elixir-autogen, elixir-format
+msgid "bez holo"
+msgstr "bez holo"
 
 #: lib/tcg_cheap_web/format.ex:265
 #, elixir-autogen, elixir-format

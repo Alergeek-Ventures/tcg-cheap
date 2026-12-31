@@ -691,6 +691,15 @@ defmodule TcgCheap.Cards.Matcher do
         Matcher.normalize(title)
       )
 
+  @doc "Whether a title calls the print a non-holo one."
+  @spec says_non_holo?(String.t()) :: boolean()
+  def says_non_holo?(title),
+    do:
+      Regex.match?(
+        CompiledRegex.get(fn -> ~r/\bnon holo(foil)?\b/ end),
+        Matcher.normalize(title)
+      )
+
   @doc """
   What a title states of a print beyond the card it is of: its foil, a wrapper,
   a stamp or a pattern. Two listings with the same answer differ in a shop's
