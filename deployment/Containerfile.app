@@ -1,4 +1,4 @@
-FROM docker.io/hexpm/elixir:1.20.5-erlang-29.1.2-debian-trixie-20261027-slim@sha256:bb266918bb26de22fb02ff19430f47e76331001601df0fc820806c21cd4164e0 AS build
+FROM docker.io/hexpm/elixir:1.20.5-erlang-29.2.1-debian-trixie-20261218-slim@sha256:c371debfc69922b7effc240b8bf86b8a012c8b8c7edc2279ab3b426f3d867d25 AS build
 
 ENV MIX_ENV=prod
 WORKDIR /app
@@ -38,7 +38,7 @@ COPY config/runtime.exs ./config/
 COPY rel ./rel
 RUN mix release
 
-FROM docker.io/debian:trixie-slim@sha256:f6b08b09a05725f9431502d3b5714f5c4576e82c1a84fa1debe0c24a7e0c3ec4 AS app
+FROM docker.io/debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979 AS app
 
 ENV MIX_ENV=prod PHX_SERVER=true PORT=4004 \
     LANG=C.UTF-8 LANGUAGE=C.UTF-8 LC_ALL=C.UTF-8
