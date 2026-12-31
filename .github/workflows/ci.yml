@@ -34,7 +34,7 @@ jobs:
         run: |
           set -euo pipefail
           image="$(awk '$1 == "image:" { print $2; exit }' local/compose.yml)"
-          expected='docker.io/paradedb/paradedb:v0.26.4-pg18@sha256:4abbafffb4e59e679821c5882faf91c494022bb3242fc73b789e753f43df1361'
+          expected='docker.io/paradedb/paradedb:v0.28.4-pg18@sha256:b02c2d1c725da4332d2973e6db2494683686e850f400c1a0cea11eeea7054b37'
           test "$image" = "$expected"
           printf 'image=%s\n' "$image" >> "$GITHUB_OUTPUT"
 
