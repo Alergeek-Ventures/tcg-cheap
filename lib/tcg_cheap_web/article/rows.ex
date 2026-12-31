@@ -327,9 +327,9 @@ defmodule TcgCheapWeb.Article.Rows do
       cards: Enum.map(priciest.cards, &card_row(&1, region, collisions)),
       graded: graded.graded,
       raw: graded.raw,
-      # A shop not read for days shows no offers, so it is none of the shops
-      # the page has prices from.
-      shops_total: Enum.count(directory.shops, &(:current in [&1.sealed_read, &1.singles_read])),
+      # Of the shops that sell singles. One not read for days shows no offers,
+      # so it is none of the shops the page has prices from.
+      shops_total: Enum.count(directory.shops, &(&1.singles? and &1.singles_read == :current)),
       singles_shops: Enum.map(singles, & &1.name),
       cards_path: Paths.page_path(region, :cards),
       card_value_path: Article.path(region, :card_value)
@@ -433,7 +433,7 @@ defmodule TcgCheapWeb.Article.Rows do
       today: page.today,
       cheapest: cheapest_offer(page.cheapest_domestic || page.cheapest_abroad, region),
       stocked: length(shops),
-      domestic: length(directory.shops),
+      domestic: sealed_shops(directory.shops),
       largest: shops |> Enum.take(@chip_shops) |> Enum.map(& &1.name),
       products: buy_products(page, region),
       delivery_from: min_price(shops, & &1.shipping_from),
@@ -447,6 +447,14 @@ defmodule TcgCheapWeb.Article.Rows do
       singles_names: Enum.map(singles, & &1.name),
       cheapest_booster: page.cheapest_domestic
     }
+  end
+
+  # The shops at home a stock count is out of: those that sell sealed products
+  # and are read. While none is read, every one that sells them.
+  defp sealed_shops(shops) do
+    sealed = Enum.reject(shops, & &1.singles_only?)
+    read = Enum.count(sealed, &(&1.sealed_read == :current or &1.sealed.in_stock > 0))
+    if read == 0, do: length(sealed), else: read
   end
 
   @doc """

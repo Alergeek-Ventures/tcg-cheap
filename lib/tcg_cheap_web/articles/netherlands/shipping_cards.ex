@@ -62,7 +62,7 @@ defmodule TcgCheapWeb.Articles.Netherlands.ShippingCards do
 
     %{
       today: rows.today,
-      domestic: rows.domestic,
+      domestic: length(directory.shops),
       shipped: Enum.count(directory.shops, &(&1.shipping_from != nil)),
       shops: rows.shops,
       delivery_from: rows.delivery_from,
