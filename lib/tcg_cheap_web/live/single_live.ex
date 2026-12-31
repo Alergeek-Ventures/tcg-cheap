@@ -507,7 +507,10 @@ defmodule TcgCheapWeb.SingleLive do
                   card={@page.card.id}
                 /><span>{trend_basis(:normal)}</span>
               </p>
-              <.old_card_note :if={@old_card? && (@primary.reference || @trend)} />
+              <.old_card_note :if={
+                @old_card? &&
+                  (@primary.reference || @trend || @ordinary_trend || @history.points != [])
+              } />
               <%!-- Without a price there is nothing the method would explain. --%>
               <div class="verdict-more">
                 <.verdict_method
@@ -537,7 +540,9 @@ defmodule TcgCheapWeb.SingleLive do
                     )}
                   </p>
                   <p :if={@primary.variant == :special}>
-                    {gettext("Specjalne wersje nie mają wspólnej ceny referencyjnej.")}
+                    {gettext(
+                      "Cardmarket nie podaje osobnej ceny specjalnych wersji, więc ich nie oceniamy."
+                    )}
                   </p>
                   <p :if={"firstEdition" in @page.card.variants}>
                     {gettext(

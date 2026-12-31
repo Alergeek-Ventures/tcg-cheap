@@ -1696,8 +1696,8 @@ msgstr "Em média, sai-te por"
 
 #: lib/tcg_cheap_web/live/single_live.ex:427
 #, elixir-autogen, elixir-format
-msgid "Specjalne wersje nie mają wspólnej ceny referencyjnej."
-msgstr "As versões especiais não têm um preço de referência comum."
+msgid "Cardmarket nie podaje osobnej ceny specjalnych wersji, więc ich nie oceniamy."
+msgstr "O Cardmarket não tem um preço próprio para as versões especiais, por isso não as avaliamos."
 
 #: lib/tcg_cheap_web/components/listing_components.ex:17
 #, elixir-autogen, elixir-format
