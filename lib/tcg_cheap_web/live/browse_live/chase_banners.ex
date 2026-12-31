@@ -99,7 +99,7 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
               else: gettext("Kupisz za")
             )}</span>
             <strong>{Format.price(@cheapest.price)}</strong>
-            <span class="set-chase-detail">{gettext("– %{shop}",
+            <span class="set-chase-detail">{gettext("w sklepie %{shop}",
               shop: quoted_shop_name(@cheapest, delivered_term(@cheapest))
             )
             |> glue_short_words()}</span>
@@ -689,7 +689,7 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
 
   @doc false
   def chase_source({:shop, offer}),
-    do: glue_short_words(gettext("– %{shop}", shop: card_shop_name(offer)))
+    do: glue_short_words(gettext("w sklepie %{shop}", shop: card_shop_name(offer)))
 
   # The card's own booster where the variant carries one (the home page's
   # cards come from several sets), else the banner's.
