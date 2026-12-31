@@ -77,11 +77,11 @@ defmodule TcgCheapWeb.Articles.Portugal.ExpensiveCards do
   end
 
   @impl true
-  def blocks(%{rows: rows}), do: Layouts.expensive_cards(rows, text())
+  def blocks(%{rows: rows}), do: Layouts.expensive_cards(rows, text(rows))
 
   # The page's words: the layout writes the numbers, the shop names and the
   # links into them.
-  defp text do
+  defp text(rows) do
     %{
       lead:
         "A carta mais cara desde a era Sword & Shield (novembro de 2019), pela tendência do " <>
@@ -101,7 +101,7 @@ defmodule TcgCheapWeb.Articles.Portugal.ExpensiveCards do
       cards_prices: "Todas as cartas estão %{cards}.",
       dearest: "Preço mais alto",
       singles: "Lojas com cartas individuais",
-      singles_caption: "em stock de %{shops} lojas portuguesas",
+      singles_caption: singles_caption(rows.shops_total),
       graded: "Ofertas com classificação",
       graded_caption: nil,
       raw: "Ofertas sem classificação",
@@ -143,4 +143,7 @@ defmodule TcgCheapWeb.Articles.Portugal.ExpensiveCards do
       reason_verbs: ["tem", "têm"]
     }
   end
+
+  defp singles_caption(1), do: "em stock de %{shops} loja portuguesa"
+  defp singles_caption(_count), do: "em stock de %{shops} lojas portuguesas"
 end

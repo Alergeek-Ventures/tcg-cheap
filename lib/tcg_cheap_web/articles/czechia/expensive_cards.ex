@@ -63,11 +63,11 @@ defmodule TcgCheapWeb.Articles.Czechia.ExpensiveCards do
   end
 
   @impl true
-  def blocks(%{rows: rows}), do: Layouts.expensive_cards(rows, text())
+  def blocks(%{rows: rows}), do: Layouts.expensive_cards(rows, text(rows))
 
   # The page's words: the layout writes the numbers, the shop names and the
   # links into them.
-  defp text do
+  defp text(rows) do
     %{
       lead:
         "Nejdražší karta od éry Sword & Shield (listopad 2019) je podle trendu Cardmarketu " <>
@@ -89,7 +89,7 @@ defmodule TcgCheapWeb.Articles.Czechia.ExpensiveCards do
       cards_prices: "Seznam karet %{cards}.",
       dearest: "Nejvyšší cena",
       singles: "Obchody s kusovkami",
-      singles_caption: "skladem z %{shops} českých obchodů",
+      singles_caption: singles_caption(rows.shops_total),
       graded: "Nabídky gradovaných karet",
       graded_caption: nil,
       raw: "Nabídky negradovaných karet",
@@ -124,4 +124,7 @@ defmodule TcgCheapWeb.Articles.Czechia.ExpensiveCards do
       reason_verbs: ["má", "mají", "má"]
     }
   end
+
+  defp singles_caption(1), do: "skladem z %{shops} českého obchodu"
+  defp singles_caption(_count), do: "skladem z %{shops} českých obchodů"
 end

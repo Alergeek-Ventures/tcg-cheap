@@ -19,7 +19,7 @@ defmodule TcgCheapWeb.Articles.Croatia.ExpensiveCards do
   use TcgCheapWeb.Article
 
   alias TcgCheapWeb.Article.{Layouts, Rows}
-  alias TcgCheapWeb.Format
+  alias TcgCheapWeb.{ArticleText, Format}
 
   # The rule every description must keep.
   @description_limit 160
@@ -76,11 +76,11 @@ defmodule TcgCheapWeb.Articles.Croatia.ExpensiveCards do
   end
 
   @impl true
-  def blocks(%{rows: rows}), do: Layouts.expensive_cards(rows, text())
+  def blocks(%{rows: rows}), do: Layouts.expensive_cards(rows, text(rows))
 
   # The page's words: the layout writes the numbers, the shop names and the
   # links into them.
-  defp text do
+  defp text(rows) do
     %{
       lead:
         "Najskuplja karta od ere Sword & Shield (studeni 2019.) po trendu Cardmarketa je " <>
@@ -102,7 +102,7 @@ defmodule TcgCheapWeb.Articles.Croatia.ExpensiveCards do
       cards_prices: "Karte s cijenama vidiš %{cards}.",
       dearest: "Najviša cijena",
       singles: "Trgovine s pojedinačnim kartama",
-      singles_caption: "na stanju od %{shops} hrvatskih trgovina koje pratimo",
+      singles_caption: singles_caption(rows.shops_total),
       graded: "Ponude ocijenjenih karata",
       graded_caption: nil,
       raw: "Ponude neocijenjenih karata",
@@ -142,5 +142,14 @@ defmodule TcgCheapWeb.Articles.Croatia.ExpensiveCards do
           "%{shops} (%{names}).",
       reason_verbs: ["ima", "imaju", "ima"]
     }
+  end
+
+  # The noun after "od": "od 1 hrvatske trgovine", "od 3 hrvatske trgovine",
+  # "od 5 hrvatskih trgovina".
+  defp singles_caption(count) do
+    shops =
+      ArticleText.plural(count, ["hrvatske trgovine", "hrvatske trgovine", "hrvatskih trgovina"])
+
+    "na stanju od %{shops} " <> shops
   end
 end

@@ -49,11 +49,11 @@ defmodule TcgCheapWeb.Articles.Sweden.ExpensiveCards do
   end
 
   @impl true
-  def blocks(%{rows: rows}), do: Layouts.expensive_cards(rows, text())
+  def blocks(%{rows: rows}), do: Layouts.expensive_cards(rows, text(rows))
 
   # The page's words: the layout writes the numbers, the shop names and the
   # links into them.
-  defp text do
+  defp text(rows) do
     %{
       lead:
         "Det dyraste ograderade engelska kortet sedan Sword & Shield-eran (november 2019) är " <>
@@ -72,7 +72,7 @@ defmodule TcgCheapWeb.Articles.Sweden.ExpensiveCards do
       cards_prices: "Listan med kort och priser finns i %{cards}.",
       dearest: "Högsta trenden",
       singles: "Butiker med löskort",
-      singles_caption: "i lager av de %{shops} svenska butikerna vi följer",
+      singles_caption: singles_caption(rows.shops_total),
       graded: "Graderade erbjudanden",
       graded_caption: nil,
       raw: "Ograderade erbjudanden",
@@ -112,4 +112,7 @@ defmodule TcgCheapWeb.Articles.Sweden.ExpensiveCards do
       reason_verbs: ["har", "har", "har"]
     }
   end
+
+  defp singles_caption(1), do: "i lager av %{shops} svensk butik"
+  defp singles_caption(_count), do: "i lager av %{shops} svenska butiker"
 end
