@@ -33,6 +33,7 @@ defmodule TcgCheap.Sealed.Shops do
   alias TcgCheap.Sealed.ShopFeed.{
     BangerpackSe,
     Chasedex,
+    DavidPtcg,
     GoogleFeed,
     Igraj,
     JatekMakettCentrum,
@@ -120,6 +121,7 @@ defmodule TcgCheap.Sealed.Shops do
     WooCommerce,
     WooCommerceExport,
     Chasedex,
+    DavidPtcg,
     NopCommerce,
     Shoptet,
     ShopRenter,

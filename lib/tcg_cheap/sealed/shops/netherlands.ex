@@ -7,7 +7,8 @@ defmodule TcgCheap.Sealed.Shops.Netherlands do
   signed requests with 429 (`TcgCheap.Sealed.ShopFeed.Shopify`); a product
   counts when its title says Pokémon. The WooCommerce shops are read through
   their Store API categories, checked on 2026-11-15 (`wp-json` is allowed in
-  their robots.txt; a shop that disallows it is left out), except PackBase,
+  their robots.txt), except DavidPTCG, whose robots.txt disallows it and whose
+  category pages are read instead, and PackBase,
   whose robots.txt names its published product feed and asks automated
   clients to use it instead. Delivery within the Netherlands is each shop's
   cheapest standard parcel and its free-delivery threshold as the shop states
@@ -19,7 +20,7 @@ defmodule TcgCheap.Sealed.Shops.Netherlands do
   """
 
   alias TcgCheap.Sealed.Shop
-  alias TcgCheap.Sealed.ShopFeed.{PrestaShop, Shopify, WooCommerce, WooCommerceExport}
+  alias TcgCheap.Sealed.ShopFeed.{DavidPtcg, PrestaShop, Shopify, WooCommerce, WooCommerceExport}
 
   @product ~r|\A/product/[a-z0-9]+(?:-[a-z0-9]+)*/\z|
   @root_product ~r|\A/[a-z0-9]+(?:-[a-z0-9]+)*/\z|
@@ -600,18 +601,25 @@ defmodule TcgCheap.Sealed.Shops.Netherlands do
       free_shipping_from: nil,
       pickup_city: nil
     },
-    # The four shops below are read through their Store API categories
-    # (2026-11-24). DavidPTCG, PackEmAll and TCG Experts state a free-delivery
-    # threshold and no price under it (it appears in the cart), so that price
-    # stays nil. Boxes sold with an acrylic case are not the plain product:
+    # The four shops below were added on 2026-11-24 and are read through their
+    # Store API categories, except DavidPTCG, whose robots.txt disallows it
+    # since 2026-12-31: its category pages are read. DavidPTCG, PackEmAll and
+    # TCG Experts state a free-delivery threshold and no price under it (it
+    # appears in the cart), so that price stays nil. Boxes sold with an acrylic case are not the plain product:
     # DavidPTCG and DiddoDeals drop them by their "acryl" title word.
     # https://davidptcg.nl/verzending/: free from 250 € in the Netherlands.
     %Shop{
       key: "davidptcg",
       name: "DavidPTCG",
       host: "davidptcg.nl",
-      source: WooCommerce,
-      category: "19,23,24,63",
+      source: DavidPtcg,
+      # 24 pages of 16 products in December 2026, 16 of them the boxes.
+      listing_paths: [
+        "/product-category/boxen/",
+        "/product-category/booster-packs/",
+        "/product-category/blisters/",
+        "/product-category/tins/"
+      ],
       product_path: @product,
       # Damaged items, marked in the title or only in the URL slug.
       excluded_title_phrases: [
@@ -625,7 +633,7 @@ defmodule TcgCheap.Sealed.Shops.Netherlands do
       ],
       currency: "EUR",
       country: "NL",
-      max_pages: 4,
+      max_pages: 30,
       shipping_from: nil,
       free_shipping_from: Decimal.new("250"),
       pickup_city: nil
