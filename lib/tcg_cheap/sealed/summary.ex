@@ -56,8 +56,8 @@ defmodule TcgCheap.Sealed.Summary do
       |> Sealed.current_offers(ids,
         select: [:product_id, :price, :in_stock, :preorder | shop_price_fields(market)]
       )
-      |> Market.compared(market, today)
-      |> Enum.group_by(& &1.product_id)
+      |> Market.priced(market, today)
+      |> Enum.group_by(fn {offer, _item, _compared} -> offer.product_id end)
 
     since = Date.add(today, -(PriceGuide.window_days() - 1))
 
@@ -78,7 +78,7 @@ defmodule TcgCheap.Sealed.Summary do
         histories
         |> Map.get(product.id, [])
         |> ComparableDays.mark(
-          cheapest(offers, market),
+          offers |> Market.compared() |> cheapest(market),
           Map.get(past_offers, product.id, []),
           market
         )
@@ -109,13 +109,13 @@ defmodule TcgCheap.Sealed.Summary do
   end
 
   @doc """
-  The summary of one product from its compared `offers` (`Market.compared/3`)
+  The summary of one product from its `offers` as `Market.priced/3` prices them
   and the usual price a good one must undercut (`PriceGuide.usual_at_least/2`), of
   its past days as `ComparableDays.mark/4` marks them.
   """
   @spec of(
           Product.t(),
-          [Market.offer()],
+          [{Market.offer(), Decimal.t(), Decimal.t() | nil}],
           Decimal.t() | nil,
           {map() | nil, Market.t()},
           DateTime.t()
@@ -148,7 +148,7 @@ defmodule TcgCheap.Sealed.Summary do
   # The verdict judges each shop at its compared price (`Market.compared/3`):
   # a shop abroad's includes delivery to the market.
   defp build(product, offers, {rate, market}, usual, {premieres, now}) do
-    {rated, preorder?} = rated(offers)
+    {rated, preorder?} = offers |> Market.compared() |> rated()
     cardmarket_price = Market.in_market(product.cardmarket_trend, rate, market)
 
     cardmarket_delivered_price =
@@ -170,9 +170,14 @@ defmodule TcgCheap.Sealed.Summary do
         market
       )
 
-    # Nobody can have in stock what is not out yet: the verdict's words say so.
+    # Before its release day a product nobody has, not even a shop whose
+    # delivery is unknown, is not out yet: the verdict's words say so.
+    in_stock? = Enum.any?(offers, fn {offer, _item, _compared} -> offer.in_stock end)
+
     verdict =
-      if premiere && rated == [], do: Map.put(verdict, :premiere, premiere), else: verdict
+      if rated == [] and not in_stock? and is_integer(premiere_in) and premiere_in > 0,
+        do: Map.put(verdict, :premiere, premiere),
+        else: verdict
 
     %{
       product: product,
