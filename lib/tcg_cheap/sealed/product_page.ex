@@ -153,10 +153,6 @@ defmodule TcgCheap.Sealed.ProductPage do
       end)
       |> Enum.map(fn {offer, item, _compared} -> %{offer | price: item} end)
 
-    compared =
-      for {offer, item, %Decimal{} = price} <- priced,
-          do: Market.compared_offer(offer, item, price)
-
     since = Date.add(today, -(@history_days - 1))
     history = price_history(product.id, market, since)
 
@@ -165,12 +161,16 @@ defmodule TcgCheap.Sealed.ProductPage do
     comparable_days =
       history
       |> with_last_stocked_day(product.id, since, market)
-      |> ComparableDays.mark(Summary.cheapest(compared, market), past_offers, market)
+      |> ComparableDays.mark(
+        priced |> Market.compared() |> Summary.cheapest(market),
+        past_offers,
+        market
+      )
 
     summary =
       Summary.of(
         product,
-        compared,
+        priced,
         PriceGuide.usual_at_least(comparable_days, today),
         {rate, market},
         now

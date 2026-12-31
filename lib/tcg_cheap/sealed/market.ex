@@ -165,8 +165,12 @@ defmodule TcgCheap.Sealed.Market do
   `item_price` the product alone, without delivery (see `compared_offer/3`).
   """
   @spec compared([offer], t(), Date.t()) :: [offer] when offer: offer()
-  def compared(offers, market, today) do
-    for {offer, item, %Decimal{} = compared} <- priced(offers, market, today),
+  def compared(offers, market, today), do: offers |> priced(market, today) |> compared()
+
+  @doc "The same of offers `priced/3` has already priced."
+  @spec compared([{offer, Decimal.t(), Decimal.t() | nil}]) :: [offer] when offer: offer()
+  def compared(priced) do
+    for {offer, item, %Decimal{} = compared} <- priced,
         do: compared_offer(offer, item, compared)
   end
 
