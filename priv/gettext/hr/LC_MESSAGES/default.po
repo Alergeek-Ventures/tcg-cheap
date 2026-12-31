@@ -1401,8 +1401,8 @@ msgstr "Prednarudžba: izlazi %{when} (%{date}). Trgovine šalju narudžbe na da
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:403
 #, elixir-autogen, elixir-format
-msgid "To przedsprzedaż: sklep wyśle produkt po premierze."
-msgstr "Ovo je prednarudžba: trgovina šalje proizvod nakon izlaska."
+msgid "To przedsprzedaż: sklep wyśle produkt w dniu premiery albo później."
+msgstr "Ovo je prednarudžba: trgovina šalje proizvod na dan izlaska ili kasnije."
 
 #: lib/tcg_cheap_web/format.ex:363
 #, elixir-autogen

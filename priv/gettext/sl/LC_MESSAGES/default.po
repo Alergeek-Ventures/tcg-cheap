@@ -1448,8 +1448,8 @@ msgstr "Prednaročilo: izid %{when} (%{date}). Trgovine naročila odpošljejo ob
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:403
 #, elixir-autogen, elixir-format
-msgid "To przedsprzedaż: sklep wyśle produkt po premierze."
-msgstr "To je prednaročilo: trgovina bo izdelek odposlala po izidu."
+msgid "To przedsprzedaż: sklep wyśle produkt w dniu premiery albo później."
+msgstr "To je prednaročilo: trgovina bo izdelek odposlala ob izidu ali pozneje."
 
 #: lib/tcg_cheap_web/format.ex:363
 #, elixir-autogen

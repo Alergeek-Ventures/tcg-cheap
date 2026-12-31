@@ -1370,8 +1370,8 @@ msgstr "Förbokning: släpps %{when} (%{date}). Butikerna skickar beställningar
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:403
 #, elixir-autogen, elixir-format
-msgid "To przedsprzedaż: sklep wyśle produkt po premierze."
-msgstr "Det här är en förbokning: butiken skickar produkten efter släppet."
+msgid "To przedsprzedaż: sklep wyśle produkt w dniu premiery albo później."
+msgstr "Det här är en förbokning: butiken skickar produkten på släppdagen eller senare."
 
 #: lib/tcg_cheap_web/format.ex:363
 #, elixir-autogen

@@ -1401,8 +1401,8 @@ msgstr "Předobjednávka: vydání %{when} (%{date}). Obchody objednávky odešl
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:403
 #, elixir-autogen, elixir-format
-msgid "To przedsprzedaż: sklep wyśle produkt po premierze."
-msgstr "Jde o předobjednávku: obchod produkt odešle po vydání."
+msgid "To przedsprzedaż: sklep wyśle produkt w dniu premiery albo później."
+msgstr "Jde o předobjednávku: obchod produkt odešle v den vydání nebo později."
 
 #: lib/tcg_cheap_web/format.ex:363
 #, elixir-autogen

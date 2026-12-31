@@ -1362,8 +1362,8 @@ msgstr "Pre-order: release %{when} (%{date}). Shops ship orders on release day o
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:403
 #, elixir-autogen, elixir-format
-msgid "To przedsprzedaż: sklep wyśle produkt po premierze."
-msgstr "This is a pre-order: the shop ships the product after release."
+msgid "To przedsprzedaż: sklep wyśle produkt w dniu premiery albo później."
+msgstr "This is a pre-order: the shop ships the product on release day or later."
 
 #: lib/tcg_cheap_web/format.ex:363
 #, elixir-autogen
