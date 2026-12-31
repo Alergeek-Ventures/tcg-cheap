@@ -6,7 +6,7 @@ defmodule TcgCheap.Sealed.Expansions do
   """
 
   alias TcgCheap.Cards
-  alias TcgCheap.Sealed.{Cache, Market, ProductFacets}
+  alias TcgCheap.Sealed.{Cache, Market, Product, ProductFacets}
 
   # How soon after the expansion names were read an unknown expansion id may
   # read them again: ids come from URLs, so crawlers ask for ones that do not
@@ -64,6 +64,72 @@ defmodule TcgCheap.Sealed.Expansions do
       Map.merge(@release_days, synced)
     end)
   end
+
+  # The release day of a product that does not come out with its set, or has
+  # none, by Cardmarket product id: read from the publisher, or from two independent sources while
+  # the publisher has no page for it. Each entry states its sources and the day
+  # they were read.
+  @product_release_days %{
+    # https://www.pokemon.com/us/pokemon-tcg/product-gallery/valentines-box says
+    # "Launch: January 15, 2027"; read on 2026-12-31. Its boosters come in it.
+    923_872 => ~D[2027-01-15],
+    923_873 => ~D[2027-01-15],
+    # https://www.pokemon.com/us/pokemon-tcg/product-gallery/pokemon-day-2027-collection
+    # says "Launch: January 29, 2027"; read on 2026-12-31.
+    923_874 => ~D[2027-01-29],
+    # The Wonderful Waters Mini Tins:
+    # https://www.pokemon.com/us/pokemon-tcg/product-gallery/wonderful-waters-mini-tin
+    # says "Launch: January 29, 2027"; read on 2026-12-31.
+    923_878 => ~D[2027-01-29],
+    923_879 => ~D[2027-01-29],
+    923_880 => ~D[2027-01-29],
+    923_881 => ~D[2027-01-29],
+    923_882 => ~D[2027-01-29],
+    # Filed under Delta Reign, which came out three months before it:
+    # https://www.pokemon.com/us/pokemon-tcg/product-gallery/mega-rayquaza-ex-premium-tournament-collection
+    # says "Launch: February 12, 2027"; read on 2026-12-31.
+    920_176 => ~D[2027-02-12],
+    # The Heroic Charge Tins, which pokemon.com does not list yet: "February 12th"
+    # at https://www.pokebeach.com/2026/12/heroic-charge-tins-revealed-for-february-featuring-pikachu-ex-eevee-ex-and-mega-rayquaza-ex
+    # and at https://x.com/magicmadhouse/status/2128091145485857051, a shop; read
+    # on 2026-12-31. A British shop says 13 February.
+    927_186 => ~D[2027-02-12],
+    927_187 => ~D[2027-02-12],
+    927_188 => ~D[2027-02-12],
+    # The Mega Evolution Stacking Tins and their display, which pokemon.com does
+    # not list yet: "Mar 6, 2027" at the distributor's
+    # https://www.acdd.com/pokemon-tcg-stacking-tin-display-q1-2027-6 and at
+    # https://icv2.com/articles/news/view/64154/mega-charizard-x-y-gardevoir-showcased-new-pokemon-tcg-tins;
+    # read on 2026-12-31.
+    929_432 => ~D[2027-03-06],
+    929_433 => ~D[2027-03-06],
+    929_434 => ~D[2027-03-06],
+    929_435 => ~D[2027-03-06],
+    # The Mega Lucario Z ex Premium Collection, not at pokemon.com yet either:
+    # https://www.acdd.com/pokemon-tcg-mega-lucario-z-premium-collection and
+    # https://icv2.com/articles/news/view/64148/the-pokemon-company-unveils-mega-lucario-z-premium-collection-slated-q1-2027
+    # say 6 March; read on 2026-12-31.
+    929_455 => ~D[2027-03-06],
+    # The Simplified Chinese Gem Pack Vol. 8 (https://www.pokemon.cn/tcg/product/25063.html)
+    # and New Year gift box (https://www.pokemon.cn/tcg/product/25076.html): on sale
+    # from 15 January 2027; read on 2026-12-31.
+    929_428 => ~D[2027-01-15],
+    929_429 => ~D[2027-01-15],
+    929_430 => ~D[2027-01-15]
+  }
+
+  @doc """
+  The day kept by hand for a product that does not come out with a set, or nil:
+  most products do (`released_on/0`).
+  """
+  @spec own_release_day(Product.t()) :: Date.t() | nil
+  def own_release_day(%{cardmarket_id: id}) when is_integer(id),
+    do: Map.get(@product_release_days, id)
+
+  @doc "The day a product comes out: its own, else its set's in `released_on` (`released_on/0`)."
+  @spec release_day(Product.t(), %{integer() => Date.t()}) :: Date.t() | nil
+  def release_day(product, released_on),
+    do: own_release_day(product) || Map.get(released_on, product.cardmarket_expansion_id)
 
   @doc """
   The English sets in the products list's set order for the market (sets

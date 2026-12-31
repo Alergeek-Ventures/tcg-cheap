@@ -27,6 +27,7 @@ defmodule TcgCheap.Sealed.Summary do
     :kind,
     :edition,
     :set_name,
+    :cardmarket_id,
     :cardmarket_expansion_id,
     :cardmarket_trend
   ]
@@ -38,7 +39,7 @@ defmodule TcgCheap.Sealed.Summary do
   @doc """
   Summaries for the given products, in order. A product with nothing in
   stock but pre-orders is rated on its pre-orders (`preorder?`), with the
-  days until its expansion's premiere when that is still to come.
+  days until its premiere (`Expansions.release_day/2`) when that is still to come.
   """
   @spec list([Product.t()], DateTime.t(), Market.t()) :: [t()]
   def list(products, now, market \\ Market.poland())
@@ -154,7 +155,7 @@ defmodule TcgCheap.Sealed.Summary do
 
     {premiere, premiere_in} =
       if preorder?,
-        do: upcoming(Map.get(premieres, product.cardmarket_expansion_id), now),
+        do: upcoming(Expansions.release_day(product, premieres), now),
         else: {nil, nil}
 
     %{

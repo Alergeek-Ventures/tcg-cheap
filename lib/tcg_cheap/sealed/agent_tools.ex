@@ -215,8 +215,8 @@ defmodule TcgCheap.Sealed.AgentTools do
       with stock or when days whose kind is unknown could change the usual price, or
       out_of_stock; usual price, limits, `days_with_stock` of that kind, last known price),
       `preorder` (true when nothing is in stock and the verdict
-      rates the pre-order offers instead; `premiere`, the expansion's release day when still to
-      come, is when shops ship them), the Cardmarket trend in PLN without and with shipping to
+      rates the pre-order offers instead; `premiere`, the release day of the product or of its
+      expansion when still to come, is when shops ship them), the Cardmarket trend in PLN without and with shipping to
       Poland, every current offer assigned to it, with offer ids, the REBEL `suggested_price`
       matched to it (null when none) and its `contents` (null when unknown).
       """
