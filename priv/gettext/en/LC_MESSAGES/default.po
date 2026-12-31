@@ -496,6 +496,11 @@ msgstr "free delivery"
 msgid "dostawa od %{amount}"
 msgstr "delivery from %{amount}"
 
+#: lib/tcg_cheap_web/components/offer_components.ex:90
+#, elixir-autogen, elixir-format
+msgid "+ dostawa od %{amount}"
+msgstr "plus delivery from %{amount}"
+
 #: lib/tcg_cheap_web/format.ex:354
 #: lib/tcg_cheap_web/format.ex:362
 #, elixir-autogen
@@ -4682,6 +4687,11 @@ msgstr "Cardmarket trend, without delivery"
 #, elixir-autogen, elixir-format
 msgid "%{name} %{number}: od %{price} bez dostawy."
 msgstr "%{name} %{number}: from %{price} without delivery."
+
+#: lib/tcg_cheap_web/seo/single.ex:170
+#, elixir-autogen, elixir-format
+msgid "%{name} %{number}: od %{price} %{delivery}."
+msgstr "%{name} %{number}: from %{price} %{delivery}."
 
 #: lib/tcg_cheap_web/seo/single.ex:182
 #, elixir-autogen, elixir-format

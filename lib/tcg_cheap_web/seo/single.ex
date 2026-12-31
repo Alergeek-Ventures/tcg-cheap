@@ -74,24 +74,7 @@ defmodule TcgCheapWeb.SEO.Single do
     )
   end
 
-  @doc """
-  The answer that opens the page's Markdown: the search description, naming
-  the shop's delivery where it costs more than the card
-  (`OfferComponents.dearer_delivery/1`), as the page's opening sentence does.
-  """
-  @spec markdown_answer(map()) :: String.t()
-  def markdown_answer(page) do
-    answer = Cards.Guide.cheapest_answer(page)
-
-    description(
-      page,
-      answer,
-      Cards.Guide.printed_number(page.card),
-      answer && OfferComponents.dearer_delivery(answer.cheapest)
-    )
-  end
-
-  defp description(page, answer, number, delivery \\ nil) do
+  defp description(page, answer, number) do
     card = page.card
 
     cond do
@@ -104,11 +87,14 @@ defmodule TcgCheapWeb.SEO.Single do
         # that of a copy in a stated condition its condition.
         note = ListingComponents.print_note(answer.cheapest, card.name)
         printed = if note, do: "#{number} (#{note})", else: number
+        delivery = OfferComponents.dearer_delivery(answer.cheapest)
 
         SEO.fit_description([
-          card.name |> card_description(printed, answer) |> with_delivery(delivery),
+          card_description(card.name, printed, answer, delivery),
           if(rated_print?(page, answer), do: verdict_sentence(answer.verdict)),
-          trend_sentence(Cards.Guide.answer_trend(page, answer)),
+          # The verdict compares prices with delivery. Where that is most of the
+          # price, Cardmarket's price without it reads as the verdict's opposite.
+          if(is_nil(delivery), do: trend_sentence(Cards.Guide.answer_trend(page, answer))),
           gettext("Ceny, stan i warianty karty.")
         ])
 
@@ -130,11 +116,6 @@ defmodule TcgCheapWeb.SEO.Single do
         ])
     end
   end
-
-  defp with_delivery(sentence, nil), do: sentence
-
-  defp with_delivery(sentence, delivery),
-    do: String.trim_trailing(sentence, ".") <> ", " <> delivery <> "."
 
   # The page rates one print alone, so the price of another one stands without
   # a verdict here too.
@@ -177,10 +158,18 @@ defmodule TcgCheapWeb.SEO.Single do
 
   # The description is read without the page, so a price with no delivery in it
   # says so.
-  defp card_description(name, number, answer) do
+  defp card_description(name, number, answer, delivery) do
     price = Format.price(answer.cheapest.price)
 
     cond do
+      delivery ->
+        gettext("%{name} %{number}: od %{price} %{delivery}.",
+          name: name,
+          number: number,
+          price: price,
+          delivery: delivery
+        )
+
       not OfferComponents.bare_card_price?(answer.cheapest) ->
         RegionText.card_description(name, number, price)
 
