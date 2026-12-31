@@ -1731,8 +1731,8 @@ msgstr "Vytažení stojí průměrně"
 
 #: lib/tcg_cheap_web/live/single_live.ex:427
 #, elixir-autogen, elixir-format
-msgid "Specjalne wersje nie mają wspólnej ceny referencyjnej."
-msgstr "Speciální varianty nemají společnou referenční cenu."
+msgid "Cardmarket nie podaje osobnej ceny specjalnych wersji, więc ich nie oceniamy."
+msgstr "Cardmarket neuvádí samostatnou cenu speciálních variant, proto je nehodnotíme."
 
 #: lib/tcg_cheap_web/components/listing_components.ex:17
 #, elixir-autogen, elixir-format

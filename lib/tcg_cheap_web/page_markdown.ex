@@ -912,7 +912,7 @@ defmodule TcgCheapWeb.PageMarkdown do
       Enum.any?(
         offered_answers(page),
         &(&1.reference != nil and (&1.cheapest != nil or not abroad_only?))
-      ) or (unoffered_trend?(page) and trend?)
+      ) or (unoffered_trend?(page) and trend?) or Cards.Guide.ordinary_trend(page) != nil
     else
       trend?
     end

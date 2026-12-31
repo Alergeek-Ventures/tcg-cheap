@@ -1780,8 +1780,8 @@ msgstr "V povprečju jo dobiš za"
 
 #: lib/tcg_cheap_web/live/single_live.ex:427
 #, elixir-autogen, elixir-format
-msgid "Specjalne wersje nie mają wspólnej ceny referencyjnej."
-msgstr "Posebne različice nimajo skupne referenčne cene."
+msgid "Cardmarket nie podaje osobnej ceny specjalnych wersji, więc ich nie oceniamy."
+msgstr "Cardmarket ne navaja ločene cene posebnih različic, zato jih ne ocenjujemo."
 
 #: lib/tcg_cheap_web/components/listing_components.ex:17
 #, elixir-autogen, elixir-format

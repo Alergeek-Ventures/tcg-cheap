@@ -1731,8 +1731,8 @@ msgstr "Izvući ćeš je u prosjeku za"
 
 #: lib/tcg_cheap_web/live/single_live.ex:427
 #, elixir-autogen, elixir-format
-msgid "Specjalne wersje nie mają wspólnej ceny referencyjnej."
-msgstr "Posebne varijante nemaju zajedničku referentnu cijenu."
+msgid "Cardmarket nie podaje osobnej ceny specjalnych wersji, więc ich nie oceniamy."
+msgstr "Cardmarket nema zasebnu cijenu posebnih varijanti pa ih ne ocjenjujemo."
 
 #: lib/tcg_cheap_web/components/listing_components.ex:17
 #, elixir-autogen, elixir-format

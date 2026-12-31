@@ -1698,8 +1698,8 @@ msgstr "Du får det i snitt för"
 
 #: lib/tcg_cheap_web/live/single_live.ex:427
 #, elixir-autogen, elixir-format
-msgid "Specjalne wersje nie mają wspólnej ceny referencyjnej."
-msgstr "Specialvarianter har inget gemensamt referenspris."
+msgid "Cardmarket nie podaje osobnej ceny specjalnych wersji, więc ich nie oceniamy."
+msgstr "Cardmarket har inget eget pris för specialvarianter, så vi bedömer dem inte."
 
 #: lib/tcg_cheap_web/components/listing_components.ex:17
 #, elixir-autogen, elixir-format
