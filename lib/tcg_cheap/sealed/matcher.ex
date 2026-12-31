@@ -339,7 +339,7 @@ defmodule TcgCheap.Sealed.Matcher do
     {"portugues", "portuguese"},
     {"portuguesa", "portuguese"},
     {"portugiesisch", "portuguese"},
-    # The same names in Danish, inflected in German, and in Dutch, Portuguese and Hungarian.
+    # The same names in Danish, Dutch, Portuguese and Hungarian.
     {"kinesiske", "chinese"},
     {"tyske", "german"},
     {"franske", "french"},
@@ -348,14 +348,6 @@ defmodule TcgCheap.Sealed.Matcher do
     {"portugisiska", "portuguese"},
     {"portugisiskt", "portuguese"},
     {"portugisiske", "portuguese"},
-    {"japanische", "jp"},
-    {"koreanische", "korean"},
-    {"chinesische", "chinese"},
-    {"deutsche", "german"},
-    {"franzosische", "french"},
-    {"italienische", "italian"},
-    {"spanische", "spanish"},
-    {"portugiesische", "portuguese"},
     {"portugees", "portuguese"},
     {"portugese", "portuguese"},
     {"italiana", "italian"},
@@ -392,11 +384,29 @@ defmodule TcgCheap.Sealed.Matcher do
     {"spanjolsk", "spanish"},
     {"portugalsk", "portuguese"}
   ]
+
+  # Their German names, whose uninflected forms are above.
+  @german_editions [
+    {"japanisch", "jp"},
+    {"chinesisch", "chinese"},
+    {"koreanisch", "korean"},
+    {"deutsch", "german"},
+    {"franzosisch", "french"},
+    {"italienisch", "italian"},
+    {"spanisch", "spanish"},
+    {"portugiesisch", "portuguese"}
+  ]
+
   @synonyms @synonyms ++
               for(
                 {stem, edition} <- @edition_stems,
-                ending <- ~w(i y a o e ie ich),
+                ending <- ~w(i y a o e ie ich ej im iej iego ego imi),
                 do: {stem <> ending, edition}
+              ) ++
+              for(
+                {name, edition} <- @german_editions,
+                ending <- ~w(e er es en em),
+                do: {name <> ending, edition}
               )
 
   # A negation only vetoes: a title that negates the unit it names ("geen
