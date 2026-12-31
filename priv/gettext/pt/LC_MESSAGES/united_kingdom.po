@@ -188,7 +188,7 @@ msgstr "No Reino Unido"
 #: lib/tcg_cheap/countries/united_kingdom.ex:281
 #, elixir-autogen, elixir-format
 msgid "W sklepie w Wielkiej Brytanii (cena bez dostawy, sklep)"
-msgstr "Numa loja no Reino Unido (preço do artigo sem entrega, loja)"
+msgstr "Numa loja no Reino Unido (preço do artigo sem portes, loja)"
 
 #: lib/tcg_cheap/countries/united_kingdom.ex:325
 #, elixir-autogen, elixir-format
@@ -229,4 +229,4 @@ msgstr "Os preços das lojas estrangeiras incluem portes para o Reino Unido."
 #: lib/tcg_cheap/countries/united_kingdom.ex:251
 #, elixir-autogen, elixir-format
 msgid "Przy mniej niż trzech sklepach do porównania oceniamy cenę względem trendu Cardmarket z wysyłką w funtach; gdy Cardmarket nie podaje ceny, oceny nie wystawiamy."
-msgstr "Com menos de três lojas para comparar, avaliamos o preço em função da tendência do Cardmarket com entrega em libras; quando o Cardmarket não indica preço, não damos avaliação."
+msgstr "Com menos de três lojas para comparar, avaliamos o preço em função da tendência do Cardmarket com portes em libras; quando o Cardmarket não indica preço, não damos avaliação."

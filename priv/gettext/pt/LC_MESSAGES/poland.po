@@ -169,7 +169,7 @@ msgstr "Lojas estrangeiras que entregam na Polónia: %{count}."
 #: lib/tcg_cheap/countries/poland.ex:236
 #, elixir-autogen, elixir-format
 msgid "W sklepie w Polsce (cena bez dostawy, sklep)"
-msgstr "Numa loja na Polónia (preço do artigo sem entrega, loja)"
+msgstr "Numa loja na Polónia (preço do artigo sem portes, loja)"
 
 #: lib/tcg_cheap/countries/poland.ex:262
 #, elixir-autogen, elixir-format

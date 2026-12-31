@@ -1752,7 +1752,7 @@ msgstr "booster em pré-venda"
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:607
 #, elixir-autogen, elixir-format
 msgid "booster w przedsprzedaży, premiera %{date}"
-msgstr "booster em pré-venda, lançamento %{date}"
+msgstr "booster em pré-venda, lançamento a %{date}"
 
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:610
 #, elixir-autogen, elixir-format
@@ -2038,7 +2038,7 @@ msgstr "Nas cadeias de lojas: %{prices}"
 #: lib/tcg_cheap_web/social_image/booster_prices.ex:43
 #, elixir-autogen, elixir-format
 msgid "od %{price}"
-msgstr "a partir de %{price}"
+msgstr "desde %{price}"
 
 #: lib/tcg_cheap_web/components/retail_components.ex:83
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:293
@@ -4221,7 +4221,7 @@ msgstr "%{offer} (pré-venda)"
 #: lib/tcg_cheap_web/page_markdown.ex:1239
 #, elixir-autogen
 msgid "%{offer} (przedsprzedaż, premiera %{date})"
-msgstr "%{offer} (pré-venda, lançamento %{date})"
+msgstr "%{offer} (pré-venda, lançamento a %{date})"
 
 #: lib/tcg_cheap_web/page_markdown.ex:1253
 #, elixir-autogen
@@ -5135,22 +5135,22 @@ msgstr "Os preços de todos os produtos destas lojas estão numa só lista:"
 #: lib/tcg_cheap_web/shops_text.ex:265
 #, elixir-autogen, elixir-format
 msgid "Dostawa od %{price}, darmowa od %{free}."
-msgstr "Entrega desde %{price}, grátis a partir de %{free}."
+msgstr "Portes desde %{price}, grátis a partir de %{free}."
 
 #: lib/tcg_cheap_web/shops_text.ex:261
 #, elixir-autogen, elixir-format
 msgid "Dostawa od %{price}."
-msgstr "Entrega desde %{price}."
+msgstr "Portes desde %{price}."
 
 #: lib/tcg_cheap_web/shops_text.ex:253
 #, elixir-autogen, elixir-format
 msgid "Nie znamy ceny dostawy – sklep jest tylko wymieniony."
-msgstr "Não sabemos o preço da entrega – a loja está apenas listada."
+msgstr "Não sabemos o valor dos portes – a loja está apenas listada."
 
 #: lib/tcg_cheap_web/shops_text.ex:255
 #, elixir-autogen, elixir-format
 msgid "Nie znamy ceny dostawy."
-msgstr "Não sabemos o preço da entrega."
+msgstr "Não sabemos o valor dos portes."
 
 #: lib/tcg_cheap_web/shops_text.ex:296
 #, elixir-autogen, elixir-format
@@ -5178,7 +5178,7 @@ msgstr "Expansões nas lojas"
 #: lib/tcg_cheap_web/components/listing_components.ex:357
 #, elixir-autogen, elixir-format
 msgid "Cardmarket (bez wysyłki): %{price}"
-msgstr "Cardmarket (sem entrega): %{price}"
+msgstr "Cardmarket (sem portes): %{price}"
 
 #: lib/tcg_cheap_web/shops_text.ex:51
 #, elixir-autogen, elixir-format
@@ -5235,7 +5235,7 @@ msgstr "Ordem pelo preço das ofertas das lojas que verificamos."
 #: lib/tcg_cheap_web/shops_text.ex:250
 #, elixir-autogen, elixir-format
 msgid "Nie mamy teraz kursu waluty, więc nie przeliczymy ceny dostawy."
-msgstr "Não temos câmbio agora, por isso não convertemos o preço da entrega."
+msgstr "Não temos câmbio agora, por isso não convertemos o valor dos portes."
 
 #: lib/tcg_cheap_web/live/browse_live.ex:626
 #: lib/tcg_cheap_web/live/browse_live.ex:627
@@ -5747,42 +5747,42 @@ msgstr "Neste momento, nenhuma loja tem esta carta."
 #: lib/tcg_cheap_web/page_markdown.ex:1224
 #, elixir-autogen, elixir-format
 msgid " (względem Cardmarket z wysyłką)"
-msgstr " (em função do Cardmarket com entrega)"
+msgstr " (em função do Cardmarket com portes)"
 
 #: lib/tcg_cheap_web/seo/product.ex:199
 #, elixir-autogen, elixir-format
 msgid "%{verdict} – ocena względem Cardmarket z wysyłką: %{typical}."
-msgstr "%{verdict} – avaliação em função do Cardmarket com entrega: %{typical}."
+msgstr "%{verdict} – avaliação em função do Cardmarket com portes: %{typical}."
 
 #: lib/tcg_cheap_web/components/verdict_components.ex:69
 #, elixir-autogen, elixir-format
 msgid "Cenę oceniamy, gdy produkt jest w co najmniej %{minimum} sklepach. Przy mniejszej liczbie oceniamy ją względem Cardmarket z wysyłką, ale tutaj Cardmarket nie podaje ceny, więc na razie jej nie oceniamy."
-msgstr "Avaliamos um preço quando o produto está em pelo menos %{minimum} lojas. Com menos lojas, avaliamo-lo em função do Cardmarket com entrega, mas aqui o Cardmarket não indica preço, por isso ainda não o avaliamos."
+msgstr "Avaliamos um preço quando o produto está em pelo menos %{minimum} lojas. Com menos lojas, avaliamo-lo em função do Cardmarket com portes, mas aqui o Cardmarket não indica preço, por isso ainda não o avaliamos."
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:278
 #, elixir-autogen, elixir-format
 msgid "Gdy możemy dziś porównać mniej niż %{minimum} sklepy, oceniamy produkt względem trendu Cardmarket z wysyłką z Niemiec w euro; dobra cena musi być też o co najmniej 5% niższa od zwykłej ceny z ostatnich %{window} dni, gdy ją znamy. Gdy sama wysyłka z Cardmarket kosztuje więcej niż produkt bez niej, cena nie może być dobra."
-msgstr "Quando hoje podemos comparar menos de %{minimum} lojas, avaliamos o produto em função da tendência do Cardmarket com entrega a partir da Alemanha em euros; um bom preço tem também de ser pelo menos 5 % inferior ao preço habitual dos últimos %{window} dias, quando o conhecemos. Quando a própria entrega do Cardmarket custa mais do que o produto sem ela, o preço não pode ser bom."
+msgstr "Quando hoje podemos comparar menos de %{minimum} lojas, avaliamos o produto em função da tendência do Cardmarket com portes da Alemanha em euros; um bom preço tem também de ser pelo menos 5 % inferior ao preço habitual dos últimos %{window} dias, quando o conhecemos. Quando a própria entrega do Cardmarket custa mais do que o produto sem ela, o preço não pode ser bom."
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:283
 #, elixir-autogen, elixir-format
 msgid "Gdy możemy dziś porównać mniej niż %{minimum} sklepy, oceniamy produkt względem trendu Cardmarket z wysyłką z Niemiec, przeliczonego po kursie NBP; dobra cena musi być też o co najmniej 5% niższa od zwykłej ceny z ostatnich %{window} dni, gdy ją znamy. Gdy sama wysyłka z Cardmarket kosztuje więcej niż produkt bez niej, cena nie może być dobra."
-msgstr "Quando hoje podemos comparar menos de %{minimum} lojas, avaliamos o produto em função da tendência do Cardmarket com entrega a partir da Alemanha convertida pela taxa do NBP; um bom preço tem também de ser pelo menos 5 % inferior ao preço habitual dos últimos %{window} dias, quando o conhecemos. Quando a própria entrega do Cardmarket custa mais do que o produto sem ela, o preço não pode ser bom."
+msgstr "Quando hoje podemos comparar menos de %{minimum} lojas, avaliamos o produto em função da tendência do Cardmarket com portes da Alemanha convertida pela taxa do NBP; um bom preço tem também de ser pelo menos 5 % inferior ao preço habitual dos últimos %{window} dias, quando o conhecemos. Quando a própria entrega do Cardmarket custa mais do que o produto sem ela, o preço não pode ser bom."
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:487
 #, elixir-autogen, elixir-format
 msgid "Na Cardmarket z wysyłką: %{price}."
-msgstr "No Cardmarket com entrega: %{price}."
+msgstr "No Cardmarket com portes: %{price}."
 
 #: lib/tcg_cheap_web/components/verdict_components.ex:137
 #, elixir-autogen, elixir-format
 msgid "Oceniamy względem Cardmarket z wysyłką (%{price}), bo dziś jest tylko w %{shops}."
-msgstr "Avaliamos em função do Cardmarket com entrega (%{price}), porque hoje está só em %{shops}."
+msgstr "Avaliamos em função do Cardmarket com portes (%{price}), porque hoje está só em %{shops}."
 
 #: lib/tcg_cheap_web/components/verdict_components.ex
 #, elixir-autogen, elixir-format
 msgid "Oceniamy względem Cardmarket z wysyłką (%{price}), bo cenę z dostawą znamy dziś tylko w %{shops}."
-msgstr "Avaliamos em função do Cardmarket com entrega (%{price}), porque hoje só conhecemos o preço com portes em %{shops}."
+msgstr "Avaliamos em função do Cardmarket com portes (%{price}), porque hoje só conhecemos o preço com portes em %{shops}."
 
 #: lib/tcg_cheap_web/components/verdict_components.ex
 #, elixir-autogen, elixir-format
@@ -5797,7 +5797,7 @@ msgstr "Não é um «bom preço», porque os portes do Cardmarket custam mais do
 #: lib/tcg_cheap_web/social_image/product.ex:122
 #, elixir-autogen, elixir-format
 msgid "Względem Cardmarket z wysyłką: %{price}"
-msgstr "Em função do Cardmarket com entrega: %{price}"
+msgstr "Em função do Cardmarket com portes: %{price}"
 
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:653
 #, elixir-autogen, elixir-format
