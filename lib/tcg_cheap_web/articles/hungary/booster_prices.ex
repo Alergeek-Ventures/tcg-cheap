@@ -63,7 +63,7 @@ defmodule TcgCheapWeb.Articles.Hungary.BoosterPrices do
   end
 
   defp basis_words(:domestic), do: "szállítás nélkül"
-  defp basis_words(_abroad), do: "a Magyarországra szállítással"
+  defp basis_words(_abroad), do: "Magyarországra szállítással együtt"
 
   @impl true
   def updated_on(%{today: today}), do: today
@@ -110,19 +110,19 @@ defmodule TcgCheapWeb.Articles.Hungary.BoosterPrices do
           "#{the_shop(rows.cheapest)} kínálatában.",
       lead_abroad:
         "A legolcsóbb booster a legújabb szettekben ma a %{set} szettből angol " <>
-          "kiadásban: magyar boltban nincs raktáron, külföldről %{price} a " <>
-          "Magyarországra szállítással, #{the_shop(rows.cheapest)} kínálatában.",
+          "kiadásban: magyar boltban nincs raktáron, külföldről %{price} " <>
+          "Magyarországra szállítással együtt, #{the_shop(rows.cheapest)} kínálatában.",
       lead_both:
         "A legolcsóbb booster az általunk követett legújabb szettekben ma a %{set} " <>
           "szettből angol kiadásban: %{price} szállítási díj nélkül, magyar boltban, " <>
           "#{the_shop(rows.cheapest)} kínálatában. Külföldről a legolcsóbb: %{abroad_set} booster, " <>
-          "%{abroad_price} a Magyarországra szállítással, #{the_shop(rows[:abroad])} kínálatában.",
+          "%{abroad_price} Magyarországra szállítással együtt, #{the_shop(rows[:abroad])} kínálatában.",
       lead_none: "Ma egyik figyelt boltban sincs raktáron angol booster.",
       cheapest_label: cheapest_label(rows.cheapest),
       sets_heading: "A legújabb szettek boosterárai",
       sets_basis:
-        "Raktáron lévő ajánlatok: magyar boltban szállítási díj nélkül, külföldön a " <>
-          "Magyarországra szállítással. Az előrendelés nem raktárkészlet, ezért nem " <>
+        "Raktáron lévő ajánlatok: magyar boltban szállítási díj nélkül, külföldön " <>
+          "Magyarországra szállítással együtt. Az előrendelés nem raktárkészlet, ezért nem " <>
           "szerepel a táblázatokban.",
       sets_abroad: "Csak külföldről, Magyarországra szállítással",
       kinds_heading: "Mi van a dobozban",
