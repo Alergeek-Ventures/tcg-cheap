@@ -1426,7 +1426,7 @@ msgstr[2] "za %{count} dní"
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:205
 #, elixir-autogen, elixir-format
 msgid "Ocenę pokażemy, gdy produkt będzie w przedsprzedaży w co najmniej %{count} sklepach."
-msgstr "Cenu posoudíme, až ho bude možné předobjednat alespoň ve %{count} obchodech."
+msgstr "Cenu posoudíme, až bude možné produkt předobjednat alespoň ve %{count} obchodech."
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:340
 #, elixir-autogen, elixir-format
