@@ -6,9 +6,9 @@ defmodule TcgCheap.Cards.Sync do
   without their rarity, so one GraphQL query per set reads every card's
   number, name, rarity, variant flags and printed text, which becomes its
   `play_key`. One REST set document supplies its
-  official abbreviation, printed card count and the directory of its card
-  images. Sets copied before these identity fields existed are copied again
-  once, including old releases.
+  official abbreviation, printed and total card counts and the directory of
+  its card images. Sets copied before these identity fields existed are copied
+  again once, including old releases.
 
   Every set is copied once; sets released in the last half year again once
   a day, as TCGdex fills in new sets. An older set is copied again when
@@ -16,7 +16,10 @@ defmodule TcgCheap.Cards.Sync do
   years; the few sets TCGdex counts more cards for than it lists are copied
   every day. A set TCGdex fails to return, or
   returns with errors or incomplete cards, keeps its cards and is tried
-  again. An unofficial list recorded before TCGdex had the set stays until
+  again. So does an older set returned with fewer cards than we hold, unless
+  TCGdex withdrew a few: its count of the set agrees with the shorter list
+  and nothing of ours refers to the missing cards, which are then removed. An
+  unofficial list recorded before TCGdex had the set stays until
   TCGdex lists as many cards, as it adds a new set's cards over days, or
   until two weeks after release, when TCGdex's list wins whatever its size.
 
@@ -36,8 +39,13 @@ defmodule TcgCheap.Cards.Sync do
   A run stops after five minutes and leaves the rest for the next one.
   """
 
+  import Ecto.Query
+
+  alias TcgCheap.Alerts.PriceAlert
   alias TcgCheap.Cards
-  alias TcgCheap.Cards.{CheckedCardmarketIds, Refresh, Tcgdex}
+  alias TcgCheap.Cards.{Card, CheckedCardmarketIds, DailyPrice, Offer, Refresh, Tcgdex}
+  alias TcgCheap.Repo
+  alias TcgCheap.Sealed.Product
 
   require Logger
 
@@ -70,6 +78,7 @@ defmodule TcgCheap.Cards.Sync do
   @set_timeout 30_000
   @budget_ms :timer.minutes(5)
   @unofficial_days 14
+  @max_withdrawn 3
 
   @spec run(keyword()) ::
           {:ok,
@@ -258,11 +267,11 @@ defmodule TcgCheap.Cards.Sync do
   defp cardmarket_id(_none), do: nil
 
   defp sync(set, now) do
-    with {:ok, metadata} <- fetch_set(set.tcgdex_id),
+    with {:ok, metadata, total} <- fetch_set(set.tcgdex_id),
          {:ok, cards} <- fetch_cards(set.tcgdex_id),
          cards = Enum.map(cards, &subset_rarity(&1, set)),
          :ok <- replaces_unofficial(set, cards, now),
-         :ok <- grows(set, cards, now),
+         :ok <- keeps_cards(set, cards, total, now),
          {:ok, _set} <- Cards.record_set_cards(set, cards, metadata) do
       :ok
     else
@@ -295,19 +304,74 @@ defmodule TcgCheap.Cards.Sync do
 
   # An older set copied again, because it grew or for its cards' play keys, must
   # not lose cards to a short answer. A recent one follows TCGdex's corrections.
-  defp grows(%{cards_source_url: nil} = set, cards, now) do
+  defp keeps_cards(%{cards_source_url: nil} = set, cards, total, now) do
     %{card_count: held} = Ash.load!(set, :card_count, lazy?: true)
 
     recent? =
       not is_nil(set.released_on) and
         Date.diff(DateTime.to_date(now), set.released_on) <= @recent_days
 
-    if recent? or length(cards) >= held,
-      do: :ok,
-      else: {:error, {:fewer_than_held, length(cards), held}}
+    cond do
+      recent? or length(cards) >= held -> :ok
+      length(cards) == total -> withdrawn(set, cards, held)
+      true -> {:error, {:fewer_than_held, length(cards), held}}
+    end
   end
 
-  defp grows(_unofficial, _cards, _now), do: :ok
+  defp keeps_cards(_unofficial, _cards, _total, _now), do: :ok
+
+  # TCGdex counts a set's cards from its own list, so a set it broke agrees with
+  # itself too: only a few cards may go, and none that something refers to.
+  defp withdrawn(set, cards, held) do
+    listed = MapSet.new(cards, & &1.tcgdex_id)
+
+    missing =
+      set
+      |> Ash.load!(:cards)
+      |> Map.fetch!(:cards)
+      |> Enum.reject(&MapSet.member?(listed, &1.tcgdex_id))
+
+    if length(missing) > @max_withdrawn do
+      {:error, {:fewer_than_held, length(cards), held}}
+    else
+      case referred_to(missing) do
+        [] ->
+          Logger.info(
+            "TCGdex withdrew cards of #{set.tcgdex_id}: #{Enum.map_join(missing, ", ", & &1.tcgdex_id)}"
+          )
+
+          :ok
+
+        used ->
+          {:error, {:withdrawn_in_use, used}}
+      end
+    end
+  end
+
+  # The cards a shop's offer, a price alert, a stored daily price or a product's
+  # contents name; the contents name a card by its TCGdex id at several depths.
+  defp referred_to(cards) do
+    Repo.all(
+      from c in Card,
+        as: :card,
+        where: c.id in ^Enum.map(cards, & &1.id),
+        where:
+          exists(from o in Offer, where: o.card_id == parent_as(:card).id) or
+            exists(from a in PriceAlert, where: a.card_id == parent_as(:card).id) or
+            exists(from d in DailyPrice, where: d.cardmarket_id == parent_as(:card).cardmarket_id) or
+            exists(
+              from p in Product,
+                where:
+                  fragment(
+                    "strpos(?::text, '\"' || ? || '\"') > 0",
+                    p.contents,
+                    parent_as(:card).tcgdex_id
+                  )
+            ),
+        order_by: c.tcgdex_id,
+        select: c.tcgdex_id
+    )
+  end
 
   # TCGdex filters ids by substring, so cards of other sets are dropped. A
   # response with errors or an incomplete card of the set may lack cards, so
@@ -343,7 +407,7 @@ defmodule TcgCheap.Cards.Sync do
            abbreviation: get_in(body, ["abbreviation", "official"]),
            official_card_count: count,
            card_images_url: card_images_url(body["cards"])
-         }}
+         }, body["cardCount"]["total"]}
 
       {:ok, %{status: status}} ->
         {:error, {:set_metadata, status}}
