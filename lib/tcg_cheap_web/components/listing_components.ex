@@ -213,7 +213,7 @@ defmodule TcgCheapWeb.ListingComponents do
           {~r/\beb games\b/, "EB Games"},
           {~r/\bpokemon center\b/, "Pokémon Center"},
           {~r/\bpokemon day\b/, "Pokémon Day"},
-          {~r/\bthank you stamp/, "Thank You"},
+          {~r/\bthank you\b/, "Thank You"},
           {~r/\bw (stamp|promo\b)/, "W"},
           {~r/\bcharizard stamp/, "Charizard"},
           {~r/\bmewtwo stamp/, "Mewtwo"},
