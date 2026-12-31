@@ -1040,11 +1040,7 @@ defmodule TcgCheapWeb.PageMarkdown do
             normal: Format.limit_price(verdict.normal_max)
           ),
         VerdictComponents.history_limit_note(verdict, past),
-        past.typical &&
-          gettext("Zwykła cena z ostatnich %{days} dni: %{price}",
-            days: PriceGuide.window_days(),
-            price: Format.limit_price(past.typical)
-          ),
+        past.typical && VerdictComponents.usual_price_note(past),
         page.cardmarket_price && cardmarket_trend_fact(page)
       ]
   end

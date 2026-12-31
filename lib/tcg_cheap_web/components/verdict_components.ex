@@ -10,6 +10,9 @@ defmodule TcgCheapWeb.VerdictComponents do
   alias TcgCheap.Sealed.PriceGuide
   alias TcgCheapWeb.{Format, Region, RegionText, ShopsText}
 
+  # From this many recorded days of the 30 a price is said to be of "the last 30 days".
+  @nearly_all_days 25
+
   @doc """
   The verdict as a labelled badge; shape and text carry the meaning, not color
   alone. A price rated against Cardmarket alone (fewer than 3 shops) keeps its
@@ -194,7 +197,10 @@ defmodule TcgCheapWeb.VerdictComponents do
   @doc "Why a price rated against Cardmarket is not rated good: the parcel costs more than the bare product."
   @spec cardmarket_delivery_over_item_note() :: String.t()
   def cardmarket_delivery_over_item_note,
-    do: gettext("To nie „dobra cena”, bo sama wysyłka z Cardmarket kosztuje więcej niż produkt.")
+    do:
+      gettext(
+        "To nie „dobra cena”, bo wysyłka z Cardmarket kosztuje więcej niż sam produkt na Cardmarket."
+      )
 
   @doc """
   The highest good price to name; nil when a delivery that costs more than the
@@ -216,17 +222,51 @@ defmodule TcgCheapWeb.VerdictComponents do
 
     if past && good_limit(verdict) &&
          Enum.all?(Map.values(others), &(Decimal.compare(past, &1) == :lt)),
-       do:
-         gettext(
-           "Dobra cena: do %{price}, bo w ostatnich %{window} dniach przez co najmniej połowę policzonych dni produkt kosztował najwyżej ok. %{median} (policzone dni: %{days}).",
-           price: Format.limit_price(past),
-           window: PriceGuide.window_days(),
-           median: Format.limit_price(bound.price),
-           days: bound.days
-         )
+       do: history_limit(past, bound)
   end
 
   def history_limit_note(_verdict, _past), do: nil
+
+  defp history_limit(limit, bound) do
+    values = [price: Format.limit_price(limit), median: Format.limit_price(bound.price)]
+
+    if few_days?(bound.days),
+      do:
+        gettext(
+          "Dobra cena: do %{price}. W %{days} dniach, z których znamy ceny, produkt kosztował zwykle %{median} lub mniej.",
+          [days: bound.days] ++ values
+        ),
+      else:
+        gettext(
+          "Dobra cena: do %{price}. W ostatnich %{days} dniach produkt kosztował zwykle %{median} lub mniej.",
+          [days: PriceGuide.window_days()] ++ values
+        )
+  end
+
+  @doc """
+  Whether prices of clearly fewer days than the window are recorded: the page
+  then names those days instead of "the last 30".
+  """
+  @spec few_days?(non_neg_integer()) :: boolean()
+  def few_days?(days), do: days < @nearly_all_days
+
+  @doc "The product's usual price over the days its history has."
+  @spec usual_price_note(map()) :: String.t()
+  def usual_price_note(%{typical: typical, days_with_stock: days}) do
+    price = Format.limit_price(typical)
+
+    if few_days?(days),
+      do:
+        gettext("Zwykła cena z %{days} dni, z których znamy ceny: %{price}",
+          days: days,
+          price: price
+        ),
+      else:
+        gettext("Zwykła cena z ostatnich %{days} dni: %{price}",
+          days: PriceGuide.window_days(),
+          price: price
+        )
+  end
 
   @doc """
   Why a verdict is held at normal, one reason of the two; nil when it is not:

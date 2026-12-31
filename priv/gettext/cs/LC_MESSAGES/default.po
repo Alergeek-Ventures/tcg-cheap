@@ -935,6 +935,11 @@ msgstr "(obvykle %{price})"
 msgid "Drożej niż w ostatnich %{days} dniach"
 msgstr "Dráž než za posledních %{days} dní"
 
+#: lib/tcg_cheap_web/live/product_live/verdict_block.ex:365
+#, elixir-autogen, elixir-format
+msgid "Drożej niż w %{days} dniach, z których znamy ceny"
+msgstr "Dráž než za %{days} dní, ze kterých máme ceny"
+
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:220
 #, elixir-autogen, elixir-format
 msgid "Historia cen"
@@ -952,8 +957,18 @@ msgstr "Levněji než za posledních %{days} dní"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:363
 #, elixir-autogen, elixir-format
+msgid "Taniej niż w %{days} dniach, z których znamy ceny"
+msgstr "Levněji než za %{days} dní, ze kterých máme ceny"
+
+#: lib/tcg_cheap_web/live/product_live/verdict_block.ex:363
+#, elixir-autogen, elixir-format
 msgid "Podobnie jak w ostatnich %{days} dniach"
 msgstr "Podobně jako za posledních %{days} dní"
+
+#: lib/tcg_cheap_web/live/product_live/verdict_block.ex:364
+#, elixir-autogen, elixir-format
+msgid "Podobnie jak w %{days} dniach, z których znamy ceny"
+msgstr "Podobně jako za %{days} dní, ze kterých máme ceny"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:496
 #, elixir-autogen, elixir-format
@@ -1306,14 +1321,19 @@ msgstr "Dobrá cena: do %{price}, protože na Cardmarketu vyjde s dopravou zhrub
 
 #: lib/tcg_cheap_web/components/verdict_components.ex:214
 #, elixir-autogen, elixir-format
-msgid "Dobra cena: do %{price}, bo w ostatnich %{window} dniach przez co najmniej połowę policzonych dni produkt kosztował najwyżej ok. %{median} (policzone dni: %{days})."
-msgstr "Dobrá cena: do %{price}, protože v posledních %{window} dnech stál produkt alespoň polovinu započítaných dní nejvýše zhruba %{median} (započítané dny: %{days})."
+msgid "Dobra cena: do %{price}. W ostatnich %{days} dniach produkt kosztował zwykle %{median} lub mniej."
+msgstr "Dobrá cena: do %{price}. Za posledních %{days} dní stál produkt obvykle %{median} nebo méně."
+
+#: lib/tcg_cheap_web/components/verdict_components.ex:240
+#, elixir-autogen, elixir-format
+msgid "Dobra cena: do %{price}. W %{days} dniach, z których znamy ceny, produkt kosztował zwykle %{median} lub mniej."
+msgstr "Dobrá cena: do %{price}. Za %{days} dní, ze kterých máme ceny, stál produkt obvykle %{median} nebo méně."
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:426
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:438
 #, elixir-autogen, elixir-format
-msgid "Dobra cena: do %{price}, czyli wyraźnie poniżej zwykłej ceny z ostatnich %{days} dni."
-msgstr "Dobrá cena: do %{price}, tedy výrazně pod obvyklou cenou za posledních %{days} dní."
+msgid "Dobra cena: do %{price}, czyli co najmniej 5% mniej niż zwykle ostatnio (%{usual})."
+msgstr "Dobrá cena: do %{price}, tedy aspoň o 5 % méně, než produkt poslední dobou obvykle stojí (%{usual})."
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:252
 #, elixir-autogen, elixir-format
@@ -1324,6 +1344,11 @@ msgstr "Dobrá cena je alespoň o 5 % nižší než typická cena, obvyklá cena
 #, elixir-autogen, elixir-format
 msgid "Zwykle najtaniej %{price} w ostatnich %{days} dniach."
 msgstr "Obvyklá nejnižší cena za posledních %{days} dní: %{price}."
+
+#: lib/tcg_cheap_web/live/product_live/verdict_block.ex:480
+#, elixir-autogen, elixir-format
+msgid "Zwykle najtaniej %{price} w %{days} dniach, z których znamy ceny."
+msgstr "Obvyklá nejnižší cena za %{days} dní, ze kterých máme ceny: %{price}."
 
 #: lib/tcg_cheap_web/components/set_components.ex:107
 #: lib/tcg_cheap_web/page_markdown.ex:1262
@@ -4454,6 +4479,11 @@ msgstr "Hodnocení"
 msgid "Zwykła cena z ostatnich %{days} dni: %{price}"
 msgstr "Obvyklá cena za posledních %{days} dní: %{price}"
 
+#: lib/tcg_cheap_web/page_markdown.ex:1050
+#, elixir-autogen, elixir-format
+msgid "Zwykła cena z %{days} dni, z których znamy ceny: %{price}"
+msgstr "Obvyklá cena za %{days} dní, ze kterých máme ceny: %{price}"
+
 #: lib/tcg_cheap_web/page_markdown.ex:1177
 #, elixir-autogen
 msgid "na stanie"
@@ -5813,8 +5843,8 @@ msgstr "Cenu s dopravou dnes známe jen %{shops}."
 
 #: lib/tcg_cheap_web/components/verdict_components.ex:147
 #, elixir-autogen, elixir-format
-msgid "To nie „dobra cena”, bo sama wysyłka z Cardmarket kosztuje więcej niż produkt."
-msgstr "Není to „dobrá cena“, protože samotná doprava z Cardmarketu stojí víc než produkt."
+msgid "To nie „dobra cena”, bo wysyłka z Cardmarket kosztuje więcej niż sam produkt na Cardmarket."
+msgstr "Není to „dobrá cena“, protože doprava z Cardmarketu stojí víc než samotný produkt na Cardmarketu."
 
 #: lib/tcg_cheap_web/social_image/product.ex:122
 #, elixir-autogen, elixir-format
