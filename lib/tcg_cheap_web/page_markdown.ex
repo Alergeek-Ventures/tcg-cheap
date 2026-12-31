@@ -1467,7 +1467,12 @@ defmodule TcgCheapWeb.PageMarkdown do
     end
   end
 
-  defp cardmarket_note(answer, _page), do: reference_note(answer)
+  # The trend does not tell editions apart, so it is not a first edition's.
+  defp cardmarket_note(answer, _page) do
+    if answer.cheapest && ListingComponents.first_edition?(answer.cheapest),
+      do: "",
+      else: reference_note(answer)
+  end
 
   defp reference_note(%{reference: nil}), do: ""
 
@@ -1514,10 +1519,13 @@ defmodule TcgCheapWeb.PageMarkdown do
   end
 
   defp offer_print(offer, page) do
-    if Cards.Guide.holo_beside_plain?(offer, page.offers) and
-         not ListingComponents.first_edition?(offer),
-       do: "holo",
-       else: ListingComponents.print_label(offer, page.card.name)
+    label = ListingComponents.print_label(offer, page.card.name)
+
+    cond do
+      not Cards.Guide.holo_beside_plain?(offer, page.offers) -> label
+      ListingComponents.first_edition?(offer) -> "holo, " <> label
+      true -> "holo"
+    end
   end
 
   defp condition(condition),
