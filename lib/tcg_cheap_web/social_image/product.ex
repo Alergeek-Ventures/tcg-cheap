@@ -17,7 +17,7 @@ defmodule TcgCheapWeb.SocialImage.Product do
   def version(%{product: product, verdict: verdict} = page) do
     SocialImage.version(
       {product.name, product.stored_photo_page_url, product.kind, product.set_name,
-       product.edition, verdict.status,
+       product.edition, verdict.status, verdict[:premiere],
        verdict.cheapest && {verdict.cheapest.price, verdict.cheapest.shop}, verdict.typical,
        verdict.typical_with_delivery, verdict.typical_shops, page.past.last_known}
     )
