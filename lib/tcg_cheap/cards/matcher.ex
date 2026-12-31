@@ -682,21 +682,25 @@ defmodule TcgCheap.Cards.Matcher do
       |> MapSet.new(&number/1)
       |> MapSet.difference(MapSet.new(~w(karta pokemon)))
 
-  @doc "Whether a title calls the print a holo one, not a non-holo one."
+  @doc """
+  Whether a title calls the print a holo one ("holofoil", "holographic", "foil"),
+  not a non-holo one. "Holon" is a place in the card's or the set's name.
+  """
   @spec says_holo?(String.t()) :: boolean()
   def says_holo?(title),
     do:
-      Regex.match?(
-        CompiledRegex.get(fn -> ~r/(?<!non )\bholo(foil)?\b/ end),
-        Matcher.normalize(title)
-      )
+      not says_non_holo?(title) and
+        Regex.match?(
+          CompiledRegex.get(fn -> ~r/\b(holo(?!ns?\b)\w*|foil)\b/ end),
+          Matcher.normalize(title)
+        )
 
-  @doc "Whether a title calls the print a non-holo one."
+  @doc ~S|Whether a title calls the print a non-holo one ("non-holo", "NonHolofoil", "no-holo").|
   @spec says_non_holo?(String.t()) :: boolean()
   def says_non_holo?(title),
     do:
       Regex.match?(
-        CompiledRegex.get(fn -> ~r/\bnon holo(foil)?\b/ end),
+        CompiledRegex.get(fn -> ~r/\bnon? ?(holo(?!ns?\b)\w*|foil)\b/ end),
         Matcher.normalize(title)
       )
 
@@ -712,7 +716,7 @@ defmodule TcgCheap.Cards.Matcher do
     words =
       Regex.scan(
         CompiledRegex.get(fn ->
-          ~r/\b(non ?holo\w*|holo\w*|foil|normal|rever\w*|promo|sealed|nm\d+)\b/
+          ~r/\b(non? ?holo\w*|holo\w*|foil|normal|rever\w*|promo|sealed|nm\d+)\b/
         end),
         title,
         capture: :first
