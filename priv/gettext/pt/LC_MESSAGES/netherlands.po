@@ -193,7 +193,7 @@ msgstr "Lojas estrangeiras que entregam nos Países Baixos: %{count}."
 #: lib/tcg_cheap/countries/netherlands.ex:241
 #, elixir-autogen, elixir-format
 msgid "W sklepie w Holandii (cena bez dostawy, sklep)"
-msgstr "Numa loja nos Países Baixos (preço do artigo sem entrega, loja)"
+msgstr "Numa loja nos Países Baixos (preço do artigo sem portes, loja)"
 
 #: lib/tcg_cheap/countries/netherlands.ex:268
 #, elixir-autogen, elixir-format
@@ -213,4 +213,4 @@ msgstr "Os números são os produtos da última verificação da loja; não têm
 #: lib/tcg_cheap/countries/netherlands.ex:214
 #, elixir-autogen, elixir-format
 msgid "Przy mniej niż trzech sklepach do porównania oceniamy cenę względem trendu Cardmarket z wysyłką w euro; gdy Cardmarket nie podaje ceny, oceny nie wystawiamy."
-msgstr "Com menos de três lojas para comparar, avaliamos o preço em função da tendência do Cardmarket com entrega em euros; quando o Cardmarket não indica preço, não damos avaliação."
+msgstr "Com menos de três lojas para comparar, avaliamos o preço em função da tendência do Cardmarket com portes em euros; quando o Cardmarket não indica preço, não damos avaliação."

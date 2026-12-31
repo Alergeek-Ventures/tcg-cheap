@@ -92,8 +92,8 @@ defmodule TcgCheapWeb.Articles.Portugal.Releases do
       basis_domestic: "sem portes",
       basis_abroad: "com envio para Portugal",
       note:
-        "A data de lançamento é anunciada pela editora. As lojas podem " <>
-          "enviar os produtos comprados em pré-venda depois dessa data e " <>
+        "A data de lançamento é anunciada pela editora. As lojas só " <>
+          "enviam as pré-vendas a partir dessa data e " <>
           "os preços ainda podem mudar."
     }
   end
