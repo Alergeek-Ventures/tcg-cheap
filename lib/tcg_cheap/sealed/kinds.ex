@@ -133,12 +133,14 @@ defmodule TcgCheap.Sealed.Kinds do
 
   defp category_kind(@booster, _words), do: :booster
 
-  # Cardmarket keeps a display of bundles with the booster boxes.
+  # Cardmarket keeps bundles, a display of bundles and boxes of other sets ("Starter
+  # Sets: 9 Set Collection") with the booster boxes.
   defp category_kind(@display, words) do
     cond do
-      "bundle" not in words -> :booster_box
-      "display" in words -> :case
-      true -> :booster_bundle
+      "bundle" in words and "display" in words -> :case
+      "bundle" in words -> :booster_bundle
+      "booster" in words or "display" in words -> :booster_box
+      true -> :collection
     end
   end
 
