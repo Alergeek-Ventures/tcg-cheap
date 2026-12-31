@@ -250,7 +250,7 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
           priced?={true}
           shops?={true}
           delivery?={!@bare?}
-          pause?={length(@tops) > 1}
+          rotates?={length(@tops) > 1}
           href={@cards_href}
         />
       </div>
@@ -262,7 +262,11 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
             const slides = Array.from(root.querySelectorAll(".set-chase-slide"));
             if (slides.length < 2) return;
             const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+            // Without a mouse to hold it still, the card would change under a
+            // finger about to tap it: there it changes only on "next".
+            const touch = window.matchMedia("(hover: none)");
             const button = root.querySelector(".set-chase-pause");
+            const nextButton = root.querySelector(".set-chase-next");
             let index = 0;
             let timer = null;
             let leaveTimer = null;
@@ -280,6 +284,7 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
             } catch (_error) {}
             let hovering = root.matches(":hover");
             let focusing = root.contains(document.activeElement);
+            let onScreen = false;
             let leaving = null;
 
             // Parked slides leave the flow by visibility, not display, so
@@ -336,11 +341,13 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
               }
             };
             const start = () => {
-              if (reduce.matches || paused || hovering || focusing || document.hidden || timer !== null) return;
-              timer = window.setInterval(advance, 7000);
+              if (timer === null) timer = window.setInterval(advance, 7000);
             };
             const sync = () => {
-              if (reduce.matches || paused || hovering || focusing || document.hidden) stop();
+              const still =
+                reduce.matches || touch.matches || paused || hovering || focusing ||
+                document.hidden || !onScreen;
+              if (still) stop();
               else start();
               if (button) {
                 button.setAttribute(
@@ -353,10 +360,15 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
             slides.forEach((slide, k) => {
               if (k !== 0) park(slide);
             });
-            // The rotation runs from here on, so its control shows (CSS
-            // still hides it under reduced motion), paused or not.
-            if (button) button.hidden = false;
+            // The cards can change from here on, so their control shows: CSS
+            // picks pause or next by the pointer, and neither under reduced
+            // motion.
+            if (nextButton) {
+              nextButton.hidden = false;
+              nextButton.addEventListener("click", advance);
+            }
             if (button) {
+              button.hidden = false;
               button.addEventListener("click", () => {
                 paused = !paused;
                 remember(paused);
@@ -370,14 +382,20 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
               if (!root.contains(event.relatedTarget)) { focusing = false; sync(); }
             });
             document.addEventListener("visibilitychange", sync);
-            if (reduce.addEventListener) reduce.addEventListener("change", sync);
+            const observer = new IntersectionObserver((entries) => {
+              onScreen = entries[entries.length - 1].isIntersecting;
+              sync();
+            });
+            observer.observe(root);
+            for (const query of [reduce, touch]) query.addEventListener("change", sync);
             // A live navigation away removes the banner: drop the timers and
             // the listeners outside it.
             this.cleanup = () => {
               stop();
               finishLeaving();
               document.removeEventListener("visibilitychange", sync);
-              if (reduce.removeEventListener) reduce.removeEventListener("change", sync);
+              observer.disconnect();
+              for (const query of [reduce, touch]) query.removeEventListener("change", sync);
             };
             sync();
           },
@@ -706,7 +724,9 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
     default: false,
     doc: "a price above holds a shop abroad's delivery, so the footnote does not deny it"
 
-  attr :pause?, :boolean, default: false
+  attr :rotates?, :boolean,
+    default: false,
+    doc: "the cards change, so the foot holds their control: pause with a mouse, next on touch"
 
   def chase_foot(assigns) do
     ~H"""
@@ -733,10 +753,10 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
           )
       )}</a>
       <button
-        :if={@pause?}
+        :if={@rotates?}
         type="button"
         hidden
-        class="set-chase-pause"
+        class="set-chase-control set-chase-pause"
         data-pause-label={gettext("Wstrzymaj rotację kart")}
         data-resume-label={gettext("Wznów rotację kart")}
         aria-label={gettext("Wstrzymaj rotację kart")}
@@ -747,6 +767,18 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
         </svg>
         <svg class="set-chase-play-icon" viewBox="0 0 16 16" aria-hidden="true">
           <path d="M5 2.9v10.2a.9.9 0 0 0 1.37.77l8.1-5.1a.9.9 0 0 0 0-1.54l-8.1-5.1A.9.9 0 0 0 5 2.9Z" />
+        </svg>
+      </button>
+      <button
+        :if={@rotates?}
+        type="button"
+        hidden
+        class="set-chase-control set-chase-next"
+        aria-label={gettext("Następna karta")}
+      >
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M2.5 3.2v9.6a.9.9 0 0 0 1.41.74l6.9-4.8a.9.9 0 0 0 0-1.48l-6.9-4.8a.9.9 0 0 0-1.41.74Z" />
+          <rect x="11.25" y="2.5" width="2.5" height="11" rx="1" />
         </svg>
       </button>
     </p>

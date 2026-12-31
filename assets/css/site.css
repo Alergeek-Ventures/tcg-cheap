@@ -451,29 +451,33 @@ html:has(.guide-world .site-header) { scroll-padding-block-start: calc(5rem + 1p
    height; before it (no JS) the server's `hidden` keeps them out. */
 /* A parked slide already holds the entering state, so waking it fades it in. */
 .guide-world .set-chase-slide.is-off { opacity: 0; transition: none; translate: 0 .5rem; visibility: hidden; }
-.guide-world .set-chase-pause[hidden] { display: none; }
+.guide-world .set-chase-control[hidden] { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   .guide-world .set-chase-slide { transition: opacity .4s ease-out, translate .4s ease-out; }
   .guide-world .set-chase-slide.is-enter { opacity: 0; translate: 0 .5rem; }
   .guide-world .set-chase-slide.is-leaving { opacity: 0; translate: 0 -.5rem; }
 }
-.guide-world .set-chase-pause { align-items: center; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 999px; color: var(--ink); cursor: pointer; display: inline-grid; flex: none; inline-size: 2rem; justify-items: center; min-block-size: 2rem; padding: 0; position: relative; }
-.guide-world .set-chase-pause::after { content: ""; inset: -.375rem; position: absolute; }
-.guide-world .set-chase-pause svg { block-size: .875rem; fill: currentColor; grid-area: 1 / 1; inline-size: .875rem; }
+.guide-world .set-chase-control { align-items: center; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 999px; color: var(--ink); cursor: pointer; display: inline-grid; flex: none; inline-size: 2rem; justify-items: center; min-block-size: 2rem; padding: 0; position: relative; }
+/* drawn at 2rem, tapped at 3rem; the inset counts from inside the border */
+.guide-world .set-chase-control::after { content: ""; inset: calc(-.5rem - 1.5px); position: absolute; }
+.guide-world .set-chase-control svg { block-size: .875rem; fill: currentColor; grid-area: 1 / 1; inline-size: .875rem; }
 .guide-world .set-chase-pause .set-chase-play-icon { translate: .06rem 0; }
 .guide-world .set-chase-pause:not([data-paused]) .set-chase-play-icon, .guide-world .set-chase-pause[data-paused] .set-chase-pause-icon { visibility: hidden; }
-.guide-world .set-chase-pause:active { background: var(--ink); color: var(--paper); scale: .94; }
-.guide-world .set-chase-pause:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
-@media (hover: hover) and (pointer: fine) { .guide-world .set-chase-pause:hover { background: var(--ink); color: var(--paper); } }
-@media (prefers-reduced-motion: no-preference) { .guide-world .set-chase-pause { transition: background-color .15s ease-out, color .15s ease-out, scale .1s ease-out; } }
-@media (prefers-reduced-motion: reduce) { .guide-world .set-chase-pause { display: none; } }
+.guide-world .set-chase-control:active { background: var(--ink); color: var(--paper); scale: .94; }
+.guide-world .set-chase-control:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .guide-world .set-chase-control:hover { background: var(--ink); color: var(--paper); } }
+@media (prefers-reduced-motion: no-preference) { .guide-world .set-chase-control { transition: background-color .15s ease-out, color .15s ease-out, scale .1s ease-out; } }
+/* A mouse pauses the changing cards; without one they change only on "next". */
+@media (hover: none) { .guide-world .set-chase-pause { display: none; } }
+@media (hover: hover) { .guide-world .set-chase-next { display: none; } }
+@media (prefers-reduced-motion: reduce) { .guide-world .set-chase-control { display: none; } }
 .guide-world .set-chase-foot { align-items: baseline; color: var(--muted); display: flex; flex-wrap: wrap; font-size: .8rem; gap: .25rem 1rem; grid-column: 1 / -1; justify-content: flex-end; line-height: 1.4; margin: 0; }
 .guide-world .set-chase-foot a { color: var(--ink); font-weight: 600; min-block-size: 1.5rem; text-underline-offset: .2em; }
-/* The home banner's pause button sits on the middle of the footer's text line. */
+/* The home banner's control sits on the middle of the footer's text line. */
 .guide-world .set-chase:has(> .set-chase-slides) > .set-chase-foot { align-items: center; }
 .guide-world .set-chase:has(> .set-chase-slides) > .set-chase-foot a { align-items: center; display: inline-flex; }
 /* Narrow home banner: the note and the cards link stacked tight from the
-   start edge, close under the slides, with the pause button beside the pair
+   start edge, close under the slides, with the control beside the pair
    and centred on it. */
 @container set-intro (inline-size < 52rem) {
   .guide-world .set-chase:has(> .set-chase-slides) { row-gap: 1rem; }
@@ -482,7 +486,7 @@ html:has(.guide-world .site-header) { scroll-padding-block-start: calc(5rem + 1p
   .guide-world .set-chase:has(> .set-chase-slides) > .set-chase-foot a { min-block-size: 0; }
   /* the link's tap area grows downwards only, off the note above it */
   .guide-world .set-chase:has(> .set-chase-slides) > .set-chase-foot a::after { inset: 0 0 min(0px, 100% - 44px); }
-  .guide-world .set-chase:has(> .set-chase-slides) > .set-chase-foot .set-chase-pause { grid-column: 2; grid-row: 1 / span 2; }
+  .guide-world .set-chase:has(> .set-chase-slides) > .set-chase-foot .set-chase-control { grid-column: 2; grid-row: 1 / span 2; }
 }
 
 .guide-world .set-chase :is(a):focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }

@@ -5827,6 +5827,11 @@ msgstr[1] "Todas as %{cards} cartas nas lojas"
 msgid "Wznów rotację kart"
 msgstr "Retomar a rotação de cartas"
 
+#: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:767
+#, elixir-autogen, elixir-format
+msgid "Następna karta"
+msgstr "Carta seguinte"
+
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:450
 #, elixir-autogen, elixir-format
 msgid "w sklepie %{shop}"
