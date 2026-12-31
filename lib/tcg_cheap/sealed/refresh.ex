@@ -61,6 +61,7 @@ defmodule TcgCheap.Sealed.Refresh do
     :set_name,
     :kind,
     :edition,
+    :cardmarket_id,
     :cardmarket_expansion_id,
     :available,
     :lowest_price,
@@ -477,21 +478,17 @@ defmodule TcgCheap.Sealed.Refresh do
     end
   end
 
-  # An offer in stock of a set released more than `@prerelease_days` from now is
+  # An offer in stock of a product nobody can ship yet (`unreleased?/3`) is
   # stored as a pre-order, whatever its shop says; returns the current offers as
   # they now stand. Every fetch stores the shop's own stock again
-  # (`upsert_offers/3`), so from the day that many days are left each shop's
+  # (`upsert_offers/3`), so from the day the product can be shipped each shop's
   # next fetch puts its offers in stock.
   defp preorder_unreleased(offers, products, today) do
-    unreleased =
-      for {id, released_on} <- Expansions.released_on(),
-          Date.diff(released_on, today) > @prerelease_days,
-          into: MapSet.new(),
-          do: id
+    released_on = Expansions.released_on()
 
     product_ids =
       for product <- products,
-          MapSet.member?(unreleased, product.cardmarket_expansion_id),
+          unreleased?(product, released_on, today),
           into: MapSet.new(),
           do: product.id
 
@@ -501,6 +498,16 @@ defmodule TcgCheap.Sealed.Refresh do
          do: Sealed.mark_offer_preorder!(offer, return_notifications?: true) |> elem(0),
          else: offer
     end)
+  end
+
+  # A set's products until `@prerelease_days` before its release. A product with a
+  # day of its own (`Expansions.own_release_day/1`) has no prerelease: until that day.
+  defp unreleased?(product, released_on, today) do
+    case {Expansions.own_release_day(product), released_on[product.cardmarket_expansion_id]} do
+      {%Date{} = day, _set_day} -> Date.after?(day, today)
+      {nil, %Date{} = day} -> Date.diff(day, today) > @prerelease_days
+      {nil, nil} -> false
+    end
   end
 
   # Holds the automatic matches `Plausibility` finds implausibly cheap and
