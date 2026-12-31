@@ -103,8 +103,8 @@ defmodule TcgCheapWeb.Articles.Sweden.WhereToBuy do
       lead:
         cheapest_booster(rows.cheapest && rows.cheapest.basis) <>
           " i dag är %{product}: %{price} (%{basis}). Här ser du vilka " <>
-          "svenska butiker som har förseglade produkter i lager, vad frakten " <>
-          "kostar och om någon svensk butik säljer löskort.",
+          "svenska butiker som har förseglade produkter i lager och vad frakten " <>
+          "kostar. " <> singles_lead(rows.singles_count),
       lead_none: lead_none(rows.domestic),
       stocked: "Butiker med förseglade produkter i lager",
       stocked_value: "%{stocked} av %{domestic}",
@@ -146,6 +146,12 @@ defmodule TcgCheapWeb.Articles.Sweden.WhereToBuy do
 
   # "1 svenska butiker" reads wrong, so with fewer than two shops the sentence
   # names no count.
+  defp singles_lead(0), do: "Ingen svensk butik vi följer har löskort i lager."
+  defp singles_lead(1), do: "En svensk butik har löskort i lager."
+
+  defp singles_lead(count),
+    do: "#{Format.number(count)} svenska butiker har löskort i lager."
+
   defp lead_none(0),
     do: "I dag har vi inga svenska butiker på vår lista och inget pris på en engelsk booster."
 
@@ -174,24 +180,24 @@ defmodule TcgCheapWeb.Articles.Sweden.WhereToBuy do
   # when its currency has no rate to kronor, so the sentence names both.
   defp abroad_none(1) do
     "%{count} butik utomlands levererar också till Sverige. Vi vet inte vad " <>
-      "frakten kostar, eller kan inte räkna om den till kronor. Därför är " <>
+      "frakten kostar, eller så kan vi inte räkna om den till kronor. Därför är " <>
       "butikens priser inte med i jämförelsen."
   end
 
   defp abroad_none(_count) do
     "%{count} butiker utomlands levererar också till Sverige. Vi vet inte vad " <>
-      "frakten kostar, eller kan inte räkna om den till kronor. Därför är " <>
+      "frakten kostar, eller så kan vi inte räkna om den till kronor. Därför är " <>
       "butikernas priser inte med i jämförelsen."
   end
 
   defp abroad_unpriced(1) do
-    "För ytterligare en butik vet vi inte vad frakten kostar, eller kan inte räkna om " <>
+    "För ytterligare en butik vet vi inte vad frakten kostar, eller så kan vi inte räkna om " <>
       "den till kronor."
   end
 
   defp abroad_unpriced(_count) do
-    "För ytterligare %{count} butiker vet vi inte vad frakten kostar, eller kan " <>
-      "inte räkna om den till kronor."
+    "För ytterligare %{count} butiker vet vi inte vad frakten kostar, eller så " <>
+      "kan vi inte räkna om den till kronor."
   end
 
   defp basis(:abroad), do: "med frakt till Sverige"
