@@ -142,6 +142,7 @@ defmodule TcgCheapWeb.PageMarkdown do
           Format.products(count),
           other_editions && other_editions_line(other_editions),
           products_intro(edition),
+          prices_note(summaries),
           products_table(summaries),
           cut_note(more?, length(summaries), count)
         ]
@@ -781,7 +782,7 @@ defmodule TcgCheapWeb.PageMarkdown do
       search_results(query != "", products, set),
       section(
         gettext("Produkty"),
-        [other_editions_note(other_editions), products_table(summaries)]
+        [other_editions_note(other_editions), prices_note(summaries), products_table(summaries)]
       ),
       set && pull_rates(set),
       set && set.rarities != [] && cards(set, query)
@@ -1217,6 +1218,10 @@ defmodule TcgCheapWeb.PageMarkdown do
       end)
     )
   end
+
+  # As above the list on the page: which prices hold a delivery.
+  defp prices_note([]), do: nil
+  defp prices_note(_summaries), do: RegionText.list_prices_note()
 
   defp products_table([]), do: gettext("Brak produktów.")
 
