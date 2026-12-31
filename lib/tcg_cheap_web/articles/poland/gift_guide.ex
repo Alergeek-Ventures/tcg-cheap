@@ -737,7 +737,8 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
   # not a League deck comes before one that is; a three-card Fun Pack the
   # catalogue files under boosters does not stand for a booster, nor a sticker
   # collection it files under blisters for a blister, nor a Premium Checklane
-  # blister, which holds no promo card.
+  # blister, which holds no promo card. A World Championships deck has its own
+  # card backs and is not allowed in play, so it is no first deck.
   defp pick_kind(summaries, kind) do
     summaries
     |> Enum.filter(&(&1.product.kind == kind and typical?(&1.product)))
@@ -749,6 +750,8 @@ defmodule TcgCheapWeb.Articles.Poland.GiftGuide do
 
   defp typical?(%{kind: :blister} = product),
     do: blister?(product) and BoosterGuide.type(product) != :premium_checklane
+
+  defp typical?(%{kind: :deck, name: name}), do: not String.starts_with?(name, "WCD ")
 
   defp typical?(_product), do: true
 
