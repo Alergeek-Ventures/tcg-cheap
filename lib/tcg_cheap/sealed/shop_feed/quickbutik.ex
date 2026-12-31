@@ -75,11 +75,12 @@ defmodule TcgCheap.Sealed.ShopFeed.Quickbutik do
   the shop's own.
 
   Pre-orders are never in stock, whatever button the theme renders. The shared
-  matcher's pre-order words are read from the tile's text and from the product's
-  URL slug, where a shop keeps them after dropping the mark from a released
-  title ("forhandsbokning", "forbestallning", "forbokning", "preorder",
-  "pre-order"); a tile that says "Släpps" or "Kommer snart", or whose title
-  holds a release word followed by a date ("RELEASE DEC 10"), is one too.
+  matcher's pre-order words are read from the tile's text ("forhandsbokning",
+  "forbestallning", "forbokning", "preorder", "pre-order"); a tile that says
+  "Släpps" or "Kommer snart", or whose title holds a release word followed by a
+  date ("RELEASE DEC 10"), is one too. The same word in the product's URL slug,
+  where a shop keeps it after dropping the mark from the title, counts only until
+  the product is out (`TcgCheap.Sealed.Refresh`).
 
   Product links must be paths on the shop's host, photos the shop's CDN.
 
@@ -333,7 +334,7 @@ defmodule TcgCheap.Sealed.ShopFeed.Quickbutik do
 
   defp tile(shop, theme, tile) do
     path = product_path(shop, tile)
-    availability = availability(theme, tile, path)
+    availability = availability(theme, tile)
 
     %{
       id: attribute(tile, "data-pid"),
@@ -411,8 +412,8 @@ defmodule TcgCheap.Sealed.ShopFeed.Quickbutik do
     end
   end
 
-  defp availability(theme, tile, path) do
-    if preorder?(tile, path) do
+  defp availability(theme, tile) do
+    if preorder?(tile) do
       %{in_stock: false, preorder: true}
     else
       case {sold_out?(tile), in_stock?(theme, tile)} do
@@ -427,15 +428,13 @@ defmodule TcgCheap.Sealed.ShopFeed.Quickbutik do
   # A pre-order is never in stock, whatever button the theme renders. The
   # shared matcher knows the shops' pre-order words (Swedish "Förhandsbokning",
   # "Förhandsbeställning", "Förbeställning", "Förboka", English "pre-order"),
-  # so its test runs on the tile's text and on the product's URL slug, where the
-  # shop keeps the word after dropping it from a released title.
-  defp preorder?(tile, path) do
+  # so its test runs on the tile's text.
+  defp preorder?(tile) do
     title = attribute(tile, "data-s-title") || ""
     text = Floki.text(tile, sep: " ")
     normalized = Matcher.normalize(title <> " " <> text)
 
     Matcher.preorder_title?(title <> " " <> text) or
-      Matcher.preorder_title?(to_string(path)) or
       Enum.any?(@preorder_words, &String.contains?(" " <> normalized <> " ", " " <> &1 <> " ")) or
       Regex.match?(@release, normalized)
   end

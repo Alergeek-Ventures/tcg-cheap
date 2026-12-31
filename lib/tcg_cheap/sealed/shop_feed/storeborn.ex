@@ -21,9 +21,10 @@ defmodule TcgCheap.Sealed.ShopFeed.Storeborn do
   or a readable price is skipped and counted, as everywhere; one whose JSON
   lacks its id, name, slug or stock fails the listing. A product is in
   stock when it is `inStock` and `purchasable`; a product that may be bought
-  beyond its stock (`allowBackorders` other than `never`) or whose title or
-  slug says pre-order (`TcgCheap.Sealed.Matcher.preorder_title?/1`, "kommer
-  snart") is a pre-order (`preorder`) and never in stock. Products the
+  beyond its stock (`allowBackorders` other than `never`) or whose title
+  says pre-order (`TcgCheap.Sealed.Matcher.preorder_title?/1`, "kommer
+  snart") is a pre-order (`preorder`) and never in stock; the word in its slug
+  counts only until the product is out (`TcgCheap.Sealed.Refresh`). Products the
   shop's `excluded_title_phrases` name in the title (packs opened live on
   stream) are left out; the slug is not read for it, since it keeps the words
   when such a product becomes an ordinary one. The id is the product's `id`, the link
@@ -153,7 +154,7 @@ defmodule TcgCheap.Sealed.ShopFeed.Storeborn do
   defp product(%{"slug" => slug} = doc, prices) when is_binary(slug) do
     if Regex.match?(@slug, slug) do
       title = doc["name"]
-      preorder? = preorder?(doc, title, slug)
+      preorder? = preorder?(doc, title)
 
       %{
         id: doc["id"],
@@ -173,12 +174,11 @@ defmodule TcgCheap.Sealed.ShopFeed.Storeborn do
 
   defp unreadable, do: %{id: nil, title: nil, path: nil, image: nil, price: nil, in_stock: nil}
 
-  defp preorder?(doc, title, slug) do
+  defp preorder?(doc, title) do
     backorders = doc["inventorySettings"]["allowBackorders"]
 
     backorders not in [nil, "never"] or
       (is_binary(title) and Matcher.preorder_title?(title)) or
-      Matcher.preorder_title?(String.replace(slug, "-", " ")) or
       String.contains?(Matcher.normalize(to_string(title)), "kommer snart")
   end
 
