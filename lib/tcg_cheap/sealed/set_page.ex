@@ -6,11 +6,12 @@ defmodule TcgCheap.Sealed.SetPage do
 
   alias TcgCheap.Cards
   alias TcgCheap.Sealed
-  alias TcgCheap.Sealed.{Expansions, Market, Product, Summary}
+  alias TcgCheap.Sealed.{BoosterGuide, Expansions, Market, Product, Summary}
 
   # The kinds a coming set's cheapest pre-order is named from while its single
-  # booster has none; not promo collections, cases and displays.
-  @preorder_kinds [:booster_bundle, :elite_trainer_box, :booster_box, :blister]
+  # booster has none; not cases, displays and, of the collections, only the
+  # Build & Battle Box.
+  @preorder_kinds [:booster_bundle, :collection, :elite_trainer_box, :booster_box, :blister]
 
   # A list row's photos, for a product the page's banner shows.
   @photos [
@@ -70,6 +71,7 @@ defmodule TcgCheap.Sealed.SetPage do
       load: @photos
     ]
     |> Sealed.list_products!()
+    |> Enum.reject(&(BoosterGuide.type(&1) == :collection))
     |> Summary.list(now, market)
     |> Enum.filter(& &1.verdict.cheapest)
     |> Enum.min_by(& &1.verdict.cheapest.price, Decimal, fn -> nil end)
