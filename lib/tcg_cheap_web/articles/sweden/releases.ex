@@ -90,7 +90,7 @@ defmodule TcgCheapWeb.Articles.Sweden.Releases do
       basis_domestic: "utan frakt",
       basis_abroad: "med frakt till Sverige",
       note:
-        "Släppdatumet kommer från utgivaren. Butikerna kan skicka förbokade produkter efter det datumet, " <>
+        "Släppdatumet kommer från utgivaren. Butikerna skickar förbokningar på släppdagen eller senare, " <>
           "och priserna kan fortfarande ändras."
     }
   end
