@@ -31,7 +31,7 @@ defmodule TcgCheap.Cards.Matcher do
              ~w(kr kor korea korean koreai koreaans koreaanse coreano coreana),
              ~w(koreansk koreanisch korejsk)
            )},
-          {"pl", ~r/\b(polska|polski|polskie|polskiej|polska wersja)\b|\bpl\s*$/u},
+          {"pl", ~r/\b(polska|polski|polskie|polskiej|polska wersja|lengyel)\b|\bpl\s*$/u},
           {"de",
            words(
              ~w(ger german deutsch deutsche deutscher deutsches deutschen deutschem duits duitse tysk tyska tyskt tyske alemao alema nemet),
@@ -57,7 +57,7 @@ defmodule TcgCheap.Cards.Matcher do
              ~w(portuguese portugues portuguesa portugees portugese portugal),
              ~w(portugisisk portugiesisch portugalsk)
            )},
-          {"en", ~r/\b(eng|english|angielsk\w*|anglick\w*)\b/u}
+          {"en", ~r/\b(eng|english|angielsk\w*|anglick\w*|angol)\b/u}
         ]
       end)
 
@@ -886,10 +886,11 @@ defmodule TcgCheap.Cards.Matcher do
   defp variant_without_name(parsed, residual) do
     # Only the remaining print description may identify Energy/Rocket reverse;
     # "Luminous Energy Reverse Holo" must retain its ordinary reverse finish.
-    # "[reverse: ball]" and "[reverse: energy]" name a pattern the same way.
+    # "[reverse: ball]" and "[reverse: energy]" name a pattern the same way,
+    # and so does "Charmander energy rev holo".
     if Regex.match?(
          CompiledRegex.get(fn ->
-           ~r/\b(energy reverse|reverse (?:ball|energy)|team rocket s reverse)\b/
+           ~r/\b(energy rev(?:erse)?|reverse (?:ball|energy)|team rocket s reverse)\b/
          end),
          residual
        ),
