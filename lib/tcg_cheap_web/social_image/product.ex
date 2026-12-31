@@ -7,7 +7,7 @@ defmodule TcgCheapWeb.SocialImage.Product do
 
   use Gettext, backend: TcgCheapWeb.Gettext
 
-  alias TcgCheapWeb.{Format, ListingComponents, OfferComponents, SocialImage}
+  alias TcgCheapWeb.{Format, ListingComponents, OfferComponents, SocialImage, VerdictComponents}
   alias TcgCheapWeb.SocialImage.{Answer, Picture, Text}
 
   @min_title Text.min_title()
@@ -98,7 +98,7 @@ defmodule TcgCheapWeb.SocialImage.Product do
            gettext("ostatnio najtaniej · %{date}", date: Calendar.strftime(date, "%d.%m.%Y"))}
 
         _none ->
-          {nil, gettext("Teraz żaden sklep nie ma tego produktu na stanie.")}
+          {nil, VerdictComponents.out_of_stock_note(verdict)}
       end
 
     notes = List.wrap(typical_note(verdict))

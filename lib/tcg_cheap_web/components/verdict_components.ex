@@ -8,7 +8,7 @@ defmodule TcgCheapWeb.VerdictComponents do
   import TcgCheapWeb.OfferComponents
 
   alias TcgCheap.Sealed.PriceGuide
-  alias TcgCheapWeb.{Format, Region, RegionText}
+  alias TcgCheapWeb.{Format, Region, RegionText, ShopsText}
 
   @doc """
   The verdict as a labelled badge; shape and text carry the meaning, not color
@@ -135,7 +135,17 @@ defmodule TcgCheapWeb.VerdictComponents do
   def verdict_label(%{status: status}) when status in [:cardmarket, :insufficient_data],
     do: gettext("Za mało sklepów")
 
+  def verdict_label(%{status: :out_of_stock, premiere: date}),
+    do: gettext("Premiera %{date}", date: Format.day_month(date))
+
   def verdict_label(%{status: :out_of_stock}), do: gettext("Brak w sklepach")
+
+  @doc "Why a product has no price: it is not out yet, or no shop has it in stock."
+  @spec out_of_stock_note(map()) :: String.t()
+  def out_of_stock_note(%{premiere: date}), do: ShopsText.not_released(date)
+
+  def out_of_stock_note(_verdict),
+    do: gettext("Teraz żaden sklep nie ma tego produktu na stanie.")
 
   @doc "Why a price from a shop abroad is not rated good: its delivery costs more than the product does."
   @spec delivery_over_item_note() :: String.t()

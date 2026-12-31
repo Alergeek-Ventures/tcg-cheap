@@ -331,8 +331,7 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
   defp to_float(%Decimal{} = value), do: Decimal.to_float(value)
   defp to_float(value) when is_integer(value), do: value / 1
 
-  defp today_missing(%{shop_prices: []}),
-    do: gettext("Teraz żaden sklep nie ma tego produktu na stanie.")
+  defp today_missing(%{shop_prices: []} = verdict), do: out_of_stock_note(verdict)
 
   defp today_missing(%{shop_prices: shops, cheapest: %{preorder: true}}),
     do:
@@ -389,7 +388,7 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
 
   defp reason(%{status: :out_of_stock} = verdict, past, offers) do
     [
-      gettext("Teraz żaden sklep nie ma tego produktu na stanie."),
+      out_of_stock_note(verdict),
       last_known(past),
       usual(verdict, past) || unknown_price(past, offers)
     ]

@@ -38,8 +38,9 @@ defmodule TcgCheap.Sealed.Summary do
 
   @doc """
   Summaries for the given products, in order. A product with nothing in
-  stock but pre-orders is rated on its pre-orders (`preorder?`), with the
-  days until its premiere (`Expansions.release_day/2`) when that is still to come.
+  stock but pre-orders is rated on its pre-orders (`preorder?`). One with
+  nothing in stock has the days until its premiere (`Expansions.release_day/2`)
+  when that is still to come.
   """
   @spec list([Product.t()], DateTime.t(), Market.t()) :: [t()]
   def list(products, now, market \\ Market.poland())
@@ -153,22 +154,29 @@ defmodule TcgCheap.Sealed.Summary do
     cardmarket_delivered_price =
       product.cardmarket_trend |> with_shipping(market) |> Market.in_market(rate, market)
 
+    # With something in stock the product is out, whatever the calendar says.
     {premiere, premiere_in} =
-      if preorder?,
+      if preorder? or rated == [],
         do: upcoming(Expansions.release_day(product, premieres), now),
         else: {nil, nil}
 
+    verdict =
+      PriceGuide.verdict(
+        rated,
+        cardmarket_price,
+        # Pre-orders keep the old rule: before the premiere the Cardmarket
+        # trend is rare and unreliable, so they still need enough shops.
+        [past: usual, cardmarket: cardmarket_delivered_price, stand_in?: not preorder?],
+        market
+      )
+
+    # Nobody can have in stock what is not out yet: the verdict's words say so.
+    verdict =
+      if premiere && rated == [], do: Map.put(verdict, :premiere, premiere), else: verdict
+
     %{
       product: product,
-      verdict:
-        PriceGuide.verdict(
-          rated,
-          cardmarket_price,
-          # Pre-orders keep the old rule: before the premiere the Cardmarket
-          # trend is rare and unreliable, so they still need enough shops.
-          [past: usual, cardmarket: cardmarket_delivered_price, stand_in?: not preorder?],
-          market
-        ),
+      verdict: verdict,
       preorder?: preorder?,
       premiere: premiere,
       premiere_in: premiere_in,

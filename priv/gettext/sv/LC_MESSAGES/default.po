@@ -5342,6 +5342,11 @@ msgstr "Övriga butiker (%{count})"
 msgid "Premiera %{date}."
 msgstr "Släpps %{date}."
 
+#: lib/tcg_cheap_web/components/verdict_components.ex:139
+#, elixir-autogen, elixir-format
+msgid "Premiera %{date}"
+msgstr "Släpps %{date}"
+
 #: lib/tcg_cheap_web/shops_text.ex:325
 #, elixir-autogen, elixir-format
 msgid "Sprawdzone, brak dopasowanych ofert (%{count})"

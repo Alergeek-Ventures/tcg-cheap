@@ -284,7 +284,7 @@ defmodule TcgCheapWeb.ProductLive do
             >
               <%!-- Rendered only when empty: readers that skip CSS would take it for the answer. --%>
               <li :if={@in_stock_count == 0} id="offer-list-empty" class="guide-empty">
-                {gettext("Teraz żaden sklep nie ma tego produktu na stanie.")}
+                {out_of_stock_note(@page.verdict)}
               </li>
               <.offer
                 :for={{dom_id, offer} <- @streams.offers}

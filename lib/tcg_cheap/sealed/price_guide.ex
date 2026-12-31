@@ -79,20 +79,24 @@ defmodule TcgCheap.Sealed.PriceGuide do
           required(:shop) => String.t(),
           optional(atom()) => term()
         }
+  @typedoc "A verdict; `premiere` is the day a product nobody sells yet comes out (`TcgCheap.Sealed.Summary`)."
   @type t :: %{
-          status: status(),
-          cheapest: offer() | nil,
-          shop_prices: [%{shop: String.t(), price: Decimal.t()}],
-          typical: Decimal.t() | nil,
-          typical_source: :shops | :cardmarket | nil,
-          typical_shops: non_neg_integer(),
-          item_typical: Decimal.t() | nil,
-          typical_with_delivery: boolean(),
-          delivery_over_item: boolean(),
-          cardmarket_delivery_over_item: boolean(),
-          good_max: integer() | Decimal.t() | nil,
-          good_limits: %{optional(:shops | :past | :cardmarket) => integer() | Decimal.t()},
-          normal_max: integer() | Decimal.t() | nil
+          required(:status) => status(),
+          required(:cheapest) => offer() | nil,
+          required(:shop_prices) => [%{shop: String.t(), price: Decimal.t()}],
+          required(:typical) => Decimal.t() | nil,
+          required(:typical_source) => :shops | :cardmarket | nil,
+          required(:typical_shops) => non_neg_integer(),
+          required(:item_typical) => Decimal.t() | nil,
+          required(:typical_with_delivery) => boolean(),
+          required(:delivery_over_item) => boolean(),
+          required(:cardmarket_delivery_over_item) => boolean(),
+          required(:good_max) => integer() | Decimal.t() | nil,
+          required(:good_limits) => %{
+            optional(:shops | :past | :cardmarket) => integer() | Decimal.t()
+          },
+          required(:normal_max) => integer() | Decimal.t() | nil,
+          optional(:premiere) => Date.t()
         }
   @type past :: %{
           status: past_status(),
