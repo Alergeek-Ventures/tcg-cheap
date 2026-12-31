@@ -1371,8 +1371,8 @@ msgstr "Gdy żaden sklep nie ma produktu na stanie, liczymy tak samo z ofert prz
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:407
 #, elixir-autogen, elixir-format
-msgid "Przedsprzedaż: premiera %{when} (%{date}), wtedy sklepy wyślą zamówienia."
-msgstr "Przedsprzedaż: premiera %{when} (%{date}), wtedy sklepy wyślą zamówienia."
+msgid "Przedsprzedaż: premiera %{when} (%{date}). Sklepy wyślą zamówienia w dniu premiery albo później."
+msgstr ""
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:403
 #, elixir-autogen, elixir-format

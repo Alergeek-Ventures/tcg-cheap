@@ -1332,8 +1332,8 @@ msgstr "Ha egyik boltban sincs raktáron, ugyanígy számolunk az előrendelési
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:407
 #, elixir-autogen, elixir-format
-msgid "Przedsprzedaż: premiera %{when} (%{date}), wtedy sklepy wyślą zamówienia."
-msgstr "Előrendelés: megjelenés %{when} (%{date}), ekkor küldik ki a boltok a rendeléseket."
+msgid "Przedsprzedaż: premiera %{when} (%{date}). Sklepy wyślą zamówienia w dniu premiery albo później."
+msgstr "Előrendelés: megjelenés %{when} (%{date}). A boltok a megjelenés napján vagy később küldik ki a rendeléseket."
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:403
 #, elixir-autogen, elixir-format

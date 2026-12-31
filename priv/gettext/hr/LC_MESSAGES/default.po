@@ -1371,8 +1371,8 @@ msgstr "Kad nijedna trgovina nema proizvod na stanju, isto računamo iz ponuda u
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:407
 #, elixir-autogen, elixir-format
-msgid "Przedsprzedaż: premiera %{when} (%{date}), wtedy sklepy wyślą zamówienia."
-msgstr "Prednarudžba: izlazi %{when} (%{date}), tada trgovine šalju narudžbe."
+msgid "Przedsprzedaż: premiera %{when} (%{date}). Sklepy wyślą zamówienia w dniu premiery albo później."
+msgstr "Prednarudžba: izlazi %{when} (%{date}). Trgovine šalju narudžbe na dan izlaska ili kasnije."
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:403
 #, elixir-autogen, elixir-format

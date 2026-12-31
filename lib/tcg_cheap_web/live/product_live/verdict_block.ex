@@ -397,12 +397,13 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
     |> Enum.join(" ")
   end
 
-  # Buying is a pre-order: the shops ship on the premiere, the same day for all.
+  # Buying is a pre-order: a shop ships on the premiere at the earliest, once its stock is in.
   defp preorder_note(nil, nil), do: gettext("To przedsprzedaż: sklep wyśle produkt po premierze.")
 
   defp preorder_note(premiere, days),
     do:
-      gettext("Przedsprzedaż: premiera %{when} (%{date}), wtedy sklepy wyślą zamówienia.",
+      gettext(
+        "Przedsprzedaż: premiera %{when} (%{date}). Sklepy wyślą zamówienia w dniu premiery albo później.",
         when: Format.days_until(days),
         date: Format.day_month(premiere)
       )
