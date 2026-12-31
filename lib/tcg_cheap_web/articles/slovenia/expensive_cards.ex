@@ -64,12 +64,12 @@ defmodule TcgCheapWeb.Articles.Slovenia.ExpensiveCards do
   end
 
   @impl true
-  def blocks(%{rows: rows}), do: Layouts.expensive_cards(rows, text())
+  def blocks(%{rows: rows}), do: Layouts.expensive_cards(rows, text(rows))
 
   # The page's words: the layout writes the numbers, the shop names and the
   # links into them. Every price the page heads a tile with is the trend, and
   # the shop's cheapest offer is the line under it.
-  defp text do
+  defp text(rows) do
     %{
       lead:
         "Najdražja karta od ere Sword & Shield (november 2019) po trendu Cardmarket je " <>
@@ -90,7 +90,7 @@ defmodule TcgCheapWeb.Articles.Slovenia.ExpensiveCards do
       cards_prices: "Vse angleške karte so %{cards}.",
       dearest: "Najvišji trend",
       singles: "Trgovine s posameznimi kartami",
-      singles_caption: "na zalogi od %{shops} spremljanih trgovin v Sloveniji",
+      singles_caption: singles_caption(rows.shops_total),
       graded: "Ponudbe ocenjenih kart",
       graded_caption: nil,
       raw: "Ponudbe neocenjenih kart",
@@ -130,4 +130,7 @@ defmodule TcgCheapWeb.Articles.Slovenia.ExpensiveCards do
       reason_verbs: ["imajo", "ima", "imata", "imajo"]
     }
   end
+
+  defp singles_caption(1), do: "na zalogi od %{shops} slovenske trgovine"
+  defp singles_caption(_count), do: "na zalogi od %{shops} slovenskih trgovin"
 end
