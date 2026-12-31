@@ -34,6 +34,7 @@ defmodule TcgCheap.Sealed.Refresh do
     Offer,
     Plausibility,
     Shop,
+    ShopFeed,
     ShopFetch,
     Shops
   }
@@ -348,6 +349,8 @@ defmodule TcgCheap.Sealed.Refresh do
       now
       |> Sealed.current_offers(:all,
         select: [
+          :shop,
+          :url,
           :product_id,
           :held_product_id,
           :manual?,
@@ -479,25 +482,52 @@ defmodule TcgCheap.Sealed.Refresh do
   end
 
   # An offer in stock of a product nobody can ship yet (`unreleased?/3`) is
-  # stored as a pre-order, whatever its shop says; returns the current offers as
-  # they now stand. Every fetch stores the shop's own stock again
-  # (`upsert_offers/3`), so from the day the product can be shipped each shop's
-  # next fetch puts its offers in stock.
+  # stored as a pre-order, whatever its shop says, and so is one whose URL says
+  # so (`preorder_slug?/1`) until its product is known to be out; returns the
+  # current offers as they now stand. Every fetch stores the shop's own stock
+  # again (`upsert_offers/3`), so from the day the product can be shipped each
+  # shop's next fetch puts its offers in stock.
   defp preorder_unreleased(offers, products, today) do
     released_on = Expansions.released_on()
 
-    product_ids =
+    unreleased =
       for product <- products,
           unreleased?(product, released_on, today),
           into: MapSet.new(),
           do: product.id
 
+    released =
+      for product <- products,
+          %Date{} = day <- [Expansions.release_day(product, released_on)],
+          not Date.after?(day, today),
+          into: MapSet.new(),
+          do: product.id
+
     Enum.map(offers, fn offer ->
+      id = offer.product_id || offer.held_product_id
+
       if offer.in_stock and
-           MapSet.member?(product_ids, offer.product_id || offer.held_product_id),
+           (MapSet.member?(unreleased, id) or
+              (preorder_slug?(offer) and not MapSet.member?(released, id))),
          do: Sealed.mark_offer_preorder!(offer, return_notifications?: true) |> elem(0),
          else: offer
     end)
+  end
+
+  # Shops of these platforms keep a product's URL when they change its title, so a
+  # pre-order word there outlives the pre-order. A title's word is the shop's
+  # present statement, also of a reprint sold ahead, and is judged as the offer
+  # is stored (`preorder_by_title/1`).
+  @slug_sources [ShopFeed.Quickbutik, ShopFeed.Storeborn]
+
+  defp preorder_slug?(%{shop: key, url: url}) do
+    case Shops.fetch(key) do
+      {:ok, %Shop{source: source}} when source in @slug_sources ->
+        url |> URI.parse() |> Map.get(:path) |> to_string() |> Matcher.preorder_title?()
+
+      _other ->
+        false
+    end
   end
 
   # A set's products until `@prerelease_days` before its release. A product with a
