@@ -66,8 +66,8 @@ defmodule TcgCheap.Sealed.Shop do
       singles listings, each read to its last page (at most 40 pages each,
       `TcgCheap.Sealed.ShopFeed.HtmlListing.read_singles/2`); nopCommerce:
       `"<category page path>:<option id>"`, a singles category page and the shop's
-      specification option meaning "In Stock"; Shoptet: category listing
-      paths; Chasedex and Pokemonki: not read (the shop's own index
+      specification option meaning "In Stock"; Shoptet and ShopRenter: category
+      listing paths; Chasedex and Pokemonki: not read (the shop's own index
       decides), any list enables singles;
     * `currency` – the ISO code of the shop's prices, PLN unless the shop is
       abroad; each offer keeps the shop's price in it (`shop_price`), and other

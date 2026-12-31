@@ -1,6 +1,7 @@
 defmodule TcgCheap.Sealed.ShopFeed.ShopRenter do
   @moduledoc """
-  Reads sealed products from a ShopRenter shop's `listing_paths`, the shop's
+  Reads sealed products and single cards from a ShopRenter shop: sealed ones
+  from its `listing_paths`, the shop's
   Pokémon category listings, each read to its last page (at most `max_pages`
   pages, `?page=N`). A category that only holds subcategories lists no
   products, so the paths name the categories that do.
@@ -24,6 +25,15 @@ defmodule TcgCheap.Sealed.ShopFeed.ShopRenter do
   to read one ends the fetch, so that a partial read never replaces the shop's
   stored offers. The product's link and image must be on the shop's host or its
   ShopRenter CDN (`<shop>.cdn.shoprenter.hu`); listings carry no EAN.
+
+  The shop's `singles_categories` are the paths of its listings of single
+  cards, read the same way with the shop's own filter for products in stock
+  (`stockfilter=1`), at most 80 pages each: a page holds
+  twelve cards, so one set's listing is longer than the limit other listing
+  readers share. Every product there is a single, whose category is the
+  listing's heading ("Destined Rivals Bulk"): it names the set where the title
+  gives the number and the name alone. A category that only holds
+  subcategories lists no cards, so the paths name the categories that do.
 
   Every page states "from - to / total termék": the first page's `to` is the
   page size, so the number of pages is known up front, every page must start
@@ -54,18 +64,36 @@ defmodule TcgCheap.Sealed.ShopFeed.ShopRenter do
   # A shop that states a condition in descriptions is read one page per in-stock
   # offer; a listing with far more is not one this reader knows.
   @max_description_pages 400
+  # The shop's own "only products in stock" filter; it holds on every page.
+  @in_stock [stockfilter: 1]
+  # Twelve cards a page: a set with its reverse and pattern prints takes 42.
+  @max_singles_pages 80
 
   @impl true
   def image_hosts(%Shop{host: host}), do: [host, cdn_host(host)]
 
   @impl true
   def fetch(%Shop{} = shop, req_options) do
-    with {:ok, products} <-
-           HtmlListing.read_listings(shop, &read_category(shop, &1, req_options)),
+    with {:ok, products} <- sealed_products(shop, req_options),
          {:ok, products} <- described(shop, products, req_options) do
-      {:ok, HtmlListing.offers(shop, products, &Matcher.sealed_title?/1)}
+      singles =
+        HtmlListing.read_singles(shop, fn path, _shared_limit ->
+          read_category(shop, path, @in_stock, @max_singles_pages, req_options)
+        end)
+
+      ShopFeed.with_singles(
+        products,
+        singles,
+        &HtmlListing.offers(shop, &1, fn title -> Matcher.sealed_title?(title) end)
+      )
     end
   end
+
+  # A shop read only for its singles has no sealed listing.
+  defp sealed_products(%Shop{singles_only: true}, _req_options), do: {:ok, []}
+
+  defp sealed_products(shop, req_options),
+    do: HtmlListing.read_listings(shop, &read_category(shop, &1, [], shop.max_pages, req_options))
 
   # `www.example.hu` → `example.cdn.shoprenter.hu`
   defp cdn_host(host) do
@@ -73,15 +101,15 @@ defmodule TcgCheap.Sealed.ShopFeed.ShopRenter do
     "#{name}.cdn.shoprenter.hu"
   end
 
-  defp read_category(shop, path, req_options) do
+  defp read_category(shop, path, filter, max_pages, req_options) do
     with true <- Regex.match?(@path, path),
-         {:ok, first} <- request(shop, path, 1, nil, req_options) do
+         {:ok, first} <- request(shop, path, filter, 1, nil, req_options) do
       HtmlListing.read(
         fn
           1 -> {:ok, first}
-          number -> request(shop, path, number, length(first.products), req_options)
+          number -> request(shop, path, filter, number, length(first.products), req_options)
         end,
-        shop.max_pages
+        max_pages
       )
     else
       false -> {:error, :invalid_category}
@@ -89,8 +117,8 @@ defmodule TcgCheap.Sealed.ShopFeed.ShopRenter do
     end
   end
 
-  defp request(shop, path, number, size, req_options) do
-    params = if number == 1, do: [], else: [page: number]
+  defp request(shop, path, filter, number, size, req_options) do
+    params = if number == 1, do: filter, else: filter ++ [page: number]
 
     with {:ok, response} <-
            ShopFeed.get(shop, path, params, req_options, pause_ms: @pause_ms),
@@ -100,7 +128,12 @@ defmodule TcgCheap.Sealed.ShopFeed.ShopRenter do
   end
 
   defp page(shop, document, number, size) do
-    products = document |> Floki.find(".product-snapshot") |> Enum.map(&product(shop, &1))
+    category = document |> HtmlListing.first("h1") |> HtmlListing.text()
+
+    products =
+      document
+      |> Floki.find(".product-snapshot")
+      |> Enum.map(&(shop |> product(&1) |> Map.put(:category, category)))
 
     case range(document) do
       {:ok, {from, to, total}} ->

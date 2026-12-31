@@ -388,6 +388,59 @@ defmodule TcgCheap.Sealed.Shops.Hungary do
       shipping_from: Decimal.new("1490"),
       free_shipping_from: nil,
       pickup_city: nil
+    },
+    # Its titles give a card's number, name and print ("021 Charmeleon poke ball
+    # rev holo"); the set is the listing's name. It states no language or
+    # condition for them, shows scans of the English cards, and names another
+    # language where a card has one ("Pokemon Japanese"): those are its graded
+    # cards, a category apart that is not read. A set's cards are in up to three
+    # listings, and the listing above them holds none.
+    %Shop{
+      key: "prismacards",
+      name: "Prismacards",
+      host: "www.prismacards.hu",
+      source: ShopRenter,
+      singles_categories: [
+        "/singles/30c-388/30c-bulk-391",
+        "/singles/30c-388/30c-ex-kartyak-394",
+        "/singles/ascended-heroes-271/ascended-heroes-bulk-319",
+        "/singles/ascended-heroes-271/ascended-heroes-ex-kartyak-268",
+        "/singles/ascended-heroes-271/ascended-heroes-hitek-286",
+        "/singles/chaos-rising-322/chaos-rising-bulk-325",
+        "/singles/chaos-rising-322/chaos-rising-ex-kartyak-340",
+        "/singles/chaos-rising-322/chaos-rising-hitek-295",
+        "/singles/destined-rivals-304/destined-rivals-bulk-352",
+        "/singles/destined-rivals-304/destined-rivals-ex-kartyak-307",
+        "/singles/destined-rivals-304/destined-rivals-hitek-301",
+        "/singles/journey-together-310/journey-together-bulk-364",
+        "/singles/mega-evolution-280/mega-evolution-bulk-328",
+        "/singles/mega-evolution-280/mega-evolution-ex-kartyak-283",
+        "/singles/mega-evolution-280/mega-evolution-hitek-292",
+        "/singles/perfect-order-334/perfect-order-bulk-361",
+        "/singles/perfect-order-334/perfect-order-ex-kartyak-343",
+        "/singles/perfect-order-334/perfect-order-hitek-298",
+        "/singles/phantasmal-flames-274/phantasmal-flames-bulk-331",
+        "/singles/phantasmal-flames-274/phantasmal-flames-ex-kartyak-277",
+        "/singles/phantasmal-flames-274/phantasmal-flames-htek-289",
+        "/singles/pitch-black-377/pitch-black-bulk-380",
+        "/singles/pitch-black-377/pitch-black-ex-kartyak-383",
+        "/singles/prismatic-evolutions-355/prismatic-evolutions-bulk-358",
+        "/singles/surging-sparks-373/surging-sparks-bulk-376",
+        "/singles/white-flare-367/white-flare-bulk-370",
+        "/singles/promo-kartyak-265"
+      ],
+      singles_only: true,
+      currency: "HUF",
+      country: "HU",
+      # No sealed listing is read; singles have their own page limit.
+      max_pages: 1,
+      # https://www.prismacards.hu/fizetes-szallitas-34 (2026-12-31): "Foxpost
+      # csomagautomata ... A csomagautomatába küldés díja 1.699 Ft, de legalább
+      # 100.000 Ft értékű vásárlás esetén ingyenes!". Pickup in Budapest is
+      # only by prior arrangement, so none is recorded.
+      shipping_from: Decimal.new("1699"),
+      free_shipping_from: Decimal.new("100000"),
+      pickup_city: nil
     }
   ]
 
