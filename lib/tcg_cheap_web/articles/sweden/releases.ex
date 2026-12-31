@@ -19,8 +19,7 @@ defmodule TcgCheapWeb.Articles.Sweden.Releases do
   alias TcgCheapWeb.Article.{Layouts, Rows}
   alias TcgCheapWeb.Format
 
-  @description "De senaste Pokémon TCG-seten med släppdatum och vad en " <>
-                 "booster kostar i dag."
+  @description "Nästa Pokémon TCG-sets släppdag, de billigaste förbokningarna och de senaste släppen."
 
   @impl true
   def topic, do: :releases

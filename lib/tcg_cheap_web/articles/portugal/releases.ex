@@ -19,8 +19,7 @@ defmodule TcgCheapWeb.Articles.Portugal.Releases do
   alias TcgCheapWeb.Article.{Layouts, Rows}
   alias TcgCheapWeb.Format
 
-  @description "As expansões Pokémon TCG mais recentes com a data de lançamento e o " <>
-                 "preço do booster hoje."
+  @description "O dia de lançamento da próxima expansão Pokémon TCG, as pré-vendas mais baratas e os últimos lançamentos."
 
   @impl true
   def topic, do: :releases

@@ -23,8 +23,7 @@ defmodule TcgCheapWeb.Articles.UnitedKingdom.Releases do
   alias TcgCheapWeb.Article.{Layouts, Rows}
   alias TcgCheapWeb.Format
 
-  @description "The latest Pokémon TCG sets with their release dates and what a " <>
-                 "booster costs today."
+  @description "The next Pokémon TCG set's release day, the cheapest pre-orders and the latest releases."
 
   @impl true
   def topic, do: :releases

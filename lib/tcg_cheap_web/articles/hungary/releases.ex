@@ -20,8 +20,7 @@ defmodule TcgCheapWeb.Articles.Hungary.Releases do
   alias TcgCheapWeb.Article.{Layouts, Rows}
   alias TcgCheapWeb.Format
 
-  @description "A legújabb Pokémon TCG szettek megjelenési dátummal és a mai " <>
-                 "boosterárakkal."
+  @description "A következő Pokémon TCG szett megjelenési napja, a legolcsóbb előrendelések és a legutóbbi megjelenések."
 
   @impl true
   def topic, do: :releases

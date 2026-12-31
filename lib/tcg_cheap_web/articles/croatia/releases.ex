@@ -19,8 +19,7 @@ defmodule TcgCheapWeb.Articles.Croatia.Releases do
   alias TcgCheapWeb.Article.{Layouts, Rows}
   alias TcgCheapWeb.Format
 
-  @description "Najnoviji Pokémon TCG setovi s datumom izlaska i današnjom " <>
-                 "cijenom boostera."
+  @description "Datum izlaska sljedećeg Pokémon TCG seta, najjeftinije prednarudžbe i posljednja izdanja."
 
   @impl true
   def topic, do: :releases
