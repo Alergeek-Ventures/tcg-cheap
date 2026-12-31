@@ -502,6 +502,11 @@ msgstr "portes grátis"
 msgid "dostawa od %{amount}"
 msgstr "portes a partir de %{amount}"
 
+#: lib/tcg_cheap_web/components/offer_components.ex:90
+#, elixir-autogen, elixir-format
+msgid "+ dostawa od %{amount}"
+msgstr "+ portes a partir de %{amount}"
+
 #: lib/tcg_cheap_web/format.ex:354
 #: lib/tcg_cheap_web/format.ex:362
 #, elixir-autogen
@@ -4688,6 +4693,11 @@ msgstr "tendência do Cardmarket, sem portes"
 #, elixir-autogen, elixir-format
 msgid "%{name} %{number}: od %{price} bez dostawy."
 msgstr "%{name} %{number}: desde %{price} sem portes."
+
+#: lib/tcg_cheap_web/seo/single.ex:170
+#, elixir-autogen, elixir-format
+msgid "%{name} %{number}: od %{price} %{delivery}."
+msgstr "%{name} %{number}: desde %{price} %{delivery}."
 
 #: lib/tcg_cheap_web/seo/single.ex:182
 #, elixir-autogen, elixir-format

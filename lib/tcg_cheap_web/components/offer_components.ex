@@ -67,15 +67,18 @@ defmodule TcgCheapWeb.OfferComponents do
     if item_price?(offer), do: bare_price_note(offer), else: delivered_term(offer)
   end
 
-  # What to say of an item price: that nothing is added to it where it alone
-  # reaches the shop's free delivery.
-  defp bare_price_note(offer),
+  @doc """
+  What to say of an item price: that nothing is added to it where it alone
+  reaches the shop's free delivery.
+  """
+  @spec bare_price_note(map()) :: String.t()
+  def bare_price_note(offer),
     do: if(free_delivery?(offer), do: gettext("z darmową dostawą"), else: gettext("bez dostawy"))
 
   @doc """
-  A card's opening sentence names the shop's delivery where it costs more than
-  the card, which the price has not in it: "dostawa od 39,95 zł". Nil otherwise,
-  and where the shop's delivery price is unknown.
+  What a card's opening sentence and description add to its price where the
+  shop's delivery, not in that price, costs more than the card: "+ dostawa od
+  39,95 zł". Nil otherwise, and where the shop's delivery price is unknown.
   """
   @spec dearer_delivery(map()) :: String.t() | nil
   def dearer_delivery(%{shop: key, price: price} = offer) do
@@ -87,16 +90,15 @@ defmodule TcgCheapWeb.OfferComponents do
            if(Market.domestic?(key, market), do: shop, else: shop_delivery(shop, market)),
          {:from, from} <- shipping(delivery, price),
          true <- Decimal.gt?(from, price) do
-      gettext("dostawa od %{amount}", amount: Format.shop_price(from))
+      gettext("+ dostawa od %{amount}", amount: Format.shop_price(from))
     else
       _included_unknown_or_cheaper -> nil
     end
   end
 
   @doc "Whether an offer's item price reaches by itself the order value the shop delivers free from."
-  @spec free_delivery?(map()) :: boolean()
-  def free_delivery?(%{shop: key, price: price}) do
-    market = Region.current().market
+  @spec free_delivery?(map(), Market.t()) :: boolean()
+  def free_delivery?(%{shop: key, price: price}, market \\ Region.current().market) do
     {:ok, shop} = Shops.fetch(key)
 
     free_from =

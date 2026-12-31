@@ -396,12 +396,12 @@ defmodule TcgCheapWeb.VerdictComponents do
     do: gettext("Na Cardmarket %{price} (bez wysyłki).", price: Format.limit_price(trend))
 
   defp lowest_price_text(%{offer: offer, print: print, preorder?: preorder?} = assigns) do
-    delivery = assigns.card? && dearer_delivery(offer)
+    delivery = if assigns.card?, do: dearer_delivery(offer)
 
     shop =
-      [quoted_shop_name(offer, shop_note(offer, assigns.card?)), delivery]
-      |> Enum.filter(&is_binary/1)
-      |> Enum.join(", ")
+      if delivery,
+        do: shop_name(offer) <> " " <> delivery,
+        else: quoted_shop_name(offer, shop_note(offer, assigns.card?))
 
     price = Format.price(offer.price) <> if(print, do: " (#{print})", else: "")
     date = offer.last_seen_at |> DateTime.to_date() |> Format.date()

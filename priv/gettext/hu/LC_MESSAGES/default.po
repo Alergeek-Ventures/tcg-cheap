@@ -496,6 +496,11 @@ msgstr "ingyenes szállítás"
 msgid "dostawa od %{amount}"
 msgstr "szállítás %{amount}-tól"
 
+#: lib/tcg_cheap_web/components/offer_components.ex:90
+#, elixir-autogen, elixir-format
+msgid "+ dostawa od %{amount}"
+msgstr "+ szállítás %{amount}-tól"
+
 #: lib/tcg_cheap_web/format.ex:354
 #: lib/tcg_cheap_web/format.ex:362
 #, elixir-autogen
@@ -4682,6 +4687,11 @@ msgstr "Cardmarket-trend, szállítás nélkül"
 #, elixir-autogen, elixir-format
 msgid "%{name} %{number}: od %{price} bez dostawy."
 msgstr "%{name} %{number}: %{price}-tól szállítás nélkül."
+
+#: lib/tcg_cheap_web/seo/single.ex:170
+#, elixir-autogen, elixir-format
+msgid "%{name} %{number}: od %{price} %{delivery}."
+msgstr "%{name} %{number}: %{price}-tól %{delivery}."
 
 #: lib/tcg_cheap_web/seo/single.ex:182
 #, elixir-autogen, elixir-format
