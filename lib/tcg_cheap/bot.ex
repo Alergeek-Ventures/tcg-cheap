@@ -246,6 +246,7 @@ defmodule TcgCheap.Bot do
           into: &bounded_body/2,
           connect_options: [timeout: 5_000, protocols: Keyword.get(opts, :protocols, [:http1])],
           receive_timeout: 15_000,
+          request_timeout: 30_000,
           # RFC 9309: a crawler follows at least five redirects to robots.txt.
           redirect: true,
           max_redirects: 5,

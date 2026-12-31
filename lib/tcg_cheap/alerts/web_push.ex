@@ -81,7 +81,8 @@ defmodule TcgCheap.Alerts.WebPush do
           {"authorization", authorization(subscription.endpoint, key, subject)}
         ],
         redirect: false,
-        retry: false
+        retry: false,
+        request_timeout: 30_000
       )
 
     case Req.request(request, Map.get(config, :req_options, [])) do
