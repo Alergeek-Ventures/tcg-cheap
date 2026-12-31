@@ -127,8 +127,11 @@ defmodule TcgCheapWeb.SEO do
   defp cut_to_limit(description) do
     prefix = String.slice(description, 0, @description_limit)
     cut = if at_word_boundary?(prefix, description), do: prefix, else: drop_last_word(prefix)
-    cut |> String.trim_trailing() |> strip_trailing_punctuation()
+    cut |> drop_open_bracket() |> String.trim_trailing() |> strip_trailing_punctuation()
   end
+
+  # A bracket the limit cuts into is left out whole: "ma 1 690 Ft", not "ma 1 690 Ft (Játék".
+  defp drop_open_bracket(text), do: Regex.replace(~r/\s*[(\[][^)\]]*\z/u, text, "")
 
   defp at_word_boundary?(prefix, description) do
     String.ends_with?(prefix, " ") or String.at(description, @description_limit) == " "
