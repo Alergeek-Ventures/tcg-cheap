@@ -6,7 +6,15 @@ defmodule TcgCheap.Sealed.Shops.Portugal do
   """
 
   alias TcgCheap.Sealed.Shop
-  alias TcgCheap.Sealed.ShopFeed.{Jumpseller, Masterpacks, PrestaShop, Shopify, WooCommerce}
+
+  alias TcgCheap.Sealed.ShopFeed.{
+    Jumpseller,
+    Masterpacks,
+    PrestaShop,
+    Shopify,
+    TriplaceCards,
+    WooCommerce
+  }
 
   @product ~r/\A\/produto\/[a-z0-9]+(?:-[a-z0-9]+)*\/\z/
 
@@ -408,6 +416,26 @@ defmodule TcgCheap.Sealed.Shops.Portugal do
       shipping_from: Decimal.new("4.90"),
       free_shipping_from: Decimal.new("240"),
       pickup_city: nil
+    },
+    # The site for single cards of Triplace Games, a store in Setúbal.
+    # https://triplacecards.com/envios-e-devolucoes (2026-12-31): "Correio Azul
+    # até 25.00 € 1.30 €", a tracked parcel from 4,40 € up to 125 €; no free
+    # delivery is named; "Recolha em loja Sem custo".
+    %Shop{
+      key: "triplacecards",
+      name: "Triplace Cards",
+      host: "triplacecards.com",
+      source: TriplaceCards,
+      singles_categories: ["/pokemon"],
+      singles_only: true,
+      currency: "EUR",
+      country: "PT",
+      # For each print's listing: 36 pages without foil and 12 with, in
+      # December 2026.
+      max_pages: 60,
+      shipping_from: Decimal.new("1.30"),
+      free_shipping_from: nil,
+      pickup_city: "Setúbal"
     }
   ]
 
