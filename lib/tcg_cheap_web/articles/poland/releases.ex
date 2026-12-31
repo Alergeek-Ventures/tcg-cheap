@@ -92,7 +92,7 @@ defmodule TcgCheapWeb.Articles.Poland.Releases do
       basis_domestic: "bez dostawy",
       note:
         "Dzień premiery podaje wydawca. Zamówienia z przedsprzedaży " <>
-          "sklep może wysłać dopiero po premierze, a cena może się jeszcze zmienić."
+          "sklepy wyślą w dniu premiery albo później, a cena może się jeszcze zmienić."
     }
   end
 end

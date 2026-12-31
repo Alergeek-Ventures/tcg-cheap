@@ -116,8 +116,8 @@ defmodule TcgCheapWeb.Articles.UnitedKingdom.Releases do
       basis_domestic: "without delivery",
       basis_abroad: "with delivery to the UK",
       note:
-        "The release date comes from the publisher. Shops may send " <>
-          "pre-orders after that date, and prices can still change."
+        "The release date comes from the publisher. Shops ship " <>
+          "pre-orders on release day or later, and prices can still change."
     }
   end
 end
