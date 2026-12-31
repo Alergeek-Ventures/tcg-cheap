@@ -30,7 +30,7 @@ defmodule TcgCheapWeb.Articles.Poland.CardLanguages do
 
   alias TcgCheap.Sealed.Shops
   alias TcgCheapWeb.Article.Rows
-  alias TcgCheapWeb.{ArticleText, Format, Paths}
+  alias TcgCheapWeb.{ArticleText, Format, OfferComponents, Paths}
 
   # The publisher's Japanese pages state these counts; no English count is
   # recorded, so the page writes none.
@@ -136,10 +136,10 @@ defmodule TcgCheapWeb.Articles.Poland.CardLanguages do
   end
 
   defp note(product) do
-    Enum.join([Shops.name(product.shop), basis(product.basis)], " · ")
+    Enum.join([Shops.name(product.shop), basis(product)], " · ")
   end
 
-  defp basis(:domestic), do: "bez dostawy"
+  defp basis(%{basis: :domestic} = product), do: OfferComponents.bare_price_note(product)
   defp basis(_abroad), do: "z dostawą do Polski"
 
   @impl true

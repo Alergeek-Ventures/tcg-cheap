@@ -15,7 +15,7 @@ defmodule TcgCheapWeb.Articles.Hungary.Fakes do
 
   alias TcgCheap.Sealed.Shops
   alias TcgCheapWeb.Article.Rows
-  alias TcgCheapWeb.{ArticleText, Format, Paths}
+  alias TcgCheapWeb.{ArticleText, Format, OfferComponents, Paths}
 
   # The checks are not in the database; the page dates them apart from the
   # price it reads every day.
@@ -87,10 +87,10 @@ defmodule TcgCheapWeb.Articles.Hungary.Fakes do
   end
 
   defp note(product) do
-    Enum.join([Shops.name(product.shop), basis(product.basis)], " · ")
+    Enum.join([Shops.name(product.shop), basis(product)], " · ")
   end
 
-  defp basis(:domestic), do: "szállítási díj nélkül"
+  defp basis(%{basis: :domestic} = product), do: OfferComponents.bare_price_note(product)
   defp basis(_abroad), do: "szállítással"
 
   # The home page's cover: the card this page teaches a reader to look over,
