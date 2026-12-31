@@ -3,6 +3,7 @@ defmodule TcgCheap.Storage.ImageDownload do
 
   alias TcgCheap.Bot
   alias TcgCheap.Bot.Hosts
+  alias TcgCheap.BoundedRequest
   alias TcgCheap.Sealed.ExternalImage
 
   @max_bytes 15 * 1024 * 1024
@@ -174,22 +175,29 @@ defmodule TcgCheap.Storage.ImageDownload do
       retry: false
     ]
 
-    task =
-      Task.Supervisor.async_nolink(TcgCheap.Storage.DownloadSupervisor, fn ->
-        if(host, do: Bot.new(options), else: Req.new(options))
-        |> Req.merge(req_options)
-        |> Req.Request.prepend_response_steps(
-          image_redirect: &check_redirect(&1, host, req_options)
-        )
-        |> Req.request()
-      end)
+    download = fn ->
+      if(host, do: Bot.new(options), else: Req.new(options))
+      |> Req.merge(req_options)
+      |> Req.Request.prepend_response_steps(
+        image_redirect: &check_redirect(&1, host, req_options)
+      )
+      |> Req.request()
+    end
 
-    case Task.yield(task, @deadline_ms) || Task.shutdown(task, :brutal_kill) do
+    # The deadline is for the whole download, its redirects included.
+    case isolate(download, host) do
       {:ok, {:ok, response}} -> {:ok, response}
       {:ok, {:error, exception}} -> {:error, {:transport, exception.__struct__}}
       _failed -> {:error, :download_timeout}
     end
   end
+
+  # Reads of our own bucket, which draw link previews for visitors, do not take
+  # the places of requests to other servers.
+  defp isolate(download, nil),
+    do: BoundedRequest.isolate(download, @deadline_ms, TcgCheap.Storage.DownloadSupervisor)
+
+  defp isolate(download, _host), do: BoundedRequest.isolate(download, @deadline_ms)
 
   # What a response that is not an image means. For a remote host the policy
   # decides: a redirect robots.txt forbids, a refusal (remembered: the host

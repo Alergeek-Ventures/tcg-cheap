@@ -31,6 +31,7 @@ defmodule TcgCheap.Application do
       {DNSCluster, query: Application.get_env(:tcg_cheap, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: TcgCheap.PubSub},
       {Task.Supervisor, name: TcgCheap.Storage.DownloadSupervisor},
+      TcgCheap.BoundedRequest,
       TcgCheap.Bot.Hosts,
       {Oban, Application.fetch_env!(:tcg_cheap, Oban)},
       {Task.Supervisor, name: TcgCheap.Sealed.Cache.Refreshes},
