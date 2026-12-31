@@ -19,7 +19,7 @@ defmodule TcgCheapWeb.Articles.Czechia.Releases do
   alias TcgCheapWeb.Article.{Layouts, Rows}
   alias TcgCheapWeb.Format
 
-  @description "Nejnovější sety Pokémon TCG: datum vydání a kolik dnes stojí booster."
+  @description "Datum vydání dalšího setu Pokémon TCG, nejlevnější předobjednávky a poslední vydání."
 
   @impl true
   def topic, do: :releases

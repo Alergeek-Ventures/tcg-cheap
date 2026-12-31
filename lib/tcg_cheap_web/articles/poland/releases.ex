@@ -21,7 +21,7 @@ defmodule TcgCheapWeb.Articles.Poland.Releases do
   alias TcgCheapWeb.Article.{Layouts, Rows}
   alias TcgCheapWeb.Format
 
-  @description "Ostatnie sety Pokémon TCG: dzień premiery i dzisiejsza cena boostera."
+  @description "Dzień premiery następnego setu Pokémon TCG, najtańsza przedsprzedaż i ostatnie premiery."
 
   @impl true
   def topic, do: :releases
