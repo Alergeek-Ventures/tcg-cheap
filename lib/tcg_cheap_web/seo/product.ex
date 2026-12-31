@@ -118,6 +118,9 @@ defmodule TcgCheapWeb.SEO.Product do
   defp description(%{product: product, verdict: verdict} = page) do
     lead =
       case {verdict.cheapest, page.preorder?} do
+        {nil, _preorder?} when is_map_key(verdict, :premiere) ->
+          product.name <> ". " <> VerdictComponents.out_of_stock_note(verdict)
+
         {nil, _preorder?} ->
           RegionText.product_out_of_stock(product.name)
 
@@ -224,5 +227,5 @@ defmodule TcgCheapWeb.SEO.Product do
         shop: OfferComponents.priced_shop_name(cheapest)
       )
 
-  defp answer(_verdict), do: gettext("Teraz żaden sklep nie ma tego produktu na stanie.")
+  defp answer(verdict), do: VerdictComponents.out_of_stock_note(verdict)
 end

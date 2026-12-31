@@ -113,14 +113,18 @@ defmodule TcgCheapWeb.ShopsText do
   @spec preorder_label() :: String.t()
   def preorder_label, do: gettext("przedsprzedaż")
 
+  @doc "What is not out yet and no shop has: its release day, not a sold-out note."
+  @spec not_released(Date.t()) :: String.t()
+  def not_released(date),
+    do: gettext("Premiera %{date}; jeszcze nie w sklepach.", date: Format.date(date))
+
   @doc """
   A set no shop this guide checks has today: when the market last had it, if
   ever; a set still to come says its release day and that no shop has it yet,
   rather than reading as sold out.
   """
   @spec set_no_offer(map()) :: String.t()
-  def set_no_offer(%{unreleased?: true, released_on: date}),
-    do: gettext("Premiera %{date}; jeszcze nie w sklepach.", date: Format.date(date))
+  def set_no_offer(%{unreleased?: true, released_on: date}), do: not_released(date)
 
   def set_no_offer(%{last_stocked_on: nil}),
     do: gettext("Dziś nie ma go w żadnym sklepie, który sprawdzamy.")

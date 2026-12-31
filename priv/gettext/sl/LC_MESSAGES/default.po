@@ -5456,6 +5456,11 @@ msgstr "Druge trgovine (%{count})"
 msgid "Premiera %{date}."
 msgstr "Izide %{date}."
 
+#: lib/tcg_cheap_web/components/verdict_components.ex:139
+#, elixir-autogen, elixir-format
+msgid "Premiera %{date}"
+msgstr "Izide %{date}"
+
 #: lib/tcg_cheap_web/shops_text.ex:325
 #, elixir-autogen, elixir-format
 msgid "Sprawdzone, brak dopasowanych ofert (%{count})"

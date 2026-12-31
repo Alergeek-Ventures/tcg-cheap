@@ -1249,7 +1249,8 @@ defmodule TcgCheapWeb.PageMarkdown do
     )
   end
 
-  defp cheapest(%{verdict: %{cheapest: nil}}), do: gettext("brak na stanie")
+  # The verdict beside it says why, in the page's words.
+  defp cheapest(%{verdict: %{cheapest: nil}}), do: "–"
 
   defp cheapest(%{verdict: %{cheapest: cheapest}} = summary) do
     offer = price_in_shop(cheapest.price, OfferComponents.priced_shop_name(cheapest))
