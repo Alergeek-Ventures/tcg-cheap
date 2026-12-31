@@ -81,10 +81,10 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
                 "mediana z %{count} sklepów",
                 shops
               )}</span>
-            <% {:cardmarket, price, _shops} -> %>
+            <% {:cardmarket, price, basis} -> %>
               <span class="set-chase-label">{gettext("Na Cardmarket")}</span>
               <strong>{Format.price(price)}</strong>
-              <span class="set-chase-detail">{RegionText.cardmarket_delivery()}</span>
+              <span class="set-chase-detail">{basis}</span>
           <% end %>
         </p>
         <span :if={@percent} class="set-chase-or">{"−" <> Format.percent(@percent)}</span>
@@ -99,7 +99,9 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
               else: gettext("Kupisz za")
             )}</span>
             <strong>{Format.price(@cheapest.price)}</strong>
-            <span class="set-chase-detail">{gettext("– %{shop}", shop: priced_shop_name(@cheapest))
+            <span class="set-chase-detail">{gettext("– %{shop}",
+              shop: quoted_shop_name(@cheapest, delivered_term(@cheapest))
+            )
             |> glue_short_words()}</span>
           <% else %>
             <strong class="set-chase-unknown">{gettext("brak na stanie")}</strong>
@@ -120,7 +122,7 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
     """
   end
 
-  # The shops' median when enough shops have it, else Cardmarket with delivery.
+  # The shops' median when enough shops have it, else Cardmarket.
   # A median of delivered prices is no price "shops usually ask" for one
   # booster, so it is not shown (nor measured against): Cardmarket is.
   defp booster_reference(
@@ -128,10 +130,15 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
        ),
        do: {:shops, booster.verdict.typical, length(booster.verdict.shop_prices)}
 
-  defp booster_reference(%{cardmarket_delivered_price: %Decimal{} = price}),
-    do: {:cardmarket, price, nil}
+  # Cardmarket's price holds a delivery only beside an offer that does.
+  defp booster_reference(%{verdict: %{cheapest: cheapest}} = booster) do
+    {price, basis} =
+      if cheapest && delivered_term(cheapest),
+        do: {booster.cardmarket_delivered_price, RegionText.cardmarket_delivery()},
+        else: {booster.cardmarket_price, gettext("bez dostawy")}
 
-  defp booster_reference(_booster), do: nil
+    if price, do: {:cardmarket, price, basis}
+  end
 
   # Three numbers beside the banner, as on every set page, and a fourth for
   # the 2×2 grid on a phone: the set's own first, then its boxes on Cardmarket.
@@ -639,7 +646,7 @@ defmodule TcgCheapWeb.BrowseLive.ChaseBanners do
         <span class="set-chase-detail">{gettext("%{packs} po %{price}",
           packs: Format.packs(@top.packs),
           price: Format.price(@booster.verdict.cheapest.item_price)
-        )}</span>
+        )}{if(delivered_term(@booster.verdict.cheapest), do: ", " <> gettext("bez dostawy"))}</span>
       <% true -> %>
         <span class="set-chase-label">{gettext("Wylosujesz średnio raz na")}</span>
         <strong>{Format.packs(@top.packs)}</strong>
