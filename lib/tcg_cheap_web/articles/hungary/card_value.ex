@@ -71,7 +71,7 @@ defmodule TcgCheapWeb.Articles.Hungary.CardValue do
           "raktáron, csak a trend marad.",
       lead_empty: "A mai adatokban egyetlen kártyának sincs bolti ára.",
       lead_cardmarket:
-        "A magyar boltok nem árulnak single kártyát, ezért a kártya oldala csak " <>
+        "Ma egyik figyelt boltban sincs raktáron single kártya, ezért a kártya oldala csak " <>
           "a Cardmarket forintban megadott trendjét mutatja; ugyanez a trend szerepel " <>
           "a kártyák listáján is.",
       cards_link: "kártyák listáján",
