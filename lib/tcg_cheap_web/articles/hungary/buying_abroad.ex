@@ -80,7 +80,7 @@ defmodule TcgCheapWeb.Articles.Hungary.BuyingAbroad do
     %{
       lead:
         "Az EU-n kívülről rendelt csomagra 27% áfa és 2026. november 1. óta tételenként 2 euró " <>
-          "uniós kezelési díj jön, 150 euróig pedig július 1. óta tételenként 3 euró " <>
+          "uniós kezelési díj jön, 150 euróig pedig 2026. július 1. óta tételenként 3 euró " <>
           "átalányvám is; az uniós boltokból nincs vám.",
       heading: "Szállítás külföldről",
       none: "Ma nincs olyan külföldi bolt, amelynek ismernénk a Magyarországra szállítás díját.",
