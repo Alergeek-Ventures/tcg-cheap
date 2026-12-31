@@ -34,7 +34,7 @@ defmodule TcgCheap.Cards.Matcher do
           {"pl", ~r/\b(polska|polski|polskie|polskiej|polska wersja)\b|\bpl\s*$/u},
           {"de",
            words(
-             ~w(ger german deutsch deutsche duits duitse tysk tyska tyskt tyske alemao alema nemet),
+             ~w(ger german deutsch deutsche deutscher deutsches deutschen deutschem duits duitse tysk tyska tyskt tyske alemao alema nemet),
              ~w(niemieck nemeck njemack nemsk)
            )},
           {"fr",
