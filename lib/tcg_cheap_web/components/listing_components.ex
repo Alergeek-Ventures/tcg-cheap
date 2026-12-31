@@ -176,7 +176,7 @@ defmodule TcgCheapWeb.ListingComponents do
         {~r/\blove\s*ball/, "Love Ball"},
         # A set can have several balls, and the title does not say which.
         {~r/\b(ball pattern|reverse ball)\b/, "Ball"},
-        {~r/\b(energy (reverse|pattern|symbol)|reverse energy)\b/, "Energy"},
+        {~r/\b(energy (rev|reverse|pattern|symbol)|reverse energy)\b/, "Energy"},
         {~r/\b(rocket reverse|team rocket s reverse)\b/, "Team Rocket"},
         {~r/\b(galaxy|galactic)\b/, "Galaxy"},
         {~r/\b(cosmos?|cosmic)\b/, "Cosmos"},
