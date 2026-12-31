@@ -35,6 +35,7 @@ RUN mix assets.deploy
 # Lets Sentry show the source lines around a production stack frame.
 RUN mix sentry.package_source_code
 COPY config/runtime.exs ./config/
+COPY rel ./rel
 RUN mix release
 
 FROM docker.io/debian:trixie-slim@sha256:f6b08b09a05725f9431502d3b5714f5c4576e82c1a84fa1debe0c24a7e0c3ec4 AS app
