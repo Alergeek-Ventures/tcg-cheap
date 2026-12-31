@@ -115,13 +115,13 @@ defmodule TcgCheapWeb.Articles.Croatia.CardValue do
   defp lead(:shops) do
     "Vrijednost karte vidiš na njezinoj stranici: gore je najniža ponuda na stanju, a ispod nje " <>
       "ocjena cijene; trend Cardmarketa stoji uz nju kao referenca. Na popisu karata " <>
-      "cijena je trend. Ako karte nema nijedna trgovina, ostaje samo trend."
+      "cijena je trend. Ako kartu nema nijedna trgovina, ostaje samo trend."
   end
 
   defp lead(_abroad) do
     "Vrijednost karte vidiš na njezinoj stranici: gore je najniža ponuda na stanju, a ispod nje " <>
       "ocjena cijene; trend Cardmarketa stoji uz nju kao referenca. Pojedinačne " <>
-      "karte u našim podacima prodaju samo trgovine iz inozemstva. Ako karte nema " <>
+      "karte u našim podacima prodaju samo trgovine iz inozemstva. Ako kartu nema " <>
       "nijedna trgovina, ostaje samo trend."
   end
 
