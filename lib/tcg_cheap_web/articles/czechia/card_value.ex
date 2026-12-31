@@ -101,22 +101,19 @@ defmodule TcgCheapWeb.Articles.Czechia.CardValue do
       examples_heading: "Příklady karet",
       read_heading: "Jak cenu na stránce číst",
       read_shops:
-        "Nahoře je nejnižší nabídka skladem a hodnocení ceny; cena obchodu je bez " <>
-          "dopravy u českého obchodu, u nabídky ze zahraničí s dopravou do Česka, " <>
-          "když kartu prodává i český obchod, jinak bez dopravy. Cena z Cardmarketu " <>
-          "je s dopravou, když kartu prodává i český obchod; když ji nabízejí jen " <>
-          "zahraniční obchody, je bez dopravy. V seznamu karet je cena trend, vždy bez " <>
-          "dopravy.",
+        "Nahoře je nejnižší nabídka skladem a hodnocení ceny; cena obchodu je bez dopravy " <>
+          "u českého obchodu, u nabídky ze zahraničí s dopravou do Česka, když kartu " <>
+          "prodává i český obchod, jinak bez dopravy. Když kartu prodává i český obchod, " <>
+          "vidíš cenu z Cardmarketu bez dopravy i s dopravou, jinak jen bez dopravy. V " <>
+          "seznamu karet je cena trend, vždy bez dopravy.",
       read_abroad:
         "Nahoře je nejnižší nabídka zahraničního obchodu skladem a hodnocení ceny; " <>
-          "dopravu do Česka vidíš vedle ceny karty. Cena z Cardmarketu je bez dopravy, " <>
-          "když kartu nabízejí jen zahraniční obchody; když ji prodává i český obchod, " <>
-          "je s dopravou.",
+          "dopravu do Česka vidíš vedle ceny karty. Cena z Cardmarketu je bez dopravy; když " <>
+          "kartu prodává i český obchod, vidíš i cenu s dopravou.",
       good_price:
-        "Dobrá cena je aspoň o 5 % nižší než cena Cardmarketu; u karty, kterou prodává " <>
-          "i český obchod, navíc aspoň o 5 % nižší než její cena bez dopravy. U " <>
-          "speciálních vzorů, prvních edicí, karet starších než éra Sword & Shield a bez ceny Cardmarketu se cena " <>
-          "nehodnotí.",
+        "Dobrá cena je aspoň o 5 % nižší než cena Cardmarketu bez dopravy. U speciálních " <>
+          "vzorů, prvních edicí, karet starších než éra Sword & Shield a bez ceny " <>
+          "Cardmarketu se cena nehodnotí.",
       scanner: "Kartu pozná i %{link}.",
       scanner_link: "skener kamerou",
       where: "Kde karty koupit, včetně dopravy a kusových karet, shrnuje %{link}.",

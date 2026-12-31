@@ -375,12 +375,12 @@ defmodule TcgCheapWeb.Articles.Poland.Fakes do
   end
 
   # The card page's order, told as it is: the cheapest shop offer first on the
-  # Polish page, the Cardmarket price under it, with delivery whenever a Polish
-  # shop has the card.
+  # Polish page, the Cardmarket price under it: without delivery, and with it
+  # too whenever a Polish shop has the card.
   defp page_price_sentence do
     "Strona karty pokazuje u góry najtańszą ofertę na stanie, a pod nią cenę na " <>
-      "Cardmarket, zwykle z wysyłką. Cena polskiego sklepu jest bez dostawy, a sklep " <>
-      "z zagranicy ma ją w cenie albo podaje obok."
+      "Cardmarket: bez dostawy, a zwykle też z dostawą. Cena polskiego sklepu jest bez " <>
+      "dostawy, a sklep z zagranicy ma ją w cenie albo podaje obok."
   end
 
   defp scanner_sentence do
@@ -423,8 +423,8 @@ defmodule TcgCheapWeb.Articles.Poland.Fakes do
         title: "Sprawdź cenę",
         text:
           "Strona ocenia cenę sklepu: dobra jest co najmniej 5% niższa od ceny na " <>
-            "Cardmarket bez wysyłki, normalna – najwyżej 10% wyższa od ceny na " <>
-            "Cardmarket widocznej pod ofertą, a każda wyższa to „Drogo”."
+            "Cardmarket bez dostawy, normalna – najwyżej 10% wyższa od ceny z dostawą (a gdy " <>
+            "strona jej nie podaje, od ceny bez dostawy), a każda wyższa to „Drogo”."
       }
     ]
   end
