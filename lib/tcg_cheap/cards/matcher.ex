@@ -659,6 +659,15 @@ defmodule TcgCheap.Cards.Matcher do
           words
         )
 
+  @doc ~S'Whether a title says its copy is of the first edition: "(1st Edition)", "1st. Edition".'
+  @spec first_edition?(String.t()) :: boolean()
+  def first_edition?(title),
+    do:
+      Regex.match?(
+        CompiledRegex.get(fn -> ~r/\b(1st|first) ed(ition)?\b/ end),
+        Matcher.normalize(title)
+      )
+
   @doc """
   The words of a title that can tell two listings of one shop apart, whatever
   their order: "Karta Pokemon 146/193 Grafaiai [Paldea Evolved]" is "146/193

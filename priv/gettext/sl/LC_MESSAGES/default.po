@@ -5948,6 +5948,12 @@ msgstr "z žigom"
 msgid "zafoliowana"
 msgstr "zapečatena"
 
+#: lib/tcg_cheap_web/components/listing_components.ex:54
+#: lib/tcg_cheap_web/live/single_live.ex:274
+#, elixir-autogen, elixir-format
+msgid "pierwsze wydanie"
+msgstr "prva izdaja"
+
 #: lib/tcg_cheap_web/format.ex:265
 #, elixir-autogen, elixir-format
 msgid "ok. %{amount} tys."

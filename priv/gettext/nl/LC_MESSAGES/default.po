@@ -5830,6 +5830,12 @@ msgstr "met stempel"
 msgid "zafoliowana"
 msgstr "verzegeld"
 
+#: lib/tcg_cheap_web/components/listing_components.ex:54
+#: lib/tcg_cheap_web/live/single_live.ex:274
+#, elixir-autogen, elixir-format
+msgid "pierwsze wydanie"
+msgstr "1st Edition"
+
 #: lib/tcg_cheap_web/format.ex:265
 #, elixir-autogen, elixir-format
 msgid "ok. %{amount} tys."

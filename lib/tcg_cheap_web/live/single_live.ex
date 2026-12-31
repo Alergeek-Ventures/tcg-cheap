@@ -271,10 +271,11 @@ defmodule TcgCheapWeb.SingleLive do
         :reverse -> "reverse holo"
         :special -> print_label(offer, page.card.name)
       end,
+      offer.variant != :special && first_edition?(offer) && gettext("pierwsze wydanie"),
       offer.condition && condition(offer.condition),
       offer.grading
     ]
-    |> Enum.reject(&is_nil/1)
+    |> Enum.filter(& &1)
   end
 
   defp history_series(history) do
