@@ -694,12 +694,13 @@ defmodule TcgCheap.Sealed.Matcher do
   # "gebruikt", "geopend", Portuguese "Embalagem danificada", Czech "poškozený",
   # "rozbalený", "použitý", Polish "naderwana folia", "wgnieciony róg", Czech
   # "natržená fólie", Dutch "scheur in seal", "kapotte seal", Swedish "trasig i plasten",
-  # "hål i plasten", "reva i plasten", "kosmetiska märken", and "Damage seal", which is no
+  # "hål i plasten", "reva i plasten", "kosmetiska märken", "Ej samlarskick" (not in a
+  # collector's condition), "ej i perfekt skick", and "Damage seal", which is no
   # "Damage Counter"…). "No damage", "zonder damage" and "utan hål i plasten" deny it.
   defp damaged_regex,
     do:
       CompiledRegex.get(fn ->
-        ~r/(?:\A| )(?:uszkodz|naruszon|otwart|otwier|uzywan|naderwan|wgniec|forpackningsskad|kartongskad|skadad|skadat|oppnad|oppnat|begagnad|trasig|szakadt|esztetikai hib|szepseghib|serult|imperfekci|natrzen|(?<!\bno )(?<!\bzonder )(?<!\butan )(?:(?:hal|reva) (?:i )?plast|kosmetiska marken|damage(?! counter)(?: |\z))|beschadigd|scheur|kapot|danificad|gebruikt|geopend|poskozen|rozbalen|otevren|pouziv|prazdn|nahodn|poskodovan|odprt|rabljen)/
+        ~r/(?:\A| )(?:uszkodz|naruszon|otwart|otwier|uzywan|naderwan|wgniec|forpackningsskad|kartongskad|skadad|skadat|oppnad|oppnat|begagnad|trasig|szakadt|esztetikai hib|szepseghib|serult|imperfekci|natrzen|(?<!\bno )(?<!\bzonder )(?<!\butan )(?:(?:hal|reva) (?:i )?plast|kosmetiska marken|damage(?! counter)(?: |\z))|(?:ej|inte) (?:i )?(?:\w+ )?\w*skick|beschadigd|scheur|kapot|danificad|gebruikt|geopend|poskozen|rozbalen|otevren|pouziv|prazdn|nahodn|poskodovan|odprt|rabljen)/
       end)
 
   # Two or more pieces ("x3", "10x", "36 szt", "3 sztuki"); "1 szt" is still one item.
