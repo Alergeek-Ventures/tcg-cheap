@@ -133,17 +133,15 @@ defmodule TcgCheapWeb.Articles.Sweden.CardValue do
         "Högst upp står det lägsta erbjudandet i lager och under det en prisbedömning; en svensk " <>
           "butiks pris är utan frakt, och erbjudandet från en butik utomlands är med frakt " <>
           "till Sverige när en svensk butik också säljer kortet, annars utan. " <>
-          "Prisbedömningen jämför med Cardmarket-priset: det är med frakt när en svensk " <>
-          "butik också säljer kortet, och utan frakt när bara butiker utomlands har det. " <>
+          "Cardmarkets pris ser du utan frakt, och även med frakt när en svensk butik också " <>
+          "säljer kortet. " <>
           "Kortets pris i listan är trenden, som alltid är utan frakt.",
       read_abroad:
         "Högst upp står det lägsta erbjudandet i lager från en butik utomlands och under det en " <>
           "prisbedömning; frakten till Sverige står vid kortets pris. Kortets pris i " <>
           "listan är Cardmarkets trend, som är utan frakt.",
       good_price:
-        "Ett bra pris är minst 5 % lägre än Cardmarket-priset; när en svensk butik också " <>
-          "säljer kortet är priset med frakt, och butikens pris ska dessutom vara minst " <>
-          "5 % lägre än trenden utan frakt. Specialmönster, " <>
+        "Ett bra pris är minst 5 % lägre än Cardmarkets pris utan frakt. Specialmönster, " <>
           "första upplagor, kort från före Sword & Shield-eran och kort utan trend får ingen prisbedömning. Butikens pris är " <>
           "ett begärt pris, inte ett slutpris.",
       delivery_included: "med frakt till Sverige",
