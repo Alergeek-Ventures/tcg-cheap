@@ -159,15 +159,9 @@ defmodule TcgCheapWeb.CardRecords do
 
   @doc ~S'Millions of dollars as the auction houses state them: "16,49 mln $", in English "$16.49M".'
   def usd(amount) do
-    %{prefix: prefix, suffix: suffix} = usd_format()
-    prefix <> millions(amount) <> suffix
-  end
-
-  @doc "How `usd/1` writes an amount, for the article's count-up to write it alike."
-  def usd_format do
     if english?(),
-      do: %{prefix: "$", suffix: "M", locale: "en-US"},
-      else: %{prefix: "", suffix: "\u00A0mln\u00A0$", locale: "pl-PL"}
+      do: "$" <> millions(amount) <> "M",
+      else: millions(amount) <> "\u00A0mln\u00A0$"
   end
 
   # At most two decimals: 16,49; 2,7.

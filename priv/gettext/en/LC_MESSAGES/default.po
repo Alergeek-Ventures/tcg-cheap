@@ -2829,11 +2829,6 @@ msgstr "prize in a CoroCoro magazine contest, Japan, 1998"
 msgid "nagroda za 1. miejsce w turnieju, Japonia, 1997"
 msgstr "prize for 1st place in a tournament, Japan, 1997"
 
-#: lib/tcg_cheap_web/live/expensive_cards_live.ex:237
-#, elixir-autogen, elixir-format
-msgid "od "
-msgstr "from "
-
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:415
 #, elixir-autogen, elixir-format
 msgid "Źródła:"
