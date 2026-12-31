@@ -246,7 +246,8 @@ defmodule TcgCheap.Sealed.BoosterGuide do
     do: if(name =~ "Pokémon Center", do: :pokemon_center_etb, else: :elite_trainer_box)
 
   def type(%{kind: :collection, name: name}),
-    do: if(name =~ "Build & Battle", do: :build_and_battle, else: :collection)
+    # A Build & Battle Stadium holds two such boxes and more.
+    do: if(name =~ ~r/Build & Battle(?! Stadium)/, do: :build_and_battle, else: :collection)
 
   def type(%{kind: :tin, name: name}), do: if(name =~ "Mini Tin", do: :mini_tin, else: :tin)
   def type(%{kind: kind}), do: kind
