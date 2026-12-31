@@ -132,7 +132,7 @@ defmodule TcgCheapWeb.SEO.Expansion do
   defp snippet(name, %{set: set, booster: booster} = page) do
     [
       preorder_sentence(page[:preorder]) || booster_sentence(name, booster),
-      page[:releases_on] && ShopsText.set_release(%{released_on: page.releases_on}),
+      release_sentence(page),
       set && pull_rates_wordings(set.pull_rates),
       set && cards_sentence(set)
     ]
@@ -146,6 +146,12 @@ defmodule TcgCheapWeb.SEO.Expansion do
     end
   end
 
+  # Said with the booster nobody has yet, as the page's banner says it.
+  defp release_sentence(%{booster: %{verdict: %{premiere: _date}}, preorder: nil}), do: nil
+
+  defp release_sentence(page),
+    do: page[:releases_on] && ShopsText.set_release(%{released_on: page.releases_on})
+
   defp preorder_sentence(nil), do: nil
 
   defp preorder_sentence(%{product: product, verdict: %{cheapest: cheapest}}),
@@ -157,6 +163,7 @@ defmodule TcgCheapWeb.SEO.Expansion do
       )
 
   defp booster_sentence(_name, nil), do: nil
+  defp booster_sentence(_name, %{verdict: %{premiere: date}}), do: ShopsText.not_released(date)
 
   defp booster_sentence(name, %{verdict: %{cheapest: nil}}),
     do: RegionText.booster_out_of_stock(name)
