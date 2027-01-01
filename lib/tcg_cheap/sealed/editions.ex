@@ -188,9 +188,11 @@ defmodule TcgCheap.Sealed.Editions do
   # release of it (the VMAX and V Starter Decks, the GX Tag Team and Family
   # sets, the Mega Battle and Half Decks, the Beginning Sets, the High-Class
   # Decks, the Start Decks, the VSTAR and ex products, the Deck Build Boxes and
-  # Special Sets), so those expansions stay English, except two that
+  # Special Sets), so those expansions stay English, except those that
   # `@known_by_hand` files as Japanese: the Ruler of the Black Flame Deck Build
-  # Box (5422) and the Venusaur & Charizard & Blastoise Special Deck Set ex (5525).
+  # Box (5422), the Venusaur & Charizard & Blastoise Special Deck Set ex (5525),
+  # the V-UNION Special Card Sets (4381), the VSTAR Special Set (5098) and the
+  # Generations Start Decks (5927).
   @japanese_sealed_only [
     3389,
     3605,
@@ -355,6 +357,15 @@ defmodule TcgCheap.Sealed.Editions do
     # Starter Sets above.
     5422 => :ja,
     5525 => :ja,
+    # V-UNION Special Card Sets (Japan, 2021-08-20,
+    # pokemon-card.com/products/s/sp5.html), VSTAR Special Set (Japan, 2022-08-05,
+    # pokemon-card.com/products/s/sp6.html) and Generations Start Decks (Japan,
+    # 2024-11-22), checked on 2027-01-01 there and on Bulbapedia, which lists
+    # other Asian editions of them but no English one; shops sell them as
+    # Japanese.
+    4381 => :ja,
+    5098 => :ja,
+    5927 => :ja,
     # Lillie's Support Gift Box, a Simplified Chinese gift box
     # (pokemon.cn/tcg/product/16365.html, checked on 2026-12-28).
     6366 => :zh,
@@ -414,6 +425,18 @@ defmodule TcgCheap.Sealed.Editions do
     575_119 => :ja,
     573_766 => :ja,
     573_763 => :ja,
+    # The two Yu Nagaba Special Boxes (Japan, 2021-07 and 2023-05-24,
+    # pokemon-card.com/info/2021/20210611_002979.html and info/003911.html) and the
+    # Sword & Shield Precious Collector Box (Pokémon Center Online, 2022,
+    # pokemon-card.com/info/003394.html), filed with the English Pokémon Products;
+    # checked on 2027-01-01
+    650_460 => :ja,
+    708_470 => :ja,
+    657_079 => :ja,
+    # Double ex Start Deck "Generations": the name of the Chinese, Indonesian and
+    # Thai release of the Generations Start Decks, so not Japanese like the rest
+    # of its expansion; which of the three it is, is not known.
+    841_268 => :en,
     # 25th Anniversary Collection (S8a): the Booster, Booster Box, Special Set and
     # Special Set Bundle Box are the Japanese products released on 2021-10-22
     # (pokemon-card.com/ex/25th/products, checked on 2026-12-13). The six Premium
