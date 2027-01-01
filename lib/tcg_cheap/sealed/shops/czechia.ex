@@ -3,11 +3,11 @@ defmodule TcgCheap.Sealed.Shops.Czechia do
   Shops in Czechia, the guide's region `/cz/` in koruna, and the deliveries to
   Czechia of shops abroad (`TcgCheap.Sealed.Shops`). Kouzelné hry's Hungarian
   shop sells to Hungary alone, outside the Czech market. The Shoptet and
-  WooCommerce shops are read from their public Pokémon listings (TLAMA games,
-  whose robots.txt forbids listing pagination, from its Zboží feed and product
-  pages). Delivery
-  within Czechia is each shop's cheapest standard parcel and its free-delivery
-  threshold as the shop states them in November 2026; nil where it states none.
+  WooCommerce shops and TCG4You are read from their public Pokémon listings
+  (TLAMA games, whose robots.txt forbids listing pagination, from its Zboží
+  feed and product pages). Delivery within Czechia is each shop's cheapest
+  standard parcel and its free-delivery threshold as the shop states them in
+  November 2026; nil where it states none.
   Bulbazard's single cards and Cardstore's English ones (its Japanese cards are
   another category) are read from a category of their own. Other Czech shops
   selling singles (Gengar, Zardo Cards, Kartamanie, Pokémoní máma, ShadowBall)
@@ -15,7 +15,7 @@ defmodule TcgCheap.Sealed.Shops.Czechia do
   """
 
   alias TcgCheap.Sealed.Shop
-  alias TcgCheap.Sealed.ShopFeed.{Shoptet, WooCommerce, ZboziFeed}
+  alias TcgCheap.Sealed.ShopFeed.{Shoptet, Tcg4you, WooCommerce, ZboziFeed}
 
   @shops [
     %Shop{
@@ -736,7 +736,7 @@ defmodule TcgCheap.Sealed.Shops.Czechia do
       name: "Plasticwargaming",
       host: "www.plasticwargaming.com",
       source: Shoptet,
-      listing_paths: ["/pokemon/"],
+      listing_paths: ["/pokemon-tcg/"],
       excluded_title_phrases: ["pokemon up"],
       currency: "CZK",
       country: "CZ",
@@ -745,18 +745,20 @@ defmodule TcgCheap.Sealed.Shops.Czechia do
       free_shipping_from: Decimal.new("1899"),
       pickup_city: "Brno"
     },
-    # Delivery terms: https://www.tcg4you.cz/obchodni-podminky/
-    # (2026-12-16): it delivers within Czechia only and shows the current
-    # delivery methods and prices in the cart, so no price is published.
+    # Delivery terms: https://www.tcg4you.cz/obchodni-podminky
+    # (2027-01-01): it delivers within Czechia only and shows the current
+    # delivery prices in the cart, so no price is published. A copy in a
+    # crushed box is listed beside the sound ones and left out by title.
     %Shop{
       key: "tcg4you",
       name: "TCG4You",
       host: "www.tcg4you.cz",
-      source: Shoptet,
-      listing_paths: ["/pokemon/"],
+      source: Tcg4you,
+      feed_path: "/produkty?skupina=Pok%C3%A9mon%20TCG",
+      excluded_title_phrases: ["pomackany obal"],
       currency: "CZK",
       country: "CZ",
-      max_pages: 10,
+      max_pages: 1,
       shipping_from: nil,
       free_shipping_from: nil,
       pickup_city: nil
