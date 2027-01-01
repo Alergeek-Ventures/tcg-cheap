@@ -744,9 +744,11 @@ defmodule TcgCheap.Cards.Matcher do
     identity_title =
       grading_regex() |> Regex.replace(title, " ") |> without_level()
 
+    # An alternate print has a letter behind its number, and is a card of its
+    # own: "Trainers' Mail 92a/108" is not number 92.
     fraction =
       Regex.run(
-        CompiledRegex.get(fn -> ~r/\b([a-z]{0,5}\d{1,4})\s*\/\s*([a-z]{0,5}\d{1,4})\b/i end),
+        CompiledRegex.get(fn -> ~r/\b([a-z]{0,5}\d{1,4}[ab]?)\s*\/\s*([a-z]{0,5}\d{1,4})\b/i end),
         identity_title
       )
 
@@ -1032,7 +1034,7 @@ defmodule TcgCheap.Cards.Matcher do
   defp set_code_number(title, fraction) do
     case Regex.run(
            CompiledRegex.get(fn ->
-             ~r/\b(?!(?:EX|GX)\b)([Xx]?(?=[A-Z0-9]{0,4}[A-Z])[A-Z0-9]{2,5})(?::[A-Z]{2})?\s+((?:TG|GG|SV)?\d{1,4})\b/
+             ~r/\b(?!(?:EX|GX)\b)([Xx]?(?=[A-Z0-9]{0,4}[A-Z])[A-Z0-9]{2,5})(?::[A-Z]{2})?\s+((?:TG|GG|SV)?\d{1,4}[ab]?)\b/
            end),
            title
          ) do
@@ -1061,7 +1063,7 @@ defmodule TcgCheap.Cards.Matcher do
   defp dash_code_number(title) do
     case Regex.run(
            CompiledRegex.get(fn ->
-             ~r/\b((?=[A-Z0-9]{0,2}[A-Z])[A-Z0-9]{3})\s+-\s+((?:TG|GG|SV)?\d{1,4})\b/
+             ~r/\b((?=[A-Z0-9]{0,2}[A-Z])[A-Z0-9]{3})\s+-\s+((?:TG|GG|SV)?\d{1,4}[ab]?)\b/
            end),
            title
          ) do
@@ -1104,7 +1106,7 @@ defmodule TcgCheap.Cards.Matcher do
   defp number_code(title) do
     case Regex.run(
            CompiledRegex.get(fn ->
-             ~r/\b((?:TG|GG|SV)?\d{1,4})\s+([A-Z][A-Z0-9]{1,4})\b(?!\s*\d)/
+             ~r/\b((?:TG|GG|SV)?\d{1,4}[ab]?)\s+([A-Z][A-Z0-9]{1,4})\b(?!\s*\d)/
            end),
            title
          ) do
@@ -1147,7 +1149,7 @@ defmodule TcgCheap.Cards.Matcher do
             title
           ) || []
         ) ||
-        List.first(Regex.run(CompiledRegex.get(fn -> ~r/\b\d{1,3}\b/ end), title) || [])
+        List.first(Regex.run(CompiledRegex.get(fn -> ~r/\b\d{1,3}[ab]?\b/ end), title) || [])
 
     case num && Regex.run(CompiledRegex.get(fn -> ~r/^(SVP|SWSH|SM|XY)(\d+)$/i end), num) do
       [_, _prefix, digits] -> {digits, nil}
