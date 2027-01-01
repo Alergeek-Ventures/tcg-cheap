@@ -937,7 +937,7 @@ msgstr "Drożej niż w ostatnich %{days} dniach"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:365
 #, elixir-autogen, elixir-format
-msgid "Drożej niż w %{days} dniach, z których znamy ceny"
+msgid "Drożej niż w %{days} dniach, z którymi porównujemy"
 msgstr ""
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:220
@@ -957,7 +957,7 @@ msgstr "Taniej niż w ostatnich %{days} dniach"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:363
 #, elixir-autogen, elixir-format
-msgid "Taniej niż w %{days} dniach, z których znamy ceny"
+msgid "Taniej niż w %{days} dniach, z którymi porównujemy"
 msgstr ""
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:363
@@ -967,7 +967,7 @@ msgstr "Podobnie jak w ostatnich %{days} dniach"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:364
 #, elixir-autogen, elixir-format
-msgid "Podobnie jak w %{days} dniach, z których znamy ceny"
+msgid "Podobnie jak w %{days} dniach, z którymi porównujemy"
 msgstr ""
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:496
@@ -1331,7 +1331,7 @@ msgstr ""
 
 #: lib/tcg_cheap_web/components/verdict_components.ex:240
 #, elixir-autogen, elixir-format
-msgid "Dobra cena: do %{price}. W %{days} dniach, z których znamy ceny, produkt kosztował zwykle %{median} lub mniej."
+msgid "Dobra cena: do %{price}. W %{days} dniach, które bierzemy pod uwagę, produkt kosztował zwykle %{median} lub mniej."
 msgstr ""
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:426
@@ -1352,7 +1352,7 @@ msgstr "Zwykle najtaniej %{price} w ostatnich %{days} dniach."
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:480
 #, elixir-autogen, elixir-format
-msgid "Zwykle najtaniej %{price} w %{days} dniach, z których znamy ceny."
+msgid "Zwykle najtaniej %{price} w %{days} dniach, które bierzemy pod uwagę."
 msgstr ""
 
 #: lib/tcg_cheap_web/components/set_components.ex:107
@@ -4486,7 +4486,7 @@ msgstr ""
 
 #: lib/tcg_cheap_web/page_markdown.ex:1050
 #, elixir-autogen, elixir-format
-msgid "Zwykła cena z %{days} dni, z których znamy ceny: %{price}"
+msgid "Zwykła cena z %{days} dni, które bierzemy pod uwagę: %{price}"
 msgstr ""
 
 #: lib/tcg_cheap_web/page_markdown.ex:1177

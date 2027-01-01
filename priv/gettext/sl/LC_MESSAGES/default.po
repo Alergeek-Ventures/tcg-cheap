@@ -976,8 +976,8 @@ msgstr "Dražje kot v zadnjih %{days} dneh"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:365
 #, elixir-autogen, elixir-format
-msgid "Drożej niż w %{days} dniach, z których znamy ceny"
-msgstr "Dražje kot v zadnjih %{days} dneh, za katere imamo cene"
+msgid "Drożej niż w %{days} dniach, z którymi porównujemy"
+msgstr "Dražje kot v %{days} dneh, s katerimi primerjamo"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:220
 #, elixir-autogen, elixir-format
@@ -996,8 +996,8 @@ msgstr "Ceneje kot v zadnjih %{days} dneh"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:363
 #, elixir-autogen, elixir-format
-msgid "Taniej niż w %{days} dniach, z których znamy ceny"
-msgstr "Ceneje kot v zadnjih %{days} dneh, za katere imamo cene"
+msgid "Taniej niż w %{days} dniach, z którymi porównujemy"
+msgstr "Ceneje kot v %{days} dneh, s katerimi primerjamo"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:363
 #, elixir-autogen, elixir-format
@@ -1006,8 +1006,8 @@ msgstr "Podobno kot v zadnjih %{days} dneh"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:364
 #, elixir-autogen, elixir-format
-msgid "Podobnie jak w %{days} dniach, z których znamy ceny"
-msgstr "Podobno kot v zadnjih %{days} dneh, za katere imamo cene"
+msgid "Podobnie jak w %{days} dniach, z którymi porównujemy"
+msgstr "Podobno kot v %{days} dneh, s katerimi primerjamo"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:496
 #, elixir-autogen, elixir-format
@@ -1378,8 +1378,8 @@ msgstr "Dobra cena: do %{price}. V zadnjih %{days} dneh je izdelek običajno sta
 
 #: lib/tcg_cheap_web/components/verdict_components.ex:240
 #, elixir-autogen, elixir-format
-msgid "Dobra cena: do %{price}. W %{days} dniach, z których znamy ceny, produkt kosztował zwykle %{median} lub mniej."
-msgstr "Dobra cena: do %{price}. V zadnjih %{days} dneh, za katere imamo cene, je izdelek običajno stal %{median} ali manj."
+msgid "Dobra cena: do %{price}. W %{days} dniach, które bierzemy pod uwagę, produkt kosztował zwykle %{median} lub mniej."
+msgstr "Dobra cena: do %{price}. V %{days} dneh, ki jih upoštevamo, je izdelek običajno stal %{median} ali manj."
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:426
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:438
@@ -1399,8 +1399,8 @@ msgstr "Običajna najnižja cena v zadnjih %{days} dneh: %{price}."
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:480
 #, elixir-autogen, elixir-format
-msgid "Zwykle najtaniej %{price} w %{days} dniach, z których znamy ceny."
-msgstr "Običajna najnižja cena v zadnjih %{days} dneh, za katere imamo cene: %{price}."
+msgid "Zwykle najtaniej %{price} w %{days} dniach, które bierzemy pod uwagę."
+msgstr "Običajna najnižja cena v %{days} dneh, ki jih upoštevamo: %{price}."
 
 #: lib/tcg_cheap_web/components/set_components.ex:107
 #: lib/tcg_cheap_web/page_markdown.ex:1262
@@ -4550,8 +4550,8 @@ msgstr "Običajna cena v zadnjih %{days} dneh: %{price}"
 
 #: lib/tcg_cheap_web/page_markdown.ex:1050
 #, elixir-autogen, elixir-format
-msgid "Zwykła cena z %{days} dni, z których znamy ceny: %{price}"
-msgstr "Običajna cena v zadnjih %{days} dneh, za katere imamo cene: %{price}"
+msgid "Zwykła cena z %{days} dni, które bierzemy pod uwagę: %{price}"
+msgstr "Običajna cena v %{days} dneh, ki jih upoštevamo: %{price}"
 
 #: lib/tcg_cheap_web/page_markdown.ex:1177
 #, elixir-autogen

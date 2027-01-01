@@ -906,8 +906,8 @@ msgstr "Higher than in the last %{days} days"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:365
 #, elixir-autogen, elixir-format
-msgid "Drożej niż w %{days} dniach, z których znamy ceny"
-msgstr "Higher than on the %{days} days we have prices for"
+msgid "Drożej niż w %{days} dniach, z którymi porównujemy"
+msgstr "Higher than on the %{days} days we compare with"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:220
 #, elixir-autogen, elixir-format
@@ -926,8 +926,8 @@ msgstr "Lower than in the last %{days} days"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:363
 #, elixir-autogen, elixir-format
-msgid "Taniej niż w %{days} dniach, z których znamy ceny"
-msgstr "Lower than on the %{days} days we have prices for"
+msgid "Taniej niż w %{days} dniach, z którymi porównujemy"
+msgstr "Lower than on the %{days} days we compare with"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:363
 #, elixir-autogen, elixir-format
@@ -936,8 +936,8 @@ msgstr "About the same as in the last %{days} days"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:364
 #, elixir-autogen, elixir-format
-msgid "Podobnie jak w %{days} dniach, z których znamy ceny"
-msgstr "About the same as on the %{days} days we have prices for"
+msgid "Podobnie jak w %{days} dniach, z którymi porównujemy"
+msgstr "About the same as on the %{days} days we compare with"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:496
 #, elixir-autogen, elixir-format
@@ -1292,8 +1292,8 @@ msgstr "Good price: up to %{price}. In the last %{days} days it usually cost %{m
 
 #: lib/tcg_cheap_web/components/verdict_components.ex:240
 #, elixir-autogen, elixir-format
-msgid "Dobra cena: do %{price}. W %{days} dniach, z których znamy ceny, produkt kosztował zwykle %{median} lub mniej."
-msgstr "Good price: up to %{price}. On the %{days} days we have prices for it usually cost %{median} or less."
+msgid "Dobra cena: do %{price}. W %{days} dniach, które bierzemy pod uwagę, produkt kosztował zwykle %{median} lub mniej."
+msgstr "Good price: up to %{price}. On the %{days} days we take into account it usually cost %{median} or less."
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:426
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:438
@@ -1313,8 +1313,8 @@ msgstr "Usually cheapest at %{price} over the last %{days} days."
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:480
 #, elixir-autogen, elixir-format
-msgid "Zwykle najtaniej %{price} w %{days} dniach, z których znamy ceny."
-msgstr "Usually cheapest at %{price} on the %{days} days we have prices for."
+msgid "Zwykle najtaniej %{price} w %{days} dniach, które bierzemy pod uwagę."
+msgstr "Usually cheapest at %{price} on the %{days} days we take into account."
 
 #: lib/tcg_cheap_web/components/set_components.ex:107
 #: lib/tcg_cheap_web/page_markdown.ex:1262
@@ -4430,8 +4430,8 @@ msgstr "Usual price over the last %{days} days: %{price}"
 
 #: lib/tcg_cheap_web/page_markdown.ex:1050
 #, elixir-autogen, elixir-format
-msgid "Zwykła cena z %{days} dni, z których znamy ceny: %{price}"
-msgstr "Usual price on the %{days} days we have prices for: %{price}"
+msgid "Zwykła cena z %{days} dni, które bierzemy pod uwagę: %{price}"
+msgstr "Usual price on the %{days} days we take into account: %{price}"
 
 #: lib/tcg_cheap_web/page_markdown.ex:1177
 #, elixir-autogen
