@@ -982,7 +982,7 @@ msgstr "sem stock"
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex
 #, elixir-autogen, elixir-format
 msgid "jeszcze nie w sklepach"
-msgstr "ainda não nas lojas"
+msgstr "ainda não está nas lojas"
 
 #: lib/tcg_cheap_web/shops_text.ex:94
 #, elixir-autogen, elixir-format
@@ -1305,7 +1305,7 @@ msgstr "Bom preço: até %{price}. Nos %{days} dias que temos em conta, o produt
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:438
 #, elixir-autogen, elixir-format
 msgid "Dobra cena: do %{price}, czyli co najmniej 5% mniej niż zwykle ostatnio (%{usual})."
-msgstr "Bom preço: até %{price}, pelo menos 5% menos do que tem custado habitualmente (%{usual})."
+msgstr "Bom preço: até %{price}, pelo menos 5 % menos do que tem custado habitualmente (%{usual})."
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:252
 #, elixir-autogen, elixir-format
@@ -5373,7 +5373,7 @@ msgstr "As outras lojas (%{count})"
 #: lib/tcg_cheap_web/shops_text.ex:76
 #, elixir-autogen, elixir-format
 msgid "Premiera %{date}."
-msgstr "Lançamento em %{date}."
+msgstr "Lançamento a %{date}."
 
 #: lib/tcg_cheap_web/components/verdict_components.ex:139
 #, elixir-autogen, elixir-format
@@ -5393,7 +5393,7 @@ msgstr "Verificado, ofertas sem stock (%{count})"
 #: lib/tcg_cheap_web/shops_text.ex:122
 #, elixir-autogen, elixir-format
 msgid "Premiera %{date}; jeszcze nie w sklepach."
-msgstr "Lançamento em %{date}; ainda não nas lojas."
+msgstr "Lançamento a %{date}; ainda não está nas lojas."
 
 #: lib/tcg_cheap_web/shops_text.ex:167
 #, elixir-autogen, elixir-format
@@ -5767,12 +5767,12 @@ msgstr "Avaliamos um preço quando o produto está em pelo menos %{minimum} loja
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:278
 #, elixir-autogen, elixir-format
 msgid "Gdy możemy dziś porównać mniej niż %{minimum} sklepy, oceniamy produkt względem trendu Cardmarket z wysyłką z Niemiec w euro; dobra cena musi być też o co najmniej 5% niższa od zwykłej ceny z ostatnich %{window} dni, gdy ją znamy. Gdy sama wysyłka z Cardmarket kosztuje więcej niż produkt bez niej, cena nie może być dobra."
-msgstr "Quando hoje podemos comparar menos de %{minimum} lojas, avaliamos o produto em função da tendência do Cardmarket com portes da Alemanha em euros; um bom preço tem também de ser pelo menos 5 % inferior ao preço habitual dos últimos %{window} dias, quando o conhecemos. Quando a própria entrega do Cardmarket custa mais do que o produto sem ela, o preço não pode ser bom."
+msgstr "Quando hoje podemos comparar menos de %{minimum} lojas, avaliamos o produto em função da tendência do Cardmarket com portes da Alemanha em euros; um bom preço tem também de ser pelo menos 5 % inferior ao preço habitual dos últimos %{window} dias, quando o conhecemos. Quando só os portes do Cardmarket custam mais do que o próprio produto, o preço não pode ser bom."
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:283
 #, elixir-autogen, elixir-format
 msgid "Gdy możemy dziś porównać mniej niż %{minimum} sklepy, oceniamy produkt względem trendu Cardmarket z wysyłką z Niemiec, przeliczonego po kursie NBP; dobra cena musi być też o co najmniej 5% niższa od zwykłej ceny z ostatnich %{window} dni, gdy ją znamy. Gdy sama wysyłka z Cardmarket kosztuje więcej niż produkt bez niej, cena nie może być dobra."
-msgstr "Quando hoje podemos comparar menos de %{minimum} lojas, avaliamos o produto em função da tendência do Cardmarket com portes da Alemanha convertida pela taxa do NBP; um bom preço tem também de ser pelo menos 5 % inferior ao preço habitual dos últimos %{window} dias, quando o conhecemos. Quando a própria entrega do Cardmarket custa mais do que o produto sem ela, o preço não pode ser bom."
+msgstr "Quando hoje podemos comparar menos de %{minimum} lojas, avaliamos o produto em função da tendência do Cardmarket com portes da Alemanha convertida pela taxa do NBP; um bom preço tem também de ser pelo menos 5 % inferior ao preço habitual dos últimos %{window} dias, quando o conhecemos. Quando só os portes do Cardmarket custam mais do que o próprio produto, o preço não pode ser bom."
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:487
 #, elixir-autogen, elixir-format

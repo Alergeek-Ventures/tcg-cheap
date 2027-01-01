@@ -122,7 +122,7 @@ defmodule TcgCheapWeb.Articles.Portugal.BoosterPrices do
       kinds_heading: "O que vem na caixa",
       kind_booster: "Uma saqueta com cartas de uma expansão.",
       kind_bundle: "Boosters numa caixa de cartão, sem extras.",
-      kind_etb: "Boosters e acessórios de jogo; o que exatamente, diz a página do produto.",
+      kind_etb: "Boosters e acessórios de jogo; a lista exata está na página do produto.",
       basis_domestic: "sem portes",
       basis_abroad: "com envio para Portugal",
       in_stock: "%{count} com stock em Portugal",
