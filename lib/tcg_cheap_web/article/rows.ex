@@ -341,10 +341,7 @@ defmodule TcgCheapWeb.Article.Rows do
       cards: Enum.map(priciest.cards, &card_row(&1, region, collisions)),
       graded: graded.graded,
       raw: graded.raw,
-      shops_total:
-        directory.shops
-        |> Enum.filter(& &1.singles?)
-        |> read_count(&(&1.singles_read == :current or &1.singles.in_stock > 0)),
+      shops_total: directory.shops |> read_shops(:singles) |> length(),
       singles_shops: Enum.map(singles, & &1.name),
       cards_path: Paths.page_path(region, :cards),
       card_value_path: Article.path(region, :card_value)
@@ -420,7 +417,9 @@ defmodule TcgCheapWeb.Article.Rows do
 
   Every shop with stock is listed, and every shop abroad that publishes a
   delivery price; the layout folds the rows past the fifth. `:shops` and
-  `:abroad` are a caller's own cap.
+  `:abroad` are a caller's own cap. The home shops are those with sealed
+  products, as the page is about them; `stock: :any` counts and lists the shops
+  with only single cards too, for a page about any order's delivery.
 
   `abroad` counts the shops abroad whose delivery price to the market is known,
   the same count the buying-abroad page prints, and `abroad_total` every shop
@@ -433,10 +432,12 @@ defmodule TcgCheapWeb.Article.Rows do
     page = BoosterGuide.guide(region.market)
     directory = ShopDirectory.directory(region.market)
 
+    stock = Keyword.get(opts, :stock, :sealed)
+
     shops =
       directory.shops
-      |> Enum.filter(&(&1.sealed.in_stock > 0))
-      |> Enum.sort_by(&{-&1.sealed.in_stock, &1.name})
+      |> Enum.filter(&(in_stock(&1, stock) > 0))
+      |> Enum.sort_by(&{-in_stock(&1, stock), &1.name})
 
     singles = singles(directory.shops)
     shop_limit = Keyword.get(opts, :shops)
@@ -448,10 +449,7 @@ defmodule TcgCheapWeb.Article.Rows do
       today: page.today,
       cheapest: cheapest_offer(page.cheapest_domestic || page.cheapest_abroad, region),
       stocked: length(shops),
-      domestic:
-        directory.shops
-        |> Enum.reject(& &1.singles_only?)
-        |> read_count(&(&1.sealed_read == :current or &1.sealed.in_stock > 0)),
+      domestic: directory.shops |> read_shops(stock) |> length(),
       largest: shops |> Enum.take(@chip_shops) |> Enum.map(& &1.name),
       products: buy_products(page, region),
       delivery_from: min_price(shops, & &1.shipping_from),
@@ -467,15 +465,34 @@ defmodule TcgCheapWeb.Article.Rows do
     }
   end
 
-  # How many shops a stock count is out of: of those that sell the products, the
-  # ones `read?` holds for, with the ones in stock always among them. While none
-  # is read, every one that sells them.
-  defp read_count(shops, read?) do
-    case Enum.count(shops, read?) do
-      0 -> length(shops)
-      count -> count
+  @doc """
+  The home shops a stock count is out of, one rule for every page: of those that
+  sell sealed products, single cards (`:singles`) or either (`:any`), the ones
+  read in the last days or with stock. While none is read, every one that sells
+  them.
+  """
+  @spec read_shops([map()], :sealed | :singles | :any) :: [map()]
+  def read_shops(shops, kind) do
+    case Enum.filter(shops, &read?(&1, kind)) do
+      [] -> Enum.filter(shops, &sells?(&1, kind))
+      read -> read
     end
   end
+
+  defp read?(shop, :any), do: read?(shop, :sealed) or read?(shop, :singles)
+
+  defp read?(shop, :sealed),
+    do: sells?(shop, :sealed) and (shop.sealed_read == :current or shop.sealed.in_stock > 0)
+
+  defp read?(shop, :singles),
+    do: sells?(shop, :singles) and (shop.singles_read == :current or shop.singles.in_stock > 0)
+
+  defp sells?(_shop, :any), do: true
+  defp sells?(shop, :sealed), do: not shop.singles_only?
+  defp sells?(shop, :singles), do: shop.singles?
+
+  defp in_stock(shop, :sealed), do: shop.sealed.in_stock
+  defp in_stock(shop, :any), do: shop.sealed.in_stock + shop.singles.in_stock
 
   @doc """
   The where-to-buy page's comparison of one card with the packs that hold it:
@@ -1080,6 +1097,7 @@ defmodule TcgCheapWeb.Article.Rows do
       name: shop.name,
       url: shop.url,
       in_stock: shop.sealed.in_stock,
+      cards_in_stock: shop.singles.in_stock,
       free_from: shop.free_shipping_from,
       delivery_from: shop.shipping_from
     }

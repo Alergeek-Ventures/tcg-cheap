@@ -226,6 +226,7 @@ defmodule TcgCheapWeb.Article.Layouts do
           name: String.t(),
           url: String.t(),
           in_stock: non_neg_integer(),
+          cards_in_stock: non_neg_integer(),
           free_from: Decimal.t() | nil,
           delivery_from: Decimal.t() | nil
         }

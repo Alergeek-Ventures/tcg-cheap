@@ -53,7 +53,7 @@ defmodule TcgCheapWeb.Articles.Poland.ShippingCards do
 
   @impl true
   def data(region, _now) do
-    rows = Rows.where_to_buy(region)
+    rows = Rows.where_to_buy(region, stock: :any)
     abroad = Rows.delivery_abroad(region)
 
     %{
@@ -185,18 +185,21 @@ defmodule TcgCheapWeb.Articles.Poland.ShippingCards do
     }
   end
 
-  defp stock_note(shop, nil), do: in_stock(shop.in_stock)
+  defp stock_note(shop, nil), do: in_stock(shop)
 
   defp stock_note(shop, %Decimal{} = free),
-    do: in_stock(shop.in_stock) <> " · darmowa dostawa od " <> Format.price(free)
+    do: in_stock(shop) <> " · darmowa dostawa od " <> Format.price(free)
 
-  defp in_stock(count),
+  defp in_stock(%{in_stock: 0, cards_in_stock: cards}), do: Format.cards(cards) <> " na stanie"
+  defp in_stock(%{in_stock: products, cards_in_stock: 0}), do: products(products) <> " na stanie"
+
+  defp in_stock(%{in_stock: products, cards_in_stock: cards}),
+    do: products(products) <> " i " <> Format.cards(cards) <> " na stanie"
+
+  defp products(count),
     do:
-      ArticleText.plural(count, [
-        "1 produkt na stanie",
-        "#{Format.number(count)} produkty na stanie",
-        "#{Format.number(count)} produktów na stanie"
-      ])
+      Format.number(count) <>
+        " " <> ArticleText.plural(count, ["produkt", "produkty", "produktów"])
 
   defp abroad_section(%{abroad_total: 0}), do: []
 

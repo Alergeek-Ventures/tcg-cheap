@@ -41,7 +41,7 @@ defmodule TcgCheapWeb.Articles.Netherlands.ShippingCards do
   end
 
   def description(%{delivery_from: %Decimal{} = price}) do
-    "Nederlandse winkels met sealed op voorraad verzenden vanaf #{Format.price(price)}. " <>
+    "Nederlandse winkels met voorraad verzenden vanaf #{Format.price(price)}. " <>
       "Zo lees je de verzendkosten en de gratis drempel."
   end
 
@@ -56,14 +56,15 @@ defmodule TcgCheapWeb.Articles.Netherlands.ShippingCards do
 
   @impl true
   def data(region, _now) do
-    rows = Rows.where_to_buy(region)
+    rows = Rows.where_to_buy(region, stock: :any)
     abroad = Rows.delivery_abroad(region)
     directory = ShopDirectory.directory(region.market)
+    read = Rows.read_shops(directory.shops, :any)
 
     %{
       today: rows.today,
-      domestic: length(directory.shops),
-      shipped: Enum.count(directory.shops, &(&1.shipping_from != nil)),
+      domestic: length(read),
+      shipped: Enum.count(read, &(&1.shipping_from != nil)),
       shops: rows.shops,
       delivery_from: rows.delivery_from,
       free_from: rows.free_from,
@@ -118,12 +119,12 @@ defmodule TcgCheapWeb.Articles.Netherlands.ShippingCards do
       chip(
         "Verzending vanaf",
         price_chip(data.delivery_from),
-        "laagste bij Nederlandse winkels met sealed op voorraad"
+        "laagste bij Nederlandse winkels met voorraad"
       ),
       chip(
         "Gratis vanaf",
         price_chip(data.free_from),
-        "laagste drempel bij Nederlandse winkels met sealed op voorraad"
+        "laagste drempel bij Nederlandse winkels met voorraad"
       ),
       chip(
         "Nederlandse winkels",
