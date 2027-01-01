@@ -4,7 +4,8 @@ defmodule TcgCheap.Sealed.ShopFeed.Tcg4you do
   own platform. The whole category is on one page, which states how many
   products it holds ("67 položek celkem"): the cards read must be as many
   (`TcgCheap.Sealed.ShopFeed.HtmlListing.read/2`), so a category that grows a
-  second page fails the fetch instead of losing its products.
+  second page fails the fetch instead of losing its products. So do a page of
+  another category and a card without the shop's code.
 
   A card carries the title, the link, a photo, the price in whole koruna, the
   category and the stock: "Skladem" (in stock) or "Vyprodáno" (sold out); a card
@@ -20,10 +21,11 @@ defmodule TcgCheap.Sealed.ShopFeed.Tcg4you do
   alias TcgCheap.Sealed.ShopFeed.HtmlListing
 
   @pause_ms 3_000
-  @total ~r/\A(\d+) polož\w+ celkem\z/u
-  @price ~r/\A\d{1,3}(?: \d{3})* Kč\z/u
+  @category "Pokémon TCG"
+  @total ~r/\A([0-9]+) polož\w+ celkem\z/u
+  @price ~r/\A[0-9]{1,3}(?: [0-9]{3})* Kč\z/u
   @code ~r/\AKód: (\S+)\z/u
-  @product_link ~r/\Aprodukt(?:\.php)?\?id=(\d+)\z/
+  @product_link ~r/\Aprodukt(?:\.php)?\?id=([0-9]{1,10})\z/
 
   @impl true
   def fetch(%Shop{} = shop, req_options) do
@@ -36,9 +38,14 @@ defmodule TcgCheap.Sealed.ShopFeed.Tcg4you do
   defp read_page(shop, req_options) do
     with {:ok, document} <-
            HtmlListing.page(shop, shop.feed_path, req_options, pause_ms: @pause_ms),
-         {:ok, total} <- total(document) do
-      products = document |> Floki.find("article.pc") |> Enum.map(&product/1)
+         @category <- text(document, "h1.pl-title"),
+         {:ok, total} <- total(document),
+         products = document |> Floki.find("article.pc") |> Enum.map(&product/1),
+         true <- Enum.all?(products, & &1.id) do
       {:ok, %{number: 1, last: 1, total: total, products: products}}
+    else
+      {:error, reason} -> {:error, reason}
+      _unclear -> {:error, :unrecognised_listing}
     end
   end
 
@@ -52,7 +59,7 @@ defmodule TcgCheap.Sealed.ShopFeed.Tcg4you do
   defp product(card) do
     title = text(card, "h3")
     stock = text(card, ".pc-stock")
-    preorder = Matcher.preorder_title?("#{title} #{stock}")
+    preorder = stock != "Vyprodáno" and Matcher.preorder_title?("#{title} #{stock}")
 
     %{
       id: captured(@code, text(card, ".pc-code")),
