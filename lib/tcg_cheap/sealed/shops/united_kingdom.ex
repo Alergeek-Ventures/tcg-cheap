@@ -5,7 +5,15 @@ defmodule TcgCheap.Sealed.Shops.UnitedKingdom do
   """
 
   alias TcgCheap.Sealed.Shop
-  alias TcgCheap.Sealed.ShopFeed.{MagicMadhouse, NopCommerce, PrestaShop, Shopify, WooCommerce}
+
+  alias TcgCheap.Sealed.ShopFeed.{
+    MagicMadhouse,
+    NopCommerce,
+    PrestaShop,
+    Shopify,
+    StackrTcg,
+    WooCommerce
+  }
 
   @root_product ~r|\A/[a-z0-9]+(?:-[a-z0-9]+)*/\z|
   @product ~r|\A/product/[a-z0-9]+(?:-[a-z0-9]+)*/\z|
@@ -349,6 +357,25 @@ defmodule TcgCheap.Sealed.Shops.UnitedKingdom do
       max_pages: 20,
       shipping_from: Decimal.new("2.49"),
       free_shipping_from: Decimal.new("50"),
+      pickup_city: nil
+    },
+    # An online shop in Derby; its one page lists what it has in stock.
+    # https://stackrtcg.com/delivery (2026-12-31): "Royal Mail 2nd Class Large
+    # Letter (untracked) £1.55–£2.70 by weight: up to 100g £1.55", which a few
+    # packs fit in; tracked from £2.90 up to 1 kg, a parcel from £3.75; "Free
+    # tracked delivery on orders over £100 to Great Britain". It does not
+    # deliver to Northern Ireland or abroad.
+    %Shop{
+      key: "stackrtcg",
+      name: "StackR TCG",
+      host: "stackrtcg.com",
+      source: StackrTcg,
+      feed_path: "/shop",
+      currency: "GBP",
+      country: "GB",
+      max_pages: 1,
+      shipping_from: Decimal.new("1.55"),
+      free_shipping_from: Decimal.new("100"),
       pickup_city: nil
     }
   ]
