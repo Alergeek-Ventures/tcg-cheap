@@ -233,7 +233,7 @@ defmodule TcgCheapWeb.VerdictComponents do
     if few_days?(bound.days),
       do:
         gettext(
-          "Dobra cena: do %{price}. W %{days} dniach, z których znamy ceny, produkt kosztował zwykle %{median} lub mniej.",
+          "Dobra cena: do %{price}. W %{days} dniach, które bierzemy pod uwagę, produkt kosztował zwykle %{median} lub mniej.",
           [days: bound.days] ++ values
         ),
       else:
@@ -257,7 +257,7 @@ defmodule TcgCheapWeb.VerdictComponents do
 
     if few_days?(days),
       do:
-        gettext("Zwykła cena z %{days} dni, z których znamy ceny: %{price}",
+        gettext("Zwykła cena z %{days} dni, które bierzemy pod uwagę: %{price}",
           days: days,
           price: price
         ),

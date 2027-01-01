@@ -360,19 +360,19 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
 
     case {status, few_days?(known)} do
       {:low, true} ->
-        gettext("Taniej niż w %{days} dniach, z których znamy ceny", days: known)
+        gettext("Taniej niż w %{days} dniach, z którymi porównujemy", days: known)
 
       {:low, false} ->
         gettext("Taniej niż w ostatnich %{days} dniach", days: days)
 
       {:usual, true} ->
-        gettext("Podobnie jak w %{days} dniach, z których znamy ceny", days: known)
+        gettext("Podobnie jak w %{days} dniach, z którymi porównujemy", days: known)
 
       {:usual, false} ->
         gettext("Podobnie jak w ostatnich %{days} dniach", days: days)
 
       {:high, true} ->
-        gettext("Drożej niż w %{days} dniach, z których znamy ceny", days: known)
+        gettext("Drożej niż w %{days} dniach, z którymi porównujemy", days: known)
 
       {:high, false} ->
         gettext("Drożej niż w ostatnich %{days} dniach", days: days)
@@ -493,7 +493,7 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
 
     if few_days?(known),
       do:
-        gettext("Zwykle najtaniej %{price} w %{days} dniach, z których znamy ceny.",
+        gettext("Zwykle najtaniej %{price} w %{days} dniach, które bierzemy pod uwagę.",
           price: price,
           days: known
         ),
