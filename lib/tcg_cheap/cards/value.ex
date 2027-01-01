@@ -79,7 +79,10 @@ defmodule TcgCheap.Cards.Value do
           # The dearest card of the spread's own read, at the dearest price
           # the spread counts; the value pages' third example, built like the
           # cheap and middle ones.
-          spread_dearest: example() | nil
+          spread_dearest: example() | nil,
+          # The card `spread.max` is the price of, with that offer, whether or
+          # not it has a picture to show.
+          dearest: map() | nil
         }
 
   @doc "The guide's figures for Poland, as its page reads them."
@@ -119,23 +122,25 @@ defmodule TcgCheap.Cards.Value do
           spread: nil,
           examples: [],
           spread_examples: [],
-          spread_dearest: nil
+          spread_dearest: nil,
+          dearest: nil
         })
 
       scale ->
         stock = stock(market, today)
         spread = spread(stock, today, market, scale)
 
-        Map.merge(base, %{
+        base
+        |> Map.merge(%{
           scale: scale,
           spread: spread,
           examples: examples(stock, Enum.map(@example_prices, &(&1 * scale)), market, now),
           # The cheap and middle examples of the one rule every value page
           # reads: near the median and near the ninetieth percentile, from the
           # same stock read as the spread.
-          spread_examples: spread_examples(stock, spread, market),
-          spread_dearest: spread_dearest(stock, spread, market)
+          spread_examples: spread_examples(stock, spread, market)
         })
+        |> Map.merge(dearest(stock, spread, market))
     end
   end
 
@@ -329,16 +334,25 @@ defmodule TcgCheap.Cards.Value do
   # dearest figure counts: the value pages' third example, built like the
   # cheap and middle ones. Same candidates and picture rule as
   # `spread_examples/3`.
-  defp spread_dearest(_stock, nil, _market), do: nil
+  # `dearest` is the card of that figure itself, picture or none.
+  defp dearest(_stock, nil, _market), do: %{spread_dearest: nil, dearest: nil}
 
-  defp spread_dearest(stock, spread, market) do
+  defp dearest(stock, spread, market) do
     near =
       stock
       |> Enum.sort_by(&distance(&1.price, spread.max))
       |> Enum.take(@example_candidates)
 
     shown = picturing(near, market)
-    example(near, shown, MapSet.new())
+
+    dearest = shown[hd(near).tcgdex_id]
+    # The offer is read after the spread: one that changed since is not named.
+    unchanged? = dearest && dearest.offer && Decimal.equal?(dearest.offer.price, spread.max)
+
+    %{
+      spread_dearest: example(near, shown, MapSet.new()),
+      dearest: if(unchanged?, do: dearest)
+    }
   end
 
   # The nearest of a price's candidates a tile can show: a mirrored picture

@@ -24,6 +24,7 @@ defmodule TcgCheapWeb.ExpensiveCardsLive do
     CardRecords,
     CardText,
     Format,
+    ListingComponents,
     Locale,
     Paths,
     SEO,
@@ -148,7 +149,9 @@ defmodule TcgCheapWeb.ExpensiveCardsLive do
         record: hd(assigns.records),
         english: Enum.find(assigns.records, &(&1.id == "torchic-gold-star")),
         top: List.first(assigns.overview.highlights),
-        top_in_stock: List.first(assigns.overview.in_stock),
+        # The dearest by the shops' prices, which the home page and the card value
+        # guide name too; `overview.in_stock` is in order of Cardmarket's trend.
+        top_in_stock: Cards.Value.guide().dearest,
         newest: List.first(assigns.overview.new_sets),
         movers_scale: @movers_scale,
         page_size: @page
@@ -449,7 +452,9 @@ defmodule TcgCheapWeb.ExpensiveCardsLive do
 
               <section id="w-polsce" class="expensive-section" aria-labelledby="w-polsce-title">
                 <div class="expensive-column expensive-prose">
-                  <h2 id="w-polsce-title">{gettext("Najdroższe karty w polskich sklepach")}</h2>
+                  <h2 id="w-polsce-title">
+                    {gettext("Które z najdroższych kart mają polskie sklepy")}
+                  </h2>
                   <p>
                     {gettext(
                       "%{in_stock} ze %{count} najdroższych kart ma teraz na stanie przynajmniej jeden sklep. Przy każdej karcie mówimy też, czy sklep ją wycenia taniej, podobnie czy drożej, niż kosztowałoby jej sprowadzenie z Cardmarket.",
@@ -617,10 +622,9 @@ defmodule TcgCheapWeb.ExpensiveCardsLive do
                   </dt>
                   <dd :if={@top_in_stock}>
                     {gettext(
-                      "Dziś najdroższa karta na stanie w sklepach, które śledzimy, to %{card} (%{number}, %{set}): od %{price} – %{shop}.",
+                      "Dziś najdroższa karta na stanie w polskich sklepach, które śledzimy, to %{card} (%{details}): od %{price} – %{shop}.",
                       card: @top_in_stock.card.name,
-                      number: @top_in_stock.card.number,
-                      set: @top_in_stock.card.expansion_name,
+                      details: card_details(@top_in_stock),
                       price: Format.whole_price(@top_in_stock.offer.price),
                       shop: priced_shop_name(@top_in_stock.offer)
                     )
@@ -660,7 +664,7 @@ defmodule TcgCheapWeb.ExpensiveCardsLive do
                   </li>
                   <li>
                     {gettext(
-                      "W polskich sklepach podajemy najniższą cenę zwykłej wersji karty bez oceny na stanie, z oceną jak na stronie karty. Bierzemy pod uwagę tylko sklepy z Polski. Pomijamy karty, których nie umiemy jednoznacznie połączyć z ceną na Cardmarket."
+                      "W polskich sklepach podajemy najniższą cenę zwykłej wersji karty bez oceny na stanie, z oceną jak na stronie karty. Bierzemy pod uwagę tylko sklepy z Polski. Pomijamy karty, których nie umiemy jednoznacznie połączyć z ceną na Cardmarket. Najdroższą kartę w polskim sklepie wybieramy ze wszystkich, także starszych i bez ceny na Cardmarket, a wersję specjalną bierzemy pod uwagę, gdy zwykłej nie ma na stanie."
                     )}
                   </li>
                 </ul>
@@ -672,6 +676,15 @@ defmodule TcgCheapWeb.ExpensiveCardsLive do
       </div>
     </Layouts.app>
     """
+  end
+
+  # Another print's price is not the card's ordinary one, so it is named.
+  defp card_details(%{card: card, offer: offer}) do
+    print =
+      if offer.variant in [:special, :reverse],
+        do: offer.variant |> ListingComponents.card_variant_label() |> String.downcase()
+
+    [card.number, card.expansion_name, print] |> Enum.reject(&is_nil/1) |> Enum.join(", ")
   end
 
   # The table of contents as a list of what each section tells, with a card
@@ -711,7 +724,7 @@ defmodule TcgCheapWeb.ExpensiveCardsLive do
             ),
           image: image.(Enum.at(overview.highlights, 1))
         },
-      assigns.top_in_stock &&
+      overview.in_stock != [] &&
         %{
           id: "w-polsce",
           title: gettext("W polskich sklepach"),
@@ -720,7 +733,7 @@ defmodule TcgCheapWeb.ExpensiveCardsLive do
               in_stock: overview.top_in_stock,
               count: overview.top_count
             ),
-          image: image.(assigns.top_in_stock)
+          image: image.(List.first(overview.in_stock))
         },
       assigns.newest &&
         %{

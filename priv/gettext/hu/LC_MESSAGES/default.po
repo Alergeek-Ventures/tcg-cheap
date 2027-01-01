@@ -2613,8 +2613,8 @@ msgstr "A legdrágább kártyák ma"
 
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:469
 #, elixir-autogen, elixir-format
-msgid "Najdroższe karty w polskich sklepach"
-msgstr "A legdrágább kártyák lengyel boltokban"
+msgid "Które z najdroższych kart mają polskie sklepy"
+msgstr "A legdrágább kártyák közül melyik kapható lengyel boltokban"
 
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:762
 #, elixir-autogen, elixir-format
@@ -2797,8 +2797,8 @@ msgstr "Lengyel boltokban"
 
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:679
 #, elixir-autogen, elixir-format
-msgid "W polskich sklepach podajemy najniższą cenę zwykłej wersji karty bez oceny na stanie, z oceną jak na stronie karty. Bierzemy pod uwagę tylko sklepy z Polski. Pomijamy karty, których nie umiemy jednoznacznie połączyć z ceną na Cardmarket."
-msgstr "A lengyel boltoknál a kártya sima, nem gradelt változatának legalacsonyabb raktári árát mutatjuk, a kártya oldalán látható értékeléssel. Csak lengyelországi boltokat veszünk figyelembe. Kihagyjuk azokat a kártyákat, amelyeket nem tudunk egyértelműen Cardmarket-árhoz kötni."
+msgid "W polskich sklepach podajemy najniższą cenę zwykłej wersji karty bez oceny na stanie, z oceną jak na stronie karty. Bierzemy pod uwagę tylko sklepy z Polski. Pomijamy karty, których nie umiemy jednoznacznie połączyć z ceną na Cardmarket. Najdroższą kartę w polskim sklepie wybieramy ze wszystkich, także starszych i bez ceny na Cardmarket, a wersję specjalną bierzemy pod uwagę, gdy zwykłej nie ma na stanie."
+msgstr "A lengyel boltoknál a kártya sima, nem gradelt változatának legalacsonyabb raktári árát mutatjuk, a kártya oldalán látható értékeléssel. Csak lengyelországi boltokat veszünk figyelembe. Kihagyjuk azokat a kártyákat, amelyeket nem tudunk egyértelműen Cardmarket-árhoz kötni. A lengyel boltok legdrágább kártyáját az összes közül választjuk, a régebbiek és a Cardmarket-ár nélküliek közül is; a különleges változatot akkor számítjuk, ha a sima nincs raktáron."
 
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:404
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:1031
@@ -5668,8 +5668,8 @@ msgstr "A mai árakat a Sword & Shield korszaktól (2019 novemberétől) megjele
 
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:636
 #, elixir-autogen, elixir-format
-msgid "Dziś najdroższa karta na stanie w sklepach, które śledzimy, to %{card} (%{number}, %{set}): od %{price} – %{shop}."
-msgstr "Azokban a boltokban, amelyeket figyelünk, ma ez a legdrágább raktáron lévő kártya: %{card} (%{number}, %{set}). Ára %{price}-tól – %{shop}."
+msgid "Dziś najdroższa karta na stanie w polskich sklepach, które śledzimy, to %{card} (%{details}): od %{price} – %{shop}."
+msgstr "Azokban a lengyel boltokban, amelyeket figyelünk, ma ez a legdrágább raktáron lévő kártya: %{card} (%{details}). Ára %{price}-tól – %{shop}."
 
 #: lib/tcg_cheap_web/card_text.ex:24
 #, elixir-autogen, elixir-format
