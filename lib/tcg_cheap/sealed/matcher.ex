@@ -995,7 +995,10 @@ defmodule TcgCheap.Sealed.Matcher do
   # The offer's own title without a trailing condition label and without the
   # words a photo may add: what the extra-item check reads.
   defp condition_stripped_title(offer) do
-    offer.title |> read_multiplication_signs() |> without_condition_label()
+    offer.title
+    |> String.replace(line_break_regex(), " ")
+    |> read_multiplication_signs()
+    |> without_condition_label()
   end
 
   @doc "Matches an offer (`:title`, optional `:ean` and `:image_url`) against an index."
@@ -2371,7 +2374,6 @@ defmodule TcgCheap.Sealed.Matcher do
   def tokens(text) do
     normalized =
       text
-      |> String.replace(line_break_regex(), " ")
       |> String.replace(terminal_german_regex(), " deutsch")
       |> String.replace(bracket_regex(), &name_bracketed_editions/1)
       |> name_english_mark()
