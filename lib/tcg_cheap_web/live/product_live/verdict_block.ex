@@ -412,18 +412,6 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
     |> Enum.join(" ")
   end
 
-  # Buying is a pre-order: a shop ships on the premiere at the earliest, once its stock is in.
-  defp preorder_note(nil, nil),
-    do: gettext("To przedsprzedaż: sklep wyśle produkt w dniu premiery albo później.")
-
-  defp preorder_note(premiere, days),
-    do:
-      gettext(
-        "Przedsprzedaż: premiera %{when} (%{date}). Sklepy wyślą zamówienia w dniu premiery albo później.",
-        when: Format.days_until(days),
-        date: Format.day_month(premiere)
-      )
-
   # A limit from the history is not called the usual price's where the page does
   # not show that price (`history_limit_note/2`).
   defp shown_limits(verdict, %{typical: nil}),

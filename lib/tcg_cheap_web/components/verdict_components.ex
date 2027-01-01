@@ -203,6 +203,22 @@ defmodule TcgCheapWeb.VerdictComponents do
       )
 
   @doc """
+  Buying is a pre-order: a shop ships on the premiere at the earliest, once its
+  stock is in. With the premiere's day and the days until it, when known.
+  """
+  @spec preorder_note(Date.t() | nil, non_neg_integer() | nil) :: String.t()
+  def preorder_note(nil, nil),
+    do: gettext("To przedsprzedaż: sklep wyśle produkt w dniu premiery albo później.")
+
+  def preorder_note(premiere, days),
+    do:
+      gettext(
+        "Przedsprzedaż: premiera %{when} (%{date}). Sklepy wyślą zamówienia w dniu premiery albo później.",
+        when: Format.days_until(days),
+        date: Format.day_month(premiere)
+      )
+
+  @doc """
   The highest good price to name; nil when a delivery that costs more than the
   product keeps every price of it from being rated good.
   """
