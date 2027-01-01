@@ -19,11 +19,16 @@ defmodule TcgCheap.Sealed.ShopFeed.TriplaceCards do
   more than `max_pages` pages fails the fetch, as does a page with a tile that
   cannot be read or that shows a copy the filters should have left out.
 
+  Coins stand among the cards ("Brilliant Stars: Blastoise Coin"), with neither
+  a set nor a condition (" · English · 0,68 €"). Such a tile is no card and is
+  passed over, though it counts in the stated total; a page of nothing else
+  fails the fetch.
+
   The set is the offer's category. The card's number stands only in its link
   (`/pokemon/carta/<set>-<number>-<name>`), after the original set's code for a
   prize pack card (`…-series-five-par-160-counter-catcher`), whose title says
-  that it is one. Energies without a number (a year stands there), coins, and
-  another version of a card under the same number (`…-16-scorbunny-v2`), which
+  that it is one. Energies without a number (a year stands there) and another
+  version of a card under the same number (`…-16-scorbunny-v2`), which
   the shop does not describe, get no number and so match no card. Both prints of
   a card share its link, which is longer than a shop product id may be, so an
   offer's id is a hash of the link and the print. The card's photo is named
@@ -106,7 +111,7 @@ defmodule TcgCheap.Sealed.ShopFeed.TriplaceCards do
     with {:ok, total} <- total(document),
          {:ok, next} <- next(document),
          true <- Enum.all?(cards),
-         true <- cards != [] or total == 0 do
+         true <- Enum.any?(cards, & &1.card?) or (cards == [] and total == 0) do
       {:ok, %{cards: cards, total: total, next: next}}
     else
       _ -> {:error, :unrecognised_listing}
@@ -143,11 +148,15 @@ defmodule TcgCheap.Sealed.ShopFeed.TriplaceCards do
   defp card(tile, foil) do
     with [_, slug] <- Regex.run(@card_path, HtmlListing.attr(tile, "a", "href") || ""),
          name when is_binary(name) <- tile |> HtmlListing.first(".nome") |> HtmlListing.text(),
-         set when is_binary(set) <- tile |> HtmlListing.first(".ed") |> HtmlListing.text(),
+         [_ | _] = edition <- Floki.find(tile, ".ed"),
+         set = HtmlListing.text(edition) || "",
          {:ok, condition, price} <-
-           tile |> HtmlListing.attr("button.juntar", "title") |> copy(foil) do
+           tile |> HtmlListing.attr("button.juntar", "title") |> copy(foil),
+         # A tile without one of them alone is a card that cannot be read.
+         true <- set == "" == (condition == nil) do
       %{
         slug: slug,
+        card?: set != "",
         # A foil card's name is followed by a "✨" badge.
         name: name |> String.replace("✨", "") |> String.trim(),
         set: set,
@@ -174,7 +183,7 @@ defmodule TcgCheap.Sealed.ShopFeed.TriplaceCards do
 
   defp copy(text, foil) do
     with {condition, price} <- fields(String.split(text, " · "), foil),
-         {:ok, condition} <- Map.fetch(@conditions, condition),
+         {:ok, condition} <- condition(condition),
          [_, whole, cents] <- Regex.run(@price, price) do
       {:ok, condition, whole <> "." <> cents}
     else
@@ -182,9 +191,15 @@ defmodule TcgCheap.Sealed.ShopFeed.TriplaceCards do
     end
   end
 
+  # nil where none is stated.
+  defp condition(""), do: {:ok, nil}
+  defp condition(code), do: Map.fetch(@conditions, code)
+
   defp fields([condition, "English", price], "nao"), do: {condition, price}
   defp fields([condition, "English", "foil", price], "sim"), do: {condition, price}
   defp fields(_other, _foil), do: nil
+
+  defp offer(_shop, %{card?: false}), do: :ignore
 
   defp offer(shop, card) do
     url = "https://#{shop.host}/pokemon/carta/#{card.slug}"
