@@ -824,7 +824,7 @@ defmodule TcgCheapWeb.PageMarkdown do
             gettext("Ceny"),
             list(
               Enum.flat_map(offered_answers(page), &single_answers(&1, page)) ++
-                [unoffered_trend(page), old_card_note(page)]
+                [unoffered_trend(page), first_edition_trend(page), old_card_note(page)]
             )
           ),
         else: section("Cardmarket", [cardmarket_trend(page), old_card_note(page)])
@@ -927,6 +927,19 @@ defmodule TcgCheapWeb.PageMarkdown do
   defp unoffered_trend(page) do
     if unoffered_trend?(page), do: cardmarket_trend(page)
   end
+
+  # Cardmarket's trend does not tell editions apart, so a first edition's answer
+  # leaves it out (`cardmarket_note/2`) and it is said as the card's, as on the
+  # HTML page.
+  defp first_edition_trend(page) do
+    answer = Cards.Guide.primary(page)
+
+    if answer.reference && answer.cheapest &&
+         ListingComponents.first_edition?(answer.cheapest),
+       do: cardmarket_trend(if answer.variant == :reverse, do: with_holo_trend(page), else: page)
+  end
+
+  defp with_holo_trend(page), do: put_in(page.price.trend, page.price.trend_holo)
 
   # A card nobody sells is said once, in its answer, not again as an empty table.
   defp card_offers(page, today) do
@@ -1031,6 +1044,7 @@ defmodule TcgCheapWeb.PageMarkdown do
     [
       gettext("Ocena: %{verdict}", verdict: VerdictComponents.verdict_label(verdict)),
       verdict.cheapest && cheapest_offer(verdict.cheapest, page.preorder?),
+      page.preorder? && VerdictComponents.preorder_note(page.premiere, page.premiere_in),
       verdict.typical_source == :shops && typical_fact(verdict)
     ] ++
       cardmarket_facts(verdict) ++
