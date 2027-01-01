@@ -171,7 +171,7 @@ defmodule TcgCheapWeb.PriceAlertWorker do
 
   defp content({:card, %{card: card} = page}, region) do
     %{cheapest: cheapest} = Cards.Guide.primary(page)
-    print = ListingComponents.print_note(cheapest, card.name)
+    print = ListingComponents.print_note(cheapest, card)
 
     %{
       title:

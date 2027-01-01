@@ -125,7 +125,7 @@ defmodule TcgCheapWeb.SingleLive do
     print =
       cond do
         Cards.Guide.misread_unknown?(page, primary) -> nil
-        offer -> print_label(offer, page.card.name)
+        offer -> print_label(offer, page.card)
         true -> card_variant_label(primary.variant)
       end
 
@@ -269,7 +269,7 @@ defmodule TcgCheapWeb.SingleLive do
       case offer.variant do
         :normal -> foil_tag(offer, page.offers)
         :reverse -> "reverse holo"
-        :special -> print_label(offer, page.card.name)
+        :special -> print_label(offer, page.card)
       end,
       offer.variant != :special && first_edition?(offer) && gettext("pierwsze wydanie"),
       offer.condition && condition(offer.condition),
@@ -359,7 +359,7 @@ defmodule TcgCheapWeb.SingleLive do
                 id="single-lowest-price"
                 offer={@lowest.cheapest}
                 card?
-                print={print_note(@lowest.cheapest, @page.card.name)}
+                print={print_note(@lowest.cheapest, @page.card)}
                 trend={Cards.Guide.answer_trend(@page, @lowest)}
               />
               <p class="product-facts">

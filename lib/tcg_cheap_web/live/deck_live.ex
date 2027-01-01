@@ -610,7 +610,7 @@ defmodule TcgCheapWeb.DeckLive do
   defp print(card), do: "#{card.tcgdex_set.abbreviation} #{card.number}"
 
   defp offered_print(card, offer) do
-    case print_note(offer, card.name) do
+    case print_note(offer, card) do
       nil -> print(card)
       note -> print(card) <> " · " <> note
     end

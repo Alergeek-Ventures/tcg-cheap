@@ -85,7 +85,7 @@ defmodule TcgCheapWeb.SEO.Single do
       answer ->
         # The price of any printing but the normal one names its printing, and
         # that of a copy in a stated condition its condition.
-        note = ListingComponents.print_note(answer.cheapest, card.name)
+        note = ListingComponents.print_note(answer.cheapest, card)
         printed = if note, do: "#{number} (#{note})", else: number
         delivery = OfferComponents.dearer_delivery(answer.cheapest)
 

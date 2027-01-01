@@ -1389,7 +1389,7 @@ defmodule TcgCheapWeb.PageMarkdown do
 
     offers
     |> Enum.sort_by(& &1.price, Decimal)
-    |> Enum.map(&{ListingComponents.print_label(&1, page.card.name), &1})
+    |> Enum.map(&{ListingComponents.print_label(&1, page.card), &1})
     |> Enum.uniq_by(&elem(&1, 0))
   end
 
@@ -1398,7 +1398,7 @@ defmodule TcgCheapWeb.PageMarkdown do
     prints =
       for %{variant: :special, grading: nil} = offer <- page.offers,
           uniq: true,
-          do: {ListingComponents.print_label(offer, page.card.name), nil}
+          do: {ListingComponents.print_label(offer, page.card), nil}
 
     if prints == [], do: [{ListingComponents.card_variant_label(:special), nil}], else: prints
   end
@@ -1407,7 +1407,7 @@ defmodule TcgCheapWeb.PageMarkdown do
     do: [{ListingComponents.card_variant_label(answer.variant), nil}]
 
   defp cheapest_by_print(%{cheapest: offer}, page),
-    do: [{ListingComponents.print_label(offer, page.card.name), offer}]
+    do: [{ListingComponents.print_label(offer, page.card), offer}]
 
   defp delivery_line(nil), do: nil
 
@@ -1521,7 +1521,7 @@ defmodule TcgCheapWeb.PageMarkdown do
   end
 
   defp offer_print(offer, page) do
-    label = ListingComponents.print_label(offer, page.card.name)
+    label = ListingComponents.print_label(offer, page.card)
 
     cond do
       not Cards.Guide.holo_beside_plain?(offer, page.offers) -> label
