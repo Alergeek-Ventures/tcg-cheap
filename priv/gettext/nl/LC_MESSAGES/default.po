@@ -2621,8 +2621,8 @@ msgstr "De duurste kaarten van vandaag"
 
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:469
 #, elixir-autogen, elixir-format
-msgid "Najdroższe karty w polskich sklepach"
-msgstr "De duurste kaarten bij Poolse winkels"
+msgid "Które z najdroższych kart mają polskie sklepy"
+msgstr "Welke van de duurste kaarten Poolse winkels hebben"
 
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:762
 #, elixir-autogen, elixir-format
@@ -2805,8 +2805,8 @@ msgstr "Bij Poolse winkels"
 
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:679
 #, elixir-autogen, elixir-format
-msgid "W polskich sklepach podajemy najniższą cenę zwykłej wersji karty bez oceny na stanie, z oceną jak na stronie karty. Bierzemy pod uwagę tylko sklepy z Polski. Pomijamy karty, których nie umiemy jednoznacznie połączyć z ceną na Cardmarket."
-msgstr "Bij Poolse winkels noemen we de laagste prijs van de gewone, niet-gegradeerde versie van de kaart die op voorraad is, met hetzelfde prijsoordeel als op de kaartpagina. We tellen alleen winkels uit Polen. Kaarten die we niet eenduidig aan een Cardmarket-prijs kunnen koppelen, laten we weg."
+msgid "W polskich sklepach podajemy najniższą cenę zwykłej wersji karty bez oceny na stanie, z oceną jak na stronie karty. Bierzemy pod uwagę tylko sklepy z Polski. Pomijamy karty, których nie umiemy jednoznacznie połączyć z ceną na Cardmarket. Najdroższą kartę w polskim sklepie wybieramy ze wszystkich, także starszych i bez ceny na Cardmarket, a wersję specjalną bierzemy pod uwagę, gdy zwykłej nie ma na stanie."
+msgstr "Bij Poolse winkels noemen we de laagste prijs van de gewone, niet-gegradeerde versie van de kaart die op voorraad is, met hetzelfde prijsoordeel als op de kaartpagina. We tellen alleen winkels uit Polen. Kaarten die we niet eenduidig aan een Cardmarket-prijs kunnen koppelen, laten we weg. De duurste kaart bij een Poolse winkel kiezen we uit alle kaarten, ook oudere en die zonder prijs op Cardmarket; een speciale versie telt mee als de gewone niet op voorraad is."
 
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:404
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:1031
@@ -5676,8 +5676,8 @@ msgstr "De prijzen van vandaag geven we voor kaarten vanaf het Sword & Shield-ti
 
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:636
 #, elixir-autogen, elixir-format
-msgid "Dziś najdroższa karta na stanie w sklepach, które śledzimy, to %{card} (%{number}, %{set}): od %{price} – %{shop}."
-msgstr "De duurste kaart die vandaag op voorraad is bij de winkels die we volgen, is %{card} (%{number}, %{set}): vanaf %{price} – %{shop}."
+msgid "Dziś najdroższa karta na stanie w polskich sklepach, które śledzimy, to %{card} (%{details}): od %{price} – %{shop}."
+msgstr "De duurste kaart die vandaag op voorraad is bij de Poolse winkels die we volgen, is %{card} (%{details}): vanaf %{price} – %{shop}."
 
 #: lib/tcg_cheap_web/card_text.ex:24
 #, elixir-autogen, elixir-format

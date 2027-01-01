@@ -2613,8 +2613,8 @@ msgstr "The most expensive cards today"
 
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:469
 #, elixir-autogen, elixir-format
-msgid "Najdroższe karty w polskich sklepach"
-msgstr "The most expensive cards in Polish shops"
+msgid "Które z najdroższych kart mają polskie sklepy"
+msgstr "Which of the most expensive cards Polish shops have"
 
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:762
 #, elixir-autogen, elixir-format
@@ -2797,8 +2797,8 @@ msgstr "In Polish shops"
 
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:679
 #, elixir-autogen, elixir-format
-msgid "W polskich sklepach podajemy najniższą cenę zwykłej wersji karty bez oceny na stanie, z oceną jak na stronie karty. Bierzemy pod uwagę tylko sklepy z Polski. Pomijamy karty, których nie umiemy jednoznacznie połączyć z ceną na Cardmarket."
-msgstr "In Polish shops we show the lowest in-stock price of the card's regular version without a grade, rated as on the card's page. We only count shops based in Poland. We leave out cards we can't link unambiguously to a Cardmarket price."
+msgid "W polskich sklepach podajemy najniższą cenę zwykłej wersji karty bez oceny na stanie, z oceną jak na stronie karty. Bierzemy pod uwagę tylko sklepy z Polski. Pomijamy karty, których nie umiemy jednoznacznie połączyć z ceną na Cardmarket. Najdroższą kartę w polskim sklepie wybieramy ze wszystkich, także starszych i bez ceny na Cardmarket, a wersję specjalną bierzemy pod uwagę, gdy zwykłej nie ma na stanie."
+msgstr "In Polish shops we show the lowest in-stock price of the card's regular version without a grade, rated as on the card's page. We only count shops based in Poland. We leave out cards we can't link unambiguously to a Cardmarket price. The most expensive card in a Polish shop is picked from all cards, also older ones and those without a Cardmarket price; a special version counts when the regular one is not in stock."
 
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:404
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:1031
@@ -5668,8 +5668,8 @@ msgstr "Today's prices are for cards from the Sword & Shield era on (since Novem
 
 #: lib/tcg_cheap_web/live/expensive_cards_live.ex:636
 #, elixir-autogen, elixir-format
-msgid "Dziś najdroższa karta na stanie w sklepach, które śledzimy, to %{card} (%{number}, %{set}): od %{price} – %{shop}."
-msgstr "Today the most expensive card in stock in the shops we follow is %{card} (%{number}, %{set}): from %{price} – %{shop}."
+msgid "Dziś najdroższa karta na stanie w polskich sklepach, które śledzimy, to %{card} (%{details}): od %{price} – %{shop}."
+msgstr "Today the most expensive card in stock in the Polish shops we follow is %{card} (%{details}): from %{price} – %{shop}."
 
 #: lib/tcg_cheap_web/card_text.ex:24
 #, elixir-autogen, elixir-format
