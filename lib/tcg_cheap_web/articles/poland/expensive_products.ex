@@ -17,6 +17,7 @@ defmodule TcgCheapWeb.Articles.Poland.ExpensiveProducts do
   use TcgCheapWeb.Article
 
   alias TcgCheap.Sealed.{Priciest, ShopDirectory}
+  alias TcgCheapWeb.Article.Rows
   alias TcgCheapWeb.{ArticleText, Format, OfferComponents, Paths}
 
   # Ten rows are shown; the ranking is read deeper, because a shop abroad can
@@ -118,7 +119,7 @@ defmodule TcgCheapWeb.Articles.Poland.ExpensiveProducts do
       above: Enum.count(rows, &above_reference?/1),
       doubled: Enum.count(rows, &double_reference?/1),
       with_reference: Enum.count(rows, &(&1.reference != nil)),
-      tracked: length(directory.shops),
+      tracked: directory.shops |> Rows.read_shops(:sealed) |> length(),
       live: Enum.count(directory.shops, &(&1.sealed.in_stock > 0)),
       busiest: busiest(directory.shops),
       elsewhere: elsewhere(ranking.products, domestic),
@@ -291,7 +292,7 @@ defmodule TcgCheapWeb.Articles.Poland.ExpensiveProducts do
       %{
         label: "Sklepy z towarem",
         value: Format.number(live) <> " / " <> Format.number(tracked),
-        caption: "polskich sklepów",
+        caption: "polskich sklepów z produktami sealed",
         detail: nil
       }
     ]
