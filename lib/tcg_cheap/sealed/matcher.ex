@@ -1732,11 +1732,10 @@ defmodule TcgCheap.Sealed.Matcher do
         do: phrase
   end
 
-  defp phrase_in?(tokens, phrase) do
-    tokens
-    |> Enum.chunk_every(length(phrase), 1, :discard)
-    |> Enum.any?(&(&1 == phrase))
-  end
+  defp phrase_in?([_ | rest] = tokens, phrase),
+    do: List.starts_with?(tokens, phrase) or phrase_in?(rest, phrase)
+
+  defp phrase_in?([], _phrase), do: false
 
   # The longer set whose name holds the product's ("Prismatic Evolutions" over
   # "Evolutions"), or nil: the product is of that set, not the one the title
@@ -2390,16 +2389,37 @@ defmodule TcgCheap.Sealed.Matcher do
       |> String.replace(card_count_regex(), " ")
       |> String.replace(counted_paket_regex(), "\\1 booster")
 
-    @synonyms
-    |> Enum.reduce(padded, fn {from, to}, acc ->
-      String.replace(acc, " " <> from <> " ", " " <> to <> " ")
-    end)
+    padded
+    |> name_synonyms()
     |> japanese_code()
     |> String.split(" ", trim: true)
     |> Enum.map(&Map.get(@plurals, &1, &1))
     |> Enum.map(&if(&1 in @english_words, do: "english", else: &1))
     |> Enum.reject(&(&1 in @stopwords))
   end
+
+  # Each synonym's first word, its phrase and what replaces it, in order.
+  @synonym_rules for {from, to} <- @synonyms,
+                     do: {from |> String.split(" ") |> hd(), " #{from} ", " #{to} "}
+
+  # Applies the synonyms in order, each to what those before it made. A title
+  # holds few of their hundreds of phrases and searching it for every one was most
+  # of a rematch, so only a synonym whose first word the text has is searched for.
+  defp name_synonyms(text) do
+    {text, _words} =
+      Enum.reduce(@synonym_rules, {text, words(text)}, fn {first, from, to}, {text, words} ->
+        if is_map_key(words, first) do
+          replaced = String.replace(text, from, to)
+          {replaced, if(replaced == text, do: words, else: words(replaced))}
+        else
+          {text, words}
+        end
+      end)
+
+    text
+  end
+
+  defp words(text), do: text |> String.split(" ") |> Map.from_keys([])
 
   # The veto a title carries on its own, before any product is known: a negation
   # or a source word that reaches a unit phrase says the offer is not that
