@@ -29,14 +29,14 @@ defmodule TcgCheapWeb.ListingComponents do
     if offer && price != Format.price(Cards.Guide.primary(page).cheapest.price),
       do:
         gettext("Taniej w innej wersji (%{print}): %{price} – %{shop}",
-          print: print_note(offer, page.card.name),
+          print: print_note(offer, page.card),
           price: price,
           shop: card_shop_name(offer)
         )
   end
 
   @doc """
-  An offer's print of the named card: a patterned one by the pattern its title
+  An offer's print of the card: a patterned one by the pattern its title
   names ("wzór: Poké Ball"), one made for a release or a shop by that
   ("Prize Pack"), a stamped one by its stamp ("stempel: Pikachu", or "ze
   stemplem" when the title does not say whose or names only a release whose
@@ -48,12 +48,12 @@ defmodule TcgCheapWeb.ListingComponents do
   ("reverse holo, pierwsze wydanie"), and the copy without foil of a holo card by
   that (`TcgCheap.Cards.Guide.non_holo?/1`).
   """
-  @spec print_label(map(), String.t()) :: String.t()
-  def print_label(offer, card_name) do
+  @spec print_label(map(), map()) :: String.t()
+  def print_label(offer, card) do
     cond do
-      not first_edition?(offer) -> print_name(offer, card_name)
+      not first_edition?(offer) -> print_name(offer, card)
       offer.variant == :normal and not Cards.Guide.non_holo?(offer) -> gettext("pierwsze wydanie")
-      true -> print_name(offer, card_name) <> ", " <> gettext("pierwsze wydanie")
+      true -> print_name(offer, card) <> ", " <> gettext("pierwsze wydanie")
     end
   end
 
@@ -67,11 +67,11 @@ defmodule TcgCheapWeb.ListingComponents do
   defp named_print?(offer),
     do: offer.variant != :normal or first_edition?(offer) or Cards.Guide.non_holo?(offer)
 
-  defp print_name(%{variant: :special, title: title}, card_name) do
+  defp print_name(%{variant: :special, title: title}, card) do
     words =
       title
-      |> Cards.Matcher.print_words(card_name)
-      |> Cards.AscendedHeroes.name_print(card_name)
+      |> Cards.Matcher.print_words(card.name)
+      |> Cards.AscendedHeroes.name_print(card)
 
     cond do
       not Cards.Matcher.sealed?(words) -> special_print(words)
@@ -80,7 +80,7 @@ defmodule TcgCheapWeb.ListingComponents do
     end
   end
 
-  defp print_name(%{variant: variant} = offer, _card_name) do
+  defp print_name(%{variant: variant} = offer, _card) do
     if Cards.Guide.non_holo?(offer),
       do: gettext("bez holo"),
       else: card_variant_label(variant)
@@ -91,11 +91,11 @@ defmodule TcgCheapWeb.ListingComponents do
   in good condition: its print, unless it is the normal one, and the condition
   its title states ("reverse holo, Light Played"); nil when nothing does.
   """
-  @spec print_note(map(), String.t()) :: String.t() | nil
-  def print_note(offer, card_name) do
+  @spec print_note(map(), map()) :: String.t() | nil
+  def print_note(offer, card) do
     print =
       if named_print?(offer),
-        do: offer |> print_label(card_name) |> print_in_sentence(offer.variant)
+        do: offer |> print_label(card) |> print_in_sentence(offer.variant)
 
     notes = Enum.reject([print, condition_label(offer.condition)], &is_nil/1)
     if notes != [], do: Enum.join(notes, ", ")
@@ -134,7 +134,7 @@ defmodule TcgCheapWeb.ListingComponents do
     if Cards.Guide.misread_unknown?(page, answer),
       do: %{
         badge
-        | label: Format.capitalize_first(print_label(answer.cheapest, page.card.name))
+        | label: Format.capitalize_first(print_label(answer.cheapest, page.card))
       },
       else: badge
   end
@@ -411,7 +411,7 @@ defmodule TcgCheapWeb.ListingComponents do
         <div class="guide-product-copy">
           <h3 class="guide-product-name">{@row.card.name}</h3>
           <p class="guide-product-meta">
-            {card_meta(@row, @rarity?, @offer && offer_terms(@offer, @row.card.name))}
+            {card_meta(@row, @rarity?, @offer && offer_terms(@offer, @row.card))}
           </p>
         </div>
         <div :if={@offer} class="guide-product-deal">
@@ -441,8 +441,8 @@ defmodule TcgCheapWeb.ListingComponents do
 
   # The print and the stated condition the row's price is for, named as on the
   # card's own page.
-  defp offer_terms(offer, card_name) do
-    print = if named_print?(offer), do: print_label(offer, card_name)
+  defp offer_terms(offer, card) do
+    print = if named_print?(offer), do: print_label(offer, card)
     Enum.reject([print, condition_label(offer.condition)], &is_nil/1)
   end
 

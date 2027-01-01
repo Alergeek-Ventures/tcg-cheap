@@ -38,23 +38,20 @@ defmodule TcgCheap.Cards.AscendedHeroes do
                 into: %{},
                 do: {name, pattern}
 
-  @title ~r/\b(ascended heroes|me0?2 5|asc|\d{3} 217)\b/
   @pattern_words ~r/\b((poke|friend|love|quick|dusk|master)\s*ball|ball pattern|reverse ball|rocket reverse)\b/
 
   @doc """
   The words of a title that describe the print (`TcgCheap.Cards.Matcher.print_words/2`)
   with the pattern named as the card's own; those of another set's card unchanged.
   """
-  @spec name_print(String.t(), String.t()) :: String.t()
-  def name_print(words, card_name) do
-    if Regex.match?(@title, words) do
-      words
-      |> String.replace(@pattern_words, pattern(card_name) || "\\0")
-      |> String.replace("galaxy holo", "cosmos holo")
-    else
-      words
-    end
+  @spec name_print(String.t(), map()) :: String.t()
+  def name_print(words, %{tcgdex_id: "me02.5-" <> _number, name: name}) do
+    words
+    |> String.replace(@pattern_words, pattern(name) || "\\0")
+    |> String.replace("galaxy holo", "cosmos holo")
   end
+
+  def name_print(words, _card), do: words
 
   defp pattern("Team Rocket's " <> _name), do: "rocket reverse"
 
