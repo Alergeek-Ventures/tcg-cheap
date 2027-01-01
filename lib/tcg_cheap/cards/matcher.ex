@@ -103,11 +103,12 @@ defmodule TcgCheap.Cards.Matcher do
   # ("Snowflake"), store events ("GameStop", "Thank you"), tournament
   # placements ("TOP 32"), the decks' and blisters' cracked ice foil,
   # promos in another foil than the set's card ("Alternate Holo Promo"), the
-  # non-holo copies only theme decks hold and Pokémon GO's peelable Ditto.
+  # non-holo copies only theme decks hold, Pokémon GO's peelable Ditto and the
+  # Battle Academy cards, which print their deck's symbol.
   defp special_regex,
     do:
       CompiledRegex.get(fn ->
-        ~r/\b((poke|master|quick|dusk|friend|love)\s*ball(pattern)?|ball pattern|energy\s*(symbol|pattern)|stamped|stamp|cosmos?|tinsel|cosmic holo|galaxy holo|galactic holo|holo energy pattern|rocket reverse|prize pack|pps\s*\d+|pokemon day|snowflake|gamestop|cracked ice|theme deck exclusive|alt(ernate)? holo|thank you|peelable|top\s*(4|8|16|32|64|128))\b/
+        ~r/\b((poke|master|quick|dusk|friend|love)\s*ball(pattern)?|ball pattern|energy\s*(symbol|pattern)|stamped|stamp|cosmos?|tinsel|cosmic holo|galaxy holo|galactic holo|holo energy pattern|rocket reverse|prize pack|pps\s*\d+|pokemon day|snowflake|gamestop|cracked ice|theme deck exclusive|deck \w+ symbol|alt(ernate)? holo|thank you|peelable|top\s*(4|8|16|32|64|128))\b/
       end)
 
   # Celebrations' Classic Collection is 25 reprints of older cards, and shops
@@ -526,12 +527,20 @@ defmodule TcgCheap.Cards.Matcher do
       |> without_promo_foil(card.set)
 
     Map.merge(parsed, %{
-      not_a_card: Regex.match?(not_card_regex(), residual),
+      not_a_card: Regex.match?(not_card_regex(), without_deck_symbol(residual, parsed)),
       variant: card_variant(parsed, residual, card.set)
     })
   end
 
   defp with_card_print(parsed, _agreed, _index), do: parsed
+
+  # "Great Ball - 164/202 - Pikachu Deck (Pikachu Symbol 29)" is a card of a
+  # Battle Academy deck, not the deck. The symbol's number is not the card's, so
+  # a title with no other names no card.
+  defp without_deck_symbol(words, %{number_evidence: %{code: nil, fraction: nil}}), do: words
+
+  defp without_deck_symbol(words, _parsed),
+    do: Regex.replace(CompiledRegex.get(fn -> ~r/\bdeck (?=\w+ symbol\b)/ end), words, " ")
 
   defp card_variant(parsed, residual, set) do
     if set_promo?(residual, set),
