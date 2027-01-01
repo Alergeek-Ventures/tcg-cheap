@@ -245,12 +245,8 @@ defmodule TcgCheap.Sealed.Matcher do
     # A Japanese booster box is labelled "Mega Expansion Pack" (拡張パック) as a
     # category; the set's own name follows it.
     {"mega expansion pack", ""},
-    # So is a Scarlet & Violet set; a bare "Expansion Pack" is the 1996 one.
-    {"scarlet and violet expansion pack", "scarlet and violet"},
     # The set is "Triplet Beat".
     {"triple beat", "triplet beat"},
-    # A line break left in a title ("Pokemon <br> Collection").
-    {"br", ""},
     # A Chinese "Coin Collection Box" is what Cardmarket calls a Coin Set.
     {"coin collection box", "coin set"},
     {"kinesisk", "chinese"},
@@ -570,7 +566,7 @@ defmodule TcgCheap.Sealed.Matcher do
   defp packs_regex,
     do:
       CompiledRegex.get(fn ->
-        ~r/\(\s*(?:[2-9]|\d{2,3})\s*(?:booster(?:ów|ow|y|s)?|paczek|paczki|packs?|paket|szt\.?|sztuk)?\s*\)|(?<![\w.,])(?:[2-9]|\d{2,3})[\s\p{Pd}]*(?:booster(?:ów|ow|y|s)|paczek|paczki|packs?|paket)(?!\w)/iu
+        ~r/\(\s*(?:[2-9]|\d{2,3})\s*(?:st\s+boosters?|booster(?:ów|ow|y|s)?|paczek|paczki|packs?|paket|szt\.?|sztuk)?\s*\)|(?<![\w.,])(?:[2-9]|\d{2,3})[\s\p{Pd}]*(?:booster(?:ów|ow|y|s)|paczek|paczki|packs?|paket)(?!\w)/iu
       end)
 
   # Swedish "3-paket", "36 paket": the count names booster packs, the unit a
@@ -711,8 +707,10 @@ defmodule TcgCheap.Sealed.Matcher do
     "crochet"
   ]
 
-  # The "Illustration Rare Metal Deck Box Set" is a product of the catalogue.
-  defp metal_deck_box_regex, do: CompiledRegex.get(fn -> ~r/ metal deck box / end)
+  # The "Illustration Rare Metal Deck Box Set" is a product of the catalogue, and
+  # the Chinese Luxury Sets are sold as a "Metal Deck Box" too.
+  defp metal_deck_box_regex,
+    do: CompiledRegex.get(fn -> ~r/ metal deck box / end)
 
   # Polish, Swedish, Hungarian, Dutch, Portuguese and Czech word stems for damaged, opened or
   # used items ("uszkodzone", "otwarty", "używany", "Förpackningsskada", "kartongskadad",
@@ -780,10 +778,18 @@ defmodule TcgCheap.Sealed.Matcher do
   # Pack counts such as "(36)" or "(10 boosterów)" say nothing about identity
   # (but for 18, see `half_display/1`).
   defp pack_count_regex,
-    do: CompiledRegex.get(fn -> ~r/\(\s*\d{1,3}\s*(?:st\s+)?[[:alpha:]]*\s*\)/iu end)
+    do: CompiledRegex.get(fn -> ~r/\(\s*\d{1,3}\s*(?:st\s+boosters?|[[:alpha:]]*)\s*\)/iu end)
 
-  # Swedish "5 kort", "(4-kort)": the cards in a pack, not the 4 of "Vol. 4".
-  defp card_count_regex, do: CompiledRegex.get(fn -> ~r/ \d{1,2} kort / end)
+  # Swedish "4 kort", "(4-kort)": the cards in a Gem Pack, not the 4 of "Vol. 4".
+  # Other counts tell boosters apart ("Booster (6 Cards)").
+  defp card_count_regex, do: CompiledRegex.get(fn -> ~r/ 4 kort / end)
+
+  # A Japanese set is labelled "Scarlet & Violet Expansion Pack"; a bare
+  # "Expansion Pack" is the 1996 set.
+  defp expansion_label_regex,
+    do: CompiledRegex.get(fn -> ~r/\b(scarlet\s*(?:&|and)\s*violet\W+)expansion pack\b/iu end)
+
+  defp line_break_regex, do: CompiledRegex.get(fn -> ~r/<br\s*\/?>/i end)
   @collection_words MapSet.new(~w(box collection))
   defp usa_regex, do: CompiledRegex.get(fn -> ~r/\busa\b/i end)
   defp case_units_regex, do: CompiledRegex.get(fn -> ~r/\A\d{1,2}\z/ end)
@@ -1972,6 +1978,7 @@ defmodule TcgCheap.Sealed.Matcher do
     tokens =
       title
       |> String.replace(pack_count_regex(), &half_display/1)
+      |> String.replace(expansion_label_regex(), "\\1")
       |> tokens()
       |> drop_series_base()
       |> strip_series(sets)
@@ -1989,17 +1996,19 @@ defmodule TcgCheap.Sealed.Matcher do
   # A display counted by its boosters is the booster box: German "30er Display",
   # "Display 30 Boosters" and a Chinese "Jumbo Display", when the title names no
   # other kind of product ("Mini Tin 10er Display", "Coin Set 30er Display").
-  # An 18 stays, as in `half_display/1`.
+  # Nor when the pack is taken out of it ("Booster aus 36er Display"). A count
+  # below ten is no booster box's, but for the Jumbo one's six. An 18 stays, as in
+  # `half_display/1`.
   @display_companions MapSet.new(
                         ~w(booster box display jumbo pack super jp korean chinese sch tch thai indonesian german french italian spanish portuguese english 30th)
                       )
-  @other_contents ~w(set badge coin)
+  @no_display ~w(set badge coin aus vom)
 
   defp counted_display(tokens) do
     kinds = MapSet.intersection(MapSet.new(tokens), @qualifiers)
 
     if "display" in tokens and MapSet.subset?(kinds, @display_companions) and
-         not Enum.any?(@other_contents, &(&1 in tokens)),
+         not Enum.any?(@no_display, &(&1 in tokens)),
        do: name_booster_box(tokens),
        else: tokens
   end
@@ -2015,7 +2024,7 @@ defmodule TcgCheap.Sealed.Matcher do
   defp counted_display_regex,
     do:
       CompiledRegex.get(fn ->
-        ~r/\b(?:(18)|\d{1,2}) er display\b|\bdisplay (?:(18)|\d{1,2}) booster\b/
+        ~r/\b(?:(18)|\d{2}) er display\b|\bdisplay (?:(18)|\d{2}) booster\b/
       end)
 
   # "Collection Houndstone ex" alone is the "Houndstone ex Box".
@@ -2362,6 +2371,7 @@ defmodule TcgCheap.Sealed.Matcher do
   def tokens(text) do
     normalized =
       text
+      |> String.replace(line_break_regex(), " ")
       |> String.replace(terminal_german_regex(), " deutsch")
       |> String.replace(bracket_regex(), &name_bracketed_editions/1)
       |> name_english_mark()
@@ -2467,7 +2477,7 @@ defmodule TcgCheap.Sealed.Matcher do
     words = title |> title_clauses() |> List.flatten()
 
     Enum.find_value(Enum.with_index(words), fn {word, at} ->
-      word in ["from", "uit", "aus"] && phrase_after(words, at + 1, length(words))
+      word in ["from", "uit"] && phrase_after(words, at + 1, length(words))
     end)
   end
 
