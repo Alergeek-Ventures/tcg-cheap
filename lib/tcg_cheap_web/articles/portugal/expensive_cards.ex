@@ -144,6 +144,8 @@ defmodule TcgCheapWeb.Articles.Portugal.ExpensiveCards do
     }
   end
 
-  defp singles_caption(1), do: "em stock de %{shops} loja portuguesa"
-  defp singles_caption(_count), do: "em stock de %{shops} lojas portuguesas"
+  # Read on from the number of shops with cards in stock above it: "1 loja
+  # portuguesa com stock", "2 com stock, de 3 lojas portuguesas".
+  defp singles_caption(1), do: "loja portuguesa com stock"
+  defp singles_caption(_count), do: "com stock, de %{shops} lojas portuguesas"
 end
