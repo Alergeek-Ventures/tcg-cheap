@@ -17,8 +17,9 @@ defmodule TcgCheap.Sealed.ShopFeed.StackrTcg do
   fails the fetch unless its tiles are at least the products that record has in
   stock and each badge says what the record does. "Sold out", "Coming soon" and
   "Awaiting stock" are the shop's words for a product it does not have; any
-  other badge fails the page, as do a tile that cannot be read and a record the
-  shop marks as last known instead of current.
+  other badge fails the page, as do a tile that cannot be read, a product whose
+  stock the record does not know and a record the shop marks as last known
+  instead of current.
 
   A product's id can be longer than a shop product id may be, so an offer's id
   is a hash of it. The page carries no EAN. See `TcgCheap.Sealed.ShopFeed` for
@@ -54,7 +55,11 @@ defmodule TcgCheap.Sealed.ShopFeed.StackrTcg do
         {:error, :stale_stock}
 
       {:ok, %{"stock" => %{} = stock}} when stock != %{} ->
-        {:ok, Map.new(stock, &quantity/1)}
+        quantities = Enum.map(stock, &quantity/1)
+
+        if Enum.all?(quantities),
+          do: {:ok, Map.new(quantities)},
+          else: {:error, :unrecognised_listing}
 
       _ ->
         {:error, :unrecognised_listing}
@@ -65,7 +70,9 @@ defmodule TcgCheap.Sealed.ShopFeed.StackrTcg do
        when is_integer(quantity),
        do: {id, quantity}
 
-  defp quantity({id, _record}), do: {id, 0}
+  defp quantity({id, %{"status" => "out_of_stock"}}), do: {id, 0}
+  # The shop also knows an "unknown" state, which proves nothing.
+  defp quantity(_unclear), do: nil
 
   defp products(document, stock) do
     products = document |> Floki.find("article.product-card") |> Enum.map(&product(&1, stock))
@@ -86,13 +93,14 @@ defmodule TcgCheap.Sealed.ShopFeed.StackrTcg do
     with {:ok, quantity} <- Map.fetch(stock, slug),
          ^quantity <- tile |> text(".product-stock-badge, .arrival-sticker") |> badge(),
          name when is_binary(name) <- text(tile, "h3"),
+         "/" <> _ = path <- HtmlListing.attr(tile, "h3 a", "href"),
          [kind, _ | _] = details <- String.split(text(tile, ".product-info p") || "", " · "),
          [_, price] <- Regex.run(@price, text(tile, "strong.price") || "") do
       %{
         slug: slug,
         id: hash(slug),
         title: title(name, kind, List.last(details)),
-        path: HtmlListing.attr(tile, "h3 a", "href"),
+        path: path,
         image: HtmlListing.attr(tile, "img", "src"),
         price: String.replace(price, ",", ""),
         in_stock: quantity > 0
