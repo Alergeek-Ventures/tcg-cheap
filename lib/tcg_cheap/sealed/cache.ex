@@ -11,6 +11,11 @@ defmodule TcgCheap.Sealed.Cache do
   yet (after a start, see `TcgCheap.Sealed.CacheWarmup`) makes its readers wait,
   one of them reading it and the others waiting for its result.
 
+  A value is never read from another entry's expired one: the read of an entry
+  that fetches others waits for those that have expired. Otherwise an entry and
+  the one it is made from, expiring together, would keep the old figures for
+  another 10 minutes.
+
   An expired entry may be old: on a quiet site nobody finds it expired for
   hours. `reread_all/0` therefore reads every entry again when a job that
   changes what they are read from has finished
@@ -29,8 +34,9 @@ defmodule TcgCheap.Sealed.Cache do
   @spec cached_for_ms() :: pos_integer()
   def cached_for_ms, do: @cached_for_ms
 
-  # Set in the process of `reread_all/0` to the time its run began: an entry
-  # read before that is not fresh there, whatever its expiry says.
+  # Set in a process that reads entries to the earliest time an entry it uses
+  # may have been read at: when its run began in `reread_all/0`, the cache's
+  # lifetime ago in the read of one entry. An older one is read again first.
   @rereading {__MODULE__, :rereading_since}
 
   @doc """
@@ -166,9 +172,25 @@ defmodule TcgCheap.Sealed.Cache do
   end
 
   defp read_and_store(key, read, now) do
-    value = read.()
+    value = read_from_fresh(read, now)
     store(key, value, read, now)
     value
+  end
+
+  # The entries this read fetches are read again when expired. Within another
+  # entry's read, or `reread_all/0`, that one's time holds.
+  defp read_from_fresh(read, now) do
+    if rereading?() do
+      read.()
+    else
+      Process.put(@rereading, now - @cached_for_ms)
+
+      try do
+        read.()
+      after
+        Process.delete(@rereading)
+      end
+    end
   end
 
   # Under the lock: the reader that held it before may have read it already.
