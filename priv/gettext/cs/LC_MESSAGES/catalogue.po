@@ -181,22 +181,22 @@ msgstr[2] "Gem Pack Vol. 7 (4 holo karty)"
 msgid "losowe Brave Stars (5 kart, co najmniej 10 z każdej podserii)"
 msgid_plural "losowe Brave Stars (5 kart, co najmniej 10 z każdej podserii)"
 msgstr[0] "Brave Stars (náhodný, 5 karet, alespoň 10 z každé podsérie)"
-msgstr[1] "Brave Stars (náhodný, 5 karet, alespoň 10 z každé podsérie)"
-msgstr[2] "Brave Stars (náhodný, 5 karet, alespoň 10 z každé podsérie)"
+msgstr[1] "Brave Stars (náhodné, 5 karet, alespoň 10 z každé podsérie)"
+msgstr[2] "Brave Stars (náhodných, 5 karet, alespoň 10 z každé podsérie)"
 
 #. booster
 msgid "losowe Brave Stars (jumbo, 25 kart)"
 msgid_plural "losowe Brave Stars (jumbo, 25 kart)"
 msgstr[0] "Brave Stars (náhodný, jumbo, 25 karet)"
-msgstr[1] "Brave Stars (náhodný, jumbo, 25 karet)"
-msgstr[2] "Brave Stars (náhodný, jumbo, 25 karet)"
+msgstr[1] "Brave Stars (náhodné, jumbo, 25 karet)"
+msgstr[2] "Brave Stars (náhodných, jumbo, 25 karet)"
 
 #. booster
 msgid "losowy Primordial Arts (jumbo, 25 kart)"
 msgid_plural "losowy Primordial Arts (jumbo, 25 kart)"
 msgstr[0] "Primordial Arts (náhodný, jumbo, 25 karet)"
-msgstr[1] "Primordial Arts (náhodný, jumbo, 25 karet)"
-msgstr[2] "Primordial Arts (náhodný, jumbo, 25 karet)"
+msgstr[1] "Primordial Arts (náhodné, jumbo, 25 karet)"
+msgstr[2] "Primordial Arts (náhodných, jumbo, 25 karet)"
 
 #. booster
 msgid "Mega Brave (2 booster boxy)"
@@ -430,7 +430,10 @@ msgstr[2] "červených obálek (hongbao)"
 
 #. contents item
 msgid "display 36 boosterów Pitch Black"
-msgstr "display 36 boosterů Pitch Black"
+msgid_plural "display 36 boosterów Pitch Black"
+msgstr[0] "display 36 boosterů Pitch Black"
+msgstr[1] "displaye 36 boosterů Pitch Black"
+msgstr[2] "displayů 36 boosterů Pitch Black"
 
 #. contents item
 msgid "dodatkowe karty Trenera"
@@ -1920,7 +1923,10 @@ msgstr "novoroční magnet na lednici"
 
 #. contents item
 msgid "pakiet ewolucji (23 karty)"
-msgstr "evoluční balíček (23 karet)"
+msgid_plural "pakiet ewolucji (23 karty)"
+msgstr[0] "evoluční balíček (23 karet)"
+msgstr[1] "evoluční balíčky (23 karet)"
+msgstr[2] "evolučních balíčků (23 karet)"
 
 #. contents item
 msgid "pakiet ulepszający talię (15 kart)"
@@ -1940,7 +1946,10 @@ msgstr "papírový rámeček na kartu (zelený)"
 
 #. contents item
 msgid "papierowy stojak na 3 karty"
-msgstr "papírový stojánek na 3 karty"
+msgid_plural "papierowy stojak na 3 karty"
+msgstr[0] "papírový stojánek na 3 karty"
+msgstr[1] "papírové stojánky na 3 karty"
+msgstr[2] "papírových stojánků na 3 karty"
 
 #. contents item
 msgid "Pikachu eraser"
@@ -1990,7 +1999,10 @@ msgstr "přívěsek na klíče s držákem na kartu Pokémon"
 
 #. contents item
 msgid "poradnik dla początkujących"
-msgstr "příručka pro začátečníky"
+msgid_plural "poradnik dla początkujących"
+msgstr[0] "příručka pro začátečníky"
+msgstr[1] "příručky pro začátečníky"
+msgstr[2] "příruček pro začátečníky"
 
 #. contents item
 msgid "porcelanowy talerz z metalowym stojakiem"
@@ -2936,8 +2948,8 @@ msgstr "přívěsek s Pikachu"
 msgid "losowe Azure Shadow (5 kart, co najmniej 10 z każdej podserii)"
 msgid_plural "losowe Azure Shadow (5 kart, co najmniej 10 z każdej podserii)"
 msgstr[0] "Azure Shadow (náhodný, 5 karet, alespoň 10 z každé podsérie)"
-msgstr[1] "Azure Shadow (náhodný, 5 karet, alespoň 10 z každé podsérie)"
-msgstr[2] "Azure Shadow (náhodný, 5 karet, alespoň 10 z každé podsérie)"
+msgstr[1] "Azure Shadow (náhodné, 5 karet, alespoň 10 z každé podsérie)"
+msgstr[2] "Azure Shadow (náhodných, 5 karet, alespoň 10 z každé podsérie)"
 
 #. booster
 msgid "Radiant Energy Vol. 3 (2 losowe karty)"
@@ -3100,11 +3112,17 @@ msgstr[2] "náhodných karet ze setu Trick or Trade 2022"
 
 #. contents item
 msgid "losowa karta z 10-kartowego zestawu Meowth's Little Tricks"
-msgstr "náhodná karta ze sady 10 karet Meowth's Little Tricks"
+msgid_plural "losowa karta z 10-kartowego zestawu Meowth's Little Tricks"
+msgstr[0] "náhodná karta ze sady 10 karet Meowth's Little Tricks"
+msgstr[1] "náhodné karty ze sady 10 karet Meowth's Little Tricks"
+msgstr[2] "náhodných karet ze sady 10 karet Meowth's Little Tricks"
 
 #. contents item
 msgid "losowa karta ze stemplem Play! Pokémon"
-msgstr "náhodná karta s razítkem Play! Pokémon"
+msgid_plural "losowa karta ze stemplem Play! Pokémon"
+msgstr[0] "náhodná karta s razítkem Play! Pokémon"
+msgstr[1] "náhodné karty s razítkem Play! Pokémon"
+msgstr[2] "náhodných karet s razítkem Play! Pokémon"
 
 #. contents item
 msgid "losowy metalowy magnes-puzzle z Pokémonem (1 z 78)"
@@ -3444,3 +3462,7 @@ msgstr "guma s Eevee"
 #. retail deal note
 msgid "tylko online; losowy wariant (Meganium, Feraligatr lub Emboar); do wyczerpania zapasów"
 msgstr "pouze online; náhodná varianta (Meganium, Feraligatr nebo Emboar); do vyprodání zásob"
+
+#. contents item
+msgid "ramka ekspozycyjna Charizard"
+msgstr "vystavovací rámeček Charizard"
