@@ -270,10 +270,18 @@ defmodule TcgCheap.Bot do
   @doc """
   The reason for a request that ended without a response: `{:transport, cause}`,
   the cause as the exception names it (`:timeout`, `:closed`, `:nxdomain`,
-  `{:tls_alert, _}`), or the exception's module when it names none.
+  `{:tls_alert, _}`), or the exception's module when it names none. Of an HTTP
+  protocol error only the kind is kept: its details can quote headers and data.
   """
   @spec transport_failure(Exception.t()) :: {:transport, term()}
-  def transport_failure(%{reason: cause}), do: {:transport, cause}
+  def transport_failure(%Req.TransportError{reason: cause}), do: {:transport, cause}
+
+  def transport_failure(%Req.HTTPError{reason: cause}) when is_tuple(cause),
+    do: {:transport, elem(cause, 0)}
+
+  def transport_failure(%Req.HTTPError{reason: cause}) when is_atom(cause),
+    do: {:transport, cause}
+
   def transport_failure(%module{}), do: {:transport, module}
 
   # RFC 9309 says a crawler parses at least 500 KiB and may ignore the rest, so
