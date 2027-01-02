@@ -816,6 +816,7 @@ defmodule TcgCheapWeb.PageMarkdown do
   def single(seo, page, history) do
     card = page.card
     today = Date.utc_today()
+    stamped = stamped_lines(page)
 
     page(seo, today, [
       if(singles?(),
@@ -824,10 +825,15 @@ defmodule TcgCheapWeb.PageMarkdown do
             gettext("Ceny"),
             list(
               Enum.flat_map(offered_answers(page), &single_answers(&1, page)) ++
-                [unoffered_trend(page), first_edition_trend(page), old_card_note(page)]
+                [unoffered_trend(page), first_edition_trend(page)] ++
+                stamped ++ [old_card_note(page, stamped)]
             )
           ),
-        else: section("Cardmarket", [cardmarket_trend(page), old_card_note(page)])
+        else:
+          section(
+            "Cardmarket",
+            [cardmarket_trend(page)] ++ stamped ++ [old_card_note(page, stamped)]
+          )
       ),
       history_section(history, Cards.Guide.primary(page).variant),
       section(
@@ -896,8 +902,8 @@ defmodule TcgCheapWeb.PageMarkdown do
   # different condition and graded ones, as the most expensive cards page says.
   # The warning follows the Cardmarket figure the page writes, not one it
   # leaves out.
-  defp old_card_note(%{card: card} = page) do
-    if Expensive.old_card?(card) and cardmarket_shown?(page) do
+  defp old_card_note(%{card: card} = page, stamped) do
+    if Expensive.old_card?(card) and (cardmarket_shown?(page) or stamped != []) do
       CardText.old_card_note()
     end
   end
@@ -946,21 +952,44 @@ defmodule TcgCheapWeb.PageMarkdown do
     if page.offers != [], do: section(gettext("Oferty"), card_offers_table(page, today))
   end
 
-  defp cardmarket_trend(%{price: price, rate: rate, market: market}) do
+  defp cardmarket_trend(%{price: price, rate: rate, market: market} = page) do
     trend = price && price.trend
 
     case Market.in_market(trend, rate, market) do
-      nil ->
-        gettext("Brak ceny Cardmarket.")
+      nil -> no_cardmarket_price(page)
+      value -> trend_sentence(value, trend)
+    end
+  end
 
-      value ->
-        if Region.current().market.currency == "EUR",
-          do: gettext("Trend Cardmarket: %{price}, bez dostawy.", price: Format.price(value)),
-          else:
-            gettext("Trend Cardmarket: %{price} (%{eur}), bez dostawy.",
-              price: Format.price(value),
-              eur: Format.eur(trend)
-            )
+  # Beside a stamped version's price, it is the ordinary card that has none.
+  defp no_cardmarket_price(page) do
+    if Cards.Guide.stamped_prices(page) == [],
+      do: gettext("Brak ceny Cardmarket."),
+      else:
+        "#{Format.capitalize_first(gettext("zwykła karta"))}: #{gettext("Brak ceny Cardmarket.")}"
+  end
+
+  defp trend_sentence(value, eur) do
+    if Region.current().market.currency == "EUR",
+      do: gettext("Trend Cardmarket: %{price}, bez dostawy.", price: Format.price(value)),
+      else:
+        gettext("Trend Cardmarket: %{price} (%{eur}), bez dostawy.",
+          price: Format.price(value),
+          eur: Format.eur(eur)
+        )
+  end
+
+  # The card's stamped versions, and how to recognise one, as on the HTML page.
+  defp stamped_lines(page) do
+    case Cards.Guide.stamped_prices(page) do
+      [] ->
+        []
+
+      versions ->
+        Enum.map(
+          versions,
+          &"#{Format.capitalize_first(CardText.stamp_label(&1.stamp))}. #{trend_sentence(&1.price, &1.eur)}"
+        ) ++ [CardText.stamp_note()]
     end
   end
 

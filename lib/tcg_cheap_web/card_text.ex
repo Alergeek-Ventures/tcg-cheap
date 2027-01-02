@@ -1,8 +1,9 @@
 defmodule TcgCheapWeb.CardText do
   @moduledoc """
   The sentences that read the same on every page that prices a card: what an
-  old card's Cardmarket trend does and does not say. The card page, its
-  Markdown version and the most expensive cards page show them.
+  old card's Cardmarket trend does and does not say, and what its stamped
+  versions are called. The card page, its Markdown version and the most
+  expensive cards page show them.
 
   The example is the one the ranking's note records, kept beside the era it
   belongs to (`TcgCheap.Cards.Expensive.old_card_example/0`): it is a
@@ -38,6 +39,25 @@ defmodule TcgCheapWeb.CardText do
       example()
     )
   end
+
+  @doc """
+  A stamped version's name (`TcgCheap.Cards.StampedVersions`). Most stamps are
+  names or words printed on the card, the same in every language.
+  """
+  @spec stamp_label(String.t()) :: String.t()
+  def stamp_label(stamp) do
+    names = stamp |> String.split(", ") |> Enum.map_join(", ", &stamp_name/1)
+    gettext("stempel: %{stamp}", stamp: names)
+  end
+
+  defp stamp_name("Set logo"), do: gettext("logo zestawu")
+  defp stamp_name("Snowflake"), do: gettext("płatek śniegu")
+  defp stamp_name(name), do: name
+
+  @doc "How to tell a stamped version from the ordinary card."
+  @spec stamp_note() :: String.t()
+  def stamp_note,
+    do: gettext("Stempel to nadrukowany na karcie znak lub napis, którego zwykła karta nie ma.")
 
   defp example do
     %{trend_eur: trend, cheapest_eur: cheapest, recorded_on: recorded_on} =

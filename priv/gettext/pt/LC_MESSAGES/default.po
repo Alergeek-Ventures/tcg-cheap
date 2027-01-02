@@ -1719,6 +1719,26 @@ msgstr "Em média, sai-te por"
 msgid "Cardmarket nie podaje osobnej ceny specjalnych wersji, więc ich nie oceniamy."
 msgstr "O Cardmarket não tem um preço próprio para as versões especiais, por isso não as avaliamos."
 
+#: lib/tcg_cheap_web/card_text.ex
+#, elixir-autogen, elixir-format
+msgid "logo zestawu"
+msgstr "logótipo da expansão"
+
+#: lib/tcg_cheap_web/card_text.ex
+#, elixir-autogen, elixir-format
+msgid "Stempel to nadrukowany na karcie znak lub napis, którego zwykła karta nie ma."
+msgstr "O carimbo é um símbolo ou texto impresso na carta que a carta normal não tem."
+
+#: lib/tcg_cheap_web/live/single_live.ex
+#, elixir-autogen, elixir-format
+msgid "zwykła karta"
+msgstr "carta normal"
+
+#: lib/tcg_cheap_web/live/single_live.ex
+#, elixir-autogen, elixir-format
+msgid "Ofert specjalnych wersji nie porównujemy z cenami na Cardmarket, więc ich nie oceniamy."
+msgstr "Não comparamos as ofertas de versões especiais com os preços do Cardmarket, por isso não as avaliamos."
+
 #: lib/tcg_cheap_web/components/listing_components.ex:17
 #, elixir-autogen, elixir-format
 msgid "Wzór specjalny"

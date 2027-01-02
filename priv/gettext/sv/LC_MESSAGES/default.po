@@ -1721,6 +1721,26 @@ msgstr "Du får det i snitt för"
 msgid "Cardmarket nie podaje osobnej ceny specjalnych wersji, więc ich nie oceniamy."
 msgstr "Cardmarket har inget eget pris för specialvarianter, så vi bedömer dem inte."
 
+#: lib/tcg_cheap_web/card_text.ex
+#, elixir-autogen, elixir-format
+msgid "logo zestawu"
+msgstr "setets logga"
+
+#: lib/tcg_cheap_web/card_text.ex
+#, elixir-autogen, elixir-format
+msgid "Stempel to nadrukowany na karcie znak lub napis, którego zwykła karta nie ma."
+msgstr "Stämpeln är ett märke eller en text som är tryckt på kortet och som det vanliga kortet saknar."
+
+#: lib/tcg_cheap_web/live/single_live.ex
+#, elixir-autogen, elixir-format
+msgid "zwykła karta"
+msgstr "vanligt kort"
+
+#: lib/tcg_cheap_web/live/single_live.ex
+#, elixir-autogen, elixir-format
+msgid "Ofert specjalnych wersji nie porównujemy z cenami na Cardmarket, więc ich nie oceniamy."
+msgstr "Vi jämför inte erbjudanden om specialvarianter med priserna på Cardmarket, så vi bedömer dem inte."
+
 #: lib/tcg_cheap_web/components/listing_components.ex:17
 #, elixir-autogen, elixir-format
 msgid "Wzór specjalny"

@@ -1754,6 +1754,26 @@ msgstr "Vytažení stojí průměrně"
 msgid "Cardmarket nie podaje osobnej ceny specjalnych wersji, więc ich nie oceniamy."
 msgstr "Cardmarket neuvádí samostatnou cenu speciálních variant, proto je nehodnotíme."
 
+#: lib/tcg_cheap_web/card_text.ex
+#, elixir-autogen, elixir-format
+msgid "logo zestawu"
+msgstr "logo setu"
+
+#: lib/tcg_cheap_web/card_text.ex
+#, elixir-autogen, elixir-format
+msgid "Stempel to nadrukowany na karcie znak lub napis, którego zwykła karta nie ma."
+msgstr "Razítko je znak nebo nápis natištěný na kartě, který běžná karta nemá."
+
+#: lib/tcg_cheap_web/live/single_live.ex
+#, elixir-autogen, elixir-format
+msgid "zwykła karta"
+msgstr "běžná karta"
+
+#: lib/tcg_cheap_web/live/single_live.ex
+#, elixir-autogen, elixir-format
+msgid "Ofert specjalnych wersji nie porównujemy z cenami na Cardmarket, więc ich nie oceniamy."
+msgstr "Nabídky speciálních variant neporovnáváme s cenami na Cardmarketu, proto je nehodnotíme."
+
 #: lib/tcg_cheap_web/components/listing_components.ex:17
 #, elixir-autogen, elixir-format
 msgid "Wzór specjalny"

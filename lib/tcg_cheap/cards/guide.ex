@@ -2,7 +2,20 @@ defmodule TcgCheap.Cards.Guide do
   @moduledoc "Bounded, local read models for public English single-card pages."
   import Ecto.Query
   alias TcgCheap.Cards
-  alias TcgCheap.Cards.{Bands, Card, Expensive, Image, Matcher, Offer, Price, Reference, Set}
+
+  alias TcgCheap.Cards.{
+    Bands,
+    Card,
+    Expensive,
+    Image,
+    Matcher,
+    Offer,
+    Price,
+    Reference,
+    Set,
+    StampedVersions
+  }
+
   alias TcgCheap.{Repo, Storage}
 
   alias TcgCheap.Sealed.{Cache, Catalogue, ExpansionLogo, Expansions, Market, PriceGuide, Shops}
@@ -1028,15 +1041,46 @@ defmodule TcgCheap.Cards.Guide do
   @doc """
   The ordinary print's Cardmarket trend in the market's currency, without
   delivery, beside an answer that is a special print: no Cardmarket price is
-  that print's own, and its price says nothing of the ordinary card's. Nil for
-  another answer and without a trend.
+  that print's own, and its price says nothing of the ordinary card's. Also
+  beside a reverse holo where the card has stamped prices, which are to be read
+  against the ordinary card's. Nil for another answer and without a trend.
   """
   @spec ordinary_trend(map()) :: Decimal.t() | nil
   def ordinary_trend(%{price: price} = page) do
     answer = primary(page)
 
-    if answer.variant == :special and answer.cheapest != nil,
-      do: Market.in_market(price && price.trend, page.rate, page.market)
+    if answer.cheapest != nil and
+         (answer.variant == :special or
+            (answer.variant == :reverse and stamped_prices(page) != [])),
+       do: Market.in_market(price && price.trend, page.rate, page.market)
+  end
+
+  @doc """
+  The card's stamped versions Cardmarket prices as products of their own
+  (`StampedVersions`), each with its trend in EUR (`eur`) and in the market's
+  currency without delivery (`price`); those without a price are left out. They
+  stand beside the card's own price and feed nothing else: no verdict, list,
+  total or history reads them.
+  """
+  @spec stamped_prices(map()) :: [
+          %{cardmarket_id: pos_integer(), stamp: String.t(), eur: Decimal.t(), price: Decimal.t()}
+        ]
+  def stamped_prices(%{card: card, rate: rate, market: market}) do
+    versions = StampedVersions.of(card.tcgdex_id)
+    trends = trends(Enum.map(versions, & &1.cardmarket_id))
+
+    for version <- versions,
+        trend = trends[version.cardmarket_id],
+        price = Market.in_market(trend, rate, market),
+        do: Map.merge(version, %{eur: trend, price: price})
+  end
+
+  defp trends([]), do: %{}
+
+  defp trends(cardmarket_ids) do
+    [filter: [cardmarket_id: [in: cardmarket_ids]], select: [:cardmarket_id, :trend]]
+    |> then(&Cards.list_card_prices!(query: &1))
+    |> Map.new(&{&1.cardmarket_id, &1.trend})
   end
 
   @doc """

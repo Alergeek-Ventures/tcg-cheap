@@ -189,6 +189,11 @@ as missing.
   cards, the list links to their page (`/pl/karty-gradowane`, …), which
   prices every slab beside the cheapest ungraded offer of the same print and
   its Cardmarket trend, and says nothing about what grading adds.
+- A card page also gives the Cardmarket trend of the card's stamped versions
+  (a Pokémon Center, Staff or set logo stamp), each named, beside the ordinary
+  card's: the same picture with a stamp can cost many times more. Only a version
+  whose own Cardmarket product a source names is shown, and only with a real
+  trend. That price feeds no verdict, list, set total or history.
 - A card page charts the Cardmarket trend of the print it answers for: the
   stored days of the last 90, converted at the same rate as the card's price,
   with a line from seven stored days; fewer show their own sentence, and a

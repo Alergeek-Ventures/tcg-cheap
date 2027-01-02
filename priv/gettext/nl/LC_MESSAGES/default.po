@@ -1721,6 +1721,26 @@ msgstr "Gemiddeld trek je hem voor"
 msgid "Cardmarket nie podaje osobnej ceny specjalnych wersji, więc ich nie oceniamy."
 msgstr "Cardmarket geeft geen aparte prijs voor speciale varianten, dus beoordelen we ze niet."
 
+#: lib/tcg_cheap_web/card_text.ex
+#, elixir-autogen, elixir-format
+msgid "logo zestawu"
+msgstr "setlogo"
+
+#: lib/tcg_cheap_web/card_text.ex
+#, elixir-autogen, elixir-format
+msgid "Stempel to nadrukowany na karcie znak lub napis, którego zwykła karta nie ma."
+msgstr "De stempel is een teken of tekst op de kaart die de gewone kaart niet heeft."
+
+#: lib/tcg_cheap_web/live/single_live.ex
+#, elixir-autogen, elixir-format
+msgid "zwykła karta"
+msgstr "gewone kaart"
+
+#: lib/tcg_cheap_web/live/single_live.ex
+#, elixir-autogen, elixir-format
+msgid "Ofert specjalnych wersji nie porównujemy z cenami na Cardmarket, więc ich nie oceniamy."
+msgstr "Aanbiedingen van speciale varianten vergelijken we niet met Cardmarket-prijzen, dus beoordelen we ze niet."
+
 #: lib/tcg_cheap_web/components/listing_components.ex:17
 #, elixir-autogen, elixir-format
 msgid "Wzór specjalny"
