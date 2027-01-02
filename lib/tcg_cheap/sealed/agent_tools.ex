@@ -235,8 +235,9 @@ defmodule TcgCheap.Sealed.AgentTools do
       `qualifiers` (kind and language words every matching name must contain) and the closest
       `candidates`, each saying why it does or does not qualify. Rules: every name token must be
       in the title, every title qualifier in the name, at most `max_unexplained` title tokens may
-      be absent from the name, the most specific qualifying product wins and a tie stays
-      unmatched; a title that sets "mega", "ex", "vmax", "vstar" or "gx" beside a Pokémon, as some
+      be absent from the name, the most specific qualifying product wins, a tie goes to the one
+      leaving fewer title tokens absent, then to the one saying "ex" as often as the title, and
+      otherwise stays unmatched; a title that sets "mega", "ex", "vmax", "vstar" or "gx" beside a Pokémon, as some
       product of its kind does, matches no product naming that Pokémon without it; a capital
       bracketed language code ("[FR]") or a language's own name ("Español") is an edition
       qualifier no product meets; a leading Chinese set code in a name ("CBB3C:") is not a name token, and a title
