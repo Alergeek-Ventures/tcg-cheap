@@ -4489,8 +4489,8 @@ msgstr "Tendência do Cardmarket: %{price}, sem portes."
 
 #: lib/tcg_cheap_web/page_markdown.ex:117
 #, elixir-autogen, elixir-format
-msgid "%{product}: %{price} %{where}, zwykle %{typical} w sklepach%{percent}"
-msgstr "%{product}: %{price} %{where}, normalmente %{typical} nas lojas%{percent}"
+msgid "%{product}: %{price} %{where}, typowa cena w sklepach %{typical}%{percent}"
+msgstr "%{product}: %{price} %{where}, preço típico nas lojas %{typical}%{percent}"
 
 #: lib/tcg_cheap_web/seo/products.ex:15
 #, elixir-autogen, elixir-format
@@ -4592,8 +4592,8 @@ msgstr "é quanto custa a carta mais cara nas lojas polacas"
 
 #: lib/tcg_cheap_web/live/home_live.ex:562
 #, elixir-autogen, elixir-format
-msgid "zwykle %{price} w sklepach"
-msgstr "normalmente %{price} nas lojas"
+msgid "Typowa cena w sklepach: %{price}"
+msgstr "Preço típico nas lojas: %{price}"
 
 #: lib/tcg_cheap_web/region_text.ex:201
 #, elixir-autogen, elixir-format

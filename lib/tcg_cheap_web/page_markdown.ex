@@ -94,8 +94,8 @@ defmodule TcgCheapWeb.PageMarkdown do
     ])
   end
 
-  # "Delta Reign ETB: 699,00 zł – Gralnia, zwykle 899,90 zł (−22%)", a chain's
-  # deal with its days.
+  # "Delta Reign ETB: 699,00 zł – Gralnia, typowa cena w sklepach 899,90 zł
+  # (−22%)", a chain's deal with its days.
   defp deal_line(deal) do
     where =
       case deal.source do
@@ -110,12 +110,12 @@ defmodule TcgCheapWeb.PageMarkdown do
 
     percent = if(deal.percent, do: " (−#{Format.percent(deal.percent)})", else: "")
 
-    # A typical price with delivery is no price shops "usually" ask: the line
-    # keeps its percent and makes no such claim.
+    # A typical price with delivery is not the shops' own price: the line keeps
+    # its percent and makes no such claim.
     if deal.delivered?,
       do: "#{product}: #{Format.price(deal.price)} #{where}#{percent}",
       else:
-        gettext("%{product}: %{price} %{where}, zwykle %{typical} w sklepach%{percent}",
+        gettext("%{product}: %{price} %{where}, typowa cena w sklepach %{typical}%{percent}",
           product: product,
           price: Format.price(deal.price),
           where: where,
