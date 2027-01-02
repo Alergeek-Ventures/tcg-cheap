@@ -925,20 +925,10 @@ msgstr "Obvyklá nejnižší cena"
 msgid "zwykle %{price}"
 msgstr "obvykle %{price}"
 
-#: lib/tcg_cheap_web/live/product_live/verdict_block.ex:199
-#, elixir-autogen, elixir-format
-msgid "(zwykle %{price})"
-msgstr "(obvykle %{price})"
-
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:364
 #, elixir-autogen, elixir-format
-msgid "Drożej niż w ostatnich %{days} dniach"
-msgstr "Dráž než za posledních %{days} dní"
-
-#: lib/tcg_cheap_web/live/product_live/verdict_block.ex:365
-#, elixir-autogen, elixir-format
-msgid "Drożej niż w %{days} dniach, z którymi porównujemy"
-msgstr "Dráž než za %{days} dní, se kterými srovnáváme"
+msgid "Drożej niż zwykle"
+msgstr "Dráž než obvykle"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:220
 #, elixir-autogen, elixir-format
@@ -952,23 +942,23 @@ msgstr "Jak to počítáme?"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:362
 #, elixir-autogen, elixir-format
-msgid "Taniej niż w ostatnich %{days} dniach"
-msgstr "Levněji než za posledních %{days} dní"
+msgid "Taniej niż zwykle"
+msgstr "Levněji než obvykle"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:363
 #, elixir-autogen, elixir-format
-msgid "Taniej niż w %{days} dniach, z którymi porównujemy"
-msgstr "Levněji než za %{days} dní, se kterými srovnáváme"
+msgid "(%{price}, na podstawie %{days} z ostatnich %{window} dni)"
+msgstr "(%{price}, podle %{days} z posledních %{window} dní)"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:363
 #, elixir-autogen, elixir-format
-msgid "Podobnie jak w ostatnich %{days} dniach"
-msgstr "Podobně jako za posledních %{days} dní"
+msgid "Podobnie jak zwykle"
+msgstr "Podobně jako obvykle"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:364
 #, elixir-autogen, elixir-format
-msgid "Podobnie jak w %{days} dniach, z którymi porównujemy"
-msgstr "Podobně jako za %{days} dní, se kterými srovnáváme"
+msgid "(%{price} w ostatnich %{days} dniach)"
+msgstr "(%{price} za posledních %{days} dní)"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:496
 #, elixir-autogen, elixir-format

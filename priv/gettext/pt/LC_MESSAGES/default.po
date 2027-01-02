@@ -900,20 +900,10 @@ msgstr "Normalmente o mais barato"
 msgid "zwykle %{price}"
 msgstr "normalmente %{price}"
 
-#: lib/tcg_cheap_web/live/product_live/verdict_block.ex:199
-#, elixir-autogen, elixir-format
-msgid "(zwykle %{price})"
-msgstr "(normalmente %{price})"
-
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:364
 #, elixir-autogen, elixir-format
-msgid "Drożej niż w ostatnich %{days} dniach"
-msgstr "Mais caro do que nos últimos %{days} dias"
-
-#: lib/tcg_cheap_web/live/product_live/verdict_block.ex:365
-#, elixir-autogen, elixir-format
-msgid "Drożej niż w %{days} dniach, z którymi porównujemy"
-msgstr "Mais caro do que nos %{days} dias com que comparamos"
+msgid "Drożej niż zwykle"
+msgstr "Mais caro do que o habitual"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:220
 #, elixir-autogen, elixir-format
@@ -927,23 +917,23 @@ msgstr "Como calculamos?"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:362
 #, elixir-autogen, elixir-format
-msgid "Taniej niż w ostatnich %{days} dniach"
-msgstr "Mais barato do que nos últimos %{days} dias"
+msgid "Taniej niż zwykle"
+msgstr "Mais barato do que o habitual"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:363
 #, elixir-autogen, elixir-format
-msgid "Taniej niż w %{days} dniach, z którymi porównujemy"
-msgstr "Mais barato do que nos %{days} dias com que comparamos"
+msgid "(%{price}, na podstawie %{days} z ostatnich %{window} dni)"
+msgstr "(%{price}, com base em %{days} dos últimos %{window} dias)"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:363
 #, elixir-autogen, elixir-format
-msgid "Podobnie jak w ostatnich %{days} dniach"
-msgstr "Semelhante aos últimos %{days} dias"
+msgid "Podobnie jak zwykle"
+msgstr "Semelhante ao habitual"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:364
 #, elixir-autogen, elixir-format
-msgid "Podobnie jak w %{days} dniach, z którymi porównujemy"
-msgstr "Semelhante aos %{days} dias com que comparamos"
+msgid "(%{price} w ostatnich %{days} dniach)"
+msgstr "(%{price} nos últimos %{days} dias)"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:496
 #, elixir-autogen, elixir-format

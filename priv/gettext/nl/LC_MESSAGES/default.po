@@ -902,20 +902,10 @@ msgstr "Meestal het goedkoopst"
 msgid "zwykle %{price}"
 msgstr "meestal %{price}"
 
-#: lib/tcg_cheap_web/live/product_live/verdict_block.ex:199
-#, elixir-autogen, elixir-format
-msgid "(zwykle %{price})"
-msgstr "(meestal %{price})"
-
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:364
 #, elixir-autogen, elixir-format
-msgid "Drożej niż w ostatnich %{days} dniach"
-msgstr "Duurder dan in de afgelopen %{days} dagen"
-
-#: lib/tcg_cheap_web/live/product_live/verdict_block.ex:365
-#, elixir-autogen, elixir-format
-msgid "Drożej niż w %{days} dniach, z którymi porównujemy"
-msgstr "Duurder dan op de %{days} dagen waarmee we vergelijken"
+msgid "Drożej niż zwykle"
+msgstr "Duurder dan gewoonlijk"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:220
 #, elixir-autogen, elixir-format
@@ -929,23 +919,23 @@ msgstr "Hoe berekenen we dit?"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:362
 #, elixir-autogen, elixir-format
-msgid "Taniej niż w ostatnich %{days} dniach"
-msgstr "Goedkoper dan in de afgelopen %{days} dagen"
+msgid "Taniej niż zwykle"
+msgstr "Goedkoper dan gewoonlijk"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:363
 #, elixir-autogen, elixir-format
-msgid "Taniej niż w %{days} dniach, z którymi porównujemy"
-msgstr "Goedkoper dan op de %{days} dagen waarmee we vergelijken"
+msgid "(%{price}, na podstawie %{days} z ostatnich %{window} dni)"
+msgstr "(%{price}, op basis van %{days} van de afgelopen %{window} dagen)"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:363
 #, elixir-autogen, elixir-format
-msgid "Podobnie jak w ostatnich %{days} dniach"
-msgstr "Ongeveer even duur als in de afgelopen %{days} dagen"
+msgid "Podobnie jak zwykle"
+msgstr "Ongeveer even duur als gewoonlijk"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:364
 #, elixir-autogen, elixir-format
-msgid "Podobnie jak w %{days} dniach, z którymi porównujemy"
-msgstr "Ongeveer even duur als op de %{days} dagen waarmee we vergelijken"
+msgid "(%{price} w ostatnich %{days} dniach)"
+msgstr "(%{price} in de afgelopen %{days} dagen)"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:496
 #, elixir-autogen, elixir-format

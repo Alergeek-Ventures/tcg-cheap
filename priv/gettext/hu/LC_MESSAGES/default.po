@@ -894,20 +894,10 @@ msgstr "Szokásos legalacsonyabb ár"
 msgid "zwykle %{price}"
 msgstr "általában %{price}"
 
-#: lib/tcg_cheap_web/live/product_live/verdict_block.ex:199
-#, elixir-autogen, elixir-format
-msgid "(zwykle %{price})"
-msgstr "(általában %{price})"
-
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:364
 #, elixir-autogen, elixir-format
-msgid "Drożej niż w ostatnich %{days} dniach"
-msgstr "Drágább, mint az elmúlt %{days} napban"
-
-#: lib/tcg_cheap_web/live/product_live/verdict_block.ex:365
-#, elixir-autogen, elixir-format
-msgid "Drożej niż w %{days} dniach, z którymi porównujemy"
-msgstr "Drágább, mint azon a %{days} napon, amellyel összevetjük"
+msgid "Drożej niż zwykle"
+msgstr "Drágább a szokásosnál"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:220
 #, elixir-autogen, elixir-format
@@ -921,23 +911,23 @@ msgstr "Hogyan számolunk?"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:362
 #, elixir-autogen, elixir-format
-msgid "Taniej niż w ostatnich %{days} dniach"
-msgstr "Olcsóbb, mint az elmúlt %{days} napban"
+msgid "Taniej niż zwykle"
+msgstr "Olcsóbb a szokásosnál"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:363
 #, elixir-autogen, elixir-format
-msgid "Taniej niż w %{days} dniach, z którymi porównujemy"
-msgstr "Olcsóbb, mint azon a %{days} napon, amellyel összevetjük"
+msgid "(%{price}, na podstawie %{days} z ostatnich %{window} dni)"
+msgstr "(%{price}, az elmúlt %{window} napból %{days} alapján)"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:363
 #, elixir-autogen, elixir-format
-msgid "Podobnie jak w ostatnich %{days} dniach"
-msgstr "Hasonló, mint az elmúlt %{days} napban"
+msgid "Podobnie jak zwykle"
+msgstr "Nagyjából a szokásos ár"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:364
 #, elixir-autogen, elixir-format
-msgid "Podobnie jak w %{days} dniach, z którymi porównujemy"
-msgstr "Hasonló, mint azon a %{days} napon, amellyel összevetjük"
+msgid "(%{price} w ostatnich %{days} dniach)"
+msgstr "(%{price} az elmúlt %{days} napban)"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:496
 #, elixir-autogen, elixir-format

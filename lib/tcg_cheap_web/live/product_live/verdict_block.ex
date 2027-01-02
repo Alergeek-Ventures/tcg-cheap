@@ -193,8 +193,8 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
       >
         <.verdict_icon status={past_tone(@past.status)} />
         <span>
-          <strong>{past_label(@past)}</strong>
-          {gettext("(zwykle %{price})", price: Format.limit_price(@past.typical))}
+          <strong>{past_label(@past.status)}</strong>
+          {usual_price(@past)}
         </span>
       </p>
       <p :if={@verdict.status == :cardmarket} id="verdict-pending" class="guide-note">
@@ -355,28 +355,25 @@ defmodule TcgCheapWeb.ProductLive.VerdictBlock do
   defp past_tone(:usual), do: :normal
   defp past_tone(:high), do: :expensive
 
-  defp past_label(%{status: status, days_with_stock: known}) do
-    days = PriceGuide.window_days()
+  # Against the usual price, not against each of its days: on some of them the
+  # price may have been the same.
+  defp past_label(:low), do: gettext("Taniej niż zwykle")
+  defp past_label(:usual), do: gettext("Podobnie jak zwykle")
+  defp past_label(:high), do: gettext("Drożej niż zwykle")
 
-    case {status, few_days?(known)} do
-      {:low, true} ->
-        gettext("Taniej niż w %{days} dniach, z którymi porównujemy", days: known)
+  defp usual_price(%{typical: typical, days_with_stock: known}) do
+    price = Format.limit_price(typical)
 
-      {:low, false} ->
-        gettext("Taniej niż w ostatnich %{days} dniach", days: days)
+    window = PriceGuide.window_days()
 
-      {:usual, true} ->
-        gettext("Podobnie jak w %{days} dniach, z którymi porównujemy", days: known)
-
-      {:usual, false} ->
-        gettext("Podobnie jak w ostatnich %{days} dniach", days: days)
-
-      {:high, true} ->
-        gettext("Drożej niż w %{days} dniach, z którymi porównujemy", days: known)
-
-      {:high, false} ->
-        gettext("Drożej niż w ostatnich %{days} dniach", days: days)
-    end
+    if few_days?(known),
+      do:
+        gettext("(%{price}, na podstawie %{days} z ostatnich %{window} dni)",
+          price: price,
+          days: known,
+          window: window
+        ),
+      else: gettext("(%{price} w ostatnich %{days} dniach)", price: price, days: window)
   end
 
   defp reason(%{status: status, typical_source: :shops} = verdict, _past, _offers)
