@@ -1420,7 +1420,7 @@ defmodule TcgCheap.Cards.Matcher do
   defp unpriced_foil?(card, parsed),
     do:
       card.set in @energy_sets and parsed.variant == :normal and
-        Regex.match?(CompiledRegex.get(fn -> ~r/(?<!non )\bholo\b/ end), parsed.normalized_title)
+        says_holo?(parsed.title)
 
   defp promo_form?(parsed),
     do:
