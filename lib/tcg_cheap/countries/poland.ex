@@ -134,15 +134,6 @@ defmodule TcgCheap.Countries.Poland do
     do: dgettext("poland", "%{card} – cena karty Pokémon w Polsce", card: card)
 
   @impl TcgCheapWeb.RegionText
-  def card_description(name, number, price),
-    do:
-      dgettext("poland", "%{name} %{number}: od %{price} z wysyłką do Polski.",
-        name: name,
-        number: number,
-        price: price
-      )
-
-  @impl TcgCheapWeb.RegionText
   def cards_in_stock(cards),
     do:
       dgettext(

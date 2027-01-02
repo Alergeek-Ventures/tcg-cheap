@@ -111,11 +111,6 @@ msgstr "bijv. Brno"
 msgid "%{card} – cena karty Pokémon w Czechach"
 msgstr "%{card} – prijs van de Pokémon-kaart in Tsjechië"
 
-#: lib/tcg_cheap/countries/czechia.ex:106
-#, elixir-autogen, elixir-format
-msgid "%{name} %{number}: od %{price} z wysyłką do Czech."
-msgstr "%{name} %{number}: vanaf %{price} incl. verzending naar Tsjechië."
-
 #: lib/tcg_cheap/countries/czechia.ex:94
 #, elixir-autogen, elixir-format
 msgid "Angielskie karty Pokémon TCG w sklepach wysyłających do Czech."

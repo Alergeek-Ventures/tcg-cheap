@@ -76,7 +76,7 @@ defmodule TcgCheapWeb.OfferComponents do
     do: if(free_delivery?(offer), do: gettext("z darmową dostawą"), else: gettext("bez dostawy"))
 
   @doc """
-  What a card's opening sentence and description add to its price where the
+  What a card's verdict panel and description add to its price where the
   shop's delivery, not in that price, costs more than the card: "+ dostawa od
   39,95 zł". Nil otherwise, and where the shop's delivery price is unknown.
   """
@@ -238,16 +238,30 @@ defmodule TcgCheapWeb.OfferComponents do
   attr :id, :string, required: true
   attr :count, :integer, required: true
 
+  attr :checked_today?, :boolean,
+    default: false,
+    doc: "says that the prices are today's; an offer checked earlier says so itself"
+
   def offers_heading(assigns) do
     ~H"""
     <div class="product-section-heading">
       <h2 id={@id}>{gettext("Oferty w sklepach")}</h2>
-      <p :if={@count > 0}>
-        {gettext("%{offers} na stanie", offers: Format.offers(@count))}
+      <p :if={@count > 0 || @checked_today?}>
+        {[
+          @count > 0 && gettext("%{offers} na stanie", offers: Format.offers(@count)),
+          @checked_today? && gettext("sprawdzono dziś")
+        ]
+        |> Enum.filter(& &1)
+        |> join_terms()}
       </p>
     </div>
     """
   end
+
+  @doc "Whether the offer was read from its shop today; the row of an older one says when."
+  @spec checked_today?(map() | nil, Date.t()) :: boolean()
+  def checked_today?(nil, _today), do: false
+  def checked_today?(offer, today), do: DateTime.to_date(offer.last_seen_at) == today
 
   attr :id, :string, required: true
   attr :label, :string, required: true

@@ -170,8 +170,10 @@ as missing.
   that offer. A condition the shop states stands beside the price it is for, and
   a shop's repeated offer of one print is listed once, at its cheapest. Search
   texts keep their wording. A card search also
-  finds cards no shop has in stock, after those that are. Pages state the answer in their first sentence and
-  search metadata, so search engines and AI assistants can quote it.
+  finds cards no shop has in stock, after those that are. Pages state the answer in
+  search metadata, so search engines and AI assistants can quote it: a card's or product's description names the
+  lowest price, its shop and the delivery. On the page itself the verdict panel gives the price and the shop, right under the name, and
+  the heading of the offers says when the price was checked today (an older one's row names its day).
 - The card list (`/pl/karty`, `/hu/kartyak`, `/se/kort`, `/hr/karte`, `/si/karte`, `/pt/cartas`, `/nl/kaarten`, `/cz/karty`) filters by expansion like the
   product list; where shops sell singles a chosen expansion opens with a
   singles banner in the same style: the set's best deal (a shop price furthest
@@ -194,6 +196,15 @@ as missing.
   card's: the same picture with a stamp can cost many times more. Only a version
   whose own Cardmarket product a source names is shown, and only with a real
   trend. That price feeds no verdict, list, set total or history.
+- A card's verdict panel lists its Cardmarket prices without delivery, one line
+  each: the version's name, then its price. A card without
+  such versions has one line; an ordinary card without a price, beside a version
+  that has one, says so.
+  The price with delivery stands under the first only where the verdict needs it:
+  a shop asks more than the bare price and is still not called expensive. What the
+  prices are (the trend, all languages and conditions) is under "Jak liczymy?".
+  Where a shop's delivery costs more than the card, the panel says so under the
+  shop's name.
 - A card page charts the Cardmarket trend of the print it answers for: the
   stored days of the last 90, converted at the same rate as the card's price,
   with a line from seven stored days; fewer show their own sentence, and a

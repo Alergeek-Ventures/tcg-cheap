@@ -111,11 +111,6 @@ msgstr "bijv. Debrecen"
 msgid "%{card} – cena karty Pokémon na Węgrzech"
 msgstr "%{card} – prijs van de Pokémon-kaart in Hongarije"
 
-#: lib/tcg_cheap/countries/hungary.ex:107
-#, elixir-autogen, elixir-format
-msgid "%{name} %{number}: od %{price} z wysyłką na Węgry."
-msgstr "%{name} %{number}: vanaf %{price} incl. verzending naar Hongarije."
-
 #: lib/tcg_cheap/countries/hungary.ex:95
 #, elixir-autogen, elixir-format
 msgid "Angielskie karty Pokémon TCG w sklepach wysyłających na Węgry."

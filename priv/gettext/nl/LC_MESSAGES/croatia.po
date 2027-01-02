@@ -111,11 +111,6 @@ msgstr "bijv. Split"
 msgid "%{card} – cena karty Pokémon w Chorwacji"
 msgstr "%{card} – prijs van de Pokémon-kaart in Kroatië"
 
-#: lib/tcg_cheap/countries/croatia.ex:110
-#, elixir-autogen, elixir-format
-msgid "%{name} %{number}: od %{price} z wysyłką do Chorwacji."
-msgstr "%{name} %{number}: vanaf %{price} incl. verzending naar Kroatië."
-
 #: lib/tcg_cheap/countries/croatia.ex:98
 #, elixir-autogen, elixir-format
 msgid "Angielskie karty Pokémon TCG w sklepach wysyłających do Chorwacji."

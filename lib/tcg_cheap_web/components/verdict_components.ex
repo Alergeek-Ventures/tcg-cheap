@@ -435,61 +435,10 @@ defmodule TcgCheapWeb.VerdictComponents do
     """
   end
 
-  attr :id, :string, required: true
-  attr :offer, :map, required: true
-  attr :card?, :boolean, default: false, doc: "as `verdict_now/1` takes it"
-  attr :preorder?, :boolean, default: false
-  attr :print, :string, default: nil, doc: "a card's print, when it is not the ordinary one"
-  attr :trend, :any, default: nil, doc: "a card's Cardmarket price without delivery"
-
-  @doc """
-  The page's answer in one sentence right under its name, with the day the price
-  was read. AI assistants quote a page from its heading on, and only about 200
-  characters of it, so the price stands before everything else said there. A
-  card's Cardmarket price follows, for whoever asks what their copy is worth.
-  """
-  def lowest_price(assigns) do
-    ~H"""
-    <p id={@id} class="lowest-price">
-      {lowest_price_text(assigns)}{if(@trend, do: " " <> cardmarket_sentence(@trend))}
-    </p>
-    """
-  end
-
   @doc "A Cardmarket price without delivery, as a sentence."
   @spec cardmarket_sentence(integer() | Decimal.t()) :: String.t()
   def cardmarket_sentence(trend),
     do: gettext("Na Cardmarket %{price} (bez wysyłki).", price: Format.limit_price(trend))
-
-  defp lowest_price_text(%{offer: offer, print: print, preorder?: preorder?} = assigns) do
-    delivery = if assigns.card?, do: dearer_delivery(offer)
-
-    shop =
-      if delivery,
-        do: shop_name(offer) <> " " <> delivery,
-        else: quoted_shop_name(offer, shop_note(offer, assigns.card?))
-
-    price = Format.price(offer.price) <> if(print, do: " (#{print})", else: "")
-    date = offer.last_seen_at |> DateTime.to_date() |> Format.date()
-
-    text =
-      if preorder?,
-        do:
-          gettext(
-            "Najniższa cena w przedsprzedaży: %{price} w sklepie %{shop} (sprawdzona %{date}).",
-            date: date,
-            price: price,
-            shop: shop
-          ),
-        else:
-          gettext("Najniższa cena teraz: %{price} w sklepie %{shop} (sprawdzona %{date}).",
-            date: date,
-            price: price,
-            shop: shop
-          )
-
-    text |> Format.sentence() |> glue_short_words()
-  end
 
   # What follows the shop's name: where its parcel ships from, with the
   # delivery in the price or not.
@@ -502,25 +451,20 @@ defmodule TcgCheapWeb.VerdictComponents do
   """
   attr :price, :any, required: true
   attr :href, :string, required: true
-  attr :id, :string, default: nil
-  attr :class, :any, default: nil
   # The click's analytics properties: where the link is, and what it opens.
   attr :placement, :string, required: true
   attr :cardmarket_id, :integer, required: true
-  attr :card, :any, default: nil
 
   def cardmarket_price(assigns) do
     ~H"""
     <a
-      id={@id}
       href={@href}
       target="_blank"
       rel="noopener nofollow"
-      class={["cardmarket-price", @class]}
+      class="cardmarket-price"
       data-track="cardmarket_link_clicked"
       data-track-placement={@placement}
       data-track-cardmarket-id={@cardmarket_id}
-      data-track-card={@card}
       title={gettext("Cena na Cardmarket (bez wysyłki)")}
     >
       <img src={~p"/images/cardmarket.png"} alt="Cardmarket" width="16" height="16" />{Format.limit_price(

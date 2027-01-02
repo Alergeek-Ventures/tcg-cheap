@@ -112,11 +112,6 @@ msgstr "npr. Maribor"
 msgid "%{card} – cena karty Pokémon w Słowenii"
 msgstr "%{card} – cena karte Pokémon v Sloveniji"
 
-#: lib/tcg_cheap/countries/slovenia.ex:109
-#, elixir-autogen, elixir-format
-msgid "%{name} %{number}: od %{price} z wysyłką do Słowenii."
-msgstr "%{name} %{number}: od %{price} z dostavo v Slovenijo."
-
 #: lib/tcg_cheap/countries/slovenia.ex:97
 #, elixir-autogen, elixir-format
 msgid "Angielskie karty Pokémon TCG w sklepach wysyłających do Słowenii."

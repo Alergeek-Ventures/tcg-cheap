@@ -15,7 +15,7 @@ defmodule TcgCheapWeb.SingleLive do
 
   alias TcgCheap.Cards
   alias TcgCheap.Cards.{Expensive, History}
-  alias TcgCheap.Sealed.{Market, SetPage}
+  alias TcgCheap.Sealed.SetPage
 
   alias TcgCheapWeb.{
     Analytics,
@@ -55,10 +55,10 @@ defmodule TcgCheapWeb.SingleLive do
         {:ok,
          socket
          |> assign(
+           cardmarket_rows: cardmarket_rows(page, primary, stamped),
+           compared_price: compared_price(primary),
            primary: primary,
-           # The lowest price of any printing, as the page's description gives it.
-           lowest: Cards.Guide.cheapest_answer(page),
-           # It is another printing's than the verdict's: the page says which print
+           # Another printing has the card's lowest price: the page says which print
            # the verdict is about, and does not call its price the cheapest.
            lower_print?: Cards.Guide.lower_print?(page),
            page: page,
@@ -75,16 +75,7 @@ defmodule TcgCheapWeb.SingleLive do
            # its offers' prices; the others are priced without (`Guide.for_card/2`).
            with_delivery?: !page.abroad_only?,
            euro_rate: euro_rate,
-           # Without a shop to buy from the Cardmarket trend is the answer.
-           trend:
-             if(!shops? or (page.abroad_only? and !primary.cheapest),
-               do: regional_trend(page.price, primary.variant, euro_rate, market)
-             ),
-           ordinary_trend: Cards.Guide.ordinary_trend(page),
            stamped: stamped,
-           # Beside a stamped version's price, the ordinary one says it is one.
-           # A reverse holo's is named by its print already.
-           ordinary?: stamped != [] and primary.variant == :normal,
            selling_path: Paths.page_path(region, {:article, :where_to_sell}),
            booster:
              SetPage.booster(
@@ -173,20 +164,6 @@ defmodule TcgCheapWeb.SingleLive do
     }
   end
 
-  # What a Cardmarket trend is of, beside it.
-  defp trend_basis(print),
-    do:
-      gettext(
-        "trend na Cardmarket, bez dostawy · wersja: %{print} · wszystkie języki i stany kart",
-        print: card_variant_label(print)
-      )
-
-  # The variant's Cardmarket trend in the region's currency, without delivery.
-  defp regional_trend(price, variant, euro_rate, market) do
-    trend = if variant == :reverse, do: price && price.trend_holo, else: price && price.trend
-    Market.in_market(trend, euro_rate, market)
-  end
-
   # Where no singles shop is at home, prices are the shops' without delivery.
   # A card older than the Sword & Shield era: its trend mixes copies in
   # different condition and graded ones, as the most expensive cards page says.
@@ -200,29 +177,135 @@ defmodule TcgCheapWeb.SingleLive do
     """
   end
 
-  # The prices of the card's stamped versions, under its own.
-  attr :versions, :list, required: true
+  # The card's Cardmarket prices without delivery, a line each: the print the page
+  # answers for, the ordinary card beside a special one or beside stamped
+  # versions, then those. Empty when none has a price.
+  defp cardmarket_rows(page, primary, stamped) do
+    versions =
+      for version <- stamped,
+          do: %{
+            label: CardText.stamp_label(version.stamp),
+            price: version.price,
+            cardmarket_id: version.cardmarket_id,
+            placement: "single_stamped"
+          }
+
+    rows = own_rows(page, primary, stamped != []) ++ versions
+    if Enum.any?(rows, & &1.price), do: rows, else: []
+  end
+
+  # A special print has no price of its own.
+  defp own_rows(page, %{variant: :special}, _stamped?), do: [ordinary_row(page)]
+
+  defp own_rows(page, %{variant: :reverse} = primary, true),
+    do: [print_row(page, primary), ordinary_row(page)]
+
+  defp own_rows(page, primary, _stamped?), do: [print_row(page, primary)]
+
+  defp print_row(page, %{variant: variant} = primary) do
+    %{
+      label:
+        if(variant == :normal, do: gettext("zwykła karta"), else: card_variant_label(variant)),
+      price: primary.trend,
+      cardmarket_id: page.card.cardmarket_id,
+      placement:
+        if(page.abroad_only? and !primary.cheapest, do: "single_trend", else: "single_reference")
+    }
+  end
+
+  defp ordinary_row(page) do
+    %{
+      label: gettext("zwykła karta"),
+      price: Cards.Guide.ordinary_trend(page),
+      cardmarket_id: page.card.cardmarket_id,
+      placement: "single_ordinary_trend"
+    }
+  end
+
+  # What the verdict compared the shop's price with, where the card's price
+  # without delivery alone would contradict it: a shop asks more than that and is
+  # still not called expensive.
+  defp compared_price(%{
+         verdict: verdict,
+         reference_with_delivery?: true,
+         reference: reference,
+         trend: trend,
+         cheapest: %{price: price}
+       })
+       when verdict in [:similar, :pennies] do
+    if Decimal.gt?(price, trend), do: reference
+  end
+
+  defp compared_price(_primary), do: nil
+
+  attr :rows, :list, required: true
+  attr :compared_price, :any, default: nil, doc: "the first row's price with delivery"
+  attr :primary, :any, required: true
   attr :card, :any, required: true
 
-  defp stamped_prices(assigns) do
+  # The source is said once: above the versions, or as the name of the only
+  # price when that is the print the page answers for.
+  defp cardmarket_list(assigns) do
+    assigns =
+      assign(assigns, :single?, match?([_], assigns.rows) and assigns.primary.variant != :special)
+
     ~H"""
-    <div :if={@versions != []} id="single-stamped" class="verdict-stamped">
-      <p :for={version <- @versions} class="verdict-cardmarket">
-        <.cardmarket_price
-          price={version.price}
-          href={cardmarket_url(version.cardmarket_id)}
-          placement="single_stamped"
-          cardmarket_id={version.cardmarket_id}
-          card={@card}
-        /><span>{CardText.stamp_label(version.stamp)} · {gettext("trend na Cardmarket, bez dostawy")}</span>
-      </p>
-      <p class="guide-note">{CardText.stamp_note()}</p>
+    <div :if={@rows != []} id="single-cardmarket" class="cardmarket-list">
+      <p :if={!@single?}><.cardmarket_source /></p>
+      <dl>
+        <%= for {row, index} <- Enum.with_index(@rows) do %>
+          <div>
+            <dt>
+              <.cardmarket_source :if={@single?} />{if(!@single?,
+                do: Format.capitalize_first(row.label)
+              )}
+            </dt>
+            <dd>
+              <a
+                :if={row.price}
+                href={cardmarket_url(row.cardmarket_id)}
+                target="_blank"
+                rel="noopener nofollow"
+                data-track="cardmarket_link_clicked"
+                data-track-placement={row.placement}
+                data-track-cardmarket-id={row.cardmarket_id}
+                data-track-card={@card}
+                aria-label={Enum.join(["Cardmarket", row.label, Format.limit_price(row.price)], ", ")}
+              >{Format.limit_price(row.price)}</a>
+              <span :if={!row.price}>{gettext("brak ceny")}</span>
+            </dd>
+          </div>
+          <div :if={index == 0 && @compared_price} class="cardmarket-list-delivered">
+            <dt>{Format.capitalize_first(gettext("z dostawą"))}</dt>
+            <dd>{Format.limit_price(@compared_price)}</dd>
+          </div>
+        <% end %>
+      </dl>
     </div>
     """
   end
 
-  defp ordinary_caption(caption, true), do: gettext("zwykła karta") <> " · " <> caption
-  defp ordinary_caption(caption, false), do: caption
+  defp cardmarket_source(assigns) do
+    ~H"""
+    <img src={~p"/images/cardmarket.png"} alt="" width="16" height="16" />Cardmarket, {gettext(
+      "bez dostawy"
+    )}
+    """
+  end
+
+  # What the prices of cardmarket_list/1 are, in the panel's method.
+  attr :stamped, :list, required: true
+
+  defp cardmarket_method(assigns) do
+    ~H"""
+    <p>
+      {gettext("Ceny z Cardmarket to trend, bez dostawy.")} {gettext(
+        "Cardmarket podaje jedną cenę dla wszystkich języków i stanów, więc karta angielska w stanie NM bywa droższa."
+      )}
+    </p>
+    <p :if={@stamped != []}>{CardText.stamp_note()}</p>
+    """
+  end
 
   # Whoever prices one card of a deck can price the rest of it at once.
   defp deck_link(assigns) do
@@ -318,6 +401,14 @@ defmodule TcgCheapWeb.SingleLive do
     end
   end
 
+  # What the prices of the Cardmarket history are of.
+  defp trend_basis(print),
+    do:
+      gettext(
+        "trend na Cardmarket, bez dostawy · wersja: %{print} · wszystkie języki i stany kart",
+        print: card_variant_label(print)
+      )
+
   defp history_series(history) do
     [
       %{
@@ -386,14 +477,6 @@ defmodule TcgCheapWeb.SingleLive do
             </div>
             <section class="product-identity single-identity" aria-labelledby="single-name">
               <h1 id="single-name">{@page.card.name}</h1>
-              <.lowest_price
-                :if={@lowest}
-                id="single-lowest-price"
-                offer={@lowest.cheapest}
-                card?
-                print={print_note(@lowest.cheapest, @page.card)}
-                trend={Cards.Guide.answer_trend(@page, @lowest)}
-              />
               <p class="product-facts">
                 {if(@page.card.rarity,
                   do: Cards.Rarities.label(@page.card.rarity),
@@ -415,27 +498,22 @@ defmodule TcgCheapWeb.SingleLive do
               <p :if={@print && @primary.variant != :normal} class="guide-note">
                 {@print}
               </p>
-              <p :if={@trend} class="verdict-cardmarket">
-                <.cardmarket_price
-                  price={@trend}
-                  href={cardmarket_url(@page.card.cardmarket_id)}
-                  placement="single_trend"
-                  cardmarket_id={@page.card.cardmarket_id}
-                  card={@page.card.id}
-                /><span>{ordinary_caption(
-                  gettext("trend na Cardmarket, bez dostawy · wszystkie języki i stany kart"),
-                  @ordinary?
-                )}</span>
+              <.cardmarket_list
+                rows={@cardmarket_rows}
+                primary={@primary}
+                card={@page.card.id}
+              />
+              <p :if={@cardmarket_rows == []} id="single-empty" class="guide-note">
+                {gettext("Brak ceny Cardmarket")}
               </p>
-              <p :if={@trend && !euro_region?()} id="single-rate" class="guide-note">
-                {euro_rate_note(@euro_rate)}
-              </p>
-              <p :if={!@trend} id="single-empty" class="guide-note">
-                {ordinary_caption(gettext("Brak ceny Cardmarket"), @ordinary?)}
-              </p>
-              <.stamped_prices versions={@stamped} card={@page.card.id} />
-              <.old_card_note :if={@old_card? && (@trend || @stamped != [])} />
-              <div class="verdict-more"><.deck_link /></div>
+              <.old_card_note :if={@old_card? && @cardmarket_rows != []} />
+              <div class="verdict-more">
+                <.verdict_method :if={@cardmarket_rows != []} id="single-method">
+                  <.cardmarket_method stamped={@stamped} />
+                  <p :if={!euro_region?()}>{euro_rate_note(@euro_rate)}</p>
+                </.verdict_method>
+                <.deck_link />
+              </div>
             </.verdict_panel>
             <.verdict_panel
               :if={@shops?}
@@ -468,110 +546,38 @@ defmodule TcgCheapWeb.SingleLive do
                 :if={@primary.cheapest}
                 offer={@primary.cheapest}
                 prefix="single"
-                delivery={card_delivery_line(@primary.cheapest)}
+                delivery={card_delivery_line(@primary.cheapest) || dearer_delivery(@primary.cheapest)}
                 cheapest?={!@lower_print?}
                 card?
               />
               <p :if={@cheaper_line} id="single-cheaper-printing" class="verdict-reason">
                 <a href="#single-offers">{@cheaper_line}</a>
               </p>
-              <%!-- No shop delivers it: the Cardmarket trend is the answer, or one calm sentence. --%>
-              <div :if={!@primary.cheapest && !@with_delivery? && @trend} id="single-trend">
-                <p class="verdict-price">{Format.price(@trend)}</p>
-                <p class="verdict-shop">
-                  <a
-                    href={cardmarket_url(@page.card.cardmarket_id)}
-                    target="_blank"
-                    rel="noopener nofollow"
-                    data-track="cardmarket_link_clicked"
-                    data-track-placement="single_trend"
-                    data-track-cardmarket-id={@page.card.cardmarket_id}
-                    data-track-card={@page.card.id}
-                  >{ordinary_caption(gettext("trend na Cardmarket, bez dostawy"), @ordinary?)}</a>
-                </p>
-              </div>
               <p
-                :if={@no_price?}
+                :if={@no_price? && @cardmarket_rows == []}
                 id="single-no-price"
                 class="guide-note"
               >
-                {ordinary_caption(gettext("Brak ceny Cardmarket"), @ordinary?)}
+                {gettext("Brak ceny Cardmarket")}
               </p>
-              <%!-- Beside the compared price, the card's own: what an owner of one asks for. --%>
-              <div
-                :if={@primary.reference_with_delivery?}
-                class="verdict-cardmarket verdict-cardmarket-pair"
-              >
-                <p>
-                  <.cardmarket_price
-                    id="single-card-trend"
-                    price={@primary.trend}
-                    href={cardmarket_url(@page.card.cardmarket_id)}
-                    placement="single_reference"
-                    cardmarket_id={@page.card.cardmarket_id}
-                    card={@page.card.id}
-                  />
-                  <span>{gettext("bez dostawy")}</span>
-                </p>
-                <p>
-                  <strong>{Format.limit_price(@primary.reference)}</strong>
-                  <span>{gettext("z dostawą")}</span>
-                </p>
-                <span>{ordinary_caption(
-                  gettext("trend na Cardmarket · wszystkie języki i stany kart"),
-                  @ordinary?
-                )}</span>
-              </div>
-              <p
-                :if={
-                  @primary.reference && !@primary.reference_with_delivery? &&
-                    (@primary.cheapest || @with_delivery?)
-                }
-                class="verdict-cardmarket"
-              >
-                <.cardmarket_price
-                  price={@primary.reference}
-                  href={cardmarket_url(@page.card.cardmarket_id)}
-                  placement="single_reference"
-                  cardmarket_id={@page.card.cardmarket_id}
-                  card={@page.card.id}
-                /><span>{ordinary_caption(
-                  gettext("trend na Cardmarket, bez dostawy · wszystkie języki i stany kart"),
-                  @ordinary?
-                )}</span>
-              </p>
-              <p :if={@ordinary_trend} id="single-ordinary-trend" class="verdict-cardmarket">
-                <.cardmarket_price
-                  price={@ordinary_trend}
-                  href={cardmarket_url(@page.card.cardmarket_id)}
-                  placement="single_ordinary_trend"
-                  cardmarket_id={@page.card.cardmarket_id}
-                  card={@page.card.id}
-                /><span>{trend_basis(:normal)}</span>
-              </p>
-              <.stamped_prices versions={@stamped} card={@page.card.id} />
-              <.old_card_note :if={
-                @old_card? &&
-                  (@primary.reference || @trend || @ordinary_trend || @stamped != [] ||
-                     @history.points != [])
-              } />
+              <.cardmarket_list
+                rows={@cardmarket_rows}
+                compared_price={@compared_price}
+                primary={@primary}
+                card={@page.card.id}
+              />
+              <.old_card_note :if={@old_card? && (@cardmarket_rows != [] || @history.points != [])} />
               <%!-- Without a price there is nothing the method would explain. --%>
               <div class="verdict-more">
                 <.verdict_method
-                  :if={
-                    @primary.cheapest || @primary.reference || @trend || @primary.variant == :special
-                  }
+                  :if={@primary.cheapest || @cardmarket_rows != []}
                   id="single-method"
                 >
                   <%!-- It explains the cheapest offer's comparison, so not without one. --%>
                   <p :if={@primary.cheapest && @primary.verdict != :unknown}>
                     {card_method(@with_delivery?)}
                   </p>
-                  <p>
-                    {gettext(
-                      "Cardmarket podaje jedną cenę dla wszystkich języków i stanów, więc karta angielska w stanie NM bywa droższa."
-                    )}
-                  </p>
+                  <.cardmarket_method stamped={@stamped} />
                   <p :if={@primary.reference_with_delivery?}>
                     {reference_line(@page.price, @primary.variant, @region.market)} = {Format.limit_price(
                       @primary.reference
@@ -622,7 +628,11 @@ defmodule TcgCheapWeb.SingleLive do
             class="product-section"
             aria-labelledby="single-offers-title"
           >
-            <.offers_heading id="single-offers-title" count={@counts[:raw] || 0} />
+            <.offers_heading
+              id="single-offers-title"
+              count={@counts[:raw] || 0}
+              checked_today?={checked_today?(@primary.cheapest, Date.utc_today())}
+            />
             <ul
               id="single-raw-offers"
               class="offer-list ph-no-capture"
