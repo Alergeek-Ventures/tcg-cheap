@@ -258,6 +258,14 @@ defmodule TcgCheap.Cards.Matcher do
   }
   @energy_types @energy_letters |> Map.keys() |> Enum.join("|")
 
+  # What shops call a set whose TCGdex name differs, or whose label holds
+  # another set's name too: Arceus is the last set of the Platinum series.
+  @shop_set_names %{
+    "mcdonald s collection 25th anniversary" => "mcdonald s collection 2021",
+    "scarlet and violet energies" => "scarlet and violet energy",
+    "platinum arceus" => "arceus"
+  }
+
   # Words of a print or a condition a letter or two away from a card's name:
   # Norman, Cosmog, Sealeo, Goldeen, Avery.
   @print_words ~w(normal cosmo cosmos sealed golden very)
@@ -605,7 +613,7 @@ defmodule TcgCheap.Cards.Matcher do
         else: Enum.flat_map(coded, &Map.get(&1.cards, parsed.number, []))
 
     title =
-      Enum.reduce(cards, parsed.normalized_title, fn card, text ->
+      Enum.reduce(cards, tcgdex_set_names(parsed.normalized_title), fn card, text ->
         String.replace(" " <> text <> " ", " " <> Matcher.normalize(card.name) <> " ", " ")
       end)
 
@@ -617,6 +625,9 @@ defmodule TcgCheap.Cards.Matcher do
     |> era_151_label()
     |> classic_collection_label()
   end
+
+  defp tcgdex_set_names(text),
+    do: String.replace(text, Map.keys(@shop_set_names), &Map.fetch!(@shop_set_names, &1))
 
   # The card's own mark, also written out: "Nidoqueen (Delta Species) 7/101 - EX
   # Dragon Frontiers". In brackets it is that mark only beside another set of
@@ -1499,6 +1510,7 @@ defmodule TcgCheap.Cards.Matcher do
       segment =
         segment
         |> Matcher.normalize()
+        |> tcgdex_set_names()
         |> without_base_set_description()
         |> era_151_label()
         |> classic_collection_label()
