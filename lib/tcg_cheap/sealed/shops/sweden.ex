@@ -297,6 +297,7 @@ defmodule TcgCheap.Sealed.Shops.Sweden do
       name: "Card Club",
       host: "cardclub.se",
       source: Shopify,
+      category_languages: %{"japansk" => "JP"},
       currency: "SEK",
       country: "SE",
       # 18 pages in December 2026, three times as many as a month before.

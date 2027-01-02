@@ -393,6 +393,8 @@ defmodule TcgCheap.Sealed.Shops.Netherlands do
       name: "Pokeca",
       host: "pokeca.nl",
       source: Shopify,
+      # Its titles often leave out that a copy is Japanese.
+      category_languages: %{"japans" => "JP"},
       currency: "EUR",
       country: "NL",
       max_pages: 10,
@@ -952,6 +954,12 @@ defmodule TcgCheap.Sealed.Shops.Netherlands do
       name: "Gadgetpoint",
       host: "www.gadgetpoint.nl",
       source: Shopify,
+      # Its titles name the language by a flag alone.
+      category_languages: %{
+        "japans" => "JP",
+        "pokémon japans" => "JP",
+        "pokémon chinees" => "Chinese"
+      },
       excluded_title_phrases: [
         "case",
         "deal",
