@@ -20,7 +20,7 @@ defmodule TcgCheapWeb.SocialImage.Answer do
     shop_lines = Text.wrap(shop_line, 23, :mono, width, 3)
     # A note wraps to the column like the shop line: a long amount's line
     # must not run off the card.
-    note_lines = Enum.flat_map(notes, &Text.wrap(&1, 20, :mono, width, 2))
+    note_lines = Enum.flat_map(notes, &Text.wrap(&1, 20, :mono, width, 3))
     badge_height = if verdict, do: 72 + 26, else: 0
     price_height = price_height(price)
     shop_height = length(shop_lines) * 34

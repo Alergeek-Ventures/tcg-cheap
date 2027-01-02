@@ -5,6 +5,7 @@ defmodule TcgCheapWeb.SocialImage.Single do
 
   use Gettext, backend: TcgCheapWeb.Gettext
 
+  alias TcgCheap.Cards
   alias TcgCheap.Sealed.Market
 
   alias TcgCheapWeb.{
@@ -37,7 +38,14 @@ defmodule TcgCheapWeb.SocialImage.Single do
        badge.label, price, page.abroad_only?}
 
     cheaper = ListingComponents.cheaper_printing_line(page)
-    SocialImage.version(if(cheaper, do: {drawn, cheaper}, else: drawn))
+
+    SocialImage.version(
+      cond do
+        cheaper -> {drawn, cheaper}
+        Cards.Guide.lower_print?(page) -> {drawn, :lower_print}
+        true -> drawn
+      end
+    )
   end
 
   @doc """
@@ -104,7 +112,7 @@ defmodule TcgCheapWeb.SocialImage.Single do
     {price, line} =
       case {cheapest, cardmarket_answer(page)} do
         {%{price: price}, _cardmarket} ->
-          {{Format.price(price), 104, :ink}, shop_line(cheapest, cheaper)}
+          {{Format.price(price), 104, :ink}, shop_line(cheapest, Cards.Guide.lower_print?(page))}
 
         {nil, {value, label}} ->
           {{value, 68, :muted}, label}
@@ -130,12 +138,12 @@ defmodule TcgCheapWeb.SocialImage.Single do
     Answer.stack(badge, price, line, notes, x, width)
   end
 
-  # Where another print costs less, its note says so, and this one is not the
-  # cheapest.
-  defp shop_line(offer, nil),
+  # Where another print has the lowest price, this one is not called the
+  # cheapest, as on the page.
+  defp shop_line(offer, false),
     do: gettext("najtaniej teraz: %{shop}", shop: OfferComponents.card_shop_name(offer))
 
-  defp shop_line(offer, _cheaper), do: OfferComponents.card_shop_name(offer)
+  defp shop_line(offer, true), do: OfferComponents.card_shop_name(offer)
 
   # What the page answers for a card no shop has: its Cardmarket trend, the
   # amount and its label as the page writes them.

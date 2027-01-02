@@ -57,6 +57,9 @@ defmodule TcgCheapWeb.SingleLive do
            primary: primary,
            # The lowest price of any printing, as the page's description gives it.
            lowest: Cards.Guide.cheapest_answer(page),
+           # It is another printing's than the verdict's: the page says which print
+           # the verdict is about, and does not call its price the cheapest.
+           lower_print?: Cards.Guide.lower_print?(page),
            page: page,
            shops?: shops?,
            # The badge its preview draws too.
@@ -421,7 +424,7 @@ defmodule TcgCheapWeb.SingleLive do
               <p
                 :if={
                   @print &&
-                    (@primary.variant != :normal || @cheaper_line ||
+                    (@primary.variant != :normal || @lower_print? ||
                        (@primary.cheapest && @primary.cheapest.condition))
                 }
                 class="guide-note"
@@ -433,7 +436,7 @@ defmodule TcgCheapWeb.SingleLive do
                 offer={@primary.cheapest}
                 prefix="single"
                 delivery={card_delivery_line(@primary.cheapest)}
-                cheapest?={!@cheaper_line}
+                cheapest?={!@lower_print?}
                 card?
               />
               <p :if={@cheaper_line} id="single-cheaper-printing" class="verdict-reason">
