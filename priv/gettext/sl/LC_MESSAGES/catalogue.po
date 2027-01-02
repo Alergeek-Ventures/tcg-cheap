@@ -3771,3 +3771,11 @@ msgstr "samo na spletu; naključna različica (Meganium, Feraligatr ali Emboar);
 #. contents item
 msgid "ramka ekspozycyjna Charizard"
 msgstr "razstavni okvir Charizard"
+
+#. contents item
+msgid "uchwyt-pierścień"
+msgstr "obroček za držanje telefona"
+
+#. promo card
+msgid "losowa para (1 z 3: Zacian V i Zacian VSTAR, Zamazenta V i Zamazenta VSTAR, Rotom V i Rotom VSTAR)"
+msgstr "naključni par (1 od 3: Zacian V in Zacian VSTAR, Zamazenta V in Zamazenta VSTAR, Rotom V in Rotom VSTAR)"

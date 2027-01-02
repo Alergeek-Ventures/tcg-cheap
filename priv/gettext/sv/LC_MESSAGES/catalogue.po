@@ -3161,3 +3161,11 @@ msgstr "endast online; slumpvis variant (Meganium, Feraligatr eller Emboar); så
 #. contents item
 msgid "ramka ekspozycyjna Charizard"
 msgstr "Charizard-displayram"
+
+#. contents item
+msgid "uchwyt-pierścień"
+msgstr "ringhållare för mobil"
+
+#. promo card
+msgid "losowa para (1 z 3: Zacian V i Zacian VSTAR, Zamazenta V i Zamazenta VSTAR, Rotom V i Rotom VSTAR)"
+msgstr "slumpat par (1 av 3: Zacian V och Zacian VSTAR, Zamazenta V och Zamazenta VSTAR, Rotom V och Rotom VSTAR)"

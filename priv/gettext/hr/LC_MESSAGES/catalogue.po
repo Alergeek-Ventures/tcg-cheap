@@ -3466,3 +3466,11 @@ msgstr "samo online; nasumična varijanta (Meganium, Feraligatr ili Emboar); do 
 #. contents item
 msgid "ramka ekspozycyjna Charizard"
 msgstr "okvir za izlaganje Charizard"
+
+#. contents item
+msgid "uchwyt-pierścień"
+msgstr "prsten držač za mobitel"
+
+#. promo card
+msgid "losowa para (1 z 3: Zacian V i Zacian VSTAR, Zamazenta V i Zamazenta VSTAR, Rotom V i Rotom VSTAR)"
+msgstr "nasumični par (1 od 3: Zacian V i Zacian VSTAR, Zamazenta V i Zamazenta VSTAR, Rotom V i Rotom VSTAR)"

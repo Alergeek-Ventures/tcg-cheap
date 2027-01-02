@@ -3161,3 +3161,11 @@ msgstr "csak online; véletlenszerű változat (Meganium, Feraligatr vagy Emboar
 #. contents item
 msgid "ramka ekspozycyjna Charizard"
 msgstr "Charizard bemutatókeret"
+
+#. contents item
+msgid "uchwyt-pierścień"
+msgstr "telefontartó gyűrű"
+
+#. promo card
+msgid "losowa para (1 z 3: Zacian V i Zacian VSTAR, Zamazenta V i Zamazenta VSTAR, Rotom V i Rotom VSTAR)"
+msgstr "véletlenszerű pár (3 közül 1: Zacian V és Zacian VSTAR, Zamazenta V és Zamazenta VSTAR, Rotom V és Rotom VSTAR)"

@@ -3161,3 +3161,11 @@ msgstr "alleen online; willekeurige variant (Meganium, Feraligatr of Emboar); zo
 #. contents item
 msgid "ramka ekspozycyjna Charizard"
 msgstr "Charizard-displaylijstje"
+
+#. contents item
+msgid "uchwyt-pierścień"
+msgstr "telefoonring"
+
+#. promo card
+msgid "losowa para (1 z 3: Zacian V i Zacian VSTAR, Zamazenta V i Zamazenta VSTAR, Rotom V i Rotom VSTAR)"
+msgstr "willekeurig paar (1 van 3: Zacian V en Zacian VSTAR, Zamazenta V en Zamazenta VSTAR, Rotom V en Rotom VSTAR)"

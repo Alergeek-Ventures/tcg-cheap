@@ -3161,3 +3161,11 @@ msgstr "online only; random variant (Meganium, Feraligatr or Emboar); while stoc
 #. contents item
 msgid "ramka ekspozycyjna Charizard"
 msgstr "Charizard display frame"
+
+#. contents item
+msgid "uchwyt-pierścień"
+msgstr "phone ring holder"
+
+#. promo card
+msgid "losowa para (1 z 3: Zacian V i Zacian VSTAR, Zamazenta V i Zamazenta VSTAR, Rotom V i Rotom VSTAR)"
+msgstr "random pair (1 of 3: Zacian V and Zacian VSTAR, Zamazenta V and Zamazenta VSTAR, Rotom V and Rotom VSTAR)"
