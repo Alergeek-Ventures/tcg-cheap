@@ -326,6 +326,8 @@
 .guide-world .verdict-cardmarket-pair p span { color: var(--muted); font-size: .875rem; }
 .guide-world .verdict-cardmarket-pair strong { font: 700 1.5rem/1 "Barlow Condensed", sans-serif; }
 .guide-world .verdict-cardmarket-pair > span:last-child { flex-basis: 100%; }
+.guide-world .verdict-stamped { display: grid; gap: .5rem; }
+.guide-world .verdict-stamped .guide-note { margin: 0; }
 .guide-world .cardmarket-title { align-items: center; display: inline-flex; gap: .5rem; }
 .guide-world .cardmarket-title img { block-size: 1.25rem; inline-size: 1.25rem; }
 .guide-world .guide-empty { background: var(--paper); padding: 1rem; }

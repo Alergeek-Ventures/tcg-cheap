@@ -116,7 +116,9 @@ defmodule TcgCheap.Cards do
       define :latest_fetches, action: :latest_fetches, args: [:since]
     end
 
-    resource TcgCheap.Cards.Price
+    resource TcgCheap.Cards.Price do
+      define :list_card_prices, action: :read
+    end
 
     resource TcgCheap.Cards.DailyPrice do
       define :card_history, action: :history, args: [:cardmarket_id, :since, :until]
