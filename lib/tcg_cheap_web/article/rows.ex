@@ -268,6 +268,7 @@ defmodule TcgCheapWeb.Article.Rows do
         select: [:product_id, :in_stock, :price, :shop_price, :currency, :market_prices]
       )
       |> Market.compared(market, DateTime.to_date(now))
+      |> Enum.filter(& &1.in_stock)
       |> Enum.group_by(& &1.product_id)
       |> Map.new(fn {product_id, offers} ->
         {product_id, Enum.min_by(offers, & &1.price, Decimal)}
@@ -313,7 +314,7 @@ defmodule TcgCheapWeb.Article.Rows do
       price: offer && offer.price,
       shop: offer && offer.shop,
       basis: offer && basis(offer.shop, region.market),
-      stocked: offer != nil and offer.in_stock,
+      stocked: offer != nil,
       image: product.stored_photo_small_url,
       placeholder: product.photo_placeholder
     }
