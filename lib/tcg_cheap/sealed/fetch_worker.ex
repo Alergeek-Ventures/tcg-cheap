@@ -162,7 +162,15 @@ defmodule TcgCheap.Sealed.FetchWorker do
 
   defp refresh(shop, job) do
     options = Application.get_env(:tcg_cheap, __MODULE__, [])
-    journal = FetchJournal.open(job.id, shop.key, Keyword.take(options, [:budget_ms]))
+
+    # A snooze gives its attempt back, so the steps of one attempt agree on it.
+    journal =
+      FetchJournal.open(
+        job.id,
+        shop.key,
+        [last_attempt?: job.attempt >= job.max_attempts] ++ Keyword.take(options, [:budget_ms])
+      )
+
     req_options = [journal: journal] ++ Keyword.get(options, :req_options, [])
 
     case Refresh.run(shop, req_options: req_options) do
