@@ -1,4 +1,4 @@
-# TCGdex card id	Cardmarket product id (empty: none can be told apart)	evidence (checked 2026-11-12; basep, bwp, dpp, np and sma 2026-12-25; gym1, gym2, bog, sm115 and single cards of other sets 2026-12-26; six promos without an id 2026-12-28; bog-8 2026-12-29; sm1-9, sm1-24, sm7-63, sm7-64, sv02-013, sv02-050, sv03-062, sv03.5-063 and sv03.5-064 2027-01-02)
+# TCGdex card id	Cardmarket product id (empty: none can be told apart)	evidence (checked 2026-11-12; basep, bwp, dpp, np and sma 2026-12-25; gym1, gym2, bog, sm115 and single cards of other sets 2026-12-26; six promos without an id 2026-12-28; bog-8 2026-12-29; ex3-15, pl3-59, pl3-60, sm1-9, sm1-24, sm7-63, sm7-64, sv02-013, sv02-050, sv03-062, sv03.5-063 and sv03.5-064 2027-01-02)
 2021swsh-1		McDonald's holo and non-holo are separate Cardmarket products that nothing tells apart
 2021swsh-10		McDonald's holo and non-holo are separate Cardmarket products that nothing tells apart
 2021swsh-11		McDonald's holo and non-holo are separate Cardmarket products that nothing tells apart
@@ -1046,6 +1046,7 @@ ex2-89	275866	Name match, only product, trend equals Limitless.
 ex2-9	275786	Attacks match, trend equals Limitless.
 ex2-94	275871	Attacks match, trend equals Limitless.
 ex2-95	275872	Attacks match, trend equals Limitless.
+ex3-15	275892	275892 stands between the products of 14 and 16 and carries the prices of a normal card and its reverse holo; 280583, which TCGdex links, is a second, dearer version.
 ex3-19	275896	Limitless links this number to the Cardmarket product priced €8.82, which is 275896
 ex4-1	275978	Attacks Dark Bind|Poison Barb match; trend equals Limitless 22.86
 ex4-10	275987	Attacks Roasting Heat|Magma Spurt; trend equals Limitless 218.97
@@ -1657,6 +1658,8 @@ pl2-RT3	278572	Heat Rotom attacks match; trend equals Limitless.
 pl2-RT4	278571	Mow Rotom attacks match; trend equals Limitless.
 pl2-RT6	278574	Charon's Choice name match; trend equals Limitless.
 pl3-26	278717	Limitless links this number to the Cardmarket product priced €2.19, which is 278717
+pl3-59	278750	278750 stands between the products of 58 and 60 and carries the prices of a normal card and its reverse holo; 449558, which TCGdex links, is a second, dearer version.
+pl3-60	278751	278751 stands between the products of 59 and 61 and carries the prices of a normal card and its reverse holo; 449563, which TCGdex links, is a second, dearer version.
 pl3-7	278698	Gravitation/Geo Impact match; trend 27.37 equals Limitless.
 pl3-70	278761	Attacks match; 278761 equals Limitless 0.95 and pokemontcg.io ~1.25 uncommon; 882910 at 97.25 is wrong.
 pl3-8	278699	Rayquaza C Trash Burst/Twister match; trend 49.99 equals Limitless.
