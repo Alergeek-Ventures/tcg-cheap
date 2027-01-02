@@ -7,12 +7,12 @@ defmodule TcgCheapWeb.Articles.UnitedKingdom.GiftGuide do
 
   Every price and product comes at render time from
   `TcgCheap.Sealed.GiftPicks.for_budgets/2` for the region's market: a UK
-  shop's item price plus the delivery it publishes, or the item price alone
-  once it reaches the shop's free-delivery threshold; a shop abroad's price
-  already includes delivery to the UK. A budget therefore qualifies and sorts
-  by what the buyer pays, and a product whose shop publishes no delivery is in
-  no budget. The budgets are the module's own constant, and the prose reads
-  them back rather than repeating the amounts.
+  shop's item price plus the cheapest delivery it publishes, or the item price
+  alone once it reaches the shop's free-delivery threshold; a shop abroad's
+  price already includes delivery to the UK. A budget therefore qualifies and
+  sorts by the price with delivery, and a shop that publishes none is left out.
+  The budgets are the module's own constant, and the prose reads them back
+  rather than repeating the amounts.
 
   A product's booster count is the one its recorded contents give
   (`TcgCheap.Sealed.BoosterGuide.pack_count/1`); a box whose contents the
@@ -44,18 +44,18 @@ defmodule TcgCheapWeb.Articles.UnitedKingdom.GiftGuide do
   @impl true
   def description(nil) do
     "What #{budget_list()} buy in Pokémon cards at the UK shops we check today, at " <>
-      "the price you pay with delivery, with the shop beside each product."
+      "prices with the cheapest delivery, with the shop beside each product."
   end
 
   def description(%{main: %{picks: picks}}) when picks != [] do
     "What #{budget(@main_budget)} buys in UK shops today: #{Format.number(length(picks))} " <>
-      "kinds of sealed product at the delivered price. One product per budget, " <>
-      "with its shop."
+      "kinds of sealed product, priced with the cheapest delivery. One product per " <>
+      "budget, with its shop."
   end
 
   def description(_no_picks) do
     "What #{budget_list()} buy in Pokémon cards at the UK shops we check today, at " <>
-      "the price you pay with delivery, with the shop beside each product."
+      "prices with the cheapest delivery, with the shop beside each product."
   end
 
   @impl true
@@ -255,8 +255,8 @@ defmodule TcgCheapWeb.Articles.UnitedKingdom.GiftGuide do
   def blocks(%{main: %{picks: []}} = data) do
     [
       {:lead,
-       "Today no shop we check has a sealed product in stock for " <>
-         budget(@main_budget) <> " or less. The list returns with the next read."},
+       "Today we found no pick for " <>
+         budget(@main_budget) <> " or less with a delivery price we know."},
       {:p, where_text(data)}
     ]
   end
@@ -282,11 +282,11 @@ defmodule TcgCheapWeb.Articles.UnitedKingdom.GiftGuide do
   # three prices share, so every line of the list stays to product, price and
   # shop; a longer line pushed the third pick under the fold.
   defp lead(_data) do
-    "Delivered prices, one pick per budget:"
+    "Prices with the cheapest delivery:"
   end
 
-  # One line a budget: its pick, the price the lead calls delivered, and the
-  # shop. A budget with nothing in it says so instead of a blank line. The
+  # One line a budget: its pick, the price with the delivery the lead names, and
+  # the shop. A budget with nothing in it says so instead of a blank line. The
   # delivery breakdown stays in the tiles and in the note below.
   defp budget_list(budgets) do
     items =
@@ -306,13 +306,11 @@ defmodule TcgCheapWeb.Articles.UnitedKingdom.GiftGuide do
     {:list, items}
   end
 
-  # Every figure in a budget is the delivered one, so the lead can promise the
-  # total it compares; a product whose delivery the shops do not publish is in
-  # no budget.
+  # A shop's delivery is the lowest rate it publishes, and no weight is known, so
+  # the total is the least a buyer pays, never a promise.
   defp basis_sentence do
-    "Each price is what you pay: a UK shop's item price plus the delivery it " <>
-      "publishes, a shop abroad's with delivery to the UK. A product whose shop " <>
-      "publishes no delivery is in no budget."
+    "Each price includes the shop's cheapest delivery to the UK; a heavier parcel " <>
+      "can cost more. Shops that publish no delivery price are left out."
   end
 
   defp chips(data) do
@@ -409,7 +407,7 @@ defmodule TcgCheapWeb.Articles.UnitedKingdom.GiftGuide do
   end
 
   # A tile's price is the delivered total, so its note gives the two parts:
-  # the item price and the delivery added to it, or the free delivery that
+  # the item price and the lowest delivery added to it, or the free delivery that
   # keeps them equal. A shop abroad's price already carries delivery to the UK.
   defp basis_phrase(%{basis: :abroad}), do: "with delivery to the UK"
 
@@ -421,7 +419,7 @@ defmodule TcgCheapWeb.Articles.UnitedKingdom.GiftGuide do
       match?(%Decimal{}, pick.shipping_from) ->
         "item " <>
           Format.price(pick.item_price) <>
-          " + " <> Format.price(pick.shipping_from) <> " delivery"
+          " + delivery from " <> Format.price(pick.shipping_from)
 
       true ->
         "with delivery"
