@@ -172,8 +172,9 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerceExport do
          true <- Enum.all?(products, &is_map/1) do
       {:ok, products}
     else
+      {:ok, not_a_list} -> ShopFeed.unexpected_json(not_a_list)
       {:error, reason} -> {:error, reason}
-      _not_a_list_of_objects -> {:error, :malformed_response}
+      false -> {:error, :malformed_response}
     end
   end
 

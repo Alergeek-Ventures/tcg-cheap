@@ -304,14 +304,14 @@ defmodule TcgCheap.Sealed.ShopFeed do
   """
   @spec html(Req.Response.t()) ::
           {:ok, Floki.html_tree()}
-          | {:error, {:malformed_response, :bad_gzip | :not_utf8 | :not_html}}
+          | {:error, {:malformed_response, :not_unzipped | :not_utf8 | :not_html}}
   def html(%Req.Response{body: body} = response) when is_binary(body) do
     with {:ok, body} <- gunzip(body, Req.Response.get_header(response, "content-encoding")),
          true <- String.valid?(body),
          {:ok, document} <- Floki.parse_document(body) do
       {:ok, document}
     else
-      :error -> {:error, {:malformed_response, :bad_gzip}}
+      :error -> {:error, {:malformed_response, :not_unzipped}}
       false -> {:error, {:malformed_response, :not_utf8}}
       {:error, _reason} -> {:error, {:malformed_response, :not_html}}
     end
@@ -353,8 +353,8 @@ defmodule TcgCheap.Sealed.ShopFeed do
   end
 
   @doc """
-  Decodes a JSON response body. The error names the byte where it stops being
-  JSON, its size (the same when it was cut off) and how it starts.
+  Decodes a JSON response body. The error names the byte where decoding failed
+  (at or near the end of a body that was cut off), its size and how it starts.
   """
   @spec decode(Req.Response.t()) :: {:ok, term()} | {:error, {:malformed_response, tuple()}}
   def decode(%Req.Response{body: body}) do
