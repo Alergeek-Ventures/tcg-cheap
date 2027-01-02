@@ -246,7 +246,8 @@ defmodule TcgCheap.Bot do
           decode_body: false,
           into: &bounded_body/2,
           connect_options: [timeout: 5_000, protocols: Keyword.get(opts, :protocols, [:http1])],
-          receive_timeout: 15_000,
+          # A slow shop can take over 15 s to answer; the whole request is limited.
+          receive_timeout: 30_000,
           request_timeout: 30_000,
           adapter: BoundedRequest,
           # RFC 9309: a crawler follows at least five redirects to robots.txt.
