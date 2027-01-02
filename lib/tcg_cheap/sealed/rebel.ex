@@ -236,7 +236,7 @@ defmodule TcgCheap.Sealed.Rebel do
 
     case Req.request(request) do
       {:ok, response} -> answer(response)
-      {:error, exception} -> {:error, {:transport, exception.__struct__}}
+      {:error, exception} -> {:error, Bot.transport_failure(exception)}
     end
   end
 

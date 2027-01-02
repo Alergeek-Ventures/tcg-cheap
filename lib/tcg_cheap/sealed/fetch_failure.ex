@@ -6,8 +6,9 @@ defmodule TcgCheap.Sealed.FetchFailure do
 
   Events group per fetch kind, shop and failure reason, so a shop failing
   every night stays one Issue, and a new reason or another shop opens its own.
-  The key keeps an HTTP status and a transport error's module, and drops the
-  details that vary between nights (response snippets, dates).
+  The key keeps an HTTP status and drops the details that vary between nights
+  (the cause of a transport error, response snippets, dates); the message and
+  the event's `reason` name them.
 
   A pager failure that says what arrived (`{:pagination_changed, pages}` or
   `{:malformed_pagination, pages}`, a map per page) keeps a constant message:
@@ -57,7 +58,6 @@ defmodule TcgCheap.Sealed.FetchFailure do
 
   defp reason_key(reason) when is_atom(reason), do: Atom.to_string(reason)
   defp reason_key({:http_status, status}), do: "http_status_#{status}"
-  defp reason_key({:transport, module}) when is_atom(module), do: "transport_#{inspect(module)}"
 
   defp reason_key(reason) when is_tuple(reason) and is_atom(elem(reason, 0)),
     do: Atom.to_string(elem(reason, 0))

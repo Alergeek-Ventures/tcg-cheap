@@ -155,7 +155,7 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerce do
          {:ok, total} <- total_pages(response, products) do
       {:ok, with_originals(shop, products, req_options), total}
     else
-      {:ok, _not_a_list} -> {:error, :malformed_response}
+      {:ok, not_a_list} -> ShopFeed.unexpected_json(not_a_list)
       {:error, reason} -> {:error, reason}
     end
   end
@@ -211,7 +211,7 @@ defmodule TcgCheap.Sealed.ShopFeed.WooCommerce do
          do: {id, url}
        )}
     else
-      {:ok, _not_a_list} -> {:error, :malformed_response}
+      {:ok, not_a_list} -> ShopFeed.unexpected_json(not_a_list)
       {:error, reason} -> {:error, reason}
     end
   end

@@ -339,7 +339,7 @@ defmodule TcgCheap.Sealed.ShopFeed.Chasedex do
          {:ok, prices} <- put_prices(nodes, {country, currency}, prices) do
       {:ok, prices}
     else
-      {:ok, _other} -> {:error, :malformed_response}
+      {:ok, other} -> ShopFeed.unexpected_json(other)
       {:error, reason} -> {:error, reason}
     end
   end

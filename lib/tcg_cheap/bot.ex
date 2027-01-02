@@ -262,10 +262,19 @@ defmodule TcgCheap.Bot do
 
       case Req.request(request) do
         {:ok, response} -> robots_answer(host, response, stored, opts)
-        {:error, exception} -> unreadable(host, {:transport, exception.__struct__}, nil, stored)
+        {:error, exception} -> unreadable(host, transport_failure(exception), nil, stored)
       end
     end
   end
+
+  @doc """
+  The reason for a request that ended without a response: `{:transport, cause}`,
+  the cause as the exception names it (`:timeout`, `:closed`, `:nxdomain`,
+  `{:tls_alert, _}`), or the exception's module when it names none.
+  """
+  @spec transport_failure(Exception.t()) :: {:transport, term()}
+  def transport_failure(%{reason: cause}), do: {:transport, cause}
+  def transport_failure(%module{}), do: {:transport, module}
 
   # RFC 9309 says a crawler parses at least 500 KiB and may ignore the rest, so
   # the download stops there.
