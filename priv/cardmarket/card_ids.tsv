@@ -1,4 +1,4 @@
-# TCGdex card id	Cardmarket product id (empty: none can be told apart)	evidence (checked 2026-11-12; basep, bwp, dpp, np and sma 2026-12-25; gym1, gym2, bog, sm115 and single cards of other sets 2026-12-26; six promos without an id 2026-12-28; bog-8 2026-12-29)
+# TCGdex card id	Cardmarket product id (empty: none can be told apart)	evidence (checked 2026-11-12; basep, bwp, dpp, np and sma 2026-12-25; gym1, gym2, bog, sm115 and single cards of other sets 2026-12-26; six promos without an id 2026-12-28; bog-8 2026-12-29; sm1-9, sm1-24, sm7-63, sm7-64, sv02-013, sv02-050, sv03-062, sv03.5-063 and sv03.5-064 2027-01-02)
 2021swsh-1		McDonald's holo and non-holo are separate Cardmarket products that nothing tells apart
 2021swsh-10		McDonald's holo and non-holo are separate Cardmarket products that nothing tells apart
 2021swsh-11		McDonald's holo and non-holo are separate Cardmarket products that nothing tells apart
@@ -1726,8 +1726,8 @@ sm1-169	295670	Common energy; earliest 6697 product in the 295668-295676 block; 
 sm1-170	295668	Common energy; earliest 6697 product in the 295668-295676 block; no Limitless data.
 sm1-171	295674	Common; 295476 is the secret rare (shared with sm1-163). 295674 is the earliest 6697 Metal Energy like other commons.
 sm1-172	295669	Common energy; earliest 6697 product in the 295668-295676 block; no Limitless data.
-sm1-24	295332	Limitless links this number to the Cardmarket product priced €3.91, which is 295332
-sm1-9	295315	Limitless links this number to the Cardmarket product priced €2.71, which is 295315
+sm1-24	294121	TCGdex gives 294121, which carries the prices of a common and its reverse holo; 295332, which Limitless links, is a second, dearer version.
+sm1-9	294120	TCGdex gives 294120, which carries the prices of a common and its reverse holo; 295315, which Limitless links, is a second, dearer version.
 sm10-1	370785	Trend 9.93 equals Limitless V1 UNB1; pokemontcg.io 9.63 agrees.
 sm10-10	372303	Psybeam attack matches Venonat [Psybeam]; trend 1.65 equals Limitless.
 sm10-107	370788	Trend 33.03 equals Limitless V1 UNB107; pokemontcg.io 33.32 agrees.
@@ -1941,8 +1941,8 @@ sm7-30	361277	Captivating Salsa/Heat Blast attacks match; equals Limitless.
 sm7-32	361279	Water Reserve attack matches; equals Limitless.
 sm7-33	361280	Tackle/Wave Splash attacks match; equals Limitless 0.17.
 sm7-55	361301	Zappy Pom-Poms/Electric Ball attacks match; equals Limitless 0.24.
-sm7-63	361308	Only product with Perplex attack, which is this card's.
-sm7-64	368707	Headbutt|Will-O-Wisp attacks; 368707 trend 0.17 equals Limitless 0.17, 361309 at 0.08 does not (0.17 also matches Perplex price).
+sm7-63	361309	The card pictured as 63/168 has Headbutt and Will-O-Wisp, as 361309; 368707 has them too but was added later and has no reverse-holo price.
+sm7-64	361308	The card pictured as 64/168 has Perplex, and 361308 is the only product with it.
 sm7-67	361312	Psychic/Power Blast attacks match; equals Limitless 3.51.
 sm7-68	361313	Reflect/Psychic Corkscrew attacks match; equals Limitless 1.02.
 sm7-69	361314	Teleportation Burst/Spear Dive attacks match; equals Limitless 0.90.
@@ -2140,14 +2140,15 @@ smp-SM76	313453	Same attacks; 313453 trend 15.11 equals Limitless V3 SM76 price.
 smp-SM78	313448	Trend 229.31 equals Limitless V1 SM78 price; first-added printing.
 smp-SM80	311415	Same attacks; 311415 trend 12.14 equals Limitless V2 SM80 price.
 smp-SM81	311416	Same attacks; 311416 trend 46.26 equals Limitless V2 SM81 price.
-sv02-013	715486	Dig Claws; 715486 equals Limitless 1.27 and slug V2 matches second product; 715485 is V1.
-sv02-050	715525	Reckless Charge; 715525 equals Limitless 1.07 and slug V2 matches second product.
+sv02-013	715485	TCGdex gives 715485, which has the reverse-holo price and stands between the products of 012 and 014; 715486, which Limitless links, is a second version without one.
+sv02-050	715524	TCGdex gives 715524, which has the reverse-holo price and stands between the products of 049 and 051; 715525, which Limitless links, is a second version without one.
 sv02-098	715573	715573 equals Limitless 0.09, has reverse-holo price matching holo/reverse variants; 766668 is a later duplicate.
 sv03-056	725136	725136 equals Limitless 0.04 with reverse price; 781857 is a later duplicate.
+sv03-062	725142	725142 was added with the set, stands between the products of 061 and 063 and has the reverse-holo price; 727118, which TCGdex links, is a later non-holo copy.
 sv03-072	725152	725152 equals Limitless 0.05 (V1 slug); 727119 is a later duplicate.
 sv03-085	725165	725165 equals Limitless 0.08 (V1 slug); 727120 and 785705 are later printings.
-sv03.5-063	720396	Psyshot; 720396 equals Limitless 0.38 and pairs with Kadabra 720397 also equal; 733658 differs.
-sv03.5-064	720397	Teleportation Attack; 720397 equals Limitless 0.39; 733659 trend 0.1 differs.
+sv03.5-063	733658	TCGdex gives 733658, which was added with the set, stands between the products of 062 and 064 and has the reverse-holo price; 720396, which Limitless links, is an earlier promo copy.
+sv03.5-064	733659	TCGdex gives 733659, which was added with the set, stands between the products of 063 and 065 and has the reverse-holo price; 720397, which Limitless links, is an earlier promo copy.
 sv03.5-205	733800	Five Mew ex products; 733800 equals Limitless 22.33 (V3 slug), hyper rare price level; 720951 is 27.07.
 sv04-028	740504	Seven same-name products; 740504 equals Limitless 0.10 with reverse 0.12 (V1 slug); 748124 trend 0.3 differs.
 sv04-123	740660	740660 equals Limitless 0.12 (V1 slug) with reverse price; 748125 is 0.39, 740750 is 10.95 other printing.

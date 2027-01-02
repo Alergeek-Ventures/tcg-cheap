@@ -14,6 +14,11 @@ defmodule TcgCheap.Cards.CheckedCardmarketIds do
   TCGdex gives almost no ids, were added the same way on 2026-12-25, and both Gym
   sets, Best of Game and the remaining cards without an id in sets that have
   them on 2026-12-26.
+
+  Limitless and TCGdex sometimes link a second product of the same card: a
+  promo, a stamped copy or a later printing. The set's own product was added to
+  Cardmarket with the set, stands between its neighbours' ids and has a
+  reverse-holo price where the card has a reverse holo.
   `TcgCheap.Cards.Sync` applies it over TCGdex's answers.
   """
 
