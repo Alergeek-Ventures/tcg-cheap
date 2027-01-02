@@ -21,7 +21,9 @@ defmodule TcgCheap.Sealed.ShopFeed.Shopify do
   description that holds one of the shop's `excluded_description_phrases` (a
   damaged copy) drops the product, as an excluded title does, and one that
   holds a `preorder_description_phrases` phrase makes it a pre-order, not in
-  stock (`TcgCheap.Sealed.ShopFeed.description_mark/2`). Product
+  stock (`TcgCheap.Sealed.ShopFeed.description_mark/2`). A sealed product with
+  a tag of the shop's `category_languages` gets that tag's language word at the
+  end of its title, unless the title says it. Product
   URLs are built from the validated handle; images (the variant's own, else
   the product's) may come from the shop's host or Shopify's CDN; EANs come
   from variant SKUs. See `TcgCheap.Sealed.ShopFeed` for the shared limits.
@@ -298,7 +300,8 @@ defmodule TcgCheap.Sealed.ShopFeed.Shopify do
         image_hosts: image_hosts(shop),
         single?: match?([_], variants),
         preorder?: mark == :preorder,
-        store_only?: mark == :store_only
+        store_only?: mark == :store_only,
+        language: if(kind == :sealed, do: tag_language(shop.category_languages, product["tags"]))
       }
 
       offers = Enum.map(variants, &variant_offer(product_offer, &1, prices))
@@ -386,7 +389,8 @@ defmodule TcgCheap.Sealed.ShopFeed.Shopify do
   defp variant_offer(product, %{"id" => id, "available" => available} = variant, prices)
        when is_integer(id) and id > 0 and is_boolean(available) do
     with {:ok, price} <- ShopFeed.decimal_price(variant["price"], product.kind),
-         {:ok, title} <- variant_title(product, variant["title"]) do
+         {:ok, title} <- variant_title(product, variant["title"]),
+         {:ok, title} <- with_language(title, product.language) do
       {:ok,
        %{
          shop_product_id: Integer.to_string(id),
@@ -410,6 +414,19 @@ defmodule TcgCheap.Sealed.ShopFeed.Shopify do
         {:ok, price} <- [ShopFeed.decimal_price(raw, kind)],
         into: %{},
         do: {country, %{price: price, currency: currency}}
+  end
+
+  defp tag_language(%{} = languages, tags) when is_list(tags),
+    do: Enum.find_value(tags, &(is_binary(&1) && languages[String.downcase(&1)]))
+
+  defp tag_language(_languages, _tags), do: nil
+
+  defp with_language(title, nil), do: {:ok, title}
+
+  defp with_language(title, language) do
+    if Matcher.tokens(language) -- Matcher.tokens(title) == [],
+      do: {:ok, title},
+      else: ShopFeed.title("#{title} #{language}")
   end
 
   # A product's only variant is called "Default Title"; other variants name

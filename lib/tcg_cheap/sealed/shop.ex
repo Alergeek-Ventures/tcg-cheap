@@ -19,10 +19,7 @@ defmodule TcgCheap.Sealed.Shop do
       `store_only_term` (`{attribute taxonomy, term slug}` with which the shop
       marks a product it sells only in its store; the Store API calls such a
       product in stock and purchasable, so it is not in stock online; nil for
-      none) and
-      `category_languages` (the language word added to the title of a sealed
-      product in a category, by category slug, for a shop that names a
-      product's language only by its category; nil for none);
+      none);
     * Shopify: `collection` (the Pokémon collection handle; nil reads the
       whole shop), `excluded_markers` (vendors, product types or tags, each
       compared whole and case-insensitively, that take a product out of the
@@ -44,6 +41,10 @@ defmodule TcgCheap.Sealed.Shop do
       shop that redirects every address without it; nil for none) and
       `backorders` (true for a shop that sells products it does not have while
       its list calls them available; which ones is then asked for apart);
+    * WooCommerce and Shopify: `category_languages` (the language word added to
+      the title of a sealed product, by category slug or, for Shopify, by tag
+      in lower case, for a shop that names a product's language only there; nil
+      for none);
     * a product's description, where its reader gets one (WooCommerce Store
       API and export, Shopify, and the product page of a shop that states a
       condition only there): `excluded_description_phrases` (the shop's own
