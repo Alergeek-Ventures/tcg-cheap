@@ -58,9 +58,6 @@ defmodule TcgCheap.Sealed.ShopFeed.ShopRenter do
   # whole attribute, as a bare class or `itemprop` would also take a related
   # product's microdata or a page's `<meta>`.
   @description ~s(.product-desc[itemprop="description"])
-  # The answers that say the product's page is not there: 404, 410, and a
-  # redirect, which is not followed.
-  @gone [404, 410, 301, 302, 307, 308]
   # A shop that states a condition in descriptions is read one page per in-stock
   # offer; a listing with far more is not one this reader knows.
   @max_description_pages 400
@@ -356,22 +353,14 @@ defmodule TcgCheap.Sealed.ShopFeed.ShopRenter do
   end
 
   # The pages the fetch keeps unread, their offer as the listing states it: a
-  # 200 page without a description node, and a page the shop no longer has (404,
-  # 410, or a redirect, which is not followed) - the shop saying the page is not
-  # here, not a refusal or a failure. Anything else - a refusal, a rate limit, a
-  # 5xx, a transport error, a page that cannot be decoded - ends the fetch with
-  # that error, so that a partial read never replaces the shop's stored offers
-  # and the worker's own wait and retry apply. The request is required, not
-  # `optional`: an optional page a host rate-limits with a long `Retry-After`
-  # is only remembered, and every page after it would be skipped while the
-  # fetch still succeeded. The journal keeps the answers of a page that is not
-  # here, so a later step of the fetch does not ask for it again.
+  # 200 page without a description node, and a page the shop no longer has
+  # (`ShopFeed.product_page/4`). Anything else - a refusal, a rate limit, a 5xx, a
+  # transport error, a page that cannot be decoded - ends the fetch with that
+  # error, so that a partial read never replaces the shop's stored offers and
+  # the worker's own wait and retry apply.
   defp description(shop, product, req_options) do
-    case ShopFeed.get(shop, product.path, [], req_options,
-           pause_ms: @pause_ms,
-           kept_failures: @gone
-         ) do
-      {:error, {:http_status, status}} when status in @gone ->
+    case ShopFeed.product_page(shop, product.path, req_options, pause_ms: @pause_ms) do
+      :gone ->
         :unread
 
       {:error, reason} ->

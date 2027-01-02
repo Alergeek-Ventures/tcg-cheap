@@ -25,8 +25,10 @@ defmodule TcgCheap.Sealed.ShopFeed.Shoptet do
   and takes the cheapest variant that can be bought as new: one whose name
   states no damage and holds none of the shop's `excluded_title_phrases`. When
   every new variant is sold out, the offer is out of stock at the cheapest one's
-  price; a product with no new variant, or whose page cannot be read, is not an
-  offer. Images
+  price; a product with no new variant, or whose page is gone, is closed to the
+  bot or shows no readable variants, is not an offer. A page the shop did not
+  answer for ends the reading instead (`TcgCheap.Sealed.ShopFeed.product_page/4`):
+  of the whole fetch, or of the singles alone when it is a single's. Images
   (`data-micro-image`) come from the shop's host or Shoptet's CDN
   (`cdn.myshoptet.com`);
   listings carry no EAN. The pages must form a complete listing, the total
@@ -60,9 +62,6 @@ defmodule TcgCheap.Sealed.ShopFeed.Shoptet do
   # shops put the damage or live-opening warning only on a badge.
   @unsafe_flags ~r/\b(?:rip ?(?:and )?ship|poskozen\w*|poskod\w*|kosmeticke vady|kosmeticka vada|natrzen\w*|promack\w*|vadn\w*|vad[auy]?|vadou|vadami|opotreb\w*|defekt\w*|oder\w*|odren\w*|vryp\w*|narazen\w*|dirk\w*|praskl\w*|roztrz\w*|skrab\w*|bez folie|rozbalen\w*|otevren\w*|otevir\w*|open box|opened|used|b ware|damaged|2 jakost|druha jakost|serult|bontott|hasznalt|hibas)\b/
 
-  # Failed variant-page requests after which the shop's remaining variant pages
-  # are not asked for, and their cards left out.
-  @max_failed_pages 3
   @variant_key ~r/\A\d+(?:-\d+)*\z/
 
   @impl true
@@ -70,27 +69,27 @@ defmodule TcgCheap.Sealed.ShopFeed.Shoptet do
 
   @impl true
   def fetch(%Shop{} = shop, req_options) do
-    with {:ok, sealed} <- sealed_products(shop, req_options) do
-      # The fetch goes on without a singles listing that fails, so the journal
-      # keeps its failure: a later step must not ask for it again.
+    with {:ok, sealed} <- sealed_products(shop, req_options),
+         sealed = Enum.map(sealed, &{:sealed, &1}),
+         {:ok, sealed, pages} <- buyable_variants(shop, sealed, %{}, req_options) do
+      # Read last: no request follows one that failed here, so the journal has
+      # no failure to keep, and another attempt asks the shop again.
       singles =
-        HtmlListing.read_singles(shop, fn path, _max_pages ->
-          read_category(shop, path, req_options, kept_failures: :all)
-        end)
+        with {:ok, singles} <-
+               HtmlListing.read_singles(shop, fn path, _max_pages ->
+                 read_category(shop, path, req_options)
+               end),
+             {:ok, singles, _pages} <- buyable_variants(shop, singles, pages, req_options),
+             do: {:ok, singles}
 
-      sealed
-      |> Enum.map(&{:sealed, &1})
-      |> ShopFeed.with_singles(singles, &offers(shop, &1, req_options))
+      ShopFeed.with_singles(sealed, singles, &offers(shop, &1))
     end
   end
 
   # The price check runs after the variant pages: a card priced by its
   # product page is not held to the price its listing shows.
-  defp offers(shop, products, req_options) do
-    {conflicts, products} =
-      shop
-      |> buyable_variants(products, req_options)
-      |> Enum.split_with(&price_conflict?(shop, &1))
+  defp offers(shop, products) do
+    {conflicts, products} = Enum.split_with(products, &price_conflict?(shop, &1))
 
     if conflicts != [] do
       Logger.warning(
@@ -106,41 +105,40 @@ defmodule TcgCheap.Sealed.ShopFeed.Shoptet do
   # stock, the product's page names the variants: the card then takes the
   # cheapest one a buyer can get as new, or is out of stock at the cheapest new
   # one's price. A card with no new variant is left out, and so is one whose
-  # page cannot be read: its price may be a damaged copy's. A product is asked
-  # for once per fetch however many listings show it, and once
-  # `@max_failed_pages` requests have failed the shop's other cards are not
-  # asked for.
-  defp buyable_variants(shop, products, req_options) do
-    initial = %{pages: %{}, failed: 0}
-
-    {products, state} =
-      Enum.flat_map_reduce(products, initial, fn {kind, product} = tagged, state ->
-        if product.variants? and offer_in_stock?(shop, tagged) do
-          {state, page} = variant_page(shop, kind, product, state, req_options)
-          {for(product <- with_page(product, page), do: {kind, product}), state}
-        else
-          {[tagged], state}
+  # page tells nothing: its price may be a damaged copy's. `pages` are those
+  # read before, by product id: a product is asked for once per fetch however
+  # many listings show it.
+  defp buyable_variants(shop, products, pages, req_options) do
+    read =
+      Enum.reduce_while(products, {:ok, [], pages}, fn tagged, {:ok, done, pages} ->
+        case buyable_variant(shop, tagged, pages, req_options) do
+          {:ok, products, pages} -> {:cont, {:ok, [products | done], pages}}
+          {:error, reason} -> {:halt, {:error, reason}}
         end
       end)
 
-    log_variant_pages(shop, state.pages, state.failed)
-    products
-  end
-
-  defp variant_page(shop, kind, product, state, req_options) do
-    case Map.fetch(state.pages, product.id) do
-      {:ok, page} ->
-        {state, page}
-
-      :error when state.failed >= @max_failed_pages ->
-        {state, :skipped}
-
-      :error ->
-        page = new_variant(shop, kind, product.path, req_options)
-        failed = if page == :failed, do: state.failed + 1, else: state.failed
-        {%{state | pages: Map.put(state.pages, product.id, page), failed: failed}, page}
+    with {:ok, done, all_pages} <- read do
+      log_variant_pages(shop, Map.drop(all_pages, Map.keys(pages)))
+      {:ok, done |> Enum.reverse() |> Enum.concat(), all_pages}
     end
   end
+
+  defp buyable_variant(shop, {kind, product} = tagged, pages, req_options) do
+    if product.variants? and offer_in_stock?(shop, tagged) do
+      with {:ok, page} <- variant_page(shop, kind, product, pages, req_options) do
+        products = for product <- with_page(product, page), do: {kind, product}
+        {:ok, products, Map.put(pages, product.id, page)}
+      end
+    else
+      {:ok, [tagged], pages}
+    end
+  end
+
+  defp variant_page(_shop, _kind, %{id: id}, pages, _req_options) when is_map_key(pages, id),
+    do: {:ok, Map.fetch!(pages, id)}
+
+  defp variant_page(shop, kind, product, _pages, req_options),
+    do: new_variant(shop, kind, product.path, req_options)
 
   # The product page's price replaces the card's, so the card's shown price
   # (its cheapest variant's) no longer applies.
@@ -156,19 +154,19 @@ defmodule TcgCheap.Sealed.ShopFeed.Shoptet do
 
   defp with_page(product, :none), do: [product]
   defp with_page(_product, {:ok, nil}), do: []
-  defp with_page(_product, unread) when unread in [:failed, :malformed, :skipped], do: []
+  defp with_page(_product, unread) when unread in [:unavailable, :malformed], do: []
 
-  defp log_variant_pages(shop, pages, failed) do
+  defp log_variant_pages(shop, pages) do
     counts = pages |> Map.values() |> Enum.frequencies_by(&elem_tag/1)
     without = Map.get(counts, :none, 0)
     malformed = Map.get(counts, :malformed, 0)
+    unavailable = Map.get(counts, :unavailable, 0)
 
-    if failed > 0 do
-      Logger.warning(
-        "sealed fetch #{shop.key}: #{failed} variant page requests failed, their cards left out" <>
-          if(failed >= @max_failed_pages, do: " with those not asked for", else: "")
-      )
-    end
+    if unavailable > 0,
+      do:
+        Logger.warning(
+          "sealed fetch #{shop.key}: #{unavailable} variant pages gone or closed to the bot, their cards left out"
+        )
 
     if malformed > 0,
       do:
@@ -187,28 +185,29 @@ defmodule TcgCheap.Sealed.ShopFeed.Shoptet do
     match?({:ok, [%{in_stock: true}]}, normalize(shop, tagged))
   end
 
-  # `{:ok, variant}`: the cheapest new variant on sale, else the cheapest new
-  # one sold out; `{:ok, nil}`: the page lists variants and none is new.
-  # `:failed`: the request or the page could not be read (a journal keeps that
-  # too, so a later step of the fetch does not ask again); `:malformed`: the
-  # page lists variants that cannot be read; `:none`: the page has no variants
-  # (a code that merely contains a `/`, like a card number).
+  # What the product's page says: `{:ok, variant}`, the cheapest new variant on
+  # sale, else the cheapest new one sold out; `{:ok, nil}`, it lists variants
+  # and none is new; `:none`, it has no variants (a code that merely contains a
+  # `/`, like a card number); `:malformed`, it cannot be read; `:unavailable`,
+  # it is gone or robots.txt closes it to the bot. An error when the shop did
+  # not answer for it.
   defp new_variant(shop, kind, path, req_options) do
-    with {:ok, response} <- ShopFeed.get(shop, path, [], req_options, optional: true),
-         {:ok, document} <- ShopFeed.html(response) do
-      case variants(document, kind) do
-        {:ok, [_ | _] = variants} ->
-          new = Enum.reject(variants, &unsafe_variant?(shop, &1.name))
-          {:ok, cheapest(Enum.filter(new, & &1.available?)) || cheapest(new)}
+    case ShopFeed.product_page(shop, path, req_options) do
+      {:ok, response} -> {:ok, page_variant(shop, kind, response)}
+      :gone -> {:ok, :unavailable}
+      {:error, {:robots_disallowed, _path}} -> {:ok, :unavailable}
+      {:error, reason} -> {:error, reason}
+    end
+  end
 
-        :error ->
-          :malformed
-
-        :none ->
-          :none
-      end
+  defp page_variant(shop, kind, response) do
+    with {:ok, document} <- ShopFeed.html(response),
+         {:ok, [_ | _] = variants} <- variants(document, kind) do
+      new = Enum.reject(variants, &unsafe_variant?(shop, &1.name))
+      {:ok, cheapest(Enum.filter(new, & &1.available?)) || cheapest(new)}
     else
-      _failed -> :failed
+      :none -> :none
+      _unreadable -> :malformed
     end
   end
 
@@ -356,15 +355,15 @@ defmodule TcgCheap.Sealed.ShopFeed.Shoptet do
   defp sealed_products(shop, req_options),
     do: HtmlListing.read_listings(shop, &read_category(shop, &1, req_options))
 
-  defp read_category(shop, path, req_options, opts \\ []) do
+  defp read_category(shop, path, req_options) do
     with true <- Regex.match?(@path, path),
-         {:ok, document} <- HtmlListing.page(shop, path, req_options, opts),
+         {:ok, document} <- HtmlListing.page(shop, path, req_options),
          {:ok, first} <- page(document),
          {:ok, prefix} <- pagination_prefix(document, path, first.last) do
       HtmlListing.read(
         fn
           1 -> {:ok, first}
-          number -> request(shop, "#{prefix}#{number}/", req_options, opts)
+          number -> request(shop, "#{prefix}#{number}/", req_options)
         end,
         shop.max_pages
       )
@@ -408,8 +407,8 @@ defmodule TcgCheap.Sealed.ShopFeed.Shoptet do
     if prefix, do: {:ok, prefix}, else: {:error, :malformed_pagination}
   end
 
-  defp request(shop, path, req_options, opts) do
-    with {:ok, document} <- HtmlListing.page(shop, path, req_options, opts), do: page(document)
+  defp request(shop, path, req_options) do
+    with {:ok, document} <- HtmlListing.page(shop, path, req_options), do: page(document)
   end
 
   defp page(document) do
