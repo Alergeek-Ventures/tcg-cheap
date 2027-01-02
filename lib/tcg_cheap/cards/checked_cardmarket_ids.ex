@@ -2,7 +2,8 @@ defmodule TcgCheap.Cards.CheckedCardmarketIds do
   @moduledoc """
   Cardmarket product ids checked by hand for cards TCGdex links wrongly or
   not at all, from `priv/cardmarket/card_ids.tsv`: a TCGdex card id, the Cardmarket
-  product it is (empty when no product can be told apart) and the evidence.
+  product it is (empty when no product can be told apart, or its trend is far
+  from what it sells for) and the evidence.
 
   TCGdex gives some printings of a set one id (a common and its secret rare,
   a holo and non-holo rare, two trainer kit halves) and points some sets at
