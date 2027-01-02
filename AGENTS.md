@@ -53,6 +53,8 @@ results live outside the repository.
 - `verify_barcodes.py`: whether the pages named as proof of a barcode really print it.
 - `contact_sheet.py`: many pictures on one page, to judge them by eye.
 - `search_watch.py`: Search Console numbers by page type and the watch on shipped changes.
+- `stamped_ids.py`: builds `priv/cardmarket/stamped_ids.tsv`, the cards' stamped versions with their Cardmarket products;
+  run it again when a new set is out.
 
 ## Project conventions
 

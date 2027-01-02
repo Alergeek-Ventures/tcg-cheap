@@ -1,0 +1,321 @@
+# TCGdex card id	Cardmarket product id of the stamped version	its stamp, beyond what the ordinary product has
+# Built by scripts/stamped_ids.py, not by hand, from TCGdex's variants_detailed (cards-database 29eea8e8 of 2026-12-31, MIT).
+# Left out: products shared with another version or card, first editions, World Championship decks, oversize and
+# reverse holo cards, and versions whose stamp or price a second source contradicts or an unlikely price leaves in doubt. The script has the rules.
+base1-58	275586	Poké Tour 99
+base3-1	275573	Prerelease
+bw1-42	371590	Play! Pokémon
+bw1-53	371585	Play! Pokémon
+bw1-64	371586	Play! Pokémon
+bw1-79	371584	Play! Pokémon
+bw1-81	371575	Play! Pokémon
+bw1-105	371576	Pokémon League
+bw1-105	449593	Play! Pokémon
+bw1-106	371577	Pokémon League
+bw1-106	449543	Play! Pokémon
+bw1-107	371582	Pokémon League
+bw1-107	450528	Play! Pokémon
+bw1-108	371579	Pokémon League
+bw1-108	449688	Play! Pokémon
+bw1-109	371578	Pokémon League
+bw1-109	450178	Play! Pokémon
+bw1-110	371580	Pokémon League
+bw1-110	449528	Play! Pokémon
+bw1-111	371583	Pokémon League
+bw1-111	449383	Play! Pokémon
+bw1-112	371581	Pokémon League
+bw1-112	450033	Play! Pokémon
+bw2-82	371587	Play! Pokémon
+bw3-32	371588	Play! Pokémon
+bw3-87	371589	Play! Pokémon
+bw3-91	449498	Play! Pokémon
+bw5-1	886900	Build-A-Bear
+bw5-4	450328	1st Place, Pokémon League
+bw5-4	450333	2nd Place, Pokémon League
+bw5-4	450338	3rd Place, Pokémon League
+bw5-4	450343	4th Place, Pokémon League
+bw5-12	449548	Regional Championships
+bw5-37	449643	Regional Championships
+bw5-60	450448	Regional Championships
+bw5-94	371594	Pokémon League
+bw5-98	450653	Professor Program
+bw6-117	449303	Play! Pokémon
+bw6-118	449308	Play! Pokémon
+bw7-38	449418	2nd Place, Pokémon League
+bw7-38	449423	3rd Place, Pokémon League
+bw7-38	449428	4th Place, Pokémon League
+bw7-134	371591	Pokémon League
+bw8-118	449338	Play! Pokémon
+bw8-120	371595	Play! Pokémon
+bw10-14	886897	Build-A-Bear
+bw11-17	886890	Build-A-Bear
+bw11-97	449398	2nd Place, Play! Pokémon
+bw11-97	449403	3rd Place, Play! Pokémon
+bw11-97	449408	4th Place, Play! Pokémon
+bw11-109	371593	Play! Pokémon
+dv1-6	449283	Regional Championships
+dv1-7	450353	Regional Championships
+dv1-8	450323	Regional Championships
+ex1-93	280579	Winner
+ex1-94	280580	Winner
+ex2-93	280581	Winner
+ex5-9	449903	National Championships
+ex5-41	449908	State Championships
+ex5-64	449913	City Championships
+ex6-50	881786	Prerelease
+ex8-38	882854	Prerelease
+ex9-3	449503	National Championships
+ex9-35	449703	State Championships
+ex9-73	450533	City Championships
+hgss1-28	882912	Prerelease
+hgss1-104	450228	Play! Pokémon
+hgss2-13	882913	Prerelease
+me01-087	850911	Trick or Trade
+me01-088	851266	EB Games
+me01-088	854291	Set logo
+me01-133	851067	Set logo
+me02-026	858505	GameStop
+me02-026	858506	EB Games
+me02.5-086	894173	Play! Pokémon
+me02.5-150	894128	Play! Pokémon
+me02.5-185	894203	Play! Pokémon
+me03-024	877704	Set logo
+me03-028	877705	Set logo
+me03-050	877703	GameStop
+me03-050	881891	EB Games
+me03-050	894139	Play! Pokémon
+me04-010	886625	GameStop
+me04-010	888580	EB Games
+mep-001	851044	Staff
+mep-002	851046	Staff
+mep-004	851050	Staff
+mep-009	851056	Pokémon Center
+mep-010	851059	Pokémon Center
+mep-022	859031	Pokémon Center
+mep-031	873704	Pokémon Center
+mep-064	879303	Staff
+mep-066	879315	Staff
+mep-070	879272	Pokémon Center
+mep-074	884753	Staff
+mep-075	884755	Staff
+mep-077	884759	Staff
+mep-080	889722	Pokémon Center
+mep-088	895780	Pokémon Center
+mep-092	905263	Staff
+mep-101	895605	Pokémon Center
+sm3-41	450203	1st Place, Pokémon League
+sm3-41	450208	2nd Place, Pokémon League
+sm3-41	450213	3rd Place, Pokémon League
+sm3-41	450218	4th Place, Pokémon League
+sm3-87	371621	Pokémon League
+sm3-94	371622	Pokémon League
+sm3-100	371623	Pokémon League
+sm3-110	359285	Toys R Us
+sm3-113	371654	Pokémon League
+sm3-115	449618	Asia Promo
+sv02-046	845403	Snowflake
+sv02-053	785460	Snowflake
+sv02-058	785461	Snowflake
+sv02-061	785462	Snowflake
+sv02-063	785463	Snowflake
+sv02-097	785611	Trick or Trade
+sv02-105	719854	GameStop
+sv02-135	845427	Set logo
+sv02-172	872163	Asia Promo
+sv03-022	756378	Play! Pokémon
+sv03-042	785464	Snowflake
+sv03-066	756379	Play! Pokémon
+sv03-072	727119	Prerelease
+sv03-085	727120	Prerelease
+sv03-092	756360	Play! Pokémon
+sv03-095	756344	Play! Pokémon
+sv03-130	727071	EB Games
+sv03-130	785587	Trick or Trade
+sv03-131	785589	Trick or Trade
+sv03-189	756397	Play! Pokémon
+sv03.5-007	721198	Pokémon Center
+sv03.5-025	748474	Pokémon Together
+sv03.5-025	845404	Snowflake
+sv03.5-133	845405	Snowflake
+sv04-037	785465	Snowflake
+sv04-045	785466	Snowflake
+sv04-066	841258	Set logo
+sv04-190	845406	Snowflake
+sv05-012	865202	Set logo
+sv05-034	865201	Set logo
+sv05-051	870424	Pokémon Day
+sv05-118	866038	Set logo
+sv05-119	762532	EB Games
+sv06-024	771356	GameStop
+sv06-024	771357	EB Games
+sv06-024	786105	Set logo
+sv06-040	830112	Set logo
+sv06-062	785467	Snowflake
+sv06-064	830114	Set logo
+sv06-134	841259	Set logo
+sv06.5-012	841260	Set logo
+sv07-001	841261	Set logo
+sv07-022	841263	Set logo
+sv07-030	841264	Set logo
+sv07-041	841269	Set logo
+sv07-102	841265	Set logo
+sv07-105	841266	Set logo
+sv07-107	786544	GameStop
+sv07-107	786546	EB Games
+sv07-149	845407	Snowflake
+sv08-047	845408	Snowflake
+sv08-048	841272	Set logo
+sv08-076	841273	Set logo
+sv08-130	841276	Set logo
+sv08.5-006	810422	Set logo
+sv08.5-014	810423	Set logo
+sv08.5-023	810424	Set logo
+sv08.5-026	810425	Set logo
+sv08.5-026	845410	Snowflake
+sv08.5-030	810426	Set logo
+sv08.5-034	810427	Set logo
+sv08.5-040	810420	Pokémon Day
+sv08.5-041	810428	Set logo
+sv08.5-051	845429	Set logo
+sv08.5-060	810429	Set logo
+sv08.5-064	845428	Set logo
+sv08.5-075	810430	Set logo
+sv08.5-076	841278	Set logo
+sv09-024	841284	Set logo
+sv09-030	841282	Set logo
+sv09-032	845411	Snowflake
+sv09-069	855660	Set logo
+sv09-114	853515	Set logo
+sv09-117	817770	GameStop
+sv09-117	828859	EB Games
+sv09-167	817768	Set logo
+sv10-031	858284	Set logo
+sv10-034	826179	Set logo
+sv10-034	833942	Staff
+sv10-049	826180	Set logo
+sv10-049	833945	Set logo, Staff
+sv10-051	826177	Set logo
+sv10-070	827836	Set logo
+sv10-070	848308	EB Games
+sv10-087	826182	Set logo
+sv10-087	833946	Set logo, Staff
+sv10-096	826181	Set logo
+sv10-096	833948	Set logo, Staff
+sv10-208	858285	Set logo
+sv10-229	858286	Set logo
+sv10.5b-028	864375	Play! Pokémon
+sv10.5b-030	894191	Play! Pokémon
+sv10.5b-031	864358	Play! Pokémon
+sv10.5b-034	855692	Pokémon League
+sv10.5b-034	867786	Set logo
+sv10.5b-049	864353	Play! Pokémon
+sv10.5b-067	864365	Play! Pokémon
+sv10.5b-079	864407	Play! Pokémon
+sv10.5w-020	867787	Set logo
+sv10.5w-051	889383	Pokémon Fossil Museum
+sv10.5w-062	867788	Set logo
+svp-004	730153	Play! Pokémon
+svp-005	761119	Staff
+svp-006	761120	Staff
+svp-007	761121	Staff
+svp-008	761122	Staff
+svp-013	692234	Pokémon Center
+svp-014	692236	Pokémon Center
+svp-016	730155	Play! Pokémon
+svp-017	730157	Play! Pokémon
+svp-018	730159	Play! Pokémon
+svp-019	761123	Staff
+svp-020	761124	Staff
+svp-021	761125	Staff
+svp-022	761126	Staff
+svp-027	703196	Pokémon Center
+svp-036	761127	Staff
+svp-037	761128	Staff
+svp-038	761129	Staff
+svp-039	761130	Staff
+svp-044	715759	Pokémon Center
+svp-045	727542	Staff
+svp-051	720391	Pokémon Center
+svp-057	761131	Staff
+svp-058	761132	Staff
+svp-059	761133	Staff
+svp-060	761134	Staff
+svp-065	740404	Pokémon Center
+svp-066	740406	Pokémon Center
+svp-072	866035	Set logo
+svp-073	866037	Set logo
+svp-075	751800	Pokémon Center
+svp-089	761135	Staff
+svp-090	761136	Staff
+svp-091	761137	Staff
+svp-092	761138	Staff
+svp-097	761960	Pokémon Center
+svp-098	761961	Pokémon Center
+svp-115	769412	Staff
+svp-116	769414	Staff
+svp-117	769416	Staff
+svp-118	769418	Staff
+svp-123	765995	Pokémon Center
+svp-129	770949	Pokémon Center
+svp-133	785839	Staff
+svp-134	785841	Staff
+svp-135	785843	Staff
+svp-136	785845	Staff
+svp-150	783446	Staff
+svp-151	799711	Staff
+svp-152	799712	Staff
+svp-153	799713	Staff
+svp-154	799714	Staff
+svp-159	799710	Pokémon Center
+svp-181	817772	Staff
+svp-182	817773	Staff
+svp-183	817774	Staff
+svp-184	817775	Staff
+svp-189	819540	Pokémon Center
+svp-190	780209	World Championships 2024
+svp-203	827833	Pokémon Center
+svp-209	836665	Pokémon Center
+svp-210	836666	Pokémon Center
+svp-221	878015	Professor Program
+svp-222	878016	Professor Program
+svp-223	878017	Professor Program
+swsh2-22	550346	GameStop
+swsh2-22	569896	EB Games
+swsh2-55	672383	Snowflake
+swsh2-91	709526	Set logo
+swsh2-154	653294	Regional Championships
+swsh2-154	653295	Regional Championships, Staff
+swsh3-110	547941	Thank You
+swsh3-156	547951	Set logo
+swsh4-131	547891	Set logo
+swsh5-82	569898	EB Games
+swsh6-10	672374	Snowflake
+swsh6-32	672376	Snowflake
+swsh6-45	672377	Snowflake
+swsh6-46	672378	Snowflake
+swsh7-16	697069	Play! Pokémon
+swsh7-18	705109	Play! Pokémon
+swsh7-40	740474	Snowflake
+swsh7-41	740475	Snowflake
+swsh7-43	740468	Snowflake
+swsh8-84	740470	Snowflake
+swsh9-132	660946	Regional Championships
+swsh10-052	660427	Set logo
+swsh10-084	664803	Set logo
+swsh10-125	740472	Snowflake
+swsh10-150	670548	Regional Championships
+swsh10.5-030	728200	Play! Pokémon
+swsh11-051	740471	Snowflake
+swsh11-076	674366	Set logo
+swsh11-076	884418	EB Games
+swsh12-033	740473	Snowflake
+swsh12-049	740467	Snowflake
+swsh12-131	696138	Set logo
+swsh12-131	884419	EB Games
+swshp-SWSH028	742039	GameStop
+swshp-SWSH028	886516	EB Games
+swshp-SWSH111	697102	Play! Pokémon
+swshp-SWSH149	697074	Play! Pokémon
+swshp-SWSH150	697081	Play! Pokémon
+swshp-SWSH151	697097	Play! Pokémon
+swshp-SWSH296	672087	Staff
