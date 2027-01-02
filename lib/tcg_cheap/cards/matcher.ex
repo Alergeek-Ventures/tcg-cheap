@@ -319,10 +319,18 @@ defmodule TcgCheap.Cards.Matcher do
     }
   end
 
-  # A Classic Collection card TCGdex adds later stays unreachable (nil) until
-  # its printed number is known, rather than answering to TCGdex's number.
+  # A Classic Collection card is found by the number it prints, the original
+  # card's. One TCGdex adds later stays unreachable (nil) until that number is
+  # known, rather than answering to TCGdex's.
   defp set_number("30th-c", tcgdex_number),
     do: Map.get(@classic_collection_printed, tcgdex_number)
+
+  defp set_number("cel25cc", tcgdex_number) do
+    case @classic_collection_sources do
+      %{^tcgdex_number => {_source_set, printed}} -> number(printed)
+      _ -> nil
+    end
+  end
 
   # TCGdex numbers most promos with their prefix ("SWSH001", "DP45"); the
   # offer's promo prefix already chose the set, so look its cards up by the
@@ -415,7 +423,8 @@ defmodule TcgCheap.Cards.Matcher do
           []
 
         set ->
-          for card <- Map.get(set.cards, number(cc), []),
+          for card <- Map.get(set.cards, number(source_number), []),
+              card.number == cc,
               do: card_candidate(set, card, :classic_source, parsed, index.name_extensions)
       end
 
