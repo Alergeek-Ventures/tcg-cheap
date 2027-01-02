@@ -42,7 +42,7 @@ defmodule TcgCheap.Sealed.FetchJournal do
   @max_query_bytes 512
 
   @enforce_keys [:run_id, :shop, :deadline, :counters, :responses]
-  defstruct [:run_id, :shop, :deadline, :counters, :responses]
+  defstruct [:run_id, :shop, :deadline, :counters, :responses, last_attempt?: false]
 
   @typedoc "What one step of a fetch knows: the stored responses and its time budget."
   @type t :: %__MODULE__{
@@ -50,13 +50,15 @@ defmodule TcgCheap.Sealed.FetchJournal do
           shop: String.t(),
           deadline: integer(),
           counters: :counters.counters_ref(),
-          responses: %{String.t() => binary()}
+          responses: %{String.t() => binary()},
+          last_attempt?: boolean()
         }
 
   @doc """
   Opens the journal of fetch job `run_id` for one step: forgets the responses
   of the shop's other runs and the stale ones, and loads those the job has
-  stored. The step reads for `:budget_ms` (default 2 minutes) before it pauses.
+  stored. The step reads for `:budget_ms` (default 2 minutes) before it pauses;
+  `:last_attempt?` says that the job has no attempt left after this one.
   """
   @spec open(integer(), String.t(), keyword()) :: t()
   def open(run_id, shop, opts \\ []) when is_integer(run_id) and is_binary(shop) do
@@ -74,8 +76,11 @@ defmodule TcgCheap.Sealed.FetchJournal do
       run_id: run_id,
       shop: shop,
       deadline: System.monotonic_time(:millisecond) + Keyword.get(opts, :budget_ms, @budget_ms),
-      # 1: requests asked so far, 2: requests that went to the shop.
-      counters: :counters.new(2, []),
+      # 1: requests asked so far, 2: requests that went to the shop, 3: product
+      # pages given up. Each step replays the fetch from its start, so each
+      # counts them all.
+      counters: :counters.new(3, []),
+      last_attempt?: Keyword.get(opts, :last_attempt?, false),
       responses: Map.new(Sealed.list_fetch_responses!(run_id), &{&1.request, &1.body})
     }
   end
@@ -88,6 +93,18 @@ defmodule TcgCheap.Sealed.FetchJournal do
     |> discard()
   end
 
+  @doc "Whether no attempt of the job follows this one; not known without a journal."
+  @spec last_attempt?(t() | nil) :: boolean()
+  def last_attempt?(nil), do: false
+  def last_attempt?(%__MODULE__{last_attempt?: last?}), do: last?
+
+  @doc "Counts one more product page the fetch gives up, and answers how many they are."
+  @spec give_up_page(t()) :: pos_integer()
+  def give_up_page(%__MODULE__{counters: counters}) do
+    :counters.add(counters, 3, 1)
+    :counters.get(counters, 3)
+  end
+
   @doc """
   Answers the request for `path` and `params` from the journal when its
   response is stored. Otherwise calls `live`, which asks the shop (after its
@@ -95,8 +112,8 @@ defmodule TcgCheap.Sealed.FetchJournal do
   response. Without a journal (`nil`) it is just `live`. With `optional: true`
   a failure is stored too and answered as `{:error, :failed_earlier}` to the
   replays of the request. With `kept_failures: [404, ...]` an answer with one of
-  these statuses, or a policy reason named there (`:robots_disallowed`), is
-  stored and replayed as the `{:error, reason}` it was.
+  these statuses, or a reason named there (`:robots_disallowed`, `:transport`),
+  is stored and replayed as the `{:error, reason}` it was.
 
   Throws to `catch_pause/1` instead of calling `live` once the step has used
   its time budget, but not before the step has made one request of its own, so
@@ -162,9 +179,11 @@ defmodule TcgCheap.Sealed.FetchJournal do
     error
   end
 
-  defp kept_failure?({:http_status, status}, kept), do: status in kept
-  defp kept_failure?({tag, _detail}, kept), do: tag in kept
-  defp kept_failure?(_reason, _kept), do: false
+  @doc "Whether `kept` (the `kept_failures` of `through/5`) names the failure."
+  @spec kept_failure?(term(), [pos_integer() | atom()]) :: boolean()
+  def kept_failure?({:http_status, status}, kept), do: status in kept
+  def kept_failure?({tag, _detail}, kept), do: tag in kept
+  def kept_failure?(reason, kept), do: reason in kept
 
   # Names what `live` may answer, so callers keep knowing they get a response.
   defp ask(live) do

@@ -23,8 +23,10 @@ defmodule TcgCheap.Sealed.ShopFeed.ShopRenter do
   description node, or that is no longer there (404, 410, a redirect, which is
   not followed), leaves its offer as the listing states it; any other failure
   to read one ends the fetch, so that a partial read never replaces the shop's
-  stored offers. The product's link and image must be on the shop's host or its
-  ShopRenter CDN (`<shop>.cdn.shoprenter.hu`); listings carry no EAN.
+  stored offers, until the last attempt gives the page up and leaves its offer
+  out (`TcgCheap.Sealed.ShopFeed.product_page/5`). The product's link and image
+  must be on the shop's host or its ShopRenter CDN
+  (`<shop>.cdn.shoprenter.hu`); listings carry no EAN.
 
   The shop's `singles_categories` are the paths of its listings of single
   cards, read the same way with the shop's own filter for products in stock
@@ -316,7 +318,7 @@ defmodule TcgCheap.Sealed.ShopFeed.ShopRenter do
     case Map.get(marks, product.path) do
       :preorder -> [%{product | preorder: true, in_stock: false}]
       :store_only -> [%{product | preorder: false, in_stock: false}]
-      :excluded -> []
+      unsellable when unsellable in [:excluded, :given_up] -> []
       _plain_or_unread -> [product]
     end
   end
@@ -326,7 +328,7 @@ defmodule TcgCheap.Sealed.ShopFeed.ShopRenter do
   defp marks(shop, products, req_options) do
     result =
       Enum.reduce_while(products, {:ok, %{}, 0}, fn product, {:ok, marks, unread} ->
-        case description(shop, product, req_options) do
+        case description(shop, product, length(products), req_options) do
           {:ok, mark} -> {:cont, {:ok, Map.put(marks, product.path, mark), unread}}
           :unread -> {:cont, {:ok, marks, unread + 1}}
           {:error, reason} -> {:halt, {:error, reason}}
@@ -354,14 +356,18 @@ defmodule TcgCheap.Sealed.ShopFeed.ShopRenter do
 
   # The pages the fetch keeps unread, their offer as the listing states it: a
   # 200 page without a description node, and a page the shop no longer has
-  # (`ShopFeed.product_page/4`). Anything else - a refusal, a rate limit, a 5xx, a
+  # (`ShopFeed.product_page/5`). Anything else - a refusal, a rate limit, a 5xx, a
   # transport error, a page that cannot be decoded - ends the fetch with that
   # error, so that a partial read never replaces the shop's stored offers and
-  # the worker's own wait and retry apply.
-  defp description(shop, product, req_options) do
-    case ShopFeed.product_page(shop, product.path, req_options, pause_ms: @pause_ms) do
+  # the worker's own wait and retry apply. A page the last attempt gives up
+  # leaves its offer out: it may be a pre-order or a damaged copy.
+  defp description(shop, product, total, req_options) do
+    case ShopFeed.product_page(shop, product.path, total, req_options, pause_ms: @pause_ms) do
       :gone ->
         :unread
+
+      :given_up ->
+        {:ok, :given_up}
 
       {:error, reason} ->
         {:error, reason}

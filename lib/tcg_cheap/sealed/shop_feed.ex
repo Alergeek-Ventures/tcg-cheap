@@ -26,7 +26,7 @@ defmodule TcgCheap.Sealed.ShopFeed do
   remembered, and both are just a request not read (the host is not asked an
   optional request again while that wait lasts; the fetch's required requests
   wait for it), and a product's page that robots.txt disallows is left to its
-  reader (`product_page/4`); `TcgCheap.Sealed.FetchWorker` does not retry it at once. A
+  reader (`product_page/5`); `TcgCheap.Sealed.FetchWorker` does not retry it at once. A
   rate-limited (429) or unavailable (503) request with a short `Retry-After`
   is repeated once after it; with no `Retry-After` a 429 is repeated after
   10 s and then fails, and `TcgCheap.Sealed.FetchWorker` retries it minutes
@@ -38,10 +38,12 @@ defmodule TcgCheap.Sealed.ShopFeed do
   are skipped and counted in a warning. Any transport, status, pagination or
   shape problem fails the whole fetch so that
   a partial catalogue is never mistaken for a complete one. That holds for the
-  page of one product too, where it decides about the offer (`product_page/4`):
-  an offer leaves the result when the shop says so, never because the shop did
-  not answer. A fetch that failed on every attempt stores nothing, and the
-  shop's last offers stay until they age out
+  page of one product too, where it decides about the offer (`product_page/5`):
+  an offer leaves the result when the shop says so, not because the shop did
+  not answer. Only the job's last attempt gives up a few such pages and leaves
+  their offers out, so that one broken page does not hold back the whole shop;
+  the next fetch asks for them again. A fetch that failed on every attempt stores
+  nothing, and the shop's last offers stay until they age out
   (`TcgCheap.Sealed.current_for_seconds/0`).
   """
 
@@ -58,6 +60,13 @@ defmodule TcgCheap.Sealed.ShopFeed do
   # The answers that say a product's page is not there: 404, 410, and a redirect,
   # which is not followed.
   @gone [404, 410, 301, 302, 303, 307, 308]
+  # The failures a product's page may be given up for on the last attempt. Not a
+  # 429: it is about the shop, not the page.
+  @unanswered [:transport, :response_too_large | Enum.to_list(201..599) -- [429 | @gone]]
+  # How many pages may be given up: this many, or this percent of those the
+  # fetch asks for when that is more. More mean that the shop is down.
+  @max_given_up 2
+  @max_given_up_percent 2
   @max_title_length 300
   @max_url_length 2_000
   @product_id ~r/\A[A-Za-z0-9_-]{1,40}\z/
@@ -131,11 +140,12 @@ defmodule TcgCheap.Sealed.ShopFeed do
   (a request the fetch can do without) the journal also keeps a failure, so the
   request is not made again in the same fetch. A required request names the
   failures its reader goes on without, which the journal keeps the same way, in
-  `kept_failures`: HTTP statuses, or `:robots_disallowed`. A refusal or a wait
-  the shop asks for still ends the fetch.
+  `kept_failures`: HTTP statuses, or the name of another reason
+  (`:robots_disallowed`, `:transport`). A refusal or a wait the shop asks for
+  still ends the fetch.
   """
   @spec get(Shop.t(), String.t(), keyword(), keyword(), [
-          {:kept_failures, [pos_integer() | :robots_disallowed]}
+          {:kept_failures, [pos_integer() | atom()]}
           | {:max_body_bytes, pos_integer()}
           | {:max_retry_after_ms, pos_integer()}
           | {:optional, boolean()}
@@ -170,12 +180,18 @@ defmodule TcgCheap.Sealed.ShopFeed do
   path}}`: the page is closed to the bot, now and on the next attempt. Any other
   error means the shop did not answer for the product (a timeout, a 5xx): the
   reader ends with it instead of leaving the offer out, and the next attempt asks
-  for the page again. `opts` as for `get/5`.
+  for the page again.
+
+  `:given_up`: the same on the job's last attempt, for at most #{@max_given_up} pages or
+  #{@max_given_up_percent} % of the `total` product pages the fetch asks for, whichever is more: the
+  reader leaves the offer out and goes on. `opts` as for `get/5`.
   """
-  @spec product_page(Shop.t(), String.t(), keyword(), keyword()) ::
-          {:ok, Req.Response.t()} | :gone | {:error, term()}
-  def product_page(shop, path, req_options, opts \\ []) do
-    opts = [kept_failures: [:robots_disallowed | @gone]] ++ opts
+  @spec product_page(Shop.t(), String.t(), pos_integer(), keyword(), keyword()) ::
+          {:ok, Req.Response.t()} | :gone | :given_up | {:error, term()}
+  def product_page(shop, path, total, req_options, opts \\ []) do
+    journal = req_options[:journal]
+    may_give_up = if FetchJournal.last_attempt?(journal), do: @unanswered, else: []
+    opts = [kept_failures: [:robots_disallowed | @gone] ++ may_give_up] ++ opts
 
     case get(shop, path, [], req_options, opts) do
       {:ok, response} ->
@@ -186,9 +202,15 @@ defmodule TcgCheap.Sealed.ShopFeed do
 
       {:error, reason} ->
         Logger.warning("sealed fetch #{shop.key}: #{path} not read: #{inspect(reason)}")
-        {:error, reason}
+
+        if FetchJournal.kept_failure?(reason, may_give_up) and
+             FetchJournal.give_up_page(journal) <= max_given_up(total),
+           do: :given_up,
+           else: {:error, reason}
     end
   end
+
+  defp max_given_up(total), do: max(@max_given_up, div(total * @max_given_up_percent, 100))
 
   # A reason the bot's policy ends the shop's fetch with (`TcgCheap.Bot`) leaves
   # the client at once (`ended/2`): the shop is not asked again.

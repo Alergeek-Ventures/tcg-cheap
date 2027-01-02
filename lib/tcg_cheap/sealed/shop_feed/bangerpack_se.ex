@@ -48,7 +48,8 @@ defmodule TcgCheap.Sealed.ShopFeed.BangerpackSe do
   answer for (a timeout, a 5xx, a rate limit) ends the fetch at once, as do a
   refusal and a path robots.txt disallows: the offer may still be there, so the
   shop's stored offers stay, and the worker's own retry, wait and reporting
-  apply (`TcgCheap.Sealed.ShopFeed.product_page/4`).
+  apply. Only the last attempt gives up a few such pages and leaves their offers
+  out (`TcgCheap.Sealed.ShopFeed.product_page/5`).
 
   The listing's script data also names the products the shop has announced
   but not released (`FORBOK`, its "kommer snart" page): every one of them is
@@ -196,9 +197,12 @@ defmodule TcgCheap.Sealed.ShopFeed.BangerpackSe do
   # answer for and as soon as more pages tell nothing than the fetch forgives.
   defp pages(shop, offers, req_options, max_failed) do
     Enum.reduce_while(offers, {:ok, %{}, 0}, fn offer, {:ok, pages, failed} ->
-      case page(shop, offer, req_options) do
+      case page(shop, offer, length(offers), req_options) do
         {:ok, page} ->
           {:cont, {:ok, Map.put(pages, offer.shop_product_id, page), failed}}
+
+        :given_up ->
+          {:cont, {:ok, pages, failed}}
 
         :unread when failed >= max_failed ->
           {:halt, {:error, {:condition_pages_failed, failed + 1, length(offers)}}}
@@ -218,7 +222,7 @@ defmodule TcgCheap.Sealed.ShopFeed.BangerpackSe do
       # Its variants name no new copy.
       %{variant: :unknown} -> []
       %{mark: mark, variant: variant} -> [offer |> sold_as(variant) |> marked(mark)]
-      # Its page could not be read.
+      # Its page could not be read, or was given up.
       nil -> []
     end
   end
@@ -238,10 +242,11 @@ defmodule TcgCheap.Sealed.ShopFeed.BangerpackSe do
 
   defp marked(offer, :plain), do: offer
 
-  defp page(shop, offer, req_options) do
-    case ShopFeed.product_page(shop, URI.parse(offer.url).path, req_options) do
+  defp page(shop, offer, total, req_options) do
+    case ShopFeed.product_page(shop, URI.parse(offer.url).path, total, req_options) do
       {:ok, response} -> condition(shop, offer, response)
       :gone -> :unread
+      :given_up -> :given_up
       {:error, reason} -> {:error, reason}
     end
   end
