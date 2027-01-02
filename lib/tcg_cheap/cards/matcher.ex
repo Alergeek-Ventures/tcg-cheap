@@ -1098,7 +1098,7 @@ defmodule TcgCheap.Cards.Matcher do
   defp set_code_number(title, fraction) do
     case Regex.run(
            CompiledRegex.get(fn ->
-             ~r/\b(?!(?:EX|GX)\b)([Xx]?(?=[A-Z0-9]{0,4}[A-Z])[A-Z0-9]{2,5})(?::[A-Z]{2})?\s+((?:TG|GG|SV)?\d{1,4}[ab]?)\b/
+             ~r/\b(?!(?:EX|GX)\b)([Xx]?(?=[A-Z0-9]{0,4}[A-Z])[A-Z0-9]{2,5})(?::[A-Z]{2})?\s+((?:TG|GG|SV|SH)?\d{1,4}[ab]?)\b/
            end),
            title
          ) do
@@ -1209,7 +1209,7 @@ defmodule TcgCheap.Cards.Matcher do
       code_number ||
         List.first(
           Regex.run(
-            CompiledRegex.get(fn -> ~r/\b(?:TG|GG|SV|SVP|SWSH|SM|XY)\d{1,3}\b/i end),
+            CompiledRegex.get(fn -> ~r/\b(?:TG|GG|SV|SH|SVP|SWSH|SM|XY)\d{1,3}\b/i end),
             title
           ) || []
         ) ||
