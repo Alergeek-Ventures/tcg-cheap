@@ -52,7 +52,8 @@ defmodule TcgCheap.Sealed.Matcher do
 
   Among matching products the most specific one (most tokens) wins; a tie is
   broken by the product leaving fewer title words unexplained
-  (`fewest_unexplained/2`), otherwise ambiguous and stays unmatched, because a wrong match would poison the price
+  (`fewest_unexplained/3`), then by the one that says "ex" as often as the title
+  (`same_ex_count/2`), otherwise ambiguous and stays unmatched, because a wrong match would poison the price
   history. When nothing matches, a title may leave out what names a set's only
   product of its kind (a promo Pokémon, "Blister", "Collection"); a booster
   display is a booster box. A count of two or more pieces outside brackets ("Booster
@@ -853,6 +854,7 @@ defmodule TcgCheap.Sealed.Matcher do
             id: product.id,
             tokens: tokens,
             size: MapSet.size(tokens),
+            ex_count: ex_count(name_tokens),
             omissible:
               shop_stated
               |> Enum.reduce(set_ex(product, name_tokens), &MapSet.put(&2, &1))
@@ -1591,20 +1593,34 @@ defmodule TcgCheap.Sealed.Matcher do
     case Enum.group_by(candidates, named) |> Enum.max_by(&elem(&1, 0), fn -> nil end) do
       nil -> unique_variant(offer_set, forms, qualifiers, index, packs?, shadow)
       {_size, [entry]} -> {:matched, entry.id}
-      {_size, tie} -> fewest_unexplained(tie, offer_set)
+      {_size, tie} -> fewest_unexplained(tie, offer_tokens, offer_set)
     end
   end
 
   # Of equally named products, the one that leaves fewer title words
   # unexplained: "Boltund V Showcase Box" is "Boltund V Showcase" (box words
   # answered for) rather than "Boltund V Box", which lacks "showcase".
-  defp fewest_unexplained(tie, offer_set) do
+  defp fewest_unexplained(tie, offer_tokens, offer_set) do
     case Enum.group_by(tie, &MapSet.size(unexplained(offer_set, &1)))
          |> Enum.min_by(&elem(&1, 0)) do
       {_count, [entry]} -> {:matched, entry.id}
-      {_count, _tie} -> :ambiguous
+      {_count, tie} -> same_ex_count(tie, offer_tokens)
     end
   end
+
+  # Products still tied may differ only in how often they say "ex", which a set
+  # of words hides: "Scarlet ex & Violet ex Special Set" and "Scarlet & Violet ex
+  # Special Set". The title is the one that says it as often.
+  defp same_ex_count(tie, offer_tokens) do
+    count = ex_count(offer_tokens)
+
+    case Enum.filter(tie, &(&1.ex_count == count)) do
+      [entry] -> {:matched, entry.id}
+      _ -> :ambiguous
+    end
+  end
+
+  defp ex_count(tokens), do: Enum.count(tokens, &(&1 == "ex"))
 
   # Shops often leave out what tells a set's only product of its kind from
   # others: "Delta Reign 3-Pack Blister" for "Delta Reign: Seel 3-Pack Blister",
@@ -1921,7 +1937,7 @@ defmodule TcgCheap.Sealed.Matcher do
     set = tokens(Map.get(product, :set_name) || "")
 
     if Map.get(product, :edition) == :ja and match?([_, _ | _], set) and List.last(set) == "ex" and
-         Enum.count(name_tokens, &(&1 == "ex")) == 1 and
+         ex_count(name_tokens) == 1 and
          String.contains?(" #{Enum.join(name_tokens, " ")} ", " #{Enum.join(set, " ")} "),
        do: MapSet.new(["ex"]),
        else: MapSet.new()
