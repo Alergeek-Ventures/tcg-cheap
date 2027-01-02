@@ -191,8 +191,10 @@ defmodule TcgCheap.Sealed.Editions do
   # Special Sets), so those expansions stay English, except those that
   # `@known_by_hand` files as Japanese: the Ruler of the Black Flame Deck Build
   # Box (5422), the Venusaur & Charizard & Blastoise Special Deck Set ex (5525),
-  # the V-UNION Special Card Sets (4381), the VSTAR Special Set (5098) and the
-  # Generations Start Decks (5927).
+  # the V-UNION Special Card Sets (4381), the VSTAR Special Set (5098), the
+  # Generations Start Decks (5927), the Battle Partners and TAG TEAM GX Deck Build
+  # Boxes (5997, 4247), the Premium Trainer Boxes ex and VSTAR (5221, 4515) and the
+  # ex Special Set (5351).
   @japanese_sealed_only [
     3389,
     3605,
@@ -366,6 +368,17 @@ defmodule TcgCheap.Sealed.Editions do
     4381 => :ja,
     5098 => :ja,
     5927 => :ja,
+    # Checked on 2027-01-02 on the publisher's pages: Premium Trainer Boxes ex
+    # (2023-01-20, pokemon-card.com/products/sv/svb.html) and VSTAR (2022-01-14,
+    # products/s/sk.html), Deck Build Boxes Battle Partners (2025-01-24, ex/sv9)
+    # and TAG TEAM GX (2019-03-01, products/sm/smn.html), and the ex Special Set
+    # with its promo card pack (2023-05-19, products/sv/svp1.html). Each holds
+    # boosters of a set that has no English printing under that name.
+    5221 => :ja,
+    4515 => :ja,
+    5997 => :ja,
+    4247 => :ja,
+    5351 => :ja,
     # Lillie's Support Gift Box, a Simplified Chinese gift box
     # (pokemon.cn/tcg/product/16365.html, checked on 2026-12-28).
     6366 => :zh,
