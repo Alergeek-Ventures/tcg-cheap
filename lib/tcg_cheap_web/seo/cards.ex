@@ -59,7 +59,7 @@ defmodule TcgCheapWeb.SEO.Cards do
   def filtered_description(count, false),
     do:
       SEO.fit_description([
-        gettext("Karty na liście: %{cards}.", cards: Format.cards(count)),
+        gettext("Na liście: %{cards}.", cards: Format.cards(count)),
         gettext("Cena: trend Cardmarket, bez wysyłki.")
       ])
 
@@ -74,7 +74,7 @@ defmodule TcgCheapWeb.SEO.Cards do
   defp answer(market, count) do
     [
       RegionText.cards_in_stock(Format.cards(market.in_stock)),
-      gettext("Karty na liście: %{cards}.", cards: Format.cards(count)),
+      gettext("Na liście: %{cards}.", cards: Format.cards(count)),
       gettext("Cena: trend Cardmarket, bez wysyłki.")
     ]
     |> Enum.filter(&is_binary/1)

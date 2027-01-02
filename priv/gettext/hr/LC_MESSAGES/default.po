@@ -5763,8 +5763,8 @@ msgstr "Tržišna cijena je trend cijene engleske neocijenjene karte na Cardmark
 #: lib/tcg_cheap_web/seo/cards.ex:62
 #: lib/tcg_cheap_web/seo/cards.ex:77
 #, elixir-autogen, elixir-format
-msgid "Karty na liście: %{cards}."
-msgstr "Karte na popisu: %{cards}."
+msgid "Na liście: %{cards}."
+msgstr "Na popisu: %{cards}."
 
 #: lib/tcg_cheap_web/live/browse_live.ex:1035
 #, elixir-autogen, elixir-format

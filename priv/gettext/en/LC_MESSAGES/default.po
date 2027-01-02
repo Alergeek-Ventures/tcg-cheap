@@ -5705,8 +5705,8 @@ msgstr "The market price is the Cardmarket price trend of the English card witho
 #: lib/tcg_cheap_web/seo/cards.ex:62
 #: lib/tcg_cheap_web/seo/cards.ex:77
 #, elixir-autogen, elixir-format
-msgid "Karty na liście: %{cards}."
-msgstr "Cards on the list: %{cards}."
+msgid "Na liście: %{cards}."
+msgstr "On the list: %{cards}."
 
 #: lib/tcg_cheap_web/live/browse_live.ex:1035
 #, elixir-autogen, elixir-format
