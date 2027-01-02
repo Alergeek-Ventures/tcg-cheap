@@ -4539,8 +4539,8 @@ msgstr "Trend Cardmarket: %{price}, bez dopravy."
 
 #: lib/tcg_cheap_web/page_markdown.ex:117
 #, elixir-autogen, elixir-format
-msgid "%{product}: %{price} %{where}, zwykle %{typical} w sklepach%{percent}"
-msgstr "%{product}: %{price} %{where}, obvykle %{typical} v obchodech%{percent}"
+msgid "%{product}: %{price} %{where}, typowa cena w sklepach %{typical}%{percent}"
+msgstr "%{product}: %{price} %{where}, typická cena v obchodech %{typical}%{percent}"
 
 #: lib/tcg_cheap_web/seo/products.ex:15
 #, elixir-autogen, elixir-format
@@ -4642,8 +4642,8 @@ msgstr "tolik stojí nejdražší karta v polských obchodech"
 
 #: lib/tcg_cheap_web/live/home_live.ex:562
 #, elixir-autogen, elixir-format
-msgid "zwykle %{price} w sklepach"
-msgstr "obvykle %{price} v obchodech"
+msgid "Typowa cena w sklepach: %{price}"
+msgstr "Typická cena v obchodech: %{price}"
 
 #: lib/tcg_cheap_web/region_text.ex:201
 #, elixir-autogen, elixir-format
@@ -5701,7 +5701,7 @@ msgstr "Ze zahraničí (cena, obchod, země)"
 #: lib/tcg_cheap_web/seo/product.ex:188
 #, elixir-autogen, elixir-format
 msgid "%{verdict} – typowa cena w %{shops} to %{typical}."
-msgstr "%{verdict} – obvykle %{typical} %{shops}."
+msgstr "%{verdict} – typická cena %{shops} je %{typical}."
 
 #: lib/tcg_cheap_web/live/browse_live.ex:611
 #: lib/tcg_cheap_web/page_markdown.ex:331

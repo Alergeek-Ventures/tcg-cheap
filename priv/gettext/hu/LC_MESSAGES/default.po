@@ -4483,8 +4483,8 @@ msgstr "Cardmarket-trend: %{price}, szállítási díj nélkül."
 
 #: lib/tcg_cheap_web/page_markdown.ex:117
 #, elixir-autogen, elixir-format
-msgid "%{product}: %{price} %{where}, zwykle %{typical} w sklepach%{percent}"
-msgstr "%{product}: %{price} %{where}, a boltokban általában %{typical}%{percent}"
+msgid "%{product}: %{price} %{where}, typowa cena w sklepach %{typical}%{percent}"
+msgstr "%{product}: %{price} %{where}, jellemző ár a boltokban: %{typical}%{percent}"
 
 #: lib/tcg_cheap_web/seo/products.ex:15
 #, elixir-autogen, elixir-format
@@ -4586,8 +4586,8 @@ msgstr "ennyibe kerül a legdrágább kártya a lengyel boltokban"
 
 #: lib/tcg_cheap_web/live/home_live.ex:562
 #, elixir-autogen, elixir-format
-msgid "zwykle %{price} w sklepach"
-msgstr "a boltokban általában %{price}"
+msgid "Typowa cena w sklepach: %{price}"
+msgstr "Jellemző ár a boltokban: %{price}"
 
 #: lib/tcg_cheap_web/region_text.ex:201
 #, elixir-autogen, elixir-format

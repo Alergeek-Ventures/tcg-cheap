@@ -4539,8 +4539,8 @@ msgstr "Cardmarket trend: %{price}, bez dostave."
 
 #: lib/tcg_cheap_web/page_markdown.ex:117
 #, elixir-autogen, elixir-format
-msgid "%{product}: %{price} %{where}, zwykle %{typical} w sklepach%{percent}"
-msgstr "%{product}: %{price} %{where}, inače %{typical} u trgovinama%{percent}"
+msgid "%{product}: %{price} %{where}, typowa cena w sklepach %{typical}%{percent}"
+msgstr "%{product}: %{price} %{where}, tipična cijena u trgovinama %{typical}%{percent}"
 
 #: lib/tcg_cheap_web/seo/products.ex:15
 #, elixir-autogen, elixir-format
@@ -4642,8 +4642,8 @@ msgstr "toliko košta najskuplja karta u poljskim trgovinama"
 
 #: lib/tcg_cheap_web/live/home_live.ex:562
 #, elixir-autogen, elixir-format
-msgid "zwykle %{price} w sklepach"
-msgstr "inače %{price} u trgovinama"
+msgid "Typowa cena w sklepach: %{price}"
+msgstr "Tipična cijena u trgovinama: %{price}"
 
 #: lib/tcg_cheap_web/region_text.ex:201
 #, elixir-autogen, elixir-format

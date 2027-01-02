@@ -4490,7 +4490,7 @@ msgstr ""
 
 #: lib/tcg_cheap_web/page_markdown.ex:117
 #, elixir-autogen, elixir-format
-msgid "%{product}: %{price} %{where}, zwykle %{typical} w sklepach%{percent}"
+msgid "%{product}: %{price} %{where}, typowa cena w sklepach %{typical}%{percent}"
 msgstr ""
 
 #: lib/tcg_cheap_web/seo/products.ex:15
@@ -4593,7 +4593,7 @@ msgstr ""
 
 #: lib/tcg_cheap_web/live/home_live.ex:562
 #, elixir-autogen, elixir-format
-msgid "zwykle %{price} w sklepach"
+msgid "Typowa cena w sklepach: %{price}"
 msgstr ""
 
 #: lib/tcg_cheap_web/region_text.ex:201

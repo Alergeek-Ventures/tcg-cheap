@@ -4491,8 +4491,8 @@ msgstr "Cardmarket-trend: %{price}, zonder verzending."
 
 #: lib/tcg_cheap_web/page_markdown.ex:117
 #, elixir-autogen, elixir-format
-msgid "%{product}: %{price} %{where}, zwykle %{typical} w sklepach%{percent}"
-msgstr "%{product}: %{price} %{where}, meestal %{typical} in winkels%{percent}"
+msgid "%{product}: %{price} %{where}, typowa cena w sklepach %{typical}%{percent}"
+msgstr "%{product}: %{price} %{where}, gebruikelijke prijs bij winkels %{typical}%{percent}"
 
 #: lib/tcg_cheap_web/seo/products.ex:15
 #, elixir-autogen, elixir-format
@@ -4594,8 +4594,8 @@ msgstr "zoveel kost de duurste kaart bij Poolse winkels"
 
 #: lib/tcg_cheap_web/live/home_live.ex:562
 #, elixir-autogen, elixir-format
-msgid "zwykle %{price} w sklepach"
-msgstr "meestal %{price} in winkels"
+msgid "Typowa cena w sklepach: %{price}"
+msgstr "Gebruikelijke prijs bij winkels: %{price}"
 
 #: lib/tcg_cheap_web/region_text.ex:201
 #, elixir-autogen, elixir-format
