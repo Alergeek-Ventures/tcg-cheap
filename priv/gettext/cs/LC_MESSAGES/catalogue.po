@@ -3466,3 +3466,11 @@ msgstr "pouze online; náhodná varianta (Meganium, Feraligatr nebo Emboar); do 
 #. contents item
 msgid "ramka ekspozycyjna Charizard"
 msgstr "vystavovací rámeček Charizard"
+
+#. contents item
+msgid "uchwyt-pierścień"
+msgstr "kroužkový držák na telefon"
+
+#. promo card
+msgid "losowa para (1 z 3: Zacian V i Zacian VSTAR, Zamazenta V i Zamazenta VSTAR, Rotom V i Rotom VSTAR)"
+msgstr "náhodná dvojice (1 ze 3: Zacian V a Zacian VSTAR, Zamazenta V a Zamazenta VSTAR, Rotom V a Rotom VSTAR)"

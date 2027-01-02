@@ -3161,3 +3161,11 @@ msgstr "só online; variante aleatória (Meganium, Feraligatr ou Emboar); até e
 #. contents item
 msgid "ramka ekspozycyjna Charizard"
 msgstr "moldura de exposição Charizard"
+
+#. contents item
+msgid "uchwyt-pierścień"
+msgstr "anel de suporte para telemóvel"
+
+#. promo card
+msgid "losowa para (1 z 3: Zacian V i Zacian VSTAR, Zamazenta V i Zamazenta VSTAR, Rotom V i Rotom VSTAR)"
+msgstr "par aleatório (1 de 3: Zacian V e Zacian VSTAR, Zamazenta V e Zamazenta VSTAR, Rotom V e Rotom VSTAR)"

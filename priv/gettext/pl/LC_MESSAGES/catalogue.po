@@ -3466,3 +3466,11 @@ msgstr ""
 #. contents item
 msgid "ramka ekspozycyjna Charizard"
 msgstr ""
+
+#. contents item
+msgid "uchwyt-pierścień"
+msgstr ""
+
+#. promo card
+msgid "losowa para (1 z 3: Zacian V i Zacian VSTAR, Zamazenta V i Zamazenta VSTAR, Rotom V i Rotom VSTAR)"
+msgstr ""
