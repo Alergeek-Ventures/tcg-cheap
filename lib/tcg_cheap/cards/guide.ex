@@ -1051,16 +1051,49 @@ defmodule TcgCheap.Cards.Guide do
   end
 
   @doc """
+  Whether another printing has the card's lowest price (`cheapest_answer/1`),
+  so the answer's own (`primary/1`) is not called the cheapest.
+  """
+  @spec lower_print?(map()) :: boolean()
+  def lower_print?(page) do
+    lowest = cheapest_answer(page)
+    lowest != nil and lowest.variant != primary(page).variant
+  end
+
+  @doc """
   The cheapest in-stock offer of another printing that costs less than the
-  page's answer, nil when the answer is the card's cheapest price. The page
-  judges the answer's printing alone (`primary/1`), so it names this offer
-  beside its verdict.
+  page's answer, nil when none is known to. The page judges the answer's
+  printing alone (`primary/1`), so it names this offer beside its verdict. An
+  answer with delivery in its price, a shop abroad's, is compared with what the
+  others cost delivered (`Market.delivered_price/2`).
   """
   @spec cheaper_printing(map()) :: map() | nil
   def cheaper_printing(page) do
-    answer = cheapest_answer(page)
-    if answer && answer.variant != primary(page).variant, do: answer.cheapest
+    answer = primary(page)
+    if answer.cheapest, do: cheaper_printing(page, answer)
   end
+
+  defp cheaper_printing(page, %{variant: variant, cheapest: own}) do
+    delivered? = not page.abroad_only? and not Market.domestic?(own.shop, page.market)
+
+    offers =
+      for offer <- page.offers,
+          counted_in_stock?(offer) and offer.variant != variant,
+          %Decimal{} = price <- [page.compared[offer.id]],
+          cost = if(delivered?, do: delivered(offer, price, page.market), else: price),
+          Decimal.lt?(cost, own.price),
+          do: {cost, %{offer | price: price}}
+
+    case offers do
+      [] -> nil
+      offers -> offers |> Enum.min_by(&elem(&1, 0), Decimal) |> elem(1)
+    end
+  end
+
+  # Nil, which leaves the offer out, when its delivery is not known. `offer.price`
+  # is its item price (`page/4`).
+  defp delivered(offer, compared, market),
+    do: offer |> Market.compared_offer(offer.price, compared) |> Market.delivered_price(market)
 
   @doc """
   A card's page in the market: every current offer of its shops there, each

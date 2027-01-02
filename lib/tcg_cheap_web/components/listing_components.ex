@@ -19,20 +19,27 @@ defmodule TcgCheapWeb.ListingComponents do
   @doc """
   The line beside a card's verdict when another printing costs less than the
   one the verdict is about (`TcgCheap.Cards.Guide.cheaper_printing/1`), nil
-  when none does or both prices read the same.
+  when none does or both prices read the same. Beside a price with delivery it
+  says that a shop at home's has none.
   """
   @spec cheaper_printing_line(map()) :: String.t() | nil
   def cheaper_printing_line(page) do
     offer = Cards.Guide.cheaper_printing(page)
+    own = Cards.Guide.primary(page).cheapest
     price = offer && Format.price(offer.price)
 
-    if offer && price != Format.price(Cards.Guide.primary(page).cheapest.price),
-      do:
-        gettext("Taniej w innej wersji (%{print}): %{price} – %{shop}",
-          print: print_note(offer, page.card),
-          price: price,
-          shop: card_shop_name(offer)
-        )
+    if offer && price != Format.price(own.price) do
+      shop =
+        if bare_card_price?(own),
+          do: card_shop_name(offer),
+          else: quoted_shop_name(offer, card_shop_note(offer))
+
+      gettext("Taniej w innej wersji (%{print}): %{price} – %{shop}",
+        print: print_note(offer, page.card),
+        price: price,
+        shop: shop
+      )
+    end
   end
 
   @doc """
