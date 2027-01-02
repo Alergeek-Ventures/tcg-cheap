@@ -151,7 +151,7 @@ defmodule TcgCheap.Sealed.ShopFeed.Shopify do
          when is_list(nodes) and not is_map_key(answer, "errors") <- ShopFeed.decode(response) do
       {:ok, for(%{"id" => @variant_gid <> id, "currentlyNotInStock" => true} <- nodes, do: id)}
     else
-      {:ok, _other} -> {:error, :malformed_response}
+      {:ok, other} -> ShopFeed.unexpected_json(other)
       {:error, reason} -> {:error, reason}
     end
   end
@@ -213,7 +213,7 @@ defmodule TcgCheap.Sealed.ShopFeed.Shopify do
          {:ok, %{"products" => products}} when is_list(products) <- ShopFeed.decode(response) do
       {:ok, products}
     else
-      {:ok, _other} -> {:error, :malformed_response}
+      {:ok, other} -> ShopFeed.unexpected_json(other)
       {:error, reason} -> {:error, reason}
     end
   end
@@ -252,7 +252,7 @@ defmodule TcgCheap.Sealed.ShopFeed.Shopify do
         true -> market_pages(shop, market, req_options, page + 1, prices)
       end
     else
-      {:ok, _other} -> {:error, :malformed_response}
+      {:ok, other} -> ShopFeed.unexpected_json(other)
       {:error, reason} -> {:error, reason}
     end
   end

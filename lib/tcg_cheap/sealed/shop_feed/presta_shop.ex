@@ -143,7 +143,7 @@ defmodule TcgCheap.Sealed.ShopFeed.PrestaShop do
          {:ok, %{} = body} <- ShopFeed.decode(response) do
       parse(body)
     else
-      {:ok, _not_an_object} -> {:error, :malformed_response}
+      {:ok, not_an_object} -> ShopFeed.unexpected_json(not_an_object)
       {:error, reason} -> {:error, reason}
     end
   end
@@ -167,7 +167,7 @@ defmodule TcgCheap.Sealed.ShopFeed.PrestaShop do
     end
   end
 
-  defp parse(_body), do: {:error, :malformed_response}
+  defp parse(body), do: ShopFeed.unexpected_json(body)
 
   # The text of each product's listing tile, by product id.
   defp tiles(rendered) do

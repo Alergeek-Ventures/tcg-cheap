@@ -187,7 +187,7 @@ defmodule TcgCheap.Storage.ImageDownload do
     # The deadline is for the whole download, its redirects included.
     case isolate(download, host) do
       {:ok, {:ok, response}} -> {:ok, response}
-      {:ok, {:error, exception}} -> {:error, {:transport, exception.__struct__}}
+      {:ok, {:error, exception}} -> {:error, Bot.transport_failure(exception)}
       _failed -> {:error, :download_timeout}
     end
   end

@@ -256,7 +256,7 @@ defmodule TcgCheap.Sealed.ShopFeed do
     with :ok <- permit_or_end(permit, tolerated) do
       case Req.request(request) do
         {:ok, response} -> answer(host, response, tolerated)
-        {:error, exception} -> {:error, {:transport, exception.__struct__}}
+        {:error, exception} -> {:error, Bot.transport_failure(exception)}
       end
     end
   end
@@ -302,14 +302,18 @@ defmodule TcgCheap.Sealed.ShopFeed do
   shops gzip even though `get/5` returns it raw is unzipped first, to at most
   the page size limit.
   """
-  @spec html(Req.Response.t()) :: {:ok, Floki.html_tree()} | {:error, :malformed_response}
+  @spec html(Req.Response.t()) ::
+          {:ok, Floki.html_tree()}
+          | {:error, {:malformed_response, :bad_gzip | :not_utf8 | :not_html}}
   def html(%Req.Response{body: body} = response) when is_binary(body) do
     with {:ok, body} <- gunzip(body, Req.Response.get_header(response, "content-encoding")),
          true <- String.valid?(body),
          {:ok, document} <- Floki.parse_document(body) do
       {:ok, document}
     else
-      _ -> {:error, :malformed_response}
+      :error -> {:error, {:malformed_response, :bad_gzip}}
+      false -> {:error, {:malformed_response, :not_utf8}}
+      {:error, _reason} -> {:error, {:malformed_response, :not_html}}
     end
   end
 
@@ -348,13 +352,27 @@ defmodule TcgCheap.Sealed.ShopFeed do
     {:ok, chunks |> Enum.reverse() |> IO.iodata_to_binary()}
   end
 
-  @doc "Decodes a JSON response body."
-  @spec decode(Req.Response.t()) :: {:ok, term()} | {:error, :malformed_response}
+  @doc """
+  Decodes a JSON response body. The error names the byte where it stops being
+  JSON, its size (the same when it was cut off) and how it starts.
+  """
+  @spec decode(Req.Response.t()) :: {:ok, term()} | {:error, {:malformed_response, tuple()}}
   def decode(%Req.Response{body: body}) do
     case Jason.decode(body) do
-      {:ok, decoded} -> {:ok, decoded}
-      {:error, %Jason.DecodeError{}} -> {:error, :malformed_response}
+      {:ok, decoded} ->
+        {:ok, decoded}
+
+      {:error, %Jason.DecodeError{position: position}} ->
+        arrived = %{at: position, bytes: byte_size(body), starts: String.slice(body, 0, 80)}
+        {:error, {:malformed_response, {:not_json, arrived}}}
     end
+  end
+
+  @doc "The error for JSON of another shape than its reader expects, with how it starts."
+  @spec unexpected_json(term()) :: {:error, {:malformed_response, tuple()}}
+  def unexpected_json(decoded) do
+    starts = decoded |> inspect(limit: 5, printable_limit: 80) |> String.slice(0, 200)
+    {:error, {:malformed_response, {:unexpected_json, starts}}}
   end
 
   @doc """

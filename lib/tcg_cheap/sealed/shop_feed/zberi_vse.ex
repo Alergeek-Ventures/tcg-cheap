@@ -45,7 +45,7 @@ defmodule TcgCheap.Sealed.ShopFeed.ZberiVse do
            ShopFeed.decode(response) do
       {:ok, ShopFeed.offers(shop, products, &normalize(shop, &1))}
     else
-      {:ok, _shape} -> {:error, :malformed_response}
+      {:ok, other} -> ShopFeed.unexpected_json(other)
       {:error, reason} -> {:error, reason}
     end
   end
