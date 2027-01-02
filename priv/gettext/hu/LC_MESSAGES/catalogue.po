@@ -3111,3 +3111,37 @@ msgstr "véletlenszerű kártya egy elektromos Pokémon illusztrációjával (7 
 #. contents item
 msgid "losowa pluszowa maskotka pasująca do karty (1 z 7)"
 msgstr "véletlenszerű, a kártyához illő plüssfigura (7 közül 1)"
+
+#. promo card
+msgid "Flareon VMAX (ilustracja specjalna)"
+msgstr "Flareon VMAX (különleges illusztráció)"
+
+#. promo card
+msgid "Jolteon VMAX (ilustracja specjalna)"
+msgstr "Jolteon VMAX (különleges illusztráció)"
+
+#. promo card
+msgid "Vaporeon VMAX (ilustracja specjalna)"
+msgstr "Vaporeon VMAX (különleges illusztráció)"
+
+#. promo card
+msgid "losowa (1 z 4: Feraligatr, Metang, Koraidon, Miraidon – SVP 089–092)"
+msgid_plural "losowa (1 z 4: Feraligatr, Metang, Koraidon, Miraidon – SVP 089–092)"
+msgstr[0] "véletlenszerű (4 közül 1: Feraligatr, Metang, Koraidon, Miraidon – SVP 089–092)"
+msgstr[1] "véletlenszerű (4 közül 1: Feraligatr, Metang, Koraidon, Miraidon – SVP 089–092)"
+
+#. contents item
+msgid "broszura World Championships 2023"
+msgstr "World Championships 2023 füzet"
+
+#. contents item
+msgid "Booster Box z dodatku Vivid Voltage"
+msgstr "Vivid Voltage Booster Box"
+
+#. contents item
+msgid "Eevee eraser"
+msgstr "Eevee mintás radír"
+
+#. retail deal note
+msgid "tylko online; losowy wariant (Meganium, Feraligatr lub Emboar); do wyczerpania zapasów"
+msgstr "csak online; véletlenszerű változat (Meganium, Feraligatr vagy Emboar); a készlet erejéig"

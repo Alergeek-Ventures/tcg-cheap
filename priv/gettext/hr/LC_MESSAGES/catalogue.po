@@ -3409,3 +3409,38 @@ msgstr "nasumična karta s ilustracijom električnog Pokémona (1 od 7, uključu
 #. contents item
 msgid "losowa pluszowa maskotka pasująca do karty (1 z 7)"
 msgstr "nasumična plišana igračka koja odgovara karti (1 od 7)"
+
+#. promo card
+msgid "Flareon VMAX (ilustracja specjalna)"
+msgstr "Flareon VMAX (posebna ilustracija)"
+
+#. promo card
+msgid "Jolteon VMAX (ilustracja specjalna)"
+msgstr "Jolteon VMAX (posebna ilustracija)"
+
+#. promo card
+msgid "Vaporeon VMAX (ilustracja specjalna)"
+msgstr "Vaporeon VMAX (posebna ilustracija)"
+
+#. promo card
+msgid "losowa (1 z 4: Feraligatr, Metang, Koraidon, Miraidon – SVP 089–092)"
+msgid_plural "losowa (1 z 4: Feraligatr, Metang, Koraidon, Miraidon – SVP 089–092)"
+msgstr[0] "nasumična (1 od 4: Feraligatr, Metang, Koraidon, Miraidon – SVP 089–092)"
+msgstr[1] "nasumične (1 od 4: Feraligatr, Metang, Koraidon, Miraidon – SVP 089–092)"
+msgstr[2] "nasumičnih (1 od 4: Feraligatr, Metang, Koraidon, Miraidon – SVP 089–092)"
+
+#. contents item
+msgid "broszura World Championships 2023"
+msgstr "brošura World Championships 2023"
+
+#. contents item
+msgid "Booster Box z dodatku Vivid Voltage"
+msgstr "Vivid Voltage Booster Box"
+
+#. contents item
+msgid "Eevee eraser"
+msgstr "gumica za brisanje s motivom Eeveea"
+
+#. retail deal note
+msgid "tylko online; losowy wariant (Meganium, Feraligatr lub Emboar); do wyczerpania zapasów"
+msgstr "samo online; nasumična varijanta (Meganium, Feraligatr ili Emboar); do isteka zaliha"

@@ -3409,3 +3409,38 @@ msgstr ""
 #. contents item
 msgid "losowa pluszowa maskotka pasująca do karty (1 z 7)"
 msgstr ""
+
+#. promo card
+msgid "Flareon VMAX (ilustracja specjalna)"
+msgstr ""
+
+#. promo card
+msgid "Jolteon VMAX (ilustracja specjalna)"
+msgstr ""
+
+#. promo card
+msgid "Vaporeon VMAX (ilustracja specjalna)"
+msgstr ""
+
+#. promo card
+msgid "losowa (1 z 4: Feraligatr, Metang, Koraidon, Miraidon – SVP 089–092)"
+msgid_plural "losowa (1 z 4: Feraligatr, Metang, Koraidon, Miraidon – SVP 089–092)"
+msgstr[0] "losowa (1 z 4: Feraligatr, Metang, Koraidon, Miraidon – SVP 089–092)"
+msgstr[1] "losowe (1 z 4: Feraligatr, Metang, Koraidon, Miraidon – SVP 089–092)"
+msgstr[2] "losowych (1 z 4: Feraligatr, Metang, Koraidon, Miraidon – SVP 089–092)"
+
+#. contents item
+msgid "broszura World Championships 2023"
+msgstr ""
+
+#. contents item
+msgid "Booster Box z dodatku Vivid Voltage"
+msgstr ""
+
+#. contents item
+msgid "Eevee eraser"
+msgstr "gumka do ścierania z Eevee"
+
+#. retail deal note
+msgid "tylko online; losowy wariant (Meganium, Feraligatr lub Emboar); do wyczerpania zapasów"
+msgstr ""
