@@ -28,7 +28,8 @@ defmodule TcgCheap.Sealed.ShopFeed.Shoptet do
   price; a product with no new variant, or whose page is gone, is closed to the
   bot or shows no readable variants, is not an offer. A page the shop did not
   answer for ends the reading instead (`TcgCheap.Sealed.ShopFeed.product_page/4`):
-  of the whole fetch, or of the singles alone when it is a single's. Images
+  of the whole fetch, or of the singles alone when it is a single's (a refusal or
+  a wait the shop asks for always ends the whole fetch). Images
   (`data-micro-image`) come from the shop's host or Shoptet's CDN
   (`cdn.myshoptet.com`);
   listings carry no EAN. The pages must form a complete listing, the total
@@ -72,18 +73,18 @@ defmodule TcgCheap.Sealed.ShopFeed.Shoptet do
     with {:ok, sealed} <- sealed_products(shop, req_options),
          sealed = Enum.map(sealed, &{:sealed, &1}),
          {:ok, sealed, pages} <- buyable_variants(shop, sealed, %{}, req_options) do
-      # Read last: no request follows one that failed here, so the journal has
-      # no failure to keep, and another attempt asks the shop again.
-      singles =
-        with {:ok, singles} <-
-               HtmlListing.read_singles(shop, fn path, _max_pages ->
-                 read_category(shop, path, req_options)
-               end),
-             {:ok, singles, _pages} <- buyable_variants(shop, singles, pages, req_options),
-             do: {:ok, singles}
-
-      ShopFeed.with_singles(sealed, singles, &offers(shop, &1))
+      ShopFeed.with_singles(sealed, singles(shop, pages, req_options), &offers(shop, &1))
     end
+  end
+
+  # Read last: no request follows one that failed here, so the journal has no
+  # failure to keep, and another attempt asks the shop again.
+  defp singles(shop, pages, req_options) do
+    read = fn path, _max_pages -> read_category(shop, path, req_options) end
+
+    with {:ok, singles} <- HtmlListing.read_singles(shop, read),
+         {:ok, singles, _pages} <- buyable_variants(shop, singles, pages, req_options),
+         do: {:ok, singles}
   end
 
   # The price check runs after the variant pages: a card priced by its
@@ -124,13 +125,13 @@ defmodule TcgCheap.Sealed.ShopFeed.Shoptet do
   end
 
   defp buyable_variant(shop, {kind, product} = tagged, pages, req_options) do
-    if product.variants? and offer_in_stock?(shop, tagged) do
-      with {:ok, page} <- variant_page(shop, kind, product, pages, req_options) do
-        products = for product <- with_page(product, page), do: {kind, product}
-        {:ok, products, Map.put(pages, product.id, page)}
-      end
+    with true <- product.variants? and offer_in_stock?(shop, tagged),
+         {:ok, page} <- variant_page(shop, kind, product, pages, req_options) do
+      products = for product <- with_page(product, page), do: {kind, product}
+      {:ok, products, Map.put(pages, product.id, page)}
     else
-      {:ok, [tagged], pages}
+      false -> {:ok, [tagged], pages}
+      {:error, reason} -> {:error, reason}
     end
   end
 
@@ -181,8 +182,12 @@ defmodule TcgCheap.Sealed.ShopFeed.Shoptet do
   defp elem_tag({tag, _variant}), do: tag
   defp elem_tag(tag), do: tag
 
+  # A title `ShopFeed.offers/3` drops makes no offer whatever its page says.
   defp offer_in_stock?(shop, tagged) do
-    match?({:ok, [%{in_stock: true}]}, normalize(shop, tagged))
+    case normalize(shop, tagged) do
+      {:ok, [%{in_stock: true, title: title}]} -> not ShopFeed.excluded_text?(shop, title)
+      _no_offer_in_stock -> false
+    end
   end
 
   # What the product's page says: `{:ok, variant}`, the cheapest new variant on

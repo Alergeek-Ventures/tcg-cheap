@@ -26,7 +26,8 @@ defmodule TcgCheap.Sealed.FetchWorker do
   default backoff.
 
   The bot's policy (`TcgCheap.Bot`) ends a fetch at once, with no further
-  attempt that night: a path the shop's robots.txt disallows, a robots.txt
+  attempt that night: a path the shop's robots.txt disallows (but for a product's
+  page its reader can do without), a robots.txt
   that refuses us, a 401, a 403 or a challenge response end the job as
   cancelled (after the failure report below). A robots.txt that cannot be read
   (a timeout, a 5xx) is a failure of the moment: the job's attempts retry it. A `Retry-After` the

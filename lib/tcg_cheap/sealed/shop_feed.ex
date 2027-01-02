@@ -25,7 +25,8 @@ defmodule TcgCheap.Sealed.ShopFeed do
   a path robots.txt disallows is not requested, and a long `Retry-After` is
   remembered, and both are just a request not read (the host is not asked an
   optional request again while that wait lasts; the fetch's required requests
-  wait for it); `TcgCheap.Sealed.FetchWorker` does not retry it at once. A
+  wait for it), and a product's page that robots.txt disallows is left to its
+  reader (`product_page/4`); `TcgCheap.Sealed.FetchWorker` does not retry it at once. A
   rate-limited (429) or unavailable (503) request with a short `Retry-After`
   is repeated once after it; with no `Retry-After` a 429 is repeated after
   10 s and then fails, and `TcgCheap.Sealed.FetchWorker` retries it minutes
@@ -56,7 +57,7 @@ defmodule TcgCheap.Sealed.ShopFeed do
   @max_body_bytes 5_000_000
   # The answers that say a product's page is not there: 404, 410, and a redirect,
   # which is not followed.
-  @gone [404, 410, 301, 302, 307, 308]
+  @gone [404, 410, 301, 302, 303, 307, 308]
   @max_title_length 300
   @max_url_length 2_000
   @product_id ~r/\A[A-Za-z0-9_-]{1,40}\z/
