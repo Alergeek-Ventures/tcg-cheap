@@ -36,11 +36,6 @@ msgstr "%{card} – cena karty Pokémon w Wielkiej Brytanii"
 msgid "%{expansion}: porównaj ceny boosterów, ETB, boxów i kolekcji w sklepach wysyłających do Wielkiej Brytanii."
 msgstr "%{expansion}: porównaj ceny boosterów, ETB, boxów i kolekcji w sklepach wysyłających do Wielkiej Brytanii."
 
-#: lib/tcg_cheap/countries/united_kingdom.ex:120
-#, elixir-autogen, elixir-format
-msgid "%{name} %{number}: od %{price} z wysyłką do Wielkiej Brytanii."
-msgstr "%{name} %{number}: od %{price} z wysyłką do Wielkiej Brytanii."
-
 #: lib/tcg_cheap/countries/united_kingdom.ex:197
 #, elixir-autogen, elixir-format
 msgid "%{name}: teraz żaden sklep wysyłający do Wielkiej Brytanii nie ma tego produktu na stanie."

@@ -95,11 +95,6 @@ msgstr "Tato poloha je mimo Polsko. Zadej město."
 msgid "np. Gdańsk"
 msgstr "např. Gdańsk"
 
-#: lib/tcg_cheap/countries/poland.ex:131
-#, elixir-autogen
-msgid "%{name} %{number}: od %{price} z wysyłką do Polski."
-msgstr "%{name} %{number}: od %{price} s dopravou do Polska."
-
 #: lib/tcg_cheap/countries/poland.ex:140
 #, elixir-autogen
 msgid "Angielskie karty Pokémon TCG w sklepach wysyłających do Polski: %{cards} na stanie."

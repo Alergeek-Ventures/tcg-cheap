@@ -523,16 +523,6 @@ msgstr "cenu dopravy ukáže košík"
 msgid "najtaniej teraz:"
 msgstr "teď nejlevněji v obchodě"
 
-#: lib/tcg_cheap_web/components/verdict_components.ex:371
-#, elixir-autogen, elixir-format
-msgid "Najniższa cena teraz: %{price} w sklepie %{shop} (sprawdzona %{date})."
-msgstr "Nejnižší cena teď: %{price} v obchodě %{shop} (ověřeno %{date})."
-
-#: lib/tcg_cheap_web/components/verdict_components.ex:365
-#, elixir-autogen, elixir-format
-msgid "Najniższa cena w przedsprzedaży: %{price} w sklepie %{shop} (sprawdzona %{date})."
-msgstr "Nejnižší cena v předobjednávce: %{price} v obchodě %{shop} (ověřeno %{date})."
-
 #: lib/tcg_cheap_web/components/offer_components.ex:597
 #, elixir-autogen
 msgid "odbiór osobisty: %{city}"
@@ -557,6 +547,11 @@ msgstr "polohy obchodů: ©"
 #, elixir-autogen
 msgid "sprawdzono %{when}"
 msgstr "%{when}"
+
+#: lib/tcg_cheap_web/components/offer_components.ex:252
+#, elixir-autogen, elixir-format
+msgid "sprawdzono dziś"
+msgstr "ověřeno dnes"
 
 #: lib/tcg_cheap_web/format.ex:355
 #, elixir-autogen
@@ -1813,12 +1808,6 @@ msgstr "booster je teď vyprodaný"
 #, elixir-autogen, elixir-format
 msgid "kupisz za "
 msgstr "koupit za "
-
-#: lib/tcg_cheap_web/live/single_live.ex:401
-#: lib/tcg_cheap_web/social_image/single.ex:139
-#, elixir-autogen, elixir-format
-msgid "trend na Cardmarket · wszystkie języki i stany kart"
-msgstr "trend na Cardmarketu · všechny jazyky a stavy karet"
 
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:621
 #, elixir-autogen, elixir-format
@@ -4780,25 +4769,10 @@ msgstr "s dopravou zdarma"
 msgid "dostawa"
 msgstr "doprava"
 
-#: lib/tcg_cheap_web/live/single_live.ex:376
+#: lib/tcg_cheap_web/live/single_live.ex:301
 #, elixir-autogen, elixir-format
-msgid "trend na Cardmarket, bez dostawy"
-msgstr "trend na Cardmarketu, bez dopravy"
-
-#: lib/tcg_cheap_web/seo/single.ex:117
-#, elixir-autogen, elixir-format
-msgid "%{name} %{number}: od %{price} bez dostawy."
-msgstr "%{name} %{number}: od %{price} bez dopravy."
-
-#: lib/tcg_cheap_web/seo/single.ex:170
-#, elixir-autogen, elixir-format
-msgid "%{name} %{number}: od %{price} %{delivery}."
-msgstr "%{name} %{number}: od %{price} %{delivery}."
-
-#: lib/tcg_cheap_web/seo/single.ex:182
-#, elixir-autogen, elixir-format
-msgid "%{name} %{number}: od %{price} z darmową dostawą."
-msgstr "%{name} %{number}: od %{price} s dopravou zdarma."
+msgid "Ceny z Cardmarket to trend, bez dostawy."
+msgstr "Ceny z Cardmarketu jsou trend, bez dopravy."
 
 #: lib/tcg_cheap_web/live/single_live.ex:324
 #: lib/tcg_cheap_web/live/single_live.ex:402

@@ -154,37 +154,19 @@ defmodule TcgCheapWeb.SEO.Single do
 
   defp cardmarket_price?(page), do: Enum.any?(page.answers, & &1.reference)
 
-  # The description is read without the page, so a price with no delivery in it
-  # says so.
-  defp card_description(name, number, answer, delivery) do
-    price = Format.price(answer.cheapest.price)
+  # The description is read without the page, so it names the shop and says
+  # whether the price holds the delivery.
+  defp card_description(name, number, %{cheapest: offer}, delivery) do
+    shop =
+      if delivery,
+        do: "#{OfferComponents.shop_name(offer)} #{delivery}",
+        else: OfferComponents.quoted_shop_name(offer, OfferComponents.card_shop_note(offer))
 
-    cond do
-      delivery ->
-        gettext("%{name} %{number}: od %{price} %{delivery}.",
-          name: name,
-          number: number,
-          price: price,
-          delivery: delivery
-        )
-
-      not OfferComponents.bare_card_price?(answer.cheapest) ->
-        RegionText.card_description(name, number, price)
-
-      OfferComponents.free_delivery?(answer.cheapest) ->
-        gettext("%{name} %{number}: od %{price} z darmową dostawą.",
-          name: name,
-          number: number,
-          price: price
-        )
-
-      true ->
-        gettext("%{name} %{number}: od %{price} bez dostawy.",
-          name: name,
-          number: number,
-          price: price
-        )
-    end
+    gettext("%{name}: najtaniej teraz %{price} – %{shop}.",
+      name: "#{name} #{number}",
+      price: Format.price(offer.price),
+      shop: shop
+    )
   end
 
   # The verdict compares prices with delivery. Where that is most of the price,

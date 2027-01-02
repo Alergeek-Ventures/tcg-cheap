@@ -52,10 +52,6 @@ defmodule TcgCheapWeb.RegionText do
   @doc "A card page's full title, before the shorter ones without the country."
   @callback card_title(card :: String.t()) :: String.t()
 
-  @doc "A card page's search description with its cheapest offer."
-  @callback card_description(name :: String.t(), number :: String.t(), price :: String.t()) ::
-              String.t()
-
   @doc "The card list's search answer with the number of cards in stock."
   @callback cards_in_stock(cards :: String.t()) :: String.t()
 
@@ -193,7 +189,6 @@ defmodule TcgCheapWeb.RegionText do
         else: gettext("%{card} – cena karty Pokémon na Cardmarket", card: card)
       )
 
-  def card_description(name, number, price), do: country().card_description(name, number, price)
   def cards_in_stock(cards), do: country().cards_in_stock(cards)
 
   def card_unavailable, do: country().card_unavailable()

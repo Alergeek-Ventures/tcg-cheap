@@ -525,16 +525,6 @@ msgstr ""
 msgid "najtaniej teraz:"
 msgstr ""
 
-#: lib/tcg_cheap_web/components/verdict_components.ex:371
-#, elixir-autogen, elixir-format
-msgid "Najniższa cena teraz: %{price} w sklepie %{shop} (sprawdzona %{date})."
-msgstr ""
-
-#: lib/tcg_cheap_web/components/verdict_components.ex:365
-#, elixir-autogen, elixir-format
-msgid "Najniższa cena w przedsprzedaży: %{price} w sklepie %{shop} (sprawdzona %{date})."
-msgstr ""
-
 #: lib/tcg_cheap_web/components/offer_components.ex:597
 #, elixir-autogen
 msgid "odbiór osobisty: %{city}"
@@ -558,6 +548,11 @@ msgstr ""
 #: lib/tcg_cheap_web/components/offer_components.ex:291
 #, elixir-autogen
 msgid "sprawdzono %{when}"
+msgstr ""
+
+#: lib/tcg_cheap_web/components/offer_components.ex:252
+#, elixir-autogen, elixir-format
+msgid "sprawdzono dziś"
 msgstr ""
 
 #: lib/tcg_cheap_web/format.ex:355
@@ -1778,12 +1773,6 @@ msgstr ""
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:515
 #, elixir-autogen, elixir-format
 msgid "kupisz za "
-msgstr ""
-
-#: lib/tcg_cheap_web/live/single_live.ex:401
-#: lib/tcg_cheap_web/social_image/single.ex:139
-#, elixir-autogen, elixir-format
-msgid "trend na Cardmarket · wszystkie języki i stany kart"
 msgstr ""
 
 #: lib/tcg_cheap_web/live/browse_live/chase_banners.ex:621
@@ -4730,24 +4719,9 @@ msgstr ""
 msgid "dostawa"
 msgstr ""
 
-#: lib/tcg_cheap_web/live/single_live.ex:376
+#: lib/tcg_cheap_web/live/single_live.ex:301
 #, elixir-autogen, elixir-format
-msgid "trend na Cardmarket, bez dostawy"
-msgstr ""
-
-#: lib/tcg_cheap_web/seo/single.ex:117
-#, elixir-autogen, elixir-format
-msgid "%{name} %{number}: od %{price} bez dostawy."
-msgstr ""
-
-#: lib/tcg_cheap_web/seo/single.ex:170
-#, elixir-autogen, elixir-format
-msgid "%{name} %{number}: od %{price} %{delivery}."
-msgstr ""
-
-#: lib/tcg_cheap_web/seo/single.ex:182
-#, elixir-autogen, elixir-format
-msgid "%{name} %{number}: od %{price} z darmową dostawą."
+msgid "Ceny z Cardmarket to trend, bez dostawy."
 msgstr ""
 
 #: lib/tcg_cheap_web/live/single_live.ex:324

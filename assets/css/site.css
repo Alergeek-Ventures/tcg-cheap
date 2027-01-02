@@ -321,13 +321,20 @@
 .guide-world .verdict-cardmarket { align-items: baseline; display: flex; flex-wrap: wrap; gap: .25rem .6rem; margin: 0; }
 .guide-world .verdict-cardmarket .cardmarket-price { font: 700 1.5rem/1 "Barlow Condensed", sans-serif; }
 .guide-world .verdict-cardmarket > span:last-child { color: var(--muted); font-size: .875rem; }
-.guide-world .verdict-cardmarket-pair { align-items: start; gap: .4rem 2rem; }
-.guide-world .verdict-cardmarket-pair p { display: grid; gap: .25rem; margin: 0; }
-.guide-world .verdict-cardmarket-pair p span { color: var(--muted); font-size: .875rem; }
-.guide-world .verdict-cardmarket-pair strong { font: 700 1.5rem/1 "Barlow Condensed", sans-serif; }
-.guide-world .verdict-cardmarket-pair > span:last-child { flex-basis: 100%; }
-.guide-world .verdict-stamped { display: grid; gap: .5rem; }
-.guide-world .verdict-stamped .guide-note { margin: 0; }
+/* A card's Cardmarket prices: a version's name at the start, its price at the end. */
+.guide-world .cardmarket-list { display: grid; font-size: .875rem; gap: .25rem; line-height: 1.4; max-inline-size: 28rem; }
+.guide-world .cardmarket-list :is(p, dl, dd) { margin: 0; }
+.guide-world .cardmarket-list dl > div { align-items: baseline; display: flex; gap: 1rem; justify-content: space-between; }
+.guide-world .cardmarket-list dt { min-inline-size: 0; overflow-wrap: break-word; }
+.guide-world .cardmarket-list dd { flex: none; font: 700 1.5rem/1 "Barlow Condensed", sans-serif; font-variant-numeric: tabular-nums; }
+.guide-world .cardmarket-list a { color: var(--ink); display: inline-block; padding-block: .375rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.guide-world .cardmarket-list a:active { color: var(--orange); }
+@media (hover: hover) and (pointer: fine) { .guide-world .cardmarket-list a:hover { color: var(--orange); } }
+.guide-world .cardmarket-list dd span { color: var(--muted); font: 400 .875rem/1.4 "Azeret Mono", ui-monospace, monospace; }
+.guide-world .cardmarket-list img { block-size: 1em; display: inline-block; inline-size: 1em; margin-inline-end: .5em; vertical-align: -.125em; }
+.guide-world .cardmarket-list > p { color: var(--muted); }
+.guide-world .cardmarket-list .cardmarket-list-delivered { color: var(--muted); }
+.guide-world .cardmarket-list .cardmarket-list-delivered dd { font: inherit; }
 .guide-world .cardmarket-title { align-items: center; display: inline-flex; gap: .5rem; }
 .guide-world .cardmarket-title img { block-size: 1.25rem; inline-size: 1.25rem; }
 .guide-world .guide-empty { background: var(--paper); padding: 1rem; }
@@ -747,7 +754,6 @@ html:has(.guide-pop[open]) .guide-world .guide-search { --guide-search-cover: co
 .guide-world .product-hero-image img { box-sizing: border-box; padding: .5rem; }
 .guide-world .product-identity { grid-area: identity; min-width: 0; }
 .guide-world :is(#product-name, #single-name) { font-size: clamp(1.6rem, 6vw, 2.5rem); letter-spacing: -.03em; line-height: 1; overflow-wrap: anywhere; }
-.guide-world .lowest-price { font-size: .875rem; line-height: 1.5; margin: .5rem 0 0; overflow-wrap: anywhere; }
 .guide-world .product-facts { color: var(--muted); font-size: .875rem; line-height: 1.5; margin: .5rem 0 0; }
 .guide-world .product-facts span { overflow-wrap: anywhere; }
 .guide-world .product-facts #product-kind { color: var(--ink); }
