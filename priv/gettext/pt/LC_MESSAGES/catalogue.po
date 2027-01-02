@@ -158,19 +158,19 @@ msgstr[1] "Gem Pack Vol. 7 (4 cartas holo)"
 msgid "losowe Brave Stars (5 kart, co najmniej 10 z każdej podserii)"
 msgid_plural "losowe Brave Stars (5 kart, co najmniej 10 z każdej podserii)"
 msgstr[0] "Brave Stars aleatório (5 cartas, pelo menos 10 de cada subsérie)"
-msgstr[1] "Brave Stars aleatório (5 cartas, pelo menos 10 de cada subsérie)"
+msgstr[1] "Brave Stars aleatórios (5 cartas, pelo menos 10 de cada subsérie)"
 
 #. booster
 msgid "losowe Brave Stars (jumbo, 25 kart)"
 msgid_plural "losowe Brave Stars (jumbo, 25 kart)"
 msgstr[0] "Brave Stars aleatório (jumbo, 25 cartas)"
-msgstr[1] "Brave Stars aleatório (jumbo, 25 cartas)"
+msgstr[1] "Brave Stars aleatórios (jumbo, 25 cartas)"
 
 #. booster
 msgid "losowy Primordial Arts (jumbo, 25 kart)"
 msgid_plural "losowy Primordial Arts (jumbo, 25 kart)"
 msgstr[0] "Primordial Arts aleatório (jumbo, 25 cartas)"
-msgstr[1] "Primordial Arts aleatório (jumbo, 25 cartas)"
+msgstr[1] "Primordial Arts aleatórios (jumbo, 25 cartas)"
 
 #. booster
 msgid "Mega Brave (2 booster boxy)"
@@ -386,7 +386,9 @@ msgstr[1] "envelopes vermelhos (hongbao)"
 
 #. contents item
 msgid "display 36 boosterów Pitch Black"
-msgstr "display Pitch Black com 36 boosters"
+msgid_plural "display 36 boosterów Pitch Black"
+msgstr[0] "display Pitch Black com 36 boosters"
+msgstr[1] "displays Pitch Black com 36 boosters"
 
 #. contents item
 msgid "dodatkowe karty Trenera"
@@ -1738,7 +1740,9 @@ msgstr "íman de frigorífico de Ano Novo"
 
 #. contents item
 msgid "pakiet ewolucji (23 karty)"
-msgstr "pacote de evolução (23 cartas)"
+msgid_plural "pakiet ewolucji (23 karty)"
+msgstr[0] "pacote de evolução (23 cartas)"
+msgstr[1] "pacotes de evolução (23 cartas)"
 
 #. contents item
 msgid "pakiet ulepszający talię (15 kart)"
@@ -1758,7 +1762,9 @@ msgstr "moldura de papel para carta (verde)"
 
 #. contents item
 msgid "papierowy stojak na 3 karty"
-msgstr "suporte de papel para 3 cartas"
+msgid_plural "papierowy stojak na 3 karty"
+msgstr[0] "suporte de papel para 3 cartas"
+msgstr[1] "suportes de papel para 3 cartas"
 
 #. contents item
 msgid "Pikachu eraser"
@@ -1806,7 +1812,9 @@ msgstr "porta-chaves Pokémon com porta-cartas"
 
 #. contents item
 msgid "poradnik dla początkujących"
-msgstr "guia para principiantes"
+msgid_plural "poradnik dla początkujących"
+msgstr[0] "guia para principiantes"
+msgstr[1] "guias para principiantes"
 
 #. contents item
 msgid "porcelanowy talerz z metalowym stojakiem"
@@ -2684,7 +2692,7 @@ msgstr "pendente Pikachu (sidekick dangler)"
 msgid "losowe Azure Shadow (5 kart, co najmniej 10 z każdej podserii)"
 msgid_plural "losowe Azure Shadow (5 kart, co najmniej 10 z każdej podserii)"
 msgstr[0] "Azure Shadow aleatório (5 cartas, pelo menos 10 de cada subsérie)"
-msgstr[1] "Azure Shadow aleatório (5 cartas, pelo menos 10 de cada subsérie)"
+msgstr[1] "Azure Shadow aleatórios (5 cartas, pelo menos 10 de cada subsérie)"
 
 #. booster
 msgid "Radiant Energy Vol. 3 (2 losowe karty)"
@@ -2830,11 +2838,15 @@ msgstr[1] "cartas aleatórias da expansão Trick or Trade 2022"
 
 #. contents item
 msgid "losowa karta z 10-kartowego zestawu Meowth's Little Tricks"
-msgstr "carta aleatória do conjunto de 10 cartas Meowth's Little Tricks"
+msgid_plural "losowa karta z 10-kartowego zestawu Meowth's Little Tricks"
+msgstr[0] "carta aleatória do conjunto de 10 cartas Meowth's Little Tricks"
+msgstr[1] "cartas aleatórias do conjunto de 10 cartas Meowth's Little Tricks"
 
 #. contents item
 msgid "losowa karta ze stemplem Play! Pokémon"
-msgstr "carta aleatória com carimbo Play! Pokémon"
+msgid_plural "losowa karta ze stemplem Play! Pokémon"
+msgstr[0] "carta aleatória com carimbo Play! Pokémon"
+msgstr[1] "cartas aleatórias com carimbo Play! Pokémon"
 
 #. contents item
 msgid "losowy metalowy magnes-puzzle z Pokémonem (1 z 78)"
@@ -3145,3 +3157,7 @@ msgstr "borracha com Eevee"
 #. retail deal note
 msgid "tylko online; losowy wariant (Meganium, Feraligatr lub Emboar); do wyczerpania zapasów"
 msgstr "só online; variante aleatória (Meganium, Feraligatr ou Emboar); até esgotar o stock"
+
+#. contents item
+msgid "ramka ekspozycyjna Charizard"
+msgstr "moldura de exposição Charizard"

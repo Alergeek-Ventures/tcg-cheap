@@ -386,7 +386,9 @@ msgstr[1] "rode enveloppen (hongbao)"
 
 #. contents item
 msgid "display 36 boosterów Pitch Black"
-msgstr "Pitch Black-display met 36 boosters"
+msgid_plural "display 36 boosterów Pitch Black"
+msgstr[0] "Pitch Black-display met 36 boosters"
+msgstr[1] "Pitch Black-displays met 36 boosters"
 
 #. contents item
 msgid "dodatkowe karty Trenera"
@@ -1738,7 +1740,9 @@ msgstr "nieuwjaarskoelkastmagneet"
 
 #. contents item
 msgid "pakiet ewolucji (23 karty)"
-msgstr "evolutiepakket (23 kaarten)"
+msgid_plural "pakiet ewolucji (23 karty)"
+msgstr[0] "evolutiepakket (23 kaarten)"
+msgstr[1] "evolutiepakketten (23 kaarten)"
 
 #. contents item
 msgid "pakiet ulepszający talię (15 kart)"
@@ -1758,7 +1762,9 @@ msgstr "papieren kaartlijstje (groen)"
 
 #. contents item
 msgid "papierowy stojak na 3 karty"
-msgstr "papieren standaard voor 3 kaarten"
+msgid_plural "papierowy stojak na 3 karty"
+msgstr[0] "papieren standaard voor 3 kaarten"
+msgstr[1] "papieren standaards voor 3 kaarten"
 
 #. contents item
 msgid "Pikachu eraser"
@@ -1806,7 +1812,9 @@ msgstr "sleutelhanger met Pokémon-kaarthouder"
 
 #. contents item
 msgid "poradnik dla początkujących"
-msgstr "beginnersgids"
+msgid_plural "poradnik dla początkujących"
+msgstr[0] "beginnersgids"
+msgstr[1] "beginnersgidsen"
 
 #. contents item
 msgid "porcelanowy talerz z metalowym stojakiem"
@@ -2830,11 +2838,15 @@ msgstr[1] "willekeurige kaarten uit Trick or Trade 2022"
 
 #. contents item
 msgid "losowa karta z 10-kartowego zestawu Meowth's Little Tricks"
-msgstr "willekeurige kaart uit de set van 10 kaarten Meowth's Little Tricks"
+msgid_plural "losowa karta z 10-kartowego zestawu Meowth's Little Tricks"
+msgstr[0] "willekeurige kaart uit de set van 10 kaarten Meowth's Little Tricks"
+msgstr[1] "willekeurige kaarten uit de set van 10 kaarten Meowth's Little Tricks"
 
 #. contents item
 msgid "losowa karta ze stemplem Play! Pokémon"
-msgstr "willekeurige kaart met Play! Pokémon-stempel"
+msgid_plural "losowa karta ze stemplem Play! Pokémon"
+msgstr[0] "willekeurige kaart met Play! Pokémon-stempel"
+msgstr[1] "willekeurige kaarten met Play! Pokémon-stempel"
 
 #. contents item
 msgid "losowy metalowy magnes-puzzle z Pokémonem (1 z 78)"
@@ -3145,3 +3157,7 @@ msgstr "Eevee-gum"
 #. retail deal note
 msgid "tylko online; losowy wariant (Meganium, Feraligatr lub Emboar); do wyczerpania zapasów"
 msgstr "alleen online; willekeurige variant (Meganium, Feraligatr of Emboar); zolang de voorraad strekt"
+
+#. contents item
+msgid "ramka ekspozycyjna Charizard"
+msgstr "Charizard-displaylijstje"

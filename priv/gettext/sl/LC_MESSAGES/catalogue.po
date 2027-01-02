@@ -203,25 +203,25 @@ msgstr[3] "Gem Pack Vol. 7 (4 karte holo)"
 #. booster
 msgid "losowe Brave Stars (5 kart, co najmniej 10 z każdej podserii)"
 msgid_plural "losowe Brave Stars (5 kart, co najmniej 10 z każdej podserii)"
-msgstr[0] "naključni Brave Stars (5 kart, vsaj 10 iz vsake podserije)"
+msgstr[0] "naključnih Brave Stars (5 kart, vsaj 10 iz vsake podserije)"
 msgstr[1] "naključni Brave Stars (5 kart, vsaj 10 iz vsake podserije)"
-msgstr[2] "naključni Brave Stars (5 kart, vsaj 10 iz vsake podserije)"
+msgstr[2] "naključna Brave Stars (5 kart, vsaj 10 iz vsake podserije)"
 msgstr[3] "naključni Brave Stars (5 kart, vsaj 10 iz vsake podserije)"
 
 #. booster
 msgid "losowe Brave Stars (jumbo, 25 kart)"
 msgid_plural "losowe Brave Stars (jumbo, 25 kart)"
-msgstr[0] "naključni Brave Stars (jumbo, 25 kart)"
+msgstr[0] "naključnih Brave Stars (jumbo, 25 kart)"
 msgstr[1] "naključni Brave Stars (jumbo, 25 kart)"
-msgstr[2] "naključni Brave Stars (jumbo, 25 kart)"
+msgstr[2] "naključna Brave Stars (jumbo, 25 kart)"
 msgstr[3] "naključni Brave Stars (jumbo, 25 kart)"
 
 #. booster
 msgid "losowy Primordial Arts (jumbo, 25 kart)"
 msgid_plural "losowy Primordial Arts (jumbo, 25 kart)"
-msgstr[0] "naključni Primordial Arts (jumbo, 25 kart)"
+msgstr[0] "naključnih Primordial Arts (jumbo, 25 kart)"
 msgstr[1] "naključni Primordial Arts (jumbo, 25 kart)"
-msgstr[2] "naključni Primordial Arts (jumbo, 25 kart)"
+msgstr[2] "naključna Primordial Arts (jumbo, 25 kart)"
 msgstr[3] "naključni Primordial Arts (jumbo, 25 kart)"
 
 #. booster
@@ -474,7 +474,11 @@ msgstr[3] "rdeče kuverte (hongbao)"
 
 #. contents item
 msgid "display 36 boosterów Pitch Black"
-msgstr "booster box Pitch Black (36 boosterjev)"
+msgid_plural "display 36 boosterów Pitch Black"
+msgstr[0] "booster boxov Pitch Black (36 boosterjev)"
+msgstr[1] "booster box Pitch Black (36 boosterjev)"
+msgstr[2] "booster boxa Pitch Black (36 boosterjev)"
+msgstr[3] "booster boxi Pitch Black (36 boosterjev)"
 
 #. contents item
 msgid "dodatkowe karty Trenera"
@@ -2102,7 +2106,11 @@ msgstr "novoletni magnet za hladilnik"
 
 #. contents item
 msgid "pakiet ewolucji (23 karty)"
-msgstr "paket evolucij (23 kart)"
+msgid_plural "pakiet ewolucji (23 karty)"
+msgstr[0] "paketov evolucij (23 kart)"
+msgstr[1] "paket evolucij (23 kart)"
+msgstr[2] "paketa evolucij (23 kart)"
+msgstr[3] "paketi evolucij (23 kart)"
 
 #. contents item
 msgid "pakiet ulepszający talię (15 kart)"
@@ -2122,7 +2130,11 @@ msgstr "papirnat okvir za karto (zelen)"
 
 #. contents item
 msgid "papierowy stojak na 3 karty"
-msgstr "papirnato stojalo za 3 karte"
+msgid_plural "papierowy stojak na 3 karty"
+msgstr[0] "papirnatih stojal za 3 karte"
+msgstr[1] "papirnato stojalo za 3 karte"
+msgstr[2] "papirnati stojali za 3 karte"
+msgstr[3] "papirnata stojala za 3 karte"
 
 #. contents item
 msgid "Pikachu eraser"
@@ -2174,7 +2186,11 @@ msgstr "obesek za ključe z držalom za karto Pokémon"
 
 #. contents item
 msgid "poradnik dla początkujących"
-msgstr "priročnik za začetnike"
+msgid_plural "poradnik dla początkujących"
+msgstr[0] "priročnikov za začetnike"
+msgstr[1] "priročnik za začetnike"
+msgstr[2] "priročnika za začetnike"
+msgstr[3] "priročniki za začetnike"
 
 #. contents item
 msgid "porcelanowy talerz z metalowym stojakiem"
@@ -3187,9 +3203,9 @@ msgstr "obesek sidekick s Pikachujem"
 #. booster
 msgid "losowe Azure Shadow (5 kart, co najmniej 10 z każdej podserii)"
 msgid_plural "losowe Azure Shadow (5 kart, co najmniej 10 z każdej podserii)"
-msgstr[0] "naključni Azure Shadow (5 kart, vsaj 10 iz vsake podserije)"
+msgstr[0] "naključnih Azure Shadow (5 kart, vsaj 10 iz vsake podserije)"
 msgstr[1] "naključni Azure Shadow (5 kart, vsaj 10 iz vsake podserije)"
-msgstr[2] "naključni Azure Shadow (5 kart, vsaj 10 iz vsake podserije)"
+msgstr[2] "naključna Azure Shadow (5 kart, vsaj 10 iz vsake podserije)"
 msgstr[3] "naključni Azure Shadow (5 kart, vsaj 10 iz vsake podserije)"
 
 #. booster
@@ -3370,11 +3386,19 @@ msgstr[3] "naključne karte iz seta Trick or Trade 2022"
 
 #. contents item
 msgid "losowa karta z 10-kartowego zestawu Meowth's Little Tricks"
-msgstr "naključna karta iz kompleta 10 kart Meowth's Little Tricks"
+msgid_plural "losowa karta z 10-kartowego zestawu Meowth's Little Tricks"
+msgstr[0] "naključnih kart iz kompleta 10 kart Meowth's Little Tricks"
+msgstr[1] "naključna karta iz kompleta 10 kart Meowth's Little Tricks"
+msgstr[2] "naključni karti iz kompleta 10 kart Meowth's Little Tricks"
+msgstr[3] "naključne karte iz kompleta 10 kart Meowth's Little Tricks"
 
 #. contents item
 msgid "losowa karta ze stemplem Play! Pokémon"
-msgstr "naključna karta z žigom Play! Pokémon"
+msgid_plural "losowa karta ze stemplem Play! Pokémon"
+msgstr[0] "naključnih kart z žigom Play! Pokémon"
+msgstr[1] "naključna karta z žigom Play! Pokémon"
+msgstr[2] "naključni karti z žigom Play! Pokémon"
+msgstr[3] "naključne karte z žigom Play! Pokémon"
 
 #. contents item
 msgid "losowy metalowy magnes-puzzle z Pokémonem (1 z 78)"
@@ -3743,3 +3767,7 @@ msgstr "radirka s Eeveejem"
 #. retail deal note
 msgid "tylko online; losowy wariant (Meganium, Feraligatr lub Emboar); do wyczerpania zapasów"
 msgstr "samo na spletu; naključna različica (Meganium, Feraligatr ali Emboar); dokler traja zaloga"
+
+#. contents item
+msgid "ramka ekspozycyjna Charizard"
+msgstr "razstavni okvir Charizard"
