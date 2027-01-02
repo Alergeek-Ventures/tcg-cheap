@@ -5712,7 +5712,7 @@ msgstr ""
 #: lib/tcg_cheap_web/seo/cards.ex:62
 #: lib/tcg_cheap_web/seo/cards.ex:77
 #, elixir-autogen, elixir-format
-msgid "Karty na liście: %{cards}."
+msgid "Na liście: %{cards}."
 msgstr ""
 
 #: lib/tcg_cheap_web/live/browse_live.ex:1035

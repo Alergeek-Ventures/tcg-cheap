@@ -5763,8 +5763,8 @@ msgstr "Cena rynkowa to trend ceny angielskiej karty bez oceny na Cardmarket z %
 #: lib/tcg_cheap_web/seo/cards.ex:62
 #: lib/tcg_cheap_web/seo/cards.ex:77
 #, elixir-autogen, elixir-format
-msgid "Karty na liście: %{cards}."
-msgstr "Karty na liście: %{cards}."
+msgid "Na liście: %{cards}."
+msgstr "Na liście: %{cards}."
 
 #: lib/tcg_cheap_web/live/browse_live.ex:1035
 #, elixir-autogen, elixir-format

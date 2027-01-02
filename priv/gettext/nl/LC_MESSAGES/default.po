@@ -5713,8 +5713,8 @@ msgstr "De marktprijs is de prijstrend van de Engelse, niet-gegradeerde kaart op
 #: lib/tcg_cheap_web/seo/cards.ex:62
 #: lib/tcg_cheap_web/seo/cards.ex:77
 #, elixir-autogen, elixir-format
-msgid "Karty na liście: %{cards}."
-msgstr "Kaarten op de lijst: %{cards}."
+msgid "Na liście: %{cards}."
+msgstr "Op de lijst: %{cards}."
 
 #: lib/tcg_cheap_web/live/browse_live.ex:1035
 #, elixir-autogen, elixir-format

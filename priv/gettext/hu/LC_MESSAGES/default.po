@@ -5705,8 +5705,8 @@ msgstr "A piaci ár az angol, nem gradelt kártya Cardmarket-trendje (%{date}), 
 #: lib/tcg_cheap_web/seo/cards.ex:62
 #: lib/tcg_cheap_web/seo/cards.ex:77
 #, elixir-autogen, elixir-format
-msgid "Karty na liście: %{cards}."
-msgstr "Kártyák a listán: %{cards}."
+msgid "Na liście: %{cards}."
+msgstr "A listán: %{cards}."
 
 #: lib/tcg_cheap_web/live/browse_live.ex:1035
 #, elixir-autogen, elixir-format
