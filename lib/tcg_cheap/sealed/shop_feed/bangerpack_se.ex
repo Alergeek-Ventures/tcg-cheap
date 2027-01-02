@@ -40,16 +40,15 @@ defmodule TcgCheap.Sealed.ShopFeed.BangerpackSe do
       of the variant named "Ny"; a product whose variants name no new copy
       (a choice of colour, say) is left out, with a warning of its own.
 
-  A page that cannot be read, or that lacks the description or the variants
-  its product data announces, leaves its offer out of the fetch, as an unknown
-  condition is not priced. Its failure is kept by the fetch's journal (the
-  request is `optional`), so a later step of the same fetch does not ask for
-  it again. The fetch fails as soon as more than a tenth of the pages have
-  failed (one page is always forgiven), and when the listing has more in-stock
-  offers than this reader reads pages for. A refusal, a path robots.txt
-  disallows, a rate limit or a wait the host asks for ends the fetch at once,
-  so that the worker's own wait and reporting apply; the page that was
-  rate-limited stays out of the attempt that follows.
+  A page that is gone or cannot be read, or that lacks the description or the
+  variants its product data announces, leaves its offer out of the fetch, as an
+  unknown condition is not priced. The fetch fails as soon as more than a tenth
+  of the pages are such (one page is always forgiven), and when the listing has
+  more in-stock offers than this reader reads pages for. A page the shop did not
+  answer for (a timeout, a 5xx, a rate limit) ends the fetch at once, as do a
+  refusal and a path robots.txt disallows: the offer may still be there, so the
+  shop's stored offers stay, and the worker's own retry, wait and reporting
+  apply (`TcgCheap.Sealed.ShopFeed.product_page/4`).
 
   The listing's script data also names the products the shop has announced
   but not released (`FORBOK`, its "kommer snart" page): every one of them is
@@ -61,14 +60,13 @@ defmodule TcgCheap.Sealed.ShopFeed.BangerpackSe do
 
   require Logger
 
-  alias TcgCheap.Bot
   alias TcgCheap.Sealed.{Matcher, Shop, ShopFeed}
 
   @path ~r|\A/[a-z0-9-]+(?:/[a-z0-9-]+){1,3}\z|
   @price ~r/\A[1-9][0-9]{0,6}\z/
   @shown_price ~r/\A([0-9][0-9 \x{00A0}]*) kr\z/u
-  # Failed product pages, in percent of the ones to read, after which the
-  # fetch fails instead of leaving those offers out.
+  # Product pages that tell nothing, in percent of the ones to read, after
+  # which the fetch fails instead of leaving those offers out.
   @max_failed_percent 10
   # The shop had about 180 sealed Pokémon offers in stock in December 2026; a
   # listing with far more is not the page this reader knows.
@@ -194,32 +192,25 @@ defmodule TcgCheap.Sealed.ShopFeed.BangerpackSe do
 
   defp max_failed(total), do: max(1, div(total * @max_failed_percent, 100))
 
-  # By product id, what each page says; stops at a page whose failure ends
-  # the fetch and as soon as more pages have failed than the fetch forgives.
+  # By product id, what each page says; stops at a page the shop did not
+  # answer for and as soon as more pages tell nothing than the fetch forgives.
   defp pages(shop, offers, req_options, max_failed) do
     Enum.reduce_while(offers, {:ok, %{}, 0}, fn offer, {:ok, pages, failed} ->
       case page(shop, offer, req_options) do
         {:ok, page} ->
           {:cont, {:ok, Map.put(pages, offer.shop_product_id, page), failed}}
 
+        :unread when failed >= max_failed ->
+          {:halt, {:error, {:condition_pages_failed, failed + 1, length(offers)}}}
+
+        :unread ->
+          {:cont, {:ok, pages, failed + 1}}
+
         {:error, reason} ->
-          unread(reason, pages, failed, max_failed, length(offers))
+          {:halt, {:error, reason}}
       end
     end)
   end
-
-  defp unread(reason, pages, failed, max_failed, total) do
-    cond do
-      ends_fetch?(reason) -> {:halt, {:error, reason}}
-      failed >= max_failed -> {:halt, {:error, {:condition_pages_failed, failed + 1, total}}}
-      true -> {:cont, {:ok, pages, failed + 1}}
-    end
-  end
-
-  # A refused or rate-limited page ends the fetch so that the worker's own
-  # wait applies; any other unreadable page is one offer left out.
-  defp ends_fetch?({:http_status, 429}), do: true
-  defp ends_fetch?(reason), do: Bot.final?(reason) or not is_nil(Bot.wait_seconds(reason))
 
   defp with_page(%{in_stock: true} = offer, pages) do
     case Map.get(pages, offer.shop_product_id) do
@@ -247,15 +238,21 @@ defmodule TcgCheap.Sealed.ShopFeed.BangerpackSe do
 
   defp marked(offer, :plain), do: offer
 
-  # An `optional` request: the journal keeps its failure, so a step that
-  # replays the fetch does not ask a failing page again and again.
   defp page(shop, offer, req_options) do
-    with {:ok, response} <-
-           ShopFeed.get(shop, URI.parse(offer.url).path, [], req_options, optional: true),
-         {:ok, document} <- ShopFeed.html(response),
+    case ShopFeed.product_page(shop, URI.parse(offer.url).path, req_options) do
+      {:ok, response} -> condition(shop, offer, response)
+      :gone -> :unread
+      {:error, reason} -> {:error, reason}
+    end
+  end
+
+  defp condition(shop, offer, response) do
+    with {:ok, document} <- ShopFeed.html(response),
          {:ok, description} <- description(document, offer.url),
          {:ok, variant} <- new_variant(document) do
       {:ok, %{mark: ShopFeed.description_mark(shop, description), variant: variant}}
+    else
+      {:error, _reason} -> :unread
     end
   end
 

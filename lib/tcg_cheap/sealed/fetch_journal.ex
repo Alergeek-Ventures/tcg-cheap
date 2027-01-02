@@ -16,8 +16,9 @@ defmodule TcgCheap.Sealed.FetchJournal do
   the fetch goes on without it, so a later step must not ask for it again, and
   a shop that answers errors slowly cannot hold the fetch back. A required
   request keeps only the failures its reader goes on without (`kept_failures`: a
-  page that is no longer there, a singles listing); any other failure of it ends
-  the fetch, and the next attempt asks again.
+  page that is no longer there); any other failure of it ends the fetch, and the
+  next attempt asks again. A reader that answers without a part that failed (the
+  singles) reads that part last, so that no later step needs its failure.
 
   Nothing but the requests is kept: the fetch is parsed, and its offers
   stored, only by the step that reads the last response, so a fetch that has
@@ -94,8 +95,8 @@ defmodule TcgCheap.Sealed.FetchJournal do
   response. Without a journal (`nil`) it is just `live`. With `optional: true`
   a failure is stored too and answered as `{:error, :failed_earlier}` to the
   replays of the request. With `kept_failures: [404, ...]` an answer with one of
-  these statuses is stored and replayed as the `{:error, reason}` it was, and
-  with `kept_failures: :all` so is every failure.
+  these statuses, or a policy reason named there (`:robots_disallowed`), is
+  stored and replayed as the `{:error, reason}` it was.
 
   Throws to `catch_pause/1` instead of calling `live` once the step has used
   its time budget, but not before the step has made one request of its own, so
@@ -161,9 +162,9 @@ defmodule TcgCheap.Sealed.FetchJournal do
     error
   end
 
-  defp kept_failure?(_reason, :all), do: true
-  defp kept_failure?({:http_status, status}, statuses), do: status in statuses
-  defp kept_failure?(_reason, _statuses), do: false
+  defp kept_failure?({:http_status, status}, kept), do: status in kept
+  defp kept_failure?({tag, _detail}, kept), do: tag in kept
+  defp kept_failure?(_reason, _kept), do: false
 
   # Names what `live` may answer, so callers keep knowing they get a response.
   defp ask(live) do

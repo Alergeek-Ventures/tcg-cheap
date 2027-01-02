@@ -256,10 +256,10 @@ defmodule TcgCheap.Sealed.FetchWorker do
     {:error, reason}
   end
 
-  # A shop that refused or dropped us once is asked again where it stopped;
+  # A shop that limited, failed or dropped us once is asked again where it stopped;
   # after any other failure the retry reads the shop afresh, since a response
   # that did not parse may have been a bad one.
-  defp transient?({:http_status, 429}), do: true
+  defp transient?({:http_status, status}), do: status == 429 or status >= 500
   defp transient?({:retry_after, _seconds}), do: true
   defp transient?({:transport, _exception}), do: true
   defp transient?(_reason), do: false

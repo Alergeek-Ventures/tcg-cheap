@@ -36,7 +36,12 @@ defmodule TcgCheap.Sealed.ShopFeed do
   is untrusted: products with an invalid id, title, URL, price or availability
   are skipped and counted in a warning. Any transport, status, pagination or
   shape problem fails the whole fetch so that
-  a partial catalogue is never mistaken for a complete one.
+  a partial catalogue is never mistaken for a complete one. That holds for the
+  page of one product too, where it decides about the offer (`product_page/4`):
+  an offer leaves the result when the shop says so, never because the shop did
+  not answer. A fetch that failed on every attempt stores nothing, and the
+  shop's last offers stay until they age out
+  (`TcgCheap.Sealed.current_for_seconds/0`).
   """
 
   require Logger
@@ -49,6 +54,9 @@ defmodule TcgCheap.Sealed.ShopFeed do
   # and the job must stay within its 5-minute timeout.
   @max_retry_after_ms 10_000
   @max_body_bytes 5_000_000
+  # The answers that say a product's page is not there: 404, 410, and a redirect,
+  # which is not followed.
+  @gone [404, 410, 301, 302, 307, 308]
   @max_title_length 300
   @max_url_length 2_000
   @product_id ~r/\A[A-Za-z0-9_-]{1,40}\z/
@@ -120,13 +128,13 @@ defmodule TcgCheap.Sealed.ShopFeed do
   `max_retry_after_ms` (default #{@max_retry_after_ms} ms). A response the fetch's
   journal holds is returned without a request or a pause. With `optional: true`
   (a request the fetch can do without) the journal also keeps a failure, so the
-  request is not made again in the same fetch. A required request whose reader
-  goes on without it names the failures the journal keeps the same way in
-  `kept_failures`: HTTP statuses, or `:all`. A refusal or a wait the shop asks
-  for still ends the fetch.
+  request is not made again in the same fetch. A required request names the
+  failures its reader goes on without, which the journal keeps the same way, in
+  `kept_failures`: HTTP statuses, or `:robots_disallowed`. A refusal or a wait
+  the shop asks for still ends the fetch.
   """
   @spec get(Shop.t(), String.t(), keyword(), keyword(), [
-          {:kept_failures, [pos_integer()] | :all}
+          {:kept_failures, [pos_integer() | :robots_disallowed]}
           | {:max_body_bytes, pos_integer()}
           | {:max_retry_after_ms, pos_integer()}
           | {:optional, boolean()}
@@ -138,12 +146,14 @@ defmodule TcgCheap.Sealed.ShopFeed do
     {journal, req_options} = Keyword.pop(req_options, :journal)
     {optional, opts} = Keyword.pop(opts, :optional, false)
     {kept_failures, opts} = Keyword.pop(opts, :kept_failures, [])
+    # The policy reasons that do not end the fetch.
+    tolerated = if optional, do: [:robots_disallowed, :retry_after], else: kept_failures
 
     case FetchJournal.through(
            journal,
            path,
            params,
-           fn -> request(shop, path, params, req_options, opts, optional) end,
+           fn -> request(shop, path, params, req_options, opts, tolerated) end,
            optional: optional,
            kept_failures: kept_failures
          ) do
@@ -152,9 +162,36 @@ defmodule TcgCheap.Sealed.ShopFeed do
     end
   end
 
+  @doc """
+  Reads the page of one product, which decides about its offer. `:gone`: the
+  shop says there is no such page (404, 410, or a redirect, which is not
+  followed), and the journal keeps that answer. `{:error, {:robots_disallowed,
+  path}}`: the page is closed to the bot, now and on the next attempt. Any other
+  error means the shop did not answer for the product (a timeout, a 5xx): the
+  reader ends with it instead of leaving the offer out, and the next attempt asks
+  for the page again. `opts` as for `get/5`.
+  """
+  @spec product_page(Shop.t(), String.t(), keyword(), keyword()) ::
+          {:ok, Req.Response.t()} | :gone | {:error, term()}
+  def product_page(shop, path, req_options, opts \\ []) do
+    opts = [kept_failures: [:robots_disallowed | @gone]] ++ opts
+
+    case get(shop, path, [], req_options, opts) do
+      {:ok, response} ->
+        {:ok, response}
+
+      {:error, {:http_status, status}} when status in @gone ->
+        :gone
+
+      {:error, reason} ->
+        Logger.warning("sealed fetch #{shop.key}: #{path} not read: #{inspect(reason)}")
+        {:error, reason}
+    end
+  end
+
   # A reason the bot's policy ends the shop's fetch with (`TcgCheap.Bot`) leaves
   # the client at once (`ended/2`): the shop is not asked again.
-  defp request(shop, path, params, req_options, opts, optional) do
+  defp request(shop, path, params, req_options, opts, tolerated) do
     host = shop.feed_host || shop.host
     max_body_bytes = Keyword.get(opts, :max_body_bytes, @max_body_bytes)
     max_retry_after_ms = Keyword.get(opts, :max_retry_after_ms, @max_retry_after_ms)
@@ -193,34 +230,34 @@ defmodule TcgCheap.Sealed.ShopFeed do
         max_retry_after_ms: max_retry_after_ms
       )
 
-    with :ok <- permit_or_end(permit, optional) do
+    with :ok <- permit_or_end(permit, tolerated) do
       case Req.request(request) do
-        {:ok, response} -> answer(host, response, optional)
+        {:ok, response} -> answer(host, response, tolerated)
         {:error, exception} -> {:error, {:transport, exception.__struct__}}
       end
     end
   end
 
-  defp permit_or_end(:ok, _optional), do: :ok
-  defp permit_or_end({:error, reason}, optional), do: ended(reason, optional)
+  defp permit_or_end(:ok, _tolerated), do: :ok
+  defp permit_or_end({:error, reason}, tolerated), do: ended(reason, tolerated)
 
-  defp answer(host, response, optional) do
+  defp answer(host, response, tolerated) do
     case Bot.classify(host, response) do
-      {:stop, reason} -> ended(reason, optional)
+      {:stop, reason} -> ended(reason, tolerated)
       :ok -> status(response)
     end
   end
 
-  # An optional request the fetch can do without (a Shoptet variant page) is
+  # An optional request the fetch can do without (the originals of photos) is
   # not read, and that is all, when robots.txt disallows its path or the host
   # asked for a long wait (`Bot.classify/2` remembers it, so no request goes
   # there before it has passed; the next required request snoozes the job until
-  # then, and a fetch with only optional requests left is done without it).
+  # then, and a fetch with only optional requests left is done without it). Of a
+  # product's page only a path robots.txt disallows is returned.
   # Everything else, a refusal first of all, ends the fetch.
-  defp ended({tag, _detail} = reason, true) when tag in [:robots_disallowed, :retry_after],
-    do: {:error, reason}
-
-  defp ended(reason, _optional), do: Bot.stop(reason)
+  defp ended({tag, _detail} = reason, tolerated) do
+    if tag in tolerated, do: {:error, reason}, else: Bot.stop(reason)
+  end
 
   defp status(%Req.Response{status: 200, body: :too_large}), do: {:error, :response_too_large}
   defp status(%Req.Response{status: 200} = response), do: {:ok, response}
