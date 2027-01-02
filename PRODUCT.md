@@ -124,8 +124,8 @@ as missing.
   2026-12-21).
 - History bounds a good price only: the same price against the median
   daily lowest price of the last 30 days (≥ 7 days with stock), shown as one
-  line ("Taniej / Tyle co / Drożej niż w ostatnich 30 dniach") and a chart
-  behind a click. A price with delivery is never compared with one without:
+  line ("Taniej niż / Podobnie jak / Drożej niż zwykle", with that median)
+  and a chart behind a click. A price with delivery is never compared with one without:
   only the days of today's kind count, those on which a shop at home was the
   cheapest (without delivery) or those on which a shop abroad was (with it),
   and the line is shown when they are at least half of the days with stock; with

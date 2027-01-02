@@ -901,19 +901,9 @@ msgstr ""
 msgid "zwykle %{price}"
 msgstr ""
 
-#: lib/tcg_cheap_web/live/product_live/verdict_block.ex:199
-#, elixir-autogen, elixir-format
-msgid "(zwykle %{price})"
-msgstr ""
-
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:364
 #, elixir-autogen, elixir-format
-msgid "Drożej niż w ostatnich %{days} dniach"
-msgstr ""
-
-#: lib/tcg_cheap_web/live/product_live/verdict_block.ex:365
-#, elixir-autogen, elixir-format
-msgid "Drożej niż w %{days} dniach, z którymi porównujemy"
+msgid "Drożej niż zwykle"
 msgstr ""
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:220
@@ -928,22 +918,22 @@ msgstr ""
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:362
 #, elixir-autogen, elixir-format
-msgid "Taniej niż w ostatnich %{days} dniach"
+msgid "Taniej niż zwykle"
 msgstr ""
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:363
 #, elixir-autogen, elixir-format
-msgid "Taniej niż w %{days} dniach, z którymi porównujemy"
+msgid "(%{price}, na podstawie %{days} z ostatnich %{window} dni)"
 msgstr ""
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:363
 #, elixir-autogen, elixir-format
-msgid "Podobnie jak w ostatnich %{days} dniach"
+msgid "Podobnie jak zwykle"
 msgstr ""
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:364
 #, elixir-autogen, elixir-format
-msgid "Podobnie jak w %{days} dniach, z którymi porównujemy"
+msgid "(%{price} w ostatnich %{days} dniach)"
 msgstr ""
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:496

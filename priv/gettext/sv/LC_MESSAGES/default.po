@@ -902,20 +902,10 @@ msgstr "Vanligtvis billigast"
 msgid "zwykle %{price}"
 msgstr "vanligtvis %{price}"
 
-#: lib/tcg_cheap_web/live/product_live/verdict_block.ex:199
-#, elixir-autogen, elixir-format
-msgid "(zwykle %{price})"
-msgstr "(vanligtvis %{price})"
-
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:364
 #, elixir-autogen, elixir-format
-msgid "Drożej niż w ostatnich %{days} dniach"
-msgstr "Dyrare än under de senaste %{days} dagarna"
-
-#: lib/tcg_cheap_web/live/product_live/verdict_block.ex:365
-#, elixir-autogen, elixir-format
-msgid "Drożej niż w %{days} dniach, z którymi porównujemy"
-msgstr "Dyrare än under de %{days} dagar vi jämför med"
+msgid "Drożej niż zwykle"
+msgstr "Dyrare än vanligt"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:220
 #, elixir-autogen, elixir-format
@@ -929,23 +919,23 @@ msgstr "Hur räknar vi?"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:362
 #, elixir-autogen, elixir-format
-msgid "Taniej niż w ostatnich %{days} dniach"
-msgstr "Billigare än under de senaste %{days} dagarna"
+msgid "Taniej niż zwykle"
+msgstr "Billigare än vanligt"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:363
 #, elixir-autogen, elixir-format
-msgid "Taniej niż w %{days} dniach, z którymi porównujemy"
-msgstr "Billigare än under de %{days} dagar vi jämför med"
+msgid "(%{price}, na podstawie %{days} z ostatnich %{window} dni)"
+msgstr "(%{price}, utifrån %{days} av de senaste %{window} dagarna)"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:363
 #, elixir-autogen, elixir-format
-msgid "Podobnie jak w ostatnich %{days} dniach"
-msgstr "Ungefär som under de senaste %{days} dagarna"
+msgid "Podobnie jak zwykle"
+msgstr "Ungefär som vanligt"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:364
 #, elixir-autogen, elixir-format
-msgid "Podobnie jak w %{days} dniach, z którymi porównujemy"
-msgstr "Ungefär som under de %{days} dagar vi jämför med"
+msgid "(%{price} w ostatnich %{days} dniach)"
+msgstr "(%{price} under de senaste %{days} dagarna)"
 
 #: lib/tcg_cheap_web/live/product_live/verdict_block.ex:496
 #, elixir-autogen, elixir-format
